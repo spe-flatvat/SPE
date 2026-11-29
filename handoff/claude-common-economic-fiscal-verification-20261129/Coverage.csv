@@ -1,0 +1,9 @@
+priority,scope,groups,check_items,element_checks,PASS,FAIL,INFO,evidence_class
+1,"N3 income tax +108.870 / VAT +67.554: arithmetic, allocation, de-dup, scale vs SQ base",G10_flows G17_N3_plausibility,19,13359,13,0,6,arithmetic PASS; national validity NOT_VERIFIED
+2,"F VAT loss, ABC, education/medical direct effects",G10_flows G15_report G9_bridge,56,215212,54,0,2,PASS
+3,"SQ common initial values, tax/benefit/interest rules",G12_SQ_rules,174,4539,173,0,1,PASS for tax and non-age items; age-structured items identity-only
+4,"Common macro dynamics, risk recovery, nominal/real link",G7_macro,118,3203,117,0,1,PASS (C/D rebuilt; A reused from 11/23)
+5,"Sector accounts, consolidation, financial flows, conditional debt/assets/uncovered",G8_accounts G8_consolidation,126,22806,126,0,0,PASS
+6,"Four common sensitivities, F_HH, R100_I",G4_sens G5_policy_sens G13_robustness G14_R100I,87,156866,86,0,1,PASS
+7,"Integrated runner: joins, cumulative, deltas, ranks, N/A handling, comparability",G2_join G3_derived G6_cumulative G18_diagnostics G19_custody,159,128604,159,0,0,PASS
+8,Checker self-tests (negative/mutation),G16_negative,6,1354,6,0,0,PASS

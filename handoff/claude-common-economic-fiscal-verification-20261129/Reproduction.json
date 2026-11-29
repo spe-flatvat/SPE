@@ -1,0 +1,14 @@
+{
+  "reproducibility_rerun": {
+    "method": "target Run.py executed unchanged against fixed upstream bytes",
+    "rerun_dir_compared": true,
+    "result": [
+      "23/23 regenerated output files byte-identical to fixed commit (reproducibility, NOT independence)"
+    ]
+  },
+  "independent_recalculation": {
+    "method": "Independent_Check.py re-derives joins, macro dynamics, SQ tax rules, accounts, consolidation, bridge, flows, cumulative, ranks, robustness from upstream fixed outputs; no import of Work code",
+    "command": "python3 -I Independent_Check.py BARE_GIT_DIR OUTDIR [RERUN_DIR]"
+  },
+  "distinction": "reproducibility (same code same bytes) is reported separately from independent recomputation"
+}

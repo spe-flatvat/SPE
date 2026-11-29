@@ -1,0 +1,733 @@
+group,check_id,status,n_checks,max_rel_diff,note
+G2_join,annual_key_set,PASS,1080,0.000e+00,1080 = 3 policies x 3 conditions x 30 years x 4 scopes; no duplicate/missing key
+G2_join,annual_fiscal_income_tax,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_corporate_tax,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_consumption_tax,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_other_tax,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_social_contributions,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_other_revenue,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_pension,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_medical,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_care,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_other_benefits,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_education,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_primary_revenue,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_primary_expenditure,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_revenue,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_expenditure,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_pb,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_balance,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_net_interest,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_interest_paid,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_interest_received,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_accrual_financing_need,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_conditional_net_interest,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_conditional_balance,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_conditional_net_issuance,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_conditional_net_debt,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_conditional_debt,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_conditional_assets,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_conditional_uncovered_accrual_need,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_cash_financing_need,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_actual_debt,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_actual_assets,PASS,1080,0.000e+00,
+G2_join,annual_fiscal_actual_issuance,PASS,1080,0.000e+00,
+G2_join,annual_macro_real_gdp_trn,PASS,1080,0.000e+00,
+G2_join,annual_macro_nominal_gdp_trn,PASS,1080,0.000e+00,
+G2_join,annual_macro_population,PASS,1080,0.000e+00,
+G2_join,annual_macro_real_pc_yen,PASS,1080,0.000e+00,
+G2_join,annual_macro_nominal_pc_yen,PASS,1080,0.000e+00,
+G2_join,annual_macro_deflator_index,PASS,1080,0.000e+00,
+G2_join,annual_macro_effective_labor,PASS,1080,0.000e+00,
+G2_join,annual_macro_risk_factor,PASS,1080,0.000e+00,
+G2_join,annual_macro_input_inflation_pct,PASS,1080,0.000e+00,
+G2_join,nominal_gdp_fiscal_vs_macro,PASS,1080,7.380e-13,fiscal nominal_gdp == macro nominal_gdp_trn
+G3_derived,pct_gdp_pb,PASS,1080,0.000e+00,
+G3_derived,pct_gdp_balance,PASS,1080,0.000e+00,
+G3_derived,pct_gdp_net_interest,PASS,1080,0.000e+00,
+G3_derived,pct_gdp_primary_revenue,PASS,1080,0.000e+00,
+G3_derived,pct_gdp_primary_expenditure,PASS,1080,0.000e+00,
+G3_derived,pct_gdp_conditional_debt,PASS,1080,0.000e+00,
+G3_derived,pct_gdp_conditional_assets,PASS,1080,0.000e+00,
+G3_derived,pct_gdp_conditional_uncovered_accrual_need,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_income_tax,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_corporate_tax,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_consumption_tax,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_other_tax,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_social_contributions,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_other_revenue,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_pension,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_medical,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_care,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_other_benefits,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_education,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_primary_revenue,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_primary_expenditure,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_revenue,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_expenditure,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_pb,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_balance,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_net_interest,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_interest_paid,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_interest_received,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_accrual_financing_need,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_conditional_net_interest,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_conditional_balance,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_conditional_net_issuance,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_conditional_net_debt,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_conditional_debt,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_conditional_assets,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_conditional_uncovered_accrual_need,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_cash_financing_need,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_actual_debt,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_actual_assets,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_actual_issuance,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_real_gdp_trn,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_nominal_gdp_trn,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_population,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_real_pc_yen,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_nominal_pc_yen,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_deflator_index,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_effective_labor,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_risk_factor,PASS,1080,0.000e+00,
+G3_derived,delta_vs_SQ_input_inflation_pct,PASS,1080,0.000e+00,
+G3_derived,delta_vs_initial_real_gdp_trn,PASS,1080,0.000e+00,
+G3_derived,delta_vs_initial_nominal_gdp_trn,PASS,1080,0.000e+00,
+G3_derived,delta_vs_initial_pb,PASS,1080,0.000e+00,
+G3_derived,delta_vs_initial_balance,PASS,1080,0.000e+00,
+G3_derived,delta_vs_initial_net_interest,PASS,1080,0.000e+00,
+G3_derived,delta_vs_initial_conditional_debt,PASS,1080,0.000e+00,
+G3_derived,delta_vs_initial_conditional_assets,PASS,1080,0.000e+00,
+G3_derived,delta_vs_initial_conditional_uncovered_accrual_need,PASS,1080,0.000e+00,
+G3_derived,growth_real_gdp_trn,PASS,1080,0.000e+00,
+G3_derived,growth_nominal_gdp_trn,PASS,1080,0.000e+00,
+G3_derived,rank_real_gdp_trn,PASS,1080,0.000e+00,"competition rank, higher is better"
+G3_derived,rank_nominal_gdp_trn,PASS,1080,0.000e+00,"competition rank, higher is better"
+G3_derived,rank_pb,PASS,1080,0.000e+00,"competition rank, higher is better"
+G3_derived,rank_balance,PASS,1080,0.000e+00,"competition rank, higher is better"
+G3_derived,rank_net_interest,PASS,1080,0.000e+00,"competition rank, lower is better"
+G3_derived,rank_conditional_debt,PASS,1080,0.000e+00,"competition rank, lower is better"
+G3_derived,rank_conditional_assets,PASS,1080,0.000e+00,"competition rank, higher is better"
+G3_derived,rank_conditional_uncovered_accrual_need,PASS,1080,0.000e+00,"competition rank, lower is better"
+G4_sens,key_set,PASS,4320,0.000e+00,4320 = 3x3x30x4x4
+G4_sens,join_pb,PASS,4320,0.000e+00,
+G4_sens,join_balance,PASS,4320,0.000e+00,
+G4_sens,join_net_interest,PASS,4320,0.000e+00,
+G4_sens,join_pension,PASS,4320,0.000e+00,
+G4_sens,join_medical,PASS,4320,0.000e+00,
+G4_sens,join_care,PASS,4320,0.000e+00,
+G4_sens,join_conditional_debt,PASS,4320,0.000e+00,
+G4_sens,join_conditional_net_issuance,PASS,4320,0.000e+00,
+G4_sens,join_conditional_uncovered_accrual_need,PASS,4320,0.000e+00,
+G4_sens,join_nominal_gdp,PASS,4320,7.380e-13,
+G4_sens,macro_real_gdp_trn,PASS,4320,0.000e+00,
+G4_sens,macro_nominal_gdp_trn,PASS,4320,0.000e+00,
+G4_sens,macro_population,PASS,4320,0.000e+00,
+G4_sens,macro_real_pc_yen,PASS,4320,0.000e+00,
+G4_sens,macro_nominal_pc_yen,PASS,4320,0.000e+00,
+G4_sens,macro_deflator_index,PASS,4320,0.000e+00,
+G4_sens,macro_effective_labor,PASS,4320,0.000e+00,
+G4_sens,macro_risk_factor,PASS,4320,0.000e+00,
+G4_sens,macro_input_inflation_pct,PASS,4320,0.000e+00,
+G4_sens,assets_SQ_unchanged_rule,PASS,1440,0.000e+00,
+G4_sens,assets_FN3_NA,PASS,2880,0.000e+00,F/N3 sensitivity sources omit conditional assets -> N/A as declared
+G4_sens,delta_vs_main_pb,PASS,4320,0.000e+00,
+G4_sens,delta_vs_main_balance,PASS,4320,0.000e+00,
+G4_sens,delta_vs_main_net_interest,PASS,4320,0.000e+00,
+G4_sens,delta_vs_main_conditional_debt,PASS,4320,0.000e+00,
+G4_sens,delta_vs_main_conditional_uncovered_accrual_need,PASS,4320,0.000e+00,
+G4_sens,delta_vs_SQ_pb,PASS,4320,0.000e+00,
+G4_sens,delta_vs_SQ_balance,PASS,4320,0.000e+00,
+G4_sens,delta_vs_SQ_net_interest,PASS,4320,0.000e+00,
+G4_sens,delta_vs_SQ_conditional_debt,PASS,4320,0.000e+00,
+G4_sens,delta_vs_SQ_conditional_uncovered_accrual_need,PASS,4320,0.000e+00,
+G4_sens,no_new_credit_zero_issuance,PASS,1080,0.000e+00,
+G4_sens,FUNDING_NO_NEW_CREDIT_leaves_pb,PASS,1080,0.000e+00,variant does not alter this primary-side/central item
+G4_sens,FUNDING_NO_NEW_CREDIT_leaves_net_interest,PASS,1080,0.000e+00,variant does not alter this primary-side/central item
+G4_sens,RATE_FY2023_leaves_pb,PASS,1080,0.000e+00,variant does not alter this primary-side/central item
+G5_policy_sens,key_set,PASS,480,0.000e+00,480 = 2 policies x 2 conditions x 30 x 4
+G5_policy_sens,join_income_tax,PASS,480,0.000e+00,
+G5_policy_sens,join_corporate_tax,PASS,480,0.000e+00,
+G5_policy_sens,join_consumption_tax,PASS,480,0.000e+00,
+G5_policy_sens,join_other_tax,PASS,480,0.000e+00,
+G5_policy_sens,join_social_contributions,PASS,480,0.000e+00,
+G5_policy_sens,join_other_revenue,PASS,480,0.000e+00,
+G5_policy_sens,join_pension,PASS,480,0.000e+00,
+G5_policy_sens,join_medical,PASS,480,0.000e+00,
+G5_policy_sens,join_care,PASS,480,0.000e+00,
+G5_policy_sens,join_other_benefits,PASS,480,0.000e+00,
+G5_policy_sens,join_education,PASS,480,0.000e+00,
+G5_policy_sens,join_primary_revenue,PASS,480,0.000e+00,
+G5_policy_sens,join_primary_expenditure,PASS,480,0.000e+00,
+G5_policy_sens,join_revenue,PASS,480,0.000e+00,
+G5_policy_sens,join_expenditure,PASS,480,0.000e+00,
+G5_policy_sens,join_pb,PASS,480,0.000e+00,
+G5_policy_sens,join_balance,PASS,480,0.000e+00,
+G5_policy_sens,join_net_interest,PASS,480,0.000e+00,
+G5_policy_sens,join_interest_paid,PASS,480,0.000e+00,
+G5_policy_sens,join_interest_received,PASS,480,0.000e+00,
+G5_policy_sens,join_accrual_financing_need,PASS,480,0.000e+00,
+G5_policy_sens,join_conditional_net_interest,PASS,480,0.000e+00,
+G5_policy_sens,join_conditional_balance,PASS,480,0.000e+00,
+G5_policy_sens,join_conditional_net_issuance,PASS,480,0.000e+00,
+G5_policy_sens,join_conditional_net_debt,PASS,480,0.000e+00,
+G5_policy_sens,join_conditional_debt,PASS,480,0.000e+00,
+G5_policy_sens,join_conditional_assets,PASS,480,0.000e+00,
+G5_policy_sens,join_conditional_uncovered_accrual_need,PASS,480,0.000e+00,
+G5_policy_sens,join_cash_financing_need,PASS,480,0.000e+00,
+G5_policy_sens,join_actual_debt,PASS,480,0.000e+00,
+G5_policy_sens,join_actual_assets,PASS,480,0.000e+00,
+G5_policy_sens,join_actual_issuance,PASS,480,0.000e+00,
+G5_policy_sens,real_gdp_source,PASS,480,0.000e+00,F_HH from dynamic macro; R100_I from redemption allocation
+G5_policy_sens,nominal_gdp_source,PASS,480,0.000e+00,
+G6_cumulative,key_set,PASS,180,0.000e+00,
+G6_cumulative,sum_real_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,sumd_real_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,last_real_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,min_real_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,max_real_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,worst_real_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,sum_nominal_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,sumd_nominal_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,last_nominal_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,min_nominal_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,max_nominal_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,worst_nominal_gdp_trn,PASS,180,0.000e+00,
+G6_cumulative,sum_pb,PASS,180,0.000e+00,
+G6_cumulative,sumd_pb,PASS,180,0.000e+00,
+G6_cumulative,last_pb,PASS,180,0.000e+00,
+G6_cumulative,min_pb,PASS,180,0.000e+00,
+G6_cumulative,max_pb,PASS,180,0.000e+00,
+G6_cumulative,worst_pb,PASS,180,0.000e+00,
+G6_cumulative,sum_balance,PASS,180,0.000e+00,
+G6_cumulative,sumd_balance,PASS,180,0.000e+00,
+G6_cumulative,last_balance,PASS,180,0.000e+00,
+G6_cumulative,min_balance,PASS,180,0.000e+00,
+G6_cumulative,max_balance,PASS,180,0.000e+00,
+G6_cumulative,worst_balance,PASS,180,0.000e+00,
+G6_cumulative,sum_net_interest,PASS,180,0.000e+00,
+G6_cumulative,sumd_net_interest,PASS,180,0.000e+00,
+G6_cumulative,last_net_interest,PASS,180,0.000e+00,
+G6_cumulative,min_net_interest,PASS,180,0.000e+00,
+G6_cumulative,max_net_interest,PASS,180,0.000e+00,
+G6_cumulative,worst_net_interest,PASS,180,0.000e+00,
+G6_cumulative,last_conditional_debt,PASS,180,0.000e+00,
+G6_cumulative,last_conditional_assets,PASS,180,0.000e+00,
+G6_cumulative,last_conditional_uncovered_accrual_need,PASS,180,0.000e+00,
+G6_cumulative,real_gdp_recovery_first_year,PASS,180,0.000e+00,
+G6_cumulative,real_gdp_recovery_sustained_year,PASS,180,0.000e+00,
+G6_cumulative,above_first,PASS,180,0.000e+00,
+G6_cumulative,above_sust,PASS,180,0.000e+00,
+G6_cumulative,pb_surplus_first_year,PASS,180,0.000e+00,
+G6_cumulative,pb_surplus_sustained_year,PASS,180,0.000e+00,
+G6_cumulative,balance_surplus_first_year,PASS,180,0.000e+00,
+G6_cumulative,balance_surplus_sustained_year,PASS,180,0.000e+00,
+G6_cumulative,report_recovery_years_C,PASS,3,0.000e+00,"sustained recovery to 580 (own definition: first year after which all years >= 580): {'SQ': 2032.0, 'F': 2030.0, 'N3': 2045.0}"
+G7_macro,risk_factor_F_C,PASS,30,0.000e+00,"residual loss = loss*max(0,1-age/duration); factor = product(1-residual); large 5y, small C:1y D:2y"
+G7_macro,core_real_F_C,PASS,30,1.952e-16,core = 580*1.01^(t-2026)*(L/L2026)^0.65*risk; tolerance 1e-6 relative (Work core carries ~1e-7 coupling noise)
+G7_macro,price_coefficient_F_C,PASS,30,0.000e+00,"P2: 600/580 x cumulative (7% in 2027, 2% otherwise)"
+G7_macro,input_inflation_F_C,PASS,30,1.269e-16,
+G7_macro,capacity_F_C,PASS,30,1.697e-16,capacity = core*(1+0.02 slack) + supply
+G7_macro,real_min_desired_capacity_F_C,PASS,30,0.000e+00,
+G7_macro,unmet_F_C,PASS,30,0.000e+00,
+G7_macro,pressure_F_C,PASS,30,0.000e+00,pressure = 0.5*unmet/core_real
+G7_macro,nominal_F_C,PASS,30,0.000e+00,nominal = real*price_coefficient*(1+pressure)
+G7_macro,deflator_F_C,PASS,30,4.669e-16,
+G7_macro,real_pc_F_C,PASS,30,0.000e+00,
+G7_macro,nominal_pc_F_C,PASS,30,0.000e+00,
+G7_macro,risk_factor_SQ_C,PASS,30,0.000e+00,"residual loss = loss*max(0,1-age/duration); factor = product(1-residual); large 5y, small C:1y D:2y"
+G7_macro,core_real_SQ_C,PASS,30,1.999e-16,core = 580*1.01^(t-2026)*(L/L2026)^0.65*risk; tolerance 1e-6 relative (Work core carries ~1e-7 coupling noise)
+G7_macro,price_coefficient_SQ_C,PASS,30,0.000e+00,"P2: 600/580 x cumulative (7% in 2027, 2% otherwise)"
+G7_macro,input_inflation_SQ_C,PASS,30,1.269e-16,
+G7_macro,capacity_SQ_C,PASS,30,1.692e-16,capacity = core*(1+0.02 slack) + supply
+G7_macro,real_min_desired_capacity_SQ_C,PASS,30,0.000e+00,
+G7_macro,unmet_SQ_C,PASS,30,0.000e+00,
+G7_macro,pressure_SQ_C,PASS,30,0.000e+00,pressure = 0.5*unmet/core_real
+G7_macro,nominal_SQ_C,PASS,30,0.000e+00,nominal = real*price_coefficient*(1+pressure)
+G7_macro,deflator_SQ_C,PASS,30,4.026e-16,
+G7_macro,real_pc_SQ_C,PASS,30,0.000e+00,
+G7_macro,nominal_pc_SQ_C,PASS,30,0.000e+00,
+G7_macro,risk_factor_N3_C,PASS,30,0.000e+00,"residual loss = loss*max(0,1-age/duration); factor = product(1-residual); large 5y, small C:1y D:2y"
+G7_macro,core_real_N3_C,PASS,30,1.999e-16,core = 580*1.01^(t-2026)*(L/L2026)^0.65*risk; tolerance 1e-6 relative (Work core carries ~1e-7 coupling noise)
+G7_macro,price_coefficient_N3_C,PASS,30,0.000e+00,"P2: 600/580 x cumulative (7% in 2027, 2% otherwise)"
+G7_macro,input_inflation_N3_C,PASS,30,1.269e-16,
+G7_macro,capacity_N3_C,PASS,30,1.814e-16,capacity = core*(1+0.02 slack) + supply
+G7_macro,real_min_desired_capacity_N3_C,PASS,30,0.000e+00,
+G7_macro,unmet_N3_C,PASS,30,0.000e+00,
+G7_macro,pressure_N3_C,PASS,30,0.000e+00,pressure = 0.5*unmet/core_real
+G7_macro,nominal_N3_C,PASS,30,0.000e+00,nominal = real*price_coefficient*(1+pressure)
+G7_macro,deflator_N3_C,PASS,30,4.669e-16,
+G7_macro,real_pc_N3_C,PASS,30,0.000e+00,
+G7_macro,nominal_pc_N3_C,PASS,30,0.000e+00,
+G7_macro,risk_factor_F_HH_C,PASS,30,0.000e+00,"residual loss = loss*max(0,1-age/duration); factor = product(1-residual); large 5y, small C:1y D:2y"
+G7_macro,core_real_F_HH_C,PASS,30,1.952e-16,core = 580*1.01^(t-2026)*(L/L2026)^0.65*risk; tolerance 1e-6 relative (Work core carries ~1e-7 coupling noise)
+G7_macro,price_coefficient_F_HH_C,PASS,30,0.000e+00,"P2: 600/580 x cumulative (7% in 2027, 2% otherwise)"
+G7_macro,input_inflation_F_HH_C,PASS,30,1.269e-16,
+G7_macro,capacity_F_HH_C,PASS,30,1.697e-16,capacity = core*(1+0.02 slack) + supply
+G7_macro,real_min_desired_capacity_F_HH_C,PASS,30,0.000e+00,
+G7_macro,unmet_F_HH_C,PASS,30,0.000e+00,
+G7_macro,pressure_F_HH_C,PASS,30,0.000e+00,pressure = 0.5*unmet/core_real
+G7_macro,nominal_F_HH_C,PASS,30,0.000e+00,nominal = real*price_coefficient*(1+pressure)
+G7_macro,deflator_F_HH_C,PASS,30,4.026e-16,
+G7_macro,real_pc_F_HH_C,PASS,30,0.000e+00,
+G7_macro,nominal_pc_F_HH_C,PASS,30,0.000e+00,
+G7_macro,risk_factor_F_D,PASS,30,1.110e-16,"residual loss = loss*max(0,1-age/duration); factor = product(1-residual); large 5y, small C:1y D:2y"
+G7_macro,core_real_F_D,PASS,30,2.001e-16,core = 580*1.01^(t-2026)*(L/L2026)^0.65*risk; tolerance 1e-6 relative (Work core carries ~1e-7 coupling noise)
+G7_macro,price_coefficient_F_D,PASS,30,0.000e+00,"P2: 600/580 x cumulative (7% in 2027, 2% otherwise)"
+G7_macro,input_inflation_F_D,PASS,30,1.269e-16,
+G7_macro,capacity_F_D,PASS,30,1.733e-16,capacity = core*(1+0.02 slack) + supply
+G7_macro,real_min_desired_capacity_F_D,PASS,30,0.000e+00,
+G7_macro,unmet_F_D,PASS,30,0.000e+00,
+G7_macro,pressure_F_D,PASS,30,0.000e+00,pressure = 0.5*unmet/core_real
+G7_macro,nominal_F_D,PASS,30,0.000e+00,nominal = real*price_coefficient*(1+pressure)
+G7_macro,deflator_F_D,PASS,30,3.609e-16,
+G7_macro,real_pc_F_D,PASS,30,0.000e+00,
+G7_macro,nominal_pc_F_D,PASS,30,0.000e+00,
+G7_macro,risk_factor_SQ_D,PASS,30,1.110e-16,"residual loss = loss*max(0,1-age/duration); factor = product(1-residual); large 5y, small C:1y D:2y"
+G7_macro,core_real_SQ_D,PASS,30,2.004e-16,core = 580*1.01^(t-2026)*(L/L2026)^0.65*risk; tolerance 1e-6 relative (Work core carries ~1e-7 coupling noise)
+G7_macro,price_coefficient_SQ_D,PASS,30,0.000e+00,"P2: 600/580 x cumulative (7% in 2027, 2% otherwise)"
+G7_macro,input_inflation_SQ_D,PASS,30,1.269e-16,
+G7_macro,capacity_SQ_D,PASS,30,1.661e-16,capacity = core*(1+0.02 slack) + supply
+G7_macro,real_min_desired_capacity_SQ_D,PASS,30,0.000e+00,
+G7_macro,unmet_SQ_D,PASS,30,0.000e+00,
+G7_macro,pressure_SQ_D,PASS,30,0.000e+00,pressure = 0.5*unmet/core_real
+G7_macro,nominal_SQ_D,PASS,30,0.000e+00,nominal = real*price_coefficient*(1+pressure)
+G7_macro,deflator_SQ_D,PASS,30,3.609e-16,
+G7_macro,real_pc_SQ_D,PASS,30,0.000e+00,
+G7_macro,nominal_pc_SQ_D,PASS,30,0.000e+00,
+G7_macro,risk_factor_N3_D,PASS,30,1.110e-16,"residual loss = loss*max(0,1-age/duration); factor = product(1-residual); large 5y, small C:1y D:2y"
+G7_macro,core_real_N3_D,PASS,30,2.004e-16,core = 580*1.01^(t-2026)*(L/L2026)^0.65*risk; tolerance 1e-6 relative (Work core carries ~1e-7 coupling noise)
+G7_macro,price_coefficient_N3_D,PASS,30,0.000e+00,"P2: 600/580 x cumulative (7% in 2027, 2% otherwise)"
+G7_macro,input_inflation_N3_D,PASS,30,1.269e-16,
+G7_macro,capacity_N3_D,PASS,30,1.814e-16,capacity = core*(1+0.02 slack) + supply
+G7_macro,real_min_desired_capacity_N3_D,PASS,30,0.000e+00,
+G7_macro,unmet_N3_D,PASS,30,0.000e+00,
+G7_macro,pressure_N3_D,PASS,30,0.000e+00,pressure = 0.5*unmet/core_real
+G7_macro,nominal_N3_D,PASS,30,0.000e+00,nominal = real*price_coefficient*(1+pressure)
+G7_macro,deflator_N3_D,PASS,30,4.026e-16,
+G7_macro,real_pc_N3_D,PASS,30,0.000e+00,
+G7_macro,nominal_pc_N3_D,PASS,30,0.000e+00,
+G7_macro,risk_factor_F_HH_D,PASS,30,1.110e-16,"residual loss = loss*max(0,1-age/duration); factor = product(1-residual); large 5y, small C:1y D:2y"
+G7_macro,core_real_F_HH_D,PASS,30,2.001e-16,core = 580*1.01^(t-2026)*(L/L2026)^0.65*risk; tolerance 1e-6 relative (Work core carries ~1e-7 coupling noise)
+G7_macro,price_coefficient_F_HH_D,PASS,30,0.000e+00,"P2: 600/580 x cumulative (7% in 2027, 2% otherwise)"
+G7_macro,input_inflation_F_HH_D,PASS,30,1.269e-16,
+G7_macro,capacity_F_HH_D,PASS,30,1.733e-16,capacity = core*(1+0.02 slack) + supply
+G7_macro,real_min_desired_capacity_F_HH_D,PASS,30,0.000e+00,
+G7_macro,unmet_F_HH_D,PASS,30,0.000e+00,
+G7_macro,pressure_F_HH_D,PASS,30,0.000e+00,pressure = 0.5*unmet/core_real
+G7_macro,nominal_F_HH_D,PASS,30,0.000e+00,nominal = real*price_coefficient*(1+pressure)
+G7_macro,deflator_F_HH_D,PASS,30,3.436e-16,
+G7_macro,real_pc_F_HH_D,PASS,30,0.000e+00,
+G7_macro,nominal_pc_F_HH_D,PASS,30,0.000e+00,
+G7_macro,A_nominal_real_deflator_F,PASS,30,2.398e-16,
+G7_macro,A_real_pc_F,PASS,30,0.000e+00,
+G7_macro,A_nominal_real_deflator_SQ,PASS,30,3.226e-16,
+G7_macro,A_real_pc_SQ,PASS,30,0.000e+00,
+G7_macro,A_nominal_real_deflator_N3,PASS,30,3.226e-16,
+G7_macro,A_real_pc_N3,PASS,30,0.000e+00,
+G7_macro,A_2055_reuse_prior_Claude_F,PASS,3,8.422e-07,"matches 2026-11-23 independent verification (da79ab62) at the 3-decimal level; A path reuse, not a new rebuild"
+G7_macro,A_2055_reuse_prior_Claude_SQ,PASS,3,1.240e-06,"matches 2026-11-23 independent verification (da79ab62) at the 3-decimal level; A path reuse, not a new rebuild"
+G7_macro,A_2055_reuse_prior_Claude_N3,PASS,3,1.240e-06,"matches 2026-11-23 independent verification (da79ab62) at the 3-decimal level; A path reuse, not a new rebuild"
+G7_macro,initial_F_A,PASS,4,0.000e+00,
+G7_macro,initial_F_C,PASS,4,0.000e+00,
+G7_macro,initial_F_D,PASS,4,0.000e+00,
+G7_macro,initial_SQ_A,PASS,4,0.000e+00,
+G7_macro,initial_SQ_C,PASS,4,0.000e+00,
+G7_macro,initial_SQ_D,PASS,4,0.000e+00,
+G7_macro,initial_N3_A,PASS,4,0.000e+00,
+G7_macro,initial_N3_C,PASS,4,0.000e+00,
+G7_macro,initial_N3_D,PASS,4,0.000e+00,
+G7_macro,initial_F_HH_C,PASS,4,0.000e+00,
+G7_macro,initial_F_HH_D,PASS,4,0.000e+00,
+G7_macro,C_common_price_deflator_equal,PASS,90,3.575e-16,no unmet demand -> common deflator
+G7_macro,unmet_demand_all_zero_CD,INFO,0,0.000e+00,max unmet in C/D macro rows = 0.000e+00; price-pressure branch is dormant in the main C/D paths (same limitation as 11/23)
+G8_accounts,SQ_primary_revenue_itemized_CENTRAL,PASS,90,1.991e-11,
+G8_accounts,SQ_primary_expenditure_itemized_CENTRAL,PASS,90,1.625e-11,
+G8_accounts,SQ_pb,PASS,360,7.631e-10,
+G8_accounts,SQ_net_interest,PASS,270,2.256e-10,
+G8_accounts,SQ_balance,PASS,360,1.000e-09,
+G8_accounts,SQ_revenue,PASS,270,9.582e-12,
+G8_accounts,SQ_expenditure,PASS,270,8.992e-12,
+G8_accounts,SQ_accrual_financing_need,PASS,360,0.000e+00,
+G8_accounts,SQ_conditional_balance,PASS,360,1.000e-09,
+G8_accounts,SQ_conditional_accrual_need,PASS,360,0.000e+00,
+G8_accounts,SQ_cond_net_debt,PASS,360,2.212e-16,
+G8_accounts,SQ_cond_uncovered_scope,PASS,270,1.554e-15,
+G8_accounts,SQ_cond_gross_issue_central,PASS,90,5.741e-12,
+G8_accounts,SQ_primary_revenue_itemized_LOCAL,PASS,90,1.677e-11,
+G8_accounts,SQ_primary_expenditure_itemized_LOCAL,PASS,90,1.814e-11,
+G8_accounts,SQ_SS_unlisted_item_equal_both_sides,PASS,90,3.000e-09,max unlisted amount 0.0131 trn; PB-neutral
+G8_accounts,SQ_opening_equals_prior_closing,PASS,696,0.000e+00,
+G8_accounts,SQ_debt_rollforward,PASS,348,8.449e-13,closing = opening + net issuance + SFA
+G8_accounts,SQ_asset_rollforward,PASS,348,0.000e+00,asset acquisition/disposal/SFA zero by rule
+G8_accounts,SQ_asset_sfa_acq_disp_zero,PASS,360,0.000e+00,
+G8_accounts,SQ_central_issuance_le_cap_29.584,PASS,90,0.000e+00,
+G8_accounts,SQ_local_fund_zero_net_credit,PASS,180,0.000e+00,local/fund net new credit zero by rule
+G8_accounts,SQ_central_refunding_proportional,PASS,90,3.055e-12,135.7586 x opening central debt / 1142.4742
+G8_consolidation,SQ_GG_primary_revenue,PASS,90,7.394e-12,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_primary_expenditure,PASS,90,4.029e-12,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_transfers_eliminated_vs_Consolidation_csv,PASS,90,1.048e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_transfer_legs_match,PASS,90,1.787e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_pb,PASS,90,7.024e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_balance,PASS,90,5.497e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_net_interest,PASS,90,5.429e-10,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_conditional_net_issuance,PASS,90,0.000e+00,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_conditional_uncovered_accrual_need,PASS,90,7.643e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_income_tax,PASS,90,2.699e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_corporate_tax,PASS,90,2.364e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_consumption_tax,PASS,90,2.829e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_other_tax,PASS,90,2.915e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_social_contributions,PASS,90,1.101e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_other_revenue,PASS,90,6.633e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_medical,PASS,90,0.000e+00,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_care,PASS,90,0.000e+00,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_conditional_debt_less_internal,PASS,90,2.219e-16,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,SQ_GG_conditional_assets_less_internal,PASS,90,1.507e-16,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_accounts,F_primary_revenue_itemized_CENTRAL,PASS,90,1.963e-11,
+G8_accounts,F_primary_expenditure_itemized_CENTRAL,PASS,90,1.351e-11,
+G8_accounts,F_pb,PASS,360,7.576e-10,
+G8_accounts,F_net_interest,PASS,270,2.256e-10,
+G8_accounts,F_balance,PASS,360,1.000e-09,
+G8_accounts,F_revenue,PASS,270,1.008e-11,
+G8_accounts,F_expenditure,PASS,270,9.368e-12,
+G8_accounts,F_accrual_financing_need,PASS,360,0.000e+00,
+G8_accounts,F_conditional_balance,PASS,360,1.000e-09,
+G8_accounts,F_conditional_accrual_need,PASS,360,0.000e+00,
+G8_accounts,F_cond_net_debt,PASS,360,2.205e-16,
+G8_accounts,F_cond_uncovered_scope,PASS,270,1.025e-15,
+G8_accounts,F_cond_gross_issue_central,PASS,90,1.746e-16,
+G8_accounts,F_primary_revenue_itemized_LOCAL,PASS,90,1.836e-11,
+G8_accounts,F_primary_expenditure_itemized_LOCAL,PASS,90,9.452e-12,
+G8_accounts,F_SS_unlisted_item_equal_both_sides,PASS,90,2.000e-09,max unlisted amount 0.0000 trn; PB-neutral
+G8_accounts,F_opening_equals_prior_closing,PASS,696,0.000e+00,
+G8_accounts,F_debt_rollforward,PASS,348,2.185e-16,closing = opening + net issuance + SFA
+G8_accounts,F_asset_rollforward,PASS,348,0.000e+00,asset acquisition/disposal/SFA zero by rule
+G8_accounts,F_asset_sfa_acq_disp_zero,PASS,360,0.000e+00,
+G8_accounts,F_central_issuance_le_cap_29.584,PASS,90,0.000e+00,
+G8_accounts,F_local_fund_zero_net_credit,PASS,180,0.000e+00,local/fund net new credit zero by rule
+G8_accounts,F_central_refunding_proportional,PASS,90,2.775e-12,135.7586 x opening central debt / 1142.4742
+G8_consolidation,F_GG_primary_revenue,PASS,90,6.461e-12,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_primary_expenditure,PASS,90,6.881e-12,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_transfers_eliminated_vs_Consolidation_csv,PASS,90,1.007e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_transfer_legs_match,PASS,90,2.014e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_pb,PASS,90,5.071e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_balance,PASS,90,3.706e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_net_interest,PASS,90,9.096e-10,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_conditional_net_issuance,PASS,90,0.000e+00,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_conditional_uncovered_accrual_need,PASS,90,1.743e-10,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_income_tax,PASS,90,2.467e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_corporate_tax,PASS,90,2.551e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_consumption_tax,PASS,90,4.203e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_other_tax,PASS,90,2.915e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_social_contributions,PASS,90,1.101e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_other_revenue,PASS,90,6.630e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_medical,PASS,90,0.000e+00,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_care,PASS,90,0.000e+00,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_conditional_debt_less_internal,PASS,90,2.216e-16,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,F_GG_conditional_assets_less_internal,PASS,90,1.507e-16,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_accounts,N3_primary_revenue_itemized_CENTRAL,PASS,90,1.991e-11,
+G8_accounts,N3_primary_expenditure_itemized_CENTRAL,PASS,90,8.630e-12,
+G8_accounts,N3_pb,PASS,360,1.000e-09,
+G8_accounts,N3_net_interest,PASS,270,2.256e-10,
+G8_accounts,N3_balance,PASS,360,1.000e-09,
+G8_accounts,N3_revenue,PASS,270,9.582e-12,
+G8_accounts,N3_expenditure,PASS,270,8.992e-12,
+G8_accounts,N3_accrual_financing_need,PASS,360,0.000e+00,
+G8_accounts,N3_conditional_balance,PASS,360,1.000e-09,
+G8_accounts,N3_conditional_accrual_need,PASS,360,0.000e+00,
+G8_accounts,N3_cond_net_debt,PASS,360,2.162e-16,
+G8_accounts,N3_cond_uncovered_scope,PASS,270,1.332e-15,
+G8_accounts,N3_cond_gross_issue_central,PASS,90,1.673e-16,
+G8_accounts,N3_primary_revenue_itemized_LOCAL,PASS,90,1.454e-11,
+G8_accounts,N3_primary_expenditure_itemized_LOCAL,PASS,90,1.479e-11,
+G8_accounts,N3_SS_unlisted_item_equal_both_sides,PASS,90,3.000e-09,max unlisted amount 0.0000 trn; PB-neutral
+G8_accounts,N3_opening_equals_prior_closing,PASS,696,0.000e+00,
+G8_accounts,N3_debt_rollforward,PASS,348,8.449e-13,closing = opening + net issuance + SFA
+G8_accounts,N3_asset_rollforward,PASS,348,0.000e+00,asset acquisition/disposal/SFA zero by rule
+G8_accounts,N3_asset_sfa_acq_disp_zero,PASS,360,0.000e+00,
+G8_accounts,N3_central_issuance_le_cap_29.584,PASS,90,0.000e+00,
+G8_accounts,N3_local_fund_zero_net_credit,PASS,180,0.000e+00,local/fund net new credit zero by rule
+G8_accounts,N3_central_refunding_proportional,PASS,90,2.833e-12,135.7586 x opening central debt / 1142.4742
+G8_consolidation,N3_GG_primary_revenue,PASS,90,6.268e-12,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_primary_expenditure,PASS,90,6.361e-12,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_transfers_eliminated_vs_Consolidation_csv,PASS,90,1.048e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_transfer_legs_match,PASS,90,1.787e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_pb,PASS,90,6.174e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_balance,PASS,90,2.464e-10,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_net_interest,PASS,90,5.429e-10,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_conditional_net_issuance,PASS,90,0.000e+00,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_conditional_uncovered_accrual_need,PASS,90,0.000e+00,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_income_tax,PASS,90,2.699e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_corporate_tax,PASS,90,2.809e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_consumption_tax,PASS,90,2.829e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_other_tax,PASS,90,2.915e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_social_contributions,PASS,90,1.101e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_other_revenue,PASS,90,6.630e-11,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_medical,PASS,90,0.000e+00,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_care,PASS,90,0.000e+00,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_conditional_debt_less_internal,PASS,90,1.686e-16,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G8_consolidation,N3_GG_conditional_assets_less_internal,PASS,90,1.507e-16,"GG = sum of sub-sectors, transfers/internal stocks eliminated (Consolidation.csv)"
+G9_bridge,F_economic=path-SQ,PASS,7200,2.638e-13,
+G9_bridge,F_direct_on_SQ=SQfix-SQ,PASS,7200,1.265e-13,
+G9_bridge,F_direct_on_policy=policy-path,PASS,7200,1.065e-13,
+G9_bridge,F_interaction,PASS,7200,5.536e-13,
+G9_bridge,F_total=policy-SQ,PASS,7200,7.126e-14,
+G9_bridge,F_sum_of_three=total,PASS,7200,2.649e-16,
+G9_bridge,F_rows_with_NA_inputs_skipped,INFO,1800,0.000e+00,1800 bridge rows have an N/A input and are not decomposable
+G9_bridge,F_total_equals_annual_policy_minus_SQ,PASS,4320,7.126e-14,bridge total vs separately joined Annual rows
+G9_bridge,F_decomposition_key_set,PASS,9000,0.000e+00,
+G9_bridge,F_decomposition_economic_join,PASS,9000,0.000e+00,
+G9_bridge,F_decomposition_direct_on_SQ_join,PASS,9000,0.000e+00,
+G9_bridge,F_decomposition_interaction_join,PASS,9000,0.000e+00,
+G9_bridge,F_decomposition_total_vs_SQ_join,PASS,9000,0.000e+00,
+G9_bridge,F_cumulative_economic,PASS,168,0.000e+00,
+G9_bridge,F_cumulative_direct_on_SQ,PASS,168,0.000e+00,
+G9_bridge,F_cumulative_interaction,PASS,168,0.000e+00,
+G9_bridge,F_cumulative_total_vs_SQ,PASS,168,0.000e+00,
+G9_bridge,N3_economic=path-SQ,PASS,8640,4.480e-14,
+G9_bridge,N3_direct_on_SQ=SQfix-SQ,PASS,8640,2.559e-14,
+G9_bridge,N3_direct_on_policy=policy-path,PASS,8640,4.635e-14,
+G9_bridge,N3_interaction,PASS,8640,2.274e-13,
+G9_bridge,N3_total=policy-SQ,PASS,8640,3.364e-14,
+G9_bridge,N3_sum_of_three=total,PASS,8640,5.551e-16,
+G9_bridge,N3_total_vs_F,PASS,8640,7.126e-14,
+G9_bridge,N3_total_equals_annual_policy_minus_SQ,PASS,4320,3.364e-14,bridge total vs separately joined Annual rows
+G9_bridge,N3_decomposition_key_set,PASS,8640,0.000e+00,
+G9_bridge,N3_decomposition_economic_join,PASS,8640,0.000e+00,
+G9_bridge,N3_decomposition_direct_on_SQ_join,PASS,8640,0.000e+00,
+G9_bridge,N3_decomposition_interaction_join,PASS,8640,0.000e+00,
+G9_bridge,N3_decomposition_total_vs_SQ_join,PASS,8640,0.000e+00,
+G9_bridge,N3_cumulative_economic,PASS,156,0.000e+00,
+G9_bridge,N3_cumulative_direct_on_SQ,PASS,156,0.000e+00,
+G9_bridge,N3_cumulative_interaction,PASS,156,0.000e+00,
+G9_bridge,N3_cumulative_total_vs_SQ,PASS,156,0.000e+00,
+G9_bridge,headline_2055_C_PB_decomposition,PASS,8,1.337e-04,report values at 3 decimals; expected values used for comparison only
+G10_flows,F_mapping_case_values,INFO,0,0.000e+00,"[('F', 3330), ('F_HH', 2820)]"
+G10_flows,F_booked_delta_eq_supplied,PASS,2040,0.000e+00,
+G10_flows,F_replace_booked,PASS,150,1.000e-09,9-decimal rounding of published values
+G10_flows,F_result_eq_baseline_plus_booked,PASS,2190,4.991e-10,ledger arithmetic: result = baseline + booked delta
+G10_flows,F_sum_flow_PB_vs_bridge_direct_on_SQ_GG,PASS,90,3.510e-05,"sum of booked flows (revenue +, expenditure -) vs bridge direct effect; max abs diff 0.0011 trn"
+G10_flows,N3_booked_delta_eq_weight_x_raw,PASS,2460,2.551e-09,booked = allocation weight x raw policy value (inputs published to 9 decimals; tolerance 1e-7)
+G10_flows,N3_replace_booked,PASS,150,1.517e-08,medical replacement: booked = baseline x (ratio - 1) (ratio published to 9 decimals; tolerance 1e-7)
+G10_flows,N3_share_weights_sum_one,PASS,750,0.000e+00,fixed 2026 GFS shares across central/local
+G10_flows,N3_raw_value_single_per_flow,PASS,750,0.000e+00,
+G10_flows,N3_result_eq_baseline_plus_booked,PASS,2610,1.268e-10,ledger arithmetic: result = baseline + booked delta
+G10_flows,N3_sum_flow_PB_vs_bridge_direct_on_SQ_GG,PASS,90,5.264e-11,"sum of booked flows (revenue +, expenditure -) vs bridge direct effect; max abs diff 0.0000 trn"
+G10_flows,N3_2055C_headline_items,PASS,7,6.147e-05,income-tax-type 108.870 = labour/business 102.842 + financial 4.836 + dividend 1.192 (booked central + local)
+G10_flows,Policy_Flows_output_vs_mapping,PASS,2070,0.000e+00,"all 2,070 output flow rows re-derived with PB sign convention; absent flows = 0"
+G12_SQ_rules,initial_eq_base_x_factor,PASS,62,4.868e-10,
+G12_SQ_rules,initial2026_same_all_CENTRAL_income_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_corporate_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_consumption_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_other_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_social_contributions,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_other_revenue,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_pension,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_medical,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_care,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_other_benefits,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_primary_revenue,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_primary_expenditure,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_revenue,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_expenditure,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_pb,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_balance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_net_interest,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_interest_paid,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_interest_received,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_accrual_financing_need,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_conditional_net_interest,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_conditional_balance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_conditional_net_issuance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_conditional_net_debt,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_conditional_debt,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_conditional_assets,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_CENTRAL_conditional_uncovered_accrual_need,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_income_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_corporate_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_consumption_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_other_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_social_contributions,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_other_revenue,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_pension,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_medical,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_care,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_other_benefits,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_primary_revenue,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_primary_expenditure,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_revenue,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_expenditure,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_pb,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_balance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_net_interest,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_interest_paid,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_interest_received,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_accrual_financing_need,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_conditional_net_interest,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_conditional_balance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_conditional_net_issuance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_conditional_net_debt,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_conditional_debt,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_conditional_assets,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_LOCAL_conditional_uncovered_accrual_need,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_income_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_corporate_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_consumption_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_other_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_social_contributions,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_pension,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_medical,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_care,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_other_benefits,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_primary_revenue,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_primary_expenditure,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_revenue,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_expenditure,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_pb,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_balance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_net_interest,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_interest_paid,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_interest_received,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_accrual_financing_need,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_conditional_net_interest,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_conditional_balance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_conditional_net_issuance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_conditional_net_debt,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_conditional_debt,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_conditional_assets,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_SOCIAL_SECURITY_conditional_uncovered_accrual_need,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_income_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_corporate_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_consumption_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_other_tax,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_social_contributions,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_pension,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_medical,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_care,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_other_benefits,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_primary_revenue,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_primary_expenditure,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_pb,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_balance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_net_interest,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_accrual_financing_need,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_conditional_net_interest,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_conditional_balance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_conditional_net_issuance,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_conditional_net_debt,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_conditional_debt,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_conditional_assets,PASS,8,0.000e+00,
+G12_SQ_rules,initial2026_same_all_GENERAL_GOVERNMENT_conditional_uncovered_accrual_need,PASS,8,0.000e+00,
+G12_SQ_rules,F_N3_SS_revenue_fully_itemised,PASS,180,1.000e-09,F/N3 social-security revenue is fully itemised (unlisted amount 0) whereas SQ leaves a PB-neutral unitemised amount of 0.0070-0.0131 trn (2026-2055); F/N3 carry it inside other_revenue -> other_revenue_delta_vs_SQ is not policy-pure
+G12_SQ_rules,GG2026_report_values,PASS,4,3.299e-05,"report: PB -11.709, balance -12.127, cond. debt 1257.645, assets 754.395"
+G12_SQ_rules,GFS_FY2024_GG_PB_from_base,PASS,1,1.221e-05,GG primary revenue 227.0762 - primary expenditure 235.2685; report quotes GFS FY2024 PB -8.1922 (transfers net after eliminating aggregate rounding gap)
+G12_SQ_rules,SQ_C_CENTRAL_income_tax,PASS,29,3.201e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_corporate_tax,PASS,29,1.713e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_consumption_tax,PASS,29,1.684e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_other_tax,PASS,29,3.459e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_social_contributions,PASS,29,7.008e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_other_benefits,PASS,29,3.886e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_payroll,PASS,29,1.273e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_supplies,PASS,29,4.850e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_depreciation,PASS,29,5.671e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_net_fixed_capital,PASS,29,4.532e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_other_nonfinancial,PASS,29,4.530e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_CENTRAL_other_expense,PASS,29,3.484e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_income_tax,PASS,29,4.431e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_corporate_tax,PASS,29,5.274e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_consumption_tax,PASS,29,5.195e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_other_tax,PASS,29,2.205e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_social_contributions,PASS,29,3.694e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_other_benefits,PASS,29,2.316e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_payroll,PASS,29,1.821e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_supplies,PASS,29,2.679e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_depreciation,PASS,29,2.502e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_net_fixed_capital,PASS,29,2.761e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_other_nonfinancial,PASS,29,4.639e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_LOCAL_other_expense,PASS,29,2.841e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_SOCIAL_SECURITY_social_contributions,PASS,29,9.748e-12,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_SOCIAL_SECURITY_other_benefits,PASS,29,4.248e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_SOCIAL_SECURITY_payroll,PASS,29,9.659e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_SOCIAL_SECURITY_supplies,PASS,29,2.439e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_SOCIAL_SECURITY_depreciation,PASS,29,4.915e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_SOCIAL_SECURITY_net_fixed_capital,PASS,29,4.850e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_SOCIAL_SECURITY_other_nonfinancial,PASS,29,4.880e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_C_SOCIAL_SECURITY_other_expense,PASS,29,4.893e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_income_tax,PASS,29,3.011e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_corporate_tax,PASS,29,1.618e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_consumption_tax,PASS,29,1.684e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_other_tax,PASS,29,3.459e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_social_contributions,PASS,29,7.008e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_other_benefits,PASS,29,3.886e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_payroll,PASS,29,1.273e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_supplies,PASS,29,4.850e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_depreciation,PASS,29,5.671e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_net_fixed_capital,PASS,29,4.532e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_other_nonfinancial,PASS,29,4.530e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_CENTRAL_other_expense,PASS,29,3.484e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_income_tax,PASS,29,4.086e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_corporate_tax,PASS,29,6.090e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_consumption_tax,PASS,29,5.195e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_other_tax,PASS,29,2.205e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_social_contributions,PASS,29,3.694e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_other_benefits,PASS,29,2.316e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_payroll,PASS,29,2.464e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_supplies,PASS,29,2.679e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_depreciation,PASS,29,2.502e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_net_fixed_capital,PASS,29,2.761e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_other_nonfinancial,PASS,29,4.639e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_LOCAL_other_expense,PASS,29,2.841e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_SOCIAL_SECURITY_social_contributions,PASS,29,9.748e-12,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_SOCIAL_SECURITY_other_benefits,PASS,29,4.248e-11,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_SOCIAL_SECURITY_payroll,PASS,29,9.659e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_SOCIAL_SECURITY_supplies,PASS,29,2.439e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_SOCIAL_SECURITY_depreciation,PASS,29,4.915e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_SOCIAL_SECURITY_net_fixed_capital,PASS,29,4.850e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_SOCIAL_SECURITY_other_nonfinancial,PASS,29,4.880e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,SQ_D_SOCIAL_SECURITY_other_expense,PASS,29,4.893e-10,independent rebuild from 2026 initial value x macro index (rule in Projection_Rules.csv)
+G12_SQ_rules,not_rebuilt_age_structure_items,INFO,0,0.000e+00,"pension (65+ count x price), care (75+ count x price), medical (common medical amount ratio), transfers/interest rules and condition-A taxes depend on age counts or fixed-runtime internals not present in the fixed exports; checked only through accounting identities (G8) and join (G2)"
+G12_SQ_rules,SQ_conditional_interest_eq_rate_x_opening,PASS,540,6.491e-08,interest = published rate x opening balance (rates published to 8 decimals)
+G12_SQ_rules,F_conditional_interest_eq_rate_x_opening,PASS,540,6.551e-08,interest = published rate x opening balance (rates published to 8 decimals)
+G12_SQ_rules,N3_conditional_interest_eq_rate_x_opening,PASS,540,6.495e-08,interest = published rate x opening balance (rates published to 8 decimals)
+G13_robustness,comparable_years,PASS,252,0.000e+00,
+G13_robustness,terminal_gaps,PASS,432,0.000e+00,
+G13_robustness,cumulative_gaps,PASS,432,0.000e+00,"cumulative gap summed for flow metrics (GDP, PB, balance, net interest); delivered N/A for stock/need metrics (conditional debt, assets, uncovered) by design"
+G13_robustness,assets_zero_comparable_years_main_gap_0.0,INFO,36,0.000e+00,36 rows with comparable_years=0 (F/N3 sensitivity assets N/A) still print terminal_main_gap=0.0 rather than N/A; presentation inconsistency only
+G13_robustness,changed_including_ties,PASS,216,0.000e+00,
+G13_robustness,strict_reversal_years,PASS,216,0.000e+00,strict sign reversal of (left-right) between main and sensitivity (own list of years vs delivered list)
+G13_robustness,no_PB_balance_strict_reversal,PASS,252,0.000e+00,report claim: no strict PB/balance ordering reversal under any common sensitivity
+G14_R100I,I_peak_2044_148.889,PASS,2,5.072e-07,
+G14_R100I,I_zero_after_2045,PASS,10,0.000e+00,virtual investment ends after 2045 (2045 is last spending year or zero)
+G14_R100I,R100_I_2055_GDP_and_gaps,PASS,3,1.126e-05,
+G14_R100I,shortfall_reduction_pct_2055,PASS,1,3.972e-05,
+G14_R100I,cumulative_gap_vs_SQ,PASS,2,9.943e-07,cumulative real-GDP gap vs SQ: R100_I +202.655 vs main N3 -1103.033
+G14_R100I,PB_changes_vs_main,PASS,2,8.255e-05,"R100_I PB minus main N3 PB: 2044 -136.159, 2055 +2.886"
+G14_R100I,conditional_debt_2055_vs_main,PASS,1,6.525e-07,
+G14_R100I,authority_lower_bound_zero,PASS,1,0.000e+00,
+G14_R100I,F_HH_vs_F_main_2055C,PASS,4,3.360e-04,"report: F_HH vs F main 2055 C: GDP -0.204, PB +0.271, debt -0.004, uncovered -0.181"
+G15_report,anchor_2055C_SQ,PASS,3,7.392e-06,
+G15_report,anchor_2055C_F,PASS,3,6.494e-06,
+G15_report,anchor_2055C_N3,PASS,3,1.552e-06,
+G15_report,uncovered_2055C,PASS,3,7.198e-05,
+G15_report,cumulative_C_GDPgap_PB_balance,PASS,9,1.293e-06,
+G15_report,F_required_PB_improvement,PASS,3,1.230e-05,
+G15_report,N3_remove_income_tax_sensitivity,PASS,2,6.067e-06,accounting-only: N3 PB 146.287 less the income-tax-type direct delta 108.870 (fixed behaviour); not an economic re-simulation
+G15_report,F_direct_items_2055C,PASS,5,4.591e-04,
+G16_negative,identity_passes_unmutated,PASS,90,0.000e+00,
+G16_negative,perturbation_1e-4_detected,PASS,90,0.000e+00,
+G16_negative,single_cell_perturbation_detected,PASS,90,0.000e+00,
+G16_negative,None_vs_value_detected,PASS,3,0.000e+00,
+G16_negative,Annual_Comparison_no_duplicate_keys,PASS,1080,0.000e+00,
+G16_negative,duplicate_key_would_be_detected,PASS,1,0.000e+00,
+G17_N3_plausibility,C_2030_income_tax_delta,INFO,0,0.000e+00,"delta 25.743 trn = 64.1% of SQ income tax (40.132), 3.77% of nominal GDP; VAT delta 0.789 trn = 2.1% of SQ VAT (38.023), 0.12% of nominal GDP"
+G17_N3_plausibility,C_2035_income_tax_delta,INFO,0,0.000e+00,"delta 82.086 trn = 178.1% of SQ income tax (46.102), 10.47% of nominal GDP; VAT delta 21.333 trn = 48.8% of SQ VAT (43.679), 2.72% of nominal GDP"
+G17_N3_plausibility,C_2040_income_tax_delta,INFO,0,0.000e+00,"delta 88.444 trn = 167.8% of SQ income tax (52.694), 9.87% of nominal GDP; VAT delta 46.735 trn = 93.6% of SQ VAT (49.924), 5.21% of nominal GDP"
+G17_N3_plausibility,C_2055_income_tax_delta,INFO,0,0.000e+00,"delta 108.870 trn = 142.9% of SQ income tax (76.199), 8.40% of nominal GDP; VAT delta 67.554 trn = 93.6% of SQ VAT (72.194), 5.21% of nominal GDP"
+G17_N3_plausibility,headline_2055_C_income_tax_108.870_and_VAT_67.554,PASS,2,0.000e+00,"arithmetic reproduction only; income-tax delta is 143% of the SQ income-tax base and VAT delta 94% of the SQ VAT base in 2055 C: scale is an estimation-validity concern, not an arithmetic one"
+G17_N3_plausibility,work_own_calibration_register,INFO,7,0.000e+00,"N3_Tax_Calibration.csv lists 7 items; national labour/business base, financial base, prior national tax allocation, deductions and consumption transmission are recorded as unresolved or proxy; no verified national tax-base calibration exists in the fixed outputs"
+G18_diagnostics,pb_improvement_to_SQ,PASS,720,0.000e+00,"= max(0, SQ pb - policy pb): shortfall vs SQ, clipped at 0"
+G18_diagnostics,pb_improvement_to_zero,PASS,720,0.000e+00,"= max(0, -pb): deficit to reach zero, clipped at 0"
+G18_diagnostics,uncovered_join,PASS,720,0.000e+00,
+G19_custody,target_manifest_bytes_sha256,PASS,27,0.000e+00,27/27 Manifest.json entries match fixed-commit bytes (self-hash entries may be excluded by the Work)
+G19_custody,upstream_dependencies_bytes_sha256,PASS,31,0.000e+00,31/31 upstream dependency files match recorded size/SHA-256
+G19_custody,Run.py_rerun_byte_identical,PASS,23,0.000e+00,"23/23 regenerated output files byte-identical to fixed commit (reproducibility, NOT independence)"

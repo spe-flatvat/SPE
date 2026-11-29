@@ -1,0 +1,24 @@
+id,group,item,count,result,note
+A01,data,"埋込1,080行のキー集合が235d6e78 Annual_Comparisonと一致（重複0）",1080,PASS,
+A02,data,"30列×1,080行=28,080値の全値照合（相対許容1e-6）",28080,PASS,不一致0 最大絶対差5.6e-10
+A03,data,N/AとnullのN/A対応（ゼロ補完なし）,28080,PASS,不一致0
+B01,render,"実スクリプトをNodeで実行し条件3×主体4=12状態を描画",12,PASS,例外なし
+C01,render,"年次詳細表 12状態×25指標×5列（F SQ N3 F−SQ N3−SQ）",1500,PASS,不一致0
+C02,render,"累積表 12状態×4指標×3政策（Cumulative_Comparison CENTRAL_ESTIMATE）",144,PASS,許容6e-4
+T01,text,"感度表4種×3政策（Sensitivity_Comparison C/P2 2055 GG PB）",12,PASS,
+T02,text,"F本文値 −37.069/−42.439/+5.371/−0.001/VAT−31.672/C現金−6.554",6,PASS,Fiscal_Decomposition Policy_Flows
+T03,text,"N3本文値 所得課税+108.870 VAT+67.554 全額除外PB+37.417",3,PASS,統合報告書Report.mdと一致
+T04,text,"GDP参照差89.3 未説明差20.7",2,PASS,
+T05,text,"独立検算記述 732項目 532586要素 FAIL0 再実行23/23 PASS_WITH_LIMITATIONS",5,PASS,私の検算結果と一致
+T06,text,"リスクイベント 2027紛争 2031地震 2029起点3年毎 2028起点隔年 油OFF 回復5年/1年/2年",5,PASS,macro原本586cceb2 Report.mdとRecovery_Events.csv
+T07,text,"F消費税率 2026=10/8 2027-29=10/0 2030-34=8/8 2035-=5/5",4,PASS,F原本1239343b Run.py L127
+T08,text,"N3説明文 累積GDP+202.655 2055差−25.888 債務増421.238",3,FINDING,V1 R100_I感度の値。主系列は−1103.033 −44.744 −476.689
+T09,text,"独立検算の指摘範囲 D1〜D4未補正と記載",1,INFO,V2 私の指摘はD1〜D6
+R01,browser,"Chrome デスクトップ1280 エラー0 外部通信0 横溢れなし",1,PASS,
+R02,browser,"Chrome モバイル390 エラー0 外部通信0 横溢れなし",1,PASS,
+R03,browser,"条件・主体切替 前年 スライダー グラフクリック 2055で翌年無効",5,PASS,
+R04,browser,"グラフ25枚の描画",1,PASS,
+S01,custody,"取得HTMLのSHA-256とgit blobを記録",1,PASS,bbbfb572754cc189d986d914f26cb480e6e213878d01c4dac876855d161d01eb / 9ae01791e7b27bc13e82d74117fc437eef3c5a33
+L01,limit,"4原本結合の処理コード（Build）は未検査",1,NOT_VERIFIED,結果は検算済み統合表と一致
+L02,limit,"Android実機・Safari・印刷表示",1,NOT_VERIFIED,
+L03,limit,"推計妥当性（全国税収・課税基盤）",1,NOT_VERIFIED,N3所得課税差はSQ所得税の143%

@@ -1,0 +1,144 @@
+{
+  "years": [
+    2026,
+    2055
+  ],
+  "key_years": [
+    2026,
+    2030,
+    2035,
+    2040,
+    2043,
+    2045,
+    2055
+  ],
+  "baseline": "SQ",
+  "conditions": {
+    "A": "A",
+    "C": "C/P2",
+    "D": "D/P2"
+  },
+  "scopes": [
+    "CENTRAL",
+    "LOCAL",
+    "SOCIAL_SECURITY",
+    "GENERAL_GOVERNMENT"
+  ],
+  "macro_initial": {
+    "real_gdp_trn": 580,
+    "nominal_gdp_trn": 600,
+    "population": 122618024
+  },
+  "units": {
+    "fiscal": "JPY trillion, current model prices",
+    "real_gdp_trn": "JPY trillion, 2026 model prices",
+    "deflator_index": "2026=100",
+    "population": "persons",
+    "effective_labor": "model units"
+  },
+  "common_variants": {
+    "TAX_ELASTIC_1P5": "Macro-path tax elasticity 1.5",
+    "BENEFITS_WAGE_INDEX": "Base benefit unit wage index instead of price index",
+    "RATE_FY2023": "FY2023 effective rates instead of FY2024",
+    "FUNDING_NO_NEW_CREDIT": "Zero conditional net new credit"
+  },
+  "policies": {
+    "SQ": {
+      "ref": "f6861604ce1107a42247b6407b877f704798c744",
+      "folder": "chatgpt-sq-fiscal-completion-20261126",
+      "unchanged_sensitivity_fields": [
+        "conditional_assets"
+      ]
+    },
+    "F": {
+      "ref": "1239343bd128b60ecdb3ed646df88c48b739363f",
+      "folder": "chatgpt-f-common-fiscal-20261129",
+      "specific": "F_HH_FIXED",
+      "macro_case": "F_HH",
+      "bridge": [
+        "economic_path",
+        "direct_at_SQ_path",
+        "interaction",
+        "total_delta"
+      ]
+    },
+    "N3": {
+      "ref": "0e815dbe6d3731124f07249b6a02ae9a76b9ca8c",
+      "folder": "chatgpt-n3-common-fiscal-20261129",
+      "specific": "R100_I_FIXED",
+      "macro_case": "R100_I",
+      "bridge": [
+        "economic",
+        "direct_on_SQ",
+        "interaction",
+        "total_vs_SQ"
+      ],
+      "specific_macro_source": "redemption"
+    }
+  },
+  "fiscal_files": {
+    "annual": "Annual.csv",
+    "sensitivity": "Sensitivity.csv",
+    "residual": "Fiscal_Residual.csv",
+    "original": "Original_Reference.csv",
+    "bridge": "Fiscal_Bridge.csv",
+    "flows": "Policy_Flow_Mapping.csv"
+  },
+  "macro": {
+    "ref": "586cceb2a86c66265237a3616b92dc78f506c786",
+    "folder": "chatgpt-common-risk-dynamic-20261125",
+    "file": "Annual.csv"
+  },
+  "redemption": {
+    "ref": "08d9bddce5bf310e7caf107f70ddf363c341dfa7",
+    "folder": "chatgpt-n3-redemption-allocation-20261125",
+    "file": "Annual.csv"
+  },
+  "household": {
+    "ref": "89e5ee2eead0f1b846d33ed0c315168fc461ceb9",
+    "folder": "chatgpt-f-middle-class-integrated-20261123",
+    "file": "stage4-integrated/Comparison.csv"
+  },
+  "indicators": {
+    "ref": "8a8edb403b960cceb535f9b70461646e9374c229",
+    "folder": "chatgpt-f-sq-n3-common-indicators-20261123",
+    "file": "Comparison_Contract.csv"
+  },
+  "n3_tax": {
+    "ref": "2f36fd5e957e62563a2a2809630386a022d9a8cf",
+    "folder": "chatgpt-n3-household-tax-path-review-20261123",
+    "file": "N3_Household_Tax_Calibration_Gaps.csv"
+  },
+  "n3_pension": {
+    "ref": "b80f993232fff55800eb42d99ab85c92d1b354c9",
+    "folder": "chatgpt-n3-pension-path-review-20261123",
+    "file": "N3_Pension_Household_Government_Fund_Annual_Ledger.csv"
+  },
+  "f_inclusion": {
+    "ref": "3d3507e2df9218a6bbda587e9b8b0c0d423ae2ac",
+    "folder": "chatgpt-f-latest-integration-20261125",
+    "file": "Report.md"
+  },
+  "fiscal_runtime": {
+    "ref": "a6387536959966f1e5a027286065fcb9355439e5",
+    "folder": "chatgpt-sq-common-fiscal-20261126",
+    "file": "Run.py"
+  },
+  "anchors_2055_C": {
+    "F": [
+      686.428,
+      -58.902,
+      2110.841
+    ],
+    "SQ": [
+      672.548,
+      -21.832,
+      1825.353
+    ],
+    "N3": [
+      627.804,
+      146.287,
+      1348.664
+    ]
+  }
+}

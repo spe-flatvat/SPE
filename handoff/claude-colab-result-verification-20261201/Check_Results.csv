@@ -1,0 +1,38 @@
+id,group,item,count,result,note
+G1-01,custody,5原本の実バイトサイズが報告値と一致,5,PASS,5/5 (送信元の期待SHAは無いため独立取得ハッシュの記録のみ)
+G1-02,custody,対象ディレクトリに5原本以外のファイルなし（Notebook・ログ・生成原本の有無）,5,PASS,Notebook/実行ログ/再生成121原本は未格納
+G2-01,evidence,validation_summary.json のキー構造,3,PASS,"['source_branch', 'base_commit', 'validation']"
+G2-02,evidence,validation_summary.validation が基準 cd441e1c の Validation.json と完全一致（内容）,1,INFO,一致。したがってこのJSONは基準の検証記録と同一内容で、Colab実行に固有の情報（終了コード・時間・Python・環境）を含まない
+G2-03,evidence,11段すべて status=PASS_BYTE_MATCH（申告の確認）,11,PASS,申告の確認であり再実行ではない
+G2-04,evidence,申告ファイル数 121 / exact 121 と実配列の整合,121,PASS,
+G2-05,evidence,各ファイルで regenerated == reference（申告上のバイト一致）,121,PASS,
+G2-06,evidence,reference側のsha256・サイズを固定上流Commitの実バイトと照合,121,PASS,一致121 不一致0 取得不能0 []
+G2-07,evidence,regenerated側（Colabが生成したとされる側）の実バイト照合,0,NOT_VERIFIED,再生成121原本が未格納のため独立に確認できない。regeneratedの値はJSON申告のみ
+G2-08,evidence,終了コード0・実行時間6m2.255s・Python 3.13.18・openpyxl 3.1.5・/content・Drive未マウントの記録,6,NOT_VERIFIED,5原本に該当記録なし（検索ヒット: []）。Colab実行環境の独立再実行・実行ログは未確認
+G2-09,evidence,comparison_C_2055_full_precision を 235d6e78 Annual_Comparison と照合,9,PASS,全精度
+G2-10,evidence,base_commit=cd441e1c / source_branch=work/chatgpt-handoff、main_case_years=270,3,PASS,
+G3-01,csv,Key years: 行数252=3政策×3条件×4主体×7年、キー重複0,252,PASS,"年=['2026', '2030', '2035', '2040', '2043', '2045', '2055']"
+G3-02,csv,Key years 756セルを235d6e78 Annual_Comparison から抽出して全照合（許容1e-9相対）,756,PASS,不一致0 N/A0 []
+G3-03,csv,Key years: 空セル/N/Aなし、BOM・CRLFなし,252,PASS,
+G3-04,csv,Key years: 抽出年（2026/30/35/40/43/45/55）の選定根拠,7,INFO,選定基準の記載なし。2043は実質GDPのN3対SQ最悪年（統合検算で確認済み）と一致、他は区切り年。比較対象外
+G3-05,csv,N3条件付き債務が長期にわたり同値（C・一般政府で前年同値の年数）,12,INFO,C/GG: 前年同値25年。元の年次原票でも同値で、CSV/HTMLの転記誤りではない。PB黒字局面で新規発行0となるモデル性質。読者向けの説明は無し
+G4-01,csv,累積: 行数36=3政策×3条件×4主体、重複0,36,PASS,
+G4-02,csv,累積6指標×36行を固定年次原票から独立集計（2026–2055の30年、差分=政策−SQ、期末=2055）,216,PASS,不一致0 []
+G4-03,csv,累積CSVを235d6e78 Cumulative_Comparison(CENTRAL_ESTIMATE)とも照合,180,PASS,不一致0
+G4-04,csv,条件A一般政府の抽出CSV(3行)が全条件全主体CSVの対応行とバイト同値,21,PASS,"抽出列=['policy', 'years', 'sum_real_gdp_trn', 'sum_delta_vs_SQ_real_gdp_trn', 'sum_pb', 'sum_delta_vs_SQ_pb', 'last_conditional_debt']（条件・主体・yearsの列は無く、ファイル名で条件A/一般政府を表す）"
+G4-05,csv,累積のフロー/ストック区別: 債務は累積せず期末値、資産・未充足・名目GDP累積は含まない,1,PASS,sum_real_gdp_trn は 兆円年(実質)、sum_pb は名目PBの単純合計、last_conditional_debt は期末残高(2055)。累積しない。
+G5-01,html,埋込CUM_DATA=36行、KY_DATA=252行,288,PASS,
+G5-02,html,CUM_DATAをCSVと照合（HTMLは小数2桁丸め）,180,PASS,不一致0
+G5-03,html,KY_DATAをCSVと照合（小数2桁丸め）,756,PASS,不一致0
+G5-04,html,「非採用推計」「全国推計妥当性は未検証」等の表示境界の有無,9,FINDING,ページ本文に出現した語=[]。DRAFT/非採用/未検証の注記は無し（V3候補）
+G5-05,html,外部依存なし（src/link/fetch/import）,1,PASS,meta欄にも External assets: None と記載
+G5-06,html,見出し「30年累計比較（兆円）」の単位ラベル,1,INFO,実質GDP合計は「兆円年」、PB合計は名目の単純合計。見出しは兆円のみで、実質/名目・現在価値でない旨がない。条件付き債務は「Final Cond. Debt」でラベルが英語のみ
+G5-07,html,ヘッダの Base commit: cd441e1 / Branch: work/colab-handoff / Variant: CENTRAL_ESTIMATE,1,PASS,
+G6-01,impact,D1(未分類収入)・D2(資産N/A)・D4(診断0クリップ),3,INFO,今回の3指標(実質GDP・PB・条件付き債務)には影響しない（税目・資産・診断列を含まない）
+G6-02,impact,D3(branch混在),1,INFO,今回は年次原票（主系列）だけを使い、N3 Policy_Flow_Mappingを使わないため影響なし。R100_Iの値はCSV/HTMLに含まれない
+G6-03,impact,D5(累積差はフロー指標のみ),1,PASS,累積は実質GDP・PBのフロー合計と期末債務のみ。ストック累積はしていない
+G6-04,impact,D6(年齢構造項目・条件AのSQ税は再構成不可),1,INFO,対象指標は検算済みAnnual_Comparisonから直接照合できた。年齢構造・A税目は今回の対象外
+G6-05,impact,V1(N3説明文の主系列とR100_I混在),1,PASS,今回のHTMLにN3説明文・R100_I値はなく、該当しない
+G6-06,impact,V2(指摘範囲の記載・検算範囲の書き分け),1,INFO,HTMLに検算結果の記載自体がない。この報告が初のColab成果の検算
+L-01,limit,推計妥当性（全国税収・課税基盤）,1,NOT_VERIFIED,計算一致は全国推計の妥当性を意味しない。N3の所得課税差はSQ所得税の143%で未校正のまま
+L-02,limit,Colab実環境の独立再実行・実行ログ・Notebook・再生成121原本,1,NOT_VERIFIED,5原本のみ格納。実行証跡の申告はJSONの記載に限られる

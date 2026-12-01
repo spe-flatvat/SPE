@@ -1,0 +1,17 @@
+target,aspect,method,count,coverage
+5原本,サイズ・実バイトSHA-256,固定Commit d771c574 から git archive で取得し自己計算,5,全件
+validation_summary.json,構造・基準Validation.jsonとの同一性,JSON全体比較,1,全件
+validation_summary.json,reference側sha256・サイズ(121ファイル),固定上流11Commitから git show で実バイト取得し照合,121,全件
+validation_summary.json,regenerated側(121ファイル),未格納のため確認不能,121,0件(NOT_VERIFIED)
+validation_summary.json,終了コード・実行時間・Python・openpyxl・/content,5原本に記録なし,6,0件(NOT_VERIFIED)
+key_years CSV,全比較可能セル,235d6e78 Annual_Comparison から抽出して照合,756,全件
+cumulative_all CSV,全セル,Annual_Comparisonから30年分を独立集計し照合,216,全件
+cumulative_all CSV,235d6e78 Cumulative_Comparisonとの照合,CENTRAL_ESTIMATE行と比較,180,全件
+cumulative_condA_gen_gov CSV,全行,全条件全主体CSVの対応行と同値性,21,全件
+HTML,埋込データ,CSVと小数2桁丸めで照合,936,全件
+HTML,全フィルタ状態の表示(条件4×主体5=20状態),実Chrome(デスクトップ・モバイル幅)で表示行をCSVと照合,2304,全件
+HTML,JSエラー・外部通信・横溢れ,実Chrome,2,全件(エラー0 外部通信0)
+HTML,表示境界(非採用・未検証・DRAFT注記),本文テキスト検査,1,不足(FINDING)
+D1-D6 V1 V2,今回成果への影響,構成列と出所からの静的判定,8,全件判定
+Android実機・Safari・印刷,表示,未実施,3,0件(NOT_VERIFIED)
+推計妥当性(全国税収・課税基盤),評価,対象外,1,NOT_VERIFIED

@@ -1,0 +1,818 @@
+{
+  "status": "OWNER-AUTHORIZED / EXECUTION",
+  "repository": "spe-flatvat/SPE",
+  "request_branch": "work/chatgpt-handoff",
+  "request_commit": "f776846dc8adaf18da51646b907aa9fde1d7938c",
+  "target_commit": "cd7034983ebf857f7f1b343e87b9d16bdaaef4a0",
+  "output_branch": "work/colab-handoff",
+  "output_directory": "handoff/colab-m20-reproduction-20261202",
+  "started_at_jst": "2026-12-02T21:18:05.223754+09:00",
+  "finished_at_jst": "2026-12-02T21:18:18.484020+09:00",
+  "elapsed_sec": 13.229,
+  "exit_code": 2,
+  "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "generated_file_count": 2361,
+  "generated_files_sample": [
+    {
+      "path": "SPE/.gitignore",
+      "bytes": 23
+    },
+    {
+      "path": "SPE/README.md",
+      "bytes": 5027
+    },
+    {
+      "path": "SPE/docs/DecisionLog.md",
+      "bytes": 7691
+    },
+    {
+      "path": "SPE/docs/DevelopmentStory.md",
+      "bytes": 4195
+    },
+    {
+      "path": "SPE/docs/DocumentationIndex.md",
+      "bytes": 932
+    },
+    {
+      "path": "SPE/docs/Errata.md",
+      "bytes": 6441
+    },
+    {
+      "path": "SPE/docs/Glossary.md",
+      "bytes": 4938
+    },
+    {
+      "path": "SPE/docs/ProjectRoadmap.md",
+      "bytes": 1136
+    },
+    {
+      "path": "SPE/docs/SPE_Documentation_Standard.md",
+      "bytes": 2280
+    },
+    {
+      "path": "SPE/docs/Workflow.md",
+      "bytes": 3402
+    },
+    {
+      "path": "SPE/engine/m10_compare.py",
+      "bytes": 1675
+    },
+    {
+      "path": "SPE/engine/m10_results.py",
+      "bytes": 5755
+    },
+    {
+      "path": "SPE/engine/m11_batch.py",
+      "bytes": 2611
+    },
+    {
+      "path": "SPE/engine/m12_validate.py",
+      "bytes": 4673
+    },
+    {
+      "path": "SPE/engine/m13_input_validate.py",
+      "bytes": 3627
+    },
+    {
+      "path": "SPE/engine/m14_wage_anchor.py",
+      "bytes": 1650
+    },
+    {
+      "path": "SPE/engine/m16_result_validate.py",
+      "bytes": 1280
+    },
+    {
+      "path": "SPE/engine/m17_gini_anchor.py",
+      "bytes": 1776
+    },
+    {
+      "path": "SPE/engine/m17_result_validate.py",
+      "bytes": 1886
+    },
+    {
+      "path": "SPE/engine/m18_evaluate.py",
+      "bytes": 2394
+    },
+    {
+      "path": "SPE/engine/m5_dry_run.py",
+      "bytes": 3026
+    },
+    {
+      "path": "SPE/engine/m6_multiyear.py",
+      "bytes": 3517
+    },
+    {
+      "path": "SPE/engine/m7_annual_runner.py",
+      "bytes": 4135
+    },
+    {
+      "path": "SPE/engine/m8_scenario_runner.py",
+      "bytes": 4757
+    },
+    {
+      "path": "SPE/engine/m9_compare.py",
+      "bytes": 2738
+    },
+    {
+      "path": "SPE/engine/prototype.py",
+      "bytes": 7826
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/FG06_CHECK_3DEC_DRAFT.md",
+      "bytes": 2000
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/FG06_MANIFEST_3DEC_COMPLETE_DRAFT.md",
+      "bytes": 1685
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/FG06_PKT_3DEC_DRAFT.md",
+      "bytes": 3767
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/FG06_REQ_3DEC_DRAFT.md",
+      "bytes": 6412
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/SHA256SUMS.txt",
+      "bytes": 2345
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/inputs/FG06_CAND_Rev4_3DEC.md",
+      "bytes": 38214
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/inputs/FG06_DIFF_3DEC.patch",
+      "bytes": 2472
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/inputs/FG06_ORIG_Rev4.md",
+      "bytes": 37939
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/old_packet/FG06_Artifact_Inventory.tsv",
+      "bytes": 1234
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/old_packet/M19_25_Rev4_Distribution_Checklist_DRAFT.md",
+      "bytes": 4305
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/old_packet/M19_25_Rev4_Independent_Review_Manifest_DRAFT.md",
+      "bytes": 9820
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/old_packet/inputs/M19_Control_Contract_v0.4_DRAFT_Rev2.md",
+      "bytes": 28034
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/old_packet/inputs/SPE_M19_25_FG05_Rev2_Rev4_Independent_Audit_20261025.md",
+      "bytes": 38515
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/old_packet/inputs/Step_6D35_Owner_Provided_Audit_Transcript_DRAFT.md",
+      "bytes": 9689
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/old_packet/references/docs/DecisionLog.md",
+      "bytes": 7691
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/old_packet/references/docs/Workflow.md",
+      "bytes": 3402
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/prior_reviews/ChatGPT_Rev4_FG06_20261025.md",
+      "bytes": 22074
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/prior_reviews/Claude_FG06_original.md",
+      "bytes": 21473
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/prior_reviews/Gemini_Rev4_FG06_20261025.md",
+      "bytes": 9288
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/prior_reviews/Grok_Rev4_FG06_20261025.md",
+      "bytes": 11920
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/references/FG06_4AI_CROSSWALK_DRAFT.md",
+      "bytes": 7461
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/references/FG06_OLD_Packet.md",
+      "bytes": 8806
+    },
+    {
+      "path": "SPE/reviews/M19-25/FG06-REREVIEW-3DEC-20261027-DRAFT-01/references/FG06_OLD_Request.md",
+      "bytes": 8377
+    },
+    {
+      "path": "SPE/reviews/RP-023/v0.3_distribution_draft_20261106/nr01_03_limited_revision_20261107/RP023_E01_E04_full_diff_READONLY.diff",
+      "bytes": 6804
+    },
+    {
+      "path": "SPE/reviews/RP-023/v0.3_distribution_draft_20261106/nr01_03_limited_revision_20261107/SPE_RP023_E01_E04_4AI_Common_Review_Request_PRE_DISPATCH_DRAFT_20261107.md",
+      "bytes": 4971
+    },
+    {
+      "path": "SPE/reviews/RP-023/v0.3_distribution_draft_20261106/nr01_03_limited_revision_20261107/SPE_RP023_E01_E04_Distribution_Checklist_PRE_DISPATCH_DRAFT_20261107.md",
+      "bytes": 3402
+    },
+    {
+      "path": "SPE/reviews/RP-023/v0.3_distribution_draft_20261106/nr01_03_limited_revision_20261107/SPE_RP023_E01_E04_Distribution_Manifest_PRE_DISPATCH_DRAFT_20261107.md",
+      "bytes": 11640
+    },
+    {
+      "path": "SPE/reviews/RP-023/v0.3_distribution_draft_20261106/nr01_03_limited_revision_20261107/SPE_RP023_E01_E04_GitHub_Custody_PASS_Receipt_20261107.md",
+      "bytes": 3078
+    },
+    {
+      "path": "SPE/reviews/RP-023/v0.3_distribution_draft_20261106/nr01_03_limited_revision_20261107/SPE_RP023_NR01_03_Cross_Audit_Owner_Approval_Receipt_20261107.md",
+      "bytes": 2179
+    },
+    {
+      "path": "SPE/reviews/RP-023/v0.3_distribution_draft_20261106/nr01_03_limited_revision_20261107/SPE_RP023_NR01_03_Post_Cross_Audit_Concrete_Edits_DRAFT_20261107.md",
+      "bytes": 5588
+    },
+    {
+      "path": "SPE/reviews/RP-023/v0.3_distribution_draft_20261106/nr01_03_limited_revision_20261107/SPE_RP023_v03_NR01_NR03_Post_Cross_Audit_Revision_Candidate_DRAFT_20261107.md",
+      "bytes": 20128
+    },
+    {
+      "path": "SPE/reviews/RP-023/E01_E04_4AI_Cross_Review_20261107/SPE_RP023_E01_E04_4AI_Cross_Review_Analysis_DRAFT_20261107.md",
+      "bytes": 30304
+    },
+    {
+      "path": "SPE/reviews/RP-023/E01_E04_4AI_Cross_Review_20261107/SPE_RP023_E01_E04_Owner_Decision_Candidates_DRAFT_20261107.md",
+      "bytes": 17899
+    },
+    {
+      "path": "SPE/reviews/RP-023/step29h/responses/RP-023_Step29H_Claude_Independent_Review_DRAFT_20261103.md",
+      "bytes": 20473
+    },
+    {
+      "path": "SPE/reviews/RP-023/step29h/responses/SPE_RP-023_Step29H_Independent_Review_Report_Grok_20261103.md",
+      "bytes": 6465
+    },
+    {
+      "path": "SPE/reviews/RP-023/step29h/responses/SPE_RP023_Step29H_4AI_Response_Custody_Manifest_DRAFT_20261103.md",
+      "bytes": 3063
+    },
+    {
+      "path": "SPE/reviews/RP-023/step29h/responses/SPE_RP023_Step29H_ChatGPT_Independent_Review_20261103.md",
+      "bytes": 11031
+    },
+    {
+      "path": "SPE/reviews/RP-023/step29h/responses/SPE_RP023_Step29H_Gemini_Independent_Review_Response_20261103.md",
+      "bytes": 6962
+    },
+    {
+      "path": "SPE/reviews/RP-023/nr01-03-4ai-independent-review-20261107/RP-023_v0.3_NR01_NR03_Claude_Receipt_and_Independent_Review_DRAFT_20261107.md",
+      "bytes": 28831
+    },
+    {
+      "path": "SPE/reviews/RP-023/nr01-03-4ai-independent-review-20261107/SPE_RP-023_v03_NR01_NR03_Independent_Review_Report_Grok_20261107.md",
+      "bytes": 5290
+    },
+    {
+      "path": "SPE/reviews/RP-023/nr01-03-4ai-independent-review-20261107/SPE_RP023_NR01_03_ChatGPT_Independent_Review_20261107.md",
+      "bytes": 7780
+    },
+    {
+      "path": "SPE/reviews/RP-023/nr01-03-4ai-independent-review-20261107/SPE_RP023_NR01_03_Gemini_Chat_Recovery_20261107.md",
+      "bytes": 8700
+    },
+    {
+      "path": "SPE/reviews/RP-023/E01_E04_4AI_Independent_Review_Responses_20261107/RP-023_E01_E04_Claude_Receipt_and_Independent_Review_DRAFT_20261107.md",
+      "bytes": 29181
+    },
+    {
+      "path": "SPE/reviews/RP-023/E01_E04_4AI_Independent_Review_Responses_20261107/SPE_RP-023_E01_E04_Independent_Review_Report_Grok_20261107.md",
+      "bytes": 4690
+    },
+    {
+      "path": "SPE/reviews/RP-023/E01_E04_4AI_Independent_Review_Responses_20261107/SPE_RP023_E01_E04_ChatGPT_Independent_Review_20261107.md",
+      "bytes": 8015
+    },
+    {
+      "path": "SPE/reviews/RP-023/E01_E04_4AI_Independent_Review_Responses_20261107/SPE_RP023_E01_E04_Gemini_Independent_Review_Original_20261107.md",
+      "bytes": 8937
+    },
+    {
+      "path": "SPE/specifications/M18-R2_Regression_Acceptance.md",
+      "bytes": 4892
+    },
+    {
+      "path": "SPE/specifications/M18-R3_Static_Compatibility_Acceptance.md",
+      "bytes": 5747
+    },
+    {
+      "path": "SPE/specifications/MigrationChecklist.md",
+      "bytes": 357
+    },
+    {
+      "path": "SPE/specifications/MigrationReport_v5_to_v6.md",
+      "bytes": 1288
+    },
+    {
+      "path": "SPE/specifications/ProjectStatus.md",
+      "bytes": 1088
+    },
+    {
+      "path": "SPE/specifications/RP-022.md",
+      "bytes": 177139
+    },
+    {
+      "path": "SPE/specifications/RPInventory.md",
+      "bytes": 2096
+    },
+    {
+      "path": "SPE/specifications/RepositoryAudit.md",
+      "bytes": 2023
+    },
+    {
+      "path": "SPE/specifications/SimulationSpecification_v5.md",
+      "bytes": 17708
+    },
+    {
+      "path": "SPE/specifications/SimulationSpecification_v6.md",
+      "bytes": 8521
+    },
+    {
+      "path": "SPE/specifications/SimulationSpecification_v6_Annex.md",
+      "bytes": 683
+    },
+    {
+      "path": "SPE/SimulationIdeas/FreedomPolicies_Ideas.md",
+      "bytes": 1876
+    },
+    {
+      "path": "SPE/SimulationIdeas/NobleShift_Ideas.md",
+      "bytes": 2031
+    },
+    {
+      "path": "SPE/policies/Flat3linesPolicies.md",
+      "bytes": 5939
+    },
+    {
+      "path": "SPE/policies/FreedomPolicies.md",
+      "bytes": 9241
+    },
+    {
+      "path": "SPE/policies/FreedomPolicies_Annex.md",
+      "bytes": 12319
+    },
+    {
+      "path": "SPE/policies/New3linesPolicies.md",
+      "bytes": 7039
+    },
+    {
+      "path": "SPE/policies/NobleShiftPolicies.md",
+      "bytes": 5852
+    },
+    {
+      "path": "SPE/policies/Reboot4linesPolicies.md",
+      "bytes": 8928
+    },
+    {
+      "path": "SPE/policies/StatusQuo.md",
+      "bytes": 8686
+    },
+    {
+      "path": "SPE/Inbox/End-of-Life_Stage.md",
+      "bytes": 8287
+    },
+    {
+      "path": "SPE/Inbox/FreedomPolicies_memo.md",
+      "bytes": 3337
+    },
+    {
+      "path": "SPE/Inbox/IceAgeGenerationExitStrategy.md",
+      "bytes": 10440
+    },
+    {
+      "path": "SPE/Inbox/IceAgeGeneration_notes.md",
+      "bytes": 3661
+    },
+    {
+      "path": "SPE/Inbox/InJapanVAT.md",
+      "bytes": 2393
+    },
+    {
+      "path": "SPE/Inbox/Initial_memo_1to5_Policies.md",
+      "bytes": 7487
+    },
+    {
+      "path": "SPE/Inbox/Initial_memo_A2D_Policies.md",
+      "bytes": 6351
+    },
+    {
+      "path": "SPE/Inbox/between_growth_and_discipline.md",
+      "bytes": 24036
+    },
+    {
+      "path": "SPE/Inbox/between_growth_and_discipline_compact.md",
+      "bytes": 4056
+    },
+    {
+      "path": "SPE/Inbox/between_growth_and_discipline_compact_updated.md",
+      "bytes": 15859
+    },
+    {
+      "path": "SPE/Inbox/between_growth_and_discipline_updated.md",
+      "bytes": 29072
+    },
+    {
+      "path": "SPE/Inbox/taxes2collateral.md",
+      "bytes": 1809
+    },
+    {
+      "path": "SPE/Inbox/taxes2collateral_otetsudai.md",
+      "bytes": 4324
+    },
+    {
+      "path": "SPE/Inbox/taxes2collateral_otetsudai_kokusai.md",
+      "bytes": 4953
+    },
+    {
+      "path": "SPE/handoff/CHATGPT_WORK_HANDOFF_RECEIPT_20261110.md",
+      "bytes": 582
+    },
+    {
+      "path": "SPE/handoff/CHATGPT_WORK_HANDOFF_SMOKE_TEST_20261110.md",
+      "bytes": 501
+    },
+    {
+      "path": "SPE/handoff/SPE_F_Provisional_Implementation_Basis_20261114.md",
+      "bytes": 5560
+    },
+    {
+      "path": "SPE/handoff/SPE_F_Sonzei_Three_Sector_Source_Research_DRAFT_20261115.md",
+      "bytes": 30334
+    },
+    {
+      "path": "SPE/handoff/SPE_First_Milestone_Declaration_Original.md",
+      "bytes": 2549
+    },
+    {
+      "path": "SPE/handoff/SPE_Implementation_First_Execution_Policy_Receipt_20261116.md",
+      "bytes": 6701
+    },
+    {
+      "path": "SPE/handoff/SPE_Progress_Reporting_Gap_Supplement_20261116.md",
+      "bytes": 3781
+    },
+    {
+      "path": "SPE/handoff/SPE_Second_Milestone_Declaration_20261114.md",
+      "bytes": 7349
+    },
+    {
+      "path": "SPE/handoff/SPE_Sonzei_Macro_Connection_Priority_Receipt_20261116.md",
+      "bytes": 3550
+    },
+    {
+      "path": "SPE/handoff/SPE_第二次Milestone宣言_事前議論サマリ_20261111.md",
+      "bytes": 8171
+    },
+    {
+      "path": "SPE/handoff/WORK_TO_CHATGPT_RECEIPT_20261110.md",
+      "bytes": 1302
+    },
+    {
+      "path": "SPE/handoff/WORK_TO_CHATGPT_SMOKE_TEST_20261110.md",
+      "bytes": 573
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-request-20261123/SPE_Work_N3_Assumptions_Specification_Calibration_Separation_Request_20261123.md",
+      "bytes": 10792
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Annual.csv",
+      "bytes": 6366242
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Claims_Examples.csv",
+      "bytes": 1169074
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Claude_SPE_Medical_EndOfLife_Claude_Independent_Verification_DRAFT_20261121.md",
+      "bytes": 16474
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Claude_SPE_Medical_Independent_Recalc_DRAFT_20261121.py",
+      "bytes": 14887
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Claude_SPE_Medical_Supplementary_Checks_DRAFT_20261121.py",
+      "bytes": 13916
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Claude_SPE_Medical_Verification_Output_DRAFT_20261121.txt",
+      "bytes": 8457
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/CommonEndOfLife.py",
+      "bytes": 9457
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Common_EndOfLife.csv",
+      "bytes": 1270366
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Comparison.csv",
+      "bytes": 1182820
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Delivery_Verification.json",
+      "bytes": 14529
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Demand.py",
+      "bytes": 2544
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Demand_Comparison.csv",
+      "bytes": 1342
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Demography_Demand.csv",
+      "bytes": 1378450
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Diagnostics.csv",
+      "bytes": 3100
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Education.csv",
+      "bytes": 1290051
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/FMedical.py",
+      "bytes": 16468
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Fiscal.csv",
+      "bytes": 2114685
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/GDP_Decomposition.csv",
+      "bytes": 563
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Household.csv",
+      "bytes": 519968
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Household_Sensitivity.csv",
+      "bytes": 15341
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Independent_Callers.csv",
+      "bytes": 3453
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Inputs.json",
+      "bytes": 26760
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Interactions.csv",
+      "bytes": 86953
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Labor.csv",
+      "bytes": 337914
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Manifest.json",
+      "bytes": 7676
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Medical_Accounts.csv",
+      "bytes": 1506014
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Model.py",
+      "bytes": 15069
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Policy_Effects.csv",
+      "bytes": 320889
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Policy_Map.csv",
+      "bytes": 7470
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Protection_Tests.csv",
+      "bytes": 20641
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Report.md",
+      "bytes": 10726
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Reproduction.md",
+      "bytes": 3241
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Results.py",
+      "bytes": 13931
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Source_Reuse.json",
+      "bytes": 4529
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Summary.csv",
+      "bytes": 216992
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/VAT_Medical.csv",
+      "bytes": 826625
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Validation.json",
+      "bytes": 501
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Verification.json",
+      "bytes": 3008
+    },
+    {
+      "path": "SPE/handoff/f-medical-corrected-integrated-20261121/Verify.py",
+      "bytes": 7711
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Artifact_Manifest.json",
+      "bytes": 6144
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Assumptions_Inventory.py",
+      "bytes": 27337
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Custody_Verification.json",
+      "bytes": 7197
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Execution.log",
+      "bytes": 3841
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Input_Source_Receipts.json",
+      "bytes": 15924
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_22_Policy_Assumptions_And_Gaps.csv",
+      "bytes": 38192
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Active_Parameter_Provenance_And_Usage.csv",
+      "bytes": 58357
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Actual_Runtime_Input_Trace.csv",
+      "bytes": 168334
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Assumptions_Sensitivity_Reproduce.py",
+      "bytes": 28874
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Gap_Resolution_And_Execution_Priority.csv",
+      "bytes": 10441
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Sensitivity_Annual_Comparison_2026_2055.csv",
+      "bytes": 586230
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Sensitivity_Case_Definitions.csv",
+      "bytes": 4530
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Sensitivity_Case_Summary.csv",
+      "bytes": 68840
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Sensitivity_Fiscal_Cash_Debt_Ledger.csv",
+      "bytes": 391096
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Sensitivity_Impact_Ranking.csv",
+      "bytes": 5658
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Sensitivity_Medical_Accounts.csv",
+      "bytes": 883614
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Sensitivity_Pension_Accounts.csv",
+      "bytes": 306148
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/N3_Sensitivity_Policy_Accounts.csv",
+      "bytes": 507442
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Reproduction_Verification.json",
+      "bytes": 3989
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Resolved_Case_Contracts.json",
+      "bytes": 216185
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Resolved_Isolated_Component_Source.py.txt",
+      "bytes": 12818
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Reused_Fixed_Annual_References.csv",
+      "bytes": 125670
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/SPE_N3_Assumptions_Specification_Calibration_Report_DRAFT_20261123.md",
+      "bytes": 11434
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Sensitivity_Inputs.json",
+      "bytes": 4874
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Sensitivity_Runtime.py",
+      "bytes": 3204
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Verification.json",
+      "bytes": 704
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/Fixed_Runtime_Source_Identity.json",
+      "bytes": 10785
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/GitHub_Custody_Verification.json",
+      "bytes": 35259
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/Manifest.json",
+      "bytes": 28769
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/N3_Baseline_Reference_And_Rebuild_Map.csv",
+      "bytes": 9629
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/N3_Changed_Baseline_Validation.json",
+      "bytes": 1079
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/Prior_Originals_Receipt.json",
+      "bytes": 52224
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/Rebuild_N3_Worker.py",
+      "bytes": 10050
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/Reproduce_And_Compare.py",
+      "bytes": 11973
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/Reproduction_Verification.json",
+      "bytes": 20889
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/SPE_N3_Aligned_Labor_Baseline_Comparison_Report_DRAFT_20261123.md",
+      "bytes": 7247
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/SQ_F_N3_Aligned_Labor_Annual_2026_2055.csv",
+      "bytes": 115311
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/SQ_F_N3_Aligned_Labor_Key_Years.csv",
+      "bytes": 18299
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/Validation_Checks.csv",
+      "bytes": 270233
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/BASE_SQ_UNCHANGED/Component_Initialization.json",
+      "bytes": 63605
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/BASE_SQ_UNCHANGED/Fiscal_Rebuilt_References.json",
+      "bytes": 220884
+    },
+    {
+      "path": "SPE/handoff/chatgpt-n3-aligned-labor-baseline-20261123/BASE_SQ_UNCHANGED/Medical_Initialization.json",
+      "bytes": 124011
+    }
+  ]
+}

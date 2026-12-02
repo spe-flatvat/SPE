@@ -1,0 +1,52 @@
+{
+ "status": "CUSTODY PASS",
+ "fixed_commit": "c33fdf3385760f0b971f310541201d27aef92929",
+ "branch": "work/claude-handoff",
+ "method": "fresh empty bare repo, fetch --depth=1 of fixed SHA, byte comparison with local originals and Manifest.json",
+ "manifest_entries_match": true,
+ "files": [
+  {
+   "path": "Code/check_colab.py",
+   "bytes_remote": 2905,
+   "sha256_remote": "521ed2fef811df8508ba1606dfecd999eff8cc3a1eb0c1b70d93042fa0e74904",
+   "bytes_local": 2905,
+   "match": true
+  },
+  {
+   "path": "Code/check_deps.py",
+   "bytes_remote": 1344,
+   "sha256_remote": "63aaa0b4ab8aed4675dce0cb98afd9e6facef51944edc01f1426506d611f3b90",
+   "bytes_local": 1344,
+   "match": true
+  },
+  {
+   "path": "Code/check_numbers.py",
+   "bytes_remote": 1461,
+   "sha256_remote": "443435373c9133d4032a8a9b95773214fe1539ca430993b2b55b24b0c2d71aa2",
+   "bytes_local": 1461,
+   "match": true
+  },
+  {
+   "path": "Manifest.json",
+   "bytes_remote": 804,
+   "sha256_remote": "9eac251798473a237fcec3bfb7362beb95b0bef804add499b77dc8bebe22f98c",
+   "bytes_local": 804,
+   "match": true
+  },
+  {
+   "path": "Report.md",
+   "bytes_remote": 9535,
+   "sha256_remote": "0e7f80ab25dd89fae58b7afb394141b65bb6e64028139c78614b1bdfde40ee65",
+   "bytes_local": 9535,
+   "match": true
+  },
+  {
+   "path": "Verification.json",
+   "bytes_remote": 234725,
+   "sha256_remote": "1af68dae7d59e15c18f029f6c153b7c5b676c09599bb1adb2bf32d1b0d6b451e",
+   "bytes_local": 234725,
+   "match": true
+  }
+ ],
+ "note": "Custody.json excludes itself."
+}

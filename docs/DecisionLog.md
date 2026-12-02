@@ -43,6 +43,17 @@ Documentation mistakes and factual corrections are **not** recorded here; they b
 | **DL-010** | Approved | Repository Governance & AI Review Policy. | Establish Authority, AI role, and Owner-confirmed snapshot requirements. | 1.0 |
 | **DL-011** | Approved | Simulation Specification v5 → v6 Migration completed. | Records completion of RP-017 migration and separation of Migration (RP-017) from Authoring (RP-018). | 1.0 |
 | **DL-012** | Approved | Apply the RP-022 retained fiscal-model decision to the M18 endpoint evaluation contract. | Preserve approved fiscal semantics and prevent unapproved PB or fiscal-divergence compliance judgments. | M18 Resumption Preparation |
+| **DL-013** | Approved | Adopt the 2026-11-30 F / SQ / N3 fixed development baseline within the limited M20 scope. | Preserve a reproducible comparison baseline with fixed inputs and provenance. | M20 |
+
+### DL-013: M20 共通経済財政シミュレーション固定開発基準整備
+
+- **Status:** Approved, limited scope
+- **Date:** 2026-12-02
+- **Decision:** Adopt the 12 unchanged source artifacts and one operational README in `engine/baselines/f-sq-n3-20261130/` as the fixed F / SQ / N3 development baseline.
+- **Completion:** Formal placement, source byte identity, fixed dependency retention, and reproduction from the formal placement. The final reproduction is scheduled for the subsequent Colab execution.
+- **Retention:** Annotated tags `m20-baseline-20261130-source` at `cd441e1c24d79ebd0ea9eb718081bf201deeed68` and `m20-baseline-20261130-claude-deps` at `b1ef97216018c737e7675a9dced5b474ea457504`.
+- **Boundary:** Existing M19–25 HOLD work and RP-023 HOLD remain in force. RP-024 remains PENDING. Policy adoption, national estimate validity, publication approval, acceptance and closure of existing HOLD work are outside the decision. The N3 medical draft is retained as a fixed replay dependency.
+- **Evidence:** [Owner execution request](https://github.com/spe-flatvat/SPE/blob/bfa823ab4666b92bdf17a92f850798c9a4050c2d/handoff/chatgpt-m20-formal-baseline-adoption-request-20261202/SPE_Work_M20_Formal_Baseline_Adoption_Request_20261202.md), [Owner approval receipt](https://github.com/spe-flatvat/SPE/blob/38dbc0de202f02e6bfab3a55901aba23b913d902/handoff/chatgpt-m20-formal-baseline-adoption-request-20261202/SPE_M20_Owner_Approval_Receipt_20261202.md).
 
 ### DL-012: RP-022 Retained Fiscal Model Application to M18
 

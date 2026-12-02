@@ -1,0 +1,55 @@
+{
+  "status": "PASS_DEFINED_COMPARISONS",
+  "checks": {
+    "2055_C_pin": 9,
+    "actual_NA": 23520,
+    "authority_lower_bound_and_actual_NA": 150,
+    "bridge_annual_join": 11520,
+    "bridge_identity": 15840,
+    "csv_schema": 23,
+    "cumulative_identity": 900,
+    "declared_sensitivity": 3,
+    "differential_identity": 40320,
+    "duplicate_rejection": 1,
+    "expected_case_keys": 20,
+    "fixed_I_peak": 2,
+    "fixed_fiscal_initial": 144,
+    "fixed_matched_risk_price_inputs": 7200,
+    "fixed_sensitivity_delta": 17280,
+    "identity_balance": 5880,
+    "identity_conditional_balance": 1560,
+    "identity_conditional_net_debt": 3000,
+    "identity_pb": 1560,
+    "macro_initial": 588,
+    "main_variant": 1080,
+    "missing_propagation": 1,
+    "nominal_gdp_join": 5880,
+    "unchanged_asset_stock_by_rule": 1440,
+    "upstream_manifest_bytes": 19,
+    "valid_rank": 38880,
+    "zero_new_credit": 1080
+  },
+  "total": 177900,
+  "exclusions": {
+    "absent_case_keys": 0,
+    "identity_inputs_conditional_balance": 4320,
+    "identity_inputs_conditional_net_debt": 2880,
+    "identity_inputs_pb": 4320,
+    "rank_input_missing": 1440
+  },
+  "coverage": {
+    "Annual_Comparison": {
+      "rows": 1080,
+      "case_years": 270
+    },
+    "Sensitivity_Comparison": {
+      "rows": 4320,
+      "case_years": 1080
+    },
+    "Policy_Sensitivity": {
+      "rows": 480,
+      "case_years": 120
+    }
+  },
+  "new_macro_fiscal_simulations": 0
+}

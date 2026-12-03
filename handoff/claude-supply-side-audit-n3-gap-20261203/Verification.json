@@ -1,0 +1,115 @@
+{
+ "overall": "PASS",
+ "checks": [
+  {
+   "check": "N3 gap = core+C+I+supply+other+unmet (all 240 rows)",
+   "ok": true,
+   "detail": "max residual 2.34e-13"
+  },
+  {
+   "check": "N3 core difference is 0 in every row (no supply/labor connection in BASE_REPLAY)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "N3 policy tax is ~0 before 2030",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AS_IS reproduces sensitivity run A|BASE_1PCT (gap, 30y)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AS_IS reproduces sensitivity run A|DECLINE_1_06_03 (gap, 30y)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AS_IS reproduces sensitivity run A|STAGNATION_0 (gap, 30y)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AS_IS reproduces sensitivity run A|NEGATIVE_M05 (gap, 30y)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "INCOME_INDEXED equals AS_IS on BASE path A (index=1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AS_IS reproduces sensitivity run C|BASE_1PCT (gap, 30y)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AS_IS reproduces sensitivity run C|DECLINE_1_06_03 (gap, 30y)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AS_IS reproduces sensitivity run C|STAGNATION_0 (gap, 30y)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AS_IS reproduces sensitivity run C|NEGATIVE_M05 (gap, 30y)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "INCOME_INDEXED equals AS_IS on BASE path C (index=1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "H share 0 reproduces F sensitivity run A|BASE_1PCT",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "H share 0 reproduces F sensitivity run A|NEGATIVE_M05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "H share 0 reproduces F sensitivity run C|BASE_1PCT",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "H share 0 reproduces F sensitivity run C|NEGATIVE_M05",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "F decomposition: 'other' is small and path-stable (|other| < 0.7 for all rows)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "slack 0.02 reproduces baseline A|F 2055",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "slack 0.02 reproduces baseline A|N3 2055",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "slack 0.02 reproduces baseline C|F 2055",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "slack 0.02 reproduces baseline C|N3 2055",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

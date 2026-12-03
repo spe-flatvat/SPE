@@ -1,0 +1,35 @@
+{
+ "purpose": "Common non-labour growth sensitivity (investigation run, NOT part of M20 fixed baseline)",
+ "fixed_tree_commit": "6ffd83bb (M20 baseline source tree via tag m20-baseline-20261130-source -> cd441e1c)",
+ "dynamics_stage": "586cceb2 Run.py/Runtime.py (chatgpt-common-risk-dynamic-20261125)",
+ "draft_source": "3c77eafc handoff/claude-n3-model-draft-20261121/SPE_N3_Medical_On_CommonSQ_Draft_DRAFT_20261121.py",
+ "conditions": {
+  "A": "permanent risk: nonlabor_factor*=1+g_i-risk_i; original deflators kept",
+  "C": "recovering risk: nonlabor_factor=CUM_g[i]*event_factor[i]; fixed price path P2 (7% in 2027, 2% afterwards, D0=600/580)"
+ },
+ "growth_paths": {
+  "BASE_1PCT": "1.0% constant (= M20 baseline)",
+  "DECLINE_1_06_03": "1.0% for 2027-34, 0.6% for 2035-44, 0.3% for 2045-55",
+  "STAGNATION_0": "0% constant",
+  "NEGATIVE_M05": "-0.5% constant"
+ },
+ "growth_index": "g[i] applies to transition into year 2026+i; g[0] unused; CUM[0]=1",
+ "engine_parameters": {
+  "capital_yield": 0.1,
+  "depreciation": 0.05,
+  "capital_ratio": 3.0,
+  "education_yield": 0.06,
+  "education_decay": 0.03,
+  "capacity_absorption": 0.5,
+  "slack": 0.02,
+  "lambda_C": 0.6,
+  "lambda_I": 0.6,
+  "labor_response": 0.65,
+  "price_pressure_coefficient": 0.5,
+  "growth_hypothesis_mode": "STRUCTURAL_ONLY",
+  "education_level_effect": 0.003,
+  "consumption_hypothesis_pp": 0.005,
+  "investment_hypothesis_pp": 0.004
+ },
+ "unchanged": "labour/population, risk events, policy parameters, price paths (C), all M20 fixed inputs"
+}

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPE 公開コンテンツ試作（UI / 施策図解 / 条件切替）</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-alt: #eef2f6;
+    --text: #18202c;
+    --muted: #526071;
+    --border: #d5dde6;
+    --accent: #1d4ed8;
+    --accent-soft: #e8efff;
+    --ok: #0f766e;
+    --ok-soft: #e6f7f5;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+
+  header.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .top-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand-title {
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-proto {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid #f59e0b;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  nav.jump-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  nav.jump-nav a {
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface-alt);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  nav.jump-nav a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .notice-banner {
+    background: var(--warn-soft);
+    border: 1px solid #f59e0b;
+    color: #451a03;
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--surface-alt);
+    padding-bottom: 8px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .sec-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* 施策図解（単独閲覧対応） */
+  .policy-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (min-width: 720px) {
+    .policy-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .policy-pillar {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .policy-pillar h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--accent);
+  }
+  .policy-pillar p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: #fafbfd;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+  }
+  .svg-wrap svg {
+    display: block;
+    min-width: 560px;
+    width: 100%;
+    height: auto;
+  }
+
+  /* 4区分入力UI */
+  .cond-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .cond-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .cond-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #fcfdff;
+  }
+  .cond-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .tag-view { background: #e0e7ff; color: #1e40af; }
+  .tag-comp { background: #dcfce7; color: #166534; }
+  .tag-env  { background: #fef3c7; color: #92400e; }
+  .tag-pol  { background: #fae8ff; color: #86198f; }
+
+  .ctrl-row {
+    margin-bottom: 10px;
+  }
+  .ctrl-row:last-child {
+    margin-bottom: 0;
+  }
+  .ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  select, input[type="range"] {
+    width: 100%;
+    font-size: 14px;
+  }
+  select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  input[type="range"] {
+    accent-color: var(--accent);
+    height: 24px;
+    cursor: pointer;
+  }
+  .tick-hint {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    align-items: center;
+  }
+  .preset-bar span {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  button.preset-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.preset-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* 計算済み／未計算ステータス */
+  .status-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .status-computed {
+    background: var(--ok-soft);
+    border: 1px solid #14b8a6;
+    color: #042f2e;
+  }
+  .status-uncomputed {
+    background: var(--danger-soft);
+    border: 1px solid #ef4444;
+    color: #450a0a;
+  }
+  .status-title {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .status-meta {
+    font-size: 12.5px;
+  }
+
+  /* 比較結果表示 */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (min-width: 640px) {
+    .kpi-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .kpi-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: var(--surface);
+  }
+  .kpi-name {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 4px 0;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 540px;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--surface-alt);
+    text-align: left;
+  }
+  th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+  .na-cell {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* 前提・未検証・固定原本 */
+  details.doc-panel {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    background: #fcfdff;
+  }
+  details.doc-panel:last-child {
+    margin-bottom: 0;
+  }
+  details.doc-panel summary {
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  details.doc-panel ul {
+    margin: 8px 0 2px 18px;
+    padding: 0;
+    font-size: 13.5px;
+  }
+  details.doc-panel li {
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-inner">
+    <div class="brand-title">
+      <span>SPE 公開コンテンツ試作</span>
+      <span class="badge-proto">UI PROTOTYPE / 未確定ダミー数値あり</span>
+    </div>
+    <nav class="jump-nav" aria-label="セクション移動">
+      <a href="#sec-policy">1. 施策図解</a>
+      <a href="#sec-controls">2. 条件切替（4区分）</a>
+      <a href="#sec-compare">3. F / SQ / N3 比較</a>
+      <a href="#sec-bounds">4. 前提・境界・原本</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="notice-banner">
+    <strong>試作上の注意：</strong> 本HTMLはUIおよび情報構成の検討用プロトタイプです。表示中の数値は画面動作確認用の仮置きデータであり、<strong>未計算の条件組み合わせを選んだ場合は数値を表示せず「未計算」と明示</strong>します。
+  </div>
+
+  <!-- 1. 施策セットのグラフィカルな仕組み図解（単独閲覧対応） -->
+  <section id="sec-policy" class="card">
+    <div class="sec-head">
+      <h2>1. 施策セットの仕組み図解（政策概要・単独閲覧ビュー）</h2>
+      <span class="sec-sub">数値比較を見なくても政策の骨格を把握できる独立ブロック</span>
+    </div>
+    <p style="margin-top:0; font-size:14px;">
+      このブロックはシミュレーション結果の補足ではなく、施策セットの制度設計・資金循環・家計／企業／財政への作用点を単独で説明するための枠組みです（具体文言はRP-024等の清書に合わせて差し替え可能）。
+    </p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 760 210" role="img" aria-label="施策セットの資金・制度フロー図解">
+        <!-- 背景レーン -->
+        <rect x="12" y="14" width="210" height="182" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="117" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">制度・税制変更の起点</text>
+        <rect x="28" y="54" width="178" height="52" rx="8" fill="#ffffff" stroke="#60a5fa"/>
+        <text x="117" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">税率・課税ベース調整</text>
+        <text x="117" y="94" text-anchor="middle" font-size="11" fill="#475569">（例：フラットVAT等 枠）</text>
+
+        <rect x="28" y="122" width="178" height="54" rx="8" fill="#ffffff" stroke="#60a5fa"/>
+        <text x="117" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">給付・還付・還元措置</text>
+        <text x="117" y="162" text-anchor="middle" font-size="11" fill="#475569">逆進性緩和・可処分所得支援</text>
+
+        <!-- 中央：作用経路 -->
+        <rect x="268" y="14" width="224" height="182" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+        <text x="380" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">経済・行動への波及</text>
+        <rect x="284" y="54" width="192" height="52" rx="8" fill="#ffffff" stroke="#4ade80"/>
+        <text x="380" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">家計消費・労働供給</text>
+        <text x="380" y="94" text-anchor="middle" font-size="11" fill="#475569">実質購買力・インセンティブ変化</text>
+
+        <rect x="284" y="122" width="192" height="54" rx="8" fill="#ffffff" stroke="#4ade80"/>
+        <text x="380" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">企業価格転嫁・投資</text>
+        <text x="380" y="162" text-anchor="middle" font-size="11" fill="#475569">コスト構造・需給バランス</text>
+
+        <!-- 右：財政・帰着 -->
+        <rect x="538" y="14" width="210" height="182" rx="12" fill="#fefce8" stroke="#fde047"/>
+        <text x="643" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">財政・主体別帰着</text>
+        <rect x="554" y="54" width="178" height="122" rx="8" fill="#ffffff" stroke="#facc15"/>
+        <text x="643" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">中央・地方・社会保障</text>
+        <text x="643" y="102" text-anchor="middle" font-size="11" fill="#475569">・税収／歳出／PBへの影響</text>
+        <text x="643" y="124" text-anchor="middle" font-size="11" fill="#475569">・一般政府ベースの整合</text>
+        <text x="643" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">※未検証領域は別途明示</text>
+
+        <!-- 矢印 -->
+        <line x1="222" y1="80" x2="268" y2="80" stroke="#334155" stroke-width="2"/>
+        <polygon points="268,80 260,75 260,85" fill="#334155"/>
+        <line x1="222" y1="149" x2="268" y2="149" stroke="#334155" stroke-width="2"/>
+        <polygon points="268,149 260,144 260,154" fill="#334155"/>
+
+        <line x1="492" y1="80" x2="538" y2="80" stroke="#334155" stroke-width="2"/>
+        <polygon points="538,80 530,75 530,85" fill="#334155"/>
+        <line x1="492" y1="149" x2="538" y2="149" stroke="#334155" stroke-width="2"/>
+        <polygon points="538,149 530,144 530,154" fill="#334155"/>
+      </svg>
+    </div>
+
+    <div class="policy-grid">
+      <div class="policy-pillar">
+        <h3>柱A：税制・負担構造の設計</h3>
+        <p>現行制度の歪みや複雑さをどう整理し、どの税目・課税対象にどう反映させるかを図解・解説する枠です。</p>
+      </div>
+      <div class="policy-pillar">
+        <h3>柱B：給付・還元による調整</h3>
+        <p>税制変更に伴う家計への影響をどの経路・対象で調整し、生活防衛や可処分所得にどうつなげるかを示します。</p>
+      </div>
+      <div class="policy-pillar">
+        <h3>柱C：財政持続性と主体間配分</h3>
+        <p>中央・地方・社会保障・一般政府の各主体で収支や債務がどう動くか、限界や前提条件とあわせて整理します。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 計算済み感度条件の切替・入力スライダー（4区分） -->
+  <section id="sec-controls" class="card">
+    <div class="sec-head">
+      <h2>2. 条件切替・入力スライダー（4区分）</h2>
+      <span class="sec-sub">表示・比較・共通経済環境・政策変更を分離／未計算時は数値を非表示</span>
+    </div>
+
+    <div class="cond-grid">
+      <!-- ① 表示条件 -->
+      <div class="cond-box">
+        <span class="cond-tag tag-view">① 表示条件</span>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <label for="sel-sector">対象主体</label>
+          </div>
+          <select id="sel-sector">
+            <option value="general_gov">一般政府</option>
+            <option value="central">中央政府</option>
+            <option value="local">地方政府</option>
+            <option value="social_sec">社会保障基金</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <label for="sel-metric">主指標ビュー</label>
+          </div>
+          <select id="sel-metric">
+            <option value="pb">プライマリーバランス（対GDP比 %pt差）</option>
+            <option value="gdp">実質GDP水準（基準比 %差）</option>
+            <option value="debt">公債残高（対GDP比 %pt差）</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ② 比較条件 -->
+      <div class="cond-box">
+        <span class="cond-tag tag-comp">② 比較条件</span>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <label for="sel-base">基準シナリオ（ベース）</label>
+          </div>
+          <select id="sel-base">
+            <option value="SQ">SQ（現行延長ベース）</option>
+            <option value="F">F（比較シナリオ F）</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <label for="sel-target">比較対象シナリオ</label>
+          </div>
+          <select id="sel-target">
+            <option value="N3">N3（政策シナリオ N3）</option>
+            <option value="F">F（比較シナリオ F）</option>
+            <option value="SQ">SQ（現行延長ベース）</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ③ 共通経済環境 -->
+      <div class="cond-box">
+        <span class="cond-tag tag-env">③ 共通経済環境</span>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <label for="rng-tfp">TFP成長率前提（年率）</label>
+            <span id="val-tfp">1.0%</span>
+          </div>
+          <input id="rng-tfp" type="range" min="0" max="2" step="0.5" value="1.0">
+          <div class="tick-hint"><span>0.0%（低成長）</span><span>1.0%（標準）</span><span>2.0%（高成長）</span></div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <label for="rng-rate">長期金利前提</label>
+            <span id="val-rate">1.5%</span>
+          </div>
+          <input id="rng-rate" type="range" min="0.5" max="2.5" step="1.0" value="1.5">
+          <div class="tick-hint"><span>0.5%</span><span>1.5%</span><span>2.5%</span></div>
+        </div>
+      </div>
+
+      <!-- ④ 政策変更条件 -->
+      <div class="cond-box">
+        <span class="cond-tag tag-pol">④ 政策変更条件</span>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <label for="rng-vat">対象税率パラメータ（試作刻み）</label>
+            <span id="val-vat">10%</span>
+          </div>
+          <input id="rng-vat" type="range" min="8" max="15" step="2" value="10">
+          <div class="tick-hint"><span>8%</span><span>10%</span><span>12%</span><span>14%</span></div>
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label">
+            <label for="rng-rebate">給付・還元強度（試作刻み）</label>
+            <span id="val-rebate">中（1.0x）</span>
+          </div>
+          <input id="rng-rebate" type="range" min="0" max="2" step="1" value="1">
+          <div class="tick-hint"><span>低（0.0x）</span><span>中（1.0x）</span><span>高（2.0x）</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preset-bar">
+      <span>計算済みケースへ即移動：</span>
+      <button type="button" class="preset-btn" data-preset="base_std">ケースA：標準前提（TFP 1.0% / 金利 1.5% / 税率 10% / 還元 中）</button>
+      <button type="button" class="preset-btn" data-preset="high_rate">ケースB：金利高目・税率12%（TFP 1.0% / 金利 2.5% / 税率 12% / 還元 中）</button>
+      <button type="button" class="preset-btn" data-preset="uncomputed_demo">未計算の例を試す（TFP 2.0% / 税率 14%）</button>
+    </div>
+
+    <div id="compute-status" class="status-box status-computed" role="status">
+      <div>
+        <div id="status-title" class="status-title">計算済みケース：CASE_STD_01</div>
+        <div id="status-meta" class="status-meta">Colab事前計算セットに登録済みの条件です。</div>
+      </div>
+      <div id="status-pill" class="status-meta"><strong>状態：計算済み</strong></div>
+    </div>
+  </section>
+
+  <!-- 3. F・SQ・N3の経済財政比較 -->
+  <section id="sec-compare" class="card">
+    <div class="sec-head">
+      <h2>3. F・SQ・N3 経済財政比較ビュー</h2>
+      <span id="compare-caption" class="sec-sub">主体：一般政府 ｜ 比較：N3 対 SQ</span>
+    </div>
+
+    <div id="uncomputed-guard" style="display:none; padding:18px; border:1px dashed #ef4444; border-radius:10px; background:#fff5f5;">
+      <strong style="color:#b91c1c;">この条件組み合わせは未計算です。</strong>
+      <p style="margin:6px 0 0; font-size:13.5px; color:#450a0a;">
+        未計算条件を補間・推計して表示しない方針のため、数値カードおよび年次比較表を非表示にしています。上の「計算済みケースへ即移動」ボタンか、計算済み条件に戻してください。
+      </p>
+    </div>
+
+    <div id="computed-content">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-name">初期年（2026年・仮）差</div>
+          <div id="kpi-y1" class="kpi-val">+0.4 %pt</div>
+          <div id="kpi-y1-sub" class="kpi-sub">比較対象 vs 基準（仮置き数値）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-name">中期年（2030年・仮）差</div>
+          <div id="kpi-y5" class="kpi-val">+1.1 %pt</div>
+          <div id="kpi-y5-sub" class="kpi-sub">比較対象 vs 基準（仮置き数値）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-name">終期年（2035年・仮）差</div>
+          <div id="kpi-y10" class="kpi-val">+1.6 %pt</div>
+          <div id="kpi-y10-sub" class="kpi-sub">比較対象 vs 基準（仮置き数値）</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>年次（試作枠）</th>
+              <th>SQ（基準延長）</th>
+              <th>F（比較シナリオ）</th>
+              <th>N3（政策シナリオ）</th>
+              <th>比較差（対象 − 基準）</th>
+              <th>境界・注記</th>
+            </tr>
+          </thead>
+          <tbody id="series-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 計算前提・未検証領域・固定原本の確認 -->
+  <section id="sec-bounds" class="card">
+    <div class="sec-head">
+      <h2>4. 計算前提・未検証領域・固定原本の確認</h2>
+      <span class="sec-sub">既存Visual Reportの境界明示枠組みを継承</span>
+    </div>
+
+    <details class="doc-panel" open>
+      <summary>計算前提と「未計算条件を捏造しない」ルール</summary>
+      <ul>
+        <li>本試作では、あらかじめ計算済みとして登録された条件キーに一致する場合のみ数値を表示します。</li>
+        <li>スライダーで任意の位置に動かしても、対応ケースが存在しない組み合わせは自動的に「未計算」と判定します。</li>
+      </ul>
+    </details>
+
+    <details class="doc-panel">
+      <summary>未検証領域・N/A（対象外／未実装）の扱い</summary>
+      <ul>
+        <li>地域別・所得五分位別の詳細帰着や、一部部門の長期フィードバックは未検証領域として分離し、確定値と混在させません。</li>
+        <li>定義上算出対象外またはデータ未整備の項目は、空白ではなく「N/A」または境界注記で示します。</li>
+      </ul>
+    </details>
+
+    <details class="doc-panel">
+      <summary>固定原本・成果物との対応（差し替え用メタ枠）</summary>
+      <ul>
+        <li>比較ビューの骨格：<code>SPE_F_SQ_N3_Visual_Report_DRAFT_20261129.html</code> の考え方を継承。</li>
+        <li>計算エンジン・出力連携：<code>spe-flatvat/SPE</code> 側の既存成果物および将来の出力専用add-onから生成されるJSONを <code>EMBEDDED_CASES</code> に接続予定。</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<script>
+/**
+ * 将来のSPE出力専用add-onから生成されるデータ構造の試作モデル。
+ * 「未計算の条件を計算結果として表示しない」ため、ここに登録されたキーのみを計算済みとする。
+ */
+const EMBEDDED_CASES = {
+  // キー形式: `${tfp}_${rate}_${vat}_${rebate}`
+  "1_1.5_10_1": {
+    caseId: "CASE_STD_01 (試作ダミー)",
+    label: "標準経済環境・中位政策パラメータ",
+    years: [
+      { year: 2026, sq: -3.2, f: -3.0, n3: -2.8, note: "制度移行期（試作値）" },
+      { year: 2030, sq: -2.9, f: -2.4, n3: -1.8, note: "波及反映期（試作値）" },
+      { year: 2035, sq: -2.6, f: -1.9, n3: -1.0, note: "未検証領域あり（試作値）" }
+    ]
+  },
+  "1_2.5_12_1": {
+    caseId: "CASE_RATE_HIGH_02 (試作ダミー)",
+    label: "金利高目・税率12%ケース",
+    years: [
+      { year: 2026, sq: -3.5, f: -3.1, n3: -2.7, note: "金利前提高め（試作値）" },
+      { year: 2030, sq: -3.4, f: -2.7, n3: -2.0, note: "利払い影響あり（試作値）" },
+      { year: 2035, sq: -3.3, f: -2.5, n3: -1.6, note: "N/A項目あり（試作値）" }
+    ]
+  }
+};
+
+const SECTOR_FACTOR = {
+  general_gov: { name: "一般政府", mult: 1.0 },
+  central:     { name: "中央政府", mult: 0.65 },
+  local:       { name: "地方政府", mult: 0.20 },
+  social_sec:  { name: "社会保障基金", mult: 0.15 }
+};
+
+const METRIC_INFO = {
+  pb:   { name: "プライマリーバランス（対GDP比 %pt）", unit: "%pt", offset: 0 },
+  gdp:  { name: "実質GDP水準（基準比 %差・試作換算）", unit: "%", offset: 2.1 },
+  debt: { name: "公債残高（対GDP比 %pt・試作換算）", unit: "%pt", offset: -4.0 }
+};
+
+const REBATE_LABELS = {
+  "0": "低（0.0x）",
+  "1": "中（1.0x）",
+  "2": "高（2.0x）"
+};
+
+const els = {
+  sector: document.getElementById("sel-sector"),
+  metric: document.getElementById("sel-metric"),
+  base: document.getElementById("sel-base"),
+  target: document.getElementById("sel-target"),
+  tfp: document.getElementById("rng-tfp"),
+  rate: document.getElementById("rng-rate"),
+  vat: document.getElementById("rng-vat"),
+  rebate: document.getElementById("rng-rebate"),
+  valTfp: document.getElementById("val-tfp"),
+  valRate: document.getElementById("val-rate"),
+  valVat: document.getElementById("val-vat"),
+  valRebate: document.getElementById("val-rebate"),
+  statusBox: document.getElementById("compute-status"),
+  statusTitle: document.getElementById("status-title"),
+  statusMeta: document.getElementById("status-meta"),
+  statusPill: document.getElementById("status-pill"),
+  compareCaption: document.getElementById("compare-caption"),
+  uncomputedGuard: document.getElementById("uncomputed-guard"),
+  computedContent: document.getElementById("computed-content"),
+  kpiY1: document.getElementById("kpi-y1"),
+  kpiY5: document.getElementById("kpi-y5"),
+  kpiY10: document.getElementById("kpi-y10"),
+  kpiY1Sub: document.getElementById("kpi-y1-sub"),
+  kpiY5Sub: document.getElementById("kpi-y5-sub"),
+  kpiY10Sub: document.getElementById("kpi-y10-sub"),
+  tbody: document.getElementById("series-tbody")
+};
+
+function fmtNum(n) {
+  const sign = n > 0 ? "+" : "";
+  return `${sign}${n.toFixed(1)}`;
+}
+
+function render() {
+  const tfpVal = Number(els.tfp.value).toString();
+  const rateVal = Number(els.rate.value).toString();
+  const vatVal = Number(els.vat.value).toString();
+  const rebateVal = Number(els.rebate.value).toString();
+
+  els.valTfp.textContent = `${Number(tfpVal).toFixed(1)}%`;
+  els.valRate.textContent = `${Number(rateVal).toFixed(1)}%`;
+  els.valVat.textContent = `${vatVal}%`;
+  els.valRebate.textContent = REBATE_LABELS[rebateVal] || rebateVal;
+
+  const sectorKey = els.sector.value;
+  const metricKey = els.metric.value;
+  const baseKey = els.base.value;
+  const targetKey = els.target.value;
+
+  const sectorObj = SECTOR_FACTOR[sectorKey];
+  const metricObj = METRIC_INFO[metricKey];
+
+  els.compareCaption.textContent = `主体：${sectorObj.name} ｜ 比較：${targetKey} 対 ${baseKey}`;
+
+  const caseKey = `${tfpVal}_${rateVal}_${vatVal}_${rebateVal}`;
+  const matched = EMBEDDED_CASES[caseKey];
+
+  if (!matched) {
+    // 未計算条件：数値を表示しない
+    els.statusBox.className = "status-box status-uncomputed";
+    els.statusTitle.textContent = "未計算の組み合わせ（計算済みケース外）";
+    els.statusMeta.textContent = `条件キー [${caseKey}] は事前計算データに存在しません。`;
+    els.statusPill.innerHTML = "<strong>状態：未計算（非表示）</strong>";
+
+    els.uncomputedGuard.style.display = "block";
+    els.computedContent.style.display = "none";
+    return;
+  }
+
+  // 計算済み条件
+  els.statusBox.className = "status-box status-computed";
+  els.statusTitle.textContent = `計算済みケース：${matched.caseId}`;
+  els.statusMeta.textContent = `${matched.label}（キー: ${caseKey}）`;
+  els.statusPill.innerHTML = "<strong>状態：計算済み</strong>";
+
+  els.uncomputedGuard.style.display = "none";
+  els.computedContent.style.display = "block";
+
+  const rows = matched.years.map((y) => {
+    const transform = (raw) => Number(((raw + metricObj.offset) * sectorObj.mult).toFixed(1));
+    const sqv = transform(y.sq);
+    const fv  = transform(y.f);
+    const n3v = transform(y.n3);
+    const mapScen = { SQ: sqv, F: fv, N3: n3v };
+    const diff = Number((mapScen[targetKey] - mapScen[baseKey]).toFixed(1));
+    return {
+      year: y.year,
+      sq: sqv,
+      f: fv,
+      n3: n3v,
+      diff,
+      note: y.note
+    };
+  });
+
+  const kpiTargets = [els.kpiY1, els.kpiY5, els.kpiY10];
+  const kpiSubs = [els.kpiY1Sub, els.kpiY5Sub, els.kpiY10Sub];
+  rows.forEach((r, idx) => {
+    kpiTargets[idx].textContent = `${fmtNum(r.diff)} ${metricObj.unit}`;
+    kpiSubs[idx].textContent = `${targetKey} − ${baseKey}（${sectorObj.name}・試作値）`;
+  });
+
+  els.tbody.innerHTML = rows.map((r) => `
+    <tr>
+      <td><strong>${r.year}年</strong></td>
+      <td>${r.sq.toFixed(1)} ${metricObj.unit}</td>
+      <td>${r.f.toFixed(1)} ${metricObj.unit}</td>
+      <td>${r.n3.toFixed(1)} ${metricObj.unit}</td>
+      <td><strong>${fmtNum(r.diff)} ${metricObj.unit}</strong></td>
+      <td>${r.note}</td>
+    </tr>
+  `).join("");
+}
+
+document.querySelectorAll("[data-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const p = btn.getAttribute("data-preset");
+    if (p === "base_std") {
+      els.tfp.value = "1.0";
+      els.rate.value = "1.5";
+      els.vat.value = "10";
+      els.rebate.value = "1";
+    } else if (p === "high_rate") {
+      els.tfp.value = "1.0";
+      els.rate.value = "2.5";
+      els.vat.value = "12";
+      els.rebate.value = "1";
+    } else if (p === "uncomputed_demo") {
+      els.tfp.value = "2.0";
+      els.rate.value = "1.5";
+      els.vat.value = "14";
+      els.rebate.value = "2";
+    }
+    render();
+  });
+});
+
+[els.sector, els.metric, els.base, els.target, els.tfp, els.rate, els.vat, els.rebate]
+  .forEach((el) => el.addEventListener("input", render));
+
+render();
+</script>
+</body>
+</html>

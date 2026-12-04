@@ -1,0 +1,3927 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPE 政策シミュレーション比較UI プロトタイプ v1</title>
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-2: #eef2f7;
+    --text: #151d29;
+    --muted: #4b5a6d;
+    --border: #d3dce6;
+    --primary: #1d4ed8;
+    --primary-bg: #e8efff;
+    --computed-bg: #e6f7f4;
+    --computed-bd: #0f766e;
+    --computed-fg: #064e3b;
+    --uncomp-bg: #fef2f2;
+    --uncomp-bd: #dc2626;
+    --uncomp-fg: #7f1d1d;
+    --na-bg: #f1f5f9;
+    --na-bd: #64748b;
+    --na-fg: #334155;
+    --diag-bg: #fffbeb;
+    --diag-bd: #d97706;
+    --diag-fg: #78350f;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 14.5px;
+  }
+
+  header.sticky-hdr {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .hdr-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hdr-title {
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--primary);
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+  nav.top-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav.top-nav a {
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface-2);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  nav.top-nav a:hover {
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+
+  main {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .sec-hdr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--surface-2);
+  }
+  .sec-hdr h2 { margin: 0; font-size: 18px; }
+  .sec-note { font-size: 12px; color: var(--muted); }
+
+  .state-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .st-computed { background: var(--computed-bg); border-color: var(--computed-bd); color: var(--computed-fg); }
+  .st-uncomputed { background: var(--uncomp-bg); border-color: var(--uncomp-bd); color: var(--uncomp-fg); }
+  .st-na { background: var(--na-bg); border-color: var(--na-bd); color: var(--na-fg); }
+
+  .flow-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fafcff;
+    padding: 8px;
+  }
+  .flow-scroll svg {
+    display: block;
+    min-width: 640px;
+    width: 100%;
+    height: auto;
+  }
+  .policy-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (min-width: 760px) {
+    .policy-cards { grid-template-columns: repeat(3, 1fr); }
+  }
+  .p-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+  }
+  .p-box.active, .p-box:hover {
+    border-color: var(--primary);
+    background: #f8faff;
+  }
+  .p-box h3 { margin: 0 0 6px; font-size: 14.5px; color: var(--primary); }
+  .p-box p { margin: 0; font-size: 13px; }
+
+  .preset-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .preset-strip strong { font-size: 12.5px; color: var(--muted); }
+  button.btn-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button.btn-chip:hover {
+    border-color: var(--primary);
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .ctrl-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .ctrl-group {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #fcfdff;
+  }
+  .ctrl-group-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .field { margin-bottom: 10px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--muted);
+  }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+  }
+
+  .status-banner {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (min-width: 640px) {
+    .kpi-row { grid-template-columns: repeat(4, 1fr); }
+  }
+  .kpi-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #fcfdff;
+  }
+  .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-num { font-size: 19px; font-weight: 700; margin: 4px 0; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+  .chart-box {
+    margin-top: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fafcff;
+    overflow-x: auto;
+  }
+  .chart-box svg {
+    display: block;
+    min-width: 580px;
+    width: 100%;
+    height: auto;
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    margin-top: 8px;
+    color: var(--muted);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-sw { width: 14px; height: 3px; display: inline-block; border-radius: 2px; }
+
+  .tbl-wrap {
+    margin-top: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--surface-2);
+    text-align: left;
+  }
+  th { background: var(--surface-2); font-weight: 700; font-size: 12px; }
+
+  .decomp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  @media (min-width: 760px) {
+    .decomp-grid { grid-template-columns: 1.2fr 1fr; }
+  }
+  .decomp-panel {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #fcfdff;
+  }
+  .decomp-panel h3 { margin: 0 0 8px; font-size: 14.5px; }
+  .bar-row { margin-bottom: 8px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 3px; }
+  .bar-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+  .bar-fill.slack { background: #d97706; }
+
+  details.meta-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    background: #fcfdff;
+  }
+  details.meta-box:last-child { margin-bottom: 0; }
+  details.meta-box summary { font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  details.meta-box ul { margin: 8px 0 2px 18px; padding: 0; font-size: 13px; }
+  details.meta-box li { margin-bottom: 4px; }
+  code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header class="sticky-hdr">
+  <div class="hdr-inner">
+    <div class="hdr-title">
+      <span>SPE 政策シミュレーション比較 UI</span>
+      <span class="pill">PROTOTYPE v1</span>
+    </div>
+    <nav class="top-nav">
+      <a href="#sec-policy">1. 政策の仕組み</a>
+      <a href="#sec-controls">2. 条件選択</a>
+      <a href="#sec-compare">3. 比較推移・表</a>
+      <a href="#sec-c5">4. C5 構造分解</a>
+      <a href="#sec-provenance">5. 出典・境界</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="sec-policy" class="card">
+    <div class="sec-hdr">
+      <h2>1. 政策セットの制度・経済・財政構造（単独閲覧可）</h2>
+      <span class="sec-note">シミュレーション数値を見なくても政策の枠組みと作用経路を確認可能</span>
+    </div>
+    <div class="flow-scroll">
+      <svg viewBox="0 0 780 190" role="img" aria-label="政策セットの制度・経済・財政構造図">
+        <rect x="12" y="14" width="218" height="162" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="121" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">① 政策セット（SQ / F / N3）</text>
+        <rect x="26" y="48" width="190" height="48" rx="8" fill="#fff" stroke="#60a5fa"/>
+        <text x="121" y="69" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">税制・負担ルール</text>
+        <text x="121" y="85" text-anchor="middle" font-size="10.5" fill="#475569">現行延長（SQ）／比較（F）／政策（N3）</text>
+        <rect x="26" y="106" width="190" height="54" rx="8" fill="#fff" stroke="#60a5fa"/>
+        <text x="121" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">給付・所得／賃金連動</text>
+        <text x="121" y="145" text-anchor="middle" font-size="10.5" fill="#475569">家計可処分所得・C4連動要素</text>
+
+        <rect x="276" y="14" width="228" height="162" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+        <text x="390" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">② 経済経路・C5構造分解</text>
+        <rect x="290" y="48" width="200" height="48" rx="8" fill="#fff" stroke="#4ade80"/>
+        <text x="390" y="69" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">需要側：消費・投資・その他需要</text>
+        <text x="390" y="85" text-anchor="middle" font-size="10.5" fill="#475569">実質GDP・名目GDPへの波及</text>
+        <rect x="290" y="106" width="200" height="54" rx="8" fill="#fff" stroke="#4ade80"/>
+        <text x="390" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">供給側：供給コア・吸収・余力</text>
+        <text x="390" y="145" text-anchor="middle" font-size="10.5" fill="#475569">未吸収供給余力は実現GDPと区別</text>
+
+        <rect x="550" y="14" width="218" height="162" rx="10" fill="#fefce8" stroke="#fde047"/>
+        <text x="659" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">③ 財政・主体別帰着</text>
+        <rect x="564" y="48" width="190" height="112" rx="8" fill="#fff" stroke="#facc15"/>
+        <text x="659" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">税収・PB・条件付き債務</text>
+        <text x="659" y="94" text-anchor="middle" font-size="10.5" fill="#475569">・計算済みの財政主体のみ表示</text>
+        <text x="659" y="114" text-anchor="middle" font-size="10.5" fill="#475569">・未接続主体／項目は N/A 明示</text>
+        <text x="659" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">※実債務・財政収支定義を区別</text>
+      </svg>
+    </div>
+    <div class="policy-cards">
+      <div class="p-box active" data-link-target="sec-compare">
+        <h3>制度・政策セット（SQ / F / N3）</h3>
+        <p>現行延長（SQ）、比較基準（F）、政策案（N3）の違いと、基準ケース比・政策セット間差分を比較します。</p>
+      </div>
+      <div class="p-box" data-link-target="sec-c5">
+        <h3>需要・供給とC5構造分解</h3>
+        <p>実質GDP変化を需要要素と供給コア・吸収済み供給効果・未吸収供給余力に分けて読み解きます。</p>
+      </div>
+      <div class="p-box" data-link-target="sec-provenance">
+        <h3>財政帰着と計算境界</h3>
+        <p>税収・PB・条件付き債務と、未計算／N/A／診断・感度分析の境界を固定成果と照合します。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-controls" class="card">
+    <div class="sec-hdr">
+      <h2>2. 比較条件・経済環境・政策パラメータ選択</h2>
+      <span class="sec-note">実計算データが存在する組合せのみ表示／未計算は数値を出さず明示</span>
+    </div>
+    <div class="preset-strip">
+      <strong>クイック切替：</strong>
+      <button type="button" class="btn-chip" data-preset="c4_n3_sq">C4実計算：N3 vs SQ（条件A / 標準経路）</button>
+      <button type="button" class="btn-chip" data-preset="c4_f_sq">C4実計算：F vs SQ（条件A / 標準経路）</button>
+      <button type="button" class="btn-chip" data-preset="uncomputed_sample">未計算ケース例（条件C / 停滞経路・未計算）</button>
+      <button type="button" class="btn-chip" data-preset="na_sample">未接続（N/A）例</button>
+    </div>
+
+    <div class="ctrl-grid">
+      <div class="ctrl-group">
+        <div class="ctrl-group-title"><span>① 表示対象・モデル</span></div>
+        <div class="field">
+          <label for="sel-model">モデルバージョン</label>
+          <select id="sel-model">
+            <option value="C4_COLAB">C4（Colab実行成果 / 固定Commit連携）</option>
+            <option value="M20_BASE">M20（共通経済財政固定基準）</option>
+            <option value="C4_1_FUTURE">C4.1（将来拡張枠・未接続）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sel-metric">表示指標</label>
+          <select id="sel-metric">
+            <option value="real_gdp">実質GDP</option>
+            <option value="nominal_gdp">名目GDP</option>
+            <option value="tax_revenue">税収</option>
+            <option value="pb">プライマリーバランス（PB）</option>
+            <option value="cond_debt">条件付き債務</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sel-sector">財政・集計主体</label>
+          <select id="sel-sector">
+            <option value="consolidated_or_macro">マクロ／統合（計算済対象）</option>
+            <option value="central_detail">中央政府（未接続・N/A確認用）</option>
+            <option value="local_detail">地方政府（未接続・N/A確認用）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-group-title"><span>② 比較対象・経済環境・政策パラメータ</span></div>
+        <div class="field">
+          <label for="sel-policy">比較対象政策セット</label>
+          <select id="sel-policy">
+            <option value="N3">N3</option>
+            <option value="F">F</option>
+            <option value="SQ">SQ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sel-base">基準ケース</label>
+          <select id="sel-base">
+            <option value="SQ">SQ（基準）</option>
+            <option value="F">F</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sel-cond">条件区分（A / C）</label>
+          <select id="sel-cond">
+            <option value="A">条件 A</option>
+            <option value="C">条件 C</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sel-growth">既存4成長経路</label>
+          <select id="sel-growth">
+            <option value="BASE_1PCT">BASE_1PCT（基準1%成長経路）</option>
+            <option value="DECLINE_1_06_03">DECLINE_1_06_03（減衰経路）</option>
+            <option value="NEGATIVE_M05">NEGATIVE_M05（マイナス成長経路）</option>
+            <option value="STAGNATION_0">STAGNATION_0（ゼロ停滞経路）</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="status-banner" class="status-banner st-computed" role="status">
+      <div>
+        <div id="status-headline" style="font-weight:700; font-size:14px;">確認中</div>
+        <div id="status-detail" style="font-size:12.5px;"></div>
+      </div>
+      <span id="status-badge" class="state-badge st-computed">実計算済み</span>
+    </div>
+  </section>
+
+  <section id="sec-compare" class="card">
+    <div class="sec-hdr">
+      <h2>3. 2026〜2055年 政策比較（数値カード・年次推移グラフ・比較表）</h2>
+      <span class="sec-note">短期（2026-2030）／中期（2031-2040）／長期（2041-2055）</span>
+    </div>
+
+    <div id="guard-panel" style="display:none; padding:16px; border-radius:10px; border:1px dashed var(--uncomp-bd); background:var(--uncomp-bg); color:var(--uncomp-fg);">
+      <strong id="guard-title">未計算のため数値を表示しません</strong>
+      <p id="guard-desc" style="margin:6px 0 0; font-size:13px;"></p>
+    </div>
+
+    <div id="data-panel">
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-lbl">初期年（2026年）比較対象</div>
+          <div id="kpi-2026" class="kpi-num">-</div>
+          <div id="kpi-2026-diff" class="kpi-sub">基準比：-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">中期目安（2035年）比較対象</div>
+          <div id="kpi-2035" class="kpi-num">-</div>
+          <div id="kpi-2035-diff" class="kpi-sub">基準比：-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">長期目安（2045年）比較対象</div>
+          <div id="kpi-2045" class="kpi-num">-</div>
+          <div id="kpi-2045-diff" class="kpi-sub">基準比：-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">終期（2055年）比較対象</div>
+          <div id="kpi-2055" class="kpi-num">-</div>
+          <div id="kpi-2055-diff" class="kpi-sub">基準比：-</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <svg id="trend-svg" viewBox="0 0 760 230" role="img" aria-label="2026年から2055年の年次推移グラフ"></svg>
+        <div class="legend-row">
+          <span class="leg-item"><span class="leg-sw" style="background:#1d4ed8;"></span>比較対象（選択中）</span>
+          <span class="leg-item"><span class="leg-sw" style="background:#0f766e;"></span>基準ケース</span>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>年次</th>
+              <th>期間区分</th>
+              <th>基準ケース</th>
+              <th>比較対象</th>
+              <th>基準比差分（対象 − 基準）</th>
+              <th>注記・境界</th>
+            </tr>
+          </thead>
+          <tbody id="annual-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-c5" class="card">
+    <div class="sec-hdr">
+      <h2>4. 経済効果の構造分解（C5 連携ビュー）</h2>
+      <span class="sec-note">供給余力と実現GDPへの寄与を区別し、単純加算しない境界を表示</span>
+    </div>
+    <div class="decomp-grid">
+      <div class="decomp-panel">
+        <h3>実現GDP変化への寄与要素</h3>
+        <div id="c5-contrib-bars"></div>
+      </div>
+      <div class="decomp-panel">
+        <h3>未吸収供給余力と定義上の注意</h3>
+        <div id="c5-slack-box"></div>
+        <ul style="margin:10px 0 0 18px; padding:0; font-size:12.5px; color:var(--muted);">
+          <li><strong>未吸収供給余力</strong>は実現GDPの加算項目と混同せず、別途確認します。</li>
+          <li><strong>条件付き債務</strong>と<strong>実債務</strong>、および<strong>PB</strong>と<strong>財政収支</strong>は定義が異なるため混在させません。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-provenance" class="card">
+    <div class="sec-hdr">
+      <h2>5. 計算出典・前提・限界・固定基準の維持</h2>
+      <span class="sec-note">固定Commit参照と運用制約</span>
+    </div>
+    <details class="meta-box" open>
+      <summary>参照固定Commit・実計算データ接続方式</summary>
+      <ul id="provenance-list"></ul>
+    </details>
+    <details class="meta-box">
+      <summary>維持事項・対象外範囲</summary>
+      <ul>
+        <li>M20・C4・C5固定成果は変更せず、<code>M19</code>・<code>RP-023</code>（HOLD）、<code>RP-024</code>（PENDING）を維持します。</li>
+        <li>C4.1以降の追加開発成果、台湾有事・南海トラフ等のリスク条件、jpfs独立外部比較、R4評価、任意パラメータ新規計算、新規政策セット追加は将来拡張枠として扱います。</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<script id="spe-v1-data" type="application/json">
+{
+  "generated_at": "2026-12-04T23:24:50.982941+00:00",
+  "source_mode": "colab_extracted_real_data",
+  "fixed_commits": {
+    "M20": "cd441e1c24d79ebd0ea9eb718081bf201deeed68",
+    "C5": "e18b87ad32d9a70d8c7b061bffb7f98b193bcf30",
+    "C4_WORK": "10e49fdaf8970827918a57781a6d3bc75f896471",
+    "C4_COLAB": "7c519ca60e8a78a7ace4a96a666b13a3822c11e5"
+  },
+  "na_sectors": [
+    "central_detail",
+    "local_detail"
+  ],
+  "series_by_key": {
+    "C4_COLAB|N3|A|BASE_1PCT|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 580.0,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 551.953197396485,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 553.0804660469634,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 552.5706541908235,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 553.6370374679183,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 539.2956905365339,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 531.8879715994677,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 536.4351984228996,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 534.3595030024599,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 531.4434063009365,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 532.6003024884066,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 532.6845107517354,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 522.5705261513286,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 525.166449328057,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 520.9870974476956,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 515.0329186691899,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 513.4812255740468,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 513.5496221780462,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 504.6463768401959,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 507.59549326152086,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 503.46292437620923,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 498.248175957661,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 497.04389314145084,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 497.0237771116417,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 488.1570433860556,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 491.42650806099704,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 488.06721443645125,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 483.683205178601,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 483.30786851235735,
+          "note": "C5_Annual.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 484.0745079788815,
+          "note": "C5_Annual.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/c5/BOTH/C5_Annual.csv"
+    },
+    "C4_COLAB|N3|A|DECLINE_1_06_03|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 580.0,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 555.3405107339021,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 559.6711995131845,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 562.3698405894244,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 564.0628067934985,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 549.1035891919893,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 540.6185303706751,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 547.0768466053487,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 547.3597558851276,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 545.1332204347794,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 547.5494376922811,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 548.8890418906896,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 539.0722979570115,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 542.8738627828882,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 539.3805255776257,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 534.1299247548898,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 533.6209552855745,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 535.102046550102,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 527.011320419244,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 530.5162917999024,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 526.4591751242199,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 521.2505330146228,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 520.3564646832414,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 520.7412349421692,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 511.54378674933065,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 515.4163038220516,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 512.099816039898,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 507.6515785152524,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 507.5201517171215,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 508.6159407553307,
+          "note": "C4_Annual_DECLINE_1_06_03.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/deliver/C4_Annual_DECLINE_1_06_03.csv"
+    },
+    "C4_COLAB|N3|A|NEGATIVE_M05|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 580.0,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 546.8780424808746,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 542.941580558071,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 537.425564296141,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 530.9759751843296,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 508.97900666959777,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 493.4240157616102,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 491.7455975032024,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 484.5235919096429,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 477.1381589713792,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 473.8367069050441,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 469.5658266211656,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 455.7665515795456,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 453.69004469830844,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 445.5265128822891,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 436.037149094514,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 430.55228550416,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 426.8263965373294,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 415.53197799535224,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 414.89157090812085,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 408.3311112380554,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 400.9582284519386,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 397.0162688217519,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 394.0973348636913,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 383.92908328786626,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 383.72830590486313,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 378.1400527549968,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 371.7788619723087,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 368.66587198236334,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 366.48084519243463,
+          "note": "C4_Annual_NEGATIVE_M05.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/deliver/C4_Annual_NEGATIVE_M05.csv"
+    },
+    "C4_COLAB|N3|A|STAGNATION_0|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 580.0,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 549.6988652320167,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 548.4899130946984,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 545.6565379171583,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 541.8400192506675,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 522.0875021190735,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 508.76390883638175,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 509.637693541636,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 504.7373479043927,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 499.61076094082273,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 498.71875976660937,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 496.8078410173111,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 484.7938339884385,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 485.13563683259355,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 478.9473815531043,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 471.25828855386914,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 467.81799643029643,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 466.2033835535861,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 456.27526438616843,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 457.9293824475582,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 453.0360966257961,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 447.17738618773524,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 445.0679198259549,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 444.05800651408487,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 434.858609294055,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 436.8469464014904,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 432.7123478902836,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 427.6424136130167,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 426.24232682149113,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 425.8838114277946,
+          "note": "C4_Annual_STAGNATION_0.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/deliver/C4_Annual_STAGNATION_0.csv"
+    },
+    "C4_COLAB|F|A|BASE_1PCT|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 107.44170721299999,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 106.647097281,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 105.93389894933334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 105.44121188466666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 104.2120472195,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 105.378267574,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 105.29923487616666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 102.57993484208333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 100.72390294175,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 99.27388745683334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 96.898936962,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 94.68449719475001,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 94.48951756966666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 92.10209572333333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 90.6581586885,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 89.78948118116666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 88.09477029941667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 85.98363465883334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 85.49542432525,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 83.07014863291667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 81.54996907499999,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 80.48450637391666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 78.74165223825,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 76.72824818975,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 76.20631068083334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 73.95361393516667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 72.46344867958332,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 71.3924027095,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 69.707036446,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 67.77911882708334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/gfs/BASE_1PCT_BOTH_N3/Stock_Flow_Bridge.csv"
+    },
+    "C4_COLAB|SQ|A|BASE_1PCT|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 600.0,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 615.091721519,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 633.088791002,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 649.708514595,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 671.9979171203333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 678.1553699973333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 693.8030882563334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 720.3789810133334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 739.9962114316667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 756.0244554300001,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 779.3589573476667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 802.1324877886667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 810.128962065,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 836.5248869123334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 855.435164211,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 869.2243690263334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 891.1280901803333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 916.7056421243333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 926.0647162893333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 956.535708776,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 977.2914052176666,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 993.5878227133334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 1018.7735426663334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 1047.97118533,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 1058.479944083,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 1093.7299229063333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 1118.595684123,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 1138.4853460893335,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 1168.937172653,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 1204.0900293833333,
+          "note": "Annual.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/gfs/BASE_1PCT_OFF_SQ/Annual.csv"
+    },
+    "C4_COLAB|F|A|DECLINE_1_06_03|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 107.44170721299999,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 106.647097281,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 105.93389894933334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 105.44121188466666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 104.2120472195,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 105.378267574,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 105.29923487616666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 102.57993484208333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 100.72390294175,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 99.54397780250001,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 97.42363263108332,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 95.45225540441668,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 95.51531035033332,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 93.35197097066667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 92.14040847516667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 91.50499642508333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 90.02165634075,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 88.10001368541667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 87.83421907975001,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 85.73682378000001,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 84.5644132385,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 83.84486147025,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 82.40825805291666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 80.67390152691667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 80.49668621558332,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 78.46858307758333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 77.24772130383333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 76.44887671716667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 74.98435672983334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 73.24713568841666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/gfs/DECLINE_1_06_03_BOTH_N3/Stock_Flow_Bridge.csv"
+    },
+    "C4_COLAB|SQ|A|DECLINE_1_06_03|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 600.0,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 615.091721519,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 633.088791002,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 649.708514595,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 671.9979171203333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 678.1553699973333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 693.8030882563334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 720.3789810133334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 739.9962114316667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 754.0720911556667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 775.3529928196667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 795.9774149210001,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 801.854097505,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 825.8701709353332,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 842.4211460783332,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 853.821030477,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 873.1300618006667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 895.9587072756667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 902.8324484503333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 928.4344527630001,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 944.4992940276667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 956.0378488786668,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 976.0264655686666,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 999.7262677486666,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 1005.4070445053334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 1034.4009138403333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 1053.539567213,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 1067.663723834,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 1091.5923994843333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 1119.7879268423333,
+          "note": "Annual.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/gfs/DECLINE_1_06_03_OFF_SQ/Annual.csv"
+    },
+    "C4_COLAB|F|A|NEGATIVE_M05|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 107.44170721299999,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 107.76772414725001,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 108.13205033866667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 108.76049366891665,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 108.88802094666666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 111.61073822858333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 112.72414434616667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 110.95549442283334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 110.10557418183333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 109.6570284,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 108.17188285091667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 106.84095072666666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 107.806125317,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 106.22085420091666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 105.74241099958333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 105.88543100316667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 105.04450740991666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 103.65875083958333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 104.28200905158333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 102.50532424250001,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 101.91189516924999,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 101.88443139408334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 101.03702370424999,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 99.85307231441668,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 100.67181966558333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 99.18936967616666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 98.80893883083333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 98.98954431758334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 98.37711112483333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 97.43354286791667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/gfs/NEGATIVE_M05_BOTH_N3/Stock_Flow_Bridge.csv"
+    },
+    "C4_COLAB|SQ|A|NEGATIVE_M05|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 600.0,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 609.058024805,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 620.765423876,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 630.885691459,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 646.2928970023332,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 645.993723892,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 654.727525313,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 673.4635273333333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 685.5262295120001,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 693.9242869296667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 708.8756902076666,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 723.0707266816667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 723.6963548240001,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 740.5393544039999,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 750.768803603,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 756.068199028,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 768.3635076496666,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 783.7257626366667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 784.9263128923334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 803.72782547,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 814.546208847,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 821.0470357403333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 834.8675568926666,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 851.9329637309999,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 853.4554789573334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 874.5445126423333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 887.7014524016666,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 896.0932493436667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 912.8028819793334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 933.1938322166667,
+          "note": "Annual.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/gfs/NEGATIVE_M05_OFF_SQ/Annual.csv"
+    },
+    "C4_COLAB|F|A|STAGNATION_0|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 107.44170721299999,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 107.39047377858333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 107.39151603183335,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 107.64750568708332,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 107.3058890515,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 109.45746144716666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 110.147384126,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 108.03586734483333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 106.82020920916666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 106.00387362,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 104.19008565266667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 102.52616980558334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 103.05334361575001,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 101.15515406925,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 100.30144106841668,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 100.04854742466667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 98.86530730641665,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 97.17472829591667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 97.29703406191668,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 95.16203661125,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 94.07257320241666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 93.45990421141666,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 92.04679092650001,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 90.301934175,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 90.29907095283333,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 88.19932131516667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 87.03303827274999,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 86.36022646283334,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 84.96839829716667,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 83.28439738075,
+          "note": "Stock_Flow_Bridge.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/gfs/STAGNATION_0_BOTH_N3/Stock_Flow_Bridge.csv"
+    },
+    "C4_COLAB|SQ|A|STAGNATION_0|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 600.0,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 611.069257043,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 624.852899994,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 637.0978875956666,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 654.7341716073333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 656.5019626919999,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 667.4304181363333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 688.6383796220001,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 703.0555922853333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 713.8076674143334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 731.3284119143333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 748.1279505643333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 750.9489017503333,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 770.648872509,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 783.4323370803335,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 791.198355732,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 806.2790909693334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 824.583226609,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 828.0633946953334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 850.1875482496666,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 863.7676603379999,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 872.9558159040001,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 889.9032676563334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 910.2892271353334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 914.161217449,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 939.0976978586667,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 955.3396269436666,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 966.7180370343334,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 987.0300661800001,
+          "note": "Annual.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 1011.2762725270001,
+          "note": "Annual.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/gfs/STAGNATION_0_OFF_SQ/Annual.csv"
+    },
+    "C4_COLAB|N3|C|BASE_1PCT|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 580.0,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 555.056288047,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 562.049279361,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 568.818075537,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 577.3197080975,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 568.016512578,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 566.019255063,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 579.5046319415001,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 581.8444037265,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 584.6115460599999,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 593.9859311294999,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 599.2677329245,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 591.268437739,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 602.396470572,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 601.2910564555,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 599.5946052325,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 604.5628334810001,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 610.1362685275001,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 603.4029390779999,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 615.959842533,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 615.49635584,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 615.097937966,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 621.1542235555,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 627.2862410825,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 620.546510034,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 633.8095915905001,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 634.0352559969999,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 634.3067154610001,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 641.370468097,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 648.5435353655,
+          "note": "Gap_Annual.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/jobs/C_BASE_1PCT/common/runtime/Gap_Annual.csv"
+    },
+    "C4_COLAB|SQ|C|BASE_1PCT|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": -3.799434796475,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": -9.12262001675,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": -15.3172168363,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": -17.78663945115,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": -19.26755405865,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": -20.0342808627,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": -20.6548590292,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": -21.35745686925,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": -22.66085173795,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": -23.60322460335,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": -24.6571347852,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": -25.4177587581,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": -26.0706918138,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": -26.28503740465,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": -26.2984746227,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": -26.26950103415,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": -26.0899848446,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": -25.86499307465,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": -25.62691401035,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": -25.3735436455,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": -25.1006642378,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": -24.88421006125,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": -24.65264967415,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": -24.4442069607,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": -24.23080450265,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": -24.00459825255,
+          "note": "Gap_vs_SQ.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/jobs/C_BASE_1PCT/common/runtime/Gap_vs_SQ.csv"
+    },
+    "C4_COLAB|N3|C|DECLINE_1_06_03|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 580.0,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 555.056288047,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 562.049279361,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 568.818075537,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 577.3197080975,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 568.016512578,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 566.019255063,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 579.5046319415001,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 581.8444037265,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 582.2198786735,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 589.1324436125001,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 591.928958522,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 581.6108502205,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 590.1121697745,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 586.586088987,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 582.5006221295,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 584.8908144175,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 587.8459830335,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 578.9454342905,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 586.7457142139999,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 582.0738928725,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 577.5038808575,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 579.005690629,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 580.5316570345,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 570.1458761045,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 578.1877056085,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 574.2387894789999,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 570.3725616745,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 572.602145693,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 574.8792988535,
+          "note": "Gap_Annual.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/jobs/C_DECLINE_1_06_03/common/runtime/Gap_Annual.csv"
+    },
+    "C4_COLAB|SQ|C|DECLINE_1_06_03|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": -3.799434796475,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": -9.12262001675,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": -15.3172168363,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": -17.78663945115,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": -19.26755405865,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": -20.03131152265,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": -20.6495454783,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": -21.3516316163,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": -22.6504509139,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": -23.5892908853,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": -24.63457868025,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": -25.38917710155,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": -26.03701482675,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": -26.24705136735,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": -26.2570969094,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": -26.2194178693,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": -26.0335152217,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": -25.80213666495,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": -25.55742598505,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": -25.2982578942,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": -25.0208924536,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": -24.7973584631,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": -24.5618090873,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": -24.33482272845,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": -24.1250026487,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": -23.8969746753,
+          "note": "Gap_vs_SQ.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/jobs/C_DECLINE_1_06_03/common/runtime/Gap_vs_SQ.csv"
+    },
+    "C4_COLAB|N3|C|NEGATIVE_M05|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 580.0,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 546.812878949,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 545.4787187,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 543.849224446,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 543.5618754985001,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 526.42007758,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 516.1412550615,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 520.1600468409999,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 514.1215238635,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 508.530860328,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 508.655638594,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 505.14092862999996,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 490.82350192449996,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 492.38059305499996,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 483.99786095599995,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 475.110809429,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 471.5464711585,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 468.4919461825,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 456.030368417,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 458.3692007185,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 450.9018523415,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 443.6134026875,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 441.096521714,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 438.6145904375,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 427.115056033,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 429.6274351485,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 423.12512558000003,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 416.760923411,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 414.946658845,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 413.175497667,
+          "note": "Gap_Annual.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/jobs/C_NEGATIVE_M05/common/runtime/Gap_Annual.csv"
+    },
+    "C4_COLAB|SQ|C|NEGATIVE_M05|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": -3.796811480935,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": -9.11641882535,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": -15.27867177235,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": -17.73572242565,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": -19.17534051565,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": -19.93438131825,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": -20.56704812515,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": -21.29822294275,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": -22.2018683714,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": -22.9623316092,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": -23.6496850867,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": -24.24970624805,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": -24.8221901224,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": -24.99278079965,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": -24.9921180241,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": -24.93721460675,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": -24.75004057285,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": -24.5190387503,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": -24.2697203512,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": -24.00720408415,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": -23.7392219218,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": -23.5061180276,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": -23.27472236735,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": -23.05129319405,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": -22.83937171305,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": -22.61005778735,
+          "note": "Gap_vs_SQ.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/jobs/C_NEGATIVE_M05/common/runtime/Gap_vs_SQ.csv"
+    },
+    "C4_COLAB|N3|C|STAGNATION_0|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 580.0,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 549.560681982,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 550.974690191,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 552.089223421,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": 554.6464056990001,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": 540.0096207515,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": 532.3539024095,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": 539.3517455425,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": 535.9111055115,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": 532.884400422,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": 535.829966426,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": 534.962466544,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": 522.621377175,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": 527.0771194455,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": 520.902468269,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": 514.106108278,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": 512.997739576,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": 512.3903474645,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": 501.4538054695,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": 506.6665313745,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": 501.0659580115,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": 495.58649712700003,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": 495.3618389595,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": 495.158094246,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": 484.7655401285,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": 490.13802010999996,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": 485.2829049795,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": 480.52131714949996,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": 480.933836167,
+          "note": "Gap_Annual.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": 481.38400921749997,
+          "note": "Gap_Annual.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/jobs/C_STAGNATION_0/common/runtime/Gap_Annual.csv"
+    },
+    "C4_COLAB|SQ|C|STAGNATION_0|consolidated_or_macro|real_gdp": {
+      "rows": [
+        {
+          "year": 2026,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2027,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2028,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2029,
+          "val": 0.0,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2030,
+          "val": -3.797672857925,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2031,
+          "val": -9.11847400515,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2032,
+          "val": -15.29136993725,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2033,
+          "val": -17.7526168543,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2034,
+          "val": -19.2057082425,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2035,
+          "val": -19.96736326995,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2036,
+          "val": -20.596326985,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2037,
+          "val": -21.31861513285,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2038,
+          "val": -22.20969971985,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2039,
+          "val": -22.96540440355,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2040,
+          "val": -23.64928288745,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2041,
+          "val": -24.247952676,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2042,
+          "val": -24.8199299708,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2043,
+          "val": -24.98946573645,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2044,
+          "val": -24.9874678036,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2045,
+          "val": -24.93231770245,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2046,
+          "val": -24.7425651206,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2047,
+          "val": -24.5101461497,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2048,
+          "val": -24.25965623965,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2049,
+          "val": -23.99475391005,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2050,
+          "val": -23.7242849333,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2051,
+          "val": -23.49059849005,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2052,
+          "val": -23.2557275524,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2053,
+          "val": -23.03044725485,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2054,
+          "val": -22.8168532744,
+          "note": "Gap_vs_SQ.csv (mean)"
+        },
+        {
+          "year": 2055,
+          "val": -22.5846226397,
+          "note": "Gap_vs_SQ.csv (mean)"
+        }
+      ],
+      "source": "handoff/colab-c4-addon-20261205/outputs/handoff/chatgpt-c4-economic-fiscal-addon-20261205/spe-c4-y3dyko08/results/jobs/C_STAGNATION_0/common/runtime/Gap_vs_SQ.csv"
+    }
+  },
+  "c5_decomposition": {},
+  "diagnostics": {
+    "past_income_diagnostic_max_real_gdp_difference": 0.11678348203184896,
+    "diagnostic_as_is_max_real_gdp_error": 0.0,
+    "fixed_c5_off_max_error": 0.0
+  }
+}
+</script>
+
+<script>
+(function () {
+  const BUNDLE = JSON.parse(document.getElementById("spe-v1-data").textContent);
+  const els = {
+    model: document.getElementById("sel-model"),
+    metric: document.getElementById("sel-metric"),
+    sector: document.getElementById("sel-sector"),
+    policy: document.getElementById("sel-policy"),
+    base: document.getElementById("sel-base"),
+    cond: document.getElementById("sel-cond"),
+    growth: document.getElementById("sel-growth"),
+    banner: document.getElementById("status-banner"),
+    headline: document.getElementById("status-headline"),
+    detail: document.getElementById("status-detail"),
+    badge: document.getElementById("status-badge"),
+    guard: document.getElementById("guard-panel"),
+    guardTitle: document.getElementById("guard-title"),
+    guardDesc: document.getElementById("guard-desc"),
+    dataPanel: document.getElementById("data-panel"),
+    tbody: document.getElementById("annual-tbody"),
+    svg: document.getElementById("trend-svg"),
+    contribBars: document.getElementById("c5-contrib-bars"),
+    slackBox: document.getElementById("c5-slack-box"),
+    provList: document.getElementById("provenance-list"),
+    kpis: {
+      2026: [document.getElementById("kpi-2026"), document.getElementById("kpi-2026-diff")],
+      2035: [document.getElementById("kpi-2035"), document.getElementById("kpi-2035-diff")],
+      2045: [document.getElementById("kpi-2045"), document.getElementById("kpi-2045-diff")],
+      2055: [document.getElementById("kpi-2055"), document.getElementById("kpi-2055-diff")]
+    }
+  };
+
+  function renderProvenance() {
+    const fc = BUNDLE.fixed_commits || {};
+    const diag = BUNDLE.diagnostics || {};
+    els.provList.innerHTML = `
+      <li><strong>M20:</strong> <code>${fc.M20 || "-"}</code></li>
+      <li><strong>C5:</strong> <code>${fc.C5 || "-"}</code></li>
+      <li><strong>C4 (Work):</strong> <code>${fc.C4_WORK || "-"}</code></li>
+      <li><strong>C4 (Colab):</strong> <code>${fc.C4_COLAB || "-"}</code></li>
+      <li><strong>データ状態:</strong> <code>${BUNDLE.source_mode || "-"}</code>（生成: <code>${BUNDLE.generated_at || "-"}</code>）</li>
+      <li><strong>診断参考値:</strong> <code>past_income_diagnostic_max_real_gdp_difference = ${diag.past_income_diagnostic_max_real_gdp_difference ?? "N/A"}</code></li>
+    `;
+  }
+
+  function periodLabel(yr) {
+    if (yr <= 2030) return "短期（2026-2030）";
+    if (yr <= 2040) return "中期（2031-2040）";
+    return "長期（2041-2055）";
+  }
+
+  function setStatus(kind, title, detail, badgeText) {
+    const clsMap = {
+      computed: ["status-banner st-computed", "state-badge st-computed"],
+      uncomputed: ["status-banner st-uncomputed", "state-badge st-uncomputed"],
+      na: ["status-banner st-na", "state-badge st-na"]
+    };
+    const [bCls, pCls] = clsMap[kind] || clsMap.uncomputed;
+    els.banner.className = bCls;
+    els.badge.className = pCls;
+    els.badge.textContent = badgeText;
+    els.headline.textContent = title;
+    els.detail.textContent = detail;
+  }
+
+  function drawChart(years, targetVals, baseVals) {
+    const w = 760, h = 230, padL = 56, padR = 20, padT = 18, padB = 34;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const allV = [...targetVals, ...baseVals].filter((v) => typeof v === "number" && !Number.isNaN(v));
+    if (!allV.length) {
+      els.svg.innerHTML = `<text x="380" y="115" text-anchor="middle" font-size="13" fill="#64748b">描画対象の実計算数値がありません</text>`;
+      return;
+    }
+    let minV = Math.min(...allV), maxV = Math.max(...allV);
+    if (minV === maxV) { minV -= 1; maxV += 1; }
+    const span = maxV - minV;
+    const yMin = minV - span * 0.1, yMax = maxV + span * 0.1;
+    const xAt = (i) => padL + (i / Math.max(1, years.length - 1)) * plotW;
+    const yAt = (v) => padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+    const linePath = (arr) => arr.map((v, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+
+    let grid = "";
+    for (let g = 0; g <= 4; g++) {
+      const val = yMin + ((yMax - yMin) * g) / 4;
+      const yy = yAt(val).toFixed(1);
+      grid += `<line x1="${padL}" y1="${yy}" x2="${w - padR}" y2="${yy}" stroke="#e2e8f0" stroke-width="1"/>`;
+      grid += `<text x="${padL - 8}" y="${Number(yy) + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${val.toFixed(1)}</text>`;
+    }
+    const tickIdx = [0, Math.floor(years.length * 0.33), Math.floor(years.length * 0.66), years.length - 1];
+    const xTicks = [...new Set(tickIdx)].map((idx) => `<text x="${xAt(idx).toFixed(1)}" y="${h - 10}" text-anchor="middle" font-size="11" fill="#475569">${years[idx]}</text>`).join("");
+    els.svg.innerHTML = `${grid}<path d="${linePath(baseVals)}" fill="none" stroke="#0f766e" stroke-width="2.2"/><path d="${linePath(targetVals)}" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>${xTicks}`;
+  }
+
+  function renderC5(decompKey) {
+    const entry = (BUNDLE.c5_decomposition || {})[decompKey];
+    if (!entry) {
+      els.contribBars.innerHTML = `<div class="state-badge st-uncomputed">未計算（C5構造分解データ未登録）</div>`;
+      els.slackBox.innerHTML = `<div class="state-badge st-uncomputed">未計算（未吸収供給余力データ未登録）</div>`;
+      return;
+    }
+    const items = [
+      ["供給コア", entry.supply_core],
+      ["吸収済み供給効果", entry.absorbed_supply],
+      ["家計消費", entry.household_consumption],
+      ["投資", entry.investment],
+      ["その他需要", entry.other_demand]
+    ];
+    const maxAbs = Math.max(1, ...items.map(([, v]) => Math.abs(Number(v) || 0)));
+    els.contribBars.innerHTML = items.map(([label, val]) => typeof val === "number"
+      ? `<div class="bar-row"><div class="bar-meta"><span>${label}</span><strong>${val.toFixed(2)}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.round((Math.abs(val)/maxAbs)*100))}%;"></div></div></div>`
+      : `<div class="bar-row"><div class="bar-meta"><span>${label}</span><span class="state-badge st-na">N/A</span></div></div>`
+    ).join("");
+    const slack = entry.unabsorbed_supply_slack;
+    els.slackBox.innerHTML = typeof slack === "number"
+      ? `<div class="bar-row"><div class="bar-meta"><span>未吸収供給余力（参考・非加算）</span><strong>${slack.toFixed(2)}</strong></div><div class="bar-track"><div class="bar-fill slack" style="width:${Math.min(100, Math.round((Math.abs(slack)/maxAbs)*100))}%;"></div></div></div>`
+      : `<div class="state-badge st-na">N/A（未吸収供給余力値なし）</div>`;
+  }
+
+  function update() {
+    const m = els.model.value, metric = els.metric.value, sector = els.sector.value;
+    const policy = els.policy.value, base = els.base.value, cond = els.cond.value, growth = els.growth.value;
+
+    if (m === "C4_1_FUTURE" || (BUNDLE.na_sectors || []).includes(sector)) {
+      setStatus("na", "未接続（N/A）", "選択したモデルまたは主体は現行固定成果に未接続のためN/Aです。", "N/A");
+      els.guard.style.display = "block"; els.dataPanel.style.display = "none";
+      els.guardTitle.textContent = "N/A：未接続対象です";
+      els.guardDesc.textContent = "計算済みモデル・主体へ切り替えてください。";
+      renderC5(`${m}|${cond}|${growth}|${policy}`);
+      return;
+    }
+
+    const targetKey = `${m}|${policy}|${cond}|${growth}|${sector}|${metric}`;
+    const baseKey = `${m}|${base}|${cond}|${growth}|${sector}|${metric}`;
+    const seriesMap = BUNDLE.series_by_key || {};
+    const targetSeries = seriesMap[targetKey];
+    const baseSeries = seriesMap[baseKey];
+
+    if (!targetSeries || !Array.isArray(targetSeries.rows) || targetSeries.rows.length === 0) {
+      setStatus("uncomputed", "未計算（計算済み固定成果に該当系列なし）", `キー [${targetKey}] に対応する実計算データがありません。`, "未計算");
+      els.guard.style.display = "block"; els.dataPanel.style.display = "none";
+      els.guardTitle.textContent = "未計算のため数値を表示しません";
+      els.guardDesc.textContent = `組合せ [${targetKey}] は未計算です。推計・補間は行いません。`;
+      renderC5(`${m}|${cond}|${growth}|${policy}`);
+      return;
+    }
+
+    setStatus("computed", `実計算済み：${policy} vs ${base}（${cond} / ${growth}）`, `出典キー: ${targetKey}`, "実計算済み");
+    els.guard.style.display = "none"; els.dataPanel.style.display = "block";
+
+    const baseByYear = {};
+    if (baseSeries && Array.isArray(baseSeries.rows)) baseSeries.rows.forEach((r) => { baseByYear[r.year] = r.val; });
+
+    const years = [], tVals = [], bVals = [], htmlRows = [];
+    targetSeries.rows.forEach((r) => {
+      const yr = r.year, tv = r.val, bv = baseByYear[yr];
+      const diff = (typeof tv === "number" && typeof bv === "number") ? (tv - bv) : null;
+      years.push(yr); tVals.push(tv);
+      if (typeof bv === "number") bVals.push(bv);
+      if (els.kpis[yr]) {
+        els.kpis[yr][0].textContent = typeof tv === "number" ? tv.toFixed(2) : "N/A";
+        els.kpis[yr][1].textContent = typeof diff === "number" ? `基準比：${diff >= 0 ? "+" : ""}${diff.toFixed(2)}` : "基準比：-";
+      }
+      htmlRows.push(`<tr><td><strong>${yr}</strong></td><td>${periodLabel(yr)}</td><td>${typeof bv === "number" ? bv.toFixed(2) : "N/A"}</td><td><strong>${typeof tv === "number" ? tv.toFixed(2) : "N/A"}</strong></td><td>${typeof diff === "number" ? `${diff >= 0 ? "+" : ""}${diff.toFixed(2)}` : "-"}</td><td>${r.note || "実計算値"}</td></tr>`);
+    });
+    els.tbody.innerHTML = htmlRows.join("");
+    drawChart(years, tVals, bVals);
+    renderC5(`${m}|${cond}|${growth}|${policy}`);
+  }
+
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = btn.getAttribute("data-preset");
+      if (p === "c4_n3_sq") { els.model.value = "C4_COLAB"; els.metric.value = "real_gdp"; els.sector.value = "consolidated_or_macro"; els.policy.value = "N3"; els.base.value = "SQ"; els.cond.value = "A"; els.growth.value = "BASE_1PCT"; }
+      else if (p === "c4_f_sq") { els.model.value = "C4_COLAB"; els.metric.value = "real_gdp"; els.sector.value = "consolidated_or_macro"; els.policy.value = "F"; els.base.value = "SQ"; els.cond.value = "A"; els.growth.value = "BASE_1PCT"; }
+      else if (p === "uncomputed_sample") { els.model.value = "C4_COLAB"; els.policy.value = "N3"; els.base.value = "SQ"; els.cond.value = "C"; els.growth.value = "STAGNATION_0"; }
+      else if (p === "na_sample") { els.sector.value = "central_detail"; }
+      update();
+    });
+  });
+
+  document.querySelectorAll(".p-box").forEach((card) => {
+    card.addEventListener("click", () => {
+      document.querySelectorAll(".p-box").forEach((c) => c.classList.remove("active"));
+      card.classList.add("active");
+      const sec = document.getElementById(card.getAttribute("data-link-target"));
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  [els.model, els.metric, els.sector, els.policy, els.base, els.cond, els.growth].forEach((el) => el.addEventListener("change", update));
+  renderProvenance();
+  update();
+})();
+</script>
+</body>
+</html>

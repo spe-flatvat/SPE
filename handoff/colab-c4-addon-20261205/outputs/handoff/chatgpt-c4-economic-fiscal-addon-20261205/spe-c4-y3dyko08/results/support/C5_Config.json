@@ -1,0 +1,22 @@
+{
+  "conditions": ["A", "C"],
+  "paths": ["BASE_1PCT", "DECLINE_1_06_03", "STAGNATION_0", "NEGATIVE_M05"],
+  "first_year": 2026,
+  "last_year": 2055,
+  "capacity_absorption": 0.5,
+  "tolerance_trn": 1e-9,
+  "inputs": {
+    "annual": {
+      "name": "Annual_Results.csv",
+      "commit": "5092714fa0fea288e346934c0231e78f3304156a",
+      "path": "handoff/claude-common-nonlabor-growth-sensitivity-20261203/Results/Annual_Results.csv",
+      "sha256": "671d99903bede926a97a8bf3e145e966173d6c73595a9928eeca14c99b5c6d7d"
+    },
+    "decomposition": {
+      "name": "Supply_Demand_Decomposition.csv",
+      "commit": "0311d99ee2efe96591c2f592167d5f0c742a71b9",
+      "path": "handoff/claude-supply-side-audit-n3-gap-20261203/Results/Supply_Demand_Decomposition.csv",
+      "sha256": "543bfcfdd897d0734829f9711c139a127bca8263f7cdeb5053033ab339048335"
+    }
+  }
+}

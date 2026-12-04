@@ -1,0 +1,47 @@
+id,description,result,value,tolerance
+C01,Work annual rows: 4 paths x 360 rows,PASS,1440,
+C02,Work vs Colab deliver files byte-identical (11),PASS,11,
+C03,Work SHA256SUMS.txt matches all listed files,PASS,18,
+C04,delta_* columns equal level(mode)-level(OFF) for N3 (all 1080 N3 non-OFF rows),PASS,0.0,1e-9
+C05,tax_revenue_trn = income+corporate+consumption+other tax (all rows),PASS,0.0,1e-9
+C06,"pb - balance = net interest (all rows, actual-boundary columns)",PASS,1.000017846308765e-09,1e-6
+D01_BASE_1PCT,condition C real_index equals prod(1+g)/1.01^n (all 30 yrs),PASS,,1e-12
+D01_DECLINE_1_06_03,condition C real_index equals prod(1+g)/1.01^n (all 30 yrs),PASS,,1e-12
+D01_STAGNATION_0,condition C real_index equals prod(1+g)/1.01^n (all 30 yrs),PASS,,1e-12
+D01_NEGATIVE_M05,condition C real_index equals prod(1+g)/1.01^n (all 30 yrs),PASS,,1e-12
+D02_BASE_1PCT,condition A real_index equals independent SQ coreY ratio (own rebuild),PASS,0.0,1e-9
+D02_DECLINE_1_06_03,condition A real_index equals independent SQ coreY ratio (own rebuild),PASS,0.0,1e-9
+D02_STAGNATION_0,condition A real_index equals independent SQ coreY ratio (own rebuild),PASS,0.0,1e-9
+D02_NEGATIVE_M05,condition A real_index equals independent SQ coreY ratio (own rebuild),PASS,0.0,1e-9
+E_real_gdp_trn,"own rebuild vs Work, max abs diff over 2 cond x 4 paths x 4 modes x 30 yrs: real_gdp_trn",PASS,5.684341886080802e-14,1e-6
+E_nominal_gdp_trn,"own rebuild vs Work, max abs diff over 2 cond x 4 paths x 4 modes x 30 yrs: nominal_gdp_trn",PASS,1.1368683772161603e-13,1e-6
+E_consumption_real_trn,"own rebuild vs Work, max abs diff over 2 cond x 4 paths x 4 modes x 30 yrs: consumption_real_trn",PASS,5.684341886080802e-14,1e-6
+E_household_resource_nominal_trn,"own rebuild vs Work, max abs diff over 2 cond x 4 paths x 4 modes x 30 yrs: household_resource_nominal_trn",PASS,1.1368683772161603e-13,1e-6
+E_policy_tax,"own rebuild vs Work, max abs diff over 2 cond x 4 paths x 4 modes x 30 yrs: policy_tax",PASS,5.684341886080802e-14,1e-6
+E_labor_base,"own rebuild vs Work, max abs diff over 2 cond x 4 paths x 4 modes x 30 yrs: labor_base",PASS,1.1368683772161603e-13,1e-6
+E_nominal_wage_proxy_man,"own rebuild vs Work, max abs diff over 2 cond x 4 paths x 4 modes x 30 yrs: nominal_wage_proxy_man",PASS,1.1368683772161603e-13,1e-6
+F01,"prior-diagnostic max difference 0.11678348203184896 reproduced (A, -0.5%, 2055)",PASS,0.11678348203184896,1e-9
+F02,own rebuild with premium also scaled reproduces the prior diagnostic (|diff| small),PASS,0.0,1e-6
+G01,condition C: gross_income(mode)/gross_income(OFF) = predicted income multiplier (INCOME idx*lag/lagOFF; WAGE lag/lagOFF; BOTH idx_t/idx_t-1*lag/lagOFF),PASS,3.3306690738754696e-16,1e-6
+H01_d_real_gdp,README 2055 C/-0.5%/BOTH value d_real_gdp = 12.016,PASS,12.015639450184551,6e-4
+H01_d_nominal_gdp,README 2055 C/-0.5%/BOTH value d_nominal_gdp = 23.156,PASS,23.15574359473419,6e-4
+H01_d_common_tax,README 2055 C/-0.5%/BOTH value d_common_tax = -28.666,PASS,-28.665675109000006,6e-4
+H01_d_pb,README 2055 C/-0.5%/BOTH value d_pb = -26.087,PASS,-26.086637541,6e-4
+H01_d_conditional_debt,README 2055 C/-0.5%/BOTH value d_conditional_debt = 2.775,PASS,2.774768819999963,6e-4
+H01_d_nominal_wage_proxy,README 2055 C/-0.5%/BOTH value d_nominal_wage_proxy = -250.203,PASS,-250.20314675417308,6e-4
+I01,C/-0.5%/2055 BOTH - (INCOME+WAGE) real GDP = -13.693 (README),PASS,-13.692811096465505,1e-3
+K01_INCOME,central conditional debt change = cumulative change in conditional net issuance (stock-flow closes),PASS,8.260059303211165e-14,1e-6
+K01_WAGE,central conditional debt change = cumulative change in conditional net issuance (stock-flow closes),PASS,9.999396866078314e-10,1e-6
+K01_BOTH,central conditional debt change = cumulative change in conditional net issuance (stock-flow closes),PASS,1.2079226507921703e-13,1e-6
+K02,2055 conditional debt delta is explained by deficit-year net issuance only; surplus-year balance changes do not enter debt or assets,PASS,2.774768819999963,
+L01,"d_PB(GG) = d_common_tax + d_(SS revenue not in tax columns) - d_primary_expenditure (BOTH, 2055)",PASS,-26.086637541,1e-6
+M01,"C5 components sum to total (Work CSV, -0.5%, A and C, 3 modes x 30 yrs)",PASS,1.3589129821411916e-13,1e-9
+M02,"C5 components (core, absorbed supply, C, I, other) reproduced from own rebuild GDP identity terms (-0.5%, A and C, 3 modes x 30 yrs)",PASS,1.4210854715202004e-14,1e-9
+L02_INCOME,Social-security primary revenue change (not in tax columns) = - change in N3 pension contribution (diversion) in 2055,PASS,-0.1279992160000063 vs -0.1279992164287833,2e-3
+L02_WAGE,Social-security primary revenue change (not in tax columns) = - change in N3 pension contribution (diversion) in 2055,PASS,4.426604252000004 vs 4.426604252010122,2e-3
+L02_BOTH,Social-security primary revenue change (not in tax columns) = - change in N3 pension contribution (diversion) in 2055,PASS,4.424079307999989 vs 4.424079307633679,2e-3
+N01,README: A same path/year partial redemption delta +57.939,PASS,57.93924472247876,1e-3
+N02,"README: C same path/year conditional net interest delta +0.020, partial redemption delta 0",PASS,0.020133275999999922,1e-3
+P01,BASE_1PCT/C 2055 OFF real GDP equals my earlier independent M20 values (672.548/686.428/627.804),PASS,,
+P02,"BASE_1PCT OFF vs fixed M20 comparison: max |difference| (real, nominal GDP, PB, balance, conditional debt)",PASS,3.410605131648481e-13,1e-9
+P03,unit index (BASE_1PCT): INCOME/WAGE/BOTH equal OFF,PASS,0.0,1e-9

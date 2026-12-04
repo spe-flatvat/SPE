@@ -1,0 +1,23 @@
+STARTED_JST: 2026-12-02T21:19:51.416289+09:00
+FINISHED_JST: 2026-12-02T21:26:02.558444+09:00
+ELAPSED_SEC: 371.142
+EXIT_CODE: 0
+PYTHON: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+PLATFORM: Linux-6.6.159+-x86_64-with-glibc2.39
+ADOPTED_COMMIT: cd7034983ebf857f7f1b343e87b9d16bdaaef4a0
+CMD: /usr/bin/python3 -B engine/baselines/f-sq-n3-20261130/Run.py --root . --outdir ../spe-m20-output
+--- STDOUT ---
+indicators PASS_BYTE_MATCH 7 7 0
+household PASS_BYTE_MATCH 11 11 0
+prices PASS_BYTE_MATCH 7 7 7
+f_latest PASS_BYTE_MATCH 6 6 11
+dynamics PASS_BYTE_MATCH 10 10 9
+redemption PASS_BYTE_MATCH 7 7 10
+fiscal_base PASS_BYTE_MATCH 11 11 7
+sq_fiscal PASS_BYTE_MATCH 11 11 12
+f_fiscal PASS_BYTE_MATCH 13 13 32
+n3_fiscal PASS_BYTE_MATCH 15 15 53
+comparison PASS_BYTE_MATCH 23 23 24
+
+--- STDERR ---
+

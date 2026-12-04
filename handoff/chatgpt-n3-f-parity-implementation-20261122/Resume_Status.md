@@ -1,0 +1,3 @@
+# Resume status
+
+DRAFT / NON-CANONICAL。103 cases x30 years x4 pension ownership modes executed; conditional fiscal recalculated. Final implementation checks PASS and old79 regression exact. See Report.md, results/Verification.json, Replay_Verification.json. Pending only final GitHub delivery / fixed-object postfetch SHA256 verification at the time this file was generated. Resume from existing GitHub commit and files; do not repeat completed calculations unless code/input changes or verification requires it. Source/raw local work remains under run/; selected individual originals are under results/. No policy adoption or gate state change.

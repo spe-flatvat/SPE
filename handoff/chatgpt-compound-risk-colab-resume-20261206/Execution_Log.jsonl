@@ -1,0 +1,430 @@
+{"test": "stop", "event": "run_start", "elapsed": 0.0, "scope": "representative", "parallel": 1, "resources": {"cpus": 9, "load": [0.0498046875, 0.0498046875, 0.0146484375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9785548800}, "cgroup": {}, "disk_free_bytes": 19061825536}}
+{"test": "stop", "event": "child_exit", "elapsed": 1.33, "stage": "prepare", "key": ["worktree"], "exit_code": 0}
+{"test": "stop", "event": "start", "elapsed": 1.35, "stage": "macro", "key": ["CURRENT", "C", "NEGATIVE_M05"]}
+{"test": "stop", "event": "child_exit", "elapsed": 13.11, "stage": "macro", "key": ["CURRENT", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "stop", "event": "committed", "elapsed": 13.15, "stage": "macro", "key": ["CURRENT", "C", "NEGATIVE_M05"], "completed": 1, "total": 13}
+{"test": "stop", "event": "start", "elapsed": 13.16, "stage": "macro", "key": ["NONE", "C", "NEGATIVE_M05"]}
+{"test": "stop", "event": "heartbeat", "elapsed": 20.0, "stage": "macro", "completed": {"macro": 1, "fiscal": 0, "c5": 0}, "total": {"macro": 13, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [0.63427734375, 0.1787109375, 0.0576171875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9399353344}, "cgroup": {}, "disk_free_bytes": 18233483264}}
+{"test": "stop", "event": "child_exit", "elapsed": 25.67, "stage": "macro", "key": ["NONE", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "stop", "event": "committed", "elapsed": 25.71, "stage": "macro", "key": ["NONE", "C", "NEGATIVE_M05"], "completed": 2, "total": 13}
+{"test": "stop", "event": "start", "elapsed": 25.71, "stage": "macro", "key": ["BACKGROUND", "C", "NEGATIVE_M05"]}
+{"test": "stop", "event": "child_exit", "elapsed": 37.73, "stage": "macro", "key": ["BACKGROUND", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "stop", "event": "committed", "elapsed": 37.76, "stage": "macro", "key": ["BACKGROUND", "C", "NEGATIVE_M05"], "completed": 3, "total": 13}
+{"test": "stop", "event": "intentional_stop", "elapsed": 37.76, "stage": "macro", "key": ["BACKGROUND"], "exit_code": 75}
+{"test": "stop", "event": "run_end", "elapsed": 37.8, "stage": "macro", "exit_code": 75, "started": {"macro": 3, "fiscal": 0, "c5": 0}, "reused": {"macro": 0, "fiscal": 0, "c5": 0}, "resources": {"cpus": 9, "load": [1.51025390625, 0.41015625, 0.13720703125], "ram": {"MemTotal": 10451402752, "MemAvailable": 9355911168}, "cgroup": {}, "disk_free_bytes": 18602414080}}
+{"test": "rep", "event": "run_start", "elapsed": 0.0, "scope": "representative", "parallel": 1, "resources": {"cpus": 9, "load": [1.98193359375, 0.62841796875, 0.21923828125], "ram": {"MemTotal": 10451402752, "MemAvailable": 9460252672}, "cgroup": {}, "disk_free_bytes": 18563948544}}
+{"test": "rep", "event": "child_exit", "elapsed": 1.6, "stage": "prepare", "key": ["worktree"], "exit_code": 0}
+{"test": "rep", "event": "reused", "elapsed": 1.63, "stage": "macro", "key": ["CURRENT", "C", "NEGATIVE_M05"], "completed": 1, "total": 13}
+{"test": "rep", "event": "reused", "elapsed": 1.65, "stage": "macro", "key": ["NONE", "C", "NEGATIVE_M05"], "completed": 2, "total": 13}
+{"test": "rep", "event": "reused", "elapsed": 1.67, "stage": "macro", "key": ["BACKGROUND", "C", "NEGATIVE_M05"], "completed": 3, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 1.68, "stage": "macro", "key": ["TAIWAN", "C", "NEGATIVE_M05"]}
+{"test": "rep", "event": "child_exit", "elapsed": 13.45, "stage": "macro", "key": ["TAIWAN", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 13.8, "stage": "macro", "key": ["TAIWAN", "C", "NEGATIVE_M05"], "completed": 4, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 13.81, "stage": "macro", "key": ["NANKAI", "C", "NEGATIVE_M05"]}
+{"test": "rep", "event": "heartbeat", "elapsed": 20.0, "stage": "macro", "completed": {"macro": 4, "fiscal": 0, "c5": 0}, "total": {"macro": 13, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [2.48779296875, 0.83154296875, 0.29541015625], "ram": {"MemTotal": 10451402752, "MemAvailable": 9291841536}, "cgroup": {}, "disk_free_bytes": 18120351744}}
+{"test": "rep", "event": "child_exit", "elapsed": 24.82, "stage": "macro", "key": ["NANKAI", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 24.87, "stage": "macro", "key": ["NANKAI", "C", "NEGATIVE_M05"], "completed": 5, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 24.87, "stage": "macro", "key": ["COMPOUND", "C", "NEGATIVE_M05"]}
+{"test": "rep", "event": "child_exit", "elapsed": 36.88, "stage": "macro", "key": ["COMPOUND", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 36.93, "stage": "macro", "key": ["COMPOUND", "C", "NEGATIVE_M05"], "completed": 6, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 36.94, "stage": "macro", "key": ["TW_01", "C", "NEGATIVE_M05"]}
+{"test": "rep", "event": "heartbeat", "elapsed": 40.0, "stage": "macro", "completed": {"macro": 6, "fiscal": 0, "c5": 0}, "total": {"macro": 13, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [2.91796875, 1.03759765625, 0.37548828125], "ram": {"MemTotal": 10451402752, "MemAvailable": 9229336576}, "cgroup": {}, "disk_free_bytes": 18074148864}}
+{"test": "rep", "event": "child_exit", "elapsed": 50.45, "stage": "macro", "key": ["TW_01", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 50.5, "stage": "macro", "key": ["TW_01", "C", "NEGATIVE_M05"], "completed": 7, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 50.51, "stage": "macro", "key": ["TW_10", "C", "NEGATIVE_M05"]}
+{"test": "rep", "event": "heartbeat", "elapsed": 60.0, "stage": "macro", "completed": {"macro": 7, "fiscal": 0, "c5": 0}, "total": {"macro": 13, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.01025390625, 1.181640625, 0.4375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9362661376}, "cgroup": {}, "disk_free_bytes": 18045624320}}
+{"test": "rep", "event": "child_exit", "elapsed": 63.53, "stage": "macro", "key": ["TW_10", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 63.61, "stage": "macro", "key": ["TW_10", "C", "NEGATIVE_M05"], "completed": 8, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 63.63, "stage": "macro", "key": ["TW_R3", "C", "NEGATIVE_M05"]}
+{"test": "rep", "event": "child_exit", "elapsed": 76.65, "stage": "macro", "key": ["TW_R3", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 76.69, "stage": "macro", "key": ["TW_R3", "C", "NEGATIVE_M05"], "completed": 9, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 76.7, "stage": "macro", "key": ["TW_R7", "C", "NEGATIVE_M05"]}
+{"test": "rep", "event": "heartbeat", "elapsed": 80.01, "stage": "macro", "completed": {"macro": 9, "fiscal": 0, "c5": 0}, "total": {"macro": 13, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.29248046875, 1.365234375, 0.51416015625], "ram": {"MemTotal": 10451402752, "MemAvailable": 9254641664}, "cgroup": {}, "disk_free_bytes": 18009247744}}
+{"test": "rep", "event": "child_exit", "elapsed": 88.22, "stage": "macro", "key": ["TW_R7", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 88.29, "stage": "macro", "key": ["TW_R7", "C", "NEGATIVE_M05"], "completed": 10, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 88.31, "stage": "macro", "key": ["TW_R10", "C", "NEGATIVE_M05"]}
+{"test": "rep", "event": "heartbeat", "elapsed": 100.01, "stage": "macro", "completed": {"macro": 10, "fiscal": 0, "c5": 0}, "total": {"macro": 13, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.51171875, 1.53759765625, 0.58935546875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9337020416}, "cgroup": {}, "disk_free_bytes": 17976279040}}
+{"test": "rep", "event": "child_exit", "elapsed": 100.57, "stage": "macro", "key": ["TW_R10", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 100.64, "stage": "macro", "key": ["TW_R10", "C", "NEGATIVE_M05"], "completed": 11, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 100.65, "stage": "macro", "key": ["NANKAI_LEGACY", "C", "NEGATIVE_M05"]}
+{"test": "rep", "event": "child_exit", "elapsed": 113.42, "stage": "macro", "key": ["NANKAI_LEGACY", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 113.46, "stage": "macro", "key": ["NANKAI_LEGACY", "C", "NEGATIVE_M05"], "completed": 12, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 113.47, "stage": "macro", "key": ["NANKAI_TAX", "C", "NEGATIVE_M05"]}
+{"test": "rep", "event": "committed", "elapsed": 113.5, "stage": "macro", "key": ["NANKAI_TAX", "C", "NEGATIVE_M05"], "completed": 13, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 113.52, "stage": "fiscal", "key": ["CURRENT"]}
+{"test": "rep", "event": "committed", "elapsed": 116.28, "stage": "fiscal", "key": ["CURRENT"], "completed": 1, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 116.28, "stage": "c5", "key": ["CURRENT"]}
+{"test": "rep", "event": "child_exit", "elapsed": 116.53, "stage": "c5", "key": ["CURRENT"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 116.54, "stage": "c5", "key": ["CURRENT"], "completed": 1, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 116.54, "stage": "fiscal", "key": ["NONE"]}
+{"test": "rep", "event": "committed", "elapsed": 118.78, "stage": "fiscal", "key": ["NONE"], "completed": 2, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 118.78, "stage": "c5", "key": ["NONE"]}
+{"test": "rep", "event": "child_exit", "elapsed": 119.03, "stage": "c5", "key": ["NONE"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 119.04, "stage": "c5", "key": ["NONE"], "completed": 2, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 119.05, "stage": "fiscal", "key": ["BACKGROUND"]}
+{"test": "rep", "event": "heartbeat", "elapsed": 120.01, "stage": "fiscal/c5/aggregate", "completed": {"macro": 13, "fiscal": 2, "c5": 2}, "total": {"macro": 13, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [4.240234375, 1.82861328125, 0.7060546875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9245982720}, "cgroup": {}, "disk_free_bytes": 17749569536}}
+{"test": "rep", "event": "committed", "elapsed": 121.76, "stage": "fiscal", "key": ["BACKGROUND"], "completed": 3, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 121.76, "stage": "c5", "key": ["BACKGROUND"]}
+{"test": "rep", "event": "child_exit", "elapsed": 122.01, "stage": "c5", "key": ["BACKGROUND"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 122.02, "stage": "c5", "key": ["BACKGROUND"], "completed": 3, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 122.02, "stage": "fiscal", "key": ["TAIWAN"]}
+{"test": "rep", "event": "committed", "elapsed": 124.3, "stage": "fiscal", "key": ["TAIWAN"], "completed": 4, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 124.31, "stage": "c5", "key": ["TAIWAN"]}
+{"test": "rep", "event": "child_exit", "elapsed": 124.56, "stage": "c5", "key": ["TAIWAN"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 124.56, "stage": "c5", "key": ["TAIWAN"], "completed": 4, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 124.56, "stage": "fiscal", "key": ["NANKAI"]}
+{"test": "rep", "event": "committed", "elapsed": 126.67, "stage": "fiscal", "key": ["NANKAI"], "completed": 5, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 126.67, "stage": "c5", "key": ["NANKAI"]}
+{"test": "rep", "event": "child_exit", "elapsed": 126.92, "stage": "c5", "key": ["NANKAI"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 127.1, "stage": "c5", "key": ["NANKAI"], "completed": 5, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 127.1, "stage": "fiscal", "key": ["COMPOUND"]}
+{"test": "rep", "event": "committed", "elapsed": 129.55, "stage": "fiscal", "key": ["COMPOUND"], "completed": 6, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 129.55, "stage": "c5", "key": ["COMPOUND"]}
+{"test": "rep", "event": "child_exit", "elapsed": 129.81, "stage": "c5", "key": ["COMPOUND"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 129.81, "stage": "c5", "key": ["COMPOUND"], "completed": 6, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 129.81, "stage": "fiscal", "key": ["TW_01"]}
+{"test": "rep", "event": "committed", "elapsed": 132.25, "stage": "fiscal", "key": ["TW_01"], "completed": 7, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 132.25, "stage": "c5", "key": ["TW_01"]}
+{"test": "rep", "event": "child_exit", "elapsed": 132.5, "stage": "c5", "key": ["TW_01"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 132.51, "stage": "c5", "key": ["TW_01"], "completed": 7, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 132.51, "stage": "fiscal", "key": ["TW_10"]}
+{"test": "rep", "event": "committed", "elapsed": 134.74, "stage": "fiscal", "key": ["TW_10"], "completed": 8, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 134.74, "stage": "c5", "key": ["TW_10"]}
+{"test": "rep", "event": "child_exit", "elapsed": 134.99, "stage": "c5", "key": ["TW_10"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 135.0, "stage": "c5", "key": ["TW_10"], "completed": 8, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 135.0, "stage": "fiscal", "key": ["TW_R3"]}
+{"test": "rep", "event": "committed", "elapsed": 137.7, "stage": "fiscal", "key": ["TW_R3"], "completed": 9, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 137.7, "stage": "c5", "key": ["TW_R3"]}
+{"test": "rep", "event": "child_exit", "elapsed": 137.95, "stage": "c5", "key": ["TW_R3"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 137.99, "stage": "c5", "key": ["TW_R3"], "completed": 9, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 137.99, "stage": "fiscal", "key": ["TW_R7"]}
+{"test": "rep", "event": "heartbeat", "elapsed": 140.01, "stage": "fiscal/c5/aggregate", "completed": {"macro": 13, "fiscal": 9, "c5": 9}, "total": {"macro": 13, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.98583984375, 1.92236328125, 0.76171875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9129656320}, "cgroup": {}, "disk_free_bytes": 17456078848}}
+{"test": "rep", "event": "committed", "elapsed": 140.27, "stage": "fiscal", "key": ["TW_R7"], "completed": 10, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 140.27, "stage": "c5", "key": ["TW_R7"]}
+{"test": "rep", "event": "child_exit", "elapsed": 140.52, "stage": "c5", "key": ["TW_R7"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 140.53, "stage": "c5", "key": ["TW_R7"], "completed": 10, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 140.53, "stage": "fiscal", "key": ["TW_R10"]}
+{"test": "rep", "event": "committed", "elapsed": 142.64, "stage": "fiscal", "key": ["TW_R10"], "completed": 11, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 142.65, "stage": "c5", "key": ["TW_R10"]}
+{"test": "rep", "event": "child_exit", "elapsed": 142.9, "stage": "c5", "key": ["TW_R10"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 142.91, "stage": "c5", "key": ["TW_R10"], "completed": 11, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 142.91, "stage": "fiscal", "key": ["NANKAI_LEGACY"]}
+{"test": "rep", "event": "committed", "elapsed": 145.33, "stage": "fiscal", "key": ["NANKAI_LEGACY"], "completed": 12, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 145.33, "stage": "c5", "key": ["NANKAI_LEGACY"]}
+{"test": "rep", "event": "child_exit", "elapsed": 145.58, "stage": "c5", "key": ["NANKAI_LEGACY"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 145.59, "stage": "c5", "key": ["NANKAI_LEGACY"], "completed": 12, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 145.59, "stage": "fiscal", "key": ["NANKAI_TAX"]}
+{"test": "rep", "event": "committed", "elapsed": 148.33, "stage": "fiscal", "key": ["NANKAI_TAX"], "completed": 13, "total": 13}
+{"test": "rep", "event": "start", "elapsed": 148.33, "stage": "c5", "key": ["NANKAI_TAX"]}
+{"test": "rep", "event": "child_exit", "elapsed": 148.58, "stage": "c5", "key": ["NANKAI_TAX"], "exit_code": 0}
+{"test": "rep", "event": "committed", "elapsed": 148.58, "stage": "c5", "key": ["NANKAI_TAX"], "completed": 13, "total": 13}
+{"test": "rep", "event": "run_end", "elapsed": 148.84, "stage": "fiscal/c5/aggregate", "exit_code": 0, "started": {"macro": 10, "fiscal": 13, "c5": 13}, "reused": {"macro": 3, "fiscal": 0, "c5": 0}, "resources": {"cpus": 9, "load": [3.9873046875, 1.95703125, 0.779296875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9265938432}, "cgroup": {}, "disk_free_bytes": 18266849280}}
+{"test": "fresh", "event": "run_start", "elapsed": 0.0, "scope": "representative", "parallel": 1, "resources": {"cpus": 9, "load": [3.0048828125, 1.0869140625, 0.39501953125], "ram": {"MemTotal": 10451402752, "MemAvailable": 9410555904}, "cgroup": {}, "disk_free_bytes": 18067017728}}
+{"test": "fresh", "event": "child_exit", "elapsed": 0.25, "stage": "prepare", "key": ["git-init"], "exit_code": 0}
+{"test": "fresh", "event": "child_exit", "elapsed": 8.51, "stage": "prepare", "key": ["git-fetch"], "exit_code": 0}
+{"test": "fresh", "event": "heartbeat", "elapsed": 20.0, "stage": "prepare", "completed": {"macro": 0, "fiscal": 0, "c5": 0}, "total": {}, "resources": {"cpus": 9, "load": [3.08984375, 1.228515625, 0.45703125], "ram": {"MemTotal": 10451402752, "MemAvailable": 9191497728}, "cgroup": {}, "disk_free_bytes": 18029494272}}
+{"test": "fresh", "event": "heartbeat", "elapsed": 40.0, "stage": "prepare", "completed": {"macro": 0, "fiscal": 0, "c5": 0}, "total": {}, "resources": {"cpus": 9, "load": [3.26904296875, 1.392578125, 0.52783203125], "ram": {"MemTotal": 10451402752, "MemAvailable": 9299709952}, "cgroup": {}, "disk_free_bytes": 17998548992}}
+{"test": "fresh", "event": "heartbeat", "elapsed": 60.0, "stage": "prepare", "completed": {"macro": 0, "fiscal": 0, "c5": 0}, "total": {}, "resources": {"cpus": 9, "load": [3.55126953125, 1.57861328125, 0.60791015625], "ram": {"MemTotal": 10451402752, "MemAvailable": 9285861376}, "cgroup": {}, "disk_free_bytes": 17964437504}}
+{"test": "fresh", "event": "heartbeat", "elapsed": 80.0, "stage": "prepare", "completed": {"macro": 0, "fiscal": 0, "c5": 0}, "total": {}, "resources": {"cpus": 9, "load": [4.060546875, 1.83154296875, 0.71337890625], "ram": {"MemTotal": 10451402752, "MemAvailable": 9210523648}, "cgroup": {}, "disk_free_bytes": 17914314752}}
+{"test": "fresh", "event": "heartbeat", "elapsed": 100.01, "stage": "prepare", "completed": {"macro": 0, "fiscal": 0, "c5": 0}, "total": {}, "resources": {"cpus": 9, "load": [3.9873046875, 1.95703125, 0.779296875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9211113472}, "cgroup": {}, "disk_free_bytes": 17439113216}}
+{"test": "fresh", "event": "child_exit", "elapsed": 106.43, "stage": "prepare", "key": ["worktree"], "exit_code": 0}
+{"test": "fresh", "event": "reused", "elapsed": 106.46, "stage": "macro", "key": ["CURRENT", "C", "NEGATIVE_M05"], "completed": 1, "total": 13}
+{"test": "fresh", "event": "reused", "elapsed": 106.49, "stage": "macro", "key": ["NONE", "C", "NEGATIVE_M05"], "completed": 2, "total": 13}
+{"test": "fresh", "event": "reused", "elapsed": 106.52, "stage": "macro", "key": ["BACKGROUND", "C", "NEGATIVE_M05"], "completed": 3, "total": 13}
+{"test": "fresh", "event": "intentional_stop", "elapsed": 106.52, "stage": "macro", "key": ["BACKGROUND"], "exit_code": 75}
+{"test": "fresh", "event": "run_end", "elapsed": 106.55, "stage": "macro", "exit_code": 75, "started": {"macro": 0, "fiscal": 0, "c5": 0}, "reused": {"macro": 3, "fiscal": 0, "c5": 0}, "resources": {"cpus": 9, "load": [3.98876953125, 1.9912109375, 0.796875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9120370688}, "cgroup": {}, "disk_free_bytes": 17770045440}}
+{"test": "corrupt", "event": "run_start", "elapsed": 0.0, "scope": "representative", "parallel": 1, "resources": {"cpus": 9, "load": [3.98876953125, 1.9912109375, 0.796875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9333694464}, "cgroup": {}, "disk_free_bytes": 18221764608}}
+{"test": "corrupt", "event": "child_exit", "elapsed": 1.32, "stage": "prepare", "key": ["worktree"], "exit_code": 0}
+{"test": "corrupt", "event": "reused", "elapsed": 1.35, "stage": "macro", "key": ["CURRENT", "C", "NEGATIVE_M05"], "completed": 1, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 1.37, "stage": "macro", "key": ["NONE", "C", "NEGATIVE_M05"], "completed": 2, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 1.4, "stage": "macro", "key": ["BACKGROUND", "C", "NEGATIVE_M05"], "completed": 3, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 1.44, "stage": "macro", "key": ["TAIWAN", "C", "NEGATIVE_M05"], "completed": 4, "total": 13}
+{"test": "corrupt", "event": "rejected_checkpoint", "elapsed": 1.45, "stage": "macro", "key": ["NANKAI", "C", "NEGATIVE_M05"], "error": "AssertionError('f.json')"}
+{"test": "corrupt", "event": "start", "elapsed": 1.45, "stage": "macro", "key": ["NANKAI", "C", "NEGATIVE_M05"]}
+{"test": "corrupt", "event": "child_exit", "elapsed": 15.48, "stage": "macro", "key": ["NANKAI", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "corrupt", "event": "committed", "elapsed": 15.55, "stage": "macro", "key": ["NANKAI", "C", "NEGATIVE_M05"], "completed": 5, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.59, "stage": "macro", "key": ["COMPOUND", "C", "NEGATIVE_M05"], "completed": 6, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.63, "stage": "macro", "key": ["TW_01", "C", "NEGATIVE_M05"], "completed": 7, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.67, "stage": "macro", "key": ["TW_10", "C", "NEGATIVE_M05"], "completed": 8, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.71, "stage": "macro", "key": ["TW_R3", "C", "NEGATIVE_M05"], "completed": 9, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.76, "stage": "macro", "key": ["TW_R7", "C", "NEGATIVE_M05"], "completed": 10, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.81, "stage": "macro", "key": ["TW_R10", "C", "NEGATIVE_M05"], "completed": 11, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.85, "stage": "macro", "key": ["NANKAI_LEGACY", "C", "NEGATIVE_M05"], "completed": 12, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.88, "stage": "macro", "key": ["NANKAI_TAX", "C", "NEGATIVE_M05"], "completed": 13, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.9, "stage": "fiscal", "key": ["CURRENT"], "completed": 1, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.91, "stage": "c5", "key": ["CURRENT"], "completed": 1, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.91, "stage": "fiscal", "key": ["NONE"], "completed": 2, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.91, "stage": "c5", "key": ["NONE"], "completed": 2, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.91, "stage": "fiscal", "key": ["BACKGROUND"], "completed": 3, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.91, "stage": "c5", "key": ["BACKGROUND"], "completed": 3, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.91, "stage": "fiscal", "key": ["TAIWAN"], "completed": 4, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.92, "stage": "c5", "key": ["TAIWAN"], "completed": 4, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.92, "stage": "fiscal", "key": ["NANKAI"], "completed": 5, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.92, "stage": "c5", "key": ["NANKAI"], "completed": 5, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.92, "stage": "fiscal", "key": ["COMPOUND"], "completed": 6, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.92, "stage": "c5", "key": ["COMPOUND"], "completed": 6, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.92, "stage": "fiscal", "key": ["TW_01"], "completed": 7, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.93, "stage": "c5", "key": ["TW_01"], "completed": 7, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.93, "stage": "fiscal", "key": ["TW_10"], "completed": 8, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.93, "stage": "c5", "key": ["TW_10"], "completed": 8, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.93, "stage": "fiscal", "key": ["TW_R3"], "completed": 9, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.93, "stage": "c5", "key": ["TW_R3"], "completed": 9, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.93, "stage": "fiscal", "key": ["TW_R7"], "completed": 10, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.93, "stage": "c5", "key": ["TW_R7"], "completed": 10, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.94, "stage": "fiscal", "key": ["TW_R10"], "completed": 11, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.94, "stage": "c5", "key": ["TW_R10"], "completed": 11, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.94, "stage": "fiscal", "key": ["NANKAI_LEGACY"], "completed": 12, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.94, "stage": "c5", "key": ["NANKAI_LEGACY"], "completed": 12, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.94, "stage": "fiscal", "key": ["NANKAI_TAX"], "completed": 13, "total": 13}
+{"test": "corrupt", "event": "reused", "elapsed": 15.94, "stage": "c5", "key": ["NANKAI_TAX"], "completed": 13, "total": 13}
+{"test": "corrupt", "event": "run_end", "elapsed": 16.14, "stage": "fiscal/c5/aggregate", "exit_code": 0, "started": {"macro": 1, "fiscal": 0, "c5": 0}, "reused": {"macro": 12, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.90478515625, 2.07373046875, 0.84326171875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9438150656}, "cgroup": {}, "disk_free_bytes": 18126692352}}
+{"test": "childfail", "event": "child_failure", "elapsed": 0.25, "stage": "probe", "key": ["nonzero"], "exit_code": 9, "tail": "intentional probe\n", "resources": {"cpus": 9, "load": [3.29248046875, 1.365234375, 0.51416015625], "ram": {"MemTotal": 10451402752, "MemAvailable": 9203113984}, "cgroup": {}, "disk_free_bytes": 18005209088}}
+{"test": "full", "event": "run_start", "elapsed": 0.0, "scope": "full", "parallel": 3, "resources": {"cpus": 9, "load": [0.1962890625, 0.08154296875, 0.025390625], "ram": {"MemTotal": 10451402752, "MemAvailable": 9591349248}, "cgroup": {}, "disk_free_bytes": 18651369472}}
+{"test": "full", "event": "child_exit", "elapsed": 1.34, "stage": "prepare", "key": ["worktree"], "exit_code": 0}
+{"test": "full", "event": "start", "elapsed": 1.35, "stage": "macro", "key": ["CURRENT", "A", "DECLINE_1_06_03"]}
+{"test": "full", "event": "start", "elapsed": 1.35, "stage": "macro", "key": ["CURRENT", "A", "STAGNATION_0"]}
+{"test": "full", "event": "start", "elapsed": 1.35, "stage": "macro", "key": ["CURRENT", "A", "BASE_1PCT"]}
+{"test": "full", "event": "child_exit", "elapsed": 13.61, "stage": "macro", "key": ["CURRENT", "A", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 13.64, "stage": "macro", "key": ["CURRENT", "A", "BASE_1PCT"], "completed": 1, "total": 55}
+{"test": "full", "event": "start", "elapsed": 13.65, "stage": "macro", "key": ["CURRENT", "A", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 13.86, "stage": "macro", "key": ["CURRENT", "A", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 13.89, "stage": "macro", "key": ["CURRENT", "A", "STAGNATION_0"], "completed": 2, "total": 55}
+{"test": "full", "event": "start", "elapsed": 13.89, "stage": "macro", "key": ["CURRENT", "C", "BASE_1PCT"]}
+{"test": "full", "event": "child_exit", "elapsed": 14.11, "stage": "macro", "key": ["CURRENT", "A", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 14.15, "stage": "macro", "key": ["CURRENT", "A", "DECLINE_1_06_03"], "completed": 3, "total": 55}
+{"test": "full", "event": "start", "elapsed": 14.15, "stage": "macro", "key": ["CURRENT", "C", "DECLINE_1_06_03"]}
+{"test": "full", "event": "heartbeat", "elapsed": 20.0, "stage": "macro", "completed": {"macro": 3, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [1.15185546875, 0.3046875, 0.1005859375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9371799552}, "cgroup": {}, "disk_free_bytes": 18209619968}}
+{"test": "full", "event": "child_exit", "elapsed": 25.4, "stage": "macro", "key": ["CURRENT", "C", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "child_exit", "elapsed": 25.42, "stage": "macro", "key": ["CURRENT", "A", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 25.45, "stage": "macro", "key": ["CURRENT", "C", "BASE_1PCT"], "completed": 4, "total": 55}
+{"test": "full", "event": "start", "elapsed": 25.45, "stage": "macro", "key": ["CURRENT", "C", "STAGNATION_0"]}
+{"test": "full", "event": "committed", "elapsed": 25.46, "stage": "macro", "key": ["CURRENT", "A", "NEGATIVE_M05"], "completed": 5, "total": 55}
+{"test": "full", "event": "start", "elapsed": 25.46, "stage": "macro", "key": ["CURRENT", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 26.17, "stage": "macro", "key": ["CURRENT", "C", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 26.2, "stage": "macro", "key": ["CURRENT", "C", "DECLINE_1_06_03"], "completed": 6, "total": 55}
+{"test": "full", "event": "child_exit", "elapsed": 36.47, "stage": "macro", "key": ["CURRENT", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 36.51, "stage": "macro", "key": ["CURRENT", "C", "NEGATIVE_M05"], "completed": 7, "total": 55}
+{"test": "full", "event": "child_exit", "elapsed": 36.71, "stage": "macro", "key": ["CURRENT", "C", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 36.92, "stage": "macro", "key": ["CURRENT", "C", "STAGNATION_0"], "completed": 8, "total": 55}
+{"test": "full", "event": "start", "elapsed": 36.93, "stage": "macro", "key": ["NONE", "A", "BASE_1PCT"]}
+{"test": "full", "event": "start", "elapsed": 36.93, "stage": "macro", "key": ["NONE", "A", "STAGNATION_0"]}
+{"test": "full", "event": "start", "elapsed": 36.93, "stage": "macro", "key": ["NONE", "A", "DECLINE_1_06_03"]}
+{"test": "full", "event": "heartbeat", "elapsed": 40.0, "stage": "macro", "completed": {"macro": 8, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [1.5859375, 0.46337890625, 0.15771484375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9407827968}, "cgroup": {}, "disk_free_bytes": 18590400512}}
+{"test": "full", "event": "child_exit", "elapsed": 49.45, "stage": "macro", "key": ["NONE", "A", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 49.49, "stage": "macro", "key": ["NONE", "A", "BASE_1PCT"], "completed": 9, "total": 55}
+{"test": "full", "event": "start", "elapsed": 49.5, "stage": "macro", "key": ["NONE", "A", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 49.69, "stage": "macro", "key": ["NONE", "A", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 49.73, "stage": "macro", "key": ["NONE", "A", "STAGNATION_0"], "completed": 10, "total": 55}
+{"test": "full", "event": "start", "elapsed": 49.74, "stage": "macro", "key": ["NONE", "C", "BASE_1PCT"]}
+{"test": "full", "event": "child_exit", "elapsed": 50.19, "stage": "macro", "key": ["NONE", "A", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 50.59, "stage": "macro", "key": ["NONE", "A", "DECLINE_1_06_03"], "completed": 11, "total": 55}
+{"test": "full", "event": "start", "elapsed": 50.59, "stage": "macro", "key": ["NONE", "C", "DECLINE_1_06_03"]}
+{"test": "full", "event": "heartbeat", "elapsed": 60.0, "stage": "macro", "completed": {"macro": 11, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [1.98193359375, 0.62841796875, 0.21923828125], "ram": {"MemTotal": 10451402752, "MemAvailable": 9256202240}, "cgroup": {}, "disk_free_bytes": 18143895552}}
+{"test": "full", "event": "child_exit", "elapsed": 61.5, "stage": "macro", "key": ["NONE", "C", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "child_exit", "elapsed": 61.51, "stage": "macro", "key": ["NONE", "A", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 61.57, "stage": "macro", "key": ["NONE", "C", "BASE_1PCT"], "completed": 12, "total": 55}
+{"test": "full", "event": "start", "elapsed": 61.57, "stage": "macro", "key": ["NONE", "C", "STAGNATION_0"]}
+{"test": "full", "event": "committed", "elapsed": 61.57, "stage": "macro", "key": ["NONE", "A", "NEGATIVE_M05"], "completed": 13, "total": 55}
+{"test": "full", "event": "start", "elapsed": 61.57, "stage": "macro", "key": ["NONE", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 62.35, "stage": "macro", "key": ["NONE", "C", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 62.39, "stage": "macro", "key": ["NONE", "C", "DECLINE_1_06_03"], "completed": 14, "total": 55}
+{"test": "full", "event": "child_exit", "elapsed": 73.08, "stage": "macro", "key": ["NONE", "C", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 73.12, "stage": "macro", "key": ["NONE", "C", "STAGNATION_0"], "completed": 15, "total": 55}
+{"test": "full", "event": "child_exit", "elapsed": 73.58, "stage": "macro", "key": ["NONE", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 73.61, "stage": "macro", "key": ["NONE", "C", "NEGATIVE_M05"], "completed": 16, "total": 55}
+{"test": "full", "event": "start", "elapsed": 73.61, "stage": "macro", "key": ["BACKGROUND", "A", "DECLINE_1_06_03"]}
+{"test": "full", "event": "start", "elapsed": 73.61, "stage": "macro", "key": ["BACKGROUND", "A", "BASE_1PCT"]}
+{"test": "full", "event": "start", "elapsed": 73.61, "stage": "macro", "key": ["BACKGROUND", "A", "STAGNATION_0"]}
+{"test": "full", "event": "heartbeat", "elapsed": 80.01, "stage": "macro", "completed": {"macro": 16, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [2.48779296875, 0.83154296875, 0.29541015625], "ram": {"MemTotal": 10451402752, "MemAvailable": 9309450240}, "cgroup": {}, "disk_free_bytes": 18109661184}}
+{"test": "full", "event": "child_exit", "elapsed": 85.13, "stage": "macro", "key": ["BACKGROUND", "A", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "child_exit", "elapsed": 85.14, "stage": "macro", "key": ["BACKGROUND", "A", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 85.17, "stage": "macro", "key": ["BACKGROUND", "A", "DECLINE_1_06_03"], "completed": 17, "total": 55}
+{"test": "full", "event": "start", "elapsed": 85.18, "stage": "macro", "key": ["BACKGROUND", "A", "NEGATIVE_M05"]}
+{"test": "full", "event": "committed", "elapsed": 85.18, "stage": "macro", "key": ["BACKGROUND", "A", "STAGNATION_0"], "completed": 18, "total": 55}
+{"test": "full", "event": "start", "elapsed": 85.18, "stage": "macro", "key": ["BACKGROUND", "C", "BASE_1PCT"]}
+{"test": "full", "event": "child_exit", "elapsed": 85.39, "stage": "macro", "key": ["BACKGROUND", "A", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 85.42, "stage": "macro", "key": ["BACKGROUND", "A", "BASE_1PCT"], "completed": 19, "total": 55}
+{"test": "full", "event": "start", "elapsed": 85.43, "stage": "macro", "key": ["BACKGROUND", "C", "DECLINE_1_06_03"]}
+{"test": "full", "event": "child_exit", "elapsed": 97.44, "stage": "macro", "key": ["BACKGROUND", "C", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "child_exit", "elapsed": 97.44, "stage": "macro", "key": ["BACKGROUND", "A", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "child_exit", "elapsed": 97.46, "stage": "macro", "key": ["BACKGROUND", "C", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 97.56, "stage": "macro", "key": ["BACKGROUND", "C", "DECLINE_1_06_03"], "completed": 20, "total": 55}
+{"test": "full", "event": "committed", "elapsed": 97.56, "stage": "macro", "key": ["BACKGROUND", "A", "NEGATIVE_M05"], "completed": 21, "total": 55}
+{"test": "full", "event": "committed", "elapsed": 97.56, "stage": "macro", "key": ["BACKGROUND", "C", "BASE_1PCT"], "completed": 22, "total": 55}
+{"test": "full", "event": "start", "elapsed": 97.57, "stage": "macro", "key": ["BACKGROUND", "C", "STAGNATION_0"]}
+{"test": "full", "event": "start", "elapsed": 97.57, "stage": "macro", "key": ["BACKGROUND", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "heartbeat", "elapsed": 100.01, "stage": "macro", "completed": {"macro": 22, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [2.91796875, 1.03759765625, 0.37548828125], "ram": {"MemTotal": 10451402752, "MemAvailable": 9324306432}, "cgroup": {}, "disk_free_bytes": 18072694784}}
+{"test": "full", "event": "child_exit", "elapsed": 110.58, "stage": "macro", "key": ["BACKGROUND", "C", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "child_exit", "elapsed": 110.59, "stage": "macro", "key": ["BACKGROUND", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 110.66, "stage": "macro", "key": ["BACKGROUND", "C", "STAGNATION_0"], "completed": 23, "total": 55}
+{"test": "full", "event": "committed", "elapsed": 110.66, "stage": "macro", "key": ["BACKGROUND", "C", "NEGATIVE_M05"], "completed": 24, "total": 55}
+{"test": "full", "event": "start", "elapsed": 110.68, "stage": "macro", "key": ["TAIWAN", "A", "BASE_1PCT"]}
+{"test": "full", "event": "start", "elapsed": 110.68, "stage": "macro", "key": ["TAIWAN", "A", "DECLINE_1_06_03"]}
+{"test": "full", "event": "start", "elapsed": 110.69, "stage": "macro", "key": ["TAIWAN", "A", "STAGNATION_0"]}
+{"test": "full", "event": "heartbeat", "elapsed": 120.01, "stage": "macro", "completed": {"macro": 24, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.01025390625, 1.181640625, 0.4375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9254076416}, "cgroup": {}, "disk_free_bytes": 18039357440}}
+{"test": "full", "event": "child_exit", "elapsed": 123.45, "stage": "macro", "key": ["TAIWAN", "A", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 123.49, "stage": "macro", "key": ["TAIWAN", "A", "STAGNATION_0"], "completed": 25, "total": 55}
+{"test": "full", "event": "start", "elapsed": 123.5, "stage": "macro", "key": ["TAIWAN", "A", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 123.95, "stage": "macro", "key": ["TAIWAN", "A", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 123.98, "stage": "macro", "key": ["TAIWAN", "A", "BASE_1PCT"], "completed": 26, "total": 55}
+{"test": "full", "event": "start", "elapsed": 123.99, "stage": "macro", "key": ["TAIWAN", "C", "BASE_1PCT"]}
+{"test": "full", "event": "child_exit", "elapsed": 124.2, "stage": "macro", "key": ["TAIWAN", "A", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 124.26, "stage": "macro", "key": ["TAIWAN", "A", "DECLINE_1_06_03"], "completed": 27, "total": 55}
+{"test": "full", "event": "start", "elapsed": 124.26, "stage": "macro", "key": ["TAIWAN", "C", "DECLINE_1_06_03"]}
+{"test": "full", "event": "child_exit", "elapsed": 136.01, "stage": "macro", "key": ["TAIWAN", "A", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 136.06, "stage": "macro", "key": ["TAIWAN", "A", "NEGATIVE_M05"], "completed": 28, "total": 55}
+{"test": "full", "event": "start", "elapsed": 136.07, "stage": "macro", "key": ["TAIWAN", "C", "STAGNATION_0"]}
+{"test": "full", "event": "child_exit", "elapsed": 136.5, "stage": "macro", "key": ["TAIWAN", "C", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "child_exit", "elapsed": 136.54, "stage": "macro", "key": ["TAIWAN", "C", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 136.56, "stage": "macro", "key": ["TAIWAN", "C", "BASE_1PCT"], "completed": 29, "total": 55}
+{"test": "full", "event": "start", "elapsed": 136.57, "stage": "macro", "key": ["TAIWAN", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "committed", "elapsed": 136.58, "stage": "macro", "key": ["TAIWAN", "C", "DECLINE_1_06_03"], "completed": 30, "total": 55}
+{"test": "full", "event": "heartbeat", "elapsed": 140.01, "stage": "macro", "completed": {"macro": 30, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.29248046875, 1.365234375, 0.51416015625], "ram": {"MemTotal": 10451402752, "MemAvailable": 9299734528}, "cgroup": {}, "disk_free_bytes": 18006392832}}
+{"test": "full", "event": "child_exit", "elapsed": 147.83, "stage": "macro", "key": ["TAIWAN", "C", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 147.89, "stage": "macro", "key": ["TAIWAN", "C", "STAGNATION_0"], "completed": 31, "total": 55}
+{"test": "full", "event": "child_exit", "elapsed": 148.07, "stage": "macro", "key": ["TAIWAN", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 148.14, "stage": "macro", "key": ["TAIWAN", "C", "NEGATIVE_M05"], "completed": 32, "total": 55}
+{"test": "full", "event": "start", "elapsed": 148.14, "stage": "macro", "key": ["NANKAI", "A", "BASE_1PCT"]}
+{"test": "full", "event": "start", "elapsed": 148.15, "stage": "macro", "key": ["NANKAI", "A", "STAGNATION_0"]}
+{"test": "full", "event": "start", "elapsed": 148.15, "stage": "macro", "key": ["NANKAI", "A", "DECLINE_1_06_03"]}
+{"test": "full", "event": "heartbeat", "elapsed": 160.01, "stage": "macro", "completed": {"macro": 32, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.51171875, 1.53759765625, 0.58935546875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9160712192}, "cgroup": {}, "disk_free_bytes": 17966014464}}
+{"test": "full", "event": "child_exit", "elapsed": 160.42, "stage": "macro", "key": ["NANKAI", "A", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 160.46, "stage": "macro", "key": ["NANKAI", "A", "BASE_1PCT"], "completed": 33, "total": 55}
+{"test": "full", "event": "start", "elapsed": 160.47, "stage": "macro", "key": ["NANKAI", "A", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 160.66, "stage": "macro", "key": ["NANKAI", "A", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "child_exit", "elapsed": 160.66, "stage": "macro", "key": ["NANKAI", "A", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 160.75, "stage": "macro", "key": ["NANKAI", "A", "DECLINE_1_06_03"], "completed": 34, "total": 55}
+{"test": "full", "event": "start", "elapsed": 160.76, "stage": "macro", "key": ["NANKAI", "C", "BASE_1PCT"]}
+{"test": "full", "event": "committed", "elapsed": 160.76, "stage": "macro", "key": ["NANKAI", "A", "STAGNATION_0"], "completed": 35, "total": 55}
+{"test": "full", "event": "start", "elapsed": 160.77, "stage": "macro", "key": ["NANKAI", "C", "DECLINE_1_06_03"]}
+{"test": "full", "event": "child_exit", "elapsed": 172.78, "stage": "macro", "key": ["NANKAI", "C", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 172.82, "stage": "macro", "key": ["NANKAI", "C", "DECLINE_1_06_03"], "completed": 36, "total": 55}
+{"test": "full", "event": "start", "elapsed": 172.82, "stage": "macro", "key": ["NANKAI", "C", "STAGNATION_0"]}
+{"test": "full", "event": "child_exit", "elapsed": 172.99, "stage": "macro", "key": ["NANKAI", "A", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 173.02, "stage": "macro", "key": ["NANKAI", "A", "NEGATIVE_M05"], "completed": 37, "total": 55}
+{"test": "full", "event": "start", "elapsed": 173.03, "stage": "macro", "key": ["NANKAI", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 173.53, "stage": "macro", "key": ["NANKAI", "C", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 173.58, "stage": "macro", "key": ["NANKAI", "C", "BASE_1PCT"], "completed": 38, "total": 55}
+{"test": "full", "event": "heartbeat", "elapsed": 180.01, "stage": "macro", "completed": {"macro": 38, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [4.240234375, 1.82861328125, 0.7060546875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9267011584}, "cgroup": {}, "disk_free_bytes": 17495502848}}
+{"test": "full", "event": "child_exit", "elapsed": 185.6, "stage": "macro", "key": ["NANKAI", "C", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 185.63, "stage": "macro", "key": ["NANKAI", "C", "STAGNATION_0"], "completed": 39, "total": 55}
+{"test": "full", "event": "child_exit", "elapsed": 185.79, "stage": "macro", "key": ["NANKAI", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 185.83, "stage": "macro", "key": ["NANKAI", "C", "NEGATIVE_M05"], "completed": 40, "total": 55}
+{"test": "full", "event": "start", "elapsed": 185.85, "stage": "macro", "key": ["COMPOUND", "A", "BASE_1PCT"]}
+{"test": "full", "event": "start", "elapsed": 185.85, "stage": "macro", "key": ["COMPOUND", "A", "STAGNATION_0"]}
+{"test": "full", "event": "start", "elapsed": 185.85, "stage": "macro", "key": ["COMPOUND", "A", "DECLINE_1_06_03"]}
+{"test": "full", "event": "child_exit", "elapsed": 197.86, "stage": "macro", "key": ["COMPOUND", "A", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "child_exit", "elapsed": 197.86, "stage": "macro", "key": ["COMPOUND", "A", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 197.93, "stage": "macro", "key": ["COMPOUND", "A", "STAGNATION_0"], "completed": 41, "total": 55}
+{"test": "full", "event": "start", "elapsed": 197.93, "stage": "macro", "key": ["COMPOUND", "A", "NEGATIVE_M05"]}
+{"test": "full", "event": "committed", "elapsed": 197.93, "stage": "macro", "key": ["COMPOUND", "A", "DECLINE_1_06_03"], "completed": 42, "total": 55}
+{"test": "full", "event": "start", "elapsed": 197.94, "stage": "macro", "key": ["COMPOUND", "C", "BASE_1PCT"]}
+{"test": "full", "event": "child_exit", "elapsed": 198.61, "stage": "macro", "key": ["COMPOUND", "A", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 198.68, "stage": "macro", "key": ["COMPOUND", "A", "BASE_1PCT"], "completed": 43, "total": 55}
+{"test": "full", "event": "start", "elapsed": 198.69, "stage": "macro", "key": ["COMPOUND", "C", "DECLINE_1_06_03"]}
+{"test": "full", "event": "heartbeat", "elapsed": 200.01, "stage": "macro", "completed": {"macro": 43, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.98583984375, 1.92236328125, 0.76171875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9175769088}, "cgroup": {}, "disk_free_bytes": 17750155264}}
+{"test": "full", "event": "child_exit", "elapsed": 210.95, "stage": "macro", "key": ["COMPOUND", "A", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 211.0, "stage": "macro", "key": ["COMPOUND", "A", "NEGATIVE_M05"], "completed": 44, "total": 55}
+{"test": "full", "event": "start", "elapsed": 211.01, "stage": "macro", "key": ["COMPOUND", "C", "STAGNATION_0"]}
+{"test": "full", "event": "child_exit", "elapsed": 211.2, "stage": "macro", "key": ["COMPOUND", "C", "BASE_1PCT"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 211.24, "stage": "macro", "key": ["COMPOUND", "C", "BASE_1PCT"], "completed": 45, "total": 55}
+{"test": "full", "event": "start", "elapsed": 211.25, "stage": "macro", "key": ["COMPOUND", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 211.95, "stage": "macro", "key": ["COMPOUND", "C", "DECLINE_1_06_03"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 212.01, "stage": "macro", "key": ["COMPOUND", "C", "DECLINE_1_06_03"], "completed": 46, "total": 55}
+{"test": "full", "event": "heartbeat", "elapsed": 220.01, "stage": "macro", "completed": {"macro": 46, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.98388671875, 2.0576171875, 0.83154296875], "ram": {"MemTotal": 10451402752, "MemAvailable": 9327439872}, "cgroup": {}, "disk_free_bytes": 17760178176}}
+{"test": "full", "event": "child_exit", "elapsed": 224.27, "stage": "macro", "key": ["COMPOUND", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 224.31, "stage": "macro", "key": ["COMPOUND", "C", "NEGATIVE_M05"], "completed": 47, "total": 55}
+{"test": "full", "event": "child_exit", "elapsed": 224.52, "stage": "macro", "key": ["COMPOUND", "C", "STAGNATION_0"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 224.55, "stage": "macro", "key": ["COMPOUND", "C", "STAGNATION_0"], "completed": 48, "total": 55}
+{"test": "full", "event": "start", "elapsed": 224.56, "stage": "macro", "key": ["TW_01", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 236.33, "stage": "macro", "key": ["TW_01", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 236.37, "stage": "macro", "key": ["TW_01", "C", "NEGATIVE_M05"], "completed": 49, "total": 55}
+{"test": "full", "event": "start", "elapsed": 236.37, "stage": "macro", "key": ["TW_10", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "heartbeat", "elapsed": 240.01, "stage": "macro", "completed": {"macro": 49, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [3.40771484375, 2.0537109375, 0.85693359375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9567756288}, "cgroup": {}, "disk_free_bytes": 18124886016}}
+{"test": "full", "event": "child_exit", "elapsed": 248.64, "stage": "macro", "key": ["TW_10", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 248.7, "stage": "macro", "key": ["TW_10", "C", "NEGATIVE_M05"], "completed": 50, "total": 55}
+{"test": "full", "event": "start", "elapsed": 248.72, "stage": "macro", "key": ["TW_R3", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "heartbeat", "elapsed": 260.01, "stage": "macro", "completed": {"macro": 50, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [2.72314453125, 1.984375, 0.86083984375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9573040128}, "cgroup": {}, "disk_free_bytes": 18113900544}}
+{"test": "full", "event": "child_exit", "elapsed": 260.99, "stage": "macro", "key": ["TW_R3", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 261.03, "stage": "macro", "key": ["TW_R3", "C", "NEGATIVE_M05"], "completed": 51, "total": 55}
+{"test": "full", "event": "start", "elapsed": 261.05, "stage": "macro", "key": ["TW_R7", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 273.57, "stage": "macro", "key": ["TW_R7", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 273.62, "stage": "macro", "key": ["TW_R7", "C", "NEGATIVE_M05"], "completed": 52, "total": 55}
+{"test": "full", "event": "start", "elapsed": 273.63, "stage": "macro", "key": ["TW_R10", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "heartbeat", "elapsed": 280.02, "stage": "macro", "completed": {"macro": 52, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [2.2333984375, 1.919921875, 0.86474609375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9627013120}, "cgroup": {}, "disk_free_bytes": 18104139776}}
+{"test": "full", "event": "child_exit", "elapsed": 286.39, "stage": "macro", "key": ["TW_R10", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 286.59, "stage": "macro", "key": ["TW_R10", "C", "NEGATIVE_M05"], "completed": 53, "total": 55}
+{"test": "full", "event": "start", "elapsed": 286.6, "stage": "macro", "key": ["NANKAI_LEGACY", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "child_exit", "elapsed": 299.37, "stage": "macro", "key": ["NANKAI_LEGACY", "C", "NEGATIVE_M05"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 299.42, "stage": "macro", "key": ["NANKAI_LEGACY", "C", "NEGATIVE_M05"], "completed": 54, "total": 55}
+{"test": "full", "event": "start", "elapsed": 299.43, "stage": "macro", "key": ["NANKAI_TAX", "C", "NEGATIVE_M05"]}
+{"test": "full", "event": "committed", "elapsed": 299.47, "stage": "macro", "key": ["NANKAI_TAX", "C", "NEGATIVE_M05"], "completed": 55, "total": 55}
+{"test": "full", "event": "start", "elapsed": 299.49, "stage": "fiscal", "key": ["CURRENT"]}
+{"test": "full", "event": "heartbeat", "elapsed": 300.02, "stage": "fiscal/c5/aggregate", "completed": {"macro": 55, "fiscal": 0, "c5": 0}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [1.8818359375, 1.859375, 0.86865234375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9550082048}, "cgroup": {}, "disk_free_bytes": 18033725440}}
+{"test": "full", "event": "committed", "elapsed": 305.98, "stage": "fiscal", "key": ["CURRENT"], "completed": 1, "total": 13}
+{"test": "full", "event": "start", "elapsed": 305.99, "stage": "c5", "key": ["CURRENT"]}
+{"test": "full", "event": "child_exit", "elapsed": 306.24, "stage": "c5", "key": ["CURRENT"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 306.24, "stage": "c5", "key": ["CURRENT"], "completed": 1, "total": 13}
+{"test": "full", "event": "start", "elapsed": 306.25, "stage": "fiscal", "key": ["NONE"]}
+{"test": "full", "event": "committed", "elapsed": 312.21, "stage": "fiscal", "key": ["NONE"], "completed": 2, "total": 13}
+{"test": "full", "event": "start", "elapsed": 312.22, "stage": "c5", "key": ["NONE"]}
+{"test": "full", "event": "child_exit", "elapsed": 312.47, "stage": "c5", "key": ["NONE"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 312.48, "stage": "c5", "key": ["NONE"], "completed": 2, "total": 13}
+{"test": "full", "event": "start", "elapsed": 312.48, "stage": "fiscal", "key": ["BACKGROUND"]}
+{"test": "full", "event": "committed", "elapsed": 318.06, "stage": "fiscal", "key": ["BACKGROUND"], "completed": 3, "total": 13}
+{"test": "full", "event": "start", "elapsed": 318.07, "stage": "c5", "key": ["BACKGROUND"]}
+{"test": "full", "event": "child_exit", "elapsed": 318.32, "stage": "c5", "key": ["BACKGROUND"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 318.33, "stage": "c5", "key": ["BACKGROUND"], "completed": 3, "total": 13}
+{"test": "full", "event": "start", "elapsed": 318.34, "stage": "fiscal", "key": ["TAIWAN"]}
+{"test": "full", "event": "heartbeat", "elapsed": 320.02, "stage": "fiscal/c5/aggregate", "completed": {"macro": 55, "fiscal": 3, "c5": 3}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [1.63037109375, 1.802734375, 0.87255859375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9493643264}, "cgroup": {}, "disk_free_bytes": 17627676672}}
+{"test": "full", "event": "committed", "elapsed": 324.65, "stage": "fiscal", "key": ["TAIWAN"], "completed": 4, "total": 13}
+{"test": "full", "event": "start", "elapsed": 324.66, "stage": "c5", "key": ["TAIWAN"]}
+{"test": "full", "event": "child_exit", "elapsed": 324.91, "stage": "c5", "key": ["TAIWAN"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 324.92, "stage": "c5", "key": ["TAIWAN"], "completed": 4, "total": 13}
+{"test": "full", "event": "start", "elapsed": 324.93, "stage": "fiscal", "key": ["NANKAI"]}
+{"test": "full", "event": "committed", "elapsed": 330.52, "stage": "fiscal", "key": ["NANKAI"], "completed": 5, "total": 13}
+{"test": "full", "event": "start", "elapsed": 330.53, "stage": "c5", "key": ["NANKAI"]}
+{"test": "full", "event": "child_exit", "elapsed": 330.78, "stage": "c5", "key": ["NANKAI"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 330.79, "stage": "c5", "key": ["NANKAI"], "completed": 5, "total": 13}
+{"test": "full", "event": "start", "elapsed": 330.79, "stage": "fiscal", "key": ["COMPOUND"]}
+{"test": "full", "event": "committed", "elapsed": 336.31, "stage": "fiscal", "key": ["COMPOUND"], "completed": 6, "total": 13}
+{"test": "full", "event": "start", "elapsed": 336.32, "stage": "c5", "key": ["COMPOUND"]}
+{"test": "full", "event": "child_exit", "elapsed": 336.57, "stage": "c5", "key": ["COMPOUND"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 336.58, "stage": "c5", "key": ["COMPOUND"], "completed": 6, "total": 13}
+{"test": "full", "event": "start", "elapsed": 336.58, "stage": "fiscal", "key": ["TW_01"]}
+{"test": "full", "event": "committed", "elapsed": 338.67, "stage": "fiscal", "key": ["TW_01"], "completed": 7, "total": 13}
+{"test": "full", "event": "start", "elapsed": 338.68, "stage": "c5", "key": ["TW_01"]}
+{"test": "full", "event": "child_exit", "elapsed": 338.93, "stage": "c5", "key": ["TW_01"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 338.95, "stage": "c5", "key": ["TW_01"], "completed": 7, "total": 13}
+{"test": "full", "event": "start", "elapsed": 338.95, "stage": "fiscal", "key": ["TW_10"]}
+{"test": "full", "event": "heartbeat", "elapsed": 340.02, "stage": "fiscal/c5/aggregate", "completed": {"macro": 55, "fiscal": 7, "c5": 7}, "total": {"macro": 55, "fiscal": 13, "c5": 13}, "resources": {"cpus": 9, "load": [1.4501953125, 1.75, 0.87646484375], "ram": {"MemTotal": 10451402752, "MemAvailable": 9392652288}, "cgroup": {}, "disk_free_bytes": 17611800576}}
+{"test": "full", "event": "committed", "elapsed": 341.11, "stage": "fiscal", "key": ["TW_10"], "completed": 8, "total": 13}
+{"test": "full", "event": "start", "elapsed": 341.11, "stage": "c5", "key": ["TW_10"]}
+{"test": "full", "event": "child_exit", "elapsed": 341.36, "stage": "c5", "key": ["TW_10"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 341.37, "stage": "c5", "key": ["TW_10"], "completed": 8, "total": 13}
+{"test": "full", "event": "start", "elapsed": 341.38, "stage": "fiscal", "key": ["TW_R3"]}
+{"test": "full", "event": "committed", "elapsed": 343.79, "stage": "fiscal", "key": ["TW_R3"], "completed": 9, "total": 13}
+{"test": "full", "event": "start", "elapsed": 343.79, "stage": "c5", "key": ["TW_R3"]}
+{"test": "full", "event": "child_exit", "elapsed": 344.05, "stage": "c5", "key": ["TW_R3"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 344.05, "stage": "c5", "key": ["TW_R3"], "completed": 9, "total": 13}
+{"test": "full", "event": "start", "elapsed": 344.05, "stage": "fiscal", "key": ["TW_R7"]}
+{"test": "full", "event": "committed", "elapsed": 346.28, "stage": "fiscal", "key": ["TW_R7"], "completed": 10, "total": 13}
+{"test": "full", "event": "start", "elapsed": 346.28, "stage": "c5", "key": ["TW_R7"]}
+{"test": "full", "event": "child_exit", "elapsed": 346.53, "stage": "c5", "key": ["TW_R7"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 346.53, "stage": "c5", "key": ["TW_R7"], "completed": 10, "total": 13}
+{"test": "full", "event": "start", "elapsed": 346.54, "stage": "fiscal", "key": ["TW_R10"]}
+{"test": "full", "event": "committed", "elapsed": 348.7, "stage": "fiscal", "key": ["TW_R10"], "completed": 11, "total": 13}
+{"test": "full", "event": "start", "elapsed": 348.7, "stage": "c5", "key": ["TW_R10"]}
+{"test": "full", "event": "child_exit", "elapsed": 348.95, "stage": "c5", "key": ["TW_R10"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 348.96, "stage": "c5", "key": ["TW_R10"], "completed": 11, "total": 13}
+{"test": "full", "event": "start", "elapsed": 348.96, "stage": "fiscal", "key": ["NANKAI_LEGACY"]}
+{"test": "full", "event": "committed", "elapsed": 351.11, "stage": "fiscal", "key": ["NANKAI_LEGACY"], "completed": 12, "total": 13}
+{"test": "full", "event": "start", "elapsed": 351.11, "stage": "c5", "key": ["NANKAI_LEGACY"]}
+{"test": "full", "event": "child_exit", "elapsed": 351.36, "stage": "c5", "key": ["NANKAI_LEGACY"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 351.37, "stage": "c5", "key": ["NANKAI_LEGACY"], "completed": 12, "total": 13}
+{"test": "full", "event": "start", "elapsed": 351.37, "stage": "fiscal", "key": ["NANKAI_TAX"]}
+{"test": "full", "event": "committed", "elapsed": 353.62, "stage": "fiscal", "key": ["NANKAI_TAX"], "completed": 13, "total": 13}
+{"test": "full", "event": "start", "elapsed": 353.62, "stage": "c5", "key": ["NANKAI_TAX"]}
+{"test": "full", "event": "child_exit", "elapsed": 353.88, "stage": "c5", "key": ["NANKAI_TAX"], "exit_code": 0}
+{"test": "full", "event": "committed", "elapsed": 353.89, "stage": "c5", "key": ["NANKAI_TAX"], "completed": 13, "total": 13}
+{"test": "full", "event": "run_end", "elapsed": 354.77, "stage": "fiscal/c5/aggregate", "exit_code": 0, "started": {"macro": 55, "fiscal": 13, "c5": 13}, "reused": {"macro": 0, "fiscal": 0, "c5": 0}, "resources": {"cpus": 9, "load": [1.42431640625, 1.72900390625, 0.884765625], "ram": {"MemTotal": 10451402752, "MemAvailable": 9486479360}, "cgroup": {}, "disk_free_bytes": 18397392896}}

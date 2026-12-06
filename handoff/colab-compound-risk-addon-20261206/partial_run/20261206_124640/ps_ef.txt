@@ -1,0 +1,18 @@
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 11:40 ?        00:00:00 /sbin/docker-init -- /datalab/run.sh
+root           7       1  0 11:40 ?        00:00:15 /tools/node/bin/node /datalab/web/app.js
+root           9       7  0 11:40 ?        00:00:02 /bin/bash -e /usr/local/colab/bin/oom_monitor.sh
+root          11       1  0 11:40 ?        00:00:00 /bin/bash -e /datalab/run.sh
+root          12      11  0 11:40 ?        00:00:02 /usr/colab/bin/kernel_manager_proxy --listen_port=6000 --target_port=9000 --logtostderr --listen_host=172.28.0.12 --target_host=172.28.0.12 --tunnel_background_save_url=https://colab.research.google.com/tun/m/cc48301118ce562b961b3c22d803539adc1e0c19/m-s-usc1c13-2lh1j6i9r384x --tunnel_background_save_delay=10s --tunnel_periodic_background_save_frequency=30m0s --enable_output_coalescing=true --output_coalescing_required=true --use_oneplatform_for_bg_save=true
+root          41       0  0 11:40 ?        00:00:00 tail -n +0 -F /root/.config/Google/DriveFS/Logs/dpb.txt
+root          47       0  0 11:40 ?        00:00:00 tail -n +0 -F /root/.config/Google/DriveFS/Logs/drive_fs.txt
+root          69       7  0 11:40 ?        00:00:23 [python3] <defunct>
+root          70       7  0 11:40 ?        00:00:03 python3 /usr/local/bin/colab-fileshim.py
+root          83       1  0 11:40 ?        00:00:00 /bin/bash -e /datalab/run.sh
+root          84      83  0 11:40 ?        00:00:00 sshd: /usr/sbin/sshd -D -e -o LogLevel=ERROR [listener] 0 of 1-1 startups
+root         100       7  0 11:40 ?        00:00:11 /usr/bin/python3 /usr/local/bin/jupyter-server --debug --transport="ipc" --ip=172.28.0.12 --ServerApp.token= --port=9000 --FileContentsManager.root_dir=/ --FileContentsManager.allow_hidden=True --ServerApp.log_format="|%(levelname)s|%(message)s" --ServerApp.iopub_data_rate_limit=1e10 --MappingKernelManager.root_dir=/content
+root         497     100  1 11:41 ?        00:00:56 /usr/bin/python3 -m colab_kernel_launcher -f /root/.local/share/jupyter/runtime/kernel-2ffbaca2-fcbd-49fc-993c-036536fa4cbf.json
+root       17631       7  0 12:46 ?        00:00:00 /usr/colab/bin/language_service -- node /datalab/web/pyright/pyright-langserver.js --stdio --cancellationReceive=file:c6ddda7b8b02f852b911f4211002b6aa5a77545aaa
+root       17637   17631 30 12:46 ?        00:00:06 node /datalab/web/pyright/pyright-langserver.js --stdio --cancellationReceive=file:c6ddda7b8b02f852b911f4211002b6aa5a77545aaa
+root       17741       9  0 12:46 ?        00:00:00 sleep 1
+root       17742     497  0 12:46 ?        00:00:00 ps -ef

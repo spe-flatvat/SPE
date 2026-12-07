@@ -1,0 +1,655 @@
+{
+  "fixed_commit": "5fa8272deacc7adc14b9229e66a8e55cc3ec73d5",
+  "fixed_nb_path": "handoff/chatgpt-capital-recovery-addon-20261207/Capital_Colab.ipynb",
+  "fixed_nb_sha256": "0cf31d44732fe0462127056d419610b35db82594d563b9533357b2628b1b65ee",
+  "parallel": 2,
+  "use_drive": false,
+  "exec_rc": 0,
+  "timings_sec": {
+    "git_fetch_checkout": 13.25,
+    "notebook_execution": 1307.59
+  },
+  "annual_exact_3510_files": [],
+  "annual_sum_3510_dirs": [],
+  "c5_exact_3510_files": [],
+  "c5_sum_3510_dirs": [],
+  "main4_2880_key_checks": [],
+  "work_reconciliation_matched_count": 32,
+  "work_reconciliation_total_count": 32,
+  "all_work_keys_exact": true,
+  "max_work_abs_num_diff": 0.0,
+  "reference_rounded_check_hits": [
+    {
+      "file": "Capital_Cumulative.csv",
+      "scenario": "SQ",
+      "col": "new_cumulative_real_gdp_delta_vs_background",
+      "csv_val": -404.63341771982175,
+      "ref_rounded": -404.63
+    },
+    {
+      "file": "Capital_Cumulative.csv",
+      "scenario": "F",
+      "col": "new_cumulative_real_gdp_delta_vs_background",
+      "csv_val": -518.3229122327392,
+      "ref_rounded": -518.32
+    },
+    {
+      "file": "Capital_Cumulative.csv",
+      "scenario": "N3",
+      "col": "new_cumulative_real_gdp_delta_vs_background",
+      "csv_val": -276.14328112018745,
+      "ref_rounded": -276.14
+    },
+    {
+      "file": "Cumulative.csv",
+      "scenario": "SQ",
+      "col": "cumulative_real_gdp_trn_delta_vs_background",
+      "csv_val": -404.63341771982175,
+      "ref_rounded": -404.63
+    },
+    {
+      "file": "Cumulative.csv",
+      "scenario": "F",
+      "col": "cumulative_real_gdp_trn_delta_vs_background",
+      "csv_val": -518.3229122327392,
+      "ref_rounded": -518.32
+    },
+    {
+      "file": "Cumulative.csv",
+      "scenario": "N3",
+      "col": "cumulative_real_gdp_trn_delta_vs_background",
+      "csv_val": -276.14328112018745,
+      "ref_rounded": -276.14
+    }
+  ],
+  "details": [
+    {
+      "file": "Capital_Annual_BACKGROUND_A.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_BACKGROUND_C.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_CAP_LOW.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_COMPOUND_A.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_COMPOUND_C.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_COST_HIGH.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_DAMAGE_HIGH.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_DAMAGE_LOW.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_NANKAI_A.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_NANKAI_C.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_NANKAI_TAX.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_PUBLIC_HIGH.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_STALL.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_TAIWAN_A.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Annual_TAIWAN_C.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_BACKGROUND_A.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_BACKGROUND_C.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_CAP_LOW.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_COMPOUND_A.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_COMPOUND_C.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_COST_HIGH.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_DAMAGE_HIGH.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_DAMAGE_LOW.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_NANKAI_A.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_NANKAI_C.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_NANKAI_TAX.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_PUBLIC_HIGH.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_STALL.csv",
+      "matched_in_run": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_TAIWAN_A.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_C5_TAIWAN_C.csv",
+      "matched_in_run": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Cumulative.csv",
+      "matched_in_run": true,
+      "work_rows": 117,
+      "gen_rows": 117,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Capital_Focus.csv",
+      "matched_in_run": true,
+      "work_rows": 702,
+      "gen_rows": 702,
+      "keys": [
+        "condition",
+        "path",
+        "risk_case",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "missing_keys": 0,
+      "extra_keys": 0,
+      "max_abs_num_diff": 0.0
+    }
+  ],
+  "guardrails": {
+    "fixed_unchanged": [
+      "M20"
+    ],
+    "hold": [
+      "M19",
+      "RP-023"
+    ],
+    "pending": [
+      "RP-024"
+    ],
+    "existing_artifacts_preserved": true
+  }
+}

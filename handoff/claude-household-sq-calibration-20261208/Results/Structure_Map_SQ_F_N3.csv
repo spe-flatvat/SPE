@@ -1,0 +1,9 @@
+id,topic,SQ,F,N3,source_in_code,implication
+A01,コアGDP,SQ/F/N3共通: 労働(人口・就業)×非労働要因で外生。2026=実質580/名目600,同左,同左,TX共通モデル 実質初期値 SPE_F_TX_Inputs initial,3政策のコア水準は同一。家計・消費の較正はコアGDPを動かさず『政策誘発の増分』にのみ作用
+A02,消費方程式,政策現金なし→C=0,Ctarget=0.8×[0.72×(cash+feedback−ss_household)+weighted_demand]/coreD; C=(1−0.6)C+0.6Ctarget,同一式(+年金・数量・遺言税の追加項)。N3実行系は mpc=par['generic_mpc'],SPE_F_TX_Model l.252; Resolved_N3_Runtime l.23-25; Attribution_Runtime l.29,Cは『コアに対する増分』。家計消費の水準は未モデル。N3でも世帯セル別MPC(0.45-0.95)は GDP経路では使われない
+A03,家計資源,0.6×名目GDP+cash+feedback(報告項目),同左,セル合成所得(総額329.8兆円)を別に保持,SPE_F_TX_Model l.288; N3_Components.step,SQ/F(360兆円)とN3(329.8兆円)で家計所得の水準が異なる(約8%差)。SNA家計可処分所得(2025暦年 337.9)とも別概念
+A04,所得分布,なし,なし(F世帯社会モジュールは別系統),国民生活基礎調査2025(所得年2024)の29セル×uplift1.04×人口/2.22,Component_Initialization.json household.income_cells,分布・旧税・保険料を持つのはN3のみ。SQ/Fに共通分布を入れる最小実装が必要(引継ぎ文書§3)
+A05,税(世帯),"マクロ弾性(1.5, 上限0.3N)で一括",同左+政策フロー,同左+セルの定率課税: 30%(労働)/20%(金融)−旧税×シェア、減免・現物給付(所得≤500万円名目固定),N3_Components.step l.28-60,旧税・保険料・地方税の標本ベース値はN3のみ。500万円閾値は政策本文どおり名目固定(本検算でも維持)
+A06,賃金プロキシ,wage0(400万円)×(d/coreD0)×shock×(1+0.3×gap/coreY)×[C4.1: 生産性比^α],同左,同左(+既存ラグ賃金比),C4.1 Run.py common_overlay/instrument,賃金水準は物価のみ追随+C4.1共通係数。生産性との接続はα(現行0.5)
+A07,MPC,generic_mpc 0.72,同0.72(+F世帯社会モジュールのセルMPC),同0.72(セルMPCは入力にあるがGDP経路未使用),上記+Component_Initialization income_cells.mpc/apc,N3セルMPCの現金加重実効値は0.56(税負担が高所得セルに偏るため)。一律0.72との差がN3−SQ差の最大の構造項(Sensitivity C_N3MPC056)
+A08,旧税/保険料比較側,なし,なし,income_tax_mean_paid等の標本値×idx(C4.1で共通係数を乗じる/切替可),"C4.1 README, Run.py instrument",N3のみ。統計との差: 地方税79%、保険料74%(被保険者側)、国税(世帯)116%(給与源泉との比)

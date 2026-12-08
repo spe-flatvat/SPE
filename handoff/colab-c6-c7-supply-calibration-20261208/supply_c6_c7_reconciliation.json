@@ -1,0 +1,1638 @@
+{
+  "fixed_commit": "43113c6b486ab41c5e945948de29f9927ea12022",
+  "fixed_nb_path": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Supply_Colab.ipynb",
+  "fixed_nb_sha256": "42f37b64aaa79930db1e22b44dadcbb4bd1a6dcaf17bfac14100a6bffc8173ea",
+  "exec_rc": 0,
+  "parallel": 2,
+  "use_drive": false,
+  "checkpoint_summary": {
+    "use_drive": false,
+    "parallel": 2,
+    "checkpoint_mode": "local_checkpoint_only",
+    "reused_tokens": [],
+    "event_count": 0,
+    "sample_events": []
+  },
+  "deliver_dir": "/content/spe-c6-c7-supply/entry-ex3kn0nz/deliver",
+  "annual_files": [
+    "Annual_ABS_025_A.csv",
+    "Annual_ABS_025_C.csv",
+    "Annual_ABS_100_A.csv",
+    "Annual_ABS_100_C.csv",
+    "Annual_BACKGROUND.csv",
+    "Annual_COMPOUND.csv",
+    "Annual_NONE_A.csv",
+    "Annual_NONE_C.csv",
+    "Annual_NONE_STRESS.csv",
+    "Annual_REC_BG_STRESS.csv",
+    "Annual_REC_COMPOUND_STRESS.csv",
+    "Annual_SLACK_000_A.csv",
+    "Annual_SLACK_000_C.csv",
+    "Annual_SLACK_005_A.csv",
+    "Annual_SLACK_005_C.csv",
+    "Annual_SLACK_010_A.csv",
+    "Annual_SLACK_010_C.csv",
+    "Annual_YIELD_005_A.csv",
+    "Annual_YIELD_005_C.csv",
+    "Annual_YIELD_015_A.csv",
+    "Annual_YIELD_015_C.csv"
+  ],
+  "annual_rows_sum": 6210,
+  "annual_is_6210": true,
+  "c5_files": [
+    "C5_ABS_025_A.csv",
+    "C5_ABS_025_C.csv",
+    "C5_ABS_100_A.csv",
+    "C5_ABS_100_C.csv",
+    "C5_BACKGROUND.csv",
+    "C5_COMPOUND.csv",
+    "C5_NONE_A.csv",
+    "C5_NONE_C.csv",
+    "C5_NONE_STRESS.csv",
+    "C5_REC_BG_STRESS.csv",
+    "C5_REC_COMPOUND_STRESS.csv",
+    "C5_SLACK_000_A.csv",
+    "C5_SLACK_000_C.csv",
+    "C5_SLACK_005_A.csv",
+    "C5_SLACK_005_C.csv",
+    "C5_SLACK_010_A.csv",
+    "C5_SLACK_010_C.csv",
+    "C5_YIELD_005_A.csv",
+    "C5_YIELD_005_C.csv",
+    "C5_YIELD_015_A.csv",
+    "C5_YIELD_015_C.csv"
+  ],
+  "c5_rows_sum": 6210,
+  "c5_is_6210": true,
+  "fixed_ref_files": [],
+  "fixed_ref_rows_sum": 0,
+  "fixed_ref_is_900": false,
+  "exact_6210_files": {},
+  "exact_900_files": {},
+  "all_csv_row_counts": {
+    "Annual_ABS_025_A.csv": 360,
+    "Annual_ABS_025_C.csv": 360,
+    "Annual_ABS_100_A.csv": 360,
+    "Annual_ABS_100_C.csv": 360,
+    "Annual_BACKGROUND.csv": 90,
+    "Annual_COMPOUND.csv": 90,
+    "Annual_NONE_A.csv": 360,
+    "Annual_NONE_C.csv": 360,
+    "Annual_NONE_STRESS.csv": 90,
+    "Annual_REC_BG_STRESS.csv": 90,
+    "Annual_REC_COMPOUND_STRESS.csv": 90,
+    "Annual_SLACK_000_A.csv": 360,
+    "Annual_SLACK_000_C.csv": 360,
+    "Annual_SLACK_005_A.csv": 360,
+    "Annual_SLACK_005_C.csv": 360,
+    "Annual_SLACK_010_A.csv": 360,
+    "Annual_SLACK_010_C.csv": 360,
+    "Annual_YIELD_005_A.csv": 360,
+    "Annual_YIELD_005_C.csv": 360,
+    "Annual_YIELD_015_A.csv": 360,
+    "Annual_YIELD_015_C.csv": 360,
+    "C5_ABS_025_A.csv": 360,
+    "C5_ABS_025_C.csv": 360,
+    "C5_ABS_100_A.csv": 360,
+    "C5_ABS_100_C.csv": 360,
+    "C5_BACKGROUND.csv": 90,
+    "C5_COMPOUND.csv": 90,
+    "C5_NONE_A.csv": 360,
+    "C5_NONE_C.csv": 360,
+    "C5_NONE_STRESS.csv": 90,
+    "C5_REC_BG_STRESS.csv": 90,
+    "C5_REC_COMPOUND_STRESS.csv": 90,
+    "C5_SLACK_000_A.csv": 360,
+    "C5_SLACK_000_C.csv": 360,
+    "C5_SLACK_005_A.csv": 360,
+    "C5_SLACK_005_C.csv": 360,
+    "C5_SLACK_010_A.csv": 360,
+    "C5_SLACK_010_C.csv": 360,
+    "C5_YIELD_005_A.csv": 360,
+    "C5_YIELD_005_C.csv": 360,
+    "C5_YIELD_015_A.csv": 360,
+    "C5_YIELD_015_C.csv": 360,
+    "Cumulative.csv": 207,
+    "Focus_Years.csv": 234
+  },
+  "work_reconcile": [
+    {
+      "file": "Annual_ABS_025_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_ABS_025_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_ABS_100_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_ABS_100_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_BACKGROUND.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_COMPOUND.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_NONE_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_NONE_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_NONE_STRESS.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_REC_BG_STRESS.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_REC_COMPOUND_STRESS.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_SLACK_000_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_SLACK_000_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_SLACK_005_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_SLACK_005_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_SLACK_010_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_SLACK_010_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_YIELD_005_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_YIELD_005_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_YIELD_015_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_YIELD_015_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Basis.csv",
+      "matched": false,
+      "reason": "generated_csv_not_found"
+    },
+    {
+      "file": "C5_ABS_025_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ABS_025_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ABS_100_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ABS_100_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_BACKGROUND.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_COMPOUND.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_NONE_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_NONE_STRESS.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_REC_BG_STRESS.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_REC_COMPOUND_STRESS.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_SLACK_000_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_SLACK_000_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_SLACK_005_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_SLACK_005_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_SLACK_010_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_SLACK_010_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_YIELD_005_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_YIELD_005_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_YIELD_015_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_YIELD_015_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cumulative.csv",
+      "matched": true,
+      "work_rows": 207,
+      "gen_rows": 207,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Focus_Years.csv",
+      "matched": true,
+      "work_rows": 234,
+      "gen_rows": 234,
+      "keys_used": [
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "mode",
+        "policy",
+        "year"
+      ],
+      "key_exact": true,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    }
+  ],
+  "raw_ref_hits": [
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "investment_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "investment_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "conditional_uncovered_accrual_need",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "conditional_uncovered_accrual_need",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "slack",
+      "raw_value": 0.02,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.02
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "slack",
+      "raw_value": 0.02,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.02
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "education_decay",
+      "raw_value": 0.03,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.03
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "education_decay",
+      "raw_value": 0.03,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.03
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "extra_supply_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "extra_supply_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "absorbed_supply_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "absorbed_supply_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "education_stock_h",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "education_stock_h",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "unmet_demand_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "unmet_demand_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "binding",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "binding",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "reconstruction_public_nominal_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "reconstruction_public_nominal_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_real_gdp_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_real_gdp_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_nominal_gdp_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_nominal_gdp_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_consumption_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_consumption_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_investment_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_investment_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_tax_revenue_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_tax_revenue_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_pb",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_pb",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_conditional_debt",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_conditional_debt",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_conditional_net_interest",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_conditional_net_interest",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_central_conditional_refunding",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_central_conditional_refunding",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "relative_delta_real_gdp",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "relative_delta_real_gdp",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "conditional_uncovered_accrual_need",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "conditional_uncovered_accrual_need",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "slack",
+      "raw_value": 0.02,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.02
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "slack",
+      "raw_value": 0.02,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.02
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "education_decay",
+      "raw_value": 0.03,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.03
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "education_decay",
+      "raw_value": 0.03,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.03
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "extra_supply_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "extra_supply_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "absorbed_supply_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "absorbed_supply_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "education_stock_h",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "education_stock_h",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "unmet_demand_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "unmet_demand_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "binding",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "binding",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "reconstruction_public_nominal_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "reconstruction_public_nominal_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_real_gdp_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_real_gdp_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_nominal_gdp_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_nominal_gdp_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_consumption_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_consumption_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_investment_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_investment_real_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_tax_revenue_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_tax_revenue_trn",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_pb",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_pb",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_conditional_debt",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_conditional_debt",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_conditional_net_interest",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_conditional_net_interest",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "delta_central_conditional_refunding",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "delta_central_conditional_refunding",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "relative_delta_real_gdp",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "relative_delta_real_gdp",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・需要吸収率1.00",
+      "scenario": "SQ",
+      "col": "conditional_uncovered_accrual_need",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    },
+    {
+      "source": "handoff/chatgpt-c6-c7-supply-calibration-20261208/Annual_ABS_025_A.csv",
+      "target": "平時・資本収率0.15",
+      "scenario": "SQ",
+      "col": "conditional_uncovered_accrual_need",
+      "raw_value": 0.0,
+      "rounded_ref": 0.0,
+      "abs_diff_vs_rounded": 0.0
+    }
+  ]
+}

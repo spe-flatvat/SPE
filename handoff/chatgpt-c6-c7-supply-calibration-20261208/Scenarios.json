@@ -1,0 +1,20 @@
+{
+  "fixed":{"slack":0.02,"capacity_absorption":0.5,"capital_yield":0.10,"education_yield":0.06,"education_decay":0.03},
+  "main":{
+    "NONE":{},
+    "SLACK_000": {"slack":0.0},
+    "SLACK_005": {"slack":0.005},
+    "SLACK_010": {"slack":0.01},
+    "ABS_025": {"capacity_absorption":0.25},
+    "ABS_100": {"capacity_absorption":1.0},
+    "YIELD_005": {"capital_yield":0.05},
+    "YIELD_015": {"capital_yield":0.15}
+  },
+  "representative":{
+    "NONE_STRESS":{"slack":0.005,"capacity_absorption":1.0},
+    "BACKGROUND":{},
+    "REC_BG_STRESS":{"slack":0.005,"capacity_absorption":1.0},
+    "COMPOUND":{},
+    "REC_COMPOUND_STRESS":{"slack":0.005,"capacity_absorption":1.0}
+  }
+}

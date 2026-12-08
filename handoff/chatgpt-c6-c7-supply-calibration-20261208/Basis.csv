@@ -1,0 +1,7 @@
+parameter,fixed_value,test_values,unit,basis,status
+slack,0.02,0|0.005|0.01|0.02,share_of_core_real_GDP,固定実装とClaude先行供給ストレス; 低側の拘束閾値を探索,unvalidated_sensitivity
+capacity_absorption,0.50,0.25|0.50|1.00,share_of_extra_supply_entering_desired_GDP,固定実装とClaude解析診断; 半分と全量吸収を比較,unvalidated_sensitivity
+capital_yield,0.10,0.05|0.10|0.15,real_flow_per_depreciated_incremental_stock,固定実装を中心とする上下幅; 資本ストック全体の収益率とは定義が異なる,unvalidated_sensitivity
+education_yield,0.06,fixed,real_flow_per_depreciated_H,教育ストックHの有効性確認,unchanged
+education_decay,0.03,fixed,annual_stock_fraction,教育ストックHの有効性確認,unchanged
+C7_stress,slack=0.02 absorption=0.50,slack=0.005 absorption=1.00,paired_model_assumptions,供給上限が顕在化する組合せを代表条件に適用,unvalidated_sensitivity

@@ -1,0 +1,9 @@
+channel,policy,weight_or_treatment,scope
+old_national_and_local_tax,SQ|F|N3,existing N3 survey code quintile tables scaled using indexed nominal income,synthetic source baseline fiscal totals preserved
+old_premium,SQ|F|N3,existing N3 observed premium coverage scaled by inflation and uplift,synthetic source baseline fiscal totals preserved
+VAT_cash,SQ|F|N3,common household count times survey income share,experimental allocation of existing net macro VAT cash flow
+medical_cash,SQ|F|N3,common household count share,experimental allocation of existing cash flow
+formal_cell_tax_premium_EITC,N3,existing cell-level policy calculations,5000000 yen nominal threshold unchanged
+realized_policy_cash_unallocated,SQ|F|N3,flat effective macro MPC applied to difference,remaining unidentified channels and any unallocated substitutions
+legacy_social_pension_inkind,SQ|F|N3,original weighted demand and substitutions preserved,cell reweighting excludes identified N3 in-kind expense avoidance
+income_feedback,SQ|F|N3,original feedback plus common resource correction counted once,never allocated to cells

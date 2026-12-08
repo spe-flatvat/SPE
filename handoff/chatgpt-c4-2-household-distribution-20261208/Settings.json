@@ -1,0 +1,23 @@
+{
+ "main":{
+  "NONE":{},
+  "ALPHA060":{"alpha":0.6},
+  "UPLIFT107":{"uplift":1.07},
+  "SHARE052":{"share":0.52},
+  "STAT_FLAT":{"common":true,"mpc_mode":"flat","alpha":0.6,"uplift":1.07,"share":0.52},
+  "COMMON_FLAT":{"mpc_mode":"flat","common":true},
+  "COMMON_CELL":{"mpc_mode":"cell","common":true},
+  "STAT_CELL":{"mpc_mode":"cell","common":true,"alpha":0.6,"uplift":1.07,"share":0.52}
+ },
+ "paths":[["CN","C","NEGATIVE_M05"],["CB","C","BASE_1PCT"],["AN","A","NEGATIVE_M05"]],
+ "sensitivity":{
+  "ALPHA040":{"alpha":0.4},"ALPHA100":{"alpha":1.0},
+  "MPC060":{"mpc":0.60},"MPC080":{"mpc":0.80},
+  "UPLIFT100":{"uplift":1.00},"DOM085":{"dom":0.85},
+  "LC040":{"lam":0.4},"LC080":{"lam":0.8}
+ },
+ "limited":{
+  "SUPPLY_ONLY":{"slack":0.005,"capacity_absorption":1.0,"condition":"C","path":"NEGATIVE_M05"},
+  "SUPPLY_CELL":{"slack":0.005,"capacity_absorption":1.0,"mpc_mode":"cell","common":true,"condition":"C","path":"NEGATIVE_M05"}
+ }
+}

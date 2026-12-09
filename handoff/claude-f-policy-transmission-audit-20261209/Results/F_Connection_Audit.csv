@@ -1,0 +1,19 @@
+id,item,text_reference,implementation_location,status,evidence,bias_direction,double_count_risk,priority
+F01,VAT減税(標準10→8%相当・軽減・段階),F text §消費税; M20 Provisional_Basis,f.json VAT_F_minus_current_SQ_trn 等,部分接続,2055 C NEG: 税収減18.4=家計価格便益7.6+事業者固定量便益9.5+残差1.3,配分は存在するが事業者便益の需要化は一部,VAT価格/数量/現金の三重計上防止は維持,高
+F02,事業者便益(仕入税額・価格据置分)の需要化,F text §消費税; Policy_Flows,household_wage_allocation + VAT_induced_investment,部分接続(過小推定方向),事業者便益9.5のうち需要へ追跡できるのは約3.1(33%)、未追跡6.3(累計141.5/197.6),過小(供給制約なしBASEで特に大),賃金配分と投資の二重計上に注意,高
+F03,給付(現金C・A救済・B利用),F text 給付; C4.2,C_cash/A_relief/B_used; c42_cash_input,接続済(C4.2で所得セル別),COMMON_CELL有効MPC0.72→0.578; 供給制約年はGDP不変,セル別配分はGDPに届かない(供給天井),現金とVATの二重計上: C4.2で一意化済,中
+F04,未割当財源(total_unassigned_funding),F initial/Annex,total_unassigned_funding_trn,部分接続,約4.4trn/年(2055 C NEG); F内部部分勘定のみで共通条件付債務に未連結,PB過小/過大の双方向不明,債券と支出の混同禁止,高
+F05,国債120兆円追加・年間発行最大1.7倍(Annex §6),F Annex §6,共通cap29.584(全政策同一定数),未接続,共通capのみ。1.7倍は感度(Recovery_Funding R*_CAP1.7)としてのみ反映,F財政余力の過小評価,条件付債務に債券発行を二重加算しない,高
+F06,教育・訓練トリガー(2035),F text §7,trigger_mode=OFF; assessed growth -0.90%(NEG)/0.32%(BASE),意図的OFF,成長基準は代表経路で充足しない/微妙; 1.2倍感度は2055実質GDP+0.35trn(ChatGPT 20261123),小(0.35trn),教育労働効果との二重計上リスク,低
+F07,教育費(H=0・教育労働効果・TFP),F text 教育,education_total_cost; education_effective_labor_added,部分接続,教育費は部分勘定の債券で賄う; 共通債務に未連結,教育効果とtext目標成長の無条件加算は不可,既存労働効果と別TFP加算を併用しない,中
+F08,超過VAT税収の50%自動還元基金,F text §7,fund_income/fund_spend,部分接続,発動条件・規模は代表経路で小,小,基金支出を政府購入と二重計上しない,低
+F09,ジニ係数トリガー,F text,gini_triggered / gini_external_2035 / national_gini,部分接続(常に非発動),"gini_triggered=0, gini_external_2035・national_giniは空(外部Gini入力なし)のため2035以降も発動せず",不明(発動時の追加給付が無い),—,低
+F10,免税閾値240万円,F text,(実装キーなし),未接続,Trace_Key_Inventoryに該当キーなし,不明,—,低
+F11,解像度不整合: AnnualのF投資列,C4.2 Annual,investment_real_trn (F=政策増分のみ; SQ=総投資),不整合,F列はF政策増分のみ(f_investment_column_in_annual参照),F投資を過小表示(比較時のみ),F−SQ差分に直接使うと誤り,高
+F12,資本回復の共通スケジュール,Capital.py schedule(),政策非依存の単一schedule,共通(政策差未反映),"SQ/F/N3で同一物理能力(workforce10, materials7, eff85%, 公民50:50, 翌年開始)",財政力差が回復速度に反映されない,公的購入は中央直接購入で1回計上,高
+F13,危機時財政力と回復速度の接続,Recovery_Funding.py,(未接続)→限定反実仮想で実装候補を数値化,未接続(候補を実行),R1/R2 cap1.0: Fは27〜28年資金制約、SQ 23〜28年、N3 0〜2年,回復速度差が財政構造から内生,外生順位付けは行わない,高
+F14,供給天井と需要拡大の整合,C5 decomposition,unmet/binding,接続済,"F: 2040頃から拘束, unmet 1.7-2.6trn/年(累計32.7)",供給拘束が主因,需要不足と供給制約を分離,高
+F15,政策別TFP・制度改革・供給歩留まり/ラグ,F text 成長戦略,(実装キーなし),未接続(根拠不足),根拠不足のため未実行: 係数未較正,不明,text目標成長を無条件加算しない,中
+F16,Policy_Flows(PB)とF−SQ VAT基準の差,Policy_Flows.csv,F 2055 vat −31.67 vs F−SQ消費税 −17.2,定義差,Policy_Flowsは別基準(現行制度比等)。突合せ不可,混用で過大,基準を明記して比較,中
+F17,危機型の区別(需要崩壊 vs 供給損傷),Request §4,資本損傷=供給損傷のみ実装; 需要崩壊は未実装,部分接続,2020-21は参照のみ,需要崩壊型は評価外,—,中
+F18,N3の危機例外・剰余資産の使用可能性,N3 text,N3 text に明示的な危機例外条項なし(grep),text根拠なし,N3 headroomはSQ/Fより大きく、R1/R2でも回復制約はほぼ非拘束,N3への有利を外生追加しない,—,中

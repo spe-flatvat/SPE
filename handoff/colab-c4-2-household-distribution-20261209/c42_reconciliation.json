@@ -1,0 +1,3171 @@
+{
+  "fixed_commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+  "fixed_nb_path": "handoff/chatgpt-c4-2-household-distribution-20261208/C42_Colab.ipynb",
+  "fixed_nb_sha256": "9cce9d829973dc35c1b999cfe3a7cba6c67a91c47c79f24577b529d776090349",
+  "fixed_nb_bytes": 21862,
+  "exec_rc": 0,
+  "initial_parallel": 2,
+  "final_parallel_used": 2,
+  "use_drive": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "parallel": 2,
+      "rc": 0,
+      "ckpt_snapped": 1
+    }
+  ],
+  "unit_counts": {
+    "macro": null,
+    "fiscal": null,
+    "c5": null
+  },
+  "checkpoint_reused_tokens": [],
+  "checkpoint_event_count": 0,
+  "abnormal_exit": false,
+  "oom_detected": false,
+  "generated_dir": "/content/spe-c4-2/entry-nkhtvhw_/deliver",
+  "static_reference_files_in_work": [],
+  "row_counts": {
+    "annual_8100": {
+      "sum": 8100,
+      "is_8100": true,
+      "files": [
+        {
+          "file": "Annual_ALPHA040__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_ALPHA040__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_ALPHA040__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_ALPHA060_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_ALPHA060_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_ALPHA100__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_ALPHA100__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_ALPHA100__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_COMMON_CELL_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_COMMON_CELL_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_COMMON_FLAT_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_COMMON_FLAT_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_DOM085__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_DOM085__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_DOM085__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_LC040__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_LC040__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_LC040__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_LC080__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_LC080__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_LC080__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_MPC060__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_MPC060__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_MPC060__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_MPC080__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_MPC080__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_MPC080__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_NONE_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_NONE_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_SHARE052_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_SHARE052_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_STAT_CELL_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_STAT_CELL_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_STAT_FLAT_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_STAT_FLAT_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_SUPPLY_CELL.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_SUPPLY_ONLY.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_UPLIFT100__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_UPLIFT100__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_UPLIFT100__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "Annual_UPLIFT107_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_UPLIFT107_C.csv",
+          "rows": 360
+        }
+      ]
+    },
+    "c5_8100": {
+      "sum": 8100,
+      "is_8100": true,
+      "files": [
+        {
+          "file": "C5_ALPHA040__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_ALPHA040__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_ALPHA040__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_ALPHA060_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_ALPHA060_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_ALPHA100__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_ALPHA100__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_ALPHA100__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_COMMON_CELL_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_COMMON_CELL_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_COMMON_FLAT_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_COMMON_FLAT_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_DOM085__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_DOM085__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_DOM085__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_LC040__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_LC040__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_LC040__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_LC080__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_LC080__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_LC080__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_MPC060__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_MPC060__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_MPC060__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_MPC080__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_MPC080__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_MPC080__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_NONE_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_NONE_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_SHARE052_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_SHARE052_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_STAT_CELL_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_STAT_CELL_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_STAT_FLAT_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_STAT_FLAT_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_SUPPLY_CELL.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_SUPPLY_ONLY.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_UPLIFT100__AN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_UPLIFT100__CB.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_UPLIFT100__CN.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_UPLIFT107_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_UPLIFT107_C.csv",
+          "rows": 360
+        }
+      ]
+    },
+    "cell29_23490": {
+      "sum": 26550,
+      "is_23490": false,
+      "files": [
+        {
+          "file": "Annual_COMMON_CELL_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_COMMON_CELL_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_STAT_CELL_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_STAT_CELL_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "Annual_SUPPLY_CELL.csv",
+          "rows": 90
+        },
+        {
+          "file": "C5_COMMON_CELL_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_COMMON_CELL_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_STAT_CELL_A.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_STAT_CELL_C.csv",
+          "rows": 360
+        },
+        {
+          "file": "C5_SUPPLY_CELL.csv",
+          "rows": 90
+        },
+        {
+          "file": "Cells_COMMON_CELL_A_NEGATIVE_M05.csv",
+          "rows": 2610
+        },
+        {
+          "file": "Cells_COMMON_CELL_C_BASE_1PCT.csv",
+          "rows": 2610
+        },
+        {
+          "file": "Cells_COMMON_CELL_C_NEGATIVE_M05.csv",
+          "rows": 2610
+        },
+        {
+          "file": "Cells_COMMON_FLAT_A_NEGATIVE_M05.csv",
+          "rows": 2610
+        },
+        {
+          "file": "Cells_COMMON_FLAT_C_BASE_1PCT.csv",
+          "rows": 2610
+        },
+        {
+          "file": "Cells_COMMON_FLAT_C_NEGATIVE_M05.csv",
+          "rows": 2610
+        },
+        {
+          "file": "Cells_STAT_CELL_A_NEGATIVE_M05.csv",
+          "rows": 2610
+        },
+        {
+          "file": "Cells_STAT_CELL_C_BASE_1PCT.csv",
+          "rows": 2610
+        },
+        {
+          "file": "Cells_STAT_CELL_C_NEGATIVE_M05.csv",
+          "rows": 2610
+        }
+      ]
+    },
+    "fixed_control_annual_720": {
+      "sum": 0,
+      "is_720": false,
+      "files": []
+    },
+    "fixed_control_c5_720": {
+      "sum": 0,
+      "is_720": false,
+      "files": []
+    }
+  },
+  "validation_json_scans": {
+    "fixed_control_720": {
+      "work_json:Control_Verification.json": [
+        "fixed: 43113c6b486ab41c5e945948de29f9927ea12022"
+      ],
+      "work_json:Custody.json": [
+        "method: Fresh GitHub origin fetch in empty bare repository, fixed Git blob, exact bytes, SHA-256 and size",
+        "control_verification_reexecuted: True"
+      ],
+      "work_json:Validation.json": [
+        "fixed_rows_checked: 720",
+        "fixed_max_abs_delta: 0.0",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.ALPHA060.BASE_1PCT/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.ALPHA060.BASE_1PCT/COMMON_05/SQ.fixed_initial_macro: 3"
+      ],
+      "generated_json:Validation.json": [
+        "fixed_rows_checked: 720",
+        "fixed_max_abs_delta: 0.0",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.ALPHA060.BASE_1PCT/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.ALPHA060.BASE_1PCT/COMMON_05/SQ.fixed_initial_macro: 3"
+      ]
+    },
+    "flat_vs_fixed_control": {
+      "work_json:Control_Verification.json": [
+        "fixed: 43113c6b486ab41c5e945948de29f9927ea12022",
+        "checked.Annual_NONE_A.csv.common_flat_equal: True",
+        "checked.C5_NONE_A.csv.common_flat_equal: True",
+        "checked.Annual_NONE_C.csv.common_flat_equal: True",
+        "checked.C5_NONE_C.csv.common_flat_equal: True"
+      ],
+      "work_json:Custody.json": [
+        "method: Fresh GitHub origin fetch in empty bare repository, fixed Git blob, exact bytes, SHA-256 and size",
+        "control_verification_reexecuted: True",
+        "files[9].path: handoff/chatgpt-c4-2-household-distribution-20261208/Annual_COMMON_CELL_A.csv",
+        "files[10].path: handoff/chatgpt-c4-2-household-distribution-20261208/Annual_COMMON_CELL_C.csv",
+        "files[11].path: handoff/chatgpt-c4-2-household-distribution-20261208/Annual_COMMON_FLAT_A.csv",
+        "files[12].path: handoff/chatgpt-c4-2-household-distribution-20261208/Annual_COMMON_FLAT_C.csv",
+        "files[32].path: handoff/chatgpt-c4-2-household-distribution-20261208/Annual_STAT_CELL_A.csv",
+        "files[33].path: handoff/chatgpt-c4-2-household-distribution-20261208/Annual_STAT_CELL_C.csv",
+        "files[34].path: handoff/chatgpt-c4-2-household-distribution-20261208/Annual_STAT_FLAT_A.csv",
+        "files[35].path: handoff/chatgpt-c4-2-household-distribution-20261208/Annual_STAT_FLAT_C.csv",
+        "files[36].path: handoff/chatgpt-c4-2-household-distribution-20261208/Annual_SUPPLY_CELL.csv"
+      ],
+      "work_json:Settings.json": [
+        "main.STAT_FLAT.common: True",
+        "main.STAT_FLAT.mpc_mode: flat",
+        "main.STAT_FLAT.alpha: 0.6",
+        "main.STAT_FLAT.uplift: 1.07",
+        "main.STAT_FLAT.share: 0.52",
+        "main.COMMON_FLAT.mpc_mode: flat",
+        "main.COMMON_FLAT.common: True",
+        "main.COMMON_CELL.mpc_mode: cell",
+        "main.COMMON_CELL.common: True",
+        "main.STAT_CELL.mpc_mode: cell",
+        "main.STAT_CELL.common: True",
+        "main.STAT_CELL.alpha: 0.6",
+        "main.STAT_CELL.uplift: 1.07",
+        "main.STAT_CELL.share: 0.52",
+        "limited.SUPPLY_CELL.slack: 0.005",
+        "limited.SUPPLY_CELL.capacity_absorption: 1.0",
+        "limited.SUPPLY_CELL.mpc_mode: cell",
+        "limited.SUPPLY_CELL.common: True",
+        "limited.SUPPLY_CELL.condition: C",
+        "limited.SUPPLY_CELL.path: NEGATIVE_M05"
+      ],
+      "work_json:Validation.json": [
+        "fixed_rows_checked: 720",
+        "fixed_max_abs_delta: 0.0",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.ALPHA060.BASE_1PCT/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.ALPHA060.BASE_1PCT/COMMON_05/SQ.fixed_initial_macro: 3"
+      ],
+      "generated_json:Validation.json": [
+        "fixed_rows_checked: 720",
+        "fixed_max_abs_delta: 0.0",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.BASE_1PCT/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.DECLINE_1_06_03/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.STAGNATION_0/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/SQ.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/F.fixed_macro_unchanged: 270",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_initial_macro: 3",
+        "fiscal_checks.NONE.NEGATIVE_M05/COMMON_05/N3.fixed_macro_unchanged: 270",
+        "fiscal_checks.ALPHA060.BASE_1PCT/COMMON_05/SQ.fixed_age_cells_cover_used_population: 90",
+        "fiscal_checks.ALPHA060.BASE_1PCT/COMMON_05/SQ.fixed_initial_macro: 3"
+      ]
+    },
+    "consumption_attribution_partial_adjustment": {
+      "work_json:Validation.json": [
+        "n3_attribution: Original Ctarget_sources and C_filtered_sources retained with independently recomputed cell channel and effective parameters."
+      ],
+      "generated_json:Validation.json": [
+        "n3_attribution: Original Ctarget_sources and C_filtered_sources retained with independently recomputed cell channel and effective parameters."
+      ]
+    },
+    "unallocated_cash_and_cell_contribution": {
+      "work_json:Validation.json": [
+        "cell_cash_equal_mpc_and_filtered_checks: 8100"
+      ],
+      "generated_json:Validation.json": [
+        "cell_cash_equal_mpc_and_filtered_checks: 8100"
+      ]
+    }
+  },
+  "work_reconcile_summary": {
+    "work_total_csvs": 100,
+    "matched_count": 95,
+    "unmatched_count": 5,
+    "all_keys_exact": false,
+    "max_abs_num_diff": 0.0
+  },
+  "unmatched_work_files": [
+    {
+      "file": "Allocation_Basis.csv",
+      "reason": "generated_csv_missing_or_path_differs",
+      "work_rows": 8
+    },
+    {
+      "file": "Calibration_Candidates.csv",
+      "reason": "generated_csv_missing_or_path_differs",
+      "work_rows": 9
+    },
+    {
+      "file": "Grid_Basis.csv",
+      "reason": "generated_csv_missing_or_path_differs",
+      "work_rows": 29
+    },
+    {
+      "file": "Residual_MPC_Sensitivity.csv",
+      "reason": "generated_csv_missing_or_path_differs",
+      "work_rows": 270
+    },
+    {
+      "file": "Source_Statistics_Map.csv",
+      "reason": "generated_csv_missing_or_path_differs",
+      "work_rows": 43
+    }
+  ],
+  "work_reconcile_details": [
+    {
+      "file": "Annual_ALPHA040__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_ALPHA040__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_ALPHA040__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_ALPHA060_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_ALPHA060_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_ALPHA100__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_ALPHA100__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_ALPHA100__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_COMMON_CELL_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_COMMON_CELL_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_COMMON_FLAT_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_COMMON_FLAT_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_DOM085__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_DOM085__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_DOM085__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_LC040__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_LC040__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_LC040__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_LC080__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_LC080__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_LC080__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_MPC060__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_MPC060__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_MPC060__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_MPC080__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_MPC080__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_MPC080__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_NONE_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_NONE_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_SHARE052_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_SHARE052_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_STAT_CELL_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_STAT_CELL_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_STAT_FLAT_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_STAT_FLAT_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_SUPPLY_CELL.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_SUPPLY_ONLY.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_UPLIFT100__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_UPLIFT100__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_UPLIFT100__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 5307,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_UPLIFT107_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Annual_UPLIFT107_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 21228,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ALPHA040__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ALPHA040__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ALPHA040__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ALPHA060_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ALPHA060_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ALPHA100__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ALPHA100__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_ALPHA100__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_COMMON_CELL_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_COMMON_CELL_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_COMMON_FLAT_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_COMMON_FLAT_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_DOM085__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_DOM085__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_DOM085__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_LC040__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_LC040__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_LC040__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_LC080__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_LC080__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_LC080__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_MPC060__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_MPC060__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_MPC060__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_MPC080__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_MPC080__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_MPC080__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_NONE_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_SHARE052_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_SHARE052_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_STAT_CELL_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_STAT_CELL_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_STAT_FLAT_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_STAT_FLAT_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_SUPPLY_CELL.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_SUPPLY_ONLY.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_UPLIFT100__AN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_UPLIFT100__CB.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_UPLIFT100__CN.csv",
+      "matched": true,
+      "work_rows": 90,
+      "gen_rows": 90,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 1890,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_UPLIFT107_A.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "C5_UPLIFT107_C.csv",
+      "matched": true,
+      "work_rows": 360,
+      "gen_rows": 360,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 7560,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cells_COMMON_CELL_A_NEGATIVE_M05.csv",
+      "matched": true,
+      "work_rows": 2610,
+      "gen_rows": 2610,
+      "id_keys": [
+        "policy",
+        "year",
+        "quintile"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "num_cols_compared": 49590,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cells_COMMON_CELL_C_BASE_1PCT.csv",
+      "matched": true,
+      "work_rows": 2610,
+      "gen_rows": 2610,
+      "id_keys": [
+        "policy",
+        "year",
+        "quintile"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "num_cols_compared": 49590,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cells_COMMON_CELL_C_NEGATIVE_M05.csv",
+      "matched": true,
+      "work_rows": 2610,
+      "gen_rows": 2610,
+      "id_keys": [
+        "policy",
+        "year",
+        "quintile"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "num_cols_compared": 49590,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cells_COMMON_FLAT_A_NEGATIVE_M05.csv",
+      "matched": true,
+      "work_rows": 2610,
+      "gen_rows": 2610,
+      "id_keys": [
+        "policy",
+        "year",
+        "quintile"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "num_cols_compared": 49590,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cells_COMMON_FLAT_C_BASE_1PCT.csv",
+      "matched": true,
+      "work_rows": 2610,
+      "gen_rows": 2610,
+      "id_keys": [
+        "policy",
+        "year",
+        "quintile"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "num_cols_compared": 49590,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cells_COMMON_FLAT_C_NEGATIVE_M05.csv",
+      "matched": true,
+      "work_rows": 2610,
+      "gen_rows": 2610,
+      "id_keys": [
+        "policy",
+        "year",
+        "quintile"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "num_cols_compared": 49590,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cells_STAT_CELL_A_NEGATIVE_M05.csv",
+      "matched": true,
+      "work_rows": 2610,
+      "gen_rows": 2610,
+      "id_keys": [
+        "policy",
+        "year",
+        "quintile"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "num_cols_compared": 49590,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cells_STAT_CELL_C_BASE_1PCT.csv",
+      "matched": true,
+      "work_rows": 2610,
+      "gen_rows": 2610,
+      "id_keys": [
+        "policy",
+        "year",
+        "quintile"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "num_cols_compared": 49590,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cells_STAT_CELL_C_NEGATIVE_M05.csv",
+      "matched": true,
+      "work_rows": 2610,
+      "gen_rows": 2610,
+      "id_keys": [
+        "policy",
+        "year",
+        "quintile"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "num_cols_compared": 49590,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Cumulative.csv",
+      "matched": true,
+      "work_rows": 270,
+      "gen_rows": 270,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 3004,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    },
+    {
+      "file": "Focus_Years.csv",
+      "matched": true,
+      "work_rows": 324,
+      "gen_rows": 324,
+      "id_keys": [
+        "mode",
+        "condition",
+        "path",
+        "risk_case",
+        "scenario",
+        "policy",
+        "year"
+      ],
+      "keys_unique": true,
+      "keys_exact": true,
+      "num_cols_compared": 19116,
+      "max_abs_num_diff": 0.0,
+      "mismatched_cells_gt_1e12": 0
+    }
+  ],
+  "reference_raw_matches": [
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_I",
+      "raw_val": 0.6368147767477839,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6398001933128041,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6307623107817113,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.638426754926309,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6392226261813283,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6498388853974548,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6570788121864091,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6550851398470776,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "supply_absorbed",
+      "raw_val": 0.5806583582049349,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6552189151135757,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "supply_absorbed",
+      "raw_val": 0.6270812618526331,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6552910788924589,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6552995881442918,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6555052704507229,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.655514628390172,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6553326251202751,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6552120793185683,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6550234694708728,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6547684597483201,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6547082215179891,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6545329668374347,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6544186661549922,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6543669135112093,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6542479063500899,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6540608311173983,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "未配分現金",
+      "col": "total_vs_SQ",
+      "raw_val": -43.218736897382314,
+      "ref_approx": -43.17
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "未配分現金",
+      "col": "demand_CI",
+      "raw_val": -43.258788920370016,
+      "ref_approx": -43.17
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "supply_absorbed",
+      "raw_val": 0.6368176004831465,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "supply_effect",
+      "raw_val": 0.6368176004831465,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_I",
+      "raw_val": 0.6368147767477839,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6398001933128041,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6307623107817113,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.638426754926309,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6392226261813283,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6498388853974548,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6589398647740783,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6568239258468811,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6547802309928326,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "supply_absorbed",
+      "raw_val": 0.5779608914606914,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.654863072250679,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "supply_absorbed",
+      "raw_val": 0.6234554422499123,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6548843422643031,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6548420044332701,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6549967060449493,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6549168490672361,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.65464578619234,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.654436173064104,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6541586269496893,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6538148454473234,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6536656308435163,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6534016861460916,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6531986483248602,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6530580884433963,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6528504587719706,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6525749637060159,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "未配分現金",
+      "col": "total_vs_SQ",
+      "raw_val": -43.163066680308134,
+      "ref_approx": -43.17
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "未配分現金",
+      "col": "demand_CI",
+      "raw_val": -43.2031173511294,
+      "ref_approx": -43.17
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "supply_absorbed",
+      "raw_val": 0.6297579969275569,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "supply_effect",
+      "raw_val": 0.6297579969275569,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_I",
+      "raw_val": 0.6280213199755079,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.639302208595474,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6301488237001465,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6376815224478012,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6383520115365338,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6488272475645394,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6576048060270416,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6554160884601217,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6532999982803389,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6533057707582088,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "supply_absorbed",
+      "raw_val": 0.5959435345137741,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6532501437331568,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "supply_absorbed",
+      "raw_val": 0.635354608485254,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6531310934296126,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6532085889040289,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.653090448687049,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6527816350356019,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6525341281340591,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6522189149767765,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6518377034936567,
+      "ref_approx": 0.609
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "metric": "実効MPC",
+      "col": "demand_other",
+      "raw_val": 0.6516505121641334,
+      "ref_approx": 0.609
+    }
+  ]
+}

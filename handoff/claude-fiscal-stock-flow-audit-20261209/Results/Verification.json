@@ -1,0 +1,96 @@
+{
+ "all_ok": true,
+ "checks": {
+  "fixed_OFF_reproduction_central_debt_assets": {
+   "rows": 1620,
+   "max_abs_error": 1.0002167982747778e-09,
+   "ok": true
+  },
+  "opening_plus_transactions_equals_closing": {
+   "debt_max_resid": 1.0002167982747778e-09,
+   "assets_max_resid": 1.000444171950221e-09,
+   "ok": true
+  },
+  "balance_to_net_financial_transactions_bridge": {
+   "max_resid": 1.000017846308765e-09,
+   "ok": true
+  },
+  "net_debt_identity": {
+   "max_resid": 1.0002167982747778e-09,
+   "ok": true
+  },
+  "opening_equals_prior_closing": {
+   "violations": 0,
+   "ok": true
+  },
+  "principal_redemption_vs_borrowing_exclusive_same_year": {
+   "violations": 0,
+   "ok": true
+  },
+  "debt_floor_zero_and_asset_floor_initial_stock": {
+   "negative_debt": 0,
+   "asset_below_initial": 0,
+   "ok": true
+  },
+  "overlay_does_not_alter_fixed_balance_in_fixed_interest_mode": {
+   "max_abs_error": 0.0,
+   "ok": true
+  },
+  "scope_bridge_pb_balance_additive": {
+   "max_pb": 1e-09,
+   "max_balance": 1e-09,
+   "ok": true
+  },
+  "scope_bridge_debt_asset_elimination_constant": {
+   "debt_elimination_values": [
+    63.3115
+   ],
+   "asset_elimination_values": [
+    66.5345
+   ],
+   "ok": true
+  },
+  "intragovernment_transfer_eliminated_in_out_equal": {
+   "max_in_minus_out_elimination": 2.0000072709080996e-09,
+   "ok": true
+  },
+  "fixed_account_opening_flow_closing": {
+   "rows": 1620,
+   "max_resid": 1e-09,
+   "ok": true
+  },
+  "actual_debt_not_connected": {
+   "actual_debt_values": [
+    "N/A"
+   ],
+   "ok": true
+  },
+  "n3_internal_debt_identity_with_SFA": {
+   "rows": 270,
+   "max_resid": 0.0,
+   "ok": true
+  },
+  "boundary_tests": {
+   "results": {
+    "surplus_redeems": true,
+    "zero_balance_no_flow": true,
+    "deficit_borrows": true,
+    "zero_debt_excess_to_assets": true,
+    "excess_surplus_split_redeem_then_assets": true,
+    "strict_mode_leaves_excess_unallocated": true,
+    "asset_drawdown_limited_to_accumulated": true,
+    "issuance_cap_binding_leaves_uncovered_need": true,
+    "dynamic_interest_uses_opening_stocks_no_same_year_circularity": true
+   },
+   "ok": true
+  },
+  "capital_series_rows": {
+   "rows": 2160,
+   "ok": true
+  },
+  "capital_overlay_uses_fixed_conditional_balance_only": {
+   "max_abs_error": 0.0,
+   "ok": true
+  }
+ }
+}

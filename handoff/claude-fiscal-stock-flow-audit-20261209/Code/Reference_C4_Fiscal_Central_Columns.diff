@@ -1,0 +1,22 @@
+--- a/handoff/chatgpt-c4-economic-fiscal-addon-20261205/C4_Fiscal.py	2026-12-09 21:48:19.682625934 +0900
++++ b/handoff/chatgpt-c4-economic-fiscal-addon-20261205/C4_Fiscal.py	2026-12-09 21:48:19.684348766 +0900
+@@ -17,6 +17,9 @@
+ GG = "GENERAL_GOVERNMENT"
+ SECTORS = ("CENTRAL", "LOCAL", "SOCIAL_SECURITY")
+ TAXES = ("income_tax", "corporate_tax", "consumption_tax", "other_tax")
++# Surplus-disposition hook (default behaviour unchanged): extra CENTRAL-scope columns for the overlay in Fiscal_Overlay.py.
++CENTRAL_STOCK_FLOW = ("conditional_balance", "conditional_opening_debt", "conditional_opening_assets", "conditional_interest_paid",
++                      "conditional_interest_received", "conditional_new_issuance_cap", "conditional_net_issuance")
+ METRICS = ("pb", "balance", "conditional_balance", "conditional_debt",
+            "conditional_debt_pct_gdp", "net_interest", "conditional_net_interest",
+            "conditional_net_issuance", "conditional_uncovered_accrual_need")
+@@ -210,7 +213,8 @@
+                                             "partial_redemption", "partial_gross_redemption")},
+                                         **{k:float(r[k]) for k in (*TAXES, *METRICS)},
+                                         tax_revenue_trn=sum(float(r[k]) for k in TAXES),
+-                                        central_conditional_refunding=float(gfs[c,y,"CENTRAL"]["conditional_gross_redemption"]))
++                                        central_conditional_refunding=float(gfs[c,y,"CENTRAL"]["conditional_gross_redemption"]),
++                                        **{"central_"+k: float(gfs[c,y,"CENTRAL"][k]) for k in CENTRAL_STOCK_FLOW})
+                             if before and mode == "OFF":
+                                 base_comparison.append(dict(condition=c, year=y, policy=policy,
+                                     **{k+"_minus_fixed":item[k]-float(before[k]) for k in

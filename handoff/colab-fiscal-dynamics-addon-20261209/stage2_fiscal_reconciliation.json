@@ -1,0 +1,654 @@
+{
+  "stage": "stage2_fiscal_addon",
+  "fixed_commit": "656fe2b9e686e22bab3de449dbafb20c69a61ca7",
+  "fixed_nb_path": "handoff/chatgpt-fiscal-dynamics-addon-20261209/Colab.ipynb",
+  "fixed_nb_sha256": "0fcf1c35bac4da6442f75b92b6a85a8f7ac445d645412595e44f28ffcccdbd57",
+  "fixed_nb_bytes": 2463,
+  "exec_rc": 0,
+  "reused_tokens": [],
+  "oom_or_err": false,
+  "gen_dir": "/content/_custody_c42_push/handoff/colab-capital-recovery-addon-20261207/outputs",
+  "gen_csv_count": 633,
+  "fiscal_annual_row_sum": 191090,
+  "fiscal_annual_is_30960": false,
+  "work_total_csvs": 42,
+  "matched_count": 2,
+  "unmatched_count": 40,
+  "all_keys_exact": false,
+  "max_abs_num_diff": 0.0,
+  "unmatched_items": [
+    {
+      "file": "Annual_C42_FIXED_A_BASE_1PCT_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_A_BASE_1PCT_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_A_DECLINE_1_06_03_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_A_DECLINE_1_06_03_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_A_NEGATIVE_M05_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_A_NEGATIVE_M05_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_A_STAGNATION_0_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_A_STAGNATION_0_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_C_BASE_1PCT_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_C_BASE_1PCT_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_C_DECLINE_1_06_03_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_C_DECLINE_1_06_03_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_C_NEGATIVE_M05_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_C_NEGATIVE_M05_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_C_STAGNATION_0_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C42_FIXED_C_STAGNATION_0_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_A_BASE_1PCT_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_A_BASE_1PCT_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_A_DECLINE_1_06_03_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_A_DECLINE_1_06_03_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_A_NEGATIVE_M05_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_A_NEGATIVE_M05_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_A_STAGNATION_0_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_A_STAGNATION_0_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_C_BASE_1PCT_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_C_BASE_1PCT_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_C_DECLINE_1_06_03_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_C_DECLINE_1_06_03_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_C_NEGATIVE_M05_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_C_NEGATIVE_M05_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_C_STAGNATION_0_1.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_C43_COMBINED_C_STAGNATION_0_2.csv",
+      "work_rows": 900,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_CAPITAL_BACKGROUND_A_NEGATIVE_M05_1.csv",
+      "work_rows": 360,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_CAPITAL_BACKGROUND_C_BASE_1PCT_1.csv",
+      "work_rows": 360,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_CAPITAL_BACKGROUND_C_NEGATIVE_M05_1.csv",
+      "work_rows": 360,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_CAPITAL_COMPOUND_A_NEGATIVE_M05_1.csv",
+      "work_rows": 360,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_CAPITAL_COMPOUND_C_BASE_1PCT_1.csv",
+      "work_rows": 360,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "Annual_CAPITAL_COMPOUND_C_NEGATIVE_M05_1.csv",
+      "work_rows": 360,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "C43_minus_C42_Key_Years.csv",
+      "work_rows": 768,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    },
+    {
+      "file": "N3_Internal_Separate.csv",
+      "work_rows": 480,
+      "reason": "not_in_generated_csvs_or_ref_only"
+    }
+  ],
+  "reconcile_items": [
+    {
+      "file": "Cumulative.csv",
+      "work_rows": 1032,
+      "gen_rows": 165,
+      "has_all_7_strict_keys": false,
+      "keys_used": [
+        "condition",
+        "path",
+        "policy"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "max_abs_num_diff": 0.0
+    },
+    {
+      "file": "Key_Years.csv",
+      "work_rows": 1824,
+      "gen_rows": 84,
+      "has_all_7_strict_keys": false,
+      "keys_used": [
+        "condition",
+        "scope",
+        "variant",
+        "year"
+      ],
+      "keys_unique": false,
+      "keys_exact": false,
+      "max_abs_num_diff": 0.0
+    }
+  ],
+  "ref_raw_hits": [
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "cap_change_candidate",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "VAT_delta_vs_fixed_reference_trn",
+      "raw_val": 0.0308353098042,
+      "ref": -0.014,
+      "diff": 0.04483531
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "household_direct_price_benefit_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "I_policy_real_trn",
+      "raw_val": -2.11926027542e-17,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "policy_tax_delta_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "policy_household_cash_delta_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "policy_insurer_cash_delta_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "policy_budget_unclosed_trn",
+      "raw_val": -0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "policy_investment_delta_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "public_added_jobs",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "dividend_delta_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "pension_benefit_delta_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "premium_relief_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "in_kind_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "prevention_detection_cost_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "prevention_lagged_saving_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "prevention_clinical_delta_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "government_insurer_transfer_delta_trn",
+      "raw_val": -0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "government_transfer_cost_delta_trn",
+      "raw_val": -0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "insurer_transfer_receipt_delta_trn",
+      "raw_val": -0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "internal_transfer_consolidated_delta_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "半々_純利払い",
+      "col": "household_cash_delta_trn",
+      "raw_val": -1.78560326689,
+      "ref": -1.802,
+      "diff": 0.01639673
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "setting_provider_receipts_trn",
+      "raw_val": 0.00160850691028,
+      "ref": -0.014,
+      "diff": 0.01560851
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "proxy_provider_receipts_trn",
+      "raw_val": 0.0016429240657,
+      "ref": -0.014,
+      "diff": 0.01564292
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "guarantee_provider_receipts_trn",
+      "raw_val": -0.00492877219711,
+      "ref": -0.014,
+      "diff": 0.00907123
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "family_lost_income_counterpart_trn",
+      "raw_val": 0.000395940162531,
+      "ref": -0.014,
+      "diff": 0.01439594
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "transfer_residual_trn",
+      "raw_val": -7.23162849048e-16,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "preventive_award_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "prevention_program_cost_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "equipment_cost_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "hub_count",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "new_hubs",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "hub_capital_cost_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "hub_operation_cost_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "hub_staff_cost_included_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "transition_support_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "palliative_provider_support_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "provider_grants_total_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "service_production_nominal_delta_trn",
+      "raw_val": -0.0113621652837,
+      "ref": -0.014,
+      "diff": 0.00263783
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "investment_nominal_delta_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "health_effective_gain",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "hub_staff_positions_cost_proxy",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "VAT_medical_benefit_readded_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "VAT_earmarked_new_public_revenue_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "medical_policy_debt_issue_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "medical_policy_debt_stock_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "medical_policy_debt_redemption_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "medical_policy_interest_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "clinical_episode_effective_patient_rate",
+      "raw_val": 0.00212047628782,
+      "ref": -0.014,
+      "diff": 0.01612048
+    },
+    {
+      "file": "Annual79_With_Fiscal.csv",
+      "label": "全額償還_純利払い",
+      "col": "interest_creditor_receipts_trn",
+      "raw_val": 0.0,
+      "ref": -0.014,
+      "diff": 0.014
+    }
+  ]
+}

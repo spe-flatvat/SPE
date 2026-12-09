@@ -1,0 +1,45 @@
+{
+  "status": "PASS_CONDITIONAL_ACCOUNTING",
+  "annual_overlay_rows": 30960,
+  "unique_units": 1032,
+  "counts": {
+    "N3_internal_stock_identities": 960,
+    "asset_carry": 30960,
+    "assets_first_draw": 16900,
+    "assets_identity": 30960,
+    "caps_floors_direction": 30960,
+    "cash_flow_identity": 30960,
+    "central_OFF_fixed_assets": 2880,
+    "central_OFF_fixed_debt": 2880,
+    "central_OFF_fixed_issuance": 2880,
+    "central_fixed_balance_link": 23040,
+    "central_overlay_balance_link": 23040,
+    "debt_carry": 30960,
+    "debt_identity": 30960,
+    "fixed_interest_balance": 5760,
+    "net_debt_identity": 30960,
+    "start_stock_interest_bridge": 30960,
+    "surplus_full_disposition": 6320,
+    "surplus_split": 6320
+  },
+  "C42_GFS_case_years": 720,
+  "C43_GFS_case_years": 720,
+  "capital_case_years": 540,
+  "Claude_replay": {
+    "byte_equal": true,
+    "sha256": "0bdf451096702eaa8291599f0880b3a9760dea6d2b2f6cfdfa86d50b950a0b31",
+    "bytes": 7596968,
+    "rows": 19170,
+    "control_rows_by_variant": {
+      "A_DEFICIT_ONLY": 810,
+      "A_FIXED_INTEREST": 810
+    }
+  },
+  "N3_fixed_c_negative_pb_gap": 928.0767888651524,
+  "unconnected": [
+    "gross issuance and maturity ladder",
+    "observed SFA",
+    "actual funding",
+    "general government gross interest"
+  ]
+}

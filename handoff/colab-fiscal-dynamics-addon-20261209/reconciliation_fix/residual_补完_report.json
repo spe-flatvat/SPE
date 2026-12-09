@@ -1,0 +1,1712 @@
+{
+  "base_commit": "01bdeeb6bf697412b1dff6fb6945fa2fdb355159",
+  "fiscal_summary_targets": {
+    "Cumulative.csv": {
+      "file": "Cumulative.csv",
+      "in_fixed_commits": [],
+      "local_gen_hits": [
+        "/content/_custody_c42_push/handoff/colab-capital-recovery-addon-20261207/outputs/Cumulative.csv",
+        "/content/spe-fiscal/output-1796823395437915497/Cumulative.csv"
+      ],
+      "status": "found_in_colab_local_only",
+      "reconcile": {
+        "raw_byte_match": false,
+        "gen_sha256": "9767bbb5b912e97e27666f94fe65b67363eb6ff0227e3283ffcd7cc03a17ac6d",
+        "gen_size": 38466,
+        "work_rows": 1032,
+        "gen_rows": 165,
+        "keys_used": [
+          "condition",
+          "path",
+          "policy"
+        ],
+        "keys_unique": false,
+        "keys_exact": false,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null
+      }
+    },
+    "Key_Years.csv": {
+      "file": "Key_Years.csv",
+      "in_fixed_commits": [],
+      "local_gen_hits": [
+        "/content/_custody_c42_push/handoff/colab-capital-recovery-addon-20261207/outputs/Key_Years.csv",
+        "/content/spe-fiscal/output-1796823395437915497/Key_Years.csv"
+      ],
+      "status": "found_in_colab_local_only",
+      "reconcile": {
+        "raw_byte_match": false,
+        "gen_sha256": "365b8058cde86abf97b9a698000a3f18d082dbb77314988dea6ba6cf4b56ff61",
+        "gen_size": 75276,
+        "work_rows": 1824,
+        "gen_rows": 84,
+        "keys_used": [
+          "condition",
+          "scope",
+          "variant",
+          "year"
+        ],
+        "keys_unique": false,
+        "keys_exact": false,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null
+      }
+    }
+  },
+  "c43_non_exact_key_补完": [
+    {
+      "file": "Annual_AC01_AC07_A.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "dd8ddbc1b25ea1da7f7e2d9521fb52e7b91e6c1542c67b21674e3f59adc40aea",
+        "size": 315432,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Annual_AC01_AC07_C.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "d51161c14ce92c6d3a26f52b49726c355767a07b5955e3a6cd7b5740c19a11be",
+        "size": 315072,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Annual_AC01__AN.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": true,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "19f3761b058cafb8816256a6f9b5fa2e1b4d077cbd94878109958b46ef0a623c",
+        "size": 79355,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Annual_AC01__CB.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": true,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "dba70aaf1ef821f799edf36b7aa7918db534699a175122508173256443061f9a",
+        "size": 79722,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Annual_AC01__CN.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": true,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "b6043df64af1f1c372fd0cafaa3feb22ddbf74a6a9fe8f52e9035a9bc52b683b",
+        "size": 79536,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Annual_AC07__AN.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": true,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "6822820d8f5df0efac8de5b765065ea3eddf5eb4971a2063acb76d507d0dbbec",
+        "size": 79415,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Annual_AC07__CB.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": true,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "e31f826b893f8e113f87f757ba7aa2a0ca52461f26cfd5d7330c7d5879e412ae",
+        "size": 79660,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Annual_AC07__CN.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": true,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "83589b6f4fd9fe44b50eb6dc5160e63ddeeaea2128822d59b6baf99aa7201cb4",
+        "size": 79497,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Annual_NONE_A.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode"
+      ],
+      "result": {
+        "raw_byte_match": false,
+        "gen_sha256": "51c9445c0ff4be710a71e2271b7117bd332b9a519f2d0dad9bdfa768d7a5b79a",
+        "gen_size": 248559,
+        "work_rows": 360,
+        "gen_rows": 360,
+        "keys_used": [
+          "policy",
+          "year",
+          "condition",
+          "path",
+          "mode"
+        ],
+        "keys_unique": true,
+        "keys_exact": true,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null
+      }
+    },
+    {
+      "file": "Annual_NONE_C.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode"
+      ],
+      "result": {
+        "raw_byte_match": false,
+        "gen_sha256": "ef5bb25e6dbf5b4e5f5e85c3202d3c6adc22f7427b6f9d840c3948c09ff9bd96",
+        "gen_size": 251145,
+        "work_rows": 360,
+        "gen_rows": 360,
+        "keys_used": [
+          "policy",
+          "year",
+          "condition",
+          "path",
+          "mode"
+        ],
+        "keys_unique": true,
+        "keys_exact": true,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null
+      }
+    },
+    {
+      "file": "Annual_REPORT_ONLY_A.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "1d3b61cbd8b903584dae4e3121875a30c0395161292f813c04cd14fdb647b873",
+        "size": 316196,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Annual_REPORT_ONLY_C.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": true
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "07d3e5d0c742d02490ae10d058864eb12e2491ef9a017380197b5d79e888f698",
+        "size": 316026,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C42_C43_Comparison_A.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "8d70541de78090e423cebbec7a93644ac8808ce9cc7e2f31492ee4da91195d9b",
+        "size": 127763,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C42_C43_Comparison_C.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "9bcee01169b7dd829ecba025558d811f753a617920496bd9055922d912d09ebe",
+        "size": 128057,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C5_AC01_AC07_A.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "81aadcc2d4910a249b008502aa111619947bae71e7d0ef02610a7e265b92e969",
+        "size": 112095,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C5_AC01_AC07_C.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "84897bc926da39756b4bee62d9ca4962586147e7697344866ee0166b2042746f",
+        "size": 112020,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C5_AC01__AN.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": true,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "358d190df092a88a052e930eaf381f0524ef1def32c5e9cd5731d923161064c2",
+        "size": 28230,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C5_AC01__CB.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": true,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "bf1e00a81a755eec48fa795584e61c0ae0ef9151e927ee9ba5be163a246e0fff",
+        "size": 27951,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C5_AC01__CN.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": true,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "5ca02f09a0742907f21b83ab171a5a1d3750ebbabb772e30ea20b9d39cf27c53",
+        "size": 28284,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C5_AC07__AN.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": true,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "38c099d18bb3a0562589999e13d000e5ae62ff15597221ae880c81517e88c495",
+        "size": 28232,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C5_AC07__CB.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": true,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "2eaa37229623632f1b4fba2e4cde43bd29f82d2dd058af7eda39adc51153c565",
+        "size": 27898,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C5_AC07__CN.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": true,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "0e0bff0282757070ea62ab0a30712e2461fcf43b04ee0c5715f53943c59d7393",
+        "size": 28276,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode"
+      ],
+      "result": {
+        "raw_byte_match": false,
+        "gen_sha256": "828b0d654f02e9e82532ee0767ca7ca88dfee89018bf9d03bc98dec948dadd9f",
+        "gen_size": 121154,
+        "work_rows": 360,
+        "gen_rows": 360,
+        "keys_used": [
+          "policy",
+          "year",
+          "condition",
+          "path",
+          "mode"
+        ],
+        "keys_unique": true,
+        "keys_exact": true,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null
+      }
+    },
+    {
+      "file": "C5_NONE_C.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode"
+      ],
+      "result": {
+        "raw_byte_match": false,
+        "gen_sha256": "c4db2fe0c00c2ee81f4e9c4d2c0e54cc45b5d0440f5c045a32881cdf24ca575b",
+        "gen_size": 120438,
+        "work_rows": 360,
+        "gen_rows": 360,
+        "keys_used": [
+          "policy",
+          "year",
+          "condition",
+          "path",
+          "mode"
+        ],
+        "keys_unique": true,
+        "keys_exact": true,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null
+      }
+    },
+    {
+      "file": "C5_REPORT_ONLY_A.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "0e83242123493ef25f3799240c5e523c37e6c306abd58dc9ed333e0be2149696",
+        "size": 112865,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "C5_REPORT_ONLY_C.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": true,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode",
+        "scenario"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "e3a387f4ca131c439220dd17f62be537b11b49e8a66ade7949e53b57a87e45cc",
+        "size": 112850,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cash_Sources.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "case"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "7dd24d4963dd63de0273522a2c14be25ca556d7f199000d576c00ba504c32536",
+        "size": 639472,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_AC01_AC07_A_BASE_1PCT.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "537857f01c4cefd4601fe2b1bb6067a3abd18c8c064bae3760812b2c1e319abe",
+        "size": 385506,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_AC01_AC07_A_DECLINE_1_06_03.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "d1be7d2540a388e87be73914dd3b29cddda33b6da46041ddff4e12ce1bfb2c4d",
+        "size": 385773,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_AC01_AC07_A_NEGATIVE_M05.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "358e61578683595266dc0d92c3bb9fcd57fe40edc19f8f1a81f9ab5ebd6b5dd0",
+        "size": 385944,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_AC01_AC07_A_STAGNATION_0.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "4559f911d29bec56905c965fc63af3ba157fed684fa78601668d2ef96290a1a1",
+        "size": 385977,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_AC01_AC07_C_BASE_1PCT.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "7449aeaa59245ec01c522b31071b299bdeda9e3ffb2fc93fd9a225912ce228d6",
+        "size": 386114,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_AC01_AC07_C_DECLINE_1_06_03.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "54c5d2e51f0f3ed4136905cd6be925df03da659833e8a05c045058097f638269",
+        "size": 385504,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_AC01_AC07_C_NEGATIVE_M05.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "1bb43097a27cbd5b27702f94edf7094df99f284ccb0277994c04c89a3abc048b",
+        "size": 386118,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_AC01_AC07_C_STAGNATION_0.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "10f424206c747a59d12b11c84c68a28c4f6dd819ce6ef3a4f6ac820d4ae5ecfa",
+        "size": 385540,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_REPORT_ONLY_A_BASE_1PCT.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "c7251a06e4f7ba2e1bb83c28e97cb48b0d19aad114ba6e13a7aeecd6be103f73",
+        "size": 385477,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_REPORT_ONLY_A_DECLINE_1_06_03.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "2d8c2d5911177b20f02af54852a4861b5300907c1bbf0c08e1ab538299a6576d",
+        "size": 385736,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_REPORT_ONLY_A_NEGATIVE_M05.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "8bb10786ebf029dfaacb72942fadca284c39ded9e6892cb55a723468363dd452",
+        "size": 385930,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_REPORT_ONLY_A_STAGNATION_0.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "6c3b43838333642009b8b821c6690766e1771492334926f0a24d7c02f81485fc",
+        "size": 385937,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_REPORT_ONLY_C_BASE_1PCT.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "4315c49981b4bc0fbbb009963b76a926bf1f231368587227b2413ff406b144a5",
+        "size": 386059,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_REPORT_ONLY_C_DECLINE_1_06_03.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "fd4ca60d357134d87915211d64319a04521542ea2bd136aa19f89831e138c2ba",
+        "size": 385439,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_REPORT_ONLY_C_NEGATIVE_M05.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "48ffdf6228386e14a6bc2ad7675b669c883a2275386b2c5a87d5de3dd6ebc24d",
+        "size": 386050,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cells_REPORT_ONLY_C_STAGNATION_0.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": true,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "cell",
+        "quintile"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "88ddf378255e7199e170b4dbe74cf2599a2b2f2eba067958f9cfac7f9e2b7f4d",
+        "size": 385504,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Claude_Comparison.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "a7ca5a1804579b678abf3230c35c36a8d83522904fb21607eec0a848bb2e8c10",
+        "size": 3092,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "Cumulative.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "condition",
+        "path",
+        "mode"
+      ],
+      "result": {
+        "raw_byte_match": false,
+        "gen_sha256": "9767bbb5b912e97e27666f94fe65b67363eb6ff0227e3283ffcd7cc03a17ac6d",
+        "gen_size": 38466,
+        "work_rows": 90,
+        "gen_rows": 165,
+        "keys_used": [
+          "policy",
+          "condition",
+          "path",
+          "mode"
+        ],
+        "keys_unique": false,
+        "keys_exact": false,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "fallback_common_cols_checked": [
+          "condition",
+          "path",
+          "risk_case",
+          "mode",
+          "policy"
+        ]
+      }
+    },
+    {
+      "file": "Focus_Years.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path",
+        "mode"
+      ],
+      "result": {
+        "raw_byte_match": false,
+        "gen_sha256": "b687c38f40cad3740714e8a0a5a848609256e5615c7e8b843c196890315a6a0d",
+        "gen_size": 740527,
+        "work_rows": 90,
+        "gen_rows": 990,
+        "keys_used": [
+          "policy",
+          "year",
+          "condition",
+          "path",
+          "mode"
+        ],
+        "keys_unique": false,
+        "keys_exact": false,
+        "max_abs_num_diff": 159.3038339682853,
+        "max_diff_detail": {
+          "keys": {
+            "policy": "SQ",
+            "year": "2031",
+            "condition": "C",
+            "path": "NEGATIVE_M05",
+            "mode": "COMMON_05"
+          },
+          "col": "investment_real_trn",
+          "work_line": 75,
+          "gen_line": 975,
+          "work_val": 73.22075373233884,
+          "gen_val": -86.08308023594645,
+          "abs_diff": 159.3038339682853
+        },
+        "fallback_common_cols_checked": [
+          "condition",
+          "path",
+          "mode",
+          "year",
+          "policy",
+          "real_gdp_trn",
+          "nominal_gdp_trn",
+          "nominal_wage_proxy_man",
+          "real_wage_proxy_man",
+          "consumption_real_trn",
+          "investment_real_trn",
+          "household_resource_nominal_trn"
+        ]
+      }
+    },
+    {
+      "file": "GFS_A.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "eaa6064ab0ac38213accbc4c1f8beda11db7f9e8952cc08445a6fa41db17c86b",
+        "size": 169338,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "GFS_C.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "f951663118410087c9581239ff435a32e7514909f25598c1a35860ef881eb408",
+        "size": 169591,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "GFS_FIXED_A.csv",
+      "filename_meta": {
+        "has_cond_A": true,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "b41cd0f70c067ab5dfb258c7b5388a6f1c55942274e7a930402b1af65a520161",
+        "size": 169508,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "GFS_FIXED_C.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": true,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "policy",
+        "year",
+        "condition",
+        "path"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "487844c25ca2bb1052dbe7f6d3f71bffdacb9e9dd8a2c878e643b8577bf8cf19",
+        "size": 169656,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    },
+    {
+      "file": "N3_Internal_Reference.csv",
+      "filename_meta": {
+        "has_cond_A": false,
+        "has_cond_C": false,
+        "has_AN": false,
+        "has_CB": false,
+        "has_CN": false,
+        "is_cells": false,
+        "is_c5": false,
+        "is_annual": false
+      },
+      "actual_keys_used": [
+        "year",
+        "condition",
+        "path",
+        "mode"
+      ],
+      "result": {
+        "raw_byte_match": true,
+        "sha256": "7200e422952878080730569518d06304e730f5956b79aeb108e4ad6ace548cb4",
+        "size": 73009,
+        "keys_used": [],
+        "keys_unique": null,
+        "keys_exact": null,
+        "max_abs_num_diff": 0.0,
+        "max_diff_detail": null,
+        "note": "raw_byte_match_confirmed_row_key_check_skipped"
+      }
+    }
+  ],
+  "archived_missing_originals": [],
+  "post_verify_ok": true
+}

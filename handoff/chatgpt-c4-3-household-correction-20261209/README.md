@@ -1,0 +1,13 @@
+# SPE C4.3 家計モデル限定修正
+
+非採用の比較実験。対象はA/Cの全4経路、SQ・F・N3の2026–2055年。REPORT_ONLY は旧 COMMON_CELL と同じ計算で源泉を記録する。AC07はVATから数量チャネルへの置換分を現金入力とVATセル配分から同時に除く。AC01はN3現物給付の0.7倍を既存所得セルへ割り当てる。AC01_AC07は両方を適用する。AC01・AC07の単独感度はCN/CB/ANで実行する。
+
+Cash_Sources.csv の符号は家計受取が正、単位は名目兆円。excluded_legacy と excluded_pension は従来式により控除する元の符号付き現金。vat_replaced はAC07時の追加控除。estate_cash は相続・贈与税の負担の符号付き表示。独立MPC経路は既存の消費目標式に残る。calculation_residual と residual_excluding_separate_estate はそれぞれ計算上の残差と相続別処理を切り分けた報告額。unidentified は列挙源泉との差であり源泉が特定された金額を意味しない。
+
+年金・配当・基金振替は源泉報告のみ。所得階層配分、STAT系、残差MPC変更は今回の対象外。基金相手方はOPENで、DOMESTIC_TRANSFERは採用扱いにしない。
+
+Python・openpyxl・Gitを使用。Launch.py は先行C4.2、C6/C7および固定resumeを使い、2並列を既定とする。中断後は同じチェックポイント、未作成の出力ディレクトリを指定する。Verify_And_Export.py は成功実行のscratch下にあるruntimeから中央・一般政府GFS実行原票の必要列を抽出する。ログのrun_endで終了コードと所要時間を確認できる。Notebookは固定の依頼書と実装コードを照合し、同じ入口を呼び出す。
+
+## Work実行結果
+
+終了コード0、263.34秒、マクロ30ジョブ、財政9ジョブ、C5 9ジョブ。固定NONEと代表セルは7ファイルが実バイト一致し、REPORT_ONLYのAnnual/C5 4ファイルはシナリオ名を戻すと実バイト一致。修正併用は720キー、SQ/Fの480キーは計算値不変。個別AC01/AC07のClaude代表年72行で実質GDP・税・PBが一致。2055年NEGATIVE_M05のN3実質GDP差はAで−1.154367兆円、Cで−1.158924兆円。AC07の置換控除は符号付きであり、現金入力が増える年もある。比較値とGFSを出力し、財政処分の実験は別段階で扱う。

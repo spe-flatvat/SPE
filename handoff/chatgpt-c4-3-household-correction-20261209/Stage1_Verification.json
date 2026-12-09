@@ -1,0 +1,217 @@
+{
+  "status": "PASS",
+  "checks": {
+    "Claude_original_bytes": 6,
+    "fixed_control_columns": 8,
+    "fixed_control_keys": 8,
+    "fixed_control_values": 8,
+    "720_unique_identical_keys": 1,
+    "SQ_F_unchanged": 480,
+    "VAT_replacement_disabled": 570,
+    "in_kind_allocation_disabled": 570,
+    "in_kind_allocation_matches_source": 330,
+    "representative_270_AC01": 1,
+    "representative_270_AC07": 1,
+    "Claude_representative_comparison_nonempty": 1,
+    "actual_GFS_matches_published_pb": 1440,
+    "actual_GFS_matches_published_conditional_balance": 1440,
+    "actual_GFS_matches_published_conditional_debt": 1440,
+    "GFS_1440_unique": 2,
+    "N3_reference_480_rows": 1
+  },
+  "fixed_comparison": [
+    {
+      "file": "Annual_COMMON_CELL_A.csv",
+      "byte_equal_as_written": false,
+      "byte_equal_after_mode_alias": true,
+      "numeric_differences": 0,
+      "max_abs_difference": 0
+    },
+    {
+      "file": "Annual_COMMON_CELL_C.csv",
+      "byte_equal_as_written": false,
+      "byte_equal_after_mode_alias": true,
+      "numeric_differences": 0,
+      "max_abs_difference": 0
+    },
+    {
+      "file": "Annual_NONE_A.csv",
+      "byte_equal_as_written": true,
+      "byte_equal_after_mode_alias": true,
+      "numeric_differences": 0,
+      "max_abs_difference": 0
+    },
+    {
+      "file": "Annual_NONE_C.csv",
+      "byte_equal_as_written": true,
+      "byte_equal_after_mode_alias": true,
+      "numeric_differences": 0,
+      "max_abs_difference": 0
+    },
+    {
+      "file": "C5_COMMON_CELL_A.csv",
+      "byte_equal_as_written": false,
+      "byte_equal_after_mode_alias": true,
+      "numeric_differences": 0,
+      "max_abs_difference": 0
+    },
+    {
+      "file": "C5_COMMON_CELL_C.csv",
+      "byte_equal_as_written": false,
+      "byte_equal_after_mode_alias": true,
+      "numeric_differences": 0,
+      "max_abs_difference": 0
+    },
+    {
+      "file": "C5_NONE_A.csv",
+      "byte_equal_as_written": true,
+      "byte_equal_after_mode_alias": true,
+      "numeric_differences": 0,
+      "max_abs_difference": 0
+    },
+    {
+      "file": "C5_NONE_C.csv",
+      "byte_equal_as_written": true,
+      "byte_equal_after_mode_alias": true,
+      "numeric_differences": 0,
+      "max_abs_difference": 0
+    },
+    {
+      "file": "Cells_COMMON_CELL_C_NEGATIVE_M05.csv",
+      "byte_equal_as_written": true,
+      "byte_equal_after_mode_alias": true
+    },
+    {
+      "file": "Cells_COMMON_CELL_C_BASE_1PCT.csv",
+      "byte_equal_as_written": true,
+      "byte_equal_after_mode_alias": true
+    },
+    {
+      "file": "Cells_COMMON_CELL_A_NEGATIVE_M05.csv",
+      "byte_equal_as_written": true,
+      "byte_equal_after_mode_alias": true
+    }
+  ],
+  "comparable_Claude_rows": 72,
+  "Claude_max_abs": {
+    "real_gdp_trn": 0.0,
+    "tax_revenue_trn": 0.0,
+    "pb": 0.0
+  },
+  "inputs": [
+    {
+      "commit": "42e4a1c7228ac8e6b838ee400e1a6bd1dbe2acdb",
+      "path": "handoff/claude-c4-2-cash-allocation-audit-20261209/Manifest.csv",
+      "bytes": 2774,
+      "sha256": "25ed65d6010c42e4f00c5f03cb48eb911496df3692305e268e38d111edd2bd7d"
+    },
+    {
+      "commit": "42e4a1c7228ac8e6b838ee400e1a6bd1dbe2acdb",
+      "path": "handoff/claude-c4-2-cash-allocation-audit-20261209/Code/Household_audit.py",
+      "bytes": 6537,
+      "sha256": "2b461a4d4fcca3b830eb2a02c58d17eb77972beee2511437185c8db0be684742"
+    },
+    {
+      "commit": "42e4a1c7228ac8e6b838ee400e1a6bd1dbe2acdb",
+      "path": "handoff/claude-c4-2-cash-allocation-audit-20261209/Code/Household_audit.diff",
+      "bytes": 4712,
+      "sha256": "8764c99e78e6297c790628be59349b70033570a87cde020be279d2c295c3365e"
+    },
+    {
+      "commit": "42e4a1c7228ac8e6b838ee400e1a6bd1dbe2acdb",
+      "path": "handoff/claude-c4-2-cash-allocation-audit-20261209/Code/Cash_Source_Bridge.py",
+      "bytes": 11659,
+      "sha256": "146462f17e26337dc69973e0185e322700b24a2cacedba99ab891b635fa6a5d8"
+    },
+    {
+      "commit": "42e4a1c7228ac8e6b838ee400e1a6bd1dbe2acdb",
+      "path": "handoff/claude-c4-2-cash-allocation-audit-20261209/Results/Sensitivity.csv",
+      "bytes": 170833,
+      "sha256": "34df8aae53b1f1f72778ce682e6f4468cc0f20309775482ce924172fc23ba14b"
+    },
+    {
+      "commit": "42e4a1c7228ac8e6b838ee400e1a6bd1dbe2acdb",
+      "path": "handoff/claude-c4-2-cash-allocation-audit-20261209/Report.md",
+      "bytes": 14319,
+      "sha256": "739933370b255ac9503024d929c8c3795935da2ff029398958f3807f8b7eb302"
+    },
+    {
+      "commit": "42e4a1c7228ac8e6b838ee400e1a6bd1dbe2acdb",
+      "path": "handoff/claude-c4-2-cash-allocation-audit-20261209/Work_Implementation_Handoff.md",
+      "bytes": 5919,
+      "sha256": "a2933640513b33145f8efe724a622ed363511c7307ab31a6d408084da27ee841"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/Annual_COMMON_CELL_A.csv",
+      "bytes": 316196,
+      "sha256": "24d06d98f730d2985dbd9263edd74e76b150cc6303e008f424894f9237ee8eb1"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/Annual_COMMON_CELL_C.csv",
+      "bytes": 316026,
+      "sha256": "32b9e83445c56ffd724a23188e70de345df4117c749fbc012c06077f1a673e18"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/Annual_NONE_A.csv",
+      "bytes": 265403,
+      "sha256": "5f8de953b5169396672cc57e91768b77ad507653969961395ed9194a1ad283f4"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/Annual_NONE_C.csv",
+      "bytes": 265570,
+      "sha256": "70b0fbb70237895c735c8fd0241c8d93d6313c1ec3690df6ae5309fc2fdbc003"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/C5_COMMON_CELL_A.csv",
+      "bytes": 112865,
+      "sha256": "f899bffd87596804090165c0c21b4ff15bc8adb08be81ef1e82e4b09a1836b42"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/C5_COMMON_CELL_C.csv",
+      "bytes": 112850,
+      "sha256": "9aa2c3f47c95b5ad2dcd773e20c1c34eca4aeae8041d136cc87c55fc521e2990"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/C5_NONE_A.csv",
+      "bytes": 97054,
+      "sha256": "03f0c68e189f87efd36205663cbe0049f2bb270b726d59cb3110e5b1a0170cd6"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/C5_NONE_C.csv",
+      "bytes": 97076,
+      "sha256": "3f9885ef2307f9e075730e8d1b178afb2f19fd2db99f13c6ec57cdce514eb9b6"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/Cells_COMMON_CELL_C_NEGATIVE_M05.csv",
+      "bytes": 386050,
+      "sha256": "48ffdf6228386e14a6bc2ad7675b669c883a2275386b2c5a87d5de3dd6ebc24d"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/Cells_COMMON_CELL_C_BASE_1PCT.csv",
+      "bytes": 386059,
+      "sha256": "4315c49981b4bc0fbbb009963b76a926bf1f231368587227b2413ff406b144a5"
+    },
+    {
+      "commit": "cd7590c2c0de40004ffb61b87a5cb225a7f29020",
+      "path": "handoff/chatgpt-c4-2-household-distribution-20261208/Cells_COMMON_CELL_A_NEGATIVE_M05.csv",
+      "bytes": 385930,
+      "sha256": "8bb10786ebf029dfaacb72942fadca284c39ded9e6892cb55a723468363dd452"
+    },
+    {
+      "commit": "42e4a1c7228ac8e6b838ee400e1a6bd1dbe2acdb",
+      "path": "handoff/claude-c4-2-cash-allocation-audit-20261209/Results/Sensitivity.csv",
+      "bytes": 170833,
+      "sha256": "34df8aae53b1f1f72778ce682e6f4468cc0f20309775482ce924172fc23ba14b"
+    }
+  ]
+}

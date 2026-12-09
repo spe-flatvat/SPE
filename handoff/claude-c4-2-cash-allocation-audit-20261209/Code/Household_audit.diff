@@ -1,0 +1,89 @@
+--- /home/claude/c42/fx/handoff/chatgpt-c4-2-household-distribution-20261208/Household.py	2026-12-09 00:00:11.000000000 +0900
++++ Code/Household_audit.py	2026-12-09 21:09:42.441243675 +0900
+@@ -34,17 +34,60 @@
+         result.append((vat_i,med_i,specific,allocated,active))
+     allocated=math.fsum(r[3] for r in result)
+     residue=cash-allocated
+-    correction=math.fsum((r[4]-mpc)*r[3] for r in result)
+-    effective=math.fsum(r[4]*r[3] for r in result)+mpc*residue
++    rm=v.get("rmpc",mpc)   # audit option: MPC applied to the unallocated remainder
++    correction=math.fsum((r[4]-mpc)*r[3] for r in result)+(rm-mpc)*residue
++    effective=math.fsum(r[4]*r[3] for r in result)+rm*residue
+     if not math.isclose(effective,mpc*cash+correction,abs_tol=1e-10):
+         raise ValueError("Household current cash identity")
+     return dict(cells=result,raw=cash,residue=residue,effective=effective,correction=correction,
+-                flat_mpc=mpc,effective_mpc=effective/cash if abs(cash)>1e-9 else None)
++                flat_mpc=rm,effective_mpc=effective/cash if abs(cash)>1e-9 else None)
+ 
+ 
+ GRID=fixed_grid()
+ 
+ 
++def _keys():
++    g=GRID["income_cells"]
++    # Source shares replicate the existing N3 rule (N3_Components): labour .95/.20, financial .05/.10 for non-elder/elder.
++    lab=lambda e:.95*(1-e)+.20*e
++    fsh=lambda e:.05*(1-e)+.10*e
++    fin=[x["share"]*x["income_yen"]*fsh(x["elder_share"]) for x in g]
++    eld=[x["share"]*x["elder_share"] for x in g]
++    pen=[x["share"]*x["income_yen"]*(1-lab(x["elder_share"])-fsh(x["elder_share"])) for x in g]
++    norm=lambda k:[z/math.fsum(k) for z in k]
++    return dict(F=norm(fin),E=norm(eld),P=norm(pen))
++
++
++def n3_extras(co,y,native,cs):
++    """Audit candidates (Claude C4.2 cash audit): extra cell-identified N3 cash. + = household receipt, trn nominal."""
++    v=options()
++    chans=set(v.get("alloc",()))
++    K=_keys()
++    n=len(GRID["income_cells"])
++    out=[0.]*n
++    info={}
++    if "inkind" in chans:
++        for x in cs:
++            out[x["cell"]]+=.7*x["in_kind_trn"]
++        info["inkind"]=.7*math.fsum(x["in_kind_trn"] for x in cs)
++    if "div" in chans:
++        a=.8*math.fsum(r["dividend_delta_trn"] for r in co.firms if r["year"]==y)
++        out=[o+a*k for o,k in zip(out,K["F"])]; info["div"]=a
++    if "pens" in chans:
++        a=math.fsum(r["household_pension_cash_delta_trn"] for r in co.pension if r["year"]==y)
++        key=K[v.get("pens_key","E")]
++        out=[o+a*k for o,k in zip(out,key)]; info["pens"]=a
++    if "debit" in chans:
++        a=-(native.get("pension_domestic_income_debit_trn") or 0.)
++        out=[o+a*k for o,k in zip(out,K["F"])]; info["debit"]=a
++    return out,info
++
++
++def replaced_vat(w):
++    """VAT price benefit already replaced by the quantity channel (not household cash). Audit option vatnet."""
++    return (w.get("quantity_replaced_price_benefit_trn") or 0.) if options().get("vatnet") else 0.
++
++
+ def overrides(v):
+     table={"mpc":"generic_mpc","dom":"domestic_share","lam":"lambda_C"}
+     result={key:v[k] for k,key in table.items() if k in v}
+@@ -83,9 +126,14 @@
+         "  from Household import incidence\n"
+         "  cs=[x for x in co.households if x['year']==y]\n"
+         "  identified=[-x['flat_tax_delta_trn']+x['premium_saved_trn']-x['EITC_removal_trn'] for x in cs]\n"
+-        "  hh_trace=incidence(mpc,cash-ss['household']-pen['household_cash_delta_trn'],"
+-        "t['vat']['household']+self.local_connection[-1]['VAT_HH_cash_change_trn'],"
++        "  from Household import n3_extras,replaced_vat\n"
++        "  _ex,_info=n3_extras(co,y,native,cs)\n"
++        "  identified=[p+q for p,q in zip(identified,_ex)]\n"
++        "  _rep=replaced_vat(w)\n"
++        "  hh_trace=incidence(mpc,cash-ss['household']-pen['household_cash_delta_trn']-_rep,"
++        "t['vat']['household']+self.local_connection[-1]['VAT_HH_cash_change_trn']-_rep,"
+         "w['medical_only_household_cash_delta_trn'],identified)\n"
++        "  hh_trace.update(audit_extra=_info,audit_replaced=_rep)\n"
+         "  hh_trace.update(feedback=feedback,deflator=d,dom=par['domestic_share'],lam=par['lambda_C'])\n"
+         "  Ctarget=")
+     a=src.index("  Ctarget=");b=src.index("\n",a)
+@@ -98,4 +146,4 @@
+     # independently from its 29 constituents. Filtering uses effective self.par.
+     key="  self.ck(s['case']+str(y)+':Ctarget_sources'"
+     return hook(src,key,"  traces=v['hh_trace']\n"
+-        "  targets['cell_mpc_reweighting']=dom*sum((r[4]-mpc)*(r[0]+r[1]+r[2]) for r in traces['cells'])/d\n"+key)
++        "  targets['cell_mpc_reweighting']=dom*(sum((r[4]-mpc)*(r[0]+r[1]+r[2]) for r in traces['cells'])+(traces['flat_mpc']-mpc)*traces['residue'])/d\n"+key)

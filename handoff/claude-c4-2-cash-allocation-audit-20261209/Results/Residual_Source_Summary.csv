@@ -1,0 +1,337 @@
+condition,path,mode,policy,source_id,source,evidence_class,residual_2026,residual_2035,residual_2045,residual_2055,residual_cumulative_2026_2055_nominal_undiscounted,max_abs_annual_residual
+A,BASE_1PCT,COMMON_CELL,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.052361451244195445,0.08789158496466731,0.04086440123134771,2.925202526883532,0.29770190879391634
+A,BASE_1PCT,COMMON_CELL,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.685748667902397,-9.370850774933292,-11.424964984445886,-227.42934752949992,11.424964984445886
+A,BASE_1PCT,COMMON_CELL,N3,N11,public payroll delta,5_unidentified,0.0,0.12091514157855274,0.13938815819198816,0.15961210112367527,3.2261607055604378,0.15961210112367527
+A,BASE_1PCT,COMMON_CELL,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,-1.4210854715202004e-14,0.0,2.842170943040401e-14,7.460698725481052e-14,2.842170943040401e-14
+A,BASE_1PCT,COMMON_CELL,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5380200605844144,0.5087717506943693,0.3329084936996015,12.323819710818958,0.614226226596247
+A,BASE_1PCT,COMMON_CELL,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.3895657019870822,3.41521549007455,4.291134331379421,70.9679173605673,4.291134331379421
+A,BASE_1PCT,COMMON_CELL,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.359011173919515,-35.834645789105096,-32.54269181600136,-608.8659380783455,35.834645789105096
+A,BASE_1PCT,COMMON_CELL,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10853429184585689,-2.313332122138051,-5.407852993573395,-51.57328136415408,5.407852993573395
+A,BASE_1PCT,COMMON_CELL,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_CELL,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007421186971190924,-0.0107734154163242,-0.013054880143494763,-0.24930653622894136,0.013054880143494763
+A,BASE_1PCT,COMMON_FLAT,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.052361451244195445,0.08789158496466731,0.04086440123134771,2.925202526883532,0.29770190879391634
+A,BASE_1PCT,COMMON_FLAT,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.685748667902397,-9.370850774933292,-11.424964984445886,-227.42934752949992,11.424964984445886
+A,BASE_1PCT,COMMON_FLAT,N3,N11,public payroll delta,5_unidentified,0.0,0.12091514157855274,0.13938815819198816,0.15961210112367527,3.2261607055604378,0.15961210112367527
+A,BASE_1PCT,COMMON_FLAT,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,0.0,-2.842170943040401e-14,2.842170943040401e-14,1.4210854715202004e-13,5.684341886080802e-14
+A,BASE_1PCT,COMMON_FLAT,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5380200605844144,0.5087717506943693,0.3329084936996015,12.555524136671242,0.614226226596247
+A,BASE_1PCT,COMMON_FLAT,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.3669363208022103,3.3504950024096547,4.211774446697747,69.66131710163533,4.211774446697747
+A,BASE_1PCT,COMMON_FLAT,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.359011173919515,-35.835723934383005,-32.547766549011136,-608.9009876626552,35.835723934383005
+A,BASE_1PCT,COMMON_FLAT,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10809402063004332,-2.3017603665113247,-5.380346655809726,-51.31425921870189,5.380346655809726
+A,BASE_1PCT,COMMON_FLAT,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,BASE_1PCT,COMMON_FLAT,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007421186971190924,-0.0107734154163242,-0.013054880143494763,-0.24930653622894136,0.013054880143494763
+A,DECLINE_1_06_03,COMMON_CELL,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.052362416891680974,0.08790739393435265,0.040914253118184085,2.9256167203007886,0.29770190879391634
+A,DECLINE_1_06_03,COMMON_CELL,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.685748667902397,-9.370850774933292,-11.424964984445886,-227.42934752949992,11.424964984445886
+A,DECLINE_1_06_03,COMMON_CELL,N3,N11,public payroll delta,5_unidentified,0.0,0.12091514157855274,0.13938815819198816,0.15961210112367527,3.2261607055604378,0.15961210112367527
+A,DECLINE_1_06_03,COMMON_CELL,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,-1.4210854715202004e-14,-5.684341886080802e-14,2.842170943040401e-14,-1.8118839761882555e-13,8.526512829121202e-14
+A,DECLINE_1_06_03,COMMON_CELL,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5380200605844144,0.5087717506943693,0.46237290791611324,12.792908033297484,0.614226226596247
+A,DECLINE_1_06_03,COMMON_CELL,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.3895657019870822,3.2995090955137414,3.9045524173016695,67.81674764140018,3.9045524173016695
+A,DECLINE_1_06_03,COMMON_CELL,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.359011173919515,-35.83466709848226,-32.543071825097904,-608.8676934146375,35.83466709848226
+A,DECLINE_1_06_03,COMMON_CELL,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10853429184585689,-2.3127929170529726,-5.404605522361983,-51.5535665027859,5.404605522361983
+A,DECLINE_1_06_03,COMMON_CELL,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_CELL,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007421186971190924,-0.0107734154163242,-0.013054880143494763,-0.24930653622894136,0.013054880143494763
+A,DECLINE_1_06_03,COMMON_FLAT,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.052362416891680974,0.08790739393435265,0.040914253118184085,2.9256167203007886,0.29770190879391634
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.685748667902397,-9.370850774933292,-11.424964984445886,-227.42934752949992,11.424964984445886
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N11,public payroll delta,5_unidentified,0.0,0.12091514157855274,0.13938815819198816,0.15961210112367527,3.2261607055604378,0.15961210112367527
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,-1.4210854715202004e-14,-2.842170943040401e-14,2.842170943040401e-14,1.4210854715202004e-14,5.684341886080802e-14
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5380200605844144,0.5087717506943693,0.46237290791611324,12.792908033297484,0.614226226596247
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.3669363208022103,3.236129986713475,3.829577876619294,66.54605372633158,3.829577876619294
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.359011173919515,-35.83575010237906,-32.54821101315161,-608.9030650649364,35.83575010237906
+A,DECLINE_1_06_03,COMMON_FLAT,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10809402063004332,-2.3011179780784694,-5.376577103619976,-51.29120163932569,5.376577103619976
+A,DECLINE_1_06_03,COMMON_FLAT,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,DECLINE_1_06_03,COMMON_FLAT,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007421186971190924,-0.0107734154163242,-0.013054880143494763,-0.24930653622894136,0.013054880143494763
+A,NEGATIVE_M05,COMMON_CELL,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.052394382740350354,0.08798859033169792,0.041051891262166684,2.927427143891375,0.2977155582537838
+A,NEGATIVE_M05,COMMON_CELL,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.685748667902397,-9.370850774933292,-11.424964984445886,-227.42934752949992,11.424964984445886
+A,NEGATIVE_M05,COMMON_CELL,N3,N11,public payroll delta,5_unidentified,0.0,0.12091514157855274,0.13938815819198816,0.15961210112367527,3.2261607055604378,0.15961210112367527
+A,NEGATIVE_M05,COMMON_CELL,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,1.4210854715202004e-14,-2.842170943040401e-14,-2.842170943040401e-14,1.4921397450962104e-13,8.526512829121202e-14
+A,NEGATIVE_M05,COMMON_CELL,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.623486788958501,0.6202169913226596,0.46237290791611324,14.393141384507318,0.64196341372001
+A,NEGATIVE_M05,COMMON_CELL,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.2569068256509173,2.7123608516882296,3.0015089316917867,55.89607570067271,3.0015089316917867
+A,NEGATIVE_M05,COMMON_CELL,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.359011173919515,-35.83496551476676,-32.54559672348526,-608.8819667138052,35.83496551476676
+A,NEGATIVE_M05,COMMON_CELL,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.1084621414031566,-2.3080823279179876,-5.388229911401206,-51.42756123113897,5.388229911401206
+A,NEGATIVE_M05,COMMON_CELL,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_CELL,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007421186971190924,-0.0107734154163242,-0.013054880143494763,-0.24930653622894136,0.013054880143494763
+A,NEGATIVE_M05,COMMON_FLAT,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.052394382740350354,0.08798859033169792,0.041051891262166684,2.927427143891375,0.2977155582537838
+A,NEGATIVE_M05,COMMON_FLAT,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.685748667902397,-9.370850774933292,-11.424964984445886,-227.42934752949992,11.424964984445886
+A,NEGATIVE_M05,COMMON_FLAT,N3,N11,public payroll delta,5_unidentified,0.0,0.12091514157855274,0.13938815819198816,0.15961210112367527,3.2261607055604378,0.15961210112367527
+A,NEGATIVE_M05,COMMON_FLAT,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,1.4210854715202004e-14,-2.842170943040401e-14,2.842170943040401e-14,7.105427357601002e-14,5.684341886080802e-14
+A,NEGATIVE_M05,COMMON_FLAT,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.623486788958501,0.6202169913226596,0.46237290791611324,14.595430777337429,0.6514519031223082
+A,NEGATIVE_M05,COMMON_FLAT,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.2355729220609635,2.6564981857168064,2.938467376712513,54.776996353473194,2.938467376712513
+A,NEGATIVE_M05,COMMON_FLAT,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.359011173919515,-35.83611411214446,-32.55113455133813,-608.9198334167887,35.83611411214446
+A,NEGATIVE_M05,COMMON_FLAT,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10800158888666214,-2.2955861888746028,-5.357756328136338,-51.14493407263561,5.357756328136338
+A,NEGATIVE_M05,COMMON_FLAT,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,NEGATIVE_M05,COMMON_FLAT,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007421186971190924,-0.0107734154163242,-0.013054880143494763,-0.24930653622894136,0.013054880143494763
+A,STAGNATION_0,COMMON_CELL,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.052383287164330605,0.08795587452993336,0.040988597185274145,2.9266767215992617,0.2977109615938518
+A,STAGNATION_0,COMMON_CELL,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.685748667902397,-9.370850774933292,-11.424964984445886,-227.42934752949992,11.424964984445886
+A,STAGNATION_0,COMMON_CELL,N3,N11,public payroll delta,5_unidentified,0.0,0.12091514157855274,0.13938815819198816,0.15961210112367527,3.2261607055604378,0.15961210112367527
+A,STAGNATION_0,COMMON_CELL,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,0.0,0.0,0.0,7.105427357601002e-14,5.684341886080802e-14
+A,STAGNATION_0,COMMON_CELL,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.623486788958501,0.5087717506943693,0.46237290791611324,13.732532304862072,0.632727731290174
+A,STAGNATION_0,COMMON_CELL,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.2997263980884475,2.928839195314195,3.3802940284358955,60.482782944574566,3.3802940284358955
+A,STAGNATION_0,COMMON_CELL,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.359011173919515,-35.8348548433573,-32.54457357533713,-608.8763589024446,35.8348548433573
+A,STAGNATION_0,COMMON_CELL,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10848664511555202,-2.3099187051848977,-5.395215903364041,-51.478972697398454,5.395215903364041
+A,STAGNATION_0,COMMON_CELL,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_CELL,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007421186971190924,-0.0107734154163242,-0.013054880143494763,-0.24930653622894136,0.013054880143494763
+A,STAGNATION_0,COMMON_FLAT,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.052383287164330605,0.08795587452993336,0.040988597185274145,2.9266767215992617,0.2977109615938518
+A,STAGNATION_0,COMMON_FLAT,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.685748667902397,-9.370850774933292,-11.424964984445886,-227.42934752949992,11.424964984445886
+A,STAGNATION_0,COMMON_FLAT,N3,N11,public payroll delta,5_unidentified,0.0,0.12091514157855274,0.13938815819198816,0.15961210112367527,3.2261607055604378,0.15961210112367527
+A,STAGNATION_0,COMMON_FLAT,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,0.0,0.0,2.842170943040401e-14,7.815970093361102e-14,5.684341886080802e-14
+A,STAGNATION_0,COMMON_FLAT,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.623486788958501,0.5087717506943693,0.46237290791611324,13.732532304862072,0.632727731290174
+A,STAGNATION_0,COMMON_FLAT,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.2779673683130475,2.870154880346906,3.312149786608934,59.3040760502952,3.312149786608934
+A,STAGNATION_0,COMMON_FLAT,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.359011173919515,-35.83597965076042,-32.54995491996205,-608.9132765206707,35.83597965076042
+A,STAGNATION_0,COMMON_FLAT,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10803297666917644,-2.297733534940581,-5.365757484354805,-51.20434368391972,5.365757484354805
+A,STAGNATION_0,COMMON_FLAT,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+A,STAGNATION_0,COMMON_FLAT,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007421186971190924,-0.0107734154163242,-0.013054880143494763,-0.24930653622894136,0.013054880143494763
+C,BASE_1PCT,COMMON_CELL,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.057144504936205154,0.09165064566935444,0.04600324853006921,2.9628359292479667,0.28451886945807225
+C,BASE_1PCT,COMMON_CELL,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.301107323930169,-8.900009087653732,-10.849061415752526,-216.0033163106392,10.849061415752526
+C,BASE_1PCT,COMMON_CELL,N3,N11,public payroll delta,5_unidentified,0.0,0.11486381664288316,0.1323845512446378,0.15156645907847754,3.064051533415064,0.15156645907847754
+C,BASE_1PCT,COMMON_CELL,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,-1.4210854715202004e-14,2.842170943040401e-14,2.842170943040401e-14,5.329092202244201e-14,5.684341886080802e-14
+C,BASE_1PCT,COMMON_CELL,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5922837394162397,0.48320833545165676,0.43906585987714464,12.53937666338898,0.6010666455486539
+C,BASE_1PCT,COMMON_CELL,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.3951104944693677,3.437129212334977,4.321751670175909,71.40670852254111,4.321751670175909
+C,BASE_1PCT,COMMON_CELL,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.140859893052303,-34.03387230038311,-30.9010026994728,-578.2288142203267,34.03387230038311
+C,BASE_1PCT,COMMON_CELL,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10318969786636653,-2.1997357342898423,-5.141943764594195,-49.03933058222701,5.141943764594195
+C,BASE_1PCT,COMMON_CELL,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_CELL,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007110199451606457,-0.01020316491345154,-0.012380741993709966,-0.23668779733200218,0.012380741993709966
+C,BASE_1PCT,COMMON_FLAT,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.057144504936205154,0.09165064566935444,0.04600324853006921,2.9628359292479667,0.28451886945807225
+C,BASE_1PCT,COMMON_FLAT,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.301107323930169,-8.900009087653732,-10.849061415752526,-216.0033163106392,10.849061415752526
+C,BASE_1PCT,COMMON_FLAT,N3,N11,public payroll delta,5_unidentified,0.0,0.11486381664288316,0.1323845512446378,0.15156645907847754,3.064051533415064,0.15156645907847754
+C,BASE_1PCT,COMMON_FLAT,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,-1.4210854715202004e-14,2.842170943040401e-14,0.0,-1.0657924195967006e-14,8.526512829121202e-14
+C,BASE_1PCT,COMMON_FLAT,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5922837394162397,0.48320833545165676,0.43906585987714464,12.640916044946374,0.6010666455486539
+C,BASE_1PCT,COMMON_FLAT,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.3734734382092535,3.3748966562401947,4.245199741805059,70.15096163252163,4.245199741805059
+C,BASE_1PCT,COMMON_FLAT,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.140859893052303,-34.03485178050901,-30.905622642119496,-578.2606994409396,34.03485178050901
+C,BASE_1PCT,COMMON_FLAT,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10279109983483832,-2.189206191099022,-5.116896016906237,-48.803577164726455,5.116896016906237
+C,BASE_1PCT,COMMON_FLAT,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,BASE_1PCT,COMMON_FLAT,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007110199451606457,-0.01020316491345154,-0.012380741993709966,-0.23668779733200218,0.012380741993709966
+C,DECLINE_1_06_03,COMMON_CELL,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.05714450493620604,0.09165064566935532,0.046003248530070096,2.9628359292479765,0.28451886945807225
+C,DECLINE_1_06_03,COMMON_CELL,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.301107323930169,-8.900009087653732,-10.849061415752526,-216.0033163106392,10.849061415752526
+C,DECLINE_1_06_03,COMMON_CELL,N3,N11,public payroll delta,5_unidentified,0.0,0.11486381664288316,0.1323845512446378,0.15156645907847754,3.064051533415064,0.15156645907847754
+C,DECLINE_1_06_03,COMMON_CELL,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,-2.842170943040401e-14,5.684341886080802e-14,2.842170943040401e-14,-7.460677041437602e-14,5.684341886080802e-14
+C,DECLINE_1_06_03,COMMON_CELL,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5922837394162397,0.48320833545165676,0.43906585987714464,12.746234050907752,0.6010666455486539
+C,DECLINE_1_06_03,COMMON_CELL,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.3951104944693677,3.3182486089178207,3.9241241437103245,68.16838280560026,3.9241241437103245
+C,DECLINE_1_06_03,COMMON_CELL,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.140859893052303,-34.03389213117707,-30.90135418361586,-578.230439592181,34.03389213117707
+C,DECLINE_1_06_03,COMMON_CELL,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10318969786636653,-2.199237027214606,-5.1389381542242445,-49.02108080208668,5.1389381542242445
+C,DECLINE_1_06_03,COMMON_CELL,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_CELL,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007110199451606457,-0.01020316491345154,-0.012380741993709966,-0.23668779733200218,0.012380741993709966
+C,DECLINE_1_06_03,COMMON_FLAT,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.05714450493620604,0.09165064566935532,0.046003248530070096,2.9628359292479765,0.28451886945807225
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.301107323930169,-8.900009087653732,-10.849061415752526,-216.0033163106392,10.849061415752526
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N11,public payroll delta,5_unidentified,0.0,0.11486381664288316,0.1323845512446378,0.15156645907847754,3.064051533415064,0.15156645907847754
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,-4.263256414560601e-14,0.0,2.842170943040401e-14,8.881805881044702e-14,5.684341886080802e-14
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5922837394162397,0.48320833545165676,0.43906585987714464,12.746234050907752,0.6010666455486539
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.3734734382092535,3.2573016889005757,3.852058724580455,66.94780327588177,3.852058724580455
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.140859893052303,-34.034875892402454,-30.906034448375838,-578.2626226111338,34.034875892402454
+C,DECLINE_1_06_03,COMMON_FLAT,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10279109983483832,-2.1886119932150403,-5.113399941376608,-48.782205521574774,5.113399941376608
+C,DECLINE_1_06_03,COMMON_FLAT,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,DECLINE_1_06_03,COMMON_FLAT,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007110199451606457,-0.01020316491345154,-0.012380741993709966,-0.23668779733200218,0.012380741993709966
+C,NEGATIVE_M05,COMMON_CELL,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.057144504936205154,0.09165064566935444,0.046003248530070096,2.9628359292479685,0.2845188694580718
+C,NEGATIVE_M05,COMMON_CELL,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.301107323930169,-8.900009087653732,-10.849061415752526,-216.0033163106392,10.849061415752526
+C,NEGATIVE_M05,COMMON_CELL,N3,N11,public payroll delta,5_unidentified,0.0,0.11486381664288316,0.1323845512446378,0.15156645907847754,3.064051533415064,0.15156645907847754
+C,NEGATIVE_M05,COMMON_CELL,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,1.4210854715202004e-14,2.842170943040401e-14,5.684341886080802e-14,2.8421731114447457e-13,5.684341886080802e-14
+C,NEGATIVE_M05,COMMON_CELL,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5922837394162397,0.5890539708363054,0.5532229834452022,14.563585977099596,0.6407361314948687
+C,NEGATIVE_M05,COMMON_CELL,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.2590036188018452,2.715909660661182,2.9987424943012386,55.943527822680466,2.9987424943012386
+C,NEGATIVE_M05,COMMON_CELL,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.140859893052303,-34.034170718763576,-30.903703972658185,-578.2437234921158,34.034170718763576
+C,NEGATIVE_M05,COMMON_CELL,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10312412437392707,-2.194851866654614,-5.12369038797198,-48.90380855816633,5.12369038797198
+C,NEGATIVE_M05,COMMON_CELL,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_CELL,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007110199451606457,-0.01020316491345154,-0.012380741993709966,-0.23668779733200218,0.012380741993709966
+C,NEGATIVE_M05,COMMON_FLAT,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.057144504936205154,0.09165064566935444,0.046003248530070096,2.9628359292479685,0.2845188694580718
+C,NEGATIVE_M05,COMMON_FLAT,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.301107323930169,-8.900009087653732,-10.849061415752526,-216.0033163106392,10.849061415752526
+C,NEGATIVE_M05,COMMON_FLAT,N3,N11,public payroll delta,5_unidentified,0.0,0.11486381664288316,0.1323845512446378,0.15156645907847754,3.064051533415064,0.15156645907847754
+C,NEGATIVE_M05,COMMON_FLAT,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,0.0,2.842170943040401e-14,2.842170943040401e-14,1.42110715556365e-14,5.684341886080802e-14
+C,NEGATIVE_M05,COMMON_FLAT,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5922837394162397,0.5890539708363054,0.5532229834452022,14.563585977099596,0.6407361314948687
+C,NEGATIVE_M05,COMMON_FLAT,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.2386160345250532,2.6622626092603707,2.9382381846594794,54.86939255412522,2.9382381846594794
+C,NEGATIVE_M05,COMMON_FLAT,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.140859893052303,-34.03521667570983,-30.908764757108734,-578.2782841245196,34.03521667570983
+C,NEGATIVE_M05,COMMON_FLAT,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.1027064937357468,-2.183444714454026,-5.0958202556139005,-48.645608900164866,5.0958202556139005
+C,NEGATIVE_M05,COMMON_FLAT,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,NEGATIVE_M05,COMMON_FLAT,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007110199451606457,-0.01020316491345154,-0.012380741993709966,-0.23668779733200218,0.012380741993709966
+C,STAGNATION_0,COMMON_CELL,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.057144504936205154,0.09165064566935532,0.046003248530070984,2.9628359292479693,0.28451886945807137
+C,STAGNATION_0,COMMON_CELL,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.301107323930169,-8.900009087653732,-10.849061415752526,-216.0033163106392,10.849061415752526
+C,STAGNATION_0,COMMON_CELL,N3,N11,public payroll delta,5_unidentified,0.0,0.11486381664288316,0.1323845512446378,0.15156645907847754,3.064051533415064,0.15156645907847754
+C,STAGNATION_0,COMMON_CELL,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,0.0,5.684341886080802e-14,2.842170943040401e-14,-2.842149258996951e-14,5.684341886080802e-14
+C,STAGNATION_0,COMMON_CELL,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5922837394162397,0.5890539708363054,0.43906585987714464,13.771179565362939,0.6311047861106436
+C,STAGNATION_0,COMMON_CELL,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.302898673572047,2.9379084723374094,3.386365621636232,60.64101270194753,3.386365621636232
+C,STAGNATION_0,COMMON_CELL,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.140859893052303,-34.03406823476291,-30.902751921332996,-578.2385123279385,34.03406823476291
+C,STAGNATION_0,COMMON_CELL,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.10314598807910269,-2.1965545071118378,-5.130197126356616,-48.95159864552574,5.130197126356616
+C,STAGNATION_0,COMMON_CELL,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_CELL,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007110199451606457,-0.01020316491345154,-0.012380741993709966,-0.23668779733200218,0.012380741993709966
+C,STAGNATION_0,COMMON_FLAT,F,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,F,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,F,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,F,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,0.057144504936205154,0.09165064566935532,0.046003248530070984,2.9628359292479693,0.28451886945807137
+C,STAGNATION_0,COMMON_FLAT,N3,N1,flat 30%/20% household tax delta,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,N3,N10,estate/gift tax delta,4_own_MPC_channel,0.0,-7.301107323930169,-8.900009087653732,-10.849061415752526,-216.0033163106392,10.849061415752526
+C,STAGNATION_0,COMMON_FLAT,N3,N11,public payroll delta,5_unidentified,0.0,0.11486381664288316,0.1323845512446378,0.15156645907847754,3.064051533415064,0.15156645907847754
+C,STAGNATION_0,COMMON_FLAT,N3,N12,"legacy social security + pension ledger offsets (ss.household, pension_ledger.household_cash_delta)",4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,N3,N13,other / not attributed by this bridge,5_unidentified,0.0,0.0,0.0,0.0,2.4869017435646956e-13,2.842170943040401e-14
+C,STAGNATION_0,COMMON_FLAT,N3,N2,premium relief,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,N3,N3,EITC removal,1_cell_identified,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,N3,N4,VAT household cash (t.vat.household + VAT_HH_cash_change),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,N3,N5,medical-only household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,N3,N6,in-kind service expense avoidance counted as cash (0.7 x in_kind),1_cell_identifiable_not_allocated,0.0,0.5922837394162397,0.5890539708363054,0.43906585987714464,13.85722580251163,0.6311047861106436
+C,STAGNATION_0,COMMON_FLAT,N3,N7,dividend from corporate tax cut (0.8 x dividend_delta),3_experimental,0.0,1.2821008844003967,2.881529335590038,3.3209275263094753,59.50987021571172,3.3209275263094753
+C,STAGNATION_0,COMMON_FLAT,N3,N8,pension benefit delta + fund payout (household),2_statistics_plus_assumption,0.0,-4.140859893052303,-34.03509118623674,-30.907659345647147,-578.2721419165059,34.03509118623674
+C,STAGNATION_0,COMMON_FLAT,N3,N9,pension fund return debited from household property income,3_experimental,0.0,-0.1027348125591919,-2.1854530340020055,-5.1033115971654475,-48.70121361872005,5.1033115971654475
+C,STAGNATION_0,COMMON_FLAT,SQ,S1,VAT/relief/food household cash net of reclassification (f.household - reclassified),2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,SQ,S2,medical household cash,2_allocated_by_construction,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,SQ,S3,legacy social-security household cash (ss.household),4_separate_existing_channel,0.0,0.0,0.0,0.0,0.0,0.0
+C,STAGNATION_0,COMMON_FLAT,SQ,S4,pension aggregate value(pension) minus pension-ledger household_cash_delta (offset),5_unidentified,0.0,-0.007110199451606457,-0.01020316491345154,-0.012380741993709966,-0.23668779733200218,0.012380741993709966

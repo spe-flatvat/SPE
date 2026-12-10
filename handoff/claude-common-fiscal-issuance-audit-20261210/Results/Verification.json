@@ -1,0 +1,121 @@
+{
+ "all_ok": true,
+ "checks": {
+  "source_ids_unique": {
+   "ok": true,
+   "detail": "136"
+  },
+  "source_rows_have_url_unit_date": {
+   "ok": true,
+   "detail": ""
+  },
+  "plan_identities_new_eq_construction_plus_special_and_total_eq_parts(tol 0.02 rounding)": {
+   "ok": true,
+   "detail": "max residual 0.0100"
+  },
+  "table_identities_exact_oku_yen": {
+   "ok": true,
+   "detail": "max residual 0.000100"
+  },
+  "settled_new_equals_table_actual_FY2020": {
+   "ok": true,
+   "detail": "('108.553923', '108.5539')"
+  },
+  "FY2021_authorization_equals_after_supp_plan": {
+   "ok": true,
+   "detail": ""
+  },
+  "RP022_special_plus_construction_is_29.584": {
+   "ok": true,
+   "detail": ""
+  },
+  "RP022_supp1_minus_initial_equals_special_delta": {
+   "ok": true,
+   "detail": ""
+  },
+  "ratio_FY2020_recomputed": {
+   "ok": true,
+   "detail": ""
+  },
+  "settings_ratios_match_reference_table": {
+   "ok": true,
+   "detail": ""
+  },
+  "settings_k0_is_29.584_over_600": {
+   "ok": true,
+   "detail": ""
+  },
+  "peacetime_rows_6480_keys_unique": {
+   "ok": true,
+   "detail": "6480"
+  },
+  "peacetime_identities_nonneg_cap_respected": {
+   "ok": true,
+   "detail": "0"
+  },
+  "peacetime_debt_carry_forward": {
+   "ok": true,
+   "detail": "0"
+  },
+  "peacetime_FIXED_frame_equals_Work_A_DEFICIT_ONLY_incl_P1_P2": {
+   "ok": true,
+   "detail": "rows 1620 max abs diff 0.00e+00"
+  },
+  "peacetime_summary_216_rows": {
+   "ok": true,
+   "detail": "216"
+  },
+  "peacetime_CAPOFF_never_uncovered": {
+   "ok": true,
+   "detail": ""
+  },
+  "peacetime_CAPOFF_uncovered_lowest": {
+   "ok": true,
+   "detail": ""
+  },
+  "recovery_rows_modes_x_9_x_30": {
+   "ok": true,
+   "detail": "5400 vs 5400"
+  },
+  "recovery_keys_unique": {
+   "ok": true,
+   "detail": ""
+  },
+  "recovery_modes_complete": {
+   "ok": true,
+   "detail": "['CAPOFF', 'GDPLINK_R1', 'GDPLINK_R2', 'R1_CAP1', 'R1_CAP17', 'R1_CAP1_BUF05', 'R1_CAP1_BUF10', 'R1_CAP1_CURBG', 'R1_CAP1_ITER', 'R2_CAP1', 'R2_CAP17', 'R2_CAP17_BUF05', 'R2_CAP17_BUF10', 'R2_CAP17_CURBG', 'R2_CAP17_ITER', 'REF19_R2', 'REF20_R2', 'REF21_R2', 'REGIME_R1', 'REGIME_R2']"
+  },
+  "recovery_control_modes_R1_CAP1_R2_CAP17_equal_Work_Annual_all_fixed_columns_string_equal": {
+   "ok": true,
+   "detail": "22140 cells, 0 differ"
+  },
+  "recovery_funded_amount_within_room_at_conversion_deflator_physical_limit_nonneg": {
+   "ok": true,
+   "detail": "0"
+  },
+  "recovery_CAPOFF_reproduces_fixed_R0_COMPOUND": {
+   "ok": true,
+   "detail": "max abs diff 0.00e+00"
+  },
+  "recovery_repairs_monotone_in_cap_multiple_and_deduction_and_bounded_by_CAPOFF": {
+   "ok": true,
+   "detail": ""
+  },
+  "recovery_account_identities_cap_respected": {
+   "ok": true,
+   "detail": "bad 0, rows 8100"
+  },
+  "recovery_account_CAPOFF_never_uncovered": {
+   "ok": true,
+   "detail": ""
+  },
+  "known_28_cases_max_0.4096_reproduced": {
+   "ok": true,
+   "detail": "n=28 max=0.4096"
+  },
+  "hand_authored_sources_present": {
+   "ok": true,
+   "detail": ""
+  }
+ }
+}

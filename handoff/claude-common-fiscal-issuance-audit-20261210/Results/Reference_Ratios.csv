@@ -1,0 +1,11 @@
+label,fiscal_year,basis,numerator_id,numerator_trn,denominator_id,denominator_trn,ratio_pct_gdp,note
+OBS_FY2019_ACTUAL,2019,new_financing_bonds_proceeds/nominal_GDP,A2019_new_financing_bonds,36.5819,N2019_nominal_gdp,556.8027,6.569993,pre-pandemic normal-time reference
+OBS_FY2020_ACTUAL,2020,new_financing_bonds_proceeds/nominal_GDP,S2020_new_financing_bonds_proceeds,108.553923,N2020_nominal_gdp,538.8273,20.146329,demand-collapse episode peak (3 supplementary budgets)
+OBS_FY2020_AUTH,2020,authorized_limit/nominal_GDP,P20_AFTER_3RD_SUPP_new_financing_bonds,112.55,N2020_nominal_gdp,538.8273,20.887954,"after-3rd-supp plan, authorization not settlement"
+OBS_FY2021_ACTUAL,2021,new_financing_bonds_proceeds/nominal_GDP,S2021_new_financing_bonds_proceeds,57.654998,N2021_nominal_gdp,554.8346,10.391385,"second pandemic year, settlement"
+OBS_FY2021_AUTH,2021,after-supp plan/nominal_GDP,P21_AFTER_SUPP_new_financing_bonds,65.7,N2021_nominal_gdp,554.8346,11.841367,authorization; settlement was lower (unused authorization)
+OBS_FY2022_INITIAL,2022,initial plan/nominal_GDP,P22_INITIAL_new_financing_bonds,36.9,N2022_nominal_gdp,568.6634,6.4889,plan only (settlement not retrieved)
+MODEL_FY2026_CAP,2026,29.584/model nominal GDP 2026 (600),R2026_new_init,29.584,MODEL_NOMINAL_GDP_2026,600.0,4.930667,model-internal GDP (600 trn) differs from the SNA vintage; ratio shown only for scale
+OBS_FY2026_SUPP1_VS_INITIAL,2026,after-supp1 / initial new financing,R2026_new_supp1,32.697505,R2026_new_init,29.584,110.524286,value is a MULTIPLE in percent of initial amount (not % of GDP): FY2026 first supplementary raised the authorization by 10.5%
+OBS_FY2020_ISSUED_OVER_AUTH,2020,settled new bonds / authorized limit,S2020_new_financing_bonds_proceeds,108.553923,S2020_special_limit,112.553924,96.446147,"percent of authorization, not % of GDP"
+OBS_FY2021_ISSUED_OVER_AUTH,2021,settled new bonds / authorized limit,S2021_new_financing_bonds_proceeds,57.654998,S2021_special_limit,65.655,87.815091,"percent of authorization, not % of GDP"

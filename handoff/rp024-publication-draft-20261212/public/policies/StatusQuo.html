@@ -3,19 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>現状維持（Status Quo：SQ）施策 | SPE</title>
 <style>*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:#f3f5f7;color:#18232d;font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;overflow-wrap:anywhere}header{background:#17364e;color:#fff;padding:18px max(18px,calc((100vw - 900px)/2));font-size:.95rem}header a{color:#fff}main{max-width:950px;margin:24px auto;padding:clamp(16px,4vw,44px);background:white;border:1px solid #d9e1e7;border-radius:12px}h1,h2,h3{line-height:1.5;color:#17364e}h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-top:0}h2{font-size:1.35rem;border-bottom:1px solid #d9e1e7;padding-bottom:8px;margin-top:2.2rem}h3{font-size:1.12rem;margin-top:1.7rem}a{color:#075a8b;text-underline-offset:3px}a:focus-visible{outline:3px solid #e59b18;outline-offset:2px}li{margin:.35em 0}table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55;margin:1.2rem 0}th,td{padding:10px;vertical-align:top;border:1px solid #d9e1e7;text-align:left}th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}@media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.81rem}th,td{padding:7px}header{padding:14px}footer{padding-top:16px}}@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}}</style>
 </head>
 <body>
-<header>SPE · RP-024 暫定公開候補 ／ <a href="../../policies/StatusQuo.md">Markdown原本</a></header>
+<header>SUZUME PolicyCraft Engine（SPE）</header>
 <main>
 <h1 id="現状維持status-quosq施策">現状維持（Status Quo：SQ）施策</h1>
 <p>既存制度の漸進的調整による国家運営の継続</p>
 <p><strong>Version:</strong> 0.1<br />
-<strong>Status:</strong> Draft（RP-024 暫定公開候補・Owner確認前）<br />
-<strong>Last Updated:</strong> 2026-12-12<br />
-<strong>Updated By:</strong> RP-024 準備作業</p>
+<strong>Last Updated:</strong> 2026-12-12</p>
 <h2 id="1-基本理念">1. 基本理念</h2>
 <p>現状維持とは、継続と安定を重視することである。既存制度がもたらす予見可能性と、その制度に依存する関係者の生活基盤を尊重し、急激な制度変更に伴う社会的コストや政治的リスクを抑える。</p>
 <p>将来の改革による便益には不確実性がある一方、制度変更に伴う負担は現在の生活や事業活動に及ぶ。SQではこの非対称性を踏まえ、個別の課題が顕在化し、政治的合意が形成された範囲で、既存の予算編成・税制改正・制度見直しの過程を通じて漸進的に対応することを基本とする。</p>
@@ -107,7 +104,7 @@
 <tr class="odd">
 <td>人口</td>
 <td style="text-align: right;">122,618,024人</td>
-<td>M20につながるSQ基準の参照値。最新統合出力の人口指標として検算した値ではない。</td>
+<td>共通SQ基準の参照値。最新統合出力の人口指標として検算した値ではない。</td>
 </tr>
 </tbody>
 </table>
@@ -204,17 +201,7 @@
 <h2 id="9-モデル結果の位置づけ">9. モデル・結果の位置づけ</h2>
 <p>現在のSUZUMEモデルは、消費・投資・人口・財政などの相互作用を扱う政策比較基盤として開発している。旧本文の「TSUBAMEモデル」は開発初期の呼称に由来するものであり、特定の公的機関の公式モデルを直接流用したことを示すものではない。</p>
 <p>SQ・F・N3の最新共通統合実計算は、2026年12月11日固定の開発成果に基づく。同成果は独立検算を受けているが、未収束系列、感度設定、未実装・評価不能な指標等の留保がある。中長期の経済・財政経路は、政策と仮定の組合せの結果として扱い、特定の帰結を政策本文で断定しない。</p>
-<p>この清書候補は既存の正式固定基準やモデル実装を変更するものではない。M20正式固定基準と、その後の開発成果・比較結果を区別する。</p>
-<h3 id="固定参照">固定参照</h3>
-<ul>
-<li><a href="https://github.com/spe-flatvat/SPE/blob/9b687e8c56206df5f28eb7eb9b06651f74f46204/policies/StatusQuo.md">旧SQ施策本文</a></li>
-<li><a href="https://github.com/spe-flatvat/SPE/blob/8641866a9012ed76ba093542a41b0cc4a2e6009c/engine/baselines/f-sq-n3-20261130/README.md">M20 11月30日固定開発基準</a></li>
-<li><a href="https://github.com/spe-flatvat/SPE/blob/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-sq-common-fiscal-20261126/Report.md">SQ共通財政接続・報告</a></li>
-<li><a href="https://github.com/spe-flatvat/SPE/blob/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-sq-fiscal-completion-20261126/Report.md">SQ財政推計・補完報告</a></li>
-<li><a href="https://github.com/spe-flatvat/SPE/blob/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Report.md">共通統合実行基盤・実計算報告</a></li>
-<li><a href="https://github.com/spe-flatvat/SPE/blob/affe0c8a1a71099c4fc5542af0058297a5e0aa17/handoff/claude-integrated-policy-comparison-20261211/Report.md">Claude 独立検算・総合報告</a></li>
-</ul>
 </main>
-<footer>SUZUME PolicyCraft Engine — Markdown原本から生成したHTML版（公開候補）</footer>
+<footer>SUZUME PolicyCraft Engine</footer>
 </body>
 </html>

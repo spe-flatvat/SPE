@@ -3,9 +3,7 @@
 既存制度の漸進的調整による国家運営の継続
 
 **Version:** 0.1  
-**Status:** Draft（RP-024 暫定公開候補・Owner確認前）  
-**Last Updated:** 2026-12-12  
-**Updated By:** RP-024 準備作業
+**Last Updated:** 2026-12-12
 
 ## 1. 基本理念
 
@@ -107,7 +105,7 @@ SQは、既存制度の漸進的調整を続けた場合の基準経路である
 | 実質GDP | 580兆円 | 最新統合計算の2026年基準（モデルの実質価格基準） |
 | 税収 | 約137.3兆円 | 最新統合計算の2026年、一般政府の4税目合計。別掲の旧80兆円とは定義が異なる。 |
 | 税収／名目GDP | 約22.9% | 上記の2026年値による比率 |
-| 人口 | 122,618,024人 | M20につながるSQ基準の参照値。最新統合出力の人口指標として検算した値ではない。 |
+| 人口 | 122,618,024人 | 共通SQ基準の参照値。最新統合出力の人口指標として検算した値ではない。 |
 
 国債発行については旧簡易モデルの28兆円と、共通財政計算における中央政府の条件付き調達枠の基準29.584兆円を区別する。後者は条件付き財政計算・復旧資金余力のための設定であり、実際の国債発行額やすべての政府部門の発行上限を意味しない。
 
@@ -155,14 +153,3 @@ SPEの初期の簡易シミュレーションでは以下の仮定を置いて�
 現在のSUZUMEモデルは、消費・投資・人口・財政などの相互作用を扱う政策比較基盤として開発している。旧本文の「TSUBAMEモデル」は開発初期の呼称に由来するものであり、特定の公的機関の公式モデルを直接流用したことを示すものではない。
 
 SQ・F・N3の最新共通統合実計算は、2026年12月11日固定の開発成果に基づく。同成果は独立検算を受けているが、未収束系列、感度設定、未実装・評価不能な指標等の留保がある。中長期の経済・財政経路は、政策と仮定の組合せの結果として扱い、特定の帰結を政策本文で断定しない。
-
-この清書候補は既存の正式固定基準やモデル実装を変更するものではない。M20正式固定基準と、その後の開発成果・比較結果を区別する。
-
-### 固定参照
-
-- [旧SQ施策本文](https://github.com/spe-flatvat/SPE/blob/9b687e8c56206df5f28eb7eb9b06651f74f46204/policies/StatusQuo.md)
-- [M20 11月30日固定開発基準](https://github.com/spe-flatvat/SPE/blob/8641866a9012ed76ba093542a41b0cc4a2e6009c/engine/baselines/f-sq-n3-20261130/README.md)
-- [SQ共通財政接続・報告](https://github.com/spe-flatvat/SPE/blob/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-sq-common-fiscal-20261126/Report.md)
-- [SQ財政推計・補完報告](https://github.com/spe-flatvat/SPE/blob/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-sq-fiscal-completion-20261126/Report.md)
-- [共通統合実行基盤・実計算報告](https://github.com/spe-flatvat/SPE/blob/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Report.md)
-- [Claude 独立検算・総合報告](https://github.com/spe-flatvat/SPE/blob/affe0c8a1a71099c4fc5542af0058297a5e0aa17/handoff/claude-integrated-policy-comparison-20261211/Report.md)

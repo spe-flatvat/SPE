@@ -1,0 +1,6 @@
+item,m20_field,integrated_field,same_definition,year2026_equal,after_2026,usable_as
+real_gdp_trn / nominal_gdp_trn,"real_gdp_trn, nominal_gdp_trn (GG rows)","real_gdp_trn, nominal_gdp_trn","YES (trillion yen, real / nominal)",YES,"DIFFERENT PATHS: M20 conditions A, C/P2, D/P2 vs integrated C/NEGATIVE_M05, C/BASE_1PCT, A/NEGATIVE_M05; level differences mix path and model version","levels: no; policy differences and ordering: yes, with the path caveat"
+pb,pb (GG),pb,"YES (primary balance, GG, nominal trillion yen)",YES,"DIFFERENT PATHS and different fiscal assembly (C4.3 household cash, VAT25% investment routing, recovery spending)",ordering and signs; not levels
+debt,"conditional_debt (M20 conditional, NON_ADOPTED / CONDITIONAL_ONLY)",central_debt / gg_conditional_debt,NO (2026: M20 1257.64 vs integrated GG 1320.96 vs central 1160.88),NO,not comparable,N/A (no bridge available from the delivered files)
+funding state,funding_state=CONDITIONAL_ONLY,central conditional account with cap frame,NO,N/A,M20 shows an unconstrained conditional account; integrated shows frame-capped issuance and an uncovered-need column,N/A
+household/C5/recovery,not in the M20 formal annual file,"Cells, C5, backlog, public reconstruction",N/A,N/A,no M20 counterpart,N/A (C4 OFF and other post-M20 results are not substituted for M20)

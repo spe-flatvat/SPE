@@ -1,0 +1,65 @@
+rows: metrics 1080 series 36 fiscal summary 144 household totals 1080 quintile rows 5400
+120 rows; 0 scenarios with >1 factor change
+567 54 5
+/tmp/repro/D/Code/Verify_Integrated.py:87: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  for (c, p, pol), _ in ann_c.reset_index().groupby(["condition", "path", "policy"]):
+PASS  V01_StageB_SHA256SUMS_vs_real_bytes_from_fixed_commit 
+PASS  V01b_local_copy_bytes_equal_fixed_commit 
+PASS  V02a_annual_rows_1080_plus_18x180=4320 
+PASS  V02b_c5_rows_4320_fiscal_rows_17280 
+PASS  V02c_annual_c5_keys_unique_and_equal 
+PASS  V02d_fiscal_keys_unique_4_scopes 
+PASS  V02e_cells_delivered_12_files_31320_rows_29_cells_x_1080 
+INFO  V02f_cells_checked_125280_equals_29x4320_but_only_candidate_31320_delivered Validation.json cells_checked=125280 covers all 4320 annual keys; sensitivity-scenario cells are not exported (candidate only)
+PASS  V03a_c5_real_gdp_equals_annual 
+PASS  V03b_real_gdp_equals_min(desired,potential) 
+PASS  V03c_unmet_equals_max(0,desired-potential) 
+PASS  V03d_total_vs_SQ_equals_C+I+other+supply_effect 
+PASS  V03e_supply_effect_equals_absorbed_plus_core 
+PASS  V03f_total_vs_SQ_equals_gdp_minus_SQ_gdp 
+PASS  V04a_debt_stock_flow 
+PASS  V04b_asset_stock_flow 
+PASS  V04c_net_debt_equals_debt_minus_assets 
+PASS  V04d_need_equals_net_issuance_plus_uncovered 
+PASS  V04e_balance_equals_pb_minus_interest_net 
+PASS  V04f_GG_equals_sum_of_central_local_social 
+PASS  V04g_annual_central_debt_equals_fiscal_central_debt_close 
+INFO  V05_public_reconstruction_booked_once_(output-level identity not available) Annual/Fiscal outputs carry no separate public-reconstruction line, so an exact output-level identity cannot be formed (crisis changes also 
+PASS  V06a_work_units_equals_min(need,physical,funding_limit) 
+PASS  V06b_nominal_public_over_room_only_in_LAG 
+PASS  V06c_physical_limit_workforce10_materials7 
+INFO  V06d_F_investment_column_equals_C5_demand_I_i.e._increment_over_SQ_while_N3_column_is_total F investment_real_trn is NOT a total: use SQ investment + F column for cross-policy comparison (done in Metrics_Annual.csv)
+PASS  V07a_central_cap_in_Fiscal_equals_scenario_frame_definition 
+PASS  V07b_VAT_added_target_proportional_10_25_50_and_zero_off 
+PASS  V07c_interest_overlay_delta_magnitude_candidate_lt_RATE1_lt_RATE2_for_SQ_F 
+INFO  V07c2_interest_overlay_delta_nonzero_in_candidate_is_dynamic_interest_on_own_stocks_not_a_rate_shift candidate has rate shift 0; its overlay delta reflects interest on the overlay's own (cap-limited) opening stock vs the fixed GFS stock
+PASS  V07d_surplus_disposition_changes_only_redeem_or_assets 
+PASS  V07e_BACKGROUND_real_gdp_independent_of_fiscal_frame_rate_surplus_timing 
+PASS  V08a_cumulative_loss_independent_equals_runner_summary 
+PASS  V08b_backlog_2055_and_binding_years_equal 
+PASS  V08c_recovery_year_equal 
+PASS  V08d_Stage_B_Report_md_compound_table_reproduced_from_files 
+PASS  V09a_nonconverged_keys_equal_series_flagged_x_30_years 
+PASS  V09b_flag_is_series_level_uniform_across_30_years 
+INFO  V09c_nonconverged_series_list [('candidate', 'A', 'NEGATIVE_M05', 'COMPOUND', 'F', 30, 6, True), ('candidate', 'A', 'NEGATIVE_M05', 'NANKAI', 'F', 30, 6, True), ('GDP_LIN
+PASS  V09d_candidate_nonconverged_exactly_A_NEGATIVE_M05_F_NANKAI_and_COMPOUND 
+PASS  V10a_M20_reference_270_rows_3_conditions_GG_only 
+PASS  V10b_year2026_initial_state_equals_M20_real_gdp 
+INFO  V10c_runner_m20_difference_columns_compare_different_paths_after_2026 integrated paths (NEGATIVE_M05/BASE_1PCT) are not the M20 C/P2 or D/P2 paths; differences are path+model mixed
+PASS  V11_UI_csv_equals_annual_fields 
+figures done
+built 00_Report.md
+built 01_Economic_Growth.md
+built 02_Households.md
+built 03_Investment_Supply.md
+built 04_Fiscal.md
+built 05_Crisis.md
+built 06_Fiscal_Outlays_Reconstruction.md
+built 07_Sensitivity.md
+built 08_Change_vs_M20.md
+40 items
+md written
+
+real	0m11.322s
+user	0m10.684s
+sys	0m0.508s

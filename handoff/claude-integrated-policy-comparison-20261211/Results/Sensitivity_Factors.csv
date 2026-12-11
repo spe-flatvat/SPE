@@ -1,0 +1,20 @@
+scenario,changed_factors,n_factors_changed,single_factor
+candidate,(none),0,True
+ASSETS,surplus: OFF -> ASSETS,1,True
+CAPOFF,frame: REGIME -> CAPOFF,1,True
+GDP_LINK,frame: REGIME -> GDP_LINK,1,True
+LAG,timing: ITERATE -> LAG,1,True
+MULT17,multiplier: 1.0 -> 1.7,1,True
+OFF_FIXED,frame: REGIME -> OFF_FIXED,1,True
+R1,room: R2 -> R1,1,True
+RATE1,rate: 0.0 -> 0.01,1,True
+RATE2,rate: 0.0 -> 0.02,1,True
+REDEEM,surplus: OFF -> REDEEM,1,True
+REF_FY19,frame: REGIME -> REF_FY19,1,True
+REF_FY20,frame: REGIME -> REF_FY20,1,True
+REF_FY21,frame: REGIME -> REF_FY21,1,True
+SPLIT,surplus: OFF -> SPLIT,1,True
+SUPPLY,"supply: {} -> {'capacity_absorption': 1.0, 'slack': 0.005}",1,True
+VAT10,vat: 0.25 -> 0.1,1,True
+VAT50,vat: 0.25 -> 0.5,1,True
+VAT_OFF,vat: 0.25 -> 0,1,True

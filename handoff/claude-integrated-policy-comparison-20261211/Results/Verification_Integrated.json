@@ -1,0 +1,228 @@
+{
+ "fixed_commit": "9b687e8c56206df5f28eb7eb9b06651f74f46204",
+ "checks": {
+  "V01_StageB_SHA256SUMS_vs_real_bytes_from_fixed_commit": {
+   "status": "PASS",
+   "detail": "122 files, mismatches []",
+   "finding_holds": true
+  },
+  "V01b_local_copy_bytes_equal_fixed_commit": {
+   "status": "PASS",
+   "detail": "122 of 122 present locally",
+   "finding_holds": true
+  },
+  "V02a_annual_rows_1080_plus_18x180=4320": {
+   "status": "PASS",
+   "detail": "candidate 1080, sens 18, total 4320",
+   "finding_holds": true
+  },
+  "V02b_c5_rows_4320_fiscal_rows_17280": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V02c_annual_c5_keys_unique_and_equal": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V02d_fiscal_keys_unique_4_scopes": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V02e_cells_delivered_12_files_31320_rows_29_cells_x_1080": {
+   "status": "PASS",
+   "detail": "31320 rows",
+   "finding_holds": true
+  },
+  "V02f_cells_checked_125280_equals_29x4320_but_only_candidate_31320_delivered": {
+   "status": "INFO",
+   "detail": "Validation.json cells_checked=125280 covers all 4320 annual keys; sensitivity-scenario cells are not exported (candidate only)",
+   "finding_holds": true
+  },
+  "V03a_c5_real_gdp_equals_annual": {
+   "status": "PASS",
+   "detail": "0.0",
+   "finding_holds": true
+  },
+  "V03b_real_gdp_equals_min(desired,potential)": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V03c_unmet_equals_max(0,desired-potential)": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V03d_total_vs_SQ_equals_C+I+other+supply_effect": {
+   "status": "PASS",
+   "detail": "2.1316282072803006e-14",
+   "finding_holds": true
+  },
+  "V03e_supply_effect_equals_absorbed_plus_core": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V03f_total_vs_SQ_equals_gdp_minus_SQ_gdp": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V04a_debt_stock_flow": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V04b_asset_stock_flow": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V04c_net_debt_equals_debt_minus_assets": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V04d_need_equals_net_issuance_plus_uncovered": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V04e_balance_equals_pb_minus_interest_net": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V04f_GG_equals_sum_of_central_local_social": {
+   "status": "PASS",
+   "detail": "9.094947017729282e-13",
+   "finding_holds": true
+  },
+  "V04g_annual_central_debt_equals_fiscal_central_debt_close": {
+   "status": "PASS",
+   "detail": "annual central_debt == Fiscal CENTRAL debt_close",
+   "finding_holds": true
+  },
+  "V05_public_reconstruction_booked_once_(output-level identity not available)": {
+   "status": "INFO",
+   "detail": "Annual/Fiscal outputs carry no separate public-reconstruction line, so an exact output-level identity cannot be formed (crisis changes also move other spending: corr(dGG_primary_expenditure, d public_reconstruction_nominal)=0.213). Code review of Run.py (fixed): the amount is added once to the unique CENTRAL capital_formation 'out' entry (ValueError unless exactly one match); LOCAL/SOCIAL_SECURITY unchanged; GG is the sum of scopes (V04f).",
+   "finding_holds": true
+  },
+  "V06a_work_units_equals_min(need,physical,funding_limit)": {
+   "status": "PASS",
+   "detail": "0.0",
+   "finding_holds": true
+  },
+  "V06b_nominal_public_over_room_only_in_LAG": {
+   "status": "PASS",
+   "detail": "[{'scenario': 'LAG', 'condition': 'C', 'path': 'NEGATIVE_M05', 'risk_case': 'COMPOUND', 'policy': 'F', 'year': 2047, 'over': 0.4607283306787151}, {'scenario': 'LAG', 'condition': 'C', 'path': 'NEGATIVE_M05', 'risk_case': 'COMPOUND', 'policy': 'F', 'year': 2048, 'over': 0.350596926254056}, {'scenario': 'LAG', 'condition': 'C', 'path': 'NEGATIVE_M05', 'risk_case': 'COMPOUND', 'policy': 'F', 'year': 2049, 'over': 0.2949421263460081}]",
+   "finding_holds": true
+  },
+  "V06c_physical_limit_workforce10_materials7": {
+   "status": "PASS",
+   "detail": "[np.float64(7.0)]",
+   "finding_holds": true
+  },
+  "V06d_F_investment_column_equals_C5_demand_I_i.e._increment_over_SQ_while_N3_column_is_total": {
+   "status": "INFO",
+   "detail": "F investment_real_trn is NOT a total: use SQ investment + F column for cross-policy comparison (done in Metrics_Annual.csv)",
+   "finding_holds": true
+  },
+  "V07a_central_cap_in_Fiscal_equals_scenario_frame_definition": {
+   "status": "PASS",
+   "detail": "all 19 scenarios",
+   "finding_holds": true
+  },
+  "V07b_VAT_added_target_proportional_10_25_50_and_zero_off": {
+   "status": "PASS",
+   "detail": "{'VAT10': np.float64(28.297878), 'candidate': np.float64(70.744694), 'VAT50': np.float64(141.489389), 'VAT_OFF': np.float64(0.0)}",
+   "finding_holds": true
+  },
+  "V07c_interest_overlay_delta_magnitude_candidate_lt_RATE1_lt_RATE2_for_SQ_F": {
+   "status": "PASS",
+   "detail": "{'candidate': {'F': -82.776, 'N3': -2.245, 'SQ': -42.131}, 'RATE1': {'F': -733.388, 'N3': -422.035, 'SQ': -690.203}, 'RATE2': {'F': -1388.962, 'N3': -989.586, 'SQ': -1370.071}}",
+   "finding_holds": true
+  },
+  "V07c2_interest_overlay_delta_nonzero_in_candidate_is_dynamic_interest_on_own_stocks_not_a_rate_shift": {
+   "status": "INFO",
+   "detail": "candidate has rate shift 0; its overlay delta reflects interest on the overlay's own (cap-limited) opening stock vs the fixed GFS stock",
+   "finding_holds": true
+  },
+  "V07d_surplus_disposition_changes_only_redeem_or_assets": {
+   "status": "PASS",
+   "detail": "{'candidate': np.float64(0.0), 'REDEEM': np.float64(1209.1546450400647), 'SPLIT': np.float64(620.3723670326879), 'ASSETS': np.float64(0.0)}",
+   "finding_holds": true
+  },
+  "V07e_BACKGROUND_real_gdp_independent_of_fiscal_frame_rate_surplus_timing": {
+   "status": "PASS",
+   "detail": "0.0",
+   "finding_holds": true
+  },
+  "V08a_cumulative_loss_independent_equals_runner_summary": {
+   "status": "PASS",
+   "detail": "4.9251980271947104e-08",
+   "finding_holds": true
+  },
+  "V08b_backlog_2055_and_binding_years_equal": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V08c_recovery_year_equal": {
+   "status": "PASS",
+   "detail": "0",
+   "finding_holds": true
+  },
+  "V08d_Stage_B_Report_md_compound_table_reproduced_from_files": {
+   "status": "PASS",
+   "detail": "",
+   "finding_holds": true
+  },
+  "V09a_nonconverged_keys_equal_series_flagged_x_30_years": {
+   "status": "PASS",
+   "detail": "9 series",
+   "finding_holds": true
+  },
+  "V09b_flag_is_series_level_uniform_across_30_years": {
+   "status": "PASS",
+   "detail": "every flagged series has all 30 years flagged and iterations_max=6 (the cap)",
+   "finding_holds": true
+  },
+  "V09c_nonconverged_series_list": {
+   "status": "INFO",
+   "detail": "[('candidate', 'A', 'NEGATIVE_M05', 'COMPOUND', 'F', 30, 6, True), ('candidate', 'A', 'NEGATIVE_M05', 'NANKAI', 'F', 30, 6, True), ('GDP_LINK', 'C', 'NEGATIVE_M05', 'COMPOUND', 'N3', 30, 6, True), ('GDP_LINK', 'C', 'NEGATIVE_M05', 'COMPOUND', 'SQ', 30, 6, True), ('RATE1', 'C', 'NEGATIVE_M05', 'COMPOUND', 'SQ', 30, 6, True), ('RATE2', 'C', 'NEGATIVE_M05', 'COMPOUND', 'SQ', 30, 6, True), ('REF_FY19', 'C', 'NEGATIVE_M05', 'COMPOUND', 'F', 30, 6, True), ('REF_FY19', 'C', 'NEGATIVE_M05', 'COMPOUND', 'SQ', 30, 6, True), ('SUPPLY', 'C', 'NEGATIVE_M05', 'COMPOUND', 'F', 30, 6, True)]",
+   "finding_holds": true
+  },
+  "V09d_candidate_nonconverged_exactly_A_NEGATIVE_M05_F_NANKAI_and_COMPOUND": {
+   "status": "PASS",
+   "detail": "[('A', 'NEGATIVE_M05', 'COMPOUND', 'F'), ('A', 'NEGATIVE_M05', 'NANKAI', 'F')]",
+   "finding_holds": true
+  },
+  "V10a_M20_reference_270_rows_3_conditions_GG_only": {
+   "status": "PASS",
+   "detail": "['A', 'C/P2', 'D/P2']",
+   "finding_holds": true
+  },
+  "V10b_year2026_initial_state_equals_M20_real_gdp": {
+   "status": "PASS",
+   "detail": "0.0",
+   "finding_holds": true
+  },
+  "V10c_runner_m20_difference_columns_compare_different_paths_after_2026": {
+   "status": "INFO",
+   "detail": "integrated paths (NEGATIVE_M05/BASE_1PCT) are not the M20 C/P2 or D/P2 paths; differences are path+model mixed",
+   "finding_holds": true
+  },
+  "V11_UI_csv_equals_annual_fields": {
+   "status": "PASS",
+   "detail": "['backlog_real_trn', 'central_debt', 'central_uncovered_need', 'consumption_real_trn', 'investment_real_trn', 'nominal_gdp_trn', 'pb', 'public_reconstruction_nominal_trn', 'real_gdp_trn', 'tax_revenue_trn', 'unmet_demand_real_trn']",
+   "finding_holds": true
+  }
+ },
+ "n_fail": 0,
+ "n_pass": 38,
+ "n_info": 6
+}

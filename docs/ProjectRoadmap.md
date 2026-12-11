@@ -1,29 +1,19 @@
-Repository overview: [README.md](../README.md)
-
 # Project Roadmap
 
 ## Overview
-This document outlines the planned implementation phases for the SPE project. It serves as a living document to track our transition toward Simulation Specification v6 and beyond.
+
+SPE develops an executable policy simulation platform for comparing alternatives under common conditions. The [current project status](../specifications/ProjectStatus.md) records milestone and RP states.
 
 ## Current Project Status
-The project is currently focused on the Governance & Infrastructure Consolidation phase, centering on standardizing the review workflow and resolving historical technical limitations.
 
-## Phase Roadmap
+[Simulation Specification v6](../specifications/SimulationSpecification_v6.md) is in place. M20 completed the limited adoption and reproduction of the [fixed F / SQ / N3 development baseline](../engine/baselines/f-sq-n3-20261130/README.md). M18 remains suspended. The legacy M19–25 workstream and RP-023 remain on HOLD, and RP-024 is pending formal issuance.
 
-### Phase 1: Repository Consolidation (In Progress)
-- Resolve KL-006 (URL Snapshot Caching)
-- Resolve DL-001 (Model Name Transition)
-- Establish Project Roadmap
-- Establish Workflow
-- Document Development Story
+## Development Priorities
 
-### Phase 2: Simulation Specification v6
-- Define Simulation Specification v6 Structure
-- Implement Simulation Specification v6
+- Continue the development direction established by the [Second Milestone Declaration](https://github.com/spe-flatvat/SPE/blob/76ae73efbbb821f40b25dd639f7aa8ca12f76cc1/handoff/SPE_Second_Milestone_Declaration_20261114.md). Make the mechanism for eliminating unrecoverable input VAT in F calculable and compare F with Status Quo under common conditions. Use N3 as the priority extension. N, F3 and R4 remain future extensions in that declaration, with R4 on hold.
+- Use the fixed M20 baseline for reproducible comparisons. Continue refining household distribution, demand and supply, fiscal dynamics and shock recovery in separately identified development handoffs. The [integrated runner handoff](https://github.com/spe-flatvat/SPE/blob/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Stage_B/Report.md) records the current integrated calculation and its limitations.
+- Prepare provisional publication materials with traceable annual results, comparison data and readable explanations of policy mechanisms, assumptions and known limitations. Publication remains subject to an Owner decision under the existing [Workflow](Workflow.md).
 
-### Phase 3: Future Initiatives
-- Future work will be defined after completion of Phase 2.
+## Delivery and Verification
 
-## Completion Criteria
-- **Phase 1**: Establishment of the canonical review process and repository governance.
-- **Phase 2**: Completion of the v6 specification, validated against established governance standards.
+Preserve the link between policy text and model behavior. Record approximations, external assumptions, unimplemented effects and comparison limits. Use reproducibility, fiscal and numerical consistency, and controls against double counting to assess calculation results. Deliver the run entry point, inputs and output evidence with comparison data suitable for review.

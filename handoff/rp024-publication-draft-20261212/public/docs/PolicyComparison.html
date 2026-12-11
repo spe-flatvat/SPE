@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE｜施策セットの比較 | SPE</title>
+<style>*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:#f3f5f7;color:#18232d;font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;overflow-wrap:anywhere}header{background:#17364e;color:#fff;padding:18px max(18px,calc((100vw - 900px)/2));font-size:.95rem}header a{color:#fff}main{max-width:950px;margin:24px auto;padding:clamp(16px,4vw,44px);background:white;border:1px solid #d9e1e7;border-radius:12px}h1,h2,h3{line-height:1.5;color:#17364e}h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-top:0}h2{font-size:1.35rem;border-bottom:1px solid #d9e1e7;padding-bottom:8px;margin-top:2.2rem}h3{font-size:1.12rem;margin-top:1.7rem}a{color:#075a8b;text-underline-offset:3px}a:focus-visible{outline:3px solid #e59b18;outline-offset:2px}li{margin:.35em 0}table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55;margin:1.2rem 0}th,td{padding:10px;vertical-align:top;border:1px solid #d9e1e7;text-align:left}th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}@media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.81rem}th,td{padding:7px}header{padding:14px}footer{padding-top:16px}}@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}}@media(max-width:760px){.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{min-width:640px}}</style>
+</head>
+<body>
+<header>SUZUME PolicyCraft Engine（SPE）</header>
+<main>
+<h1 id="spe施策セットの比較">SPE｜施策セットの比較</h1>
+<p>異なる政策思想を同一の条件で検証する ― 成長・分配・財政・危機対応 ―</p>
+<p><strong>Version:</strong> 0.1<br />
+<strong>Last Updated:</strong> 2026-12-12</p>
+<h2 id="1-比較の目的">1. 比較の目的</h2>
+<p>SPE（SUZUME PolicyCraft Engine）は、異なる政策思想に基づく施策セットを共通の経済・人口・危機条件の下で比較し、その成立条件、強靱性及び限界を検証するための政策シミュレーション基盤である。</p>
+<p>政策の思想、制度としての設計、実施経路、モデルへの実装、計算結果は異なるものである。計算結果を見て特定の施策を勝たせるために、その施策又は比較対象の基本思想を変更することはしない。</p>
+<p>本資料では、清書した五施策の設計を比較し、SQ・F・N3については2026年12月11日の共通統合実計算と独立検算に基づく数値も示す。N及びC3は同実計算の対象外であり、R4は構想の比較にとどめる。</p>
+<h2 id="2-施策セットの性格">2. 施策セットの性格</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>施策</th>
+<th>基本思想</th>
+<th>政策上の優先事項</th>
+<th>主な検証課題</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../policies/StatusQuo.html">SQ（Status Quo）</a></td>
+<td>継続と安定</td>
+<td>既存制度・統治過程の維持、漸進的調整</td>
+<td>対応の先送り、合成の誤謬、長期の経済・財政・人口の持続性</td>
+</tr>
+<tr class="even">
+<td><a href="../policies/FreedomPolicies.html">F（Freedom）</a></td>
+<td>自由と責任、成長</td>
+<td>可処分所得、中間層、投資・供給力、損税解消</td>
+<td>広基化の移行負担、財政余力、需要と供給の均衡</td>
+</tr>
+<tr class="odd">
+<td><a href="../policies/New3linesPolicies.html">N3（New 3 Lines）</a></td>
+<td>生存のための規律</td>
+<td>財政の自律、基幹インフラ、制度簡素化</td>
+<td>負担増と需要抑制、生活保障、保険の持続性</td>
+</tr>
+<tr class="even">
+<td><a href="../policies/NobleShiftPolicies.html">N（NobleShift）</a></td>
+<td>自動調整と資本集中</td>
+<td>財政均衡、国債新規純発行ゼロ、資源配分の効率化</td>
+<td>格差、生活基盤、自動調整の副作用、説明責任</td>
+</tr>
+<tr class="odd">
+<td><a href="../policies/ConstantRate3linesPolicies.html">C3（Constant-rate 3LineTax）</a></td>
+<td>市場主導・自己責任、厳格な規律</td>
+<td>一定税率型三系統税制、N3と共通の年金・医療、投資・金融教育</td>
+<td>高率課税と家計負担、最低限の安全網、施策固有の追加調整</td>
+</tr>
+</tbody>
+</table></div>
+<p>SQは比較の基準経路であり、改革を全く行わないことを意味しない。F及びN3は異なる政策思想から構築した主要な改革案である。NとC3（旧称F3）は極端な方向への制度設計の帰結を検証するためのリファレンスケース／ストレステストケースであり、その価値観や制度を推奨するものではない。</p>
+<p>R4は、N3の運用が行き詰まった場合の条件付き再生構想である。N3からR4へ転換し、さらにC3へ移行する経路も比較上の論点となるが、各段階の出口条件、税率経路、年金・医療の移行年次、中間評価の扱いを整合させる必要がある。現時点では当該移行経路を確定せず、本資料の実計算及び制度比較の対象に加えない。</p>
+<h2 id="3-主要制度の比較">3. 主要制度の比較</h2>
+<p>下表は制度設計上の差分であり、実計算の実装値や現行法の説明ではない。具体的な定義・経過措置・例外は各施策本文を参照する。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>SQ</th>
+<th>F</th>
+<th>N3</th>
+<th>N</th>
+<th>C3（旧称F3）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>消費税</td>
+<td>標準10%、軽減8%を基準</td>
+<td>5%単一税率・広基化（2038年完成目標の標準経路）</td>
+<td>2030年10%、2040年20%目標</td>
+<td>2年ごと2ポイント、最大30%</td>
+<td>2030年12%、2045年30%目標</td>
+</tr>
+<tr class="even">
+<td>法人所得・金融所得</td>
+<td>既存制度を基準</td>
+<td>法人税23%を基本、防衛付加税・投資促進。金融所得税率は未指定</td>
+<td>各20%、条件付き法人優遇16%</td>
+<td>法人18%、金融15%、貢献度による優遇</td>
+<td>各20%、条件付き法人優遇約15%</td>
+</tr>
+<tr class="odd">
+<td>給与・事業所得</td>
+<td>累進構造を基準</td>
+<td>個別税率は未指定。手取り改善は主に社会保障経由</td>
+<td>30%、全所得控除廃止</td>
+<td>28%、全所得控除廃止</td>
+<td>40%、全所得控除廃止</td>
+</tr>
+<tr class="even">
+<td>相続・贈与</td>
+<td>既存制度を基準</td>
+<td>個別税率は未指定</td>
+<td>相続・贈与40%</td>
+<td>個別税率は未指定</td>
+<td>相続30%、贈与は未指定</td>
+</tr>
+<tr class="odd">
+<td>年金</td>
+<td>既存制度・財政検証</td>
+<td>在職老齢年金改善・強化、私的年金の税制優遇</td>
+<td>半官営強制加入・確定拠出型、原則75歳受給開始</td>
+<td>公的基礎年金月額上限3万円（条件付き引下げ）</td>
+<td>N3と共通、原則75歳受給開始</td>
+</tr>
+<tr class="even">
+<td>医療自己負担</td>
+<td>既存制度を基準</td>
+<td>一律3割への移行・高額療養費負担軽減</td>
+<td>半官営強制加入、段階的に5割</td>
+<td>全世代原則5割、高齢者終末期7割</td>
+<td>N3と共通、段階的に5割。固有の追加調整条項あり</td>
+</tr>
+<tr class="odd">
+<td>生活保障・再分配</td>
+<td>既存制度内の対応</td>
+<td>所得連動型保険料軽減、現物給付、還元給付</td>
+<td>年収500万円以下の保険料減免・現物給付</td>
+<td>自助努力、給付縮小</td>
+<td>最低限の安全網、分配悪化時に保険料軽減</td>
+</tr>
+<tr class="even">
+<td>調整</td>
+<td>既存の政治・行政過程</td>
+<td>2035年中間評価・サーキットブレーカー</td>
+<td>2035年所得・保険運用・公平性評価</td>
+<td>指標による自動調整・2035年加速等</td>
+<td>2035年所得・財政・成長・公平性評価</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nの消費税については、原構想に2028年12%の早期移行経路も存在する。2030年10%を起点とする経路と混同しない。Fの初期構想における暫定複数税率と標準実施経路も区別する。</p>
+<p>N3・C3が年金・医療の基本制度を共有しても、税制、成長戦略、再分配、調整条項まで同一になるわけではない。特にC3の財政状況に応じた追加負担調整及び終末期の制度構想は独自の比較論点である。</p>
+<h3 id="共通の制度設計原則">共通の制度設計原則</h3>
+<p>制度の導入による受益と、行政・事業者・国民に生じる制度運営上の負荷を比較する。可能な限り既存の制度基盤を活用し、制度を複雑化させる追加措置は必要性を検討する。</p>
+<p>その適用例として、給付付き税額控除（EITC等）の新規導入は原則として見送る。所得再分配の必要性や給付付き税額控除による再分配効果そのものを否定するものではなく、所得把握・給付判定・申告・精算等の行政負担、制度理解や手続に伴う国民負担に対する便益を考慮した制度設計上の判断である。生活保障及び所得再分配には、各施策の思想に応じて、社会保険料の所得連動型減免、現物給付その他の社会保障制度を用いる。具体的な所得閾値・軽減率は各施策で定める。</p>
+<p>SQについては、現行制度を比較基準として再現するという性質を維持する。</p>
+<h3 id="共通の監視基準と固有の調整条項">共通の監視基準と固有の調整条項</h3>
+<p>税収の対名目GDP比30%は各施策に共通する政策再検討の基準である。一般政府の所得課税・法人課税・消費課税・その他税の合計を用い、社会保険料収入は区別する。到達又は超過は税収の強制的な切捨てや税率の自動変更を意味しない。</p>
+<p>F・N3の外国人材政策におけるGDP比5%も、受入れ停止の強制上限ではなく政策再検討の基準とする。指標の定義・対象範囲を確定せずに代理値による判定を行わない。</p>
+<p>各施策の固有の税率目標、消費税率の上限、年金給付上限、経済指標に連動する調整条項を、これらの共通監視基準と混同しない。</p>
+<h2 id="4-共通計算条件">4. 共通計算条件</h2>
+<p>計算期間・基準値・評価指標は <a href="../policies/StatusQuo.html">SQ施策の共通経済条件</a> に、危機の設定は <a href="CommonRiskEvents.html">SPE 共通リスクイベント</a> にまとめる。</p>
+<p>以下の比較は2026年を基準（実質GDP580兆円、名目GDP600兆円）とする2055年までの条件付き計算である。最新の共通統合実計算は次の三つの経路でSQ・F・N3を比較している。</p>
+<ul>
+<li>条件C、基礎成長経路−0.5%（C NEGATIVE_M05）</li>
+<li>条件C、基礎成長経路＋1%（C BASE_1PCT）</li>
+<li>条件A、基礎成長経路−0.5%（A NEGATIVE_M05）</li>
+</ul>
+<p>基礎成長率は外生の前提であり、実現GDPの成長率ではない。経路の違いによる水準差と政策差を混同せず、同一経路内で比較する。</p>
+<p>共通モデルの候補設定には合成家計所得格子、家計・VAT・投資・供給の接続、年度参照比率に応じた条件付き財政調達枠（平時・復旧時を切り替えるREGIME）、復旧資金制約、金利上乗せなし、未処分余剰を用いる設定等が含まれる。FのVAT残余の投資連結率25%は未較正の仮定である。これらは政策本文の必須条件ではなく、試算結果を読む際の計算条件である。</p>
+<h2 id="5-最新共通統合実計算経済と財政">5. 最新共通統合実計算：経済と財政</h2>
+<h3 id="51-2055年の比較background">5.1 2055年の比較（BACKGROUND）</h3>
+<p>追加危機を与えない共通背景系列。実質GDP及び累計額は兆円、比率は同年名目GDP比。中央債務は条件付き勘定の残高である。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>経路</th>
+<th>施策</th>
+<th style="text-align: right;">実質GDP</th>
+<th style="text-align: right;">税収/GDP</th>
+<th style="text-align: right;">PB/GDP</th>
+<th style="text-align: right;">中央債務/GDP</th>
+<th style="text-align: right;">未充当必要額累計（名目）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C −0.5%</td>
+<td>SQ</td>
+<td style="text-align: right;">441.47</td>
+<td style="text-align: right;">24.72%</td>
+<td style="text-align: right;">−8.60%</td>
+<td style="text-align: right;">274.23%</td>
+<td style="text-align: right;">31.04</td>
+</tr>
+<tr class="even">
+<td>C −0.5%</td>
+<td>F</td>
+<td style="text-align: right;">449.55</td>
+<td style="text-align: right;">22.34%</td>
+<td style="text-align: right;">−11.17%</td>
+<td style="text-align: right;">292.66%</td>
+<td style="text-align: right;">293.48</td>
+</tr>
+<tr class="odd">
+<td>C −0.5%</td>
+<td>N3</td>
+<td style="text-align: right;">404.69</td>
+<td style="text-align: right;">42.53%</td>
+<td style="text-align: right;">＋9.67%</td>
+<td style="text-align: right;">165.39%</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td>C ＋1%</td>
+<td>SQ</td>
+<td style="text-align: right;">633.45</td>
+<td style="text-align: right;">21.49%</td>
+<td style="text-align: right;">−3.47%</td>
+<td style="text-align: right;">155.25%</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td>C ＋1%</td>
+<td>F</td>
+<td style="text-align: right;">648.78</td>
+<td style="text-align: right;">18.83%</td>
+<td style="text-align: right;">−6.35%</td>
+<td style="text-align: right;">201.98%</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td>C ＋1%</td>
+<td>N3</td>
+<td style="text-align: right;">590.87</td>
+<td style="text-align: right;">36.87%</td>
+<td style="text-align: right;">＋12.56%</td>
+<td style="text-align: right;">112.51%</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td>A −0.5%</td>
+<td>SQ</td>
+<td style="text-align: right;">378.16</td>
+<td style="text-align: right;">26.50%</td>
+<td style="text-align: right;">−11.67%</td>
+<td style="text-align: right;">314.39%</td>
+<td style="text-align: right;">198.71</td>
+</tr>
+<tr class="even">
+<td>A −0.5%</td>
+<td>F</td>
+<td style="text-align: right;">382.84</td>
+<td style="text-align: right;">24.26%</td>
+<td style="text-align: right;">−14.21%</td>
+<td style="text-align: right;">324.79%</td>
+<td style="text-align: right;">524.46</td>
+</tr>
+<tr class="odd">
+<td>A −0.5%</td>
+<td>N3</td>
+<td style="text-align: right;">350.39</td>
+<td style="text-align: right;">45.77%</td>
+<td style="text-align: right;">＋8.52%</td>
+<td style="text-align: right;">189.44%</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>PB（基礎的財政収支）と税収は一般政府ベース。中央債務・未充当必要額は条件付き財政勘定の計算値であり、実際の国債総発行額、市場での資金調達可能額、現実の資金不足又は債務不履行を示すものではない。未充当必要額は設定した発行枠に収まらなかった資金需要のモデル上の累計である。</p>
+<h3 id="52-読み取れること">5.2 読み取れること</h3>
+<ul>
+<li><strong>成長：</strong> 三経路すべてでF、SQ、N3の順に2055年実質GDPが大きい。FはSQ比＋1.2〜2.4%、N3はSQ比−6.7〜8.3%。ただし負の基礎成長経路ではFも実質GDPが縮小し、すべての経路で成長を実現したという意味ではない。</li>
+<li><strong>財政：</strong> PB/GDPは三経路ともN3、SQ、Fの順に高い。N3の黒字は37〜46%近い税収/GDPに依存している。共通の再検討基準30%を超えるため、家計負担、成長、社会保障、危機対応とともに検証すべきである。旧簡易計算の上限を適用し、機械的に税収を30%へ収めることはしない。</li>
+<li><strong>成立条件：</strong> C ＋1%ではどの施策も未充当必要額が0である一方、負の成長経路ではF・SQに大きな未充当が生じる。財政の結果は成長経路、調達枠、支出、金利に依存する。</li>
+<li><strong>国債と余剰：</strong> N3の黒字は国債依存からの完全脱却を実証するものではない。候補設定では余剰を未処分とし、別の余剰処分仮定を置くと債務残高が変化する。財政上の余剰の実体経済への再投資・支出効果は、この計算からは評価できない。</li>
+</ul>
+<h2 id="6-家計分配供給能力">6. 家計・分配・供給能力</h2>
+<h3 id="61-家計の現金増減">6.1 家計の現金増減</h3>
+<p>条件C −0.5%、BACKGROUND、2055年の合成家計格子を所得五分位で集計した例。現金増減は名目万円／世帯・年、比率は各施策の当該階層の名目所得に対する比率。第1五分位が低所得側である。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>五分位</th>
+<th style="text-align: right;">SQ</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">F・所得比</th>
+<th style="text-align: right;">N3</th>
+<th style="text-align: right;">N3・所得比</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第1</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">＋4.33</td>
+<td style="text-align: right;">＋1.80%</td>
+<td style="text-align: right;">−34.32</td>
+<td style="text-align: right;">−14.67%</td>
+</tr>
+<tr class="even">
+<td>第2</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">＋9.26</td>
+<td style="text-align: right;">＋1.80%</td>
+<td style="text-align: right;">−89.01</td>
+<td style="text-align: right;">−17.78%</td>
+</tr>
+<tr class="odd">
+<td>第3</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">＋14.70</td>
+<td style="text-align: right;">＋1.80%</td>
+<td style="text-align: right;">−174.00</td>
+<td style="text-align: right;">−21.90%</td>
+</tr>
+<tr class="even">
+<td>第4</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">＋22.39</td>
+<td style="text-align: right;">＋1.80%</td>
+<td style="text-align: right;">−292.77</td>
+<td style="text-align: right;">−24.19%</td>
+</tr>
+<tr class="odd">
+<td>第5</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">＋41.64</td>
+<td style="text-align: right;">＋1.80%</td>
+<td style="text-align: right;">−485.14</td>
+<td style="text-align: right;">−21.55%</td>
+</tr>
+</tbody>
+</table></div>
+<p>これはモデル内の政策関連現金変動であり、全世帯の実測値、可処分所得の全額、実質所得の増減又は賃金中央値ではない。</p>
+<p>Fの各階層への配分はこの出力では所得比例であり、本文が意図する低中所得層への重点還元を定量的に確認できていない。N3では全五分位の現金が減少するが、保険料減免等の緩衝策の効果を全て評価したことにはならない。N3に残る未配分現金変動（同条件で約−43.7兆円）は世帯別の帰着が未確認であり、上表へ加えない。</p>
+<h3 id="62-供給能力と投資">6.2 供給能力と投資</h3>
+<p>条件C −0.5%のBACKGROUNDで、Fは21年、条件A −0.5%で22年にわたり望ましい需要が潜在GDPを超え、累積の未充足需要はそれぞれ42.55兆円、202.07兆円（実質）となる。条件C ＋1%では同じ設定で供給拘束は生じない。</p>
+<p>N3は需要に対する供給余力を残すが、そのことだけで生活水準や供給力の向上を示すわけではない。Fの需要刺激だけでは実質成長に十分でない経路が存在する一方、本文にある人材投資・供給側改革等は全部がモデルに接続されていない。未連結の効果を無条件に上乗せすることも、効果がないとみなすことも避ける。</p>
+<p>FのVAT投資連結率を0%から50%に変化させた単因子感度では、条件C −0.5%の2055年実質GDPは448.26〜450.84兆円となる。25%の候補値は449.55兆円である。この差は未較正の仮定に依存し、損税解消の実証済み効果ではない。投資の比較では総投資と政策による投資増分を区別する。</p>
+<h2 id="7-危機対応と資金調達">7. 危機対応と資金調達</h2>
+<p>危機の経済損失は、同一政策・同一経路のBACKGROUND実質GDPから危機系列の実質GDPを引いた2026〜2055年の累計で比較する。政策間のGDP水準差とは異なる。</p>
+<p>条件C −0.5%の複合危機については、次の結果となった。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>指標</th>
+<th style="text-align: right;">SQ</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">N3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>累積実質GDP損失（兆円）</td>
+<td style="text-align: right;">404.63</td>
+<td style="text-align: right;">519.70</td>
+<td style="text-align: right;">278.06</td>
+</tr>
+<tr class="even">
+<td>同一政策の背景累積実質GDPに対する損失</td>
+<td style="text-align: right;">2.65%</td>
+<td style="text-align: right;">3.36%</td>
+<td style="text-align: right;">1.94%</td>
+</tr>
+<tr class="odd">
+<td>復旧残高が初めてゼロになる年</td>
+<td style="text-align: right;">2049年</td>
+<td style="text-align: right;">2049年</td>
+<td style="text-align: right;">2049年</td>
+</tr>
+<tr class="even">
+<td>2055年未復旧残高（実質兆円）</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>候補設定の収束した系列では、台湾有事で2032年、南海トラフで2048年、複合危機で2049年に復旧残高がゼロとなる。これらは物理的修復のモデル上の時点であり、GDPや生活が危機前の経路に全面的に戻ることを意味しない。復旧年が共通であるため、この結果だけで政策ごとの復旧力に優劣をつけられない。</p>
+<p>同じ複合危機でも条件C ＋1%では相対損失はSQ 1.92%、F 2.09%、N3 1.93%であり、SQとN3の差は小さい。条件A −0.5%のFの南海・複合危機は固定計算で未収束のため主比較から除く。独立検算時に反復回数を増やした限定診断では収束したが、固定結果は置き換えていない。他方、条件A −0.5%のN3台湾有事では累積損失が負となる例があり、要因未特定のため政策効果の結論には使わない。</p>
+<h3 id="復興資金の感度">復興資金の感度</h3>
+<p>条件C −0.5%の複合危機で、調達枠を固定29.584兆円の設定にすると、SQ・Fの2055年未復旧残高はそれぞれ約120.28兆円・120.33兆円（実質）、資金拘束は27年となる。N3は資金拘束2年、2055年残高0である。候補設定の調達枠では3施策とも未復旧残高0であり、枠の設計で結果が大きく変わる。</p>
+<p>金利上乗せについてもF・SQの復旧資金及び債務が敏感に反応する。これは一要因ずつ変えた感度計算であり、全経路又は複数因子を組み合わせた結果を示すものではない。</p>
+<p>Fの先行減税・移行支援案における旧概算の累積追加国債約120兆円・単年度最大約1.7倍は、<a href="../policies/FreedomPolicies.html">F施策本文</a> に記載した移行費用の参考値である。上記の未復旧残高約120兆円とは別の量であり、調達枠の1.7倍感度とも定義が異なる。旧概算を現行モデルの強制的な上限や確定予算として扱わない。</p>
+<h2 id="8-比較結果の範囲と今後の評価">8. 比較結果の範囲と今後の評価</h2>
+<p>最新統合実計算には独立検算が行われ、36系列中34系列の収束、需給恒等式、財政ストック・フロー、一般政府の勘定合計、復旧作業量等が確認された。ただし計算整合性の確認は政策効果の実証と同じではない。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>評価領域</th>
+<th>現時点で読み取れること</th>
+<th>未評価・留保</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>成長</td>
+<td>GDPの水準・政策差・需要と供給の関係</td>
+<td>人口、労働力、人材投資、供給側制度改革の十分な連結</td>
+</tr>
+<tr class="even">
+<td>生活・分配</td>
+<td>合成家計格子の現金増減</td>
+<td>国民全体の実測所得・賃金中央値、ジニ係数、階層別の還元効果</td>
+</tr>
+<tr class="odd">
+<td>財政</td>
+<td>条件付き財政収支・債務・調達枠・未充当</td>
+<td>実際の市場調達力、税収の較正、年度別政策制約・年金等の詳細</td>
+</tr>
+<tr class="even">
+<td>危機</td>
+<td>条件付きGDP損失・物理的復旧・資金感度</td>
+<td>人的被害、資産被害の詳細、地域の生活・産業回復、公共復興の出力段階での単一計上確認</td>
+</tr>
+<tr class="odd">
+<td>制度運営</td>
+<td>施策本文の設計思想、想定される負担</td>
+<td>行政・事業者・国民の手続費用、実際の採用可能性</td>
+</tr>
+</tbody>
+</table></div>
+<p>評価不能な指標はN/Aとし、代理値で確定しない。N3の税率経路・中間評価条項、Fの個別制度から家計・投資への伝達、各施策の人口・社会保障の効果など、更なる照合・整備が必要な事項を政策変更の理由にしない。旧成果と新しい共通計算では成長・財政の政策間の順序に共通する傾向がある一方、条件や勘定の定義が異なるため水準を直接比較しない。</p>
+<p>計算結果の出典：SPEの2026年12月11日共通統合実計算及び同成果の独立検算・政策比較報告（経済成長、家計、投資・供給、財政、危機、復興資金、感度の各集計）。上表は同報告の候補設定に基づく代表値であり、新たな予測又はその後の政策変更を反映した再計算ではない。</p>
+<h2 id="9-結び">9. 結び</h2>
+<p>成長と財政、家計と財政、需要と供給、復興と資金制約にはそれぞれトレードオフがある。何を維持し、どの負担を許容するかは、一つの計算結果や総合順位では決まらない。</p>
+<p>政策思想上の考察は <a href="essays/BetweenGrowthAndDiscipline.html">成長と規律の間で（通常版）</a> 及び <a href="essays/BetweenGrowthAndDiscipline_Compact.html">コンパクト版</a> を参照する。SPEは、異なる選択肢を同じ条件で確かめ、優れていると考えている設計にも、その成立条件と失敗条件を問うための基盤である。</p>
+</main>
+<footer>SUZUME PolicyCraft Engine</footer>
+</body>
+</html>

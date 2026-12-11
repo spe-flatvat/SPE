@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成長と規律の間で ― コンパクト版 | SPE</title>
+<style>*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:#f3f5f7;color:#18232d;font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;overflow-wrap:anywhere}header{background:#17364e;color:#fff;padding:18px max(18px,calc((100vw - 900px)/2));font-size:.95rem}header a{color:#fff}main{max-width:950px;margin:24px auto;padding:clamp(16px,4vw,44px);background:white;border:1px solid #d9e1e7;border-radius:12px}h1,h2,h3{line-height:1.5;color:#17364e}h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-top:0}h2{font-size:1.35rem;border-bottom:1px solid #d9e1e7;padding-bottom:8px;margin-top:2.2rem}h3{font-size:1.12rem;margin-top:1.7rem}a{color:#075a8b;text-underline-offset:3px}a:focus-visible{outline:3px solid #e59b18;outline-offset:2px}li{margin:.35em 0}table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55;margin:1.2rem 0}th,td{padding:10px;vertical-align:top;border:1px solid #d9e1e7;text-align:left}th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}@media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.81rem}th,td{padding:7px}header{padding:14px}footer{padding-top:16px}}@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}}@media(max-width:760px){.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{min-width:640px}}</style>
+</head>
+<body>
+<header>SUZUME PolicyCraft Engine（SPE）</header>
+<main>
+<h1 id="成長と規律の間で--コンパクト版">成長と規律の間で ― コンパクト版</h1>
+<p>日本の長期国家設計における政策思想の比較考察</p>
+<p><strong>Version:</strong> 0.1<br />
+<strong>Last Updated:</strong> 2026-12-12</p>
+<h2 id="要旨">要旨</h2>
+<p>人口減少・高齢化・財政制約の下で、日本の国家の持続を「成長」と「規律」のどちらを軸に設計するのか。SPE（SUZUME PolicyCraft Engine）は、異なる政策思想を共通条件で比較し、その成立条件と限界を確かめるための政策シミュレーション基盤である。</p>
+<p>誰に受益が届くのか、税をどのように捉えるのか、社会全体でどのような制度運営負荷を引き受けるのかを、数値と価値判断に分けて考える。本稿は政策の優劣を一つの数字で断定しない。</p>
+<h2 id="1-指標と生活実感">1. 指標と生活実感</h2>
+<p>企業収益や平均所得の改善が、幅広い生活者の購買力の改善と一致するとは限らない。物価と所得の関係、資産と労働所得、所得分布によって同じ経済変化の受け止めは異なる。</p>
+<p>SPEではGDPや財政収支に加えて、実質賃金・所得中央値、階層別の可処分所得、分配、社会保障、人口の持続性を評価する。平均値だけで好況・停滞を判断しない。</p>
+<h2 id="2-異なる政策セット">2. 異なる政策セット</h2>
+<table>
+<thead>
+<tr class="header">
+<th>施策</th>
+<th>主な思想と制度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../policies/StatusQuo.html">SQ（Status Quo）</a></td>
+<td>継続と安定。既存制度の漸進的調整を比較基準とする。個々の現状維持が長期の持続性を損なう合成の誤謬も検証する。</td>
+</tr>
+<tr class="even">
+<td><a href="../../policies/FreedomPolicies.html">F（Freedom）</a></td>
+<td>成長と中間層重視。消費税5%単一税率・広基化（2038年完成目標の標準経路）、損税解消、手取り、投資・供給力の強化。</td>
+</tr>
+<tr class="odd">
+<td><a href="../../policies/New3linesPolicies.html">N3（New 3 Lines）</a></td>
+<td>生存のための規律。消費税20%目標、半官営確定拠出年金・医療保険、原則75歳受給開始、医療自己負担5割。保険料減免等を緩衝策とする。</td>
+</tr>
+<tr class="even">
+<td><a href="../../policies/NobleShiftPolicies.html">N（NobleShift）</a></td>
+<td>自動調整・資本集中。消費税最大30%、公的基礎年金月3万円上限、2050年国債新規純発行ゼロ。</td>
+</tr>
+<tr class="odd">
+<td><a href="../../policies/ConstantRate3linesPolicies.html">C3（Constant-rate 3LineTax）</a></td>
+<td>旧称F3。N3の厳格版、市場と自己責任を重視。消費税30%目標、年金・医療の基本制度はN3と共通。</td>
+</tr>
+</tbody>
+</table>
+<p>NとC3は、制度が極端な方向へ進んだ場合を検証する比較対象であり、推奨する政策という位置づけではない。</p>
+<p>R4はN3が行き詰まった場合の条件付き再生構想である。N3→R4→C3の転換経路を含め、具体的な出口条件・移行年次には検討が必要であり、現段階の制度比較・計算対象には加えない。</p>
+<p>各施策の思想を安易に折衷しない。例えば、N3の消費税20%目標を計算結果の都合で12%に変更すれば、規律型の制度経路そのものが失われかねない。政策目的と実施経路を区別する。</p>
+<h2 id="3-消費税と担保に相当するという比喩">3. 消費税と「担保に相当する」という比喩</h2>
+<p>消費税は各取引段階で課税し、仕入税額を控除する「控除付き取引税」と捉えることができる。税率だけでなく課税ベース、非課税、控除の設計が経済資源の配分と負担に影響する。</p>
+<p>通貨の側から見れば、税をその通貨で納めるという仕組みは通貨への需要を支える一つの要因である。税を通貨と国家信用を支える「担保に相当する仕組み」として考えることは、税の取りすぎも少なすぎも問題となり得るという議論につながる。</p>
+<p>たとえば、先生が配る券を後で掃除当番の代わりに受け取ると約束する教室を考える。その券には受け取ってもらえる用途がある。配る量、回収する量、交換できる財やサービスの関係を考える必要がある。</p>
+<p>ただし、これは通貨への需要の一側面を説明する比喩であり、法的な担保権や国債の返済保証ではない。通貨価値は税だけでは決まらず、供給力、物価、金利、金融政策、対外関係、信認等にも依存する。</p>
+<p>低率・広ベースの改革は有力な設計方向となり得るが、逆進性や非課税分野の負担変化を考慮しなければならない。税収の対名目GDP比30%は、SPE共通の政策再検討基準であり、税収や税率を機械的に制限する上限ではない。</p>
+<h2 id="4-制度の負荷と中下層への還元">4. 制度の負荷と中下層への還元</h2>
+<p>中下層の生活を支えるには、所得連動型の社会保険料軽減、現物給付、人材投資等を組み合わせ、負担と受益の関係を明らかにする必要がある。</p>
+<p>SPEは、制度の複雑化、行政・事業者の運営負荷、国民の理解・手続負担を受益と比較し、可能な限り既存制度を活用することを共通の設計原則とする。</p>
+<p>この適用例として、<strong>給付付き税額控除（EITC等）の新規導入は原則として見送る。</strong> 再分配の必要性やその効果を否定するのではなく、所得把握、給付判定、申告、精算等に伴う負荷と便益の均衡を考えた設計上の判断である。</p>
+<p>FやN3では社会保険料の所得連動型減免・現物給付等を、それぞれの思想に沿って設計する。対象所得や軽減率を全施策に共通化しない。SQは現行制度を比較基準として再現するという性質を維持する。必要性と受益が負荷に見合う場合の新規制度の検討まで否定するものではない。</p>
+<h2 id="5-政策を実施するための探索">5. 政策を実施するための探索</h2>
+<p>税率の引下げと課税ベースの拡大を同時に行う長期包括的改革には、既存の議論の枠組み、利害調整、施行時の負担、短期の政治的動機等の障壁があり得る。</p>
+<p>Fの設計過程でAIとの壁打ちから、先行減税、後続の課税ベース拡大、経過措置、移行支援、制度の停止・修正条項など、政策目的を維持しながら実施経路を変える検討案も生まれた。</p>
+<p>これらは政治勢力との協議や実証を経たものではなく、SPEの目的を政治的採用戦略の立案に広げるものでもない。</p>
+<p>それでも、政策立案を担う勢力、とりわけAI活用を掲げる勢力に問いたい。<strong>AIによって広がった政策探索の可能性をどこまで活用できるのか。政策目的を損なわずに実施経路を変える探索を、どこまで行っているのか。</strong></p>
+<h2 id="6-同じ条件で比較する">6. 同じ条件で比較する</h2>
+<p><a href="../../policies/StatusQuo.html">共通経済条件</a> と <a href="../CommonRiskEvents.html">共通リスクイベント</a> に基づき、2026〜2055年を基本期間として各政策を比較する。</p>
+<p>2026年12月11日の共通統合実計算・独立検算では、対象3経路で実質GDPはF＞SQ＞N3、基礎的財政収支はN3＞SQ＞Fとなった。Fは需要増が供給力を上回る経路があり、N3の財政改善には大きな家計負担が伴う。危機からの復旧は資金枠や金利の仮定に敏感である。</p>
+<p>これらは現在のモデルの接続範囲と仮定に基づく結果であり、全施策の評価ではない。人口、賃金中央値、ジニ係数、Fの低中所得層への重点還元、供給側改革等は十分な評価に至っていない。N・C3、R4の同条件での実計算結果は示していない。</p>
+<p>数値と留保については <a href="../PolicyComparison.html">施策セットの比較</a> を参照する。外部モデル（例：jpfs）は小さな税率・政府支出ショックへのマクロ反応を相互チェックする候補であり、長期の大幅な制度改革の妥当性をそのまま保証するものではない。相互チェックの結果は今回の比較に含めない。災害の発生・被害規模や、人生の最終段階における本人意思のような価値を、数値だけで決めることはできない。</p>
+<h2 id="7-著者の暫定解--均衡政策主義">7. 著者の暫定解 ― 均衡政策主義</h2>
+<p>著者は、成長を主軸に中下層を含む幅広い層の生活基盤を持続させる方向（F）を第一に考える。ただし財政規律を否定しない。財政均衡を絶対化することも、財政赤字を無条件に容認することもせず、税負担、政府支出、財政収支、通貨の信認の間に条件に応じた均衡を求める。これを便宜的に「均衡政策主義」と呼ぶ。</p>
+<p>成長型にも移行期の財政負担、供給制約や逆進性への対応という代償がある。所得や実質賃金が持続的に改善しない、分配が悪化する、物価や金利が不安定化するなら、考えを改めなければならない。</p>
+<p><strong>自分の答えはある。しかし、自分の答えだけを勝たせる比較にはしない。</strong></p>
+<p>異なる政策思想を、それぞれの合理性に沿って設計し、同じ条件で成立条件と破綻条件を検証する。これがSPEの目的である。</p>
+<hr />
+<p>本資料は思考実験に基づく論考であり、計算結果は将来予測や政策の採用を保証するものではない。</p>
+<p><a href="BetweenGrowthAndDiscipline.html">通常版を読む</a> ／ <a href="../PolicyComparison.html">施策セットの比較</a></p>
+</main>
+<footer>SUZUME PolicyCraft Engine</footer>
+</body>
+</html>

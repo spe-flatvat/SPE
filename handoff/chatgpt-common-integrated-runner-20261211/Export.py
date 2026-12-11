@@ -1,9 +1,22 @@
 """Export keyed results and validate scenario, physical, fiscal and attribution identities."""
+import csv
 import json
-from Integrated import POLICIES, SCOPES, YEARS, close, csv_rows, digest, packed, write_csv
+from Integrated import POLICIES, SCOPES, YEARS, close, csv_rows, packed
 
 KEY = ("scenario", "condition", "path", "risk_case", "policy", "year")
 PARTS = ("supply_side_core", "supply_absorbed", "demand_C", "demand_I", "demand_other")
+
+
+def write_csv(path, rows):
+    # Checkpoint JSON may be read from a different insertion order than a
+    # fresh worker result. Keep the CSV schema canonical in either case.
+    keys = set().union(*(r.keys() for r in rows))
+    front = [k for k in (*KEY, "scope", "cell") if k in keys]
+    fields = front + sorted(keys.difference(front))
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def cells_for(trace, grid, policy):

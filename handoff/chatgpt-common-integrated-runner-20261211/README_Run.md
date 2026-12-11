@@ -7,7 +7,7 @@ set -o pipefail
 python -B Run.py --repo /path/to/SPE --scratch /path/to/work \
   --output /path/to/fresh-results --stage B --parallel 2 2>&1 | tee /path/to/run.log
 python -B Collect.py --stage B --generated /path/to/fresh-results \
-  --log /path/to/run.log --package /path/to/new-handoff
+  --log /path/to/run.log --package /path/to/new-handoff --repo /path/to/SPE
 ```
 
 段階Aは `--stage A` で実行します。再実行では同じscratchと新しいoutputを指定すると、実バイト照合に通ったジョブ単位のチェックポイントを使用します。段階Bには候補36系列と代表経路の感度が含まれます。

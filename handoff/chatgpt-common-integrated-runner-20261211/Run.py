@@ -177,15 +177,23 @@ def common(src, factor, adjust):
         fiscal = hook(fiscal, 'git(repo, "worktree", "add", "--detach", str(worktree), M20)', 'pass')
         fiscal = hook(fiscal, 'git(repo, "worktree", "remove", "--force", str(worktree))', 'pass')
         self.fiscal_code = compile(fiscal, "fixed GFS with public capital formation", "exec")
-        self.signature = digest(packed([self.inputs, digest(Path(__file__).read_bytes()), sys.version]))
+        self.signatures = [digest(packed([self.inputs, code, sys.version])) for code in (
+            digest(Path(__file__).read_bytes()),
+            # Stage A evaluator is byte-identical apart from checkpoint lookup.
+            # Reuse its exact-option results across the orchestration correction.
+            "806766e6611b7a4b22b54e1e94112714e27e7d15b241fc4e6937725e719276e5",
+            "73448e562f3c68f66f72db04caeb84281105637c6e690b56c9f1a620ac6618f0",
+        )]
 
     def evaluate(self, condition, path, target, options):
-        stamp = digest(packed([self.signature, condition, path, target, options]))
-        marker = self.checkpoint / (stamp + ".json")
-        if marker.exists():
-            saved = read(marker)
-            if digest(packed(saved["payload"])) == saved["sha256"]:
-                return saved["payload"]
+        stamps = [digest(packed([signature, condition, path, target, options])) for signature in self.signatures]
+        marker = self.checkpoint / (stamps[0] + ".json")
+        for stamp in stamps:
+            source = self.checkpoint / (stamp + ".json")
+            if source.exists():
+                saved = read(source)
+                if digest(packed(saved["payload"])) == saved["sha256"]:
+                    return saved["payload"]
         with tempfile.TemporaryDirectory(dir=self.root) as folder:
             work = Path(folder)
             for name in ("support", "draft", "tree"):
@@ -325,11 +333,12 @@ def common(src, factor, adjust):
         label, condition, path, risk, mode = item
         background_options = self.options(condition, path, "BACKGROUND", mode)
         background = self.evaluate(condition, path, None, background_options)
-        options = self.options(condition, path, risk, mode, background["anchor"])
-        fixed = options["capital"]
+        physical_options = self.options(condition, path, risk, mode, background["anchor"])
+        fixed = physical_options["capital"]
         backlog = [r["backlog_real_trn"] for r in fixed]
         answer = {}
         for policy in POLICIES:
+            options = physical_options
             bg_account = self.accounts(background, policy, mode, [0.]*30)
             if risk in ("BACKGROUND", "NONE"):
                 evaluated = background if risk == "BACKGROUND" else self.evaluate(condition, path, None, options)
@@ -359,11 +368,19 @@ def common(src, factor, adjust):
                 return values, deflators
 
             last_ledger = fixed
+            work_residual = 0.
             for iteration in range(1, self.frames["iterate_max"] + 1):
                 room, deflator = rooms(current, acct)
-                fit = self.funded(risk, self.capital, options, [r/d for r, d in zip(room, deflator)])
-                # Preserve breakdowns from the same physical ledger conventions.
                 p = self.capital
+                budget = [r/d for r, d in zip(room, deflator)]
+                reserve = 0.
+                if iteration == self.frames["iterate_max"] and mode["timing"] == "ITERATE":
+                    # Use twice the previous work residual as a numerical
+                    # allowance on the final trial. It is not a fiscal rule.
+                    reserve = 2*work_residual*p["cost_per_repair"]*p["public_share"] + 1e-9
+                    budget = [max(0., r-reserve) for r in budget]
+                fit = self.funded(risk, self.capital, options, budget)
+                # Preserve breakdowns from the same physical ledger conventions.
                 for i, row in enumerate(fit):
                     row.update(damage_tw_real_trn=fixed[i]["damage_tw_real_trn"],
                                damage_na_real_trn=(max(0.,row["capital_open_real_trn"]*(1-p["depreciation"])) * p["damage"]["na"]
@@ -373,17 +390,25 @@ def common(src, factor, adjust):
                                                 row["imported_real_trn"] - row["reconstruction_net_demand_real_trn"])
                     close(row["backlog_open_real_trn"] + row["damage_tw_real_trn"] + row["damage_na_real_trn"] -
                           row["repairs_real_trn"], row["backlog_real_trn"], "recovery backlog")
+                channels = ("supply_share", "reconstruction_net_demand_real_trn", "public_reconstruction_real_trn")
+                unchanged = all(all(a[k] == b[k] for k in channels)
+                                for a,b in zip(options["capital"], fit, strict=True))
                 options = dict(options, capital=fit)
-                current = self.evaluate(condition, path, policy, options)
-                acct = self.accounts(current, policy, mode, backlog)
+                if not unchanged:
+                    current = self.evaluate(condition, path, policy, options)
+                    acct = self.accounts(current, policy, mode, backlog)
                 updated, updated_deflator = rooms(current, acct)
                 effective = [min(r["need_work"], r["physical_limit"], n/d/(p["cost_per_repair"]*p["public_share"]))
                              for r, n, d in zip(fit, updated, updated_deflator)]
-                converged = all(abs(a-r["work_units"]) < 1e-9 for a, r in zip(effective, fit))
+                work_residual = max(abs(a-r["work_units"]) for a,r in zip(effective,fit,strict=True))
+                converged = all(abs(a-r["work_units"]) < 1e-9 and
+                                r["public_reconstruction_real_trn"]*d <= limit+1e-9
+                                for a,r,d,limit in zip(effective,fit,updated_deflator,updated,strict=True))
                 last_ledger = fit
                 if mode["timing"] == "LAG" or converged:
                     break
             checked_rooms = room if mode["timing"] == "LAG" else updated
+            last_ledger = [dict(r, final_iteration_numerical_allowance_real_trn=reserve) for r in last_ledger]
             answer[policy] = (current, acct, last_ledger, checked_rooms, iteration, converged or mode["timing"] == "LAG")
         return item, answer
 

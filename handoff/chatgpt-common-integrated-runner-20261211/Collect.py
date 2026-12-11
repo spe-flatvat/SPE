@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+import io
 import itertools
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ STATIC = ("Run.py", "Export.py", "Collect.py", "Settings.json", "README_Run.md",
 YEARS = tuple(str(i) for i in range(2026,2056))
 
 
-def collect(generated, package, log, stage):
+def collect(generated, package, log, stage, repo=None):
     config = json.loads((HERE/"Settings.json").read_bytes())
     expected = {}
     prefixes = ("Annual", "C5", "Fiscal", "Cash_Sources", "Summary")
@@ -53,9 +54,23 @@ def collect(generated, package, log, stage):
     package.parent.mkdir(parents=True,exist_ok=True)
     if package.exists():
         raise FileExistsError(package)
+    supplements = {}
+    if stage == "B":
+        if repo is None:
+            raise ValueError("Stage B requires the fixed Git source for N3 reference verification")
+        from Evidence import assess, report
+        fixed, evidence = assess(repo, generated)
+        buffer = io.StringIO(newline="")
+        writer = csv.DictWriter(buffer, list(fixed[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(fixed)
+        supplements = {"N3_Internal_Fixed_Reference.csv": buffer.getvalue().encode(),
+                       "Transmission_Validation.json": (json.dumps(evidence,indent=2)+"\n").encode()}
     records = []
     inputs = [(generated/name,"Results/"+name,"generated") for name in sorted(generated_files)]
     inputs += [(HERE/name,"Static/"+name,"static") for name in STATIC]
+    if stage == "B":
+        inputs.append((HERE/"Evidence.py","Static/Evidence.py","static"))
     inputs += [(log,"Logs/Execution.log","log")]
     with tempfile.TemporaryDirectory(dir=package.parent) as temp:
         root = Path(temp)/"package"
@@ -68,6 +83,14 @@ def collect(generated, package, log, stage):
             dest.parent.mkdir(exist_ok=True)
             dest.write_bytes(data)
             records.append(dict(path=path, category=category, bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
+        for name, data in supplements.items():
+            path = "Results/" + name
+            (root/path).write_bytes(data)
+            records.append(dict(path=path,category="generated",bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
+        if stage == "B":
+            data = report(generated, evidence).encode()
+            (root/"Report.md").write_bytes(data)
+            records.append(dict(path="Report.md",category="generated",bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
         (root/"Manifest.json").write_text(json.dumps(dict(stage=stage, files=records),indent=2)+"\n")
         (root/"SHA256SUMS.txt").write_text("".join(f"{r['sha256']}  {r['path']}\n" for r in records))
         root.rename(package)
@@ -100,4 +123,4 @@ if __name__ == "__main__":
     if a.commit:
         verify(a.repo, a.commit, a.prefix, a.package)
     else:
-        collect(a.generated, a.package, a.log, a.stage)
+        collect(a.generated, a.package, a.log, a.stage, a.repo)

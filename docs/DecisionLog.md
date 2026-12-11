@@ -1,10 +1,10 @@
 # Decision Log
 
-**Version:** v0.4
+**Version:** v0.5
 
-**Last Updated:** 2026-07-20
+**Last Updated:** 2026-12-11
 
-**Updated By:** RP-017
+**Updated By:** Project Owner
 
 ## Purpose
 
@@ -54,6 +54,9 @@ Documentation mistakes and factual corrections are **not** recorded here; they b
 - **Retention:** Annotated tags `m20-baseline-20261130-source` at `cd441e1c24d79ebd0ea9eb718081bf201deeed68` and `m20-baseline-20261130-claude-deps` at `b1ef97216018c737e7675a9dced5b474ea457504`.
 - **Boundary:** Existing M19–25 HOLD work and RP-023 HOLD remain in force. RP-024 remains PENDING. Policy adoption, national estimate validity, publication approval, acceptance and closure of existing HOLD work are outside the decision. The N3 medical draft is retained as a fixed replay dependency.
 - **Evidence:** [Owner execution request](https://github.com/spe-flatvat/SPE/blob/bfa823ab4666b92bdf17a92f850798c9a4050c2d/handoff/chatgpt-m20-formal-baseline-adoption-request-20261202/SPE_Work_M20_Formal_Baseline_Adoption_Request_20261202.md), [Owner approval receipt](https://github.com/spe-flatvat/SPE/blob/38dbc0de202f02e6bfab3a55901aba23b913d902/handoff/chatgpt-m20-formal-baseline-adoption-request-20261202/SPE_M20_Owner_Approval_Receipt_20261202.md).
+
+- **Completion outcome (2026-12-02 JST):** Completed by Owner decision. All four M20 conditions satisfied: formal placement (14/14 including DecisionLog), source identity (12/12), fixed dependency retention (2 tags, 41 commits, 339/339 originals), formal-version Colab reproduction (11 stages, 121/121 outputs, exit 0). Claude independent verification: PASS_WITH_LIMITATIONS, zero mismatches; 134/134 generated files verified. Colab execution evidence is record-based; direct observation, clean-clone/setup evidence, Git/openpyxl versions, tag protection and full generation-time custody remain unverified. X2 partially supplemented; X1, D1–D6, V1–V2 and existing boundaries remain unchanged.
+- **Completion evidence:** [Owner completion receipt](https://github.com/spe-flatvat/SPE/blob/3d53c415509dbc7f83cd3d907c50c15266c3f47f/handoff/chatgpt-m20-completion-20261202/SPE_M20_Owner_Completion_Receipt_20261202.md), [Colab results](https://github.com/spe-flatvat/SPE/tree/fa0597bae0ff61c2a6cef9c1e24c48af0f9b08ed/handoff/colab-m20-reproduction-20261202), [Claude independent verification](https://github.com/spe-flatvat/SPE/blob/114596c9c4179e4c86e746cd438e17023f03a501/handoff/claude-m20-formal-reproduction-verification-20261202/Report.md).
 
 ### DL-012: RP-022 Retained Fiscal Model Application to M18
 

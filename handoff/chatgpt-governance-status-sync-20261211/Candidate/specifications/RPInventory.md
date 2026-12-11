@@ -1,0 +1,38 @@
+# RPInventory
+
+Version: v0.7
+
+Status: Fixed
+
+Last Updated: 2026-12-11
+
+Updated By: Governance status sync
+
+## Purpose
+
+This document provides the authoritative inventory of all Request Proposals (RPs) issued within the SUZUME PolicyCraft Engine (SPE) project.
+
+Its purpose is to record the existence, verification status, and traceability of each RP without reconstructing missing historical information.
+
+This document is an inventory, not a historical narrative.
+
+## RP Inventory Table
+
+| RP番号 / 識別子 | Status | Verification State | Evidence / Notes |
+|---|---|---|---|
+| **RP-001 〜 010** | Archived | **Pending Evidence** | Historical Records Missing (Pre-governance era) |
+| **RP-011 〜 015** | Closed | **Verified** | Evidence: DecisionLog, repository artifacts, and associated governance documents verified. |
+| **RP-016** | Closed | **Verified** | Structure Design & Mapping (Official artifact confirmed) |
+| **RP-017** | Closed | **Verified** | Content Migration (Tagged rp-017-final) |
+| **RP-018** | Completed | **Verified (Census Completed)** | Repository Census & Audit Baseline Established |
+| **RP-019** | Historical Record | **Git Evidence Confirmed** | F-Scenario specification authoring commits; closure status not established by this inventory update |
+| **RP-020** | Historical Record | **Git Evidence Confirmed** | Risk event and inflation specification commits; closure status not established by this inventory update |
+| **RP-021** | Historical Record | **Git Evidence Confirmed** | F-Scenario immigration ramp-up restoration commit; closure status not established by this inventory update |
+| **RP-022** | Closed | **Audit Complete with Documented Limitations** | Japan Government Bond Issuance and SPE Fiscal Model Consistency Audit; Section 51 closure recorded in commit `af4e42af1a66b22891301e70758e422b93cb2bb6`; residual verification handed over; M18 remains suspended pending separate compatibility review and authorization. |
+| **RP-023** | HOLD | **Review issuance confirmed; verification remains limited to the recorded scopes** | v0.3 distribution baseline `f4939211f1ab5b5848d3aa5293078bb651e2028b`; NR-01–03 review snapshot `2d747d2b4162d11b915575ffc791607a37ef95df`; E-01–04 review target `6b8406a966a464de5b29199b4c12e0535e6ac827` and approved manifest `50ed7ee771b53365ca9db1e723207a77879913c6`. Four responses and cross-review are preserved at `036c9435532c1f05fffc9de7acd0ed852b3e1d98` and `4389951293b5ff91bbfec58a613b30458e1fb544`. Delivery and receipt evidence varies by reviewer and snapshot. Formal acceptance, finding closure and release remain unconfirmed. HOLD reference `6679fd34583275600b0720373938181449c7e8cf`. |
+
+## Notes
+
+Evidence confirmed through DecisionLog and repository artifacts.
+
+This document is maintained under the SPE Documentation Standard.

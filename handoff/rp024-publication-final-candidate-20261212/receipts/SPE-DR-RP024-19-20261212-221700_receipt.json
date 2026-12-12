@@ -1,0 +1,57 @@
+{
+  "schema": "spe-decision-receipt-v1",
+  "schema_basis": "先行C3改称及び項目01～18レシート、SPE-DR-TEST-001のJSON構造・ハッシュ仕様を踏襲。新規規範の採用ではない。",
+  "test_only": false,
+  "request": {
+    "decision_id": "SPE-DR-RP024-19-20261212-221700",
+    "title": "SPE RP-024｜裁定項目19 バナー画像の出所・利用条件の表記",
+    "item_number": "19",
+    "request_text": "# RP-024｜裁定項目19\n## バナー画像の出所・利用条件の表記\n\n**推奨：現行バナーを維持し、制作経緯を簡潔に明示する。**\n\n### 1. 裁定案\n\n- 現行のバナー画像を暫定公開版でも使用する。\n- R4の描画はそのまま維持する。実装済みであることを意味しない。\n- AI生成画像である場合は、その旨を簡潔に記載する。\n- 画像の公開利用に必要な条件をOwnerが確認する。\n- 画像に適用される利用条件を、政策文書やプログラムの利用条件と混同しない。\n- 新たな画像管理文書は設けない。\n\n### 2. READMEへの記載案\n\nOwner自身がAIを利用して制作した画像である場合、現在の画像下の注記を次のように修正します。\n\n> バナーは、SPEの構想を表現するためにAIを用いて制作したイメージイラストです。各施策の優先順位、公開範囲及び実装・計算の進捗を示すものではありません。\n\n### 3. Owner確認事項\n\n一点だけ、現行バナーはOwner自身がAIを利用して制作した画像であり、SPEでの公開利用に支障がないという認識でよろしいでしょうか。\n\nその認識であれば、上記裁定案で十分と考えます。\n\n---\n\n**Owner裁定待ち：項目19／20**",
+    "request_text_basis": "直前のChatGPT提示裁定案の表示本文を転記（プラットフォーム上の生メッセージバイトではない）。",
+    "reference_commit": "ef59a9cdddb1300bd7e7e145f0ad736ff7fb289f",
+    "reference_paths": [
+      "handoff/rp024-publication-revision-20261212/README.md",
+      "handoff/rp024-publication-revision-20261212/public/assets/SUZUME_Banner_Spring_C3.webp"
+    ],
+    "related_decision_ids": [
+      "SPE-DR-RP024-18-20261212-221202"
+    ]
+  },
+  "decision": {
+    "decision_id": "SPE-DR-RP024-19-20261212-221700",
+    "item_number": "19",
+    "selection": "承認（OWNER-APPROVED / 裁定案どおり）",
+    "source": "Ownerによる本チャットの明示裁定",
+    "owner_reply": "裁定案にて承認します。\nわたしの指示にて、ChatGPTさんに作っていただいた画像です。",
+    "approval_timestamp": null,
+    "approval_timestamp_status": "Owner投稿の正確な送信時刻は取得できない。受領後最初に取得したJST時刻を裁定記録時刻として記録する。",
+    "decision_timestamp_jst": "2026-12-12 22:17:00 JST",
+    "effective_at_jst": "2026-12-12 22:17:00 JST",
+    "effective_at_iso8601": "2026-12-12T22:17:00+09:00",
+    "recorded_at_utc": "2026-12-12T13:17:00+00:00",
+    "approved_content": [
+      "現行バナーを暫定公開版でも使用する方針を承認。",
+      "R4の描画を維持し、実装済みを意味しないことを明示する。",
+      "Ownerの指示によりChatGPTで制作したAI生成画像であるとのOwner説明を記録する。",
+      "READMEの画像下に「バナーは、SPEの構想を表現するためにAIを用いて制作したイメージイラストです。各施策の優先順位、公開範囲及び実装・計算の進捗を示すものではありません。」と記載する。",
+      "画像の公開利用に必要な条件をOwnerが確認し、政策文書・プログラムの利用条件と区別する。",
+      "新たな画像管理文書は設けない。"
+    ],
+    "scope": [
+      "RP-024暫定公開候補における現行バナーの継続使用・制作経緯及びREADMEと対応HTMLの注記。"
+    ],
+    "constraints": [
+      "制作経緯はOwner申告に基づく。第三者権利や利用条件の独立確認を実施したとはしない。今回の承認は実際の公開操作を含まない。",
+      "項目18の公開文書のAI製品名は原則一般化する方針を維持する。",
+      "R4の実装及び公開施策本文の追加を承認するものではない。",
+      "RP-024 PENDING、M19／RP-023 HOLD、M20正式固定基準、R4保留を維持する。"
+    ],
+    "authorization_boundary": "項目19に限定した公開候補のバナー取扱いの裁定。RP-024一式の正式採用、main反映、公開操作、HOLD解除及び再計算の承認を意味しない。"
+  },
+  "hash_spec": "SHA-256 of UTF-8 JSON serialized with sorted keys, no spaces, ensure_ascii=False; hash each named object separately",
+  "request_sha256": "77444d0b28c54020d85f29baa5513784b100fd92197301e3f867c163b5819969",
+  "decision_sha256": "1b8f54f90f0963243e85c36ca4f500f2c221bb0b3ce8af1ba0c010b647eafc69",
+  "record_created_at_utc": "2026-12-12T13:17:26+00:00",
+  "project_shared_storage_verified": false,
+  "receipt_stored_in_git": false
+}

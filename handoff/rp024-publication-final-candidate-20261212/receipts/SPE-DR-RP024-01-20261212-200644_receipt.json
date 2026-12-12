@@ -1,0 +1,47 @@
+{
+  "schema": "spe-decision-receipt-v1",
+  "schema_basis": "先行C3改称レシート及びSPE-DR-TEST-001のJSON構造・ハッシュ仕様を踏襲。新規規範の採用ではない。",
+  "test_only": false,
+  "request": {
+    "decision_id": "SPE-DR-RP024-01-20261212-200644",
+    "title": "SPE RP-024｜裁定項目01 税収対GDP比30%",
+    "item_number": "01",
+    "request_text": "## 裁定項目 01｜税収対GDP比30%\n\n### 裁定案\n\n- 税収対名目GDP比30%を、強制的な上限から政策再検討トリガーへ正式変更する。\n- 税収の定義は一般政府の所得課税、法人課税、消費課税及びその他税の合計とし、社会保険料収入は別掲する。\n- 全施策共通の監視基準とする。\n- 到達・超過による税率の自動変更や税収の強制的制限は行わない。\n- 過去の固定計算成果は遡及変更せず、計算実装への反映は後続作業とする。\n\n先にOwnerから提示された方針に沿った裁定案です。\n\nご裁定をお願いします。",
+    "request_text_basis": "直前のChatGPT提示裁定案の表示本文を転記（Markdown強調装飾を除去。プラットフォーム上の生メッセージバイトではない）。",
+    "reference_commit": "ef59a9cdddb1300bd7e7e145f0ad736ff7fb289f"
+  },
+  "decision": {
+    "decision_id": "SPE-DR-RP024-01-20261212-200644",
+    "item_number": "01",
+    "selection": "承認（OWNER-APPROVED / 裁定案どおり）",
+    "source": "Ownerによる本チャットの明示裁定",
+    "owner_reply": "裁定案にて承認します。",
+    "approval_timestamp": null,
+    "approval_timestamp_status": "Owner投稿の正確な送信時刻は取得できない。受領後最初に取得したJST時刻を裁定記録時刻として記録する。",
+    "decision_timestamp_jst": "2026-12-12 20:06:44 JST",
+    "effective_at_jst": "2026-12-12 20:06:44 JST",
+    "effective_at_iso8601": "2026-12-12T20:06:44+09:00",
+    "recorded_at_utc": "2026-12-12T11:06:44+00:00",
+    "approved_content": [
+      "税収対名目GDP比30%を強制的な上限から政策再検討トリガーへ正式変更する。",
+      "税収は一般政府の所得課税、法人課税、消費課税及びその他税の合計とし、社会保険料収入は別掲する。",
+      "全施策共通の監視基準とする。",
+      "到達・超過のみで税率の自動変更や税収の強制的制限を行わない。",
+      "過去の固定計算成果は遡及変更せず、計算実装への反映は後続作業とする。"
+    ],
+    "scope": [
+      "RP-024の清書対象文書における共通政策方針及びその関連記述。"
+    ],
+    "constraints": [
+      "過去の固定成果・実装を今回の裁定で遡及変更しない。",
+      "RP-024 PENDING、M19／RP-023 HOLD、M20正式固定基準、R4保留を維持する。"
+    ],
+    "authorization_boundary": "項目01に限定した政策裁定。RP-024一式の正式採用、main反映、公開操作、HOLD解除及び再計算の承認を意味しない。"
+  },
+  "hash_spec": "SHA-256 of UTF-8 JSON serialized with sorted keys, no spaces, ensure_ascii=False; hash each named object separately",
+  "request_sha256": "ee89eba814180d6727ffdf5dcaf35fbb18d426fbb7267f632dfa33122b4032b3",
+  "decision_sha256": "a4aafd42532ef7dd239ecb20a29ac9b3e309e5f8a307b83ee051eb09c7903d31",
+  "record_created_at_utc": "2026-12-12T11:07:29+00:00",
+  "project_shared_storage_verified": false,
+  "receipt_stored_in_git": false
+}

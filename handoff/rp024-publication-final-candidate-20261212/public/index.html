@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE（SUZUME PolicyCraft Engine） | SPE</title>
+<style>*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:#f3f5f7;color:#18232d;font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;overflow-wrap:anywhere}
+header{background:#17364e;color:#fff;padding:16px max(18px,calc((100vw - 900px)/2));font-size:.95rem}
+header a{color:#fff} nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+main{max-width:950px;margin:24px auto;padding:clamp(16px,4vw,44px);background:white;border:1px solid #d9e1e7;border-radius:12px}
+h1,h2,h3,h4{line-height:1.5;color:#17364e}h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-top:0}
+h2{font-size:1.35rem;border-bottom:1px solid #d9e1e7;padding-bottom:8px;margin-top:2.2rem}h3{font-size:1.12rem;margin-top:1.7rem}
+a{color:#075a8b;text-underline-offset:3px}a:focus-visible,.table-scroll:focus-visible{outline:3px solid #e59b18;outline-offset:2px}
+li{margin:.35em 0}p{margin:1em 0}
+.table-scroll{max-width:100%;overflow-x:auto;margin:1.2rem 0;border:1px solid #d9e1e7;border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem;line-height:1.55;margin:0}
+table.wide{min-width:760px}th,td{padding:10px;vertical-align:top;border:1px solid #d9e1e7;text-align:left;overflow-wrap:normal;word-break:normal}
+th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}
+img{max-width:100%;height:auto;display:block;border-radius:8px}figure{margin:0}
+footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}
+@media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.92rem}th,td{padding:8px}header{padding:14px}footer{padding-top:16px}}
+@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}</style>
+</head>
+<body>
+<header><nav aria-label="共通ナビゲーション"><a href="index.html">SPE トップ</a><a href="docs/PolicyComparison.html">施策比較</a><a href="policies/StatusQuo.html">共通経済条件（SQ）</a></nav></header>
+<main>
+<h1 id="spesuzume-policycraft-engine">SPE（SUZUME PolicyCraft Engine）</h1>
+<p><img src="assets/SUZUME_Banner_Spring_C3.webp" alt="SUZUME PolicyCraft Engine ― 桜咲く朝、日本の未来を考える政策クラフトの書斎" /></p>
+<p><strong>政策を「提言」するだけではなく、政策を「設計・検証・破壊・改善」するためのオープンな政策クラフト環境</strong></p>
+<p>バナーは、SPEの構想を表現するためにAIを用いて制作したイメージイラストです。各施策の優先順位、公開範囲及び実装・計算の進捗を示すものではありません。</p>
+<h2 id="speとは">SPEとは</h2>
+<p>SPEは、国家システムの限界を探るための実験的な政策シミュレーション基盤です。</p>
+<p>正解を提示することではなく、異なる政策思想に基づく施策セットを共通条件で比較し、極端なシナリオを含むストレステストを通じて、持続可能な制度設計とは何かを探求することを目的としています。</p>
+<ul>
+<li>特定の経済学派やイデオロギーを所与の正解としません。</li>
+<li>制度変更が生活者・企業・国家に与える影響を、経済、人口、分配、財政、社会保障及び危機対応の観点から検証します。</li>
+<li>政策の目標だけでなく、発動条件、中間評価、調整条項、出口戦略も設計の対象とします。</li>
+<li>政策思想、制度設計、実施経路、計算モデルへの実装、実計算の結果を区別します。</li>
+</ul>
+<h2 id="オリジンストーリー">オリジンストーリー</h2>
+<p>最初は、「消費税5%にしたらどうなるんだろう」という、ごく素朴な思考実験でした。</p>
+<p>単純な税率変更を試すシミュレーションから始まりましたが、検討を重ねるうちに、税制そのものだけではなく、制度設計と経済全体の相互作用を比較できる共通基盤の必要性を感じるようになりました。</p>
+<p>その結果、一つの政策を検証するためのシミュレーションではなく、複数の政策を同一条件で比較・評価できるシミュレーション基盤として、SPEプロジェクトが生まれました。</p>
+<h3 id="speのモデルの由来について">SPEのモデルの由来について</h3>
+<p>SPEは、政策構想の壁打ち段階でAIから「TSUBAME準拠モデル」として提示された計算方式を、出発点の一つとしています。</p>
+<p>当初はこの計算方式を用いて政策シミュレーションを重ね、その後、複数の政策案を共通条件で比較できるよう、計算基盤の整備と独自の拡張を進めてきました。開発過程でモデル名称を「SUZUME」に変更し、現在は消費・投資・人口・財政などの相互作用を扱う動学モデルの整備を進めています。</p>
+<p>なお、当初の「TSUBAME」という呼称については、公的機関の特定モデルとの直接的な関係を確認できていません。内閣府の「経済財政モデル」等との関係も未確認であり、SPEがこれらの公式モデルを直接流用したことを意味するものではありません。</p>
+<p>SPEでは、採用した経済理論・統計資料・計算上の仮定と、独自に開発した部分を区別し、検証可能な形で公開していく方針です。</p>
+<h2 id="施策セット">施策セット</h2>
+<div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>施策</th>
+<th>基本思想</th>
+<th>比較上の位置付け</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="policies/StatusQuo.html">SQ（Status Quo）</a></td>
+<td>継続と安定</td>
+<td>既存制度を漸進的に調整する比較基準</td>
+</tr>
+<tr class="even">
+<td><a href="policies/FreedomPolicies.html">F（Freedom）</a></td>
+<td>自由と責任、包摂性と成長</td>
+<td>主要な改革案</td>
+</tr>
+<tr class="odd">
+<td><a href="policies/New3linesPolicies.html">N3（New 3 Lines）</a></td>
+<td>生存のための規律</td>
+<td>主要な改革案</td>
+</tr>
+<tr class="even">
+<td><a href="policies/NobleShiftPolicies.html">N（NobleShift）</a></td>
+<td>自動調整と資本集中</td>
+<td>リファレンス／ストレステスト</td>
+</tr>
+<tr class="odd">
+<td><a href="policies/ConstantRate3linesPolicies.html">C3（Constant-rate 3LineTax）</a></td>
+<td>市場主導・自己責任、厳格な規律</td>
+<td>リファレンス／ストレステスト（旧称F3）</td>
+</tr>
+</tbody>
+</table></div>
+<p>それぞれは異なる国家運営シナリオです。特定の施策を勝たせることを目的とせず、N及びC3についても、その思想や制度を推奨するためではなく、極端な制度設計の帰結を検証するために比較します。</p>
+<p>R4（Conditional Renewal）は、N3の運用が行き詰まった場合の条件付き再生構想です。N3からR4、さらにC3へ至る多段階の移行経路も検討対象ですが、移行条件及びスケジュールの整合等の課題が残るため、現段階では構想の紹介にとどめ、施策本文の公開対象及び実計算の比較対象には含めません。</p>
+<p>各施策は、その成立経緯及び検討目的により、制度設計の具体性や記述の詳細度が異なります。これらの差は、政策としての優劣、計算モデルの完成度又は政策効果を示すものではありません。SPEでは、各施策の基本思想を尊重し、共通条件による比較と検証を通じて、継続的に制度設計を改善していきます。</p>
+<h2 id="設計思想">設計思想</h2>
+<p>本プロジェクトの出発点には、次の問題意識があります。</p>
+<blockquote>
+<p><strong>包摂性と成長戦略のない国家運営は、最終的に国家の持続可能性を失わせるのではないか。</strong></p>
+</blockquote>
+<p>これは比較の結論をあらかじめ定めるものではありません。成長を優先する設計にも、規律を優先する設計にも、それぞれ合理性と代償があり、持続性は複数の指標及び危機条件の下で検証する必要があります。</p>
+<p>政策は成功を前提とするだけではなく、失敗した場合まで設計して初めて完成する、という立場を重視します。また、政策効果だけでなく、制度の導入・運営によって社会全体に生じる負荷も評価します。</p>
+<h2 id="政策比較とシミュレーション">政策比較とシミュレーション</h2>
+<ul>
+<li><a href="docs/CommonRiskEvents.html">共通リスクイベント</a>：平時だけでなく、大規模な経済・社会的危機への対応と復興を評価するための設定。</li>
+<li><a href="docs/PolicyComparison.html">施策セットの比較</a>：制度差、共通の制度設計原則及び比較によって検証する論点。</li>
+<li>共通の初期条件・評価指標は <a href="policies/StatusQuo.html">SQ施策</a> に収め、各施策本文では固有の政策・条件の差分を記載します。税収の対名目GDP比30%は、税収を強制的に制限する上限ではなく各施策共通の政策再検討基準とします。</li>
+</ul>
+<p>共通統合実行基盤ではSQ・F・N3の比較を進めています。N及びC3は政策設計上の比較対象ですが、同じ統合実計算の結果が揃ったものとしては扱いません。</p>
+<p>政策設計と比較論点を先行して公開し、シミュレーション結果は2027年1月1日に <a href="docs/PolicyComparison.html">施策セットの比較</a> へ収載する予定です。検証済み成果のみを用い、適用した政策・計算条件及び実装範囲を明示します。未収束、未実装、未評価、比較対象外（N/A）は区別し、改訂前の計算を改訂施策の結果として扱いません。</p>
+<p>シミュレーションの実行環境はGoogle Colabを予定しており、利用可能になり次第、このページから案内します。各施策本文は政策設計、施策比較文書は代表的な比較表・グラフ及び考察、実行環境は詳細結果を担います。</p>
+<h2 id="個別の制度提言">個別の制度提言</h2>
+<ul>
+<li><a href="proposals/EndOfLifePolicy.html">人生の最終段階における意思尊重制度の創設に向けた提言</a></li>
+<li><a href="proposals/Unabsorbed_consumption_tax.html">損税（控除不能消費税相当額）の解消</a></li>
+</ul>
+<h2 id="政策思想解説">政策思想・解説</h2>
+<h3 id="成長と規律">成長と規律</h3>
+<ul>
+<li><a href="docs/essays/BetweenGrowthAndDiscipline.html">成長と規律の間で ― 日本の長期国家設計における政策思想の比較考察</a>：生活実感、分配、成長、財政規律及び政策の実現可能性を考察する通常版。</li>
+<li><a href="docs/essays/BetweenGrowthAndDiscipline_Compact.html">成長と規律の間で ― コンパクト版</a>：主要な論点を簡潔にまとめた版。</li>
+</ul>
+<h3 id="税と通貨を考える">税と通貨を考える</h3>
+<ul>
+<li><a href="docs/essays/TaxCollateral.html">税担保主義の短い説明 ― 税が円への需要を支える一面</a></li>
+<li><a href="docs/essays/TaxCollateral_Otetsudai.html">税と円のはなし ― お手伝い券で考えてみよう</a></li>
+<li><a href="docs/essays/TaxCollateral_Otetsudai_Kokusai.html">税と円のはなし（続き）―「国の借金」って、なに？</a></li>
+</ul>
+<h2 id="開発と公開の方針">開発と公開の方針</h2>
+<p>AIとの対話による政策探索、モデルの実装、複数のAIによる独立した検算・検証を組み合わせて、政策本文とその評価を改善していきます。主要な仕様変更はOwnerの判断に基づき確定し、計算モデルの都合によって政策意図を無条件に変更することはしません。</p>
+<p>政策文書とともに、計算条件、実装仕様及び成果を検証可能な形で管理します。公開用の本文と開発・検証の記録は役割を区別します。</p>
+<p>今後は、Google Colabでの実行環境、レポート自動生成、パラメータ編集UI、シナリオ比較ダッシュボード、ランダムイベント等の整備を進め、政策を比較・検証できるサンドボックスとしての使いやすさを高めることを目指します。</p>
+<h2 id="免責事項">免責事項</h2>
+<p>本プロジェクトは一私人による個人的研究・思考実験であり、政党・政府・団体等の公式見解ではありません。数値やシミュレーション結果は計算モデルと設定条件に基づく試算であり、実際の政策効果を保証するものではありません。</p>
+<p>実在の個人・団体・組織を誹謗中傷することを目的とせず、制度設計の比較検討を目的としています。利用・引用・Forkを歓迎しますが、利用に当たっては、モデルの限界及びリポジトリに示す利用条件に留意してください。</p>
+<hr />
+<blockquote>
+<p><strong>SPEは、政策クラフトエンジンである前に、AI時代の知識管理実験でもあります。</strong></p>
+</blockquote>
+<p>そして、</p>
+<blockquote>
+<p><strong>さあ、国家というシステムをクラフトしよう。</strong></p>
+</blockquote>
+<h2 id="special-thanks">Special Thanks</h2>
+<p>SPEは、個人と複数のAIとの協業を通じて発展してきたプロジェクトです。</p>
+<p>政策構想の壁打ち、モデル開発、独立検算、文書作成及び査読に貢献した、以下のAIに感謝します。（アルファベット順）</p>
+<ul>
+<li>ChatGPT</li>
+<li>Claude</li>
+<li>Gemini</li>
+<li>Grok</li>
+</ul>
+<p>なお、SPEは各AI提供企業の公式プロジェクトではありません。個別の政策内容についてはSPE自身が責任を持ちます。</p>
+</main>
+<footer>SUZUME PolicyCraft Engine</footer>
+</body>
+</html>

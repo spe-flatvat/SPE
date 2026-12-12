@@ -1,0 +1,51 @@
+{
+  "schema": "spe-decision-receipt-v1",
+  "schema_basis": "SPE-DR-TEST-001のJSON構造・ハッシュ仕様を参照した実裁定レシート。新たな正式規範の採用を意味しない。",
+  "test_only": false,
+  "request": {
+    "decision_id": "SPE-DR-RP024-C3-20261212-072923",
+    "title": "SPE｜RP-024 施策名称変更指示",
+    "request_text": "F3施策ですが、現在時刻をもって、C3(Constant-rate 3Line)に名称変更をOwner裁定の元で行います。\n\nF3→C3の決定について、現在時刻（yyyymmdd HH:mm:ss (JST)）にて裁定レシート発行お願いします。\n\n# SPE｜RP-024 施策名称変更指示\n\nOwnerとして、RP-024における施策文書の清書に伴い、F3施策の名称変更を指示します。\n\n## 1. 名称変更\n\n|項目|旧名称|新名称|\n|---|---|---|\n|施策コード|F3|C3|\n|英語名称|Flat 3LineTax|Constant-rate 3LineTax|\n|日本語参考表記|—|一定税率型三系統税制|\n\n## 2. 変更理由\n\nF施策（Freedom）とF3施策（Flat 3LineTax）は、政策思想および制度設計が大きく異なるにもかかわらず、名称から同一系列の施策と誤認される可能性があります。\n\nこの混同を解消するとともに、各課税系統における一定税率という制度設計上の特徴を明示するため、Constant-rate 3LineTax（C3）へ改称します。\n\n## 3. 反映範囲\n\nRP-024の清書対象文書において、以下を反映してください。\n\n- 施策本文・表題・施策コード\n- 他施策からの参照表記\n- 政策比較表・政策思想解説\n- READMEおよび公開用HTMLの関連表記\n- 清書対象文書のファイル名・内部リンク等の関連箇所\n\n旧成果との参照関係を維持するため、必要な箇所に「C3（旧称F3）」と記載してください。\n\n## 4. 留意事項\n\n- 本変更は名称変更であり、政策思想・制度設計・計算条件の変更を伴いません。\n- 過去の固定Commit、計算成果、検証証跡、DecisionLog等の遡及的な書換えは不要です。\n- 計算モデル改善候補のC3（施策依存TFP）とは別の識別子として扱い、必要に応じて「C3施策」「改善項目C3」と区別してください。\n- 計算エンジン内の既存識別子については、参照互換性を維持し、必要な更新を後続の実装作業において行ってください。\n- 名称変更のための独立したレビュー、再計算、新規承認工程は設けず、RP-024の既存清書工程に吸収してください。\n\n以上をOwner裁定として、RP-024の清書作業に反映することを承認します。",
+    "request_text_basis": "Ownerの本チャット投稿の表示本文を転記（改行・空白の整理あり。プラットフォーム上の生メッセージバイトではない）"
+  },
+  "decision": {
+    "decision_id": "SPE-DR-RP024-C3-20261212-072923",
+    "selection": "承認（OWNER-APPROVED / F3→C3 名称変更）",
+    "source": "Ownerによる本チャットの明示裁定",
+    "approval_timestamp": null,
+    "approval_timestamp_status": "Owner投稿の正確な送信時刻は取得できない。Ownerの『現在時刻をもって』との指示に基づき、受領後最初に取得したJST時刻を名称変更の記録上の発効時刻とする。",
+    "effective_at_jst": "20261212 07:29:23 (JST)",
+    "effective_at_iso8601": "2026-12-12T07:29:23+09:00",
+    "recorded_at_utc": "2026-12-11T22:29:23+00:00",
+    "old": {
+      "policy_code": "F3",
+      "english_name": "Flat 3LineTax"
+    },
+    "new": {
+      "policy_code": "C3",
+      "english_name": "Constant-rate 3LineTax",
+      "japanese_reference_name": "一定税率型三系統税制"
+    },
+    "scope": [
+      "RP-024清書対象の施策本文・表題・コード",
+      "他施策参照、政策比較表、政策思想解説、README、公開用HTML",
+      "清書対象のファイル名と内部リンク",
+      "旧成果との対応は必要に応じC3（旧称F3）と記載"
+    ],
+    "constraints": [
+      "名称変更のみ。政策思想・制度設計・計算条件は変更しない。",
+      "過去の固定Commit・計算成果・検証証跡・DecisionLog等を遡及変更しない。",
+      "施策コードC3と改善項目C3（施策依存TFP）を区別する。",
+      "既存エンジン識別子の参照互換性を維持し、必要な更新は後続実装作業で扱う。",
+      "独立レビュー・再計算・新規承認工程を設けない。",
+      "RP-024 PENDING、M19／RP-023 HOLD、M20正式固定基準、R4保留を維持する。"
+    ],
+    "authorization_boundary": "この裁定は名称変更の承認であり、RP-024の正式発出、他の政策内容変更、正式採用、HOLD解除を意味しない。"
+  },
+  "hash_spec": "SHA-256 of UTF-8 JSON serialized with sorted keys, no spaces, ensure_ascii=False; hash each named object separately",
+  "request_sha256": "b0c277ef2c95e2bea112666a6d625edc392c49ceb593a7e8bcaeba04681a8da3",
+  "decision_sha256": "67b0cdf2e84a0067eb40e6bcfa0b618714c159939e124cabbe7ef07041eec538",
+  "record_created_at_utc": "2026-12-11T22:30:41+00:00",
+  "project_shared_storage_verified": false,
+  "receipt_stored_in_git": false
+}

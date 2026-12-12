@@ -1,0 +1,60 @@
+{
+  "schema": "spe-decision-receipt-v1",
+  "schema_basis": "先行C3改称及び項目01～15レシート、SPE-DR-TEST-001のJSON構造・ハッシュ仕様を踏襲。新規規範の採用ではない。",
+  "test_only": false,
+  "request": {
+    "decision_id": "SPE-DR-RP024-16-20261212-220303",
+    "title": "SPE RP-024｜裁定項目16 条件付き社会保障自己負担引上げ「＋5%」の定義・適用範囲",
+    "item_number": "16",
+    "request_text": "# 裁定項目16｜条件付き社会保障自己負担引上げ「＋5%」の定義・適用範囲\n\n**対象：C3施策**\n\nC3には、2035年の中間評価において財政収支が目標に達しない場合、社会保障の自己負担割合をさらに＋5%とする調整条項があります。\n\n## 1. 数値の定義\n\n| 解釈 | 医療自己負担率50%の場合 |\n|---|---:|\n| 相対的に5%引上げ | 52.5% |\n| 5パーセントポイント引上げ | 55% |\n\nC3の財政規律を重視する政策思想から、後者を推奨します。\n\n## 2. 裁定案\n\n- 「＋5%」は、**5パーセントポイントの引上げ**と定義する。\n- 適用対象は医療費の自己負担割合とする。\n- 2035年の中間評価における財政収支の目標未達を発動条件とする。\n- 基本自己負担率50%に対する追加引上げ後の上限は55%とし、累積的な引上げは行わない。\n- 年金・社会保険料率等には自動的に適用しない。\n- 裁定項目11の最低保障原則を維持する。\n- 本条項はC3固有の調整措置とし、N3には適用しない。\n- 具体的な発動・解除条件及び適用除外は後続の制度設計に委ねる。\n\nN3と共通の基本制度を維持した上で、C3の財政規律を一段強化する条件付き措置として位置づけます。\n\nご裁定をお願いします。",
+    "request_text_basis": "直前のChatGPT提示裁定案の表示本文を転記（プラットフォーム上の生メッセージバイトではない）。",
+    "reference_commit": "ef59a9cdddb1300bd7e7e145f0ad736ff7fb289f",
+    "reference_paths": [
+      "handoff/rp024-publication-revision-20261212/policies/ConstantRate3linesPolicies.md"
+    ],
+    "related_decision_ids": [
+      "SPE-DR-RP024-10-20261212-213625",
+      "SPE-DR-RP024-11-20261212-214045",
+      "SPE-DR-RP024-13-20261212-215344"
+    ]
+  },
+  "decision": {
+    "decision_id": "SPE-DR-RP024-16-20261212-220303",
+    "item_number": "16",
+    "selection": "承認（OWNER-APPROVED / 裁定案どおり）",
+    "source": "Ownerによる本チャットの明示裁定",
+    "owner_reply": "裁定案にて承認します。",
+    "approval_timestamp": null,
+    "approval_timestamp_status": "Owner投稿の正確な送信時刻は取得できない。受領後最初に取得したJST時刻を裁定記録時刻として記録する。",
+    "decision_timestamp_jst": "2026-12-12 22:03:03 JST",
+    "effective_at_jst": "2026-12-12 22:03:03 JST",
+    "effective_at_iso8601": "2026-12-12T22:03:03+09:00",
+    "recorded_at_utc": "2026-12-12T13:03:03+00:00",
+    "approved_content": [
+      "C3固有の条件付き自己負担引上げ『＋5%』は、5パーセントポイントの引上げと定義する。",
+      "適用対象は医療費の自己負担割合とする。",
+      "2035年の中間評価における財政収支の目標未達を発動条件とする。",
+      "基本自己負担率50%に対する追加引上げ後の上限は55%とし、累積的な引上げは行わない。",
+      "年金・社会保険料率等には自動的に適用しない。",
+      "裁定項目11の最低保障原則を維持する。",
+      "本条項はC3固有の調整措置とし、N3には適用しない。",
+      "具体的な発動・解除条件及び適用除外は後続の制度設計に委ねる。"
+    ],
+    "scope": [
+      "RP-024のC3施策本文及び関連文書における条件付き医療自己負担引上げの単位・適用範囲・上限。"
+    ],
+    "constraints": [
+      "項目10・11によるN3・C3の共通基本制度及び最低保障を維持する。",
+      "具体的な発動・解除条件及び適用除外は今回固定しない。",
+      "今回の裁定で過去の固定計算成果・実装を遡及変更しない。",
+      "RP-024 PENDING、M19／RP-023 HOLD、M20正式固定基準、R4保留を維持する。"
+    ],
+    "authorization_boundary": "項目16に限定した政策裁定。RP-024一式の正式採用、main反映、公開操作、HOLD解除及び再計算の承認を意味しない。"
+  },
+  "hash_spec": "SHA-256 of UTF-8 JSON serialized with sorted keys, no spaces, ensure_ascii=False; hash each named object separately",
+  "request_sha256": "affd1f2c843c406ad36e5369804fa3ccb3892b19a8532302aa635b1ba1801242",
+  "decision_sha256": "8c5837a44fa7deb89efba12226bf2c636ead8f045e3a12f491865d9abe90c4ca",
+  "record_created_at_utc": "2026-12-12T13:03:34+00:00",
+  "project_shared_storage_verified": false,
+  "receipt_stored_in_git": false
+}

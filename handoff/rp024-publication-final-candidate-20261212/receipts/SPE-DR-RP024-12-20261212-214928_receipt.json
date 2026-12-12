@@ -1,0 +1,56 @@
+{
+  "schema": "spe-decision-receipt-v1",
+  "schema_basis": "先行C3改称及び項目01～11レシート、SPE-DR-TEST-001のJSON構造・ハッシュ仕様を踏襲。新規規範の採用ではない。",
+  "test_only": false,
+  "request": {
+    "decision_id": "SPE-DR-RP024-12-20261212-214928",
+    "title": "SPE RP-024｜裁定項目12 年金受給開始年齢75歳への移行期の保障",
+    "item_number": "12",
+    "request_text": "# 裁定項目12｜年金受給開始年齢75歳への移行期の保障\n\n**対象：N3・C3施策**\n\n原則75歳からの年金受給開始という政策方針は維持し、その移行に伴う生活保障を整理します。\n\n## 1. 推奨する移行方針\n\n| 対象 | 取扱い |\n|---|---|\n| 既に年金を受給している者 | 受給を継続 |\n| 受給開始年齢に近い世代 | 段階的な経過措置 |\n| 新制度の適用世代 | 原則75歳受給開始 |\n| 就業可能な者 | 就業・所得確保を促進 |\n| 就業困難で生活維持が困難な者 | 最低限の生活保障 |\n\n## 2. 裁定案\n\n- 年金受給開始年齢を原則75歳とする方針を維持する。\n- 2033～2038年の構造改革期に段階的な移行を進める。\n- 既存の受給権及び積立実績を尊重し、急激な制度変更を避ける。\n- 75歳までの生活保障については、就業支援、自己資産及び既存の社会保障制度を基本とする。\n- 疾病・障害等によって就業が困難で、最低限の生活を維持できない場合は、裁定項目11に基づき国家が保障責任を負う。\n- 世代別の適用年齢、経過措置及び具体的な保障水準は後続の制度設計に委ねる。\n- N3・C3で共通の制度設計とする。\n\n## 推奨理由\n\n75歳までの所得保障を全員に新設すれば、受給開始年齢引上げによる財政改善効果を損なう可能性があります。\n\nしたがって、**一律の新規給付制度は設けず、既存制度を活用した最低保障を基本とする案**を推奨します。\n\nご裁定をお願いします。",
+    "request_text_basis": "直前のChatGPT提示裁定案の表示本文を転記（プラットフォーム上の生メッセージバイトではない）。",
+    "reference_commit": "ef59a9cdddb1300bd7e7e145f0ad736ff7fb289f",
+    "reference_paths": [
+      "handoff/rp024-publication-revision-20261212/policies/New3linesPolicies.md",
+      "handoff/rp024-publication-revision-20261212/policies/ConstantRate3linesPolicies.md"
+    ],
+    "preceding_decision_id": "SPE-DR-RP024-11-20261212-214045"
+  },
+  "decision": {
+    "decision_id": "SPE-DR-RP024-12-20261212-214928",
+    "item_number": "12",
+    "selection": "承認（OWNER-APPROVED / 裁定案どおり）",
+    "source": "Ownerによる本チャットの明示裁定",
+    "owner_reply": "裁定案にて承認します。",
+    "approval_timestamp": null,
+    "approval_timestamp_status": "Owner投稿の正確な送信時刻は取得できない。受領後最初に取得したJST時刻を裁定記録時刻として記録する。",
+    "decision_timestamp_jst": "2026-12-12 21:49:28 JST",
+    "effective_at_jst": "2026-12-12 21:49:28 JST",
+    "effective_at_iso8601": "2026-12-12T21:49:28+09:00",
+    "recorded_at_utc": "2026-12-12T12:49:28+00:00",
+    "approved_content": [
+      "年金受給開始年齢を原則75歳とする方針を維持し、2033～2038年の構造改革期に段階的な移行を進める。",
+      "既に年金を受給している者の受給を継続し、受給開始年齢に近い世代には段階的な経過措置を設ける。既存の受給権及び積立実績を尊重し、急激な制度変更を避ける。",
+      "75歳までの生活保障は就業支援、自己資産及び既存の社会保障制度を基本とし、就業可能な者の就業・所得確保を促進する。",
+      "疾病・障害等によって就業が困難で最低限の生活を維持できない場合は、裁定項目11に基づき国家が保障責任を負う。",
+      "一律の新規給付制度は設けず、既存制度を活用した最低保障を基本とする。",
+      "世代別の適用年齢、経過措置及び具体的な保障水準は後続の制度設計に委ねる。",
+      "N3・C3で共通の制度設計とする。"
+    ],
+    "scope": [
+      "RP-024のN3・C3施策本文及び関連文書における年金受給開始年齢の移行、既存受給権、経過措置及び生活保障。"
+    ],
+    "constraints": [
+      "項目11の国家の最低保障責任及び通常の運用リスクに関する責任分担を維持する。",
+      "世代別の適用年齢、経過措置及び具体的な保障水準は今回固定しない。",
+      "今回の裁定で過去の固定計算成果・実装を遡及変更しない。",
+      "RP-024 PENDING、M19／RP-023 HOLD、M20正式固定基準、R4保留を維持する。"
+    ],
+    "authorization_boundary": "項目12に限定した政策裁定。RP-024一式の正式採用、main反映、公開操作、HOLD解除及び再計算の承認を意味しない。"
+  },
+  "hash_spec": "SHA-256 of UTF-8 JSON serialized with sorted keys, no spaces, ensure_ascii=False; hash each named object separately",
+  "request_sha256": "b799e58cf3ebff52f22a3472068d4157cfff55f7c54368f9138e6e2d580028ea",
+  "decision_sha256": "28ec79c61fd3196368373d2c87c31dd0ceb87a3691e37a61fa7f258a6b8755fa",
+  "record_created_at_utc": "2026-12-12T12:49:58+00:00",
+  "project_shared_storage_verified": false,
+  "receipt_stored_in_git": false
+}

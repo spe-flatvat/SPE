@@ -1,0 +1,59 @@
+{
+  "schema": "spe-decision-receipt-v1",
+  "schema_basis": "先行C3改称及び項目01～12レシート、SPE-DR-TEST-001のJSON構造・ハッシュ仕様を踏襲。新規規範の採用ではない。",
+  "test_only": false,
+  "request": {
+    "decision_id": "SPE-DR-RP024-13-20261212-215344",
+    "title": "SPE RP-024｜裁定項目13 中間評価及び経済悪化時の増税調整条件",
+    "item_number": "13",
+    "request_text": "# 裁定項目13｜中間評価及び経済悪化時の増税調整条件\n\n**対象：N3・C3施策**\n\n既存の消費税率引上げ計画には、2035年の中間評価に基づく調整条項があります。ただし、それ以前に経済危機が発生した場合の取扱いが明確ではありません。\n\n## 1. 推奨する調整方針\n\n| 状況 | N3 | C3 |\n|---|---|---|\n| 経済状況が計画どおり | 2040年20%を目標 | 2045年30%を目標 |\n| 所得成長率の目標未達 | 引上げペース緩和 | 引上げペース緩和・最終目標28% |\n| 著しい経済悪化・重大危機 | 引上げ凍結・延期 | 引上げ凍結・延期 |\n| 経済回復後 | 再評価の上、再開 | 再評価の上、再開 |\n\n## 2. 裁定案\n\n- 既存の消費税率引上げスケジュールを基本経路として維持する。\n- 2035年を正式な中間評価時点とする。\n- 2035年以前であっても、予定された税率変更前に経済・家計の状況を確認する。\n- 所得成長率の目標未達時は引上げペースを緩和し、著しい経済悪化や重大危機時には引上げを凍結・延期できるようにする。\n- 凍結・延期した分を、経済回復後に機械的に一括引上げすることはしない。\n- C3固有の最終目標税率28%への修正条項を維持する。\n- 自動調整の具体的な発動基準、判定期間及び再開条件は後続の制度設計に委ねる。\n- 税収対GDP比30%の共通再検討トリガーとは区別する。\n\n**財政規律という政策思想は維持しつつ、経済危機下で予定どおりの増税を強行することを避ける案**を推奨します。\n\nなお、N3→R4→C3の移行経路については、ご指示どおりR4清書時の検討対象とします。\n\nご裁定をお願いします。",
+    "request_text_basis": "直前のChatGPT提示裁定案の表示本文を転記（プラットフォーム上の生メッセージバイトではない）。",
+    "reference_commit": "ef59a9cdddb1300bd7e7e145f0ad736ff7fb289f",
+    "reference_paths": [
+      "handoff/rp024-publication-revision-20261212/policies/New3linesPolicies.md",
+      "handoff/rp024-publication-revision-20261212/policies/ConstantRate3linesPolicies.md"
+    ],
+    "legacy_reference_commit": "95d04fcfbd54e82d46428d9712c769f9d36dacff",
+    "legacy_reference_path": "policies/New3linesPolicies.md",
+    "related_decision_id": "SPE-DR-RP024-01-20261212-200644"
+  },
+  "decision": {
+    "decision_id": "SPE-DR-RP024-13-20261212-215344",
+    "item_number": "13",
+    "selection": "承認（OWNER-APPROVED / 裁定案どおり）",
+    "source": "Ownerによる本チャットの明示裁定",
+    "owner_reply": "裁定案にて承認します。",
+    "approval_timestamp": null,
+    "approval_timestamp_status": "Owner投稿の正確な送信時刻は取得できない。受領後最初に取得したJST時刻を裁定記録時刻として記録する。",
+    "decision_timestamp_jst": "2026-12-12 21:53:44 JST",
+    "effective_at_jst": "2026-12-12 21:53:44 JST",
+    "effective_at_iso8601": "2026-12-12T21:53:44+09:00",
+    "recorded_at_utc": "2026-12-12T12:53:44+00:00",
+    "approved_content": [
+      "N3・C3の既存の消費税率引上げスケジュールを基本経路として維持する。N3は2040年20%、C3は2045年30%を目標とする。",
+      "2035年を正式な中間評価時点とする。2035年以前であっても予定された税率変更前に経済・家計の状況を確認する。",
+      "所得成長率の目標未達時は引上げペースを緩和し、著しい経済悪化・重大危機時には引上げを凍結・延期できるようにする。",
+      "経済回復後は再評価の上で再開し、凍結・延期分を機械的に一括引上げしない。",
+      "C3固有の最終目標税率28%への修正条項を維持する。",
+      "自動調整の具体的な発動基準、判定期間及び再開条件は後続の制度設計に委ねる。",
+      "税収対GDP比30%の共通再検討トリガーとは区別する。"
+    ],
+    "scope": [
+      "RP-024のN3・C3施策本文及び関連文書における消費税率引上げ、中間評価、危機時の凍結・延期・再開条件。"
+    ],
+    "constraints": [
+      "項目01の税収対GDP比30%を共通の政策再検討トリガーとする裁定を維持する。",
+      "自動調整の閾値、判定期間、再開条件は今回固定しない。",
+      "N3→R4→C3の移行経路の整合はR4清書時の検討対象とし、今回変更しない。",
+      "今回の裁定で過去の固定計算成果・実装を遡及変更しない。",
+      "RP-024 PENDING、M19／RP-023 HOLD、M20正式固定基準、R4保留を維持する。"
+    ],
+    "authorization_boundary": "項目13に限定した政策裁定。RP-024一式の正式採用、main反映、公開操作、HOLD解除及び再計算の承認を意味しない。"
+  },
+  "hash_spec": "SHA-256 of UTF-8 JSON serialized with sorted keys, no spaces, ensure_ascii=False; hash each named object separately",
+  "request_sha256": "c17ee55bd98dfc2670ecef91b5002a08245549b7b1bbc9a825c946577ed39b5b",
+  "decision_sha256": "277e94825ce3328029d2c35a71e5f3857153c2c19fc05ecad9e8aceb198d7187",
+  "record_created_at_utc": "2026-12-12T12:54:19+00:00",
+  "project_shared_storage_verified": false,
+  "receipt_stored_in_git": false
+}

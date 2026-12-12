@@ -1,0 +1,57 @@
+{
+  "schema": "spe-decision-receipt-v1",
+  "schema_basis": "先行C3改称及び項目01～09レシート、SPE-DR-TEST-001のJSON構造・ハッシュ仕様を踏襲。新規規範の採用ではない。",
+  "test_only": false,
+  "request": {
+    "decision_id": "SPE-DR-RP024-10-20261212-213625",
+    "title": "SPE RP-024｜裁定項目10 高額療養費制度の限度額縮小の定義",
+    "item_number": "10",
+    "request_text": "なるほど、理解しました。私の先ほどの推奨案では、N3・C3の政策思想を誤って解釈していました。\n\nむしろ、FとN3・C3の違いを明示すべきですね。\n\n## 裁定項目10｜修正裁定案\n\n| 項目 | F | N3・C3 |\n|---|---|---|\n| 医療自己負担率 | 一律3割 | 段階的に5割 |\n| 高額療養費制度 | 給付拡充 | 給付縮減 |\n| 患者の自己負担上限額 | 引下げ方向 | 引上げ方向 |\n| 制度予算 | 拡大 | 縮小 |\n| 政策目的 | 受診負担軽減・予防医療促進 | 財政規律・公的負担の縮減 |\n\n### 修正裁定内容\n\n- N3・C3の「高額療養費制度の限度額縮小」は、制度予算及び給付規模の縮小を意味するものとする。\n- 患者の自己負担上限額の引上げ等を通じて、国民負担を増加させる方向とする。\n- Fでは反対に、患者の自己負担上限額の引下げ及び制度予算の拡大を通じて、受診控えの抑制や予防医療の促進を図る。\n- 具体的な給付条件、所得階層別の負担上限額及び財政規模は後続の制度設計に委ねる。\n- 公開文書では、両者に同じ「限度額縮小」という表現を使用せず、それぞれの政策意図を明示する。\n\n**同じ社会保障制度に対して逆方向の改革を行うこと自体が、FとN3・C3の政策思想の違いを示す重要な比較論点**になります。\n\n以上を修正裁定案とします。",
+    "request_text_basis": "直前のChatGPT提示修正裁定案の表示本文を転記（プラットフォーム上の生メッセージバイトではない）。",
+    "owner_clarification": "N3とC3における、「高額療養費制度の限度額縮小」はF施策と同じような文言でありながら、逆の意味すなわち制度予算縮小で国民負担を上げる施策です。昨今の国会法案とも符合しています。\n\nむしろ、F施策における予防医療目的での国民負担軽減を意図し予算拡大する高額医療費制度の改訂のほうが異質です。",
+    "reference_commit": "ef59a9cdddb1300bd7e7e145f0ad736ff7fb289f",
+    "reference_paths": [
+      "handoff/rp024-publication-revision-20261212/policies/FreedomPolicies.md",
+      "handoff/rp024-publication-revision-20261212/policies/New3linesPolicies.md",
+      "handoff/rp024-publication-revision-20261212/policies/ConstantRate3linesPolicies.md"
+    ]
+  },
+  "decision": {
+    "decision_id": "SPE-DR-RP024-10-20261212-213625",
+    "item_number": "10",
+    "selection": "承認（OWNER-APPROVED / 修正裁定案どおり）",
+    "source": "Ownerによる本チャットの明示裁定",
+    "owner_reply": "修正裁定案にて承認します。",
+    "approval_timestamp": null,
+    "approval_timestamp_status": "Owner投稿の正確な送信時刻は取得できない。受領後最初に取得したJST時刻を裁定記録時刻として記録する。",
+    "decision_timestamp_jst": "2026-12-12 21:36:25 JST",
+    "effective_at_jst": "2026-12-12 21:36:25 JST",
+    "effective_at_iso8601": "2026-12-12T21:36:25+09:00",
+    "recorded_at_utc": "2026-12-12T12:36:25+00:00",
+    "approved_content": [
+      "Fの医療自己負担率を一律3割とする方針及びN3・C3の医療自己負担率を段階的に5割へ引き上げる方針を維持する。",
+      "N3・C3の高額療養費制度の限度額縮小は、制度予算及び給付規模の縮小を意味する。患者の自己負担上限額の引上げ等を通じて国民負担を増加させ、財政規律及び公的負担の縮減を図る方向とする。",
+      "Fでは反対に、患者の自己負担上限額の引下げ及び制度予算の拡大を通じて、受診控えの抑制や予防医療の促進を図る。",
+      "具体的な給付条件、所得階層別の負担上限額及び財政規模は後続の制度設計に委ねる。",
+      "公開文書では両者に同じ『限度額縮小』という表現を使用せず、逆方向の改革であること及び各施策の政策意図を明示する。"
+    ],
+    "scope": [
+      "RP-024のF・N3・C3施策本文、施策比較及び関連公開候補文書における高額療養費制度の改革方向・用語の明確化。"
+    ],
+    "constraints": [
+      "当初提示案のN3・C3自己負担上限額引下げの解釈は採用しない。Ownerの明示修正を採用する。",
+      "FとN3・C3の政策思想及び制度改革の方向を区別し、N3・C3間の共通制度設計を維持する。",
+      "具体的な給付条件、所得階層別の負担上限額及び財政規模は今回固定しない。",
+      "現実の法案と同一の制度内容であるとの認定や定量効果の確定を意味しない。",
+      "今回の裁定で過去の固定計算成果・実装を遡及変更しない。",
+      "RP-024 PENDING、M19／RP-023 HOLD、M20正式固定基準、R4保留を維持する。"
+    ],
+    "authorization_boundary": "項目10に限定した政策裁定。RP-024一式の正式採用、main反映、公開操作、HOLD解除及び再計算の承認を意味しない。"
+  },
+  "hash_spec": "SHA-256 of UTF-8 JSON serialized with sorted keys, no spaces, ensure_ascii=False; hash each named object separately",
+  "request_sha256": "b756d092a01744a58fd92ff89fa2ed962a667dbe7bc9f6fc677a80a5e8fdd129",
+  "decision_sha256": "9143f3cb9ff61c4bcfc0a07fc288bfc102d382b01cf3d3f5d282c67ae4115304",
+  "record_created_at_utc": "2026-12-12T12:37:02+00:00",
+  "project_shared_storage_verified": false,
+  "receipt_stored_in_git": false
+}

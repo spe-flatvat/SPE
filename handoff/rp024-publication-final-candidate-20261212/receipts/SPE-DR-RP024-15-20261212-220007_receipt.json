@@ -1,0 +1,54 @@
+{
+  "schema": "spe-decision-receipt-v1",
+  "schema_basis": "先行C3改称及び項目01～14レシート、SPE-DR-TEST-001のJSON構造・ハッシュ仕様を踏襲。新規規範の採用ではない。",
+  "test_only": false,
+  "request": {
+    "decision_id": "SPE-DR-RP024-15-20261212-220007",
+    "title": "SPE RP-024｜裁定項目15 高齢者終末期医療の7割自己負担と人生の最終段階における意思尊重制度との関係",
+    "item_number": "15",
+    "request_text": "# 裁定項目15｜高齢者終末期医療の7割自己負担と人生の最終段階における意思尊重制度との関係\n\n**対象：N施策・共通政策提言**\n\nこの二つは、政策目的が根本的に異なります。\n\n| 項目 | N施策 | 意思尊重制度 |\n|---|---|---|\n| 主目的 | 財政規律・社会保障費抑制 | 本人の意思及び尊厳の尊重 |\n| 性質 | ストレステストケース | 独立した制度提言 |\n| 終末期医療 | 高齢者の自己負担7割 | 本人の希望に基づく医療・ケア |\n| 財政効果 | 政策上の評価対象 | 副次的効果 |\n\n## 裁定案\n\n- N施策の高齢者終末期医療7割負担は、ストレステスト条件として維持する。\n- 「人生の最終段階における意思尊重制度」は、独立した共通政策提言として存続させる。\n- 意思表示の登録の有無及び治療選択を理由とした給付・自己負担の差は設けない。\n- N施策と意思尊重制度の組合せは自動的に採用せず、経済的負担によって本人の治療選択が事実上制限される可能性を明示する。\n- N施策の評価では、財政効果だけでなく、必要な医療へのアクセス、生活保障及び本人の意思決定への影響も検証する。\n\n## 推奨理由\n\nN施策の厳しい制度設計を緩和してしまえば、ストレステストとしての意義が薄れます。\n\n一方、意思尊重制度を医療費削減のための手段にしては、その提言本来の目的が失われます。\n\n**両者の政策思想を維持し、安易に一体化しない案**を推奨します。\n\nご裁定をお願いします。",
+    "request_text_basis": "直前のChatGPT提示裁定案の表示本文を転記（プラットフォーム上の生メッセージバイトではない）。",
+    "reference_commit": "ef59a9cdddb1300bd7e7e145f0ad736ff7fb289f",
+    "reference_paths": [
+      "handoff/rp024-publication-revision-20261212/policies/NobleShiftPolicies.md",
+      "handoff/rp024-publication-revision-20261212/proposals/EndOfLifePolicy.md"
+    ]
+  },
+  "decision": {
+    "decision_id": "SPE-DR-RP024-15-20261212-220007",
+    "item_number": "15",
+    "selection": "承認（OWNER-APPROVED / 裁定案どおり）",
+    "source": "Ownerによる本チャットの明示裁定",
+    "owner_reply": "良いです。裁定案にて承認します。",
+    "approval_timestamp": null,
+    "approval_timestamp_status": "Owner投稿の正確な送信時刻は取得できない。受領後最初に取得したJST時刻を裁定記録時刻として記録する。",
+    "decision_timestamp_jst": "2026-12-12 22:00:07 JST",
+    "effective_at_jst": "2026-12-12 22:00:07 JST",
+    "effective_at_iso8601": "2026-12-12T22:00:07+09:00",
+    "recorded_at_utc": "2026-12-12T13:00:07+00:00",
+    "approved_content": [
+      "N施策の高齢者終末期医療7割負担はストレステスト条件として維持する。",
+      "人生の最終段階における意思尊重制度は独立した共通政策提言として存続させる。",
+      "意思表示の登録の有無及び治療選択を理由とした給付・自己負担の差は設けない。",
+      "N施策と意思尊重制度の組合せは自動的に採用せず、経済的負担によって本人の治療選択が事実上制限される可能性を明示する。",
+      "N施策の評価では財政効果だけでなく、必要な医療へのアクセス、生活保障及び本人の意思決定への影響も検証する。"
+    ],
+    "scope": [
+      "RP-024のN施策本文、人生の最終段階における意思尊重制度の独立提言及び関連文書における両制度の位置づけと関係。"
+    ],
+    "constraints": [
+      "Nの比較条件は現実の制度導入を推奨するものではない。",
+      "意思尊重制度の目的を財政支出削減に置かず、任意性・撤回自由及び給付との遮断の原則を維持する。",
+      "両制度の組合せの正式採用、具体的な負担・給付条件は今回決定しない。",
+      "今回の裁定で過去の固定計算成果・実装を遡及変更しない。",
+      "RP-024 PENDING、M19／RP-023 HOLD、M20正式固定基準、R4保留を維持する。"
+    ],
+    "authorization_boundary": "項目15に限定した政策・掲載方針の裁定。RP-024一式の正式採用、main反映、公開操作、HOLD解除及び再計算の承認を意味しない。"
+  },
+  "hash_spec": "SHA-256 of UTF-8 JSON serialized with sorted keys, no spaces, ensure_ascii=False; hash each named object separately",
+  "request_sha256": "5ad3b3871e30a70216ed3169a431f560453cb2b6aeaab260434da01171f27500",
+  "decision_sha256": "5116c54749a51734af84cc0853271bd3d0532780d58cb19bb1ff3f8d410dc788",
+  "record_created_at_utc": "2026-12-12T13:00:38+00:00",
+  "project_shared_storage_verified": false,
+  "receipt_stored_in_git": false
+}

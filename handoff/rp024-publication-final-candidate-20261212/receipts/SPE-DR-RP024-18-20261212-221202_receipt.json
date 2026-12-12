@@ -1,0 +1,55 @@
+{
+  "schema": "spe-decision-receipt-v1",
+  "schema_basis": "先行C3改称及び項目01～17レシート、SPE-DR-TEST-001のJSON構造・ハッシュ仕様を踏襲。新規規範の採用ではない。",
+  "test_only": false,
+  "request": {
+    "decision_id": "SPE-DR-RP024-18-20261212-221202",
+    "title": "SPE RP-024｜裁定項目18 文書中のAI製品名の取扱い（修正裁定案）",
+    "item_number": "18",
+    "request_text": "B案のほうが、公開文書としての中立性と、AI協業への謝意を両立できますね。\n\n# RP-024｜裁定項目18 修正裁定案\n\n- 公開文書中のAI製品名は、原則として「AI」に一般化する。\n- README末尾に「Special Thanks」を設け、4AIへの謝意を記載する。\n- 開発・検算・査読等の証跡では、AI製品名の実名表記を維持する。\n\n### READMEへの追記案\n\n---\n\n## Special Thanks\n\nSPEは、個人と複数のAIとの協業を通じて発展してきたプロジェクトです。\n\n政策構想の壁打ち、モデル開発、独立検算、文書作成及び査読に貢献した、以下のAIに感謝します。（アルファベット順）\n\n- ChatGPT\n- Claude\n- Gemini\n- Grok\n\nなお、SPEは各AI提供企業の公式プロジェクトではありません。\n\n---\n\n各AIの貢献に対する敬意を示しながら、個別の政策内容についてはSPE自身が責任を持つ構成とします。\n\n**Owner裁定待ち：項目18／20（修正案）**",
+    "request_text_basis": "直前のChatGPT提示裁定案の表示本文を転記（プラットフォーム上の生メッセージバイトではない）。",
+    "reference_commit": "ef59a9cdddb1300bd7e7e145f0ad736ff7fb289f",
+    "reference_paths": [
+      "handoff/rp024-publication-revision-20261212/README.md",
+      "handoff/rp024-publication-revision-20261212/proposals/Unabsorbed_consumption_tax.md"
+    ],
+    "related_decision_ids": []
+  },
+  "decision": {
+    "decision_id": "SPE-DR-RP024-18-20261212-221202",
+    "item_number": "18",
+    "selection": "承認（OWNER-APPROVED / 修正裁定案どおり）",
+    "source": "Ownerによる本チャットの明示裁定",
+    "owner_reply": "修正裁定案にて承認します。",
+    "approval_timestamp": null,
+    "approval_timestamp_status": "Owner投稿の正確な送信時刻は取得できない。受領後最初に取得したJST時刻を裁定記録時刻として記録する。",
+    "decision_timestamp_jst": "2026-12-12 22:12:02 JST",
+    "effective_at_jst": "2026-12-12 22:12:02 JST",
+    "effective_at_iso8601": "2026-12-12T22:12:02+09:00",
+    "recorded_at_utc": "2026-12-12T13:12:02+00:00",
+    "approved_content": [
+      "B案を採用する。公開文書中のAI製品名は、原則として「AI」に一般化する。",
+      "README末尾に「Special Thanks」を設け、ChatGPT、Claude、Gemini、Grok（アルファベット順）への謝意を、修正裁定案の記載趣旨に従って表明する。",
+      "SPEが各AI提供企業の公式プロジェクトではない旨を明記する。",
+      "開発・検算・査読等の証跡では、AI製品名の実名表記を維持する。",
+      "個別の政策内容についてはSPE自身が責任を持つ。"
+    ],
+    "scope": [
+      "RP-024の公開候補15文書におけるAI製品名の表記。",
+      "README末尾のSpecial Thanks及び対応HTMLへの反映。"
+    ],
+    "constraints": [
+      "開発・検算・査読等の既存証跡を匿名化・遡及変更しない。",
+      "AI提供企業の公式関与・支持を示唆しない。",
+      "今回の裁定で政策内容や計算条件を変更しない。",
+      "RP-024 PENDING、M19／RP-023 HOLD、M20正式固定基準、R4保留を維持する。"
+    ],
+    "authorization_boundary": "項目18に限定した公開候補の表記・謝辞方針の裁定。RP-024一式の正式採用、main反映、公開操作、HOLD解除及び再計算の承認を意味しない。"
+  },
+  "hash_spec": "SHA-256 of UTF-8 JSON serialized with sorted keys, no spaces, ensure_ascii=False; hash each named object separately",
+  "request_sha256": "7ebb47ec398343133f2d848c04979a330d32b725e73feb95e13e1957d6ae6cfa",
+  "decision_sha256": "af847b7fd50304e38f0e5b8018b491c6c22e048f280c72bebe113df73fe50d28",
+  "record_created_at_utc": "2026-12-12T13:12:26+00:00",
+  "project_shared_storage_verified": false,
+  "receipt_stored_in_git": false
+}

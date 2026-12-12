@@ -1,0 +1,55 @@
+{
+  "schema": "spe-decision-receipt-v1",
+  "schema_basis": "先行C3改称及び項目01・02レシート、SPE-DR-TEST-001のJSON構造・ハッシュ仕様を踏襲。新規規範の採用ではない。",
+  "test_only": false,
+  "request": {
+    "decision_id": "SPE-DR-RP024-03-20261212-210120",
+    "title": "SPE RP-024｜裁定項目03 F消費税率・広基化スケジュール",
+    "item_number": "03",
+    "request_text": "はい。**広基化完了を2035年とする案に賛成です。**\n\n現行のF清書候補を確認しましたが、初期構想の代替経路をほぼ標準経路として採用する形になります。\n\n## RP-024 裁定項目03｜修正裁定案\n\n| 年 | 標準税率 | 食料品税率 | 主な施策 |\n|---|---:|---:|---|\n| 2026年 | 10% | 8% | 現行制度 |\n| 2027年 | 10% | 1% | 食料品減税 |\n| 2030年 | 8% | 8% | 既存課税品目の税率統一 |\n| 2033年 | 5% | 5% | 税率引下げ・段階的広基化 |\n| **2035年** | **5%** | **5%** | **広基化完了・完全フラット化** |\n\n広基化については、2033～2035年の段階的実施を推奨します。部門別の施行時期や進捗率は、現段階では固定しません。\n\n### この経路の利点\n\n- 減税による家計負担軽減を前倒しできる。\n- 減税と広基化の時間差による財政負担を抑制できる。\n- 損税解消による成長投資効果を早期に得られる可能性がある。\n- 既存の医療改革期間（2028～2035年）とも整合する。\n\nただし、この組合せの定量的な効果は、まだ実計算していません。\n\nまた、旧標準経路に付随していた追加国債発行約120兆円・最大約1.7倍という概算は、新標準経路の計算結果として引き継がず、旧構想の参考値として区別するのが適切です。\n\n**Fの政策思想を変更するのではなく、政策目的を維持しながら実施経路を改善する裁定**と位置づけられます。\n\n以上を項目03の修正裁定案とし、Ownerの正式承認を待ちます。",
+    "request_text_basis": "直前のChatGPT提示修正裁定案の表示本文を転記（プラットフォーム上の生メッセージバイトではない）。",
+    "reference_commit": "ef59a9cdddb1300bd7e7e145f0ad736ff7fb289f",
+    "precalculation_request_commit": "923d79d9ea89dbc5e1bc7d945ad6c8567e13e832",
+    "precalculation_result_commit": "b0b71cd6f113476916472b27cd96f41e5aad5339",
+    "precalculation_result_path": "handoff/rp024-f-vat-schedule-precalculation-20261212/Report.md",
+    "integrated_baseline_commit": "9b687e8c56206df5f28eb7eb9b06651f74f46204"
+  },
+  "decision": {
+    "decision_id": "SPE-DR-RP024-03-20261212-210120",
+    "item_number": "03",
+    "selection": "承認（OWNER-APPROVED / 修正裁定案どおり）",
+    "source": "Ownerによる本チャットの明示裁定",
+    "owner_reply": "裁定案にて承認します。",
+    "approval_timestamp": null,
+    "approval_timestamp_status": "Owner投稿の正確な送信時刻は取得できない。受領後最初に取得したJST時刻を裁定記録時刻として記録する。",
+    "decision_timestamp_jst": "2026-12-12 21:01:20 JST",
+    "effective_at_jst": "2026-12-12 21:01:20 JST",
+    "effective_at_iso8601": "2026-12-12T21:01:20+09:00",
+    "recorded_at_utc": "2026-12-12T12:01:20+00:00",
+    "approved_content": [
+      "F施策の標準実施経路として、2026年の標準税率10%、食料品税率8%を基準とする。",
+      "2027年の食料品税率を1%に引き下げる（標準税率10%を維持）。将来の制度変更を想定した政策・計算条件であり、法令成立の事実認定ではない。",
+      "2030年に全既存課税品目の税率を8%に統一する。",
+      "2033年に全既存課税品目の税率を5%に引き下げ、2033～2035年に段階的に課税範囲を拡大する。",
+      "2035年に広基化を完了し、5%の完全フラット化を達成する標準経路とする。",
+      "部門別の施行時期や進捗率は現段階では固定しない。",
+      "旧標準経路の追加国債発行約120兆円・最大約1.7倍という概算は新標準経路の計算結果として引き継がず、旧構想の参考値として区別する。"
+    ],
+    "scope": [
+      "RP-024のF施策本文及び関連文書における標準実施経路・移行工程・関連表記。"
+    ],
+    "constraints": [
+      "Fの政策思想及び最終制度設計の変更ではなく、実施経路の変更とする。",
+      "既存の事前計算は2038年広基化案の結果であり、今回採用する2035年広基化完了案の定量的効果は未計算である。",
+      "今回の裁定で過去の固定成果・計算実装を遡及変更しない。",
+      "RP-024 PENDING、M19／RP-023 HOLD、M20正式固定基準、R4保留を維持する。"
+    ],
+    "authorization_boundary": "項目03に限定した政策裁定。RP-024一式の正式採用、main反映、公開操作、HOLD解除及び再計算の承認を意味しない。"
+  },
+  "hash_spec": "SHA-256 of UTF-8 JSON serialized with sorted keys, no spaces, ensure_ascii=False; hash each named object separately",
+  "request_sha256": "7a7a33ebe21aa524b684a0ef99122fb4d14f46cac91f1f5eed62238315e6a9ad",
+  "decision_sha256": "e2c49182d798634f578bf09400edceb962120b727506dd2f0d4c3cb48530d362",
+  "record_created_at_utc": "2026-12-12T12:02:14+00:00",
+  "project_shared_storage_verified": false,
+  "receipt_stored_in_git": false
+}

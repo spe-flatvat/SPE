@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE 共通リスクイベント | SPE</title>
+<style>*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:#f3f5f7;color:#18232d;font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;overflow-wrap:anywhere}
+header{background:#17364e;color:#fff;padding:16px max(18px,calc((100vw - 900px)/2));font-size:.95rem}
+header a{color:#fff} nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+main{max-width:950px;margin:24px auto;padding:clamp(16px,4vw,44px);background:white;border:1px solid #d9e1e7;border-radius:12px}
+h1,h2,h3,h4{line-height:1.5;color:#17364e}h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-top:0}
+h2{font-size:1.35rem;border-bottom:1px solid #d9e1e7;padding-bottom:8px;margin-top:2.2rem}h3{font-size:1.12rem;margin-top:1.7rem}
+a{color:#075a8b;text-underline-offset:3px}a:focus-visible,.table-scroll:focus-visible{outline:3px solid #e59b18;outline-offset:2px}
+li{margin:.35em 0}p{margin:1em 0}
+.table-scroll{max-width:100%;overflow-x:auto;margin:1.2rem 0;border:1px solid #d9e1e7;border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem;line-height:1.55;margin:0}
+table.wide{min-width:760px}th,td{padding:10px;vertical-align:top;border:1px solid #d9e1e7;text-align:left;overflow-wrap:normal;word-break:normal}
+th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}
+img{max-width:100%;height:auto;display:block;border-radius:8px}figure{margin:0}
+footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}
+@media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.92rem}th,td{padding:8px}header{padding:14px}footer{padding-top:16px}}
+@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}</style>
+</head>
+<body>
+<header><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="PolicyComparison.html">施策比較</a><a href="../policies/StatusQuo.html">共通経済条件（SQ）</a></nav></header>
+<main>
+<h1 id="spe-共通リスクイベント">SPE 共通リスクイベント</h1>
+<p><strong>Version:</strong> 0.2<br />
+<strong>Last Updated:</strong> 2026-12-12</p>
+<h2 id="1-目的と適用範囲">1. 目的と適用範囲</h2>
+<p>SPE（SUZUME PolicyCraft Engine）は、異なる政策思想に基づく施策セットを、共通の経済条件とリスクイベントの下で比較する。平時の経済成長や財政収支だけでなく、厳しい事態の下で各施策が社会・経済活動をどこまで維持し、被害を軽減し、復興を進められるかを検証する。</p>
+<p>本書は各施策に共通するリスクの設定をまとめたものである。共通の経済指標・比較基準は <a href="../policies/StatusQuo.html">Status Quo（SQ）</a> に置く。個別施策の危機対応策はそれぞれの施策本文に記載し、同じ外生的なリスクの下で、その対応による差を評価する。</p>
+<p>発生年は比較実験のために設定した仮想年であり、実際の発生時期、発生確率、特定地域の被害を予測するものではない。以下の数値も、政策比較に用いる暫定的な設計条件であって、すべてが実装済み・検証済みという意味ではない。</p>
+<h2 id="2-共通リスクの一覧">2. 共通リスクの一覧</h2>
+<div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>リスクイベント</th>
+<th>設定年・頻度</th>
+<th>暫定設定・位置づけ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>オイルショック</td>
+<td>2026年</td>
+<td>旧設定：実質GDP −3%、インフレ率 +2ポイント、エンゲル係数 +5（旧資料では単位未確定）、光熱費・物流費 +15%。現行比較では独立した2026年ショックを基本入力に含めず、旧設定として保全する。</td>
+</tr>
+<tr class="even">
+<td>台湾有事に伴う国内インフラ複合被害</td>
+<td>2027年</td>
+<td>実質GDP −5%、インフレ率 +5ポイント、経済回復期間5年。インフラ複合被害の追加損失・復旧費用は別途推計。</td>
+</tr>
+<tr class="odd">
+<td>南海トラフ巨大地震</td>
+<td>2031年</td>
+<td>初年度実質GDP損失係数10%、税収 −10%（暫定比較条件）、経済回復期間20年。資産被害と復興費用を区別。</td>
+</tr>
+<tr class="even">
+<td>地域災害</td>
+<td>2029年以降、3年ごと</td>
+<td>旧共通設定のGDP損失係数1%。広域災害とは別の背景リスク。</td>
+</tr>
+<tr class="odd">
+<td>気候変動等に伴う経済損失</td>
+<td>2028年以降、隔年</td>
+<td>旧共通設定のGDP損失係数0.5%。背景リスクとして扱う。</td>
+</tr>
+</tbody>
+</table></div>
+<p>地域災害や気候変動の影響が恒久的に残るか、時間とともに回復するかは、モデルの条件によって異なる。旧設定の単純な成長率控除を、そのまま現在の出力値に読み替えない。</p>
+<h2 id="3-台湾有事に伴う国内インフラ複合被害2027年">3. 台湾有事に伴う国内インフラ複合被害（2027年）</h2>
+<p>台湾有事により、貿易や物流の停滞、エネルギー価格の高騰に加え、国内でも交通網の寸断、大規模停電、通信障害が同時に発生する事態を想定する。</p>
+<p>複数のインフラが同時に被害を受けることで、企業活動や市民生活が広範囲に停滞し、復旧に必要な人員・資材の確保も困難となる。経済活動の回復には数年を要し、一部地域では施設の再建断念や産業移転が生じる可能性も考慮する。</p>
+<h3 id="暫定基本条件">暫定基本条件</h3>
+<ul>
+<li>発生年：2027年</li>
+<li>実質GDPへの初期ショック：−5%</li>
+<li>インフレ率：通常の経路に対して +5ポイント</li>
+<li>経済回復期間：5年</li>
+<li>複合被害による追加損失・復旧費用：別途推計</li>
+</ul>
+<p>ここでの経済回復期間は、基本ショックの減衰を設定するための期間であり、すべての被災設備が5年以内に復旧することを意味しない。交通・電力・通信の相互依存、供給制約、復旧資材・人員の競合、恒久的な資産損失や産業移転は、基本ショックとの重複を避けて評価する。</p>
+<h2 id="4-南海トラフ巨大地震2031年">4. 南海トラフ巨大地震（2031年）</h2>
+<p>最大クラスの地震・津波により、太平洋沿岸を中心に住宅、工場、交通網、電力・通信などが広範囲に被災する事態を想定する。</p>
+<p>2025年に公表された政府の被害想定では、直接死は最大約29万8千人、建物の全壊・焼失は最大約235万棟とされる。財務省の2026年4月17日資料（PDF21頁）では、陸側ケースの経済的被害額を約292.3兆円（資産等224.9兆円、経済活動への影響67.4兆円）と整理している。後者には生産・サービス低下45.4兆円と、それとは独立した交通寸断の推計（道路・鉄道各6か月、港湾1年）が含まれる。内閣府の2025年3月被害想定「9．被害額」ではこれらを別項目で示している。</p>
+<p>SPEでは深刻な被害ケースを参照し、長期的な経済停滞、復興費用、人口流出、産業移転を考慮した政策比較を行う。復興政策による経済・財政被害の軽減効果を評価対象とする。</p>
+<h3 id="暫定計算条件">暫定計算条件</h3>
+<div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">設定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>発生年</td>
+<td style="text-align: right;">2031年</td>
+</tr>
+<tr class="even">
+<td>初年度実質GDP損失係数</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="odd">
+<td>初年度税収の減少</td>
+<td style="text-align: right;">−10%</td>
+</tr>
+<tr class="even">
+<td>経済回復期間</td>
+<td style="text-align: right;">20年</td>
+</tr>
+</tbody>
+</table></div>
+<p>税収の減少は、共通の税収定義に基づく、被災しなかった場合の同年との比較条件である。GDPや所得等の低下から生じる減収と二重計上しない。実際のモデル出力が一律10%減となることを強制する条件ではなく、独立した減収を評価する場合は既に生じた減収との差を扱う。</p>
+<h3 id="深刻ケースの規模を示す参考値">深刻ケースの規模を示す参考値</h3>
+<div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">参考規模</th>
+<th>出典・範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>資産被害</td>
+<td style="text-align: right;">約225兆円</td>
+<td>土木学会2025年報告書 要旨表1（内閣府の資産被害、ストック）</td>
+</tr>
+<tr class="even">
+<td>長期の経済損失</td>
+<td style="text-align: right;">約1,241兆円</td>
+<td>同表1（復興なしの累積経済被害。JST解説では発生後20年余り）</td>
+</tr>
+<tr class="odd">
+<td>資産被害と長期経済損失の単純合計</td>
+<td style="text-align: right;">約1,466兆円</td>
+<td>上記2項目の合計（SPEによる参照規模）</td>
+</tr>
+<tr class="even">
+<td>累積財政負担</td>
+<td style="text-align: right;">約506兆円</td>
+<td>同表1（一定の復興を想定した累積PB赤字拡大額、税収減47兆円＋復興費459兆円）</td>
+</tr>
+</tbody>
+</table></div>
+<p>政府と土木学会の推計は対象範囲・期間・価格基準等が異なる。土木学会の長期推計は復興の仮定によって被害が変わる。SPEの20年はモデルの暫定回復条件であり、外部推計の集計・回復期間と同一ではない。外部推計の厳密な集計期間・統一価格年は一次資料の確認範囲では特定できていない。人的・建物被害の最大値も、必ずしも同一の被害ケースを指すものではない。長期の経済被害は資産被害と経済損失の合算であり、財政負担をさらに加算して総被害とすることはしない。これらの参考値を一括して実計算へ入力するのでも、損失額をあらかじめ固定するのでもない。</p>
+<h2 id="5-比較ケース">5. 比較ケース</h2>
+<p>背景リスクを共通とした上で、次の4ケースを比較する。</p>
+<div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ケース</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BACKGROUND</td>
+<td>台湾有事・南海トラフを加えない。地域災害・気候変動等の背景リスクは維持する。</td>
+</tr>
+<tr class="even">
+<td>TAIWAN</td>
+<td>BACKGROUND に2027年台湾有事を加える。</td>
+</tr>
+<tr class="odd">
+<td>NANKAI</td>
+<td>BACKGROUND に2031年南海トラフ巨大地震を加える。</td>
+</tr>
+<tr class="even">
+<td>COMPOUND</td>
+<td>BACKGROUND に台湾有事と南海トラフ巨大地震の両方を加える。</td>
+</tr>
+</tbody>
+</table></div>
+<p>BACKGROUND は「すべてのリスクがない世界」ではない。全外生リスクを除く NONE や旧仕様 CURRENT は、必要に応じてモデル診断のための対照として使い、4ケースの主比較と区別する。</p>
+<p>複合危機では単独危機の損失額を機械的に足し合わせず、先行被害が残る中で後続被害が発生する経路を扱う。例えば、2026年12月6日の改訂試算では、台湾の残存損失率を T、南海トラフの損失率を N とし、複合の係数を 1 − (1 − T)(1 − N) とした。線形減衰を用いた試算では2031年に台湾の1%と南海トラフの10%が重なり、複合係数は10.9%となる。これは入力の組合せ例であり、実現GDPの損失率そのものではない。</p>
+<p>物価ショックも重複計上しない。例えば通常インフレ率を2%とする条件CのP2価格経路では、2027年の台湾有事による5ポイントの上乗せで同年の入力は7%となる。条件Aには別の名目・価格経路があり、結果を同一視しない。</p>
+<h2 id="6-危機下の評価">6. 危機下の評価</h2>
+<p>同じ成長経路・モデル条件・リスクケースについて、各施策の以下の指標を比較する。</p>
+<ul>
+<li>経済活動：実質・名目GDP、消費、投資、供給能力、未充足需要、物価。</li>
+<li>生活への影響：実質所得・賃金、家計負担、所得分布。把握可能な場合には雇用・人口流出等。</li>
+<li>財政：税収、社会保険料収入、基礎的財政収支、復興支出、資金調達余力、債務・利払い。</li>
+<li>被害と復興：資本毀損、官民の復旧支出、実質復旧量、未復旧残高、復旧に必要な期間。</li>
+</ul>
+<p>資産被害（ストック）とGDP損失（期間のフロー）、復旧支出と経済的損失を区別する。単年の損失、累積損失、期末の残存損失もそれぞれ表示する。復興支出によるGDPの増加だけで被災前の生活や資産が回復したとは評価しない。</p>
+<h2 id="7-計算実装の位置づけ2026年12月11日時点">7. 計算実装の位置づけ（2026年12月11日時点）</h2>
+<p>初期の簡易計算ではリスクを主として成長率・物価への係数で扱っていた。その後、台湾有事・南海トラフの共通リスク追加計算を経て、最新の共通統合実行基盤では、資本毀損、復旧資金、実質復旧量などの接続を含む比較計算を行っている。</p>
+<p>ただし、交通・電力・通信ごとの個別損失やその相互依存、地域別の人口流出・産業移転について、全国的に妥当性の確認された推計が完成したことを意味しない。復旧の財政的制約も設定に依存する。</p>
+<p>2026年12月6日の追加計算における直接税収減は主比較ではOFFであり、南海トラフの10%減収はGDP連動等で既に生じた減収の不足分を補う感度計算で扱った。こうした実装の有無と、上記の政策比較用の暫定条件は別に管理する。12月11日統合実計算の主比較の設定（BACKGROUND、TAIWAN、NANKAI、COMPOUND）には NANKAI_TAX の独立減収感度経路は含まれない。GDP・所得等を通じた減収とは別であり、結果収載時には使用した計算条件を明示する。</p>
+<p>最新統合実計算には未収束の系列や未連結・未検証の指標が含まれる。比較結果は計算条件・評価範囲・留保を明示して扱い、基本ショックの回復期間とGDP・資産・社会インフラが実際に回復する期間を混同しない。</p>
+<h2 id="8-参照資料">8. 参照資料</h2>
+<ul>
+<li>内閣府『南海トラフ巨大地震対策』（2025年の被害想定見直し）：<a href="https://www.bousai.go.jp/kohou/kouhoubousai/r07/113/news_02.html">内閣府 広報ぼうさい</a></li>
+<li>内閣府 南海トラフ巨大地震の被害想定（2025年3月）「9．被害額」88頁：<a href="https://www.bousai.go.jp/jishin/nankai/taisaku_wg_02/pdf/saidai_01.pdf#page=92">定量的な被害量</a></li>
+<li>財務省 財政制度等審議会・財政制度分科会資料（2026年4月17日、PDF21頁）：<a href="https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_fiscal_system/proceedings/material/zaiseia20260417/01.pdf#page=21">財政総論</a></li>
+<li>土木学会『2024年度 国土強靱化定量的脆弱性評価・報告書』（2025年6月11日公表）：<a href="https://jsce-ip.org/wp-content/uploads/2025/06/2025_Jun_jsceip_resilience_report_summary.pdf#page=1">要旨表1</a>、<a href="https://committees.jsce.or.jp/ip/node/11">委員会公表資料</a></li>
+<li>上記長期推計の解説：<a href="https://scienceportal.jst.go.jp/stories/20250626_e01/">JST Science Portal（2025年6月26日）</a></li>
+</ul>
+<p><a href="../index.html">トップへ戻る</a></p>
+</main>
+<footer>SUZUME PolicyCraft Engine</footer>
+</body>
+</html>

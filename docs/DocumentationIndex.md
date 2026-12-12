@@ -23,3 +23,34 @@ This index serves as the central directory for the SUZUME PolicyCraft Engine (SP
 ## Implementation and Reproduction
 
 - [M20 fixed F / SQ / N3 development baseline](../engine/baselines/f-sq-n3-20261130/README.md)
+
+## Policy Design
+
+- [StatusQuo](../policies/StatusQuo.md)
+- [FreedomPolicies](../policies/FreedomPolicies.md)
+- [New3linesPolicies](../policies/New3linesPolicies.md)
+- [NobleShiftPolicies](../policies/NobleShiftPolicies.md)
+- [ConstantRate3linesPolicies](../policies/ConstantRate3linesPolicies.md)
+
+## Common Conditions and Comparison
+
+- [Common Risk Events](CommonRiskEvents.md)
+- [Policy Comparison](PolicyComparison.md)
+
+## Individual Proposals
+
+- [End of Life Policy](../proposals/EndOfLifePolicy.md)
+- [Unabsorbed Consumption Tax](../proposals/Unabsorbed_consumption_tax.md)
+
+## Essays and Explanatory Materials
+
+- [BetweenGrowthAndDiscipline](essays/BetweenGrowthAndDiscipline.md)
+- [BetweenGrowthAndDiscipline_Compact](essays/BetweenGrowthAndDiscipline_Compact.md)
+- [TaxCollateral](essays/TaxCollateral.md)
+- [TaxCollateral_Otetsudai](essays/TaxCollateral_Otetsudai.md)
+- [TaxCollateral_Otetsudai_Kokusai](essays/TaxCollateral_Otetsudai_Kokusai.md)
+
+## Publication Preparation
+
+- [HTML entry point](../public/index.html) — Colab retrieval source; publication not yet approved.
+- [RP-024 Owner receipt](https://github.com/spe-flatvat/SPE/blob/e623259e1dd5058b99cca622775f82e9245793a3/handoff/rp024-publication-final-candidate-20261212/SPE_RP024_Owner_Formal_Adoption_Receipt_20261212.md)

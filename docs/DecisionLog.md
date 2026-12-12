@@ -1,8 +1,8 @@
 # Decision Log
 
-**Version:** v0.5
+**Version:** v0.6
 
-**Last Updated:** 2026-12-11
+**Last Updated:** 2026-12-12
 
 **Updated By:** Project Owner
 
@@ -31,6 +31,7 @@ Documentation mistakes and factual corrections are **not** recorded here; they b
 
 | ID | Status | Decision | Rationale | Phase |
 |----|--------|----------|-----------|-------|
+| **DL-014** | Approved | Adopt RP-024 revised policy documents as canonical policy design baseline. | Four-AI review and twenty Owner decisions; model integration and publication remain separate. | Post-M20 |
 | **DL-001** | Approved | Adopt **SUZUME Model** as the canonical internal model name and apply the transition retrospectively to Canonical Documents only. | The GitHub repository remains the sole Canonical Source. Retrospective updates are limited to Canonical Documents, while Non-Canonical materials are preserved as historical artifacts. See detailed resolution below. | 0.5 |
 | **DL-002** | Accepted | Remove the population target (85 million) as a hard evaluation constraint. | Since Specification v5, population is treated as a comparative indicator rather than a pass/fail criterion. | 0.5 |
 | **DL-003** | Accepted | Fix **α = 0.35**. | Prevent unnecessary model instability. Reconsider only if Phase 2 demonstrates a concrete analytical need. | 0.5 |
@@ -126,3 +127,16 @@ Together these documents form the project's **Governance Documents**.
 - A single event may appear in both documents when a design decision requires a documentation correction.
 - Deferred items are **intentional postponements**, not rejected ideas.
 
+
+
+### DL-014: RP-024 Policy Document Adoption
+
+- **Status:** Approved
+- **Decision Date:** 2026-12-12 JST
+- **Decision Authority:** Project Owner
+- **Decision:** Adopt revised RP-024 policy documents as canonical policy design baseline.
+- **Scope:** SQ, F, N3, N, C3, common risks, comparison, proposals and explanatory documents.
+- **Rationale:** Establish consistent policy design for subsequent simulation and provisional publication after four-AI review and twenty Owner decisions.
+- **Boundary:** Existing simulation specifications, historical calculations and fixed M20 baseline remain unchanged. Policy adoption does not authorize publication or validate simulation results.
+- **Evidence:** Policy documents formally adopted on 2026-12-12 ([Owner receipt](https://github.com/spe-flatvat/SPE/blob/e623259e1dd5058b99cca622775f82e9245793a3/handoff/rp024-publication-final-candidate-20261212/SPE_RP024_Owner_Formal_Adoption_Receipt_20261212.md), main commit `ed36668086af97f1b7cb43f86f694adab86c3b32`). HTML placed on main at `93cf2ed47837be6953de525fa5492348e2b7474f` for Colab retrieval. RP-024 remains PENDING overall; revised-policy model integration, calculation and publication remain incomplete. M18 SUSPENDED, M19/RP-023 HOLD, M20 COMPLETED and R4 deferred remain unchanged.
+- **Source:** `6d0db5e062c88e936fa4fa5f6611dd9ece8b135b`.

@@ -1,10 +1,10 @@
 # Project Status
 
-Version: v0.7
+Version: v0.8
 
 Status: Active
 
-Last Updated: 2026-12-11
+Last Updated: 2026-12-12
 
 ## Purpose
 
@@ -40,7 +40,7 @@ This document summarizes the current official state of the SPE project.
 - **M19 — HOLD.** The legacy M19–25 workstream remains on HOLD. Limited decisions and Slice A work are recorded in [the existing close-preparation report](https://github.com/spe-flatvat/SPE/blob/34a4eb5e6d258c8239e941441b22bdad2ba1b1c7/handoff/chatgpt-m19-rp023-close-preparation-20261202/Report.md).
 - **M20 — COMPLETED.** The [Owner completion decision](https://github.com/spe-flatvat/SPE/blob/3d53c415509dbc7f83cd3d907c50c15266c3f47f/handoff/chatgpt-m20-completion-20261202/SPE_M20_Owner_Completion_Receipt_20261202.md) dated 2026-12-02 records completion of the limited fixed F / SQ / N3 development baseline. The [operational baseline](../engine/baselines/f-sq-n3-20261130/README.md) was placed on main at [cd70349](https://github.com/spe-flatvat/SPE/commit/cd7034983ebf857f7f1b343e87b9d16bdaaef4a0) under [DL-013](../docs/DecisionLog.md#dl-013-m20-共通経済財政シミュレーション固定開発基準整備). The completion scope includes the recorded Colab reproduction and its verification limitations. The legacy M19–25 HOLD workstream retains its own status.
 - **RP-023 — HOLD.** See the [RP inventory](RPInventory.md) for review evidence.
-- **RP-024 — PENDING.** Formal issuance remains pending.
+- **RP-024 — PENDING (policy adoption completed).** Policy documents formally adopted on 2026-12-12 ([Owner receipt](https://github.com/spe-flatvat/SPE/blob/e623259e1dd5058b99cca622775f82e9245793a3/handoff/rp024-publication-final-candidate-20261212/SPE_RP024_Owner_Formal_Adoption_Receipt_20261212.md), main commit `ed36668086af97f1b7cb43f86f694adab86c3b32`). HTML placed on main at `93cf2ed47837be6953de525fa5492348e2b7474f` for Colab retrieval. RP-024 remains PENDING overall; revised-policy model integration, calculation and publication remain incomplete. M18 SUSPENDED, M19/RP-023 HOLD, M20 COMPLETED and R4 deferred remain unchanged.
 
 ## 2. Current Canonical Specification
 

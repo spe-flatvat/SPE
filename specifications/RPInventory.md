@@ -1,12 +1,12 @@
 # RPInventory
 
-Version: v0.7
+Version: v0.8
 
 Status: Fixed
 
-Last Updated: 2026-12-11
+Last Updated: 2026-12-12
 
-Updated By: Governance status sync
+Updated By: Project Owner
 
 ## Purpose
 
@@ -30,6 +30,8 @@ This document is an inventory, not a historical narrative.
 | **RP-021** | Historical Record | **Git Evidence Confirmed** | F-Scenario immigration ramp-up restoration commit; closure status not established by this inventory update |
 | **RP-022** | Closed | **Audit Complete with Documented Limitations** | Japan Government Bond Issuance and SPE Fiscal Model Consistency Audit; Section 51 closure recorded in commit `af4e42af1a66b22891301e70758e422b93cb2bb6`; residual verification handed over; M18 remains suspended pending separate compatibility review and authorization. |
 | **RP-023** | HOLD | **Review issuance confirmed; verification remains limited to the recorded scopes** | v0.3 distribution baseline `f4939211f1ab5b5848d3aa5293078bb651e2028b`; NR-01–03 review snapshot `2d747d2b4162d11b915575ffc791607a37ef95df`; E-01–04 review target `6b8406a966a464de5b29199b4c12e0535e6ac827` and approved manifest `50ed7ee771b53365ca9db1e723207a77879913c6`. Four responses and cross-review are preserved at `036c9435532c1f05fffc9de7acd0ed852b3e1d98` and `4389951293b5ff91bbfec58a613b30458e1fb544`. Delivery and receipt evidence varies by reviewer and snapshot. Formal acceptance, finding closure and release remain unconfirmed. HOLD reference `6679fd34583275600b0720373938181449c7e8cf`. |
+
+| **RP-024** | PENDING (policy adoption completed) | **Formal placement confirmed** | Policy documents formally adopted on 2026-12-12 ([Owner receipt](https://github.com/spe-flatvat/SPE/blob/e623259e1dd5058b99cca622775f82e9245793a3/handoff/rp024-publication-final-candidate-20261212/SPE_RP024_Owner_Formal_Adoption_Receipt_20261212.md), main commit `ed36668086af97f1b7cb43f86f694adab86c3b32`). HTML placed on main at `93cf2ed47837be6953de525fa5492348e2b7474f` for Colab retrieval. RP-024 remains PENDING overall; revised-policy model integration, calculation and publication remain incomplete. M18 SUSPENDED, M19/RP-023 HOLD, M20 COMPLETED and R4 deferred remain unchanged. |
 
 ## Notes
 

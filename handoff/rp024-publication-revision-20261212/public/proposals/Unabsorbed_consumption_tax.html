@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>損税（控除不能消費税相当額）の解消 | SPE</title>
+<style>*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:#f3f5f7;color:#18232d;font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;overflow-wrap:anywhere}
+header{background:#17364e;color:#fff;padding:16px max(18px,calc((100vw - 900px)/2));font-size:.95rem}
+header a{color:#fff} nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+main{max-width:950px;margin:24px auto;padding:clamp(16px,4vw,44px);background:white;border:1px solid #d9e1e7;border-radius:12px}
+h1,h2,h3,h4{line-height:1.5;color:#17364e}h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-top:0}
+h2{font-size:1.35rem;border-bottom:1px solid #d9e1e7;padding-bottom:8px;margin-top:2.2rem}h3{font-size:1.12rem;margin-top:1.7rem}
+a{color:#075a8b;text-underline-offset:3px}a:focus-visible,.table-scroll:focus-visible{outline:3px solid #e59b18;outline-offset:2px}
+li{margin:.35em 0}p{margin:1em 0}
+.table-scroll{max-width:100%;overflow-x:auto;margin:1.2rem 0;border:1px solid #d9e1e7;border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem;line-height:1.55;margin:0}
+table.wide{min-width:760px}th,td{padding:10px;vertical-align:top;border:1px solid #d9e1e7;text-align:left;overflow-wrap:normal;word-break:normal}
+th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}
+img{max-width:100%;height:auto;display:block;border-radius:8px}figure{margin:0}
+footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}
+@media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.92rem}th,td{padding:8px}header{padding:14px}footer{padding-top:16px}}
+@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}</style>
+</head>
+<body>
+<header><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../docs/PolicyComparison.html">施策比較</a><a href="../policies/StatusQuo.html">共通経済条件（SQ）</a></nav></header>
+<main>
+<h1 id="損税控除不能消費税相当額の解消">損税（控除不能消費税相当額）の解消</h1>
+<p>制度に固定化された経済資源の再循環 ― SPEにおける「経済的埋蔵金」という着想 ―</p>
+<p><strong>Version:</strong> 0.2<br />
+<strong>Last Updated:</strong> 2026-12-12</p>
+<h2 id="1-損税への着目">1. 損税への着目</h2>
+<p>SPE（SUZUME PolicyCraft Engine）では、当初からニュージーランド型のGST（Goods and Services Tax）を参考に、消費税の低率化、税率の統一、課税ベースの拡大を組み合わせる税制改革を構想していた。出発点は消費税5%への減税だけではなく、複雑な税率・非課税区分やインボイス制度に伴う事務負担を軽減することにあった。</p>
+<p>しかし、初期のシミュレーションでは、制度改革による経済効果を十分に説明できなかった。Geminiとの対話でモデルの前提を再検討する過程で、医療・教育・不動産等における控除不能消費税相当額が、事業活動や経済循環に与える影響に着目した。</p>
+<p>この気づきは、新たな財源が既に発見・確定されたことを意味しない。税率の変更だけでは捉えきれない税制の構造と、経済活動への伝達経路を明示的な評価対象とすることが、SPEの政策構想とモデル開発の転機となったのである。</p>
+<h2 id="2-損税とは何か">2. 損税とは何か</h2>
+<p>消費税の基本的な仕組みは、事業者が課税売上げに係る税額から、要件を満たす課税仕入れに係る税額を差し引くことにより、取引段階ごとの税の累積を防ぐものである。</p>
+<p>一方、社会保険医療、一定の学校教育、住宅の貸付け等、法令上の非課税取引に対応する課税仕入れの税額は、原則として控除できない。例えば、非課税の医療サービスを提供するために購入した医療機器・消耗品等には消費税がかかる場合があるが、その仕入税額を通常の方法で控除できない部分が生じる。</p>
+<p>本書では、このような <strong>控除不能消費税相当額を「損税」</strong> と呼ぶ。これは法令上の独立した税目ではなく、税制の仕組みによって事業者の原価に残る負担に着目した呼称である。</p>
+<p>非課税取引は、輸出等の税法上の免税取引（いわゆるゼロ税率に相当する取扱い）、課税対象の外にある不課税取引、事業者単位の納税義務の免除とは異なる。非課税取引に対応する控除不能額と、小規模事業者の免税点に関する問題を、一つの金額として混同しない。</p>
+<p>また、軽減税率の適用そのものが直ちに損税を生むわけではない。軽減税率は課税取引の税率区分であり、非課税による仕入税額控除の制限とは仕組みが異なる。税率の複雑さによる事務負担の問題と、控除不能額の問題は区別して評価する。</p>
+<h2 id="3-経済的埋蔵金という考え方">3. 「経済的埋蔵金」という考え方</h2>
+<p>控除できない税額は、事業者の負担として利益を圧縮するか、売価・利用料金等を通じて利用者に転嫁され得る。公定価格等によって価格転嫁が制約される分野では、設備投資、職員の処遇改善等に使える資源を圧迫することも考えられる。</p>
+<p>SPEでは、こうした制度上の制約によって十分に活用できていない民間の経済資源を、比喩的に「経済的埋蔵金」と位置づける。</p>
+<p>この比喩は、国庫内に滞留している現金や、制度を変えれば必ず回収できる特定額の財源を指すものではない。控除不能額の縮小によって事業者・利用者への負担の帰着がどのように変わり、設備投資、賃上げ、消費等へどの程度還流し得るかを検討するための概念である。</p>
+<h2 id="4-損税解消を目的とした税制改革">4. 損税解消を目的とした税制改革</h2>
+<p>F（Freedom）施策における構想は、次の措置を一つの改革として組み合わせることにある。</p>
+<ul>
+<li>最終的な消費税率を一律5%とする低率フラット化。</li>
+<li>医療・教育・土地・不動産等を課税ベースに組み込み、金融取引を除く広い商取引を対象とする課税ベースの拡大。</li>
+<li>控除可能な課税仕入れについて仕入税額控除を通じた税の累積を防ぐ仕組みの整備。</li>
+<li>税率・税務処理の単純化とインボイス制度の抜本的な簡素化。</li>
+<li>小規模事業者、家計及び従来の非課税分野等への影響を検討し、必要な移行支援を制度全体で設計すること。</li>
+</ul>
+<p>低い税率と広い課税ベースは、別々の政策ではなく、税の累積や税制に起因する資源配分の歪みを減らすという設計思想の下で組み合わせる。単一税率を採用するだけでは、残された非課税取引に対応する控除不能額は自動的には解消しない。金融等の非課税取引を残すため、全経済における控除不能額の完全消滅を意味しない。</p>
+<p>ニュージーランドのGSTは広い取引を課税対象とする税制の参考である。ただし、同国にも金融サービスや住宅賃貸等の非課税取引がある。SPEの金融取引を除く広域課税と5%という設計は、同国現行制度をそのまま採用するものではなく、SPE独自の政策構想である。</p>
+<h2 id="5-経済循環への伝達経路">5. 経済循環への伝達経路</h2>
+<h3 id="51-税制変更と事業者の負担">5.1 税制変更と事業者の負担</h3>
+<p>従来非課税だった取引を課税対象とすることで、対応する課税仕入れの税額のうち制度上控除可能となる部分が生じる。税率の低率化による仕入れ価格への影響も考慮する。</p>
+<p>例えば、税抜100万円の課税仕入れに10%の消費税がかかり、全額が非課税売上げに対応する場合、その仕入税額10万円は原則として控除できない。税率を5%に変更し、売上げを課税取引とする制度へ移行した場合、所定の要件を満たす仕入税額5万円は控除の対象となり得る。</p>
+<p>ただし、改革後には売上げにも消費税が課される。実際の利益、利用者の負担及び国庫の税収は、価格設定、売上構成、診療報酬・授業料等の制度、仕入れ及び税額控除の条件などにも依存する。この例は仕入税額控除の違いを示すもので、10万円がそのまま企業に還流するという試算ではない。</p>
+<p>同じ税抜仕入100万円について、旧非課税売上150万円と仮定した単純例を比較する（単位：万円、他の費用・補てん・控除調整等なし、全額控除可能と仮定）。</p>
+<div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table class="wide">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">旧非課税売上</th>
+<th style="text-align: right;">新5%・税抜売上維持</th>
+<th style="text-align: right;">新5%・利用者価格据置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>利用者支払</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">157.50</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr class="even">
+<td>税込仕入</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">105</td>
+</tr>
+<tr class="odd">
+<td>控除可能仕入税額</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td>当該事業者の納付額</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.50</td>
+<td style="text-align: right;">約2.14</td>
+</tr>
+<tr class="odd">
+<td>事業者の売上と仕入・納付の差額</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">約42.86</td>
+</tr>
+<tr class="even">
+<td>上流仕入税額を含むこの取引連鎖の税額（単純化）</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">7.50</td>
+<td style="text-align: right;">約7.14</td>
+</tr>
+</tbody>
+</table></div>
+<p>価格設定によって利用者負担と事業者の差額が変わる。差額は他の費用控除前であり純利益・再投資額ではない。取引連鎖の税額も全国税収ではない。</p>
+<h3 id="52-再投資賃上げへの活用">5.2 再投資・賃上げへの活用</h3>
+<p>負担構造の改善によって新たに利用可能となる資金を、例えば以下の用途へ再配分することを想定する。</p>
+<div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>分野</th>
+<th>資金活用の例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>医療</td>
+<td>医療機器・デジタル基盤の整備、専門職の処遇改善、地域医療・予防等への投資</td>
+</tr>
+<tr class="even">
+<td>教育</td>
+<td>教育設備の更新、人材確保、教育・訓練の充実</td>
+</tr>
+<tr class="odd">
+<td>不動産</td>
+<td>老朽化した建物・設備の更新、維持管理及び修繕</td>
+</tr>
+<tr class="even">
+<td>企業一般</td>
+<td>賃上げ、人材育成、設備投資、成長投資</td>
+</tr>
+</tbody>
+</table></div>
+<p>実際にどの程度が賃金、投資、価格引下げ等に回るかは、事業者の収支、需要、資金制約や制度設計によって異なる。控除不能額の解消分を全額投資や賃上げに回るものとして計算しない。</p>
+<h3 id="53-経済全体への波及">5.3 経済全体への波及</h3>
+<p>負担構造の改善が投資や賃金に結びつけば、供給能力や家計の可処分所得が変化し、消費と経済活動に波及する可能性がある。こうした効果は経済成長や税収にも影響し得る。</p>
+<p>一方、課税対象拡大による利用者の負担増や、制度移行費用、事業者の事務負担、供給制約によって便益が相殺される可能性もある。移行に伴う家計・事業者の負担と、公的財政への影響を併せて評価する必要がある。</p>
+<h2 id="6-税制の選択と移行上の課題">6. 税制の選択と移行上の課題</h2>
+<p>SPEの構想初期には、政策シミュレーター上で税制の変更を次の段階に分けて比較する考え方があった。</p>
+<div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>比較段階</th>
+<th>初期構想での例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>現状維持</td>
+<td>標準10%、軽減8%</td>
+</tr>
+<tr class="even">
+<td>食品減税</td>
+<td>標準10%、軽減8%、食品1%</td>
+</tr>
+<tr class="odd">
+<td>税率の統一</td>
+<td>10%の単一税率</td>
+</tr>
+<tr class="even">
+<td>課税ベースの拡大</td>
+<td>5%の単一税率と損税解消の制度改革</td>
+</tr>
+</tbody>
+</table></div>
+<p>これは税率変更だけのケースと、課税ベースを含む構造改革を区別するための初期の比較構想である。特定施策の正式税率経路や、現在のモデルで全段階が実装されていることを示すものではない。</p>
+<p>広域課税への移行には、従来非課税だった分野の利用者負担、小規模事業者の制度対応、社会保障の給付・負担、公定価格、取引記録等の変更を伴う。課税ベース拡大による増収だけを見込むのではなく、移行費用と負担変化を同時に計上することが不可欠である。</p>
+<p>インボイスを含む取引記録・徴税の仕組みは、仕入税額控除の適正性を維持しながら簡素化することを目指す。税務行政の効率化、個別特例に依存しない制度の透明性、家計・事業者間の公平性と、成長による財政の持続性を検討する。</p>
+<h2 id="7-speにおける政策比較とモデル実装">7. SPEにおける政策比較とモデル実装</h2>
+<p>損税解消はF施策における主要な構造改革の一つである。単一税率化を重視する施策であっても、課税ベースを拡大する範囲、移行支援を吸収できるか、税収・負担・成長のどれを優先するかによって政策設計は異なる。N3施策・C3施策（旧称F3）との違いも、税率の高低や統一だけでなく、このような設計思想から評価する。</p>
+<p>初期のモデルでは、損税解消による便益が利益率、設備投資、人材投資、賃金及び消費へ伝わる経路を追加し、試算した。この経路の導入によってGDP・賃金・税収の反応が変化したことは、モデル開発上の気づきであった。ただし、これだけで現実の税収弾性や成長効果の妥当性が実証されたわけではない。その後、共通統合実計算では、FのVAT関連の残余額の一部を投資に接続する仕組みを含めて計算し、投資への連結率0%、10%、25%、50%の感度比較を実施している。</p>
+<p>25%はモデル上の暫定的な計算設定であり、政策として配分を義務づけた値でも、事業者行動の実証によって較正された値でもない。GDP等への影響は連結率や成長経路、供給制約等に依存する。供給側の制度改革の効果や、個別産業における具体的な取引・価格変化等のすべてが検証済みというわけではない。</p>
+<p>したがって、損税解消による増収や成長効果を確定した財源、あるいは従来の税率をそのまま代替できる効果として扱わない。政策の狙いとモデルが現時点で表現できる範囲を分け、実計算によって便益・負担・限界を比較していく。</p>
+<p>経済規模、家計負担、投資、税収、財政収支及び供給制約等の共通評価指標は、<a href="../policies/StatusQuo.html">Status Quo（SQ）施策</a> に記載する。</p>
+<h2 id="結び">結び</h2>
+<p>損税への着目は、単なる低率化から、税制の構造が経済循環をどう変えるかという政策探索へとSPEの視野を広げた。</p>
+<p>損税解消の目的は、負担を別の主体へ移すことだけではない。税制を単純化し、民間における資源配分と経済活動を改善することにある。</p>
+<p>「制度に固定化された経済資源」を、誰がどのように負担し、制度変更によってどの資金が誰に戻り、投資・賃金・消費へどの程度循環し得るのか。その可能性と限界を、他の政策設計と共通の条件で検証していく。</p>
+<h2 id="参照資料">参照資料</h2>
+<ul>
+<li>国税庁：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6101.htm">消費税の基本的なしくみ</a></li>
+<li>国税庁：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6201.htm">非課税となる取引</a></li>
+<li>国税庁：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6205.htm">非課税と免税の違い</a></li>
+<li>国税庁：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6209.htm">非課税と不課税の違い</a></li>
+<li>国税庁：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6451.htm">仕入税額控除の対象となるもの</a></li>
+<li>New Zealand Inland Revenue：<a href="https://www.ird.govt.nz/gst/charging-gst/exempt-supplies">Exempt supplies</a>（ニュージーランドGSTの非課税取引）</li>
+</ul>
+<p><a href="../index.html">トップへ戻る</a></p>
+</main>
+<footer>SUZUME PolicyCraft Engine</footer>
+</body>
+</html>

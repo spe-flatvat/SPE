@@ -1,0 +1,56 @@
+{
+  "annual_rows": 360,
+  "fixed_replay_max_absolute_error": {
+    "real_gdp_trn": 0.0,
+    "nominal_gdp_trn": 0.0,
+    "tax_revenue_trn": 0.0,
+    "consumption_tax": 0.0,
+    "household_resource_nominal_trn": 0.0,
+    "consumption_real_trn": 0.0,
+    "investment_real_trn": 0.0,
+    "implicit_gdp_deflator": 0.0,
+    "pb": 0.0,
+    "central_pb": 0.0,
+    "gg_pb": 0.0,
+    "central_net_issuance": 0.0,
+    "central_debt": 0.0,
+    "central_uncovered_need": 0.0,
+    "gg_conditional_debt": 0.0,
+    "backlog_real_trn": 0.0,
+    "repairs_real_trn": 0.0,
+    "public_reconstruction_nominal_trn": 0.0,
+    "resource_room_nominal_trn": 0.0,
+    "funding_over_nominal_trn": 0.0,
+    "unmet_demand_real_trn": 0.0,
+    "vat_added_target_nominal_trn": 0.0
+  },
+  "unavailable_indicators": [
+    "actual sovereign debt",
+    "gross issuance and refinancing",
+    "official CPI",
+    "fully calibrated sector VAT or household income"
+  ],
+  "comparison_null": "Empty field denotes N/A, including F-only VAT incidence without fixed SQ/N3 equivalent.",
+  "checks": [
+    "complete annual keys",
+    "2026 equality",
+    "actual statutory rates",
+    "actual broadening and small business coverage",
+    "inherited C5, household and recovery identities"
+  ],
+  "revised_unconverged": [
+    {
+      "condition": "A",
+      "path": "NEGATIVE_M05",
+      "risk_case": "NANKAI",
+      "years": 30
+    },
+    {
+      "condition": "A",
+      "path": "NEGATIVE_M05",
+      "risk_case": "COMPOUND",
+      "years": 30
+    }
+  ],
+  "revised_funding_over_tolerance": []
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE｜政策シミュレーション比較</title>
+<style>
+:root{color-scheme:light;--ink:#172c27;--muted:#455d54;--rule:#d7e3dd;--paper:#fbfdfb;--accent:#196448}
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f0;color:var(--ink);font-family:"BIZ UDPGothic",system-ui,sans-serif;line-height:1.6}
+header{background:#143c32;color:#f7fff9;padding:1.6rem max(1rem,calc((100vw - 65rem)/2))}
+header p{margin:.15rem 0;font-size:.95rem}
+h1{margin:.2rem 0;font-size:clamp(1.5rem,4vw,2.35rem)}
+main{max-width:67rem;margin:auto;padding:1rem}
+section{background:var(--paper);border:1px solid var(--rule);border-radius:.75rem;margin-bottom:1rem;padding:clamp(.8rem,3vw,1.4rem)}
+h2{font-size:1.2rem;margin:.15rem 0 .7rem}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem}
+label{display:block;font-weight:650}
+select{width:100%;font:inherit;margin-top:.25rem;padding:.4rem .5rem;border:1px solid #7a9488;border-radius:.4rem;color:inherit;background:white;min-height:2.7rem}
+:focus-visible{outline:3px solid #267c73;outline-offset:3px}
+fieldset{border:none;margin:.65rem 0 0;padding:0} legend{font-weight:650}
+fieldset label{display:inline-flex;align-items:center;gap:.3rem;margin-right:1rem;min-height:2.6rem}
+input{accent-color:var(--accent)}
+canvas{display:block;width:100%;height:clamp(250px,47vw,410px)}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-weight:600;font-size:.9rem}
+.legend span::before{content:"";display:inline-block;width:1.5rem;border-top:3px solid var(--swatch);margin-right:.35rem;vertical-align:middle}
+.legend span:nth-child(2)::before{border-top-style:dashed}
+.legend span:nth-child(3)::before{border-top-style:dotted}
+.scroll{overflow:auto;max-height:30rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:right;padding:.45rem .65rem;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:#eaf3ec}
+a{color:#105b48} .note{font-size:.9rem;color:var(--muted)}
+.warning{border-left:4px solid #a05b17;background:#fff5e7;padding:.45rem .65rem}
+[hidden]{display:none}
+</style>
+<header>
+<p>SUZUME PolicyCraft Engine</p>
+<h1>政策シミュレーション比較</h1>
+<p>RP-024 系列B3 暫定比較候補 · 2026〜2055年の事前計算済み結果</p>
+</header>
+<main>
+<section aria-labelledby="filter-title">
+<h2 id="filter-title">比較条件</h2>
+<div class="filters">
+<label>事前計算の版<select id="version-select"><option value="BASE">BASE（B1基準）</option><option value="FACILITY">FACILITY（試験）</option><option value="FEEDBACK">FEEDBACK（試験）</option></select></label>
+<label>共通条件・成長経路
+<select id="route"><option value="C|NEGATIVE_M05">C／−0.5%経路</option><option value="C|BASE_1PCT">C／+1%経路</option><option value="A|NEGATIVE_M05">A／−0.5%経路</option></select></label>
+<label>危機条件<select id="risk"><option value="BACKGROUND">平時</option><option value="TAIWAN">台湾有事</option><option value="NANKAI">南海トラフ</option><option value="COMPOUND">複合危機</option></select></label>
+<label>比較指標<select id="metric"></select></label>
+</div>
+<fieldset id="policies"><legend>表示施策</legend>
+<label><input type="checkbox" value="SQ" checked>現状維持 SQ</label>
+<label><input type="checkbox" value="F" checked>F</label>
+<label><input type="checkbox" value="N3" checked>N3</label>
+</fieldset>
+</section>
+<section aria-labelledby="chart-title">
+<p id="model-note" class="note" aria-live="polite"></p>
+<h2 id="chart-title">年次推移</h2>
+<p id="status" class="warning" role="status" hidden></p>
+<div class="legend" id="legend"></div>
+<canvas id="chart" aria-label="選択した年次指標のグラフ" role="img"></canvas>
+<div class="scroll" tabindex="0" aria-label="年次値の表"><table id="annual"><thead></thead><tbody></tbody></table></div>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits">出典と計算上の制約</h2>
+<ul>
+<li>画面の選択は固定済み系列の切替です。任意条件の再計算機能はありません。</li>
+<li>Fの部門別広基化は2033〜35年の等分進捗、保険料軽減は個人基準・最大35%の暫定設定です。Fの増収配分を暫定試算しました。正式な対象税収・財源・停止条件はN/Aです。2033年より前の固定対照差は既存の食料品税率・保険料資格経路を含み、B1の2036年配分による差はありません。</li>
+<li>N3の75歳移行は既存の粗いコホート推計です。N3の暫定税率はB1の固定列です。確定した判定はN/A。所得代理値と前年復旧残高による試算で、2035年は中間評価と区別しています。</li>
+<li>30%は税収規模の再検討基準。社会保険料を別掲します。5%トリガーは分子が未定義のため判定していません。</li>
+<li>債務と資金不足はモデルの条件付き指標です。未収束系列は参考値、家計五分位は29セルから得た代理値です。N・C3はN/A、R4は実装保留です。</li>
+<li>復旧の終了と供給上限への到達は別の指標です。供給余力や危機損失差は順位付けに使いません。</li>
+</ul>
+<p class="note">政策本文 <a id="policy-source"></a> ／ 計算基盤 <a id="model-source"></a> ／ 依頼版 <span id="version"></span></p>
+<p>年次CSV <a href="../Annual_BASE.csv">BASE</a> ／ <a href="../Annual_FACILITY.csv">FACILITY（F）</a> ／ <a href="../Annual_FEEDBACK.csv">FEEDBACK</a></p>
+</section>
+</main>
+<noscript>比較表示にはJavaScriptが必要です。計算原本は各モデルの年次CSVに収録されています。</noscript>
+<script>window.SPE_ROWS={};</script><script src="BASE.js"></script><script src="FACILITY.js"></script><script src="FEEDBACK.js"></script>
+<script>
+"use strict";
+const data={"metrics": {"real_gdp_trn": ["実質GDP", "実質兆円"], "nominal_gdp_trn": ["名目GDP", "兆円"], "desired_real_trn": ["希望需要", "実質兆円"], "supply_potential_real_trn": ["供給上限", "実質兆円"], "unmet_demand_real_trn": ["未充足需要", "実質兆円"], "headroom": ["供給上限−希望需要", "実質兆円"], "c5_other_desired": ["C5 その他希望需要差（対SQ）", "実質兆円"], "c5_unmet_effect": ["C5 上限制約差（対SQ）", "実質兆円"], "capital_policy_stock_real_trn": ["政策資本ストック代理値", "実質兆円"], "capital_service_real_trn": ["共通物的資本サービス", "実質兆円"], "market_investment": ["需給フィードバックの設備注文振替", "実質兆円"], "market_stock": ["需給フィードバック差分資本", "実質兆円"], "facility_net_service": ["施設資本サービスの置換差", "実質兆円"], "investment_real_trn": ["既存投資表示", "実質兆円"], "investment_with_market": ["既存投資表示＋設備注文振替", "実質兆円"], "effective_labor": ["有効労働（比較可能な系列）", "人相当"], "implicit_gdp_deflator": ["GDPデフレータ", "指数"], "consumption_real_trn": ["実質消費", "実質兆円"], "tax_revenue_trn": ["税収", "兆円"], "gg_pb": ["一般政府PB", "兆円"], "central_debt": ["中央条件付き債務", "兆円"], "central_uncovered_need": ["中央未充当必要額", "兆円"], "central_interest_paid": ["中央利払い", "兆円"], "central_assets": ["中央条件付き資産", "兆円"], "household_resource_nominal_trn": ["家計名目資源代理値", "兆円"], "q1_cash_per_household": ["家計第1五分位 可処分現金代理値", "円／世帯"], "q2_cash_per_household": ["家計第2五分位 可処分現金代理値", "円／世帯"], "q3_cash_per_household": ["家計第3五分位 可処分現金代理値", "円／世帯"], "q4_cash_per_household": ["家計第4五分位 可処分現金代理値", "円／世帯"], "q5_cash_per_household": ["家計第5五分位 可処分現金代理値", "円／世帯"], "backlog_real_trn": ["復旧残高", "実質兆円"], "reconstruction_net_demand_real_trn": ["純復旧需要", "実質兆円"], "public_reconstruction_nominal_trn": ["復興公費", "兆円"], "recovery_year": ["復旧終了年", "年"], "resource_room_nominal_trn": ["復旧の名目資金室", "兆円"], "n3_rate_pct": ["N3 暫定VAT標準税率", "%"], "tax_ratio_pct": ["税収／名目GDP", "%"], "social_contributions": ["社会保険料（一般政府）", "兆円"], "risk_signed": ["GDP年差（同一モデル・政策の平時比）", "実質兆円"], "risk_signed_cumulative": ["GDP符号付き累積差（平時比）", "実質兆円"], "risk_loss_cumulative": ["GDP損失のみ累計（平時比）", "実質兆円"], "risk_loss_pct": ["GDP年次損失率（絶対損失のみ）", "%"], "risk_loss_cumulative_pct": ["GDP累積損失率（絶対損失のみ）", "%"], "risk_signed_cumulative_pct": ["GDP符号付き累積差率（平時比）", "%"], "size_effect": ["規模効果（SQ比追加危機差）", "実質兆円"], "sensitivity_effect": ["感応度効果（SQ比追加危機差）", "実質兆円"], "gdp_delta_base": ["GDP水準差（BASE比）", "実質兆円"], "gdp_delta_base_background": ["平時GDP水準差（BASE比）", "実質兆円"], "gdp_paired_effect": ["危機効果の差の差（BASE比）", "実質兆円"]}, "version": "622fa8b553b13329c247583f02ccba40bfc44290", "policy_source": "ed36668086af97f1b7cb43f86f694adab86c3b32", "model_source": "7b74465a4e6989ef6d1b29700f4bc13d69a399b2"};
+const chart = document.getElementById("chart");
+const labels = {SQ:"現状維持 SQ",F:"F",N3:"N3"};
+const colors = {SQ:"#30578a",F:"#126346",N3:"#9b461d"};
+const dashes = {SQ:[],F:[7,4],N3:[2,4]};
+const metrics = Object.keys(data.metrics);
+const metric = document.getElementById("metric");
+for (const key of metrics) metric.add(new Option(data.metrics[key][0], key));
+for (const [el,sha] of [["policy-source",data.policy_source],["model-source",data.model_source]]) {
+  const a=document.getElementById(el);
+  a.textContent=sha.slice(0,12); a.href="https://github.com/spe-flatvat/SPE/commit/"+sha;
+}
+document.getElementById("version").textContent=data.version.slice(0,12);
+const format = new Intl.NumberFormat("ja-JP",{maximumFractionDigits:2});
+function tableCell(row,tag,value) {
+  const cell=document.createElement(tag);cell.textContent=value;row.append(cell);
+}
+function redraw(){
+  const model=document.getElementById("version-select").value;
+  const [condition,path]=document.getElementById("route").value.split("|");
+  const risk=document.getElementById("risk").value;
+  const policies=Array.from(document.querySelectorAll("#policies input:checked"),n=>n.value);
+  const field=6+metrics.indexOf(metric.value);
+  const [title,unit]=data.metrics[metric.value];
+  const series=Object.fromEntries(policies.map(p=>[p,(SPE_ROWS[model==='FACILITY'&&p!=='F'?'BASE':model]||[]).filter(r=>r[0]===condition&&r[1]===path&&r[2]===risk&&r[3]===p)]));
+  const warning=policies.filter(p=>series[p].some(r=>!r[5]));
+  const status=document.getElementById("status");
+  status.textContent=!policies.length?"比較する施策を選んでください。":warning.length?"復旧計算が未収束の参考値を含む施策 "+warning.join("、"):"";
+  status.hidden=!status.textContent;
+  document.getElementById("model-note").textContent={
+    BASE:"BASE。B1固定基準。N3の暫定税率列を固定。",
+    FACILITY:"FACILITY。F教育施設資本台帳の試験。SQ・N3はBASEを参照。",
+    FEEDBACK:"FEEDBACK。共通の前年需給差5%、前年GDP1%上限の試験。係数は未較正、正式採用前。"
+  }[model];
+  const legend=document.getElementById("legend");
+  legend.replaceChildren(...policies.map(p=>{const span=document.createElement("span");span.style.setProperty("--swatch",colors[p]);span.textContent=labels[p];return span;}));
+  const header=document.getElementById("annual").tHead;
+  header.replaceChildren();
+  const h=header.insertRow();tableCell(h,"th","年");
+  for(const p of policies) tableCell(h,"th",labels[p]+"（"+unit+"）");
+  const body=document.getElementById("annual").tBodies[0];body.replaceChildren();
+  if(policies.length) for(let year=2026;year<=2055;year++){
+    const line=body.insertRow();tableCell(line,"th",year);
+    for(const p of policies){
+      const v=series[p][year-2026]?.[field];
+      tableCell(line,"td",Number.isFinite(v)?format.format(v):"N/A");
+    }
+  }
+  document.getElementById("chart-title").textContent=title+"（"+unit+"）";
+  const width=chart.clientWidth,height=chart.clientHeight, dpr=window.devicePixelRatio||1;
+  chart.width=width*dpr;chart.height=height*dpr;
+  const ctx=chart.getContext("2d");ctx.scale(dpr,dpr);
+  const numbers=Object.values(series).flatMap(rows=>rows.map(r=>r[field]).filter(Number.isFinite));
+  if(!numbers.length){ctx.fillStyle="#455d54";ctx.fillText("表示可能な計算値がありません。",16,32);return;}
+  const low=Math.min(...numbers),high=Math.max(...numbers), pad=(high-low)*.08||1;
+  const min=low-pad,max=high+pad;
+  const left=76,right=width-14,top=13,bottom=height-36;
+  const x=year=>left+(right-left)*(year-2026)/29;
+  const y=v=>bottom-(bottom-top)*(v-min)/(max-min);
+  ctx.font="11px system-ui";
+  ctx.textAlign="right";
+  for(let i=0;i<=4;i++){
+    const v=min+(max-min)*i/4;ctx.strokeStyle="#d7e3dd";ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();
+    ctx.fillStyle="#455d54";ctx.fillText(format.format(v),left-6,y(v)+4);
+  }
+  ctx.textAlign="center";
+  for(const year of [2026,2035,2045,2055])ctx.fillText(String(year),Math.min(right-9,x(year)),bottom+20);
+  for(const p of policies){
+    ctx.strokeStyle=colors[p];ctx.lineWidth=2.4;ctx.setLineDash(dashes[p]);ctx.beginPath();
+    let next=true;
+    for(const row of series[p]){
+      const v=row[field];if(!Number.isFinite(v)){next=true;continue;}
+      if(next)ctx.moveTo(x(row[4]),y(v));else ctx.lineTo(x(row[4]),y(v));next=false;
+    }
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+}
+for(const input of document.querySelectorAll("select,input"))input.addEventListener("change",redraw);
+window.addEventListener("resize",redraw);
+redraw();
+</script>
+</html>

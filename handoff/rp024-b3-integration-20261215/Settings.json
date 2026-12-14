@@ -1,0 +1,18 @@
+{
+  "default": "BASE",
+  "valid_models": ["BASE", "FACILITY", "FEEDBACK"],
+  "facility_applies_to": ["F"],
+  "facility_reference": {"SQ": "BASE", "N3": "BASE"},
+  "facility_formula_commit": "a913eda56263460b40940c3c0ee5445117642218",
+  "feedback_applies_to": ["SQ", "F", "N3"],
+  "feedback_formula_commit": "aed2efb782cec396f2554efbd5286508449e2f1f",
+  "feedback_scenario_response": 0.05,
+  "feedback_reallocation_cap_prior_real_gdp": 0.01,
+  "n3_vat_schedule_commit": "7b74465a4e6989ef6d1b29700f4bc13d69a399b2",
+  "n3_vat_reassessment": false,
+  "base_replay_only": "C/NEGATIVE_M05 BACKGROUND and COMPOUND",
+  "years": [2026, 2055],
+  "conditions": [["C", "NEGATIVE_M05"], ["C", "BASE_1PCT"], ["A", "NEGATIVE_M05"]],
+  "risks": ["BACKGROUND", "TAIWAN", "NANKAI", "COMPOUND"],
+  "approved": false
+}

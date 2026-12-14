@@ -1,0 +1,50 @@
+[
+ {
+  "id": "P01",
+  "desc": "data.json 1080行×18値がAnnual.csv(candidate)と一致(浮動小数点同値、未収束フラグ含む)",
+  "result": "PASS",
+  "detail": "mismatch=0, max abs=0.00e+00"
+ },
+ {
+  "id": "P02",
+  "desc": "data.json の未収束行は60(2系列×30年)",
+  "result": "PASS",
+  "detail": "60"
+ },
+ {
+  "id": "P03",
+  "desc": "index.html 埋込JSONがdata.jsonと同一",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "P04",
+  "desc": "index.html が外部スクリプト・外部CSS・外部画像を読み込まない(外部リンクは出典への href のみ)",
+  "result": "PASS",
+  "detail": "['https://github.com/spe-flatvat/SPE/commit/']"
+ },
+ {
+  "id": "P05",
+  "desc": "必須の注記文言が index.html に存在",
+  "result": "PASS",
+  "detail": "[]"
+ },
+ {
+  "id": "P06",
+  "desc": "指標の単位(実質/名目/%)が変数名の定義と整合",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "P07",
+  "desc": "version/policy_source/model_source が Settings.json の request/policy/integrated と一致",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "P08",
+  "desc": "2026年SQ 第1〜5五分位の可処分現金代理値が単調増加(円/世帯)",
+  "result": "PASS",
+  "detail": "[1321086, 2694498, 4119406, 6020794, 10480366]"
+ }
+]

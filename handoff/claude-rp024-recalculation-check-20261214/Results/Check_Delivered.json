@@ -1,0 +1,279 @@
+{
+ "checks": [
+  {
+   "id": "S01",
+   "desc": "Annual.csv 行数1440、candidate 1080、VAT_OFF/OFF_FIXED 各180",
+   "result": "PASS",
+   "detail": "{'candidate': 1080, 'VAT_OFF': 180, 'OFF_FIXED': 180}"
+  },
+  {
+   "id": "S02",
+   "desc": "キー一意(scenario,condition,path,risk,policy,year)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "S03",
+   "desc": "主系列36=3経路×4危機×3政策、年次2026-2055各30",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "I01",
+   "desc": "税収=所得税+法人税+消費税+その他税(全行)",
+   "result": "PASS",
+   "detail": "max gap 0.000e+00"
+  },
+  {
+   "id": "I02",
+   "desc": "税収比=税収/名目GDP×100(再計算)",
+   "result": "PASS",
+   "detail": "max gap 0.000e+00"
+  },
+  {
+   "id": "I03",
+   "desc": "税収比30%以上フラグ年次=300(Report記載)と定義(>=30)に一致",
+   "result": "PASS",
+   "detail": "flag=300, recomputed>=30:300"
+  },
+  {
+   "id": "I04",
+   "desc": "資金室超過(funding_over_nominal_trn)全行0",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "C01",
+   "desc": "SQ・N3(全年次・全metrics・全scenario)が旧統合結果と一致(CSV精度内)",
+   "result": "PASS",
+   "detail": "max|SQ|=0.00e+00 max|N3|=0.00e+00"
+  },
+  {
+   "id": "C02",
+   "desc": "F の2026年が旧と一致",
+   "result": "PASS",
+   "detail": "0.00e+00"
+  },
+  {
+   "id": "R01",
+   "desc": "Report記載のF旧版差12行(2033-35累積 GDP/税収/GG PB)をAnnual.csvと旧結果から再計算して一致",
+   "result": "PASS",
+   "detail": "12 rows"
+  },
+  {
+   "id": "R02",
+   "desc": "Report 2055年表(平時/複合危機×SQ/F/N3)の6指標をAnnual.csvから再計算して一致",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "V01",
+   "desc": "主系列の未収束は A/NEGATIVE_M05 の COMPOUND・NANKAI の F の2系列のみ",
+   "result": "PASS",
+   "detail": "[('A', 'NEGATIVE_M05', 'COMPOUND', 'F'), ('A', 'NEGATIVE_M05', 'NANKAI', 'F')]"
+  },
+  {
+   "id": "N01",
+   "desc": "未定義条件(GDP比5%正式判定、50/50配分基礎・返済・還元)が主系列で値を持たない(N/A)",
+   "result": "PASS",
+   "detail": "{'gdp_5pct_formal_trigger': {'': 1080}, 'f_increment_allocation_base': {'': 1080}, 'f_transition_debt_repayment': {'': 1080}, 'f_increment_household_return': {'': 1080}}"
+  },
+  {
+   "id": "N02",
+   "desc": "社会保険料(別掲)が全主系列に値を持ち、4税目に含まれない",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "B01",
+   "desc": "2026基準: SQ・F・N3の実質GDP580/名目GDP600/税収137.32が同一",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F01",
+   "desc": "F税率経路: 2027-29年 標準10%/食料品1%、2030-32年 8%統一、2033年以降5%",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F02",
+   "desc": "広基化(医療・教育・住宅賃貸・土地)の被覆: 2033年1/3、2034年2/3、2035年全量(暫定)、2032年以前0",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F03",
+   "desc": "小規模事業者ランプ: 2027年0、2028年1/3、2029年2/3、2030年1(広基化とは別ランプ)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F04",
+   "desc": "本人保険料軽減の最大率0.35(30〜40%の中央値、暫定)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F05",
+   "desc": "予測超過基金収入(fund_income_trn)が全年0(停止)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "F06",
+   "desc": "既存の2028-30年移行支援以外の移行支援(2033-35年追加支援)が金額0(N/A)",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "results": {
+  "tax30_by_policy": {
+   "N3": 300
+  },
+  "max_diff_vs_old": {
+   "SQ": 0.0,
+   "F2026": 0.0,
+   "F_le2032_main": 0.9513052132369921,
+   "N3": 0.0
+  },
+  "F_le2032_main_maxdiff": 0.9513052132369921,
+  "F_2033_35_cum_diff": {
+   "C/NEGATIVE_M05/BACKGROUND": [
+    6.105,
+    -15.837,
+    -20.842
+   ],
+   "C/NEGATIVE_M05/TAIWAN": [
+    5.558,
+    -16.829,
+    -22.119
+   ],
+   "C/NEGATIVE_M05/NANKAI": [
+    0.207,
+    -14.78,
+    -19.935
+   ],
+   "C/NEGATIVE_M05/COMPOUND": [
+    0.2,
+    -15.722,
+    -21.136
+   ],
+   "C/BASE_1PCT/BACKGROUND": [
+    9.454,
+    -18.277,
+    -23.746
+   ],
+   "C/BASE_1PCT/TAIWAN": [
+    9.344,
+    -19.389,
+    -25.139
+   ],
+   "C/BASE_1PCT/NANKAI": [
+    0.231,
+    -17.074,
+    -22.783
+   ],
+   "C/BASE_1PCT/COMPOUND": [
+    0.223,
+    -18.128,
+    -24.124
+   ],
+   "A/NEGATIVE_M05/BACKGROUND": [
+    0.499,
+    -15.109,
+    -20.259
+   ],
+   "A/NEGATIVE_M05/TAIWAN": [
+    0.187,
+    -16.1,
+    -21.542
+   ],
+   "A/NEGATIVE_M05/NANKAI": [
+    0.19,
+    -14.181,
+    -19.161
+   ],
+   "A/NEGATIVE_M05/COMPOUND": [
+    0.184,
+    -15.123,
+    -20.367
+   ]
+  },
+  "nonconverged_main": [
+   "A/NEGATIVE_M05/COMPOUND/F",
+   "A/NEGATIVE_M05/NANKAI/F"
+  ],
+  "nonconverged_all": [
+   "candidate/A/NEGATIVE_M05/COMPOUND/F",
+   "candidate/A/NEGATIVE_M05/NANKAI/F"
+  ],
+  "values_gdp_5pct_formal_trigger": {
+   "": 1080
+  },
+  "values_f_increment_allocation_base": {
+   "": 1080
+  },
+  "values_f_transition_debt_repayment": {
+   "": 1080
+  },
+  "values_f_increment_household_return": {
+   "": 1080
+  },
+  "n3_review_values": {
+   "": 360
+  },
+  "n3_review_nonN3": {
+   "": 720
+  },
+  "base2026": {
+   "SQ": [
+    580.0,
+    600.0,
+    137.321568
+   ],
+   "F": [
+    580.0,
+    600.0,
+    137.321568
+   ],
+   "N3": [
+    580.0,
+    600.0,
+    137.321568
+   ]
+  },
+  "small_business_ramp": {
+   "2027": [
+    0.0
+   ],
+   "2028": [
+    0.3333
+   ],
+   "2029": [
+    0.6667
+   ],
+   "2030": [
+    1.0
+   ],
+   "2031": [
+    1.0
+   ]
+  },
+  "transition_support_by_year_range": {
+   "2028": [
+    0.104,
+    0.109
+   ],
+   "2029": [
+    0.106,
+    0.111,
+    0.112
+   ],
+   "2030": [
+    0.108,
+    0.114
+   ]
+  }
+ }
+}

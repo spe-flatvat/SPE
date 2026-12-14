@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPE｜ブラウザ内計算試験</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#142b23;background:#edf4ef}
+body{max-width:58rem;margin:auto;padding:1rem;line-height:1.55}
+header{background:#153c32;color:#f5fff8;border-radius:.8rem;padding:1.25rem}
+main{background:#fff;margin-top:1rem;padding:1.25rem;border:1px solid #d5e4db;border-radius:.8rem}
+h1{font-size:clamp(1.3rem,5vw,2rem);margin:.2rem 0}
+h2{font-size:1.12rem}
+button{font:inherit;padding:.55rem .9rem;margin:.25rem .25rem .25rem 0;border-radius:.35rem;border:1px solid #196448;background:#196448;color:white}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #496c96;outline-offset:3px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.4rem .6rem;text-align:right;border-bottom:1px solid #d5e4db}
+th:first-child,td:first-child{text-align:left}
+#status{color:#445a51}
+</style>
+<header><h1>ブラウザ内計算試験</h1><div>SPE 系列C · SQ／C／NEGATIVE_M05／平時 · 2026〜2055年</div></header>
+<main>
+<h2>計算結果</h2>
+<p>固定結果はすぐに表示できます。実計算を開始したときにPythonランタイムを読み込みます。</p>
+<button id="start">ブラウザ内で実計算</button><button id="cancel" disabled>中断</button><button id="fixed">固定結果を表示</button>
+<p id="status" role="status" aria-live="polite">固定結果を読み込み中</p>
+<h2 id="view">固定済み比較結果</h2>
+<div class="scroll" tabindex="0" aria-label="年次結果表">
+<table><thead><tr><th>年</th><th>実質GDP</th><th>税収</th><th>一般政府PB</th><th>復旧残高</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div>
+<p>金額は兆円。GDP・復旧残高は実質、税収・PBは名目。利用者実計算は試験値です。</p>
+</main>
+<noscript>この試作を利用するにはJavaScriptが必要です。</noscript>
+<script src="app.js" defer></script>
+</html>

@@ -1,0 +1,15 @@
+{
+  "type": "error",
+  "message": "PythonError: Traceback (most recent call last):\n  File \"/lib/python312.zip/_pyodide/_base.py\", line 523, in eval_code\n    .run(globals, locals)\n     ^^^^^^^^^^^^^^^^^^^^\n  File \"/lib/python312.zip/_pyodide/_base.py\", line 357, in run\n    coroutine = eval(self.code, globals, locals)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<exec>\", line 5, in <module>\n  File \"/spe/Browser.py\", line 95, in run\n    _, result=model.run_group((\"candidate\",condition,path,risk,metadata[\"mode\"]))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/spe/Integrated.py\", line 335, in run_group\n    background = self.evaluate(condition, path, None, background_options)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/spe/Integrated.py\", line 204, in evaluate\n    result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/spe/Browser.py\", line 40, in run_child\n    runpy.run_path(filename, run_name=\"__main__\")\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/spe/fixed/Run.py\", line 222, in <module>\n    macro(Path(dest),c,p,case,json.loads(options))\n  File \"/spe/fixed/Run.py\", line 163, in macro\n    Calibration.worker(out,condition,path,\"COMMON_05\")\n  File \"/spe/tmpaj4rf_aw/support/Calibration.py\", line 125, in worker\n  File \"c41_n3_wrapper\", line 295, in run_n3\n  File \"/spe/tmpaj4rf_aw/tree/handoff/chatgpt-n3-gdp-gap-causal-attribution-20261123/Attribution_Runtime.py\", line 13, in build\n  File \"/spe/tmpaj4rf_aw/tree/handoff/chatgpt-n3-assumptions-specification-calibration-separation-20261123/Sensitivity_Runtime.py\", line 29, in build\n  File \"/spe/tmpaj4rf_aw/tree/handoff/chatgpt-n3-sfa-cash-reconciliation-20261122/N3_SFA_Reproduce.py\", line 22, in __init__\n  File \"/spe/tree/handoff/chatgpt-n3-transition-financing-full-dynamics-20261122/N3_Transition_Reproduce.py\", line 26, in __init__\n    if subprocess.run(['git','cat-file','-e',pin],cwd=root,capture_output=True).returncode:subprocess.run(['git','fetch','origin',pin],cwd=root,check=True)\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/lib/python312.zip/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/lib/python312.zip/subprocess.py\", line 818, in __init__\n    raise OSError(\nOSError: [Errno 138] emscripten does not support processes.\n",
+  "phases": {
+    "bootstrap_ms": 1770.6999999999534,
+    "packages_ms": 677,
+    "model_upload_ms": 4068.399999999907
+  },
+  "memory": {
+    "after_bootstrap": 20971520,
+    "latest_stdout": 108527616,
+    "after_packages": 25165824,
+    "before_computation": 25165824
+  }
+}

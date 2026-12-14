@@ -1,0 +1,60 @@
+"use strict";
+const fs=require("node:fs");
+const assert=require("node:assert/strict");
+const {chromium}=require("playwright");
+
+(async()=>{
+  const executablePath=process.argv[2];
+  const address=process.argv[3];
+  const out=process.argv[4];
+  const browser=await chromium.launch({executablePath,headless:true,args:["--no-sandbox","--no-proxy-server"]});
+  const ctx=await browser.newContext({viewport:{width:390,height:844}});
+  const page=await ctx.newPage();
+  const responses=[];
+  const observed=[];
+  ctx.on("request",r=>observed.push(r.url()));
+  ctx.on("requestfinished",r=>responses.push((async()=>{
+    const rsp=await r.response();
+    return {name:new URL(r.url()).pathname,status:rsp?.status(),...await r.sizes()};
+  })().catch(error=>({measurement_error:String(error)}))));
+  await page.goto(address);
+  await page.waitForFunction(()=>document.querySelectorAll("#rows tr").length===30);
+  assert(!observed.some(s=>s.includes("/runtime/")));
+  const cdp=await ctx.newCDPSession(page);
+  await cdp.send("Network.enable");
+  await cdp.send("Network.setCacheDisabled",{cacheDisabled:true});
+  await page.evaluate(()=>window.addEventListener("spe-execution",e=>window.execution=e.detail));
+  const started=Date.now();
+  await page.click("#start");
+  await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("SPE: macro and fiscal run")||window.execution,{},{timeout:45000});
+  await page.click("#fixed");
+  assert.match(await page.locator("#view").innerText(),/固定済み/);
+  await page.waitForFunction(()=>window.execution,{},{timeout:175000});
+  const execution=await page.evaluate(()=>window.execution);
+  execution.click_to_completion_ms=Date.now()-started;
+  execution.browser=browser.version();
+  execution.user_agent=await page.evaluate(()=>navigator.userAgent);
+  execution.page_js_heap_bytes=(await cdp.send("Runtime.getHeapUsage")).usedSize;
+  execution.viewport=page.viewportSize();
+  execution.responses=await Promise.allSettled(responses);
+  fs.writeFileSync(out,JSON.stringify(execution,null,2)+"\n");
+  if(execution.type!=="result")throw Error(JSON.stringify(execution).slice(-2200));
+  assert.equal(execution.result.rows.length,30);
+  assert.match(await page.locator("#view").innerText(),/再計算/);
+  await page.click("#start");
+  await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("SPE: macro and fiscal run"),{},{timeout:45000});
+  await page.click("#cancel");
+  assert.match(await page.locator("#status").innerText(),/中断/);
+  assert.equal(await page.locator("#rows tr").count(),30);
+  assert(await page.locator("#start").isEnabled());
+  await ctx.route("**/runtime/pyodide.js",route=>route.abort());
+  await page.click("#start");
+  await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("エラー"),{},{timeout:20000});
+  assert.equal(await page.locator("#rows tr").count(),30);
+  execution.interaction={no_runtime_on_initial_view:true,
+    fixed_view_click_during_calculation:true,calculation_cancelled_and_returned_to_fixed:true,
+    failed_runtime_returned_to_fixed:true};
+  fs.writeFileSync(out,JSON.stringify(execution,null,2)+"\n");
+  console.log("Browser calculation and UI checks passed");
+  await browser.close();
+})().catch(e=>{console.error(e);process.exit(1);});

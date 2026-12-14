@@ -1,0 +1,16 @@
+{
+  "model": "MARKET_REALLOC",
+  "comparison": "fixed B2 native candidate, no B1 alternative N3 VAT or B2-3 facility rule",
+  "condition": "C",
+  "path": "NEGATIVE_M05",
+  "risks": ["BACKGROUND", "COMPOUND"],
+  "signed_gap": "desired demand minus supply capacity, real trillion yen, positive or negative",
+  "lag_years": 1,
+  "response_fraction": 0.05,
+  "maximum_gross_reallocation_share_of_prior_real_gdp": 0.01,
+  "coefficient_status": "scenario-only, not empirically fitted or adopted",
+  "funding": "fixed private aggregate orders: equal signed change in equipment and opposite change in final consumption",
+  "first_supply_service": "one year after equipment expenditure; native depreciation and capital service yield",
+  "initial_incremental_stock": 0,
+  "outside_scope": "new credit, labor, productivity, trade, price persistence, crisis reparameterization"
+}

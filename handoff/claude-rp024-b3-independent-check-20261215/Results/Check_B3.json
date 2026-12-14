@@ -1,0 +1,156 @@
+[
+ {
+  "id": "K01",
+  "scope": "B3新規",
+  "desc": "年次キー一意・欠落なし：BASE36/FACILITY12/FEEDBACK36系列、計84系列2,520年次、新規本計算48系列1,440",
+  "result": "PASS",
+  "detail": "{'BASE': (1080, 36), 'FACILITY': (360, 12), 'FEEDBACK': (1080, 36)}"
+ },
+ {
+  "id": "K02",
+  "scope": "B3新規",
+  "desc": "FACILITYの独立系列はFのみ（SQ/N3はBASE参照）",
+  "result": "PASS",
+  "detail": "{'F'}"
+ },
+ {
+  "id": "K03",
+  "scope": "B3新規",
+  "desc": "2026年基準（実質580/名目600/税収137.3216）が全84系列で同一、FACILITY/FEEDBACKの2026年がBASEと同一",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "id": "B01",
+  "scope": "B3新規",
+  "desc": "BASE 1,080年次がB1固定Integrated_Annualと主要22指標・収束フラグで一致（再利用の同一性）",
+  "result": "PASS",
+  "detail": "cells=23760 mismatch=0 max abs diff=4.97e-10"
+ },
+ {
+  "id": "E01",
+  "scope": "B3新規",
+  "desc": "供給・需給の恒等式（余力＝上限−希望、未充足＝max(希望−上限,0)、GDP＝min(希望,上限)）、税収比、五分位単調、復旧資金室超過0・資金室非負を全2,520年次で確認",
+  "result": "PASS",
+  "detail": "{}"
+ },
+ {
+  "id": "E02",
+  "scope": "B3新規",
+  "desc": "C5の上限制約差＝SQ未充足−当該未充足（会計分解。因果推定ではない）を全年次で確認（FACILITYのSQ比較はBASE参照）",
+  "result": "PASS",
+  "detail": "0"
+ },
+ {
+  "id": "R01",
+  "scope": "B3新規",
+  "desc": "符号付き差・累積・損失のみ・損失率・規模効果/感応度・BASE比差・差の差を元GDPから独立再算出して全年次で一致（会計分解。FACILITYのSQ比較はBASE参照）",
+  "result": "PASS",
+  "detail": "cells=27720 mismatch={} max abs=7.00e-10"
+ },
+ {
+  "id": "R02",
+  "scope": "B3新規",
+  "desc": "復旧年（危機開始以降、復旧残高が恒久的に<1e-8となる最初の年）を再算出して一致",
+  "result": "PASS",
+  "detail": "0"
+ },
+ {
+  "id": "R03",
+  "scope": "B3新規",
+  "desc": "代表C/NEGATIVE_M05複合の符号付き累積危機差が依頼書値と一致（丸め前の元データから再計算）",
+  "result": "PASS",
+  "detail": "{'BASE/SQ': -404.633, 'BASE/F': -526.365, 'BASE/N3': -221.073, 'FACILITY/F': -526.346, 'FEEDBACK/SQ': -395.646, 'FEEDBACK/F': -512.973, 'FEEDBACK/N3': -212.667}"
+ },
+ {
+  "id": "R04",
+  "scope": "B3新規",
+  "desc": "F・2055年複合の条件付き中央債務 BASE 2941.064／FACILITY 2941.046／FEEDBACK 2940.097（実債務ではなく条件付き）",
+  "result": "PASS",
+  "detail": "{'BASE': 2941.064, 'FACILITY': 2941.046, 'FEEDBACK': 2940.097}"
+ },
+ {
+  "id": "R05",
+  "scope": "B3新規",
+  "desc": "差の差（FACILITY−BASE=+0.019、FEEDBACK SQ/F/N3=+8.987/+13.392/+8.406）をBASE比較で再算出",
+  "result": "PASS",
+  "detail": "{'FACILITY/F': 0.019, 'FEEDBACK/SQ': 8.987, 'FEEDBACK/F': 13.392, 'FEEDBACK/N3': 8.406}"
+ },
+ {
+  "id": "V01",
+  "scope": "B3新規",
+  "desc": "未収束は3モデルとも既存A/NEGATIVE_M05のF南海・複合2系列（各30年）のみ。新規の未収束なし。未収束を収束扱いにしていない（Annualのconverged=False）",
+  "result": "PASS",
+  "detail": "{'BASE': {'flag_series': 2, 'nc_rows': 60, 'iters': ['6']}, 'FACILITY': {'flag_series': 2, 'nc_rows': 60, 'iters': ['6']}, 'FEEDBACK': {'flag_series': 2, 'nc_rows': 60, 'iters': ['6']}}"
+ },
+ {
+  "id": "V02",
+  "scope": "B3新規",
+  "desc": "未収束行の終端残差と名目資金室超過を記録確認（資金室超過=0。work_residualは参考値）",
+  "result": "PASS",
+  "detail": "max|work_residual|=0.000113 (参考。未収束のためPASS扱いせず留保)"
+ },
+ {
+  "id": "S01",
+  "scope": "B3新規",
+  "desc": "Series_Summaryの独立系列が年次CSV末年値と一致。参照行24件（FACILITYのSQ/N3）がBASE値と同一",
+  "result": "PASS",
+  "detail": "rows=108 ref=24 src=Counter({'NATIVE': 48, 'B1_FIXED': 36, 'BASE_REFERENCE': 24})"
+ },
+ {
+  "id": "N01",
+  "scope": "B3新規",
+  "desc": "N3暫定VATの税率列が全モデル・全N3系列でB1固定のN3_Reviews（INTEGRATED）と同一（所得による再判定なし。B2-4旧N3対照とは別物）",
+  "result": "PASS",
+  "detail": "N3 rows=720 mismatch=0"
+ },
+ {
+  "id": "N02",
+  "scope": "B3新規",
+  "desc": "F 50/50関連列はゼロ、実債務は空欄(N/A)、有効労働はFACILITYのネイティブ労働トレースのみ値あり（他は空欄N/A）、GDP比5%判定と増税前判定はN/A表示（未実装を実装済みとしていない）",
+  "result": "PASS",
+  "detail": "{}"
+ },
+ {
+  "id": "X01",
+  "scope": "B3新規",
+  "desc": "B2-3 FACILITYの固定先行試験出力（同条件キー）とB3ネイティブ出力が一致（GDP/名目/希望/上限）",
+  "result": "PASS",
+  "detail": "cells=240 mismatch=0 max abs=0.00e+00"
+ },
+ {
+  "id": "X02",
+  "scope": "B3新規",
+  "desc": "B2-4 FEEDBACK(SQ/F)の固定先行試験出力（同条件キー）とB3ネイティブ出力が一致（GDP/名目/希望/上限）",
+  "result": "PASS",
+  "detail": "cells=480 mismatch=0 max abs=0.00e+00"
+ },
+ {
+  "id": "T01",
+  "scope": "B3新規",
+  "desc": "FACILITY台帳：一般Kの施設タグ分の旧サービスを控除し、前年末専用台帳の新サービスで置換（net=new−old）、期首＝前年期末、タグ・平滑・減耗の更新式を360行で再現",
+  "result": "PASS",
+  "detail": "rows=360 mismatch={} max|net|=0.0107"
+ },
+ {
+  "id": "T02",
+  "scope": "B3新規",
+  "desc": "FEEDBACK：前年符号付き需給差×5%、前年GDPの1%上限、設備・消費の同額付替え、差分資本の期首/期末・翌年サービス、先読みなし（当年ギャップは翌年のみ参照）を1,080行で再現",
+  "result": "PASS",
+  "detail": "rows=1080 mismatch={} 上限到達行=0 非零付替え行=1044"
+ },
+ {
+  "id": "T03",
+  "scope": "B3新規",
+  "desc": "物理復旧台帳の維持：収束済み系列の復旧残高が3モデルでBASEと同一（最大差<1e-6）、復旧年も同一。未収束2系列は参考値で復旧残高の差を別掲",
+  "result": "PASS",
+  "detail": "収束済み: FEEDBACK max=0.00e+00 FACILITY max=0.00e+00 復旧年相違 0/0; 未収束参考(A/NEG南海・複合F): FEEDBACK max=0.814 FACILITY max=0.009 実質兆円（BASE残高約46に対し）"
+ },
+ {
+  "id": "F01",
+  "scope": "B3新規",
+  "desc": "財政スコープ別CSV（FACILITY/FEEDBACK各4スコープ）：キー網羅、資産の期首・期末、PB＝収入−支出、年次CSVの中央債務・GG PB・未充当との一致",
+  "result": "PASS",
+  "detail": "scope-rows=5760 mismatch={}"
+ }
+]

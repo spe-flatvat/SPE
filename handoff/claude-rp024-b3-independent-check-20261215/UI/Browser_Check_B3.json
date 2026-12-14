@@ -1,0 +1,90 @@
+{
+ "checks": [
+  {
+   "id": "U01-desktop1280",
+   "desc": "desktop1280: 初期表示がBASE既定、コンソールエラー/警告0、外部リクエスト0",
+   "result": "PASS",
+   "detail": "{'errs': [], 'ext': []}"
+  },
+  {
+   "id": "U02-desktop1280",
+   "desc": "desktop1280: ページ全体の横オーバーフローなし（表は内部スクロール）",
+   "result": "PASS",
+   "detail": "(1280, 1280)"
+  },
+  {
+   "id": "D01",
+   "desc": "ブラウザ内のJSデータ（BASE/FACILITY/FEEDBACK 2,520行×49指標＋収束フラグ）が固定年次CSVと一致",
+   "result": "PASS",
+   "detail": "cells=123480 mismatch=0"
+  },
+  {
+   "id": "D02",
+   "desc": "3モデル×3経路×4危機×49指標=1,764条件で表が30年分、表示値が固定CSV（FACILITYのSQ/N3はBASE参照）の2桁丸めと一致、空値はN/A",
+   "result": "PASS",
+   "detail": "combos=1764 cells=158760 N/A cells=15390 mismatch=0 samples=[]"
+  },
+  {
+   "id": "D03",
+   "desc": "未収束の警告表示が3モデルのA/−0.5%経路の南海・複合のみで出る（他条件では出ない）",
+   "result": "PASS",
+   "detail": "[('BASE', 'A|NEGATIVE_M05', 'COMPOUND'), ('BASE', 'A|NEGATIVE_M05', 'NANKAI'), ('FACILITY', 'A|NEGATIVE_M05', 'COMPOUND'), ('FACILITY', 'A|NEGATIVE_M05', 'NANKAI'), ('FEEDBACK', 'A|NEGATIVE_M05', 'COMPOUND'), ('FEEDBACK', 'A|NEGATIVE_M05', 'NANKAI')]"
+  },
+  {
+   "id": "D04",
+   "desc": "モデル別注記：BASEはB1固定基準、FACILITYはSQ/N3をBASE参照、FEEDBACKは係数未較正・正式採用前を表示",
+   "result": "PASS",
+   "detail": "{'BASE': 'BASE。B1固定基準。N3の暫定税率列を固定。', 'FACILITY': 'FACILITY。F教育施設資本台帳の試験。SQ・N3はBASEを参照。', 'FEEDBACK': 'FEEDBACK。共通の前年需給差5%、前年GDP1%上限の試験。係数は未較正、正式採用前。'}"
+  },
+  {
+   "id": "D05",
+   "desc": "留保文言（事前計算のみ・N/A・条件付き債務・未収束参考値・代理値・R4保留・順位付け不使用）が画面に存在",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "id": "U01-mobile320",
+   "desc": "mobile320: 初期表示がBASE既定、コンソールエラー/警告0、外部リクエスト0",
+   "result": "PASS",
+   "detail": "{'errs': [], 'ext': []}"
+  },
+  {
+   "id": "U02-mobile320",
+   "desc": "mobile320: ページ全体の横オーバーフローなし（表は内部スクロール）",
+   "result": "PASS",
+   "detail": "(320, 320)"
+  },
+  {
+   "id": "U03-FACILITY_A_unconverged",
+   "desc": "mobile320: FACILITY_A_unconverged 切替後も横オーバーフローなし・エラーなし",
+   "result": "PASS",
+   "detail": "(320, 320)"
+  },
+  {
+   "id": "U03-FEEDBACK_C_compound",
+   "desc": "mobile320: FEEDBACK_C_compound 切替後も横オーバーフローなし・エラーなし",
+   "result": "PASS",
+   "detail": "(320, 320)"
+  },
+  {
+   "id": "U04-mobile320",
+   "desc": "320px幅でグラフcanvasが描画されている（非空画素>0）",
+   "result": "PASS",
+   "detail": "4533"
+  }
+ ],
+ "console": {
+  "desktop1280": [],
+  "mobile320": []
+ },
+ "external": {
+  "desktop1280": [],
+  "mobile320": []
+ },
+ "observations": {
+  "facility_note_mentions_uncalibrated": false,
+  "base_note_mentions_uncalibrated": false,
+  "page_mentions_uncalibrated_anywhere": true,
+  "page_mentions_facility_A_deflator": false
+ }
+}

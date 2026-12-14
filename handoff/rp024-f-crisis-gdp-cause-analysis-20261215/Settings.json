@@ -1,0 +1,14 @@
+{
+  "condition": "C",
+  "path": "NEGATIVE_M05",
+  "risks": ["BACKGROUND", "COMPOUND"],
+  "baseline": "afa4cfd7c39bb146fc405811a3d964af48404054",
+  "variants": {
+    "TRACE": "Record original F runtime inputs without altering equations.",
+    "F_CAPACITY_1PP": "Add 0.01 times current F core real GDP to F capacity only, from 2027. Leave desired demand and all parameters at the fixed settings.",
+    "F_NO_RECON_DEMAND": "Remove net reconstruction demand from F desired demand only, from 2027. Retain physical repair, capital service and fiscal booking.",
+    "F_BOTH": "Apply both changes; subtract the individual effects from the paired effect to calculate interaction."
+  },
+  "validation": "The native runner keeps risk shocks, project accounts, links and policy settings. Changes are applied to temporary compiled source.",
+  "growth_scale_decomposition": "F_bg times sensitivity difference plus F_bg minus SQ_bg times SQ change divided by SQ_bg. Signed GDP differences in 2026 real trillion yen."
+}

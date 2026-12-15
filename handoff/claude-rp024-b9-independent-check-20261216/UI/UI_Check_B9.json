@@ -1,0 +1,91 @@
+{
+ "chromium": "153.0.8010.12",
+ "viewport_px": 390,
+ "displays": 1344,
+ "cells": 98280,
+ "checks": [
+  {
+   "id": "U01",
+   "desc": "Chrome 153.0.8010.12, 390px: 初期表示でコンソールエラー/警告0・外部リクエスト0",
+   "result": "PASS",
+   "detail": "errors=[] external=[]"
+  },
+  {
+   "id": "U02",
+   "desc": "横方向のページ全体オーバーフローなし（初期）",
+   "result": "PASS",
+   "detail": "[390, 390]"
+  },
+  {
+   "id": "U03",
+   "desc": "条件12（3経路×4危機）と指標14、モデル選択8（重ね表示+B3..B9）が揃う",
+   "result": "PASS",
+   "detail": "{'route': ['C|NEGATIVE_M05', 'C|BASE_1PCT', 'A|NEGATIVE_M05'], 'risk': ['BACKGROUND', 'TAIWAN', 'NANKAI', 'COMPOUND'], 'version-select': ['both', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'], 'metric': ['real_gdp_trn', 'nominal_gdp_trn', 'price_index', 'inflation_pct', 'household_real_resources', 'consumption_real_trn', 'investment_real_trn', 'headroom', 'gg_pb', 'central_debt', 'central_uncovered_need', 'resource_room', 'backlog_real_trn', 'crisis_delta']}"
+  },
+  {
+   "id": "D01",
+   "desc": "全 1344 表示（3経路×4危機×8モデル選択×14指標）で表示値が固定CSVの2桁丸めと一致・空値はN/A（比較セル 98,280）",
+   "result": "PASS",
+   "detail": "displays=1344, cells=98280, mismatches=0, empty-table displays=630, samples=[]"
+  },
+  {
+   "id": "D02",
+   "desc": "全表示でページ横オーバーフローなし",
+   "result": "PASS",
+   "detail": "overflow displays=0"
+  },
+  {
+   "id": "D03",
+   "desc": "B4〜B8は代表9系列のみ表示。代表外の経路・危機では空表（未計算）として扱われ、B3/B9は全12条件で表示",
+   "result": "PASS",
+   "detail": "empty=45 expected=45"
+  },
+  {
+   "id": "D04",
+   "desc": "状態表示（未計算／未収束等）の内容を記録",
+   "result": "PASS",
+   "detail": "[('A|NEGATIVE_M05', 'BACKGROUND', 'b4', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'BACKGROUND', 'b5', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'BACKGROUND', 'b6', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'BACKGROUND', 'b7', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'BACKGROUND', 'b8', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'COMPOUND', 'b3', '復旧計算が未収束の参考値を含む施策 F-b3'), ('A|NEGATIVE_M05', 'COMPOUND', 'b4', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'COMPOUND', 'b5', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'COMPOUND', 'b6', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'COMPOUND', 'b7', '選択した版はこ"
+  },
+  {
+   "id": "D05",
+   "desc": "対象外・未計算の説明表示（coverage）",
+   "result": "PASS",
+   "detail": "['この条件のB4〜B8は未計算です。B3 BASE・B9を表示できます。']"
+  },
+  {
+   "id": "D06",
+   "desc": "回復サマリー（累積GDP差・損失のみ・物理/GDP/家計/財政の回復年）が Series_Summary と一致（234 行）",
+   "result": "PASS",
+   "detail": "mismatch=0 samples=[]"
+  },
+  {
+   "id": "U04",
+   "desc": "画面内の制約表示：未較正・試験値、N/A（CPI・実債務・就業人数等）、未収束は参考値",
+   "result": "PASS",
+   "detail": "{'未較正/試験値': True, 'N/A項目（CPI・実債務・就業人数等）': True, '未収束は参考値': True}"
+  },
+  {
+   "id": "U06",
+   "desc": "画面内に個別列挙されないN/A項目（Report/Validationには記載）：画面は「等」で包括",
+   "result": "INFO",
+   "detail": "{'家計流動性': False, '企業流動性': False, '建設部門の転用': False, '総資本': False, '就業時間': False, '金融政策': False}"
+  },
+  {
+   "id": "U07",
+   "desc": "画面内に『政策優劣・正式採用の判断に使用しない』旨の明示文言",
+   "result": "INFO",
+   "detail": "{'政策順位': False, '優劣': False, '正式採用': False, '採用判断': False, '判断に使用しない': False}"
+  },
+  {
+   "id": "U05",
+   "desc": "最終コンソール/外部リクエスト/横オーバーフロー（操作後）",
+   "result": "PASS",
+   "detail": "errors=[]; external=[]"
+  }
+ ],
+ "console": [],
+ "external": [],
+ "a_nankai_b3_status": "復旧計算が未収束の参考値を含む施策 F-b3",
+ "a_nankai_b3_coverage": "この条件のB4〜B8は未計算です。B3 BASE・B9を表示できます。",
+ "a_b8_coverage": "この条件のB4〜B8は未計算です。B3 BASE・B9を表示できます。"
+}

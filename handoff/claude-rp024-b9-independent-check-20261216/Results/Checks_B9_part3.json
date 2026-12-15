@@ -1,0 +1,37 @@
+[
+ {
+  "id": "RT-01",
+  "name": "Report.md compound-crisis table (9 rows: 2055 real GDP, 30-yr signed gap, 4 recovery years) equals Series_Summary",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "mismatches 0; cells 36; []"
+ },
+ {
+  "id": "RT-02",
+  "name": "Report claims: B9 non-converged 0/36; B3 2 series; 63 year-cells",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": ""
+ },
+ {
+  "id": "V-01",
+  "name": "F peacetime VAT_OFF control branch: F_VAT_Trace.csv byte-identical on re-run (2 paths). Basis of the branch: SQ real GDP equals B3 BASE (max diff 0) -> the control is on the B3 basis, not B9-ON (B4-B8 dynamics absent)",
+  "status": "INFO",
+  "max_abs_diff": null,
+  "detail": "max |real GDP VAT_OFF - B3 BASE| by series {'A/F': 1.1975218619172097, 'A/N3': 1.8804000468855975, 'A/SQ': 4.3519321479834616e-10, 'C/F': 1.3284286409200945, 'C/N3': 1.945568701702598, 'C/SQ': 4.4519765651784837e-10}; max |VAT_OFF - B9 BASE| F A 2.088, F C 2.360 real trn"
+ },
+ {
+  "id": "V-02",
+  "name": "C/+1% (C|BASE_1PCT) F VAT_OFF control: not produced by the fixed runner/outputs (Report says 'each economic path')",
+  "status": "INFO",
+  "max_abs_diff": null,
+  "detail": "VAT_OFF rows exist for A|NEGATIVE_M05 and C|NEGATIVE_M05 only (30 yrs x SQ/F/N3 in raw; F in F_VAT_Trace). C|BASE_1PCT control unverified/absent."
+ },
+ {
+  "id": "V-03",
+  "name": "Convergence by crisis series (27): max iterations / work residual / funding excess",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "all converged True; max iterations 7; max residual 7.559e-10; max funding excess 4.441e-16; max final-iteration allowance 0.000e+00"
+ }
+]

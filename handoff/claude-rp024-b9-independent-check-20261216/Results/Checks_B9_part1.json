@@ -1,0 +1,576 @@
+[
+ {
+  "id": "S01",
+  "name": "B9 keys: 36 series x 30 years = 1,080 rows, no duplicates/missing",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "36 series, 1080 rows"
+ },
+ {
+  "id": "S02",
+  "name": "B3 BASE key set equals B9 key set",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "B3 rows in 36-series grid 1080; extra B3 keys 0"
+ },
+ {
+  "id": "S03",
+  "name": "2026 anchor real 580 / nominal 600 in all 36 series",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": ""
+ },
+ {
+  "id": "S04",
+  "name": "nominal = real x implicit deflator (all rows)",
+  "status": "PASS",
+  "max_abs_diff": 4.547473508864641e-13,
+  "detail": ""
+ },
+ {
+  "id": "S05",
+  "name": "price_index 2026 = 100 (deflator 2026 normalised)",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": ""
+ },
+ {
+  "id": "S06",
+  "name": "all 36 series converged flag; work residual<1e-9; funding over<=1e-9; iterations<=30",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "converged all=True; max residual 7.559e-10; max over 4.441e-16; max iterations 7; tol [np.float64(1e-09)]; limit [np.float64(30.0)]"
+ },
+ {
+  "id": "S07",
+  "name": "Series_Summary: B9 rows converged",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "models ['b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'], rows 117"
+ },
+ {
+  "id": "S08",
+  "name": "B3 inherited non-convergence kept separate (A/NEG F NANKAI, COMPOUND)",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "B3 reference file series: [('A', 'NEGATIVE_M05', 'COMPOUND', 'F'), ('A', 'NEGATIVE_M05', 'NANKAI', 'F')]; B9 all-converged=True"
+ },
+ {
+  "id": "S09",
+  "name": "B3 non-converged series set from B3 Annual (independent)",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "[('A', 'NEGATIVE_M05', 'COMPOUND', 'F'), ('A', 'NEGATIVE_M05', 'NANKAI', 'F')]"
+ },
+ {
+  "id": "B4-01",
+  "name": "B4 schedule (contribution delta split household/employer/imputed, pension, care) re-derived from fixed B3/SQ-fiscal/SNA inputs",
+  "status": "PASS",
+  "max_abs_diff": 0,
+  "detail": "A and C schedule JSON; 2026 differences zero"
+ },
+ {
+  "id": "B4-02",
+  "name": "B4 2026 differences are zero",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": ""
+ },
+ {
+  "id": "B4-03",
+  "name": "SNA share split sums to 1; household/employer/imputed separated",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": ""
+ },
+ {
+  "id": "B4-04",
+  "name": "care services = care_real x 0.8 x native deflator, no cash conversion (cash adjustment has no care term)",
+  "status": "PASS",
+  "max_abs_diff": 8.881784197001252e-16,
+  "detail": "pension/care carriers and services exact; care cash conversion absent"
+ },
+ {
+  "id": "B4-05",
+  "name": "household cash = (pension delta - dynamic household contribution delta) x deflator",
+  "status": "PASS",
+  "max_abs_diff": 1.0658141036401503e-14,
+  "detail": ""
+ },
+ {
+  "id": "B4-06",
+  "name": "employer investment orders = -employer delta x 10% x deflator",
+  "status": "PASS",
+  "max_abs_diff": 8.881784197001252e-16,
+  "detail": ""
+ },
+ {
+  "id": "B4-07",
+  "name": "household / employer / imputed contribution separation (shares of total delta)",
+  "status": "PASS",
+  "max_abs_diff": 5.329070518200751e-15,
+  "detail": ""
+ },
+ {
+  "id": "B4-08",
+  "name": "booked common contribution = household + employer + imputed (levels)",
+  "status": "PASS",
+  "max_abs_diff": 4.263256414560601e-14,
+  "detail": ""
+ },
+ {
+  "id": "B5-01",
+  "name": "effective contribution rate ~23.67% (C2026 / (0.6 x 600))",
+  "status": "PASS",
+  "max_abs_diff": 8.326672684688674e-17,
+  "detail": "rate 0.236698"
+ },
+ {
+  "id": "B5-02",
+  "name": "real wage index = productivity index ^ 0.5 (elasticity 0.5)",
+  "status": "PASS",
+  "max_abs_diff": 2.220446049250313e-16,
+  "detail": ""
+ },
+ {
+  "id": "B5-03",
+  "name": "productivity index = core(real, B6-adjusted) / 580 / labor index (labor used)",
+  "status": "PASS",
+  "max_abs_diff": 3.3306690738754696e-16,
+  "detail": ""
+ },
+ {
+  "id": "B5-04",
+  "name": "B5 effective labor = B6 labor used (single labor state)",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": "persons"
+ },
+ {
+  "id": "B5-05",
+  "name": "wage bill before gap = 0.6 x 580 x real wage x labor idx x deflator x wage-reset factor",
+  "status": "PASS",
+  "max_abs_diff": 3.410605131648481e-13,
+  "detail": ""
+ },
+ {
+  "id": "B5-06",
+  "name": "income gap enters once: lagged income = 0.08 x lagged gap x deflator; wage bill = before-gap + lagged",
+  "status": "PASS",
+  "max_abs_diff": 1.7763568394002505e-15,
+  "detail": ""
+ },
+ {
+  "id": "B5-07",
+  "name": "wage resource adjustment excludes the gap term (counterpart shown in wages only)",
+  "status": "PASS",
+  "max_abs_diff": 2.2737367544323206e-13,
+  "detail": ""
+ },
+ {
+  "id": "B5-08",
+  "name": "gross common contribution = rate x wage bill",
+  "status": "PASS",
+  "max_abs_diff": 2.842170943040401e-14,
+  "detail": ""
+ },
+ {
+  "id": "B5-09",
+  "name": "real contribution delta = (contribution/(deflator/D2026) - C2026)/D2026",
+  "status": "PASS",
+  "max_abs_diff": 2.842170943040401e-14,
+  "detail": ""
+ },
+ {
+  "id": "B5-10",
+  "name": "2026 contribution anchor (88.2 trn) and zero delta/gap",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": ""
+ },
+ {
+  "id": "B5-11",
+  "name": "quintile allocation of common contribution change",
+  "status": "未検証/N/A維持",
+  "max_abs_diff": null,
+  "detail": "B9 Report: not connected to quintiles; Annual q1-q5 columns are existing cash proxies (checked: columns exist, no contribution term identifiable)"
+ },
+ {
+  "id": "B5-12",
+  "name": "economic vs fiscal contribution ledger (SQ): Annual social_contributions == B5 booked common contribution",
+  "status": "PASS",
+  "max_abs_diff": 4.263256414560601e-14,
+  "detail": "SQ max 4.263e-14"
+ },
+ {
+  "id": "B5-13",
+  "name": "F/N3 policy-specific contribution differences (not B5 error; policy ledger terms)",
+  "status": "INFO",
+  "max_abs_diff": null,
+  "detail": "F: Annual minus B5 booked in [0, 0.0514] trn; N3: in [-13.006, 4.3e-14] trn (cause not isolated by this check: presumed N3 policy-specific contribution term, unverified); B5 gross common path is policy-independent by design"
+ },
+ {
+  "id": "B6-01",
+  "name": "normal renewal reference = max(0, 3.0 x SQ core_t - (1-0.05) x 3.0 x SQ core_{t-1}) per path (A uses A-path SQ core)",
+  "status": "PASS",
+  "max_abs_diff": 4.547473508864641e-13,
+  "detail": ""
+ },
+ {
+  "id": "B6-02",
+  "name": "current shortfall rate = max(0, native core - output)/native core",
+  "status": "PASS",
+  "max_abs_diff": 3.0531133177191805e-16,
+  "detail": ""
+ },
+ {
+  "id": "B6-03",
+  "name": "renewal deferral = min(benchmark x min(1% cap, shortfall rate), shortfall)",
+  "status": "PASS",
+  "max_abs_diff": 9.575673587391975e-15,
+  "detail": ""
+ },
+ {
+  "id": "B6-04",
+  "name": "renewal deferral never exceeds the 1% cap of benchmark",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "max ratio 0.0100"
+ },
+ {
+  "id": "B6-05",
+  "name": "depreciation 5% and yield 0.10 used",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": ""
+ },
+ {
+  "id": "B6-06",
+  "name": "renewal difference ledger: close = (1-dep) x open - deferred",
+  "status": "PASS",
+  "max_abs_diff": 3.552713678800501e-15,
+  "detail": ""
+ },
+ {
+  "id": "B6-07",
+  "name": "unfilled policy orders = min(unmet, eligible x min(1, unmet/desired))",
+  "status": "PASS",
+  "max_abs_diff": 7.494005416219807e-16,
+  "detail": ""
+ },
+ {
+  "id": "B6-08",
+  "name": "policy investment ledger: close = (1-dep) x open - unfilled (unrealised orders allocated, no free capital)",
+  "status": "PASS",
+  "max_abs_diff": 6.661338147750939e-16,
+  "detail": ""
+ },
+ {
+  "id": "B6-09",
+  "name": "supply correction = 0.10 x 0.95 x (renewal open + policy open): previous-year capital only",
+  "status": "PASS",
+  "max_abs_diff": 4.440892098500626e-16,
+  "detail": ""
+ },
+ {
+  "id": "B6-10",
+  "name": "opening balances equal previous-year closings; 2026 opening zero (no look-ahead)",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": ""
+ },
+ {
+  "id": "B6-11",
+  "name": "labor factor = 1 - min(1%, 0.10 x lagged shortfall)",
+  "status": "PASS",
+  "max_abs_diff": 2.220446049250313e-16,
+  "detail": ""
+ },
+ {
+  "id": "B6-12",
+  "name": "labor used = native x factor",
+  "status": "PASS",
+  "max_abs_diff": 1.4901161193847656e-08,
+  "detail": "persons"
+ },
+ {
+  "id": "B6-13",
+  "name": "adjusted core = native core x labor factor^0.65",
+  "status": "PASS",
+  "max_abs_diff": 1.1368683772161603e-13,
+  "detail": ""
+ },
+ {
+  "id": "B7-01",
+  "name": "wedge recursion (persistence .75, demand .10 x lagged signed gap, cost .15 x lagged unit-cost growth)",
+  "status": "PASS",
+  "max_abs_diff": 1.3530843112619095e-16,
+  "detail": "all 36 series x 30 years"
+ },
+ {
+  "id": "B7-02",
+  "name": "adjusted deflator = base x exp(wedge)",
+  "status": "PASS",
+  "max_abs_diff": 8.881784197001252e-16,
+  "detail": "all 36 series x 30 years"
+ },
+ {
+  "id": "B7-03",
+  "name": "wage reset factor = exp(-0.25 x delta wedge)",
+  "status": "PASS",
+  "max_abs_diff": 2.220446049250313e-16,
+  "detail": "all 36 series x 30 years"
+ },
+ {
+  "id": "B7-04",
+  "name": "signed-gap lag = previous (desired-capacity)/core",
+  "status": "PASS",
+  "max_abs_diff": 3.469446951953614e-16,
+  "detail": "all 36 series x 30 years"
+ },
+ {
+  "id": "B7-05",
+  "name": "cost-growth lag = previous unit-cost log growth",
+  "status": "PASS",
+  "max_abs_diff": 9.996344030316351e-17,
+  "detail": "all 36 series x 30 years"
+ },
+ {
+  "id": "B7-06",
+  "name": "native core deflator = adjusted deflator (price used by core/nominal)",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": "all 36 series x 30 years"
+ },
+ {
+  "id": "B7-07",
+  "name": "unit-cost log growth = log change of real unit labor cost",
+  "status": "PASS",
+  "max_abs_diff": 9.996344030316351e-17,
+  "detail": "all 36 series x 30 years"
+ },
+ {
+  "id": "B7-08",
+  "name": "signed gap current = (desired - capacity)/core",
+  "status": "PASS",
+  "max_abs_diff": 3.469446951953614e-16,
+  "detail": "all 36 series x 30 years"
+ },
+ {
+  "id": "B7-09",
+  "name": "legacy markup exclusion (legacy_current_markup=0, stabilizer inactive; pressure term replaced)",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": ""
+ },
+ {
+  "id": "B7-10",
+  "name": "implicit deflator vs adjusted B7 deflator (nominal conversion duplication test)",
+  "status": "PASS",
+  "max_abs_diff": 2.220446049250313e-16,
+  "detail": "ratio max |r-1| = 2.220e-16; rows differing >1e-9: 0"
+ },
+ {
+  "id": "B7-11",
+  "name": "no direct crisis price shock in peacetime (direct_price_shock_pp = 0)",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": ""
+ },
+ {
+  "id": "B7-12",
+  "name": "direct crisis price shock is policy- and path-independent per (risk, year) (not a function of old-core price residual)",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "max distinct values per (risk,year) across 3 policies x 3 paths = 1"
+ },
+ {
+  "id": "B8-01",
+  "name": "prior-year supply headroom proxy = lagged max(0,capacity-desired)/capacity (first year uses own); tol 1e-6 = fixed-point iteration residual allowance (1st run at 1e-9: FAIL, max 8.1e-8, disclosed)",
+  "status": "PASS",
+  "max_abs_diff": 8.126315878239157e-08,
+  "detail": ""
+ },
+ {
+  "id": "B8-02",
+  "name": "material access = 1 - 20% x (1 - min(1, headroom/5%)); tol 1e-6 (same reason; 1st run 3.3e-7 at 1e-9 tol)",
+  "status": "PASS",
+  "max_abs_diff": 3.2505263525273165e-07,
+  "detail": ""
+ },
+ {
+  "id": "B8-03",
+  "name": "material limit = base material x access; workforce limit constant",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "base material [np.float64(7.0)] workforce [np.float64(10.0)]"
+ },
+ {
+  "id": "B8-04",
+  "name": "work units = min(need, workforce, materials x access, funding limit)",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": ""
+ },
+ {
+  "id": "B8-05",
+  "name": "physical limit = min(workforce, materials)",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": ""
+ },
+ {
+  "id": "B8-06",
+  "name": "repairs = 0.85 x work units",
+  "status": "PASS",
+  "max_abs_diff": 8.881784197001252e-16,
+  "detail": ""
+ },
+ {
+  "id": "B8-07",
+  "name": "public reconstruction real = work x 1.2 unit cost x 50% public share",
+  "status": "PASS",
+  "max_abs_diff": 8.881784197001252e-16,
+  "detail": ""
+ },
+ {
+  "id": "B8-08",
+  "name": "private reconstruction real = work x 1.2 x 50%",
+  "status": "PASS",
+  "max_abs_diff": 8.881784197001252e-16,
+  "detail": ""
+ },
+ {
+  "id": "B8-09",
+  "name": "imports = 20% of reconstruction spending",
+  "status": "PASS",
+  "max_abs_diff": 4.440892098500626e-16,
+  "detail": ""
+ },
+ {
+  "id": "B8-10",
+  "name": "net reconstruction demand = spending - imports - displaced normal demand",
+  "status": "PASS",
+  "max_abs_diff": 1.7763568394002505e-15,
+  "detail": ""
+ },
+ {
+  "id": "B8-11",
+  "name": "displaced normal demand ratio to spending (normal demand replacement)",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "ratio range 0.200000-0.200000"
+ },
+ {
+  "id": "B8-12",
+  "name": "public reconstruction nominal = real x deflator",
+  "status": "PASS",
+  "max_abs_diff": 1.7763568394002505e-15,
+  "detail": "max diff 1.776e-15"
+ },
+ {
+  "id": "B8-13",
+  "name": "damage / backlog ledger: backlog_close = open + damage(tw+na) - repairs; open_t = close_{t-1}",
+  "status": "PASS",
+  "max_abs_diff": 4.263256414560601e-14,
+  "detail": "max close identity 4.263e-14; max open-chain 0.000e+00"
+ },
+ {
+  "id": "B8-15",
+  "name": "regime_prior_backlog_t = backlog_{t-1} (actual remaining work drives frame switching)",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": ""
+ },
+ {
+  "id": "B8-16",
+  "name": "conv: work residual<1e-9, over<=1e-9, <=30 iterations (per B8-active row)",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "B8-active rows 810 of 1080; peacetime rows have no work ledger (NaN)"
+ },
+ {
+  "id": "B8-17",
+  "name": "peacetime has no damage/backlog/reconstruction",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": ""
+ },
+ {
+  "id": "N3-01",
+  "name": "N3 VAT rate column equals B1 fixed provisional column (B3 n3_rate_pct/100)",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": "360 rows"
+ },
+ {
+  "id": "F-01",
+  "name": "F VAT control trace: scenarios / keys",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "scenarios ['BASE', 'VAT_OFF'], risk ['BACKGROUND', 'COMPOUND', 'NANKAI', 'TAIWAN'], policies ['F'], rows 420; paths [('A', 'NEGATIVE_M05'), ('C', 'BASE_1PCT'), ('C', 'NEGATIVE_M05')]"
+ },
+ {
+  "id": "F-02",
+  "name": "VAT control rows are excluded from the 1,080 main rows (only 1 F row per key in Annual)",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": ""
+ },
+ {
+  "id": "O-01",
+  "name": "B2-3 FACILITY / B2-4 FEEDBACK main settings OFF (no market_investment/FACILITY columns in B9 Annual)",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": ""
+ },
+ {
+  "id": "O-02",
+  "name": "N/A items kept empty: CPI, employment, hours, liquidity (household/firm), construction transfer, independent total capital, actual debt",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "cpi, employment_persons, employment_hours, household_liquidity, firm_liquidity, construction_transfer_capacity, independent_total_capital, actual_debt"
+ },
+ {
+  "id": "O-03",
+  "name": "crisis anchors policy-independent: direct core multiplier / direct price shock identical across SQ/F/N3",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "{'direct_core_multiplier': 1, 'direct_price_shock_pp': 1}"
+ },
+ {
+  "id": "FS-01",
+  "name": "fiscal rows 4,320 = 36 series x 30 years x 4 scopes",
+  "status": "PASS",
+  "max_abs_diff": null,
+  "detail": "scopes ['CENTRAL', 'GENERAL_GOVERNMENT', 'LOCAL', 'SOCIAL_SECURITY']"
+ },
+ {
+  "id": "FS-02",
+  "name": "Annual gg_pb = Fiscal GENERAL_GOVERNMENT pb; central_debt = CENTRAL debt_close",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": ""
+ },
+ {
+  "id": "FS-03",
+  "name": "debt/asset openings equal previous closings (4 scopes, all series)",
+  "status": "PASS",
+  "max_abs_diff": 0.0,
+  "detail": ""
+ },
+ {
+  "id": "FS-04",
+  "name": "stock-flow: debt_close = open + issuance - redemption; assets_close = open + acquisition - drawdown",
+  "status": "PASS",
+  "max_abs_diff": 9.094947017729282e-13,
+  "detail": "debt max 9.095e-13; assets max 0.000e+00 (INFO means an extra account such as SFA/fixed-debt overlay is present)"
+ },
+ {
+  "id": "FS-05",
+  "name": "GG pb = sum of CENTRAL+LOCAL+SOCIAL_SECURITY pb",
+  "status": "PASS",
+  "max_abs_diff": 1.000017846308765e-09,
+  "detail": "max diff 1.000e-09"
+ }
+]

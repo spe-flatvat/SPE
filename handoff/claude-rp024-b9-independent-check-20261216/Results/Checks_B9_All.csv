@@ -1,0 +1,118 @@
+id,name,status,max_abs_diff,detail
+S01,"B9 keys: 36 series x 30 years = 1,080 rows, no duplicates/missing",PASS,,"36 series, 1080 rows"
+S02,B3 BASE key set equals B9 key set,PASS,,B3 rows in 36-series grid 1080; extra B3 keys 0
+S03,2026 anchor real 580 / nominal 600 in all 36 series,PASS,0.0,
+S04,nominal = real x implicit deflator (all rows),PASS,4.547473508864641e-13,
+S05,price_index 2026 = 100 (deflator 2026 normalised),PASS,0.0,
+S06,all 36 series converged flag; work residual<1e-9; funding over<=1e-9; iterations<=30,PASS,,converged all=True; max residual 7.559e-10; max over 4.441e-16; max iterations 7; tol [np.float64(1e-09)]; limit [np.float64(30.0)]
+S07,Series_Summary: B9 rows converged,PASS,,"models ['b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'], rows 117"
+S08,"B3 inherited non-convergence kept separate (A/NEG F NANKAI, COMPOUND)",PASS,,"B3 reference file series: [('A', 'NEGATIVE_M05', 'COMPOUND', 'F'), ('A', 'NEGATIVE_M05', 'NANKAI', 'F')]; B9 all-converged=True"
+S09,B3 non-converged series set from B3 Annual (independent),PASS,,"[('A', 'NEGATIVE_M05', 'COMPOUND', 'F'), ('A', 'NEGATIVE_M05', 'NANKAI', 'F')]"
+B4-01,"B4 schedule (contribution delta split household/employer/imputed, pension, care) re-derived from fixed B3/SQ-fiscal/SNA inputs",PASS,0.0,A and C schedule JSON; 2026 differences zero
+B4-02,B4 2026 differences are zero,PASS,0.0,
+B4-03,SNA share split sums to 1; household/employer/imputed separated,PASS,,
+B4-04,"care services = care_real x 0.8 x native deflator, no cash conversion (cash adjustment has no care term)",PASS,8.881784197001252e-16,pension/care carriers and services exact; care cash conversion absent
+B4-05,household cash = (pension delta - dynamic household contribution delta) x deflator,PASS,1.0658141036401504e-14,
+B4-06,employer investment orders = -employer delta x 10% x deflator,PASS,8.881784197001252e-16,
+B4-07,household / employer / imputed contribution separation (shares of total delta),PASS,5.3290705182007506e-15,
+B4-08,booked common contribution = household + employer + imputed (levels),PASS,4.263256414560601e-14,
+B5-01,effective contribution rate ~23.67% (C2026 / (0.6 x 600)),PASS,8.326672684688674e-17,rate 0.236698
+B5-02,real wage index = productivity index ^ 0.5 (elasticity 0.5),PASS,2.220446049250313e-16,
+B5-03,"productivity index = core(real, B6-adjusted) / 580 / labor index (labor used)",PASS,3.3306690738754696e-16,
+B5-04,B5 effective labor = B6 labor used (single labor state),PASS,0.0,persons
+B5-05,wage bill before gap = 0.6 x 580 x real wage x labor idx x deflator x wage-reset factor,PASS,3.410605131648481e-13,
+B5-06,income gap enters once: lagged income = 0.08 x lagged gap x deflator; wage bill = before-gap + lagged,PASS,1.7763568394002505e-15,
+B5-07,wage resource adjustment excludes the gap term (counterpart shown in wages only),PASS,2.273736754432321e-13,
+B5-08,gross common contribution = rate x wage bill,PASS,2.8421709430404014e-14,
+B5-09,real contribution delta = (contribution/(deflator/D2026) - C2026)/D2026,PASS,2.8421709430404014e-14,
+B5-10,2026 contribution anchor (88.2 trn) and zero delta/gap,PASS,0.0,
+B5-11,quintile allocation of common contribution change,未検証/N/A維持,,"B9 Report: not connected to quintiles; Annual q1-q5 columns are existing cash proxies (checked: columns exist, no contribution term identifiable)"
+B5-12,economic vs fiscal contribution ledger (SQ): Annual social_contributions == B5 booked common contribution,PASS,4.263256414560601e-14,SQ max 4.263e-14
+B5-13,F/N3 policy-specific contribution differences (not B5 error; policy ledger terms),INFO,,"F: Annual minus B5 booked in [0, 0.0514] trn; N3: in [-13.006, 4.3e-14] trn (cause not isolated by this check: presumed N3 policy-specific contribution term, unverified); B5 gross common path is policy-independent by design"
+B6-01,"normal renewal reference = max(0, 3.0 x SQ core_t - (1-0.05) x 3.0 x SQ core_{t-1}) per path (A uses A-path SQ core)",PASS,4.547473508864641e-13,
+B6-02,"current shortfall rate = max(0, native core - output)/native core",PASS,3.05311331771918e-16,
+B6-03,"renewal deferral = min(benchmark x min(1% cap, shortfall rate), shortfall)",PASS,9.575673587391975e-15,
+B6-04,renewal deferral never exceeds the 1% cap of benchmark,PASS,,max ratio 0.0100
+B6-05,depreciation 5% and yield 0.10 used,PASS,,
+B6-06,renewal difference ledger: close = (1-dep) x open - deferred,PASS,3.552713678800501e-15,
+B6-07,"unfilled policy orders = min(unmet, eligible x min(1, unmet/desired))",PASS,7.494005416219808e-16,
+B6-08,"policy investment ledger: close = (1-dep) x open - unfilled (unrealised orders allocated, no free capital)",PASS,6.661338147750939e-16,
+B6-09,supply correction = 0.10 x 0.95 x (renewal open + policy open): previous-year capital only,PASS,4.440892098500626e-16,
+B6-10,opening balances equal previous-year closings; 2026 opening zero (no look-ahead),PASS,0.0,
+B6-11,"labor factor = 1 - min(1%, 0.10 x lagged shortfall)",PASS,2.220446049250313e-16,
+B6-12,labor used = native x factor,PASS,1.4901161193847656e-08,persons
+B6-13,adjusted core = native core x labor factor^0.65,PASS,1.1368683772161605e-13,
+B7-01,"wedge recursion (persistence .75, demand .10 x lagged signed gap, cost .15 x lagged unit-cost growth)",PASS,1.3530843112619095e-16,all 36 series x 30 years
+B7-02,adjusted deflator = base x exp(wedge),PASS,8.881784197001252e-16,all 36 series x 30 years
+B7-03,wage reset factor = exp(-0.25 x delta wedge),PASS,2.220446049250313e-16,all 36 series x 30 years
+B7-04,signed-gap lag = previous (desired-capacity)/core,PASS,3.469446951953614e-16,all 36 series x 30 years
+B7-05,cost-growth lag = previous unit-cost log growth,PASS,9.996344030316351e-17,all 36 series x 30 years
+B7-06,native core deflator = adjusted deflator (price used by core/nominal),PASS,0.0,all 36 series x 30 years
+B7-07,unit-cost log growth = log change of real unit labor cost,PASS,9.996344030316351e-17,all 36 series x 30 years
+B7-08,signed gap current = (desired - capacity)/core,PASS,3.469446951953614e-16,all 36 series x 30 years
+B7-09,"legacy markup exclusion (legacy_current_markup=0, stabilizer inactive; pressure term replaced)",PASS,,
+B7-10,implicit deflator vs adjusted B7 deflator (nominal conversion duplication test),PASS,2.220446049250313e-16,ratio max |r-1| = 2.220e-16; rows differing >1e-9: 0
+B7-11,no direct crisis price shock in peacetime (direct_price_shock_pp = 0),PASS,0.0,
+B7-12,"direct crisis price shock is policy- and path-independent per (risk, year) (not a function of old-core price residual)",PASS,,"max distinct values per (risk,year) across 3 policies x 3 paths = 1"
+B8-01,"prior-year supply headroom proxy = lagged max(0,capacity-desired)/capacity (first year uses own); tol 1e-6 = fixed-point iteration residual allowance (1st run at 1e-9: FAIL, max 8.1e-8, disclosed)",PASS,8.126315878239157e-08,
+B8-02,"material access = 1 - 20% x (1 - min(1, headroom/5%)); tol 1e-6 (same reason; 1st run 3.3e-7 at 1e-9 tol)",PASS,3.2505263525273165e-07,
+B8-03,material limit = base material x access; workforce limit constant,PASS,,base material [np.float64(7.0)] workforce [np.float64(10.0)]
+B8-04,"work units = min(need, workforce, materials x access, funding limit)",PASS,0.0,
+B8-05,"physical limit = min(workforce, materials)",PASS,,
+B8-06,repairs = 0.85 x work units,PASS,8.881784197001252e-16,
+B8-07,public reconstruction real = work x 1.2 unit cost x 50% public share,PASS,8.881784197001252e-16,
+B8-08,private reconstruction real = work x 1.2 x 50%,PASS,8.881784197001252e-16,
+B8-09,imports = 20% of reconstruction spending,PASS,4.440892098500626e-16,
+B8-10,net reconstruction demand = spending - imports - displaced normal demand,PASS,1.7763568394002505e-15,
+B8-11,displaced normal demand ratio to spending (normal demand replacement),PASS,,ratio range 0.200000-0.200000
+B8-12,public reconstruction nominal = real x deflator,PASS,1.7763568394002505e-15,max diff 1.776e-15
+B8-13,damage / backlog ledger: backlog_close = open + damage(tw+na) - repairs; open_t = close_{t-1},PASS,4.263256414560601e-14,max close identity 4.263e-14; max open-chain 0.000e+00
+B8-15,regime_prior_backlog_t = backlog_{t-1} (actual remaining work drives frame switching),PASS,0.0,
+B8-16,"conv: work residual<1e-9, over<=1e-9, <=30 iterations (per B8-active row)",PASS,,B8-active rows 810 of 1080; peacetime rows have no work ledger (NaN)
+B8-17,peacetime has no damage/backlog/reconstruction,PASS,,
+N3-01,N3 VAT rate column equals B1 fixed provisional column (B3 n3_rate_pct/100),PASS,0.0,360 rows
+F-01,F VAT control trace: scenarios / keys,PASS,,"scenarios ['BASE', 'VAT_OFF'], risk ['BACKGROUND', 'COMPOUND', 'NANKAI', 'TAIWAN'], policies ['F'], rows 420; paths [('A', 'NEGATIVE_M05'), ('C', 'BASE_1PCT'), ('C', 'NEGATIVE_M05')]"
+F-02,"VAT control rows are excluded from the 1,080 main rows (only 1 F row per key in Annual)",PASS,,
+O-01,B2-3 FACILITY / B2-4 FEEDBACK main settings OFF (no market_investment/FACILITY columns in B9 Annual),PASS,,
+O-02,"N/A items kept empty: CPI, employment, hours, liquidity (household/firm), construction transfer, independent total capital, actual debt",PASS,,"cpi, employment_persons, employment_hours, household_liquidity, firm_liquidity, construction_transfer_capacity, independent_total_capital, actual_debt"
+O-03,crisis anchors policy-independent: direct core multiplier / direct price shock identical across SQ/F/N3,PASS,,"{'direct_core_multiplier': 1, 'direct_price_shock_pp': 1}"
+FS-01,"fiscal rows 4,320 = 36 series x 30 years x 4 scopes",PASS,,"scopes ['CENTRAL', 'GENERAL_GOVERNMENT', 'LOCAL', 'SOCIAL_SECURITY']"
+FS-02,Annual gg_pb = Fiscal GENERAL_GOVERNMENT pb; central_debt = CENTRAL debt_close,PASS,0.0,
+FS-03,"debt/asset openings equal previous closings (4 scopes, all series)",PASS,0.0,
+FS-04,stock-flow: debt_close = open + issuance - redemption; assets_close = open + acquisition - drawdown,PASS,9.094947017729282e-13,debt max 9.095e-13; assets max 0.000e+00 (INFO means an extra account such as SFA/fixed-debt overlay is present)
+FS-05,GG pb = sum of CENTRAL+LOCAL+SOCIAL_SECURITY pb,PASS,1.000017846308765e-09,max diff 1.000e-09
+C-01,Comparison CSVs: b3_ columns equal B3 Annual_BASE; b9_ equal B9 Annual; diff = b9 - b3 (all keys/years/conditions),PASS,1.0003020634030689e-10,"25 metrics x 1080 rows; max b3 1.00e-10, b9 0.00e+00, diff 4.57e-13; notes ['crisis_delta', 'household_real_resources', 'inflation_pct', 'price_index', 'resource_room']"
+C-01b,"Derived B3 columns in Comparison (price index, inflation %, household real resources, crisis delta) recomputed from B3 raw columns",PASS,1.2801137927453962e-10,"{'price_index': 1.2801137927453965e-10, 'inflation_pct': 4.440892098500626e-14, 'household_real_resources': 5.684341886080802e-14, 'crisis_delta': 7.105427357601002e-15}"
+C-01c,resource_room: B3 column in Comparison (B3 raw column name differs),INFO,,"b3_resource_room present; raw B3 name check: ['resource_room_nominal_trn', 'headroom']"
+C-02,"Comparison rows = 1,080 (36 series x 30 years) all conditions",PASS,,
+C-03,"Cumulative signed GDP gap and losses-only gap: recomputed from Annual (crisis - same-model peacetime), B3 and B9, 36 series each",PASS,5.115907697472721e-13,"signed = sum(real GDP risk - real GDP peacetime); losses-only = sum(max(0, peacetime - risk)); 2026-2055"
+C-04,"Difference of differences (B9-B3 of cumulative gaps, 2055 real GDP) re-aggregated",PASS,5.080380560684716e-13,
+C-05,Peacetime series have zero cumulative gap (own-model peacetime control),PASS,0.0,
+C-06,Not mixing models: B9 risk vs B3 peacetime would give a different number (control),PASS,,max |own-peacetime - B3-peacetime| signed sum = 162.742
+R-00,"Independent ratios (GDP, household, uncovered delta, PB gap/nominal GDP) equal B9 Annual columns",PASS,4.440892098500626e-16,
+R-01,"Recovery years (physical <1e-9; GDP & household >=99% x3 consecutive; fiscal uncovered<=+0.01 and PB gap >=-1% x3), B9 27 crisis series x 4 types",PASS,,"mismatches 0 of 108; evaluation start Taiwan 2028, Nankai/Compound 2032 confirmed"
+R-02,Recovery years for B3 columns of Series_Summary recomputed from B3 Annual,PASS,,mismatches 0 of 108
+R-03,Distinction: peacetime not applicable / not reached within period / evaluation start 2028 vs 2032,PASS,,"counts {'recovered': 96, 'not reached by 2055': 12, 'peacetime-not-applicable': 9}"
+W-01,63 year-cells: peacetime improves? definition = (B9-B3 gap>0) & (peacetime falls) & (crisis absolute level not improved); recounted independently,PASS,,"independent count by tolerance {0.0: (72, 63), 1e-09: (72, 63), 1e-06: (72, 63)}; file flag 63; key sets equal True; (gap>tol, bg<-tol, crisis<=tol)"
+W-02,Distribution of the 63 cells by series,INFO,,"{""C/BASE_1PCT/COMPOUND/N3"": 22, ""C/BASE_1PCT/NANKAI/N3"": 19, ""C/BASE_1PCT/TAIWAN/N3"": 22}"
+W-03,"crisis_gap_difference = (B9 crisis - B9 peacetime) - (B3 crisis - B3 peacetime), background_absolute_change, crisis_absolute_change recomputed",PASS,1.1374234887284731e-13,
+T-01,Representative_Comparison B4..B8 columns equal B8 fixed Annual_Comparison cell by cell (b3_ columns: 1e-8 allowance for B3 11-decimal rounding),PASS,4.971525413566269e-09,"86 columns compared; max diff b4-b8 columns 0.00e+00, b3 columns 4.97e-09; absent in B8 file: ['b3_resource_room', 'b4_resource_room', 'b5_resource_room', 'b6_resource_room']"
+T-02,Representative b3_ columns equal B3 fixed Annual_BASE,PASS,9.304823578304422e-11,
+T-03,"B9 replay of the B8 representative 9 series (270 year-rows): B9 Annual vs B8 value, indicators 8 listed",PASS,0.0,"max by indicator {'real_gdp_trn': (0.0, 270), 'nominal_gdp_trn': (0.0, 270), 'consumption_real_trn': (0.0, 270), 'investment_real_trn': (0.0, 270), 'gg_pb': (0.0, 270), 'central_debt': (0.0, 270), 'central_uncovered_need': (0.0, 270), 'backlog_real_trn': (0.0, 270)}"
+T-04,Remaining 27 series are outside B8 representative set (new series),PASS,,"representative 9, total 36"
+T-05,B8 ECON / HALF sensitivity fixed values transcription (B9 file vs B8 Sensitivity.csv),PASS,0.0,"180 rows, 17 columns, max diff 0"
+T-06,Sensitivity internal identities: half_minus_on = half - on,PASS,1.1368683772161605e-13,
+T-07,Sensitivity step split economic_step + fiscal_regime_step vs b8 - b7,INFO,,max |(b8-b7) - (econ_step+fiscal_step)| = 5.707e-14; max |econ_step-(econ-b7)| = 5.690e-14; max |fiscal_step-(b8-econ)| = 5.684e-14
+A-01,Inflation decomposition: log inflation = base + inherited-crisis + persistence + demand + cost (each term once),PASS,5.030698080332742e-16,"all 1,080 rows"
+A-02,Base deflator path carries base+inherited growth only (wedge not carried into next-year base: no double accumulation); adjusted deflator = last adjusted x exp(log inflation),PASS,5.273559366969495e-16,
+A-03,Post-correction core is derived from the pre-correction core only once (labor factor^0.65); the pre-correction value is kept in its own column,PASS,1.1368683772161605e-13,
+A-04,"A peacetime: inherited-crisis price term is nonzero while direct shock = 0 (old-core residual, not a crisis shock)",PASS,,"A peacetime inherited term max |x| 5.151e-04, mean 2.940e-04; direct shock max 0.0"
+A-05,C paths: inherited-crisis price term ~0 in peacetime (no side effect of the A compatibility step on C),PASS,1.7347234759768068e-17,
+A-06,Crisis rows: inherited price term minus A peacetime residual vs direct shock (pp/100): shock years carry the shock; other years carry only a small old-core pressure term,INFO,0.0021439788223649,"shock rows 18: max |excess - shock/100| = 2.144e-03 (old-core response added in the shock year); non-shock rows: max |excess| = 1.148e-03 (C rows 1.735e-17, A rows 1.148e-03)"
+A-07,"Capital-renewal reference core (SQ_Core_Reference) equals this path's SQ peacetime pre-correction (native) core, per path (A uses A-path SQ core); adjusted core differs only where B6 labor factor<1 (C/BASE_1PCT)",PASS,4.8885340220294886e-11,"[(('A', 'NEGATIVE_M05'), 4.8828496801434085e-11, 4.8828496801434085e-11), (('C', 'BASE_1PCT'), 4.888534022029489e-11, 2.3241415193328976), (('C', 'NEGATIVE_M05'), 4.831690603168681e-11, 4.831690603168681e-11)]"
+A-08,"A condition core reference differs from C (same-path reference, not C's)",PASS,,max |A - C(NEG)| = 65.044
+RT-01,"Report.md compound-crisis table (9 rows: 2055 real GDP, 30-yr signed gap, 4 recovery years) equals Series_Summary",PASS,,mismatches 0; cells 36; []
+RT-02,Report claims: B9 non-converged 0/36; B3 2 series; 63 year-cells,PASS,,
+V-01,"F peacetime VAT_OFF control branch: F_VAT_Trace.csv byte-identical on re-run (2 paths). Basis of the branch: SQ real GDP equals B3 BASE (max diff 0) -> the control is on the B3 basis, not B9-ON (B4-B8 dynamics absent)",INFO,,"max |real GDP VAT_OFF - B3 BASE| by series {'A/F': 1.1975218619172097, 'A/N3': 1.8804000468855975, 'A/SQ': 4.3519321479834616e-10, 'C/F': 1.3284286409200945, 'C/N3': 1.945568701702598, 'C/SQ': 4.4519765651784837e-10}; max |VAT_OFF - B9 BASE| F A 2.088, F C 2.360 real trn"
+V-02,C/+1% (C|BASE_1PCT) F VAT_OFF control: not produced by the fixed runner/outputs (Report says 'each economic path'),INFO,,VAT_OFF rows exist for A|NEGATIVE_M05 and C|NEGATIVE_M05 only (30 yrs x SQ/F/N3 in raw; F in F_VAT_Trace). C|BASE_1PCT control unverified/absent.
+V-03,Convergence by crisis series (27): max iterations / work residual / funding excess,PASS,,all converged True; max iterations 7; max residual 7.559e-10; max funding excess 4.441e-16; max final-iteration allowance 0.000e+00

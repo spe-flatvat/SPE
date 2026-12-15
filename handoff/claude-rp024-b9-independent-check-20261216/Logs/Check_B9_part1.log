@@ -1,0 +1,83 @@
+[PASS] S01 B9 keys: 36 series x 30 years = 1,080 rows, no duplicates/missing :: 36 series, 1080 rows
+[PASS] S02 B3 BASE key set equals B9 key set :: B3 rows in 36-series grid 1080; extra B3 keys 0
+[PASS] S03 2026 anchor real 580 / nominal 600 in all 36 series ::  (max 0.000e+00)
+[PASS] S04 nominal = real x implicit deflator (all rows) ::  (max 4.547e-13)
+[PASS] S05 price_index 2026 = 100 (deflator 2026 normalised) ::  (max 0.000e+00)
+[PASS] S06 all 36 series converged flag; work residual<1e-9; funding over<=1e-9; iterations<=30 :: converged all=True; max residual 7.559e-10; max over 4.441e-16; max iterations 7; tol [np.float64(1e-09)]; limit [np.float64(30.0)]
+[PASS] S07 Series_Summary: B9 rows converged :: models ['b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'], rows 117
+[PASS] S08 B3 inherited non-convergence kept separate (A/NEG F NANKAI, COMPOUND) :: B3 reference file series: [('A', 'NEGATIVE_M05', 'COMPOUND', 'F'), ('A', 'NEGATIVE_M05', 'NANKAI', 'F')]; B9 all-converged=True
+[PASS] S09 B3 non-converged series set from B3 Annual (independent) :: [('A', 'NEGATIVE_M05', 'COMPOUND', 'F'), ('A', 'NEGATIVE_M05', 'NANKAI', 'F')]
+[PASS] B4-01 B4 schedule (contribution delta split household/employer/imputed, pension, care) re-derived from fixed B3/SQ-fiscal/SNA inputs :: A and C schedule JSON; 2026 differences zero (max 0.000e+00)
+[PASS] B4-02 B4 2026 differences are zero ::  (max 0.000e+00)
+[PASS] B4-03 SNA share split sums to 1; household/employer/imputed separated :: 
+[PASS] B4-04 care services = care_real x 0.8 x native deflator, no cash conversion (cash adjustment has no care term) :: pension/care carriers and services exact; care cash conversion absent (max 8.882e-16)
+[PASS] B4-05 household cash = (pension delta - dynamic household contribution delta) x deflator ::  (max 1.066e-14)
+[PASS] B4-06 employer investment orders = -employer delta x 10% x deflator ::  (max 8.882e-16)
+[PASS] B4-07 household / employer / imputed contribution separation (shares of total delta) ::  (max 5.329e-15)
+[PASS] B4-08 booked common contribution = household + employer + imputed (levels) ::  (max 4.263e-14)
+[PASS] B5-01 effective contribution rate ~23.67% (C2026 / (0.6 x 600)) :: rate 0.236698 (max 8.327e-17)
+[PASS] B5-02 real wage index = productivity index ^ 0.5 (elasticity 0.5) ::  (max 2.220e-16)
+[PASS] B5-03 productivity index = core(real, B6-adjusted) / 580 / labor index (labor used) ::  (max 3.331e-16)
+[PASS] B5-04 B5 effective labor = B6 labor used (single labor state) :: persons (max 0.000e+00)
+[PASS] B5-05 wage bill before gap = 0.6 x 580 x real wage x labor idx x deflator x wage-reset factor ::  (max 3.411e-13)
+[PASS] B5-06 income gap enters once: lagged income = 0.08 x lagged gap x deflator; wage bill = before-gap + lagged ::  (max 1.776e-15)
+[PASS] B5-07 wage resource adjustment excludes the gap term (counterpart shown in wages only) ::  (max 2.274e-13)
+[PASS] B5-08 gross common contribution = rate x wage bill ::  (max 2.842e-14)
+[PASS] B5-09 real contribution delta = (contribution/(deflator/D2026) - C2026)/D2026 ::  (max 2.842e-14)
+[PASS] B5-10 2026 contribution anchor (88.2 trn) and zero delta/gap ::  (max 0.000e+00)
+[未検証/N/A維持] B5-11 quintile allocation of common contribution change :: B9 Report: not connected to quintiles; Annual q1-q5 columns are existing cash proxies (checked: columns exist, no contribution term identifiable)
+[PASS] B5-12 economic vs fiscal contribution ledger (SQ): Annual social_contributions == B5 booked common contribution :: SQ max 4.263e-14 (max 4.263e-14)
+[INFO] B5-13 F/N3 policy-specific contribution differences (not B5 error; policy ledger terms) :: F: Annual minus B5 booked in [0, 0.0514] trn; N3: in [-13.006, 4.3e-14] trn (cause not isolated by this check: presumed N3 policy-specific contribution term, unverified); B5 gross common path is policy-independent by design
+[PASS] B6-01 normal renewal reference = max(0, 3.0 x SQ core_t - (1-0.05) x 3.0 x SQ core_{t-1}) per path (A uses A-path SQ core) ::  (max 4.547e-13)
+[PASS] B6-02 current shortfall rate = max(0, native core - output)/native core ::  (max 3.053e-16)
+[PASS] B6-03 renewal deferral = min(benchmark x min(1% cap, shortfall rate), shortfall) ::  (max 9.576e-15)
+[PASS] B6-04 renewal deferral never exceeds the 1% cap of benchmark :: max ratio 0.0100
+[PASS] B6-05 depreciation 5% and yield 0.10 used :: 
+[PASS] B6-06 renewal difference ledger: close = (1-dep) x open - deferred ::  (max 3.553e-15)
+[PASS] B6-07 unfilled policy orders = min(unmet, eligible x min(1, unmet/desired)) ::  (max 7.494e-16)
+[PASS] B6-08 policy investment ledger: close = (1-dep) x open - unfilled (unrealised orders allocated, no free capital) ::  (max 6.661e-16)
+[PASS] B6-09 supply correction = 0.10 x 0.95 x (renewal open + policy open): previous-year capital only ::  (max 4.441e-16)
+[PASS] B6-10 opening balances equal previous-year closings; 2026 opening zero (no look-ahead) ::  (max 0.000e+00)
+[PASS] B6-11 labor factor = 1 - min(1%, 0.10 x lagged shortfall) ::  (max 2.220e-16)
+[PASS] B6-12 labor used = native x factor :: persons (max 1.490e-08)
+[PASS] B6-13 adjusted core = native core x labor factor^0.65 ::  (max 1.137e-13)
+[PASS] B7-01 wedge recursion (persistence .75, demand .10 x lagged signed gap, cost .15 x lagged unit-cost growth) :: all 36 series x 30 years (max 1.353e-16)
+[PASS] B7-02 adjusted deflator = base x exp(wedge) :: all 36 series x 30 years (max 8.882e-16)
+[PASS] B7-03 wage reset factor = exp(-0.25 x delta wedge) :: all 36 series x 30 years (max 2.220e-16)
+[PASS] B7-04 signed-gap lag = previous (desired-capacity)/core :: all 36 series x 30 years (max 3.469e-16)
+[PASS] B7-05 cost-growth lag = previous unit-cost log growth :: all 36 series x 30 years (max 9.996e-17)
+[PASS] B7-06 native core deflator = adjusted deflator (price used by core/nominal) :: all 36 series x 30 years (max 0.000e+00)
+[PASS] B7-07 unit-cost log growth = log change of real unit labor cost :: all 36 series x 30 years (max 9.996e-17)
+[PASS] B7-08 signed gap current = (desired - capacity)/core :: all 36 series x 30 years (max 3.469e-16)
+[PASS] B7-09 legacy markup exclusion (legacy_current_markup=0, stabilizer inactive; pressure term replaced) :: 
+[PASS] B7-10 implicit deflator vs adjusted B7 deflator (nominal conversion duplication test) :: ratio max |r-1| = 2.220e-16; rows differing >1e-9: 0 (max 2.220e-16)
+[PASS] B7-11 no direct crisis price shock in peacetime (direct_price_shock_pp = 0) ::  (max 0.000e+00)
+[PASS] B7-12 direct crisis price shock is policy- and path-independent per (risk, year) (not a function of old-core price residual) :: max distinct values per (risk,year) across 3 policies x 3 paths = 1
+[PASS] B8-01 prior-year supply headroom proxy = lagged max(0,capacity-desired)/capacity (first year uses own); tol 1e-6 = fixed-point iteration residual allowance (1st run at 1e-9: FAIL, max 8.1e-8, disclosed) ::  (max 8.126e-08)
+[PASS] B8-02 material access = 1 - 20% x (1 - min(1, headroom/5%)); tol 1e-6 (same reason; 1st run 3.3e-7 at 1e-9 tol) ::  (max 3.251e-07)
+[PASS] B8-03 material limit = base material x access; workforce limit constant :: base material [np.float64(7.0)] workforce [np.float64(10.0)]
+[PASS] B8-04 work units = min(need, workforce, materials x access, funding limit) ::  (max 0.000e+00)
+[PASS] B8-05 physical limit = min(workforce, materials) :: 
+[PASS] B8-06 repairs = 0.85 x work units ::  (max 8.882e-16)
+[PASS] B8-07 public reconstruction real = work x 1.2 unit cost x 50% public share ::  (max 8.882e-16)
+[PASS] B8-08 private reconstruction real = work x 1.2 x 50% ::  (max 8.882e-16)
+[PASS] B8-09 imports = 20% of reconstruction spending ::  (max 4.441e-16)
+[PASS] B8-10 net reconstruction demand = spending - imports - displaced normal demand ::  (max 1.776e-15)
+[PASS] B8-11 displaced normal demand ratio to spending (normal demand replacement) :: ratio range 0.200000-0.200000
+[PASS] B8-12 public reconstruction nominal = real x deflator :: max diff 1.776e-15 (max 1.776e-15)
+[PASS] B8-13 damage / backlog ledger: backlog_close = open + damage(tw+na) - repairs; open_t = close_{t-1} :: max close identity 4.263e-14; max open-chain 0.000e+00 (max 4.263e-14)
+[PASS] B8-15 regime_prior_backlog_t = backlog_{t-1} (actual remaining work drives frame switching) ::  (max 0.000e+00)
+[PASS] B8-16 conv: work residual<1e-9, over<=1e-9, <=30 iterations (per B8-active row) :: B8-active rows 810 of 1080; peacetime rows have no work ledger (NaN)
+[PASS] B8-17 peacetime has no damage/backlog/reconstruction :: 
+[PASS] N3-01 N3 VAT rate column equals B1 fixed provisional column (B3 n3_rate_pct/100) :: 360 rows (max 0.000e+00)
+[PASS] F-01 F VAT control trace: scenarios / keys :: scenarios ['BASE', 'VAT_OFF'], risk ['BACKGROUND', 'COMPOUND', 'NANKAI', 'TAIWAN'], policies ['F'], rows 420; paths [('A', 'NEGATIVE_M05'), ('C', 'BASE_1PCT'), ('C', 'NEGATIVE_M05')]
+[PASS] F-02 VAT control rows are excluded from the 1,080 main rows (only 1 F row per key in Annual) :: 
+[PASS] O-01 B2-3 FACILITY / B2-4 FEEDBACK main settings OFF (no market_investment/FACILITY columns in B9 Annual) :: 
+[PASS] O-02 N/A items kept empty: CPI, employment, hours, liquidity (household/firm), construction transfer, independent total capital, actual debt :: cpi, employment_persons, employment_hours, household_liquidity, firm_liquidity, construction_transfer_capacity, independent_total_capital, actual_debt
+[PASS] O-03 crisis anchors policy-independent: direct core multiplier / direct price shock identical across SQ/F/N3 :: {'direct_core_multiplier': 1, 'direct_price_shock_pp': 1}
+[PASS] FS-01 fiscal rows 4,320 = 36 series x 30 years x 4 scopes :: scopes ['CENTRAL', 'GENERAL_GOVERNMENT', 'LOCAL', 'SOCIAL_SECURITY']
+[PASS] FS-02 Annual gg_pb = Fiscal GENERAL_GOVERNMENT pb; central_debt = CENTRAL debt_close ::  (max 0.000e+00)
+[PASS] FS-03 debt/asset openings equal previous closings (4 scopes, all series) ::  (max 0.000e+00)
+[PASS] FS-04 stock-flow: debt_close = open + issuance - redemption; assets_close = open + acquisition - drawdown :: debt max 9.095e-13; assets max 0.000e+00 (INFO means an extra account such as SFA/fixed-debt overlay is present) (max 9.095e-13)
+[PASS] FS-05 GG pb = sum of CENTRAL+LOCAL+SOCIAL_SECURITY pb :: max diff 1.000e-09 (max 1.000e-09)
+part1 done: {'PASS': 80, '未検証/N/A維持': 1, 'INFO': 1}

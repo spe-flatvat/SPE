@@ -1,0 +1,31 @@
+[PASS] C-01 Comparison CSVs: b3_ columns equal B3 Annual_BASE; b9_ equal B9 Annual; diff = b9 - b3 (all keys/years/conditions) :: 25 metrics x 1080 rows; max b3 1.00e-10, b9 0.00e+00, diff 4.57e-13; notes ['crisis_delta', 'household_real_resources', 'inflation_pct', 'price_index', 'resource_room'] (max 1.000e-10)
+[PASS] C-01b Derived B3 columns in Comparison (price index, inflation %, household real resources, crisis delta) recomputed from B3 raw columns :: {'price_index': 1.2801137927453965e-10, 'inflation_pct': 4.440892098500626e-14, 'household_real_resources': 5.684341886080802e-14, 'crisis_delta': 7.105427357601002e-15} (max 1.280e-10)
+[INFO] C-01c resource_room: B3 column in Comparison (B3 raw column name differs) :: b3_resource_room present; raw B3 name check: ['resource_room_nominal_trn', 'headroom']
+[PASS] C-02 Comparison rows = 1,080 (36 series x 30 years) all conditions :: 
+[PASS] C-03 Cumulative signed GDP gap and losses-only gap: recomputed from Annual (crisis - same-model peacetime), B3 and B9, 36 series each :: signed = sum(real GDP risk - real GDP peacetime); losses-only = sum(max(0, peacetime - risk)); 2026-2055 (max 5.116e-13)
+[PASS] C-04 Difference of differences (B9-B3 of cumulative gaps, 2055 real GDP) re-aggregated ::  (max 5.080e-13)
+[PASS] C-05 Peacetime series have zero cumulative gap (own-model peacetime control) ::  (max 0.000e+00)
+[PASS] C-06 Not mixing models: B9 risk vs B3 peacetime would give a different number (control) :: max |own-peacetime - B3-peacetime| signed sum = 162.742
+[PASS] R-00 Independent ratios (GDP, household, uncovered delta, PB gap/nominal GDP) equal B9 Annual columns ::  (max 4.441e-16)
+[PASS] R-01 Recovery years (physical <1e-9; GDP & household >=99% x3 consecutive; fiscal uncovered<=+0.01 and PB gap >=-1% x3), B9 27 crisis series x 4 types :: mismatches 0 of 108; evaluation start Taiwan 2028, Nankai/Compound 2032 confirmed
+[PASS] R-02 Recovery years for B3 columns of Series_Summary recomputed from B3 Annual :: mismatches 0 of 108
+[PASS] R-03 Distinction: peacetime not applicable / not reached within period / evaluation start 2028 vs 2032 :: counts {'recovered': 96, 'not reached by 2055': 12, 'peacetime-not-applicable': 9}
+[PASS] W-01 63 year-cells: peacetime improves? definition = (B9-B3 gap>0) & (peacetime falls) & (crisis absolute level not improved); recounted independently :: independent count by tolerance {0.0: (72, 63), 1e-09: (72, 63), 1e-06: (72, 63)}; file flag 63; key sets equal True; (gap>tol, bg<-tol, crisis<=tol)
+[INFO] W-02 Distribution of the 63 cells by series :: {"C/BASE_1PCT/COMPOUND/N3": 22, "C/BASE_1PCT/NANKAI/N3": 19, "C/BASE_1PCT/TAIWAN/N3": 22}
+[PASS] W-03 crisis_gap_difference = (B9 crisis - B9 peacetime) - (B3 crisis - B3 peacetime), background_absolute_change, crisis_absolute_change recomputed ::  (max 1.137e-13)
+[PASS] T-01 Representative_Comparison B4..B8 columns equal B8 fixed Annual_Comparison cell by cell (b3_ columns: 1e-8 allowance for B3 11-decimal rounding) :: 86 columns compared; max diff b4-b8 columns 0.00e+00, b3 columns 4.97e-09; absent in B8 file: ['b3_resource_room', 'b4_resource_room', 'b5_resource_room', 'b6_resource_room'] (max 4.972e-09)
+[PASS] T-02 Representative b3_ columns equal B3 fixed Annual_BASE ::  (max 9.305e-11)
+[PASS] T-03 B9 replay of the B8 representative 9 series (270 year-rows): B9 Annual vs B8 value, indicators 8 listed :: max by indicator {'real_gdp_trn': (0.0, 270), 'nominal_gdp_trn': (0.0, 270), 'consumption_real_trn': (0.0, 270), 'investment_real_trn': (0.0, 270), 'gg_pb': (0.0, 270), 'central_debt': (0.0, 270), 'central_uncovered_need': (0.0, 270), 'backlog_real_trn': (0.0, 270)} (max 0.000e+00)
+[PASS] T-04 Remaining 27 series are outside B8 representative set (new series) :: representative 9, total 36
+[PASS] T-05 B8 ECON / HALF sensitivity fixed values transcription (B9 file vs B8 Sensitivity.csv) :: 180 rows, 17 columns, max diff 0 (max 0.000e+00)
+[PASS] T-06 Sensitivity internal identities: half_minus_on = half - on ::  (max 1.137e-13)
+[INFO] T-07 Sensitivity step split economic_step + fiscal_regime_step vs b8 - b7 :: max |(b8-b7) - (econ_step+fiscal_step)| = 5.707e-14; max |econ_step-(econ-b7)| = 5.690e-14; max |fiscal_step-(b8-econ)| = 5.684e-14
+[PASS] A-01 Inflation decomposition: log inflation = base + inherited-crisis + persistence + demand + cost (each term once) :: all 1,080 rows (max 5.031e-16)
+[PASS] A-02 Base deflator path carries base+inherited growth only (wedge not carried into next-year base: no double accumulation); adjusted deflator = last adjusted x exp(log inflation) ::  (max 5.274e-16)
+[PASS] A-03 Post-correction core is derived from the pre-correction core only once (labor factor^0.65); the pre-correction value is kept in its own column ::  (max 1.137e-13)
+[PASS] A-04 A peacetime: inherited-crisis price term is nonzero while direct shock = 0 (old-core residual, not a crisis shock) :: A peacetime inherited term max |x| 5.151e-04, mean 2.940e-04; direct shock max 0.0
+[PASS] A-05 C paths: inherited-crisis price term ~0 in peacetime (no side effect of the A compatibility step on C) ::  (max 1.735e-17)
+[INFO] A-06 Crisis rows: inherited price term minus A peacetime residual vs direct shock (pp/100): shock years carry the shock; other years carry only a small old-core pressure term :: shock rows 18: max |excess - shock/100| = 2.144e-03 (old-core response added in the shock year); non-shock rows: max |excess| = 1.148e-03 (C rows 1.735e-17, A rows 1.148e-03) (max 2.144e-03)
+[PASS] A-07 Capital-renewal reference core (SQ_Core_Reference) equals this path's SQ peacetime pre-correction (native) core, per path (A uses A-path SQ core); adjusted core differs only where B6 labor factor<1 (C/BASE_1PCT) :: [(('A', 'NEGATIVE_M05'), 4.8828496801434085e-11, 4.8828496801434085e-11), (('C', 'BASE_1PCT'), 4.888534022029489e-11, 2.3241415193328976), (('C', 'NEGATIVE_M05'), 4.831690603168681e-11, 4.831690603168681e-11)] (max 4.889e-11)
+[PASS] A-08 A condition core reference differs from C (same-path reference, not C's) :: max |A - C(NEG)| = 65.044
+part2 done: {'PASS': 26, 'INFO': 4}

@@ -1,0 +1,14 @@
+U01 PASS Chrome 153.0.8010.12, 390px: 初期表示でコンソールエラー/警告0・外部リクエスト0 | errors=[] external=[]
+U02 PASS 横方向のページ全体オーバーフローなし（初期） | [390, 390]
+U03 PASS 条件12（3経路×4危機）と指標14、モデル選択8（重ね表示+B3..B9）が揃う | {'route': ['C|NEGATIVE_M05', 'C|BASE_1PCT', 'A|NEGATIVE_M05'], 'risk': ['BACKGROUND', 'TAIWAN', 'NANKAI', 'COMPOUND'], 'version-select': ['both', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'], 'metric': ['real_gdp_trn', 'nominal_gdp_trn', 'pric
+D01 PASS 全 1344 表示（3経路×4危機×8モデル選択×14指標）で表示値が固定CSVの2桁丸めと一致・空値はN/A（比較セル 98,280） | displays=1344, cells=98280, mismatches=0, empty-table displays=630, samples=[]
+D02 PASS 全表示でページ横オーバーフローなし | overflow displays=0
+D03 PASS B4〜B8は代表9系列のみ表示。代表外の経路・危機では空表（未計算）として扱われ、B3/B9は全12条件で表示 | empty=45 expected=45
+D04 PASS 状態表示（未計算／未収束等）の内容を記録 | [('A|NEGATIVE_M05', 'BACKGROUND', 'b4', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'BACKGROUND', 'b5', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'BACKGROUND', 'b6', '選択した版はこの条件では未計算です。'), ('A|NEGATIVE_M05', 'BACKGROUND', 'b7', '選択した版はこの条件では未
+D05 PASS 対象外・未計算の説明表示（coverage） | ['この条件のB4〜B8は未計算です。B3 BASE・B9を表示できます。']
+D06 PASS 回復サマリー（累積GDP差・損失のみ・物理/GDP/家計/財政の回復年）が Series_Summary と一致（234 行） | mismatch=0 samples=[]
+U04 PASS 画面内の制約表示：未較正・試験値、N/A（CPI・実債務・就業人数等）、未収束は参考値 | {'未較正/試験値': True, 'N/A項目（CPI・実債務・就業人数等）': True, '未収束は参考値': True}
+U06 INFO 画面内に個別列挙されないN/A項目（Report/Validationには記載）：画面は「等」で包括 | {'家計流動性': False, '企業流動性': False, '建設部門の転用': False, '総資本': False, '就業時間': False, '金融政策': False}
+U07 INFO 画面内に『政策優劣・正式採用の判断に使用しない』旨の明示文言 | {'政策順位': False, '優劣': False, '正式採用': False, '採用判断': False, '判断に使用しない': False}
+U05 PASS 最終コンソール/外部リクエスト/横オーバーフロー（操作後） | errors=[]; external=[]
+UI done: 11 PASS 0 FAIL

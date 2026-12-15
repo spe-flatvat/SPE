@@ -1,0 +1,164 @@
+{
+  "b7_rows": 270,
+  "b6_off_rows": 270,
+  "fiscal_rows": 1080,
+  "demand_rows": 90,
+  "low_slope_rows": 90,
+  "b6_off_max_abs": {
+    "real_gdp_trn": 0.0,
+    "nominal_gdp_trn": 0.0,
+    "implicit_gdp_deflator": 0.0,
+    "consumption_real_trn": 0.0,
+    "investment_real_trn": 0.0,
+    "household_resource_nominal_trn": 0.0,
+    "nominal_wage_proxy_man": 0.0,
+    "real_wage_proxy_man": 0.0,
+    "desired_real_trn": 0.0,
+    "supply_potential_real_trn": 0.0,
+    "unmet_demand_real_trn": 0.0,
+    "tax_revenue_trn": 0.0,
+    "social_contributions": 0.0,
+    "gg_pb": 0.0,
+    "central_debt": 0.0,
+    "central_uncovered_need": 0.0,
+    "backlog_real_trn": 0.0,
+    "public_reconstruction_nominal_trn": 0.0,
+    "reconstruction_net_demand_real_trn": 0.0
+  },
+  "nonconvergence": [],
+  "price_dynamics": [
+    {
+      "condition": "C",
+      "path": "BASE_1PCT",
+      "risk_case": "BACKGROUND",
+      "policy": "F",
+      "min_inflation_pct": 1.7670776588948778,
+      "max_inflation_pct": 2.0650060149759453,
+      "largest_inflation_change_pp": 0.2514985876059139,
+      "inflation_change_sign_switches": 15,
+      "stabilizer_count": 0,
+      "minimum_deflator": 1.0344827586206897
+    },
+    {
+      "condition": "C",
+      "path": "BASE_1PCT",
+      "risk_case": "BACKGROUND",
+      "policy": "N3",
+      "min_inflation_pct": 1.4095225113194054,
+      "max_inflation_pct": 2.0305620122419654,
+      "largest_inflation_change_pp": 0.4024721469337189,
+      "inflation_change_sign_switches": 13,
+      "stabilizer_count": 0,
+      "minimum_deflator": 1.0344827586206897
+    },
+    {
+      "condition": "C",
+      "path": "BASE_1PCT",
+      "risk_case": "BACKGROUND",
+      "policy": "SQ",
+      "min_inflation_pct": 1.772932120097237,
+      "max_inflation_pct": 2.0425967110358156,
+      "largest_inflation_change_pp": 0.23577291982914694,
+      "inflation_change_sign_switches": 15,
+      "stabilizer_count": 0,
+      "minimum_deflator": 1.0344827586206897
+    },
+    {
+      "condition": "C",
+      "path": "NEGATIVE_M05",
+      "risk_case": "BACKGROUND",
+      "policy": "F",
+      "min_inflation_pct": 1.79620386406798,
+      "max_inflation_pct": 2.217839970825475,
+      "largest_inflation_change_pp": 0.2938388293181715,
+      "inflation_change_sign_switches": 15,
+      "stabilizer_count": 0,
+      "minimum_deflator": 1.0344827586206897
+    },
+    {
+      "condition": "C",
+      "path": "NEGATIVE_M05",
+      "risk_case": "BACKGROUND",
+      "policy": "N3",
+      "min_inflation_pct": 1.5116718803317886,
+      "max_inflation_pct": 2.115337118423488,
+      "largest_inflation_change_pp": 0.4022096534592956,
+      "inflation_change_sign_switches": 11,
+      "stabilizer_count": 0,
+      "minimum_deflator": 1.0344827586206897
+    },
+    {
+      "condition": "C",
+      "path": "NEGATIVE_M05",
+      "risk_case": "BACKGROUND",
+      "policy": "SQ",
+      "min_inflation_pct": 1.79620386406798,
+      "max_inflation_pct": 2.2011097051543027,
+      "largest_inflation_change_pp": 0.2943410269009128,
+      "inflation_change_sign_switches": 15,
+      "stabilizer_count": 0,
+      "minimum_deflator": 1.0344827586206897
+    },
+    {
+      "condition": "C",
+      "path": "NEGATIVE_M05",
+      "risk_case": "COMPOUND",
+      "policy": "F",
+      "min_inflation_pct": 1.7934406280928794,
+      "max_inflation_pct": 6.786213857404633,
+      "largest_inflation_change_pp": 4.539674869616794,
+      "inflation_change_sign_switches": 18,
+      "stabilizer_count": 0,
+      "minimum_deflator": 1.0344827586206897
+    },
+    {
+      "condition": "C",
+      "path": "NEGATIVE_M05",
+      "risk_case": "COMPOUND",
+      "policy": "N3",
+      "min_inflation_pct": 1.5887037447784857,
+      "max_inflation_pct": 6.786213857404633,
+      "largest_inflation_change_pp": 4.533818972515435,
+      "inflation_change_sign_switches": 14,
+      "stabilizer_count": 0,
+      "minimum_deflator": 1.0344827586206897
+    },
+    {
+      "condition": "C",
+      "path": "NEGATIVE_M05",
+      "risk_case": "COMPOUND",
+      "policy": "SQ",
+      "min_inflation_pct": 1.8002597715047086,
+      "max_inflation_pct": 6.786213857404633,
+      "largest_inflation_change_pp": 4.53381893548761,
+      "inflation_change_sign_switches": 18,
+      "stabilizer_count": 0,
+      "minimum_deflator": 1.0344827586206897
+    }
+  ],
+  "b3_preserved_nonconvergence": [
+    [
+      "A",
+      "NEGATIVE_M05",
+      "COMPOUND",
+      "F"
+    ],
+    [
+      "A",
+      "NEGATIVE_M05",
+      "NANKAI",
+      "F"
+    ]
+  ],
+  "native_checks": {
+    "stage": "B",
+    "annual_rows": 360,
+    "candidate_rows": 0,
+    "fiscal_rows": 1440,
+    "c5_rows": 360,
+    "c43_fixed_max_abs": {},
+    "cells_checked": 10440,
+    "nonconverged_keys": [],
+    "nominal_over": []
+  }
+}

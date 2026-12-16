@@ -30,9 +30,8 @@ def funded_patch(source, replace):
     return source
 
 
-def integrated(source, replace):
-    source = replace(source, '        self.funded = namespace["schedule_funded"]', '''        from Finance import funded_patch, draw_limit
-        from Resilience import funded_source
+def b104_integrated(source, replace):
+    source = replace(source, '        self.funded = namespace["schedule_funded"]', '''        from Resilience import funded_source, funded_patch, draw_limit
         namespace["draw_limit"] = draw_limit
         exec(funded_patch(funded_source(source[source.index("def schedule_funded"):source.index("\\n\\nOPT =")]), one_b104), namespace)
         self.funded = namespace["schedule_funded"]''')

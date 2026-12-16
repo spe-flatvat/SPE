@@ -1,5 +1,7 @@
 """Run the fixed B10-3 native entry point with a tagged recovery-finance hook."""
 import argparse
+import csv
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,10 +24,18 @@ def patch(source, old, new):
 def run(args):
     with TemporaryDirectory() as tmp:
         stage = Path(tmp)
+        manifest = {}
+        if args.fixed_copy:
+            receipt = (args.fixed_copy / "Manifest.csv").read_bytes()
+            if hashlib.sha256(receipt).hexdigest() != "be19b87cb21a05217ec4cc88be00dfefadf6f4a78f1a6a1c685b6536c61f0201":
+                raise ValueError("B10-3 fixed manifest mismatch")
+            manifest = {r["path"]: r["sha256"] for r in csv.DictReader(receipt.decode().splitlines())}
         for name in ASSETS:
             data = ((args.fixed_copy / name).read_bytes() if args.fixed_copy else
                     subprocess.check_output(["git", "-C", str(args.repo), "cat-file", "blob",
                                              f'{SETTINGS["b103_commit"]}:{BASE}/{name}']))
+            if manifest and hashlib.sha256(data).hexdigest() != manifest[name]:
+                raise ValueError(f"B10-3 fixed asset mismatch: {name}")
             (stage / name).write_bytes(data)
         # Embed the hook in the staged support module so native workers need no new
         # import path. The fixed revision's modules on disk remain untouched.
@@ -33,15 +43,6 @@ def run(args):
         source = resilience.read_text()
         source = source.replace("def integrated(source):", "def b103_integrated(source):", 1)
         finance = (HERE / "Finance.py").read_text()
-        finance = finance.replace("def integrated(source, replace):", "def b104_integrated(source, replace):")
-        finance = finance.replace("        from Finance import funded_patch, draw_limit\\n", "")
-        finance = finance.replace('        from Resilience import funded_source\n', '')
-        finance = finance.replace('        from Finance import funded_patch, draw_limit\n', '')
-        finance = finance.replace('namespace["draw_limit"] = draw_limit',
-                                  'from Resilience import draw_limit, funded_patch, funded_source\n        namespace["draw_limit"] = draw_limit')
-        # Replace before the legacy hook inserts its own compile step.
-        finance = finance.replace('    source = replace(source, \'        self.funded = namespace["schedule_funded"]\',',
-            '    source = replace(source, \'        self.funded = namespace["schedule_funded"]\',')
         resilience.write_text(source + "\n" + finance + "\n\ndef integrated(source):\n"
                               "    return b104_integrated(b103_integrated(source), one)\n")
         entry = stage / "Run.py"

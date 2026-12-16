@@ -25,10 +25,11 @@ python3 -B "$D/Build.py" --runs "$W/runs" --representative "$W/representative" \
 python3 -B "$D/Extras.py" --runs "$W/runs" --representative "$W/representative" \
   --b104 "$B104" --older handoff --output "$W/result"
 python3 -B "$D/UI.py" --b9 "$B9" --output "$W/result"
+python3 -B "$D/Check_Data.py" --output "$W/result"
 python3 -B "$D/Check_UI.py" --output "$W/result"
 (cd "$D" && sha256sum -c SHA256SUMS.txt)
 ```
 
-ネイティブ出力先は未作成のディレクトリを指定する。入力バイトから計算したキャッシュ識別子が一致する実計算キャッシュは再開に使える。F VAT_OFF診断は主計算から独立しており、比較はF平時だけを抽出する。UIは `Comparison.html` と同じ階層の `Data_*.js` をローカルで開く。CSVは個別に参照できる。検証にはPython PlaywrightとChromiumを使用した。
+ネイティブ出力先は未作成のディレクトリを指定する。入力バイトから計算したキャッシュ識別子が一致する実計算キャッシュは再開に使える。F VAT_OFF診断は主計算から独立しており、比較はF平時だけを抽出する。UIは `Comparison.html` と同じ階層の `Data_*.js` をローカルで開く。CSVは個別に参照できる。データと操作ロジックの検証にはNode.jsを使用した。390px実ブラウザ検証用の Check_UI.py にはPython Playwrightと起動可能なChromiumが必要。
 
 Manifestは両台帳を除く個別原本のサイズとSHA-256を収録する。SHA256SUMSはManifestを含め、自身を除く。固定取得したリポジトリを `Verify.py --repo /path/to/clone --pin <成果Commit>` に渡すと、両台帳を含む全原本を照合できる。

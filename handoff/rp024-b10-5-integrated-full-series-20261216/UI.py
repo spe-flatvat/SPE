@@ -134,7 +134,8 @@ function redraw(){
   for(const p of selected)add(p,p,risk,p,[]);
   const shown=Object.keys(series).length;
   if(shown&&risk!=="BACKGROUND"&&el("own").checked)
-    for(const p of selected)add(p+"-bg",p,"BACKGROUND",p+" 平時",[6,4]);
+    for(const p of selected)add(p+"-bg",p,"BACKGROUND",
+      p==="SQ"&&el("common").checked?"共通SQ平時":p+" 平時",[6,4]);
   if(shown&&el("common").checked&&!(risk==="BACKGROUND"&&selected.includes("SQ"))&&
      !series["SQ-bg"])add("common","SQ","BACKGROUND","共通SQ平時",[2,4]);
   const policies=Object.keys(series);

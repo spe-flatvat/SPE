@@ -52,12 +52,32 @@ def main(args):
     for r in read(b104/"Price_Comparison.csv"):
         sensitivity.append(dict(r,source=r["mode"],condition="C",path="NEGATIVE_M05",risk_case="COMPOUND"))
     write(args.output/"Sensitivity.csv",sensitivity)
+    vat_trace=[]
+    for mode in ("OFF","ON"):
+        sources=[args.representative/mode]
+        sources.extend(args.runs/f"{route}_{mode}" for route in ("A_NEGATIVE_M05","C_NEGATIVE_M05","C_BASE_1PCT"))
+        for work in sources:
+            vat_trace.extend(dict(r,mode=mode) for r in read(work/"VAT_Trace.csv") if r["scenario"]=="BASE")
+    vat_trace.extend(dict(r,mode="ON") for r in vat_trace.copy()
+                     if r["mode"]=="OFF" and (r["condition"],r["risk_case"])==("A","BACKGROUND"))
+    observed={(r["mode"],*key(r)):r for r in vat_trace}
+    assert len(observed)==720
+    for (_, *k),r in observed.items():
+        off=observed[("OFF",*k)]
+        for col in ("standard_rate","food_rate","statutory_fixed_basket_index_2026_100"):
+            assert r[col]==off[col],(k,col,r[col],off[col])
     vat=[]
     for path in ("A_NEGATIVE_M05","C_NEGATIVE_M05","C_BASE_1PCT"):
         work=args.runs/f"{path}_VAT"
         if not (work/"Annual_BASE.csv").exists():
             continue
         a,f=native(work,"BASE")
+        for r in read(work/"VAT_Trace.csv"):
+            if r["scenario"]=="BASE" and r["risk_case"]=="BACKGROUND":
+                off=observed[("OFF",*key(r))]
+                for col in ("standard_rate","food_rate","statutory_fixed_basket_index_2026_100"):
+                    assert r[col]==off[col],(key(r),col,r[col],off[col])
+                vat_trace.append(dict(r,mode="VAT_OFF"))
         policy={key(r):r for r in read(args.output/f"Annual_{path}_OFF.csv")}
         for k,r in a.items():
             if k[3]!="F" or k[2]!="BACKGROUND":
@@ -68,6 +88,7 @@ def main(args):
             vat.append(row)
     if vat:
         write(args.output/"F_VAT_OFF.csv",vat)
+    write(args.output/"Policy_VAT_Trace.csv",vat_trace)
     logs={}
     schedules={}
     dependencies={}

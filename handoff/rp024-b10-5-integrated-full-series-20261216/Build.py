@@ -173,6 +173,8 @@ def validate(k,r,a,f,all_a,full_f,mode):
         raise ValueError((mode,k,"ordinary issuance cap"))
     for scope,item in f.items():
         v=lambda n:value(item,n)
+        check(v("pb"),v("primary_revenue")-v("primary_expenditure"),scope+" PB")
+        check(v("assets_close"),v("assets_open")+v("asset_acquisition")-v("asset_drawdown"),scope+" assets")
         check(v("debt_close"),v("debt_open")+v("net_financing"),scope+" debt")
         check(v("unallocated_cash"),v("balance")+v("net_financing")+v("asset_drawdown")-v("asset_acquisition"),scope+" cash")
     for col in ("balance","debt_close","net_issuance","interest_paid","supplemental_issue"):
@@ -180,6 +182,9 @@ def validate(k,r,a,f,all_a,full_f,mode):
     if k[2]!="BACKGROUND":
         check(g("work_units"),min(g("need_work"),g("physical_limit"),g("funding_limit_work")),"work ceiling")
         check(g("physical_limit"),min(g("workforce_limit_b8"),g("materials_limit_b8")),"material labor")
+        check(g("repairs_real_trn"),.85*g("work_units"),"repair coefficient")
+        check(g("public_reconstruction_nominal_trn"),.6*g("work_units")*price,"procurement price")
+
         if a["converged"]:
             check(c("supplemental_issue"),max(0.,g("public_reconstruction_nominal_trn")-g("ordinary_room_nominal")),"funding use")
             assert g("convergence_work_residual")<1e-9 and g("supplemental_issue_residual")<1e-9,(mode,k)
@@ -279,9 +284,11 @@ def main(args):
     for route in args.routes:
         old=old_rows(args,route)
         worlds={"B9":old}
+        native_index={}
         for m in ("OFF","ON"):
             native_rows,fiscal,tags=collect(args,route,m)
             worlds[m]={}
+            native_index[m]=native_rows
             ledger,capital,prices,funds=[],[],[],[]
             for k,r in sorted(native_rows.items()):
                 f={scope:fiscal[(*k,scope)] for scope in SCOPES}
@@ -334,7 +341,10 @@ def main(args):
             write(out/f"Annual_{route}_{mode}.csv",rows)
             for k,block in groups(rows).items():
                 summaries.append(summary(mode,block))
-                convergence.append(dict(zip(KEY,k),mode=mode,converged=all(r["converged"] for r in block)))
+                fields=("resolution_iterations","convergence_work_residual","supplemental_issue_residual","funding_over_nominal_trn")
+                samples=[native_index[mode][key(r)] for r in block] if mode in native_index else []
+                convergence.append(dict(zip(KEY,k),mode=mode,converged=all(r["converged"] for r in block),
+                    **{f"max_{n}":max((value(r,n) for r in samples),default=None) for n in fields}))
     if compatibility:
         write(out/"A_Compatibility.csv",compatibility)
     write(out/"Series_Summary.csv",summaries)

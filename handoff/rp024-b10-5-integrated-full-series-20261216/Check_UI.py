@@ -8,13 +8,14 @@ from UI import FIELDS, ROUTES, rows
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--output",type=Path,required=True)
+parser.add_argument("--chromium",default="/usr/bin/chromium")
 args=parser.parse_args()
 errors=[]
 external=[]
 checks=0
 views=0
 with sync_playwright() as runner:
-    browser=runner.chromium.launch(executable_path="/usr/bin/chromium",args=["--no-sandbox"])
+    browser=runner.chromium.launch(executable_path=args.chromium,args=["--no-sandbox"])
     page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
     page.on("pageerror",lambda error:errors.append(str(error)))
     page.on("request",lambda request:external.append(request.url) if request.url.startswith(("https:","http:")) else None)

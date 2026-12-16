@@ -63,6 +63,8 @@ for route in ROUTES:
             checks+=len(FIELDS)
         expected[mode]=len(data)
     assert all(expected[m]==360 for m in ("OFF","ON","B9"))
-(out/"UI_Data_Validation.json").write_text(json.dumps(dict(display_data_cells=checks,
+interaction=json.loads(subprocess.check_output(
+    ["node",str(Path(__file__).with_name("Check_Interaction.js")),str(out)]))
+(out/"UI_Data_Validation.json").write_text(json.dumps(dict(display_data_cells=checks,**interaction,
     javascript_syntax="PASS",local_data_files=len(page.sources),external_asset_references=0,
     mobile_browser_390px="NOT_RUN"),indent=2)+"\n")

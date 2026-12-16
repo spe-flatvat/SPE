@@ -1,0 +1,76 @@
+id,name,status,max_abs_diff,detail
+S00,crisis series matched between delivered Series_Summary and my recompute,PASS,,rows=81 (3 paths x 3 modes x 9 crisis series = 81)
+S01-signed_own_bg,Series_Summary signed_own_bg re-aggregated from annual CSV (81 crisis rows),PASS,6.821210263296962e-13,n=81
+S01-loss_only,Series_Summary loss_only re-aggregated from annual CSV (81 crisis rows),PASS,6.821210263296962e-13,n=81
+S01-signed_sq_bg,Series_Summary signed_sq_bg re-aggregated from annual CSV (81 crisis rows),PASS,9.094947017729282e-13,n=81
+S01-signed_bg_level_vs_sq,Series_Summary signed_bg_level_vs_sq re-aggregated from annual CSV (81 crisis rows),PASS,2.2737367544323206e-13,n=81
+S01-signed_level_vs_b9,Series_Summary signed_level_vs_b9 re-aggregated from annual CSV (81 crisis rows),PASS,7.958078640513122e-13,n=81
+S01-signed_bg_level_vs_b9,Series_Summary signed_bg_level_vs_b9 re-aggregated from annual CSV (81 crisis rows),PASS,1.1368683772161603e-13,n=81
+S01-signed_crisis_gap_change_vs_b9,Series_Summary signed_crisis_gap_change_vs_b9 re-aggregated from annual CSV (81 crisis rows),PASS,6.252776074688882e-13,n=81
+S01-cumulative_tax_vs_off,Series_Summary cumulative_tax_vs_off re-aggregated from annual CSV (81 crisis rows),PASS,2.8199664825478976e-14,n=54
+S01-cumulative_issuance,Series_Summary cumulative_issuance re-aggregated from annual CSV (81 crisis rows),PASS,0.0,n=81
+S01-cumulative_interest,Series_Summary cumulative_interest re-aggregated from annual CSV (81 crisis rows),PASS,2.7755575615628914e-16,n=81
+S01-gdp2055,Series_Summary gdp2055 re-aggregated from annual CSV (81 crisis rows),PASS,0.0,n=81
+S02-bg,background rows: signed_bg_level_vs_sq / vs_b9 re-aggregated,PASS,0.0,n=0
+S03-apparent_improvement_years,apparent_improvement_years equals my per-series count,PASS,0.0,
+S03-gap_improves_with_lower_background_years,gap_improves_with_lower_background_years equals my per-series count,PASS,0.0,
+S04-OFF,apparent improvement: 514 (gap improves while background falls) / 415 (crisis level also not improved); denominator 810,PASS,,514/415/810
+S04-ON,apparent improvement: 514 (gap improves while background falls) / 415 (crisis level also not improved); denominator 810,PASS,,514/415/810
+S05,OFF and ON apparent-improvement flags identical,PASS,0.0,n=810
+S06-physical_clear_year,physical_clear_year: my recomputation vs delivered (B9 definition),PASS,,match 54/54
+S06-gdp_recovery_year,gdp_recovery_year: my recomputation vs delivered (B9 definition),PASS,,match 81/81
+S06-household_recovery_year,household_recovery_year: my recomputation vs delivered (B9 definition),PASS,,match 81/81
+S06-fiscal_recovery_year,fiscal_recovery_year: my recomputation vs delivered (B9 definition),PASS,,match 81/81
+S07,B9 mode rows in Series_Summary equal the fixed B9 Series_Summary (GDP/HH/fiscal recovery years),INFO,,compared separately in part 3
+B01-A_NEGATIVE_M05,B9-mode annual in B10-5 equals fixed B9 original on common columns,PASS,0.0,cols=22 rows=360 bad=[]
+B01-C_NEGATIVE_M05,B9-mode annual in B10-5 equals fixed B9 original on common columns,PASS,0.0,cols=22 rows=360 bad=[]
+B01-C_BASE_1PCT,B9-mode annual in B10-5 equals fixed B9 original on common columns,PASS,0.0,cols=22 rows=360 bad=[]
+B02-OFF,reused B10-4 representative rows equal the fixed B10-4 annual output,PASS,0.0,rows=180 cols=15 bad=[]
+B02-ON,reused B10-4 representative rows equal the fixed B10-4 annual output,PASS,0.0,rows=180 cols=15 bad=[]
+O01,supplemental issuance occurs only in F / C-0.5% / Nankai and Compound,PASS,,"[{'path': 'C_NEGATIVE_M05', 'risk_case': 'COMPOUND', 'policy': 'F', 'cumulative_issue': 29.744047638472672, 'max_abs_ON_minus_OFF': 31.07614285624686}, {'path': 'C_NEGATIVE_M05', 'risk_case': 'NANKAI', 'policy': 'F', 'cumulative_issue': 13.824267948508442, 'max_abs_ON_minus_OFF': 39.615090052010146}]"
+O02,series without issuance: ON identical to OFF on 7 key outputs,PASS,2.0002062228741124e-09,"series=34; threshold = declared absolute tolerance 1e-6 (first run used 1e-9 and flagged 2e-9, a fixed-point iteration residual)"
+O03,peacetime series: ON identical to OFF,PASS,,
+O04-NANKAI,"Report table values for F issuance (issue, interest, tax, GDP, backlog, uncovered, debt diff) recomputed",PASS,0.00490994798985156,"recomputed=(np.float64(13.82), np.float64(0.35), np.float64(0.97), np.float64(0.73), np.float64(12.08), np.float64(0.0), np.float64(10.41), np.float64(37.5), np.float64(-39.62))"
+O04-COMPOUND,"Report table values for F issuance (issue, interest, tax, GDP, backlog, uncovered, debt diff) recomputed",PASS,0.00472835883211653,"recomputed=(np.float64(29.74), np.float64(0.7), np.float64(1.8), np.float64(1.27), np.float64(26.5), np.float64(2.53), np.float64(13.22), np.float64(13.29), np.float64(31.08))"
+H01,"Report headline 2055 real GDP table (policy-compliant, 36 cells) matches the annual CSV",PASS,0.0,[]
+A00,"A_Compatibility: 3 policies x 4 risks x 30 years x {OFF,ON} = 720 rows, no duplicates",PASS,,rows=720
+A01-OFF,A: new supply capacity in compatibility file = B10-1 ledger capacity,PASS,0.0,n=360
+A02-OFF,A: technology and direct disruption in compatibility file = ledger,PASS,0.0,n=720
+A03-OFF,A: legacy demand core in ledger = inherited legacy real core (B10-1 keeps old core as demand base),PASS,0.0,n=360
+A04-OFF,A: inherited legacy core is not copied into supply (supply != inherited core after 2027) and C is not substituted,PASS,36.39911130372275,
+A05-OFF,A differs from C (capacity and legacy demand core) - C is not used as a stand-in for A,PASS,11.46892240934568,
+A01-ON,A: new supply capacity in compatibility file = B10-1 ledger capacity,PASS,0.0,n=360
+A02-ON,A: technology and direct disruption in compatibility file = ledger,PASS,0.0,n=720
+A03-ON,A: legacy demand core in ledger = inherited legacy real core (B10-1 keeps old core as demand base),PASS,0.0,n=360
+A04-ON,A: inherited legacy core is not copied into supply (supply != inherited core after 2027) and C is not substituted,PASS,36.39911130372275,
+A05-ON,A differs from C (capacity and legacy demand core) - C is not used as a stand-in for A,PASS,11.46892240934568,
+A07-OFF-SQ,A peacetime legacy real core = B9 ledger core (SQ),PASS,0.0,n=30
+A07-OFF-F,A peacetime legacy real core = B9 ledger core (F),PASS,0.0,n=30
+A07-OFF-N3,A peacetime legacy real core = B9 ledger core (N3),INFO,1.4941136280095293,n=30
+A08-OFF,"N3 receives the SQ legacy demand core of condition A (same risk, year); exceptions are listed in the detail",INFO,0.0258357887943248,"n=120; differing series-years=2 (max 0.0258, 2029 Taiwan/Compound)"
+A07-ON-SQ,A peacetime legacy real core = B9 ledger core (SQ),PASS,0.0,n=30
+A07-ON-F,A peacetime legacy real core = B9 ledger core (F),PASS,0.0,n=30
+A07-ON-N3,A peacetime legacy real core = B9 ledger core (N3),INFO,1.4941136280095293,n=30
+A08-ON,"N3 receives the SQ legacy demand core of condition A (same risk, year); exceptions are listed in the detail",INFO,0.0258357887943248,"n=120; differing series-years=2 (max 0.0258, 2029 Taiwan/Compound)"
+A06,B9 ledger columns available for legacy-core comparison,INFO,,"['direct_core_multiplier', 'b5_b6_core_real', 'b5_b6_unadjusted_core', 'b5_b7_legacy_current_markup', 'b5_b7_price_core_output', 'b5_native_core_deflator']"
+V01,"F_VAT_OFF has 3 paths x peacetime x F x 30 years = 90 rows, all converged",PASS,,rows=90
+V02-A_NEGATIVE_M05,"VAT trace: F standard rate, food rate, fixed-quantity basket index equal across policy/finance/VAT_OFF scenarios",PASS,0.0,scenarios=['BASE']
+V03-A_NEGATIVE_M05,F_VAT_OFF *_vs_same_model_f columns = VAT_OFF - same-version policy-compliant F peacetime,PASS,5.684341886080802e-14,n=30
+V04-A_NEGATIVE_M05,F_VAT_OFF 2055 real GDP gap to same-version F,INFO,,-0.56
+V02-C_NEGATIVE_M05,"VAT trace: F standard rate, food rate, fixed-quantity basket index equal across policy/finance/VAT_OFF scenarios",PASS,0.0,scenarios=['BASE']
+V03-C_NEGATIVE_M05,F_VAT_OFF *_vs_same_model_f columns = VAT_OFF - same-version policy-compliant F peacetime,PASS,1.1390888232654106e-13,n=30
+V04-C_NEGATIVE_M05,F_VAT_OFF 2055 real GDP gap to same-version F,INFO,,-1.73
+V02-C_BASE_1PCT,"VAT trace: F standard rate, food rate, fixed-quantity basket index equal across policy/finance/VAT_OFF scenarios",PASS,0.0,scenarios=['BASE']
+V03-C_BASE_1PCT,F_VAT_OFF *_vs_same_model_f columns = VAT_OFF - same-version policy-compliant F peacetime,PASS,2.220446049250313e-16,n=30
+V04-C_BASE_1PCT,F_VAT_OFF 2055 real GDP gap to same-version F,INFO,,-1.00
+V05,the residual-return stop is a change of an input to the macro model; its mechanism inside the model is not re-derived here,INFO,,numerical consequence only
+C01,"Convergence.csv: 108 rows, all converged",PASS,,rows=108
+C02,native residuals: work residual / supplemental issue residual / funding over nominal (max),INFO,8.178924204571557e-10,"iter max=7.0, issue residual=4.44e-16, funding over=6.11e-10"
+C03-A_NEGATIVE_M05-OFF,annual converged flag all True,PASS,,
+C03-A_NEGATIVE_M05-ON,annual converged flag all True,PASS,,
+C03-C_NEGATIVE_M05-OFF,annual converged flag all True,PASS,,
+C03-C_NEGATIVE_M05-ON,annual converged flag all True,PASS,,
+C03-C_BASE_1PCT-OFF,annual converged flag all True,PASS,,
+C03-C_BASE_1PCT-ON,annual converged flag all True,PASS,,
+PV01,row provenance counts (native / reused B10-4 / shared peacetime) recounted from the annual source column,PASS,,"{('OFF', 'B105_NATIVE'): 810, ('ON', 'B105_NATIVE'): 720, ('ON', 'B105_OFF_BACKGROUND_REUSED'): 90, ('OFF', 'B104_REUSED'): 270, ('ON', 'B104_REUSED'): 270}"
+PV02,"shared-peacetime rows in ON are identical to OFF (same-version, peacetime issuance cannot occur)",PASS,0.0,"[('A_NEGATIVE_M05', 90, 0.0, ['BACKGROUND'], ['F', 'N3', 'SQ'])]"

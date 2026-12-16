@@ -1,0 +1,28 @@
+G01      PASS               scope: only conditions A and C appear; no N / C3 series  
+G03      INFO               F VAT standard rate: first/last year values  nan -> nan; N3: 0.100 -> 0.200
+G04      PASS               B2-3 (FACILITY) / B2-4 (FEEDBACK) are not among the native dependencies  matching paths: []
+G05-A_NEGATIVE_M05 PASS            0  ledger damage = Taiwan damage + Nankai damage  n=360
+G06-A_NEGATIVE_M05 INFO       0.0277  Nankai damage rate (damage / opening capital) at the shock year: B10-5 vs B9  rows=6; B10 rate mean 0.0589, B9 0.0864
+G06b-A_NEGATIVE_M05 PASS      0.00516  Nankai damage amount (real trn): B10-5 vs B9 ledger - absolute input unchanged (the B9 amount is tied to the old capital proxy 1,160 = 2/3 x 1,740, not to the B10 productive capital K)  {'COMPOUND': 0.005163519472745293, 'NANKAI': 0.0}
+G07-A_NEGATIVE_M05-workforce_limit_b8 PASS            0  workforce_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged)  n=270
+G07-A_NEGATIVE_M05-materials_limit_b8 INFO         1.27  materials_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged)  n=270
+G07-A_NEGATIVE_M05-physical_limit INFO         1.27  physical_limit: B10-5 equals B9 ledger (physical coefficients unchanged)  n=270
+G05-C_NEGATIVE_M05 PASS            0  ledger damage = Taiwan damage + Nankai damage  n=360
+G06-C_NEGATIVE_M05 INFO       0.0276  Nankai damage rate (damage / opening capital) at the shock year: B10-5 vs B9  rows=6; B10 rate mean 0.0589, B9 0.0864
+G06b-C_NEGATIVE_M05 PASS      0.00288  Nankai damage amount (real trn): B10-5 vs B9 ledger - absolute input unchanged (the B9 amount is tied to the old capital proxy 1,160 = 2/3 x 1,740, not to the B10 productive capital K)  {'COMPOUND': 0.002880393947677362, 'NANKAI': 0.0}
+G07-C_NEGATIVE_M05-workforce_limit_b8 PASS            0  workforce_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged)  n=270
+G07-C_NEGATIVE_M05-materials_limit_b8 INFO          1.4  materials_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged)  n=270
+G07-C_NEGATIVE_M05-physical_limit INFO          1.4  physical_limit: B10-5 equals B9 ledger (physical coefficients unchanged)  n=270
+G05-C_BASE_1PCT PASS            0  ledger damage = Taiwan damage + Nankai damage  n=360
+G06-C_BASE_1PCT INFO       0.0279  Nankai damage rate (damage / opening capital) at the shock year: B10-5 vs B9  rows=6; B10 rate mean 0.0586, B9 0.0864
+G06b-C_BASE_1PCT PASS      0.00351  Nankai damage amount (real trn): B10-5 vs B9 ledger - absolute input unchanged (the B9 amount is tied to the old capital proxy 1,160 = 2/3 x 1,740, not to the B10 productive capital K)  {'COMPOUND': 0.003507231792681864, 'NANKAI': 0.0}
+G07-C_BASE_1PCT-workforce_limit_b8 PASS            0  workforce_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged)  n=270
+G07-C_BASE_1PCT-materials_limit_b8 INFO        0.816  materials_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged)  n=270
+G07-C_BASE_1PCT-physical_limit INFO        0.816  physical_limit: B10-5 equals B9 ledger (physical coefficients unchanged)  n=270
+G08      INFO               B9 F VAT trace columns available for rate comparison  ['scenario', 'condition', 'path', 'risk_case', 'policy', 'year', 'A_relief_trn', 'B_used_trn', 'C_cash_trn', 'F_remaining_unrecoverable_trn', 'business_total_fixed_volume_benefit_trn', 'education_coverage']
+G09-A_NEGATIVE_M05 INFO               F standard rate trajectory (policy scenario), first/last year  scenario=BASE; 0.1000 -> 0.0500; food 0.0500
+G09-C_NEGATIVE_M05 INFO               F standard rate trajectory (policy scenario), first/last year  scenario=BASE; 0.1000 -> 0.0500; food 0.0500
+G09-C_BASE_1PCT INFO               F standard rate trajectory (policy scenario), first/last year  scenario=BASE; 0.1000 -> 0.0500; food 0.0500
+G10-VAT_OFF PASS            0  F revised VAT trace (rates, fixed-quantity basket, coverage) in B10-5 policy trace = B9 trace (VAT_OFF); rows=180  revised VAT inherited unchanged
+G10-BASE PASS            0  F revised VAT trace (rates, fixed-quantity basket, coverage) in B10-5 policy trace = B9 trace (BASE); rows=810  revised VAT inherited unchanged
+SUMMARY {'INFO': 14, 'PASS': 13}

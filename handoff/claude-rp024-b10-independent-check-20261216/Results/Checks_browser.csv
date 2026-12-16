@@ -1,0 +1,10 @@
+id,name,status,max_abs_diff,detail
+UI01,"real browser 390px: 684 selector combinations, 61,560 displayed table cells = source annual CSV",PASS,,views=684 cells=61560 mismatches=0 browser=153.0.8010.12
+UI02,no horizontal overflow in any view,PASS,,overflow views=0
+UI03,no console errors / page errors / external HTTP requests,PASS,,console=0 page=0 external=0
+UI04,all in-page link targets exist in the delivered folder,PASS,,links=4
+UI05,older versions on route A show 'not computed' status instead of numbers,PASS,,
+UI06,"page states: not formally adopted / finite funding is a diagnostic condition / coefficients uncalibrated / CPI, market absorption etc. out of scope / blank = not computed",PASS,,
+UI07,page contains an explicit statement that results are not for policy ranking / adoption decisions,INFO,,absent: the page says 正式未採用 only
+UI08,page explains the difference between conditional central debt and uncovered need,INFO,,labels differ (条件付き中央債務 / 中央未充当) but no sentence explains them on the page
+UI09,legend / baseline switch: legend entries 6 (both baselines) / 4 / 3,PASS,,"{'own=True,common=True': 6, 'own=True,common=False': 6, 'own=False,common=True': 4, 'own=False,common=False': 3}"

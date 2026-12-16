@@ -1,0 +1,11 @@
+id,name,status,max_abs_diff,detail
+FX01,Native_Dependencies.json: every pinned blob (bytes + SHA-256) re-fetched from its commit,PASS,,"297 entries, 33 unique blobs, bad=0"
+FX02,Fixed_Inputs.json commits exist in the retrieved repository,PASS,,"all present (B10-1..4, B9, B1 and the request)"
+FX03,B10-4 Run.py/Finance.py/Settings.json at the pinned commit equal the B10-4 manifest (they are staged by B10-5 Run.py),PASS,,
+FX04,B10-5 Run.py pins B10-4 manifest SHA-256 ad136819...; actual B10-4 Manifest.csv hash,PASS,,
+FX05-B10-5,B10-5: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=73 manifest=71 sums=72 bad=[] extra=[]
+FX05-B10-4,B10-4: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=33 manifest=31 sums=32 bad=[] extra=[]
+FX05-B10-3,B10-3: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=39 manifest=37 sums=38 bad=[] extra=[]
+FX05-B10-2,B10-2: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=34 manifest=32 sums=33 bad=[] extra=[]
+FX05-B10-1,B10-1: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=32 manifest=30 sums=31 bad=[] extra=[]
+FX05-B9,B9: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=43 manifest=42 sums=0 bad=[] extra=[] (this folder has no SHA256SUMS.txt; Manifest only)

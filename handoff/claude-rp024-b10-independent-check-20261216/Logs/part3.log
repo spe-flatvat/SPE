@@ -1,0 +1,17 @@
+T01      PASS     4.55e-13  signed vs SQ-peacetime = signed vs own peacetime + (own peacetime - SQ peacetime)  n=81
+T02      PASS     1.14e-13  crisis level vs B9 = background level vs B9 + change of crisis gap vs B9  n=81
+T03-physical_clear_year PASS               B9-mode rows of the B10-5 summary carry the fixed B9 physical_clear_year  match 27/27
+T03-gdp_recovery_year PASS               B9-mode rows of the B10-5 summary carry the fixed B9 gdp_recovery_year  match 27/27
+T03-household_recovery_year PASS               B9-mode rows of the B10-5 summary carry the fixed B9 household_recovery_year  match 27/27
+T03-fiscal_recovery_year PASS               B9-mode rows of the B10-5 summary carry the fixed B9 fiscal_recovery_year  match 27/27
+T04      PASS            0  B9-mode real GDP 2055 equals fixed B9  n=27
+X01      PASS            0  Sensitivity.csv B10-4 rows (OFF/LOW/HIGH/P3/P3OFF, 15 series) = fixed B10-4 control annual 2055 real GDP  n=15 bad=[]
+X02      PASS            0  Sensitivity.csv B10-3 reference 0/1/3% rows = fixed B10-3 sensitivity annual 2055 real GDP  n=9 bad=[]
+X03      PASS            0  Sensitivity.csv ON rows = this deliverable 2055  n=3
+E01      PASS     1.14e-13  2055 supply = 580 x tech x direct shock x capital factor x labor factor (recomputed from factors)  n=72
+E02      INFO               peacetime capital: ratio K2055/1740 and mean formation/depreciation by path-policy (structure, not a data error)  A_NEGA/F: K=0.80, F/D=0.84; A_NEGA/N3: K=0.74, F/D=0.78; A_NEGA/SQ: K=0.77, F/D=0.82; C_NEGA/F: K=0.84, F/D=0.87; C_NEGA/N3: K=0.80, F/D=0.84; C_NEGA/SQ: K=0.81, F/D=0.85; C_BASE/F: K=1.00, F/D=1.00; C_BASE/N3: K=0.93, F/D=0.95; C_BASE/SQ: K=0.96, F/D=0.97
+E03      INFO               series whose binding side (demand vs supply) at 2055 changed from B9 to B10-5 OFF  12 of 36
+E04      INFO               years in which crisis real GDP exceeds the same policy's peacetime (OFF)  {'F': 37, 'N3': 166, 'SQ': 75}
+E05      INFO               of those, years that are also demand-bound (no unmet demand) - supports the 'reconstruction demand lifts a demand-bound economy' reading  {'F': 33, 'N3': 151, 'SQ': 73}
+E06      INFO               peacetime realized inflation (CAGR 2026-2055) vs the external reference 2% / base deflator  A_NEGA/F: realized 1.33% base 2.03%; A_NEGA/N3: realized 1.15% base 2.03%; A_NEGA/SQ: realized 1.31% base 2.03%; C_NEGA/F: realized 1.68% base 2.00%; C_NEGA/N3: realized 1.28% base 2.00%; C_NEGA/SQ: realized 1.63% base 2.00%; C_BASE/F: realized 1.07% base 2.00%; C_BASE/N3: realized 0.91% base 2.00%; C_BASE/SQ: realized 1.05% base 2.00%
+SUMMARY {'PASS': 11, 'INFO': 5}

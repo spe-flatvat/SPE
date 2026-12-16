@@ -1,0 +1,358 @@
+id,name,status,max_abs_diff,detail
+D01-A_NEGATIVE_M05-B9,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0
+D02-A_NEGATIVE_M05-B9,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12
+D03-A_NEGATIVE_M05-B9,"real GDP = min(desired, supply potential)",PASS,0.0,n=360
+D04-A_NEGATIVE_M05-B9,"unmet demand = max(desired - supply, 0)",PASS,1.1368683772161603e-13,n=360
+D05-A_NEGATIVE_M05-B9,nominal GDP = real GDP x implicit deflator (B9: deflator derived from price index),PASS,2.2737367544323206e-13,n=360
+D06-A_NEGATIVE_M05-B9,price_index = 100 x deflator / deflator(2026),PASS,2.842170943040401e-14,n=360
+D07-A_NEGATIVE_M05-B9,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161603e-13,n=360
+D08-A_NEGATIVE_M05-B9,central debt real = nominal debt / deflator,PASS,6.821210263296962e-13,n=360
+D10-A_NEGATIVE_M05-B9,inflation_pct = year-on-year price index change,PASS,4.463096558993129e-14,n=348
+D01-A_NEGATIVE_M05-OFF,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0
+D02-A_NEGATIVE_M05-OFF,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12
+D03-A_NEGATIVE_M05-OFF,"real GDP = min(desired, supply potential)",PASS,0.0,n=360
+D04-A_NEGATIVE_M05-OFF,"unmet demand = max(desired - supply, 0)",PASS,5.684341886080802e-14,n=360
+D05-A_NEGATIVE_M05-OFF,nominal GDP = real GDP x implicit deflator,PASS,2.2737367544323206e-13,n=360
+D06-A_NEGATIVE_M05-OFF,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080802e-14,n=360
+D07-A_NEGATIVE_M05-OFF,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161603e-13,n=360
+D08-A_NEGATIVE_M05-OFF,central debt real = nominal debt / deflator,PASS,4.547473508864641e-13,n=360
+D09-A_NEGATIVE_M05-OFF,central uncovered real = nominal / deflator,PASS,3.552713678800501e-15,n=360
+D10-A_NEGATIVE_M05-OFF,inflation_pct = year-on-year price index change,PASS,5.517808432387028e-14,n=348
+D01-A_NEGATIVE_M05-ON,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0
+D02-A_NEGATIVE_M05-ON,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12
+D03-A_NEGATIVE_M05-ON,"real GDP = min(desired, supply potential)",PASS,0.0,n=360
+D04-A_NEGATIVE_M05-ON,"unmet demand = max(desired - supply, 0)",PASS,5.684341886080802e-14,n=360
+D05-A_NEGATIVE_M05-ON,nominal GDP = real GDP x implicit deflator,PASS,2.2737367544323206e-13,n=360
+D06-A_NEGATIVE_M05-ON,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080802e-14,n=360
+D07-A_NEGATIVE_M05-ON,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161603e-13,n=360
+D08-A_NEGATIVE_M05-ON,central debt real = nominal debt / deflator,PASS,4.547473508864641e-13,n=360
+D09-A_NEGATIVE_M05-ON,central uncovered real = nominal / deflator,PASS,3.552713678800501e-15,n=360
+D10-A_NEGATIVE_M05-ON,inflation_pct = year-on-year price index change,PASS,5.517808432387028e-14,n=348
+D01-C_NEGATIVE_M05-B9,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0
+D02-C_NEGATIVE_M05-B9,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12
+D03-C_NEGATIVE_M05-B9,"real GDP = min(desired, supply potential)",PASS,0.0,n=360
+D04-C_NEGATIVE_M05-B9,"unmet demand = max(desired - supply, 0)",PASS,1.1368683772161603e-13,n=360
+D05-C_NEGATIVE_M05-B9,nominal GDP = real GDP x implicit deflator (B9: deflator derived from price index),PASS,4.547473508864641e-13,n=360
+D06-C_NEGATIVE_M05-B9,price_index = 100 x deflator / deflator(2026),PASS,2.842170943040401e-14,n=360
+D07-C_NEGATIVE_M05-B9,debt_pct = 100 x central debt / nominal GDP,PASS,1.7053025658242404e-13,n=360
+D08-C_NEGATIVE_M05-B9,central debt real = nominal debt / deflator,PASS,6.821210263296962e-13,n=360
+D10-C_NEGATIVE_M05-B9,inflation_pct = year-on-year price index change,PASS,4.440892098500626e-14,n=348
+D01-C_NEGATIVE_M05-OFF,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0
+D02-C_NEGATIVE_M05-OFF,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12
+D03-C_NEGATIVE_M05-OFF,"real GDP = min(desired, supply potential)",PASS,0.0,n=360
+D04-C_NEGATIVE_M05-OFF,"unmet demand = max(desired - supply, 0)",PASS,1.1368683772161603e-13,n=360
+D05-C_NEGATIVE_M05-OFF,nominal GDP = real GDP x implicit deflator,PASS,2.2737367544323206e-13,n=360
+D06-C_NEGATIVE_M05-OFF,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080802e-14,n=360
+D07-C_NEGATIVE_M05-OFF,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161603e-13,n=360
+D08-C_NEGATIVE_M05-OFF,central debt real = nominal debt / deflator,PASS,4.547473508864641e-13,n=360
+D09-C_NEGATIVE_M05-OFF,central uncovered real = nominal / deflator,PASS,3.552713678800501e-15,n=360
+D10-C_NEGATIVE_M05-OFF,inflation_pct = year-on-year price index change,PASS,5.5067062021407764e-14,n=348
+D01-C_NEGATIVE_M05-ON,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0
+D02-C_NEGATIVE_M05-ON,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12
+D03-C_NEGATIVE_M05-ON,"real GDP = min(desired, supply potential)",PASS,0.0,n=360
+D04-C_NEGATIVE_M05-ON,"unmet demand = max(desired - supply, 0)",PASS,1.1368683772161603e-13,n=360
+D05-C_NEGATIVE_M05-ON,nominal GDP = real GDP x implicit deflator,PASS,2.2737367544323206e-13,n=360
+D06-C_NEGATIVE_M05-ON,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080802e-14,n=360
+D07-C_NEGATIVE_M05-ON,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161603e-13,n=360
+D08-C_NEGATIVE_M05-ON,central debt real = nominal debt / deflator,PASS,4.547473508864641e-13,n=360
+D09-C_NEGATIVE_M05-ON,central uncovered real = nominal / deflator,PASS,3.552713678800501e-15,n=360
+D10-C_NEGATIVE_M05-ON,inflation_pct = year-on-year price index change,PASS,5.5067062021407764e-14,n=348
+D01-C_BASE_1PCT-B9,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0
+D02-C_BASE_1PCT-B9,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12
+D03-C_BASE_1PCT-B9,"real GDP = min(desired, supply potential)",PASS,0.0,n=360
+D04-C_BASE_1PCT-B9,"unmet demand = max(desired - supply, 0)",PASS,1.7763568394002505e-15,n=360
+D05-C_BASE_1PCT-B9,nominal GDP = real GDP x implicit deflator (B9: deflator derived from price index),PASS,4.547473508864641e-13,n=360
+D06-C_BASE_1PCT-B9,price_index = 100 x deflator / deflator(2026),PASS,2.842170943040401e-14,n=360
+D07-C_BASE_1PCT-B9,debt_pct = 100 x central debt / nominal GDP,PASS,8.526512829121202e-14,n=360
+D08-C_BASE_1PCT-B9,central debt real = nominal debt / deflator,PASS,4.547473508864641e-13,n=360
+D10-C_BASE_1PCT-B9,inflation_pct = year-on-year price index change,PASS,4.440892098500626e-14,n=348
+D01-C_BASE_1PCT-OFF,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0
+D02-C_BASE_1PCT-OFF,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12
+D03-C_BASE_1PCT-OFF,"real GDP = min(desired, supply potential)",PASS,0.0,n=360
+D04-C_BASE_1PCT-OFF,"unmet demand = max(desired - supply, 0)",PASS,3.552713678800501e-15,n=360
+D05-C_BASE_1PCT-OFF,nominal GDP = real GDP x implicit deflator,PASS,2.2737367544323206e-13,n=360
+D06-C_BASE_1PCT-OFF,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080802e-14,n=360
+D07-C_BASE_1PCT-OFF,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161603e-13,n=360
+D08-C_BASE_1PCT-OFF,central debt real = nominal debt / deflator,PASS,6.821210263296962e-13,n=360
+D09-C_BASE_1PCT-OFF,central uncovered real = nominal / deflator,PASS,0.0,n=360
+D10-C_BASE_1PCT-OFF,inflation_pct = year-on-year price index change,PASS,5.3734794391857577e-14,n=348
+D01-C_BASE_1PCT-ON,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0
+D02-C_BASE_1PCT-ON,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12
+D03-C_BASE_1PCT-ON,"real GDP = min(desired, supply potential)",PASS,0.0,n=360
+D04-C_BASE_1PCT-ON,"unmet demand = max(desired - supply, 0)",PASS,3.552713678800501e-15,n=360
+D05-C_BASE_1PCT-ON,nominal GDP = real GDP x implicit deflator,PASS,2.2737367544323206e-13,n=360
+D06-C_BASE_1PCT-ON,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080802e-14,n=360
+D07-C_BASE_1PCT-ON,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161603e-13,n=360
+D08-C_BASE_1PCT-ON,central debt real = nominal debt / deflator,PASS,6.821210263296962e-13,n=360
+D09-C_BASE_1PCT-ON,central uncovered real = nominal / deflator,PASS,0.0,n=360
+D10-C_BASE_1PCT-ON,inflation_pct = year-on-year price index change,PASS,5.5289106626332796e-14,n=348
+K01-A_NEGATIVE_M05-OFF,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360
+K02-A_NEGATIVE_M05-OFF,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348
+K03-A_NEGATIVE_M05-OFF,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12
+K04-A_NEGATIVE_M05-OFF,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348
+K05-A_NEGATIVE_M05-OFF,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,2.8421709430404007e-13,n=348 A rows: see K05-A note
+K06-A_NEGATIVE_M05-OFF,realized formation = available orders x delivery ratio,PASS,1.4210854715202004e-14,n=360
+K07-A_NEGATIVE_M05-OFF,Annual production capital = ledger closing capital,PASS,0.0,n=360
+K08-A_NEGATIVE_M05-OFF,Annual production investment = realized formation,PASS,0.0,n=360
+K09-A_NEGATIVE_M05-OFF,Annual supply potential = ledger capacity,PASS,0.0,n=360
+K10-A_NEGATIVE_M05-OFF,Annual desired demand = ledger desired,PASS,0.0,n=360
+K11-A_NEGATIVE_M05-OFF,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap)
+K12-A_NEGATIVE_M05-OFF,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0
+K01-A_NEGATIVE_M05-ON,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360
+K02-A_NEGATIVE_M05-ON,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348
+K03-A_NEGATIVE_M05-ON,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12
+K04-A_NEGATIVE_M05-ON,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348
+K05-A_NEGATIVE_M05-ON,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,2.8421709430404007e-13,n=348 A rows: see K05-A note
+K06-A_NEGATIVE_M05-ON,realized formation = available orders x delivery ratio,PASS,1.4210854715202004e-14,n=360
+K07-A_NEGATIVE_M05-ON,Annual production capital = ledger closing capital,PASS,0.0,n=360
+K08-A_NEGATIVE_M05-ON,Annual production investment = realized formation,PASS,0.0,n=360
+K09-A_NEGATIVE_M05-ON,Annual supply potential = ledger capacity,PASS,0.0,n=360
+K10-A_NEGATIVE_M05-ON,Annual desired demand = ledger desired,PASS,0.0,n=360
+K11-A_NEGATIVE_M05-ON,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap)
+K12-A_NEGATIVE_M05-ON,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0
+K01-C_NEGATIVE_M05-OFF,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360
+K02-C_NEGATIVE_M05-OFF,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348
+K03-C_NEGATIVE_M05-OFF,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12
+K04-C_NEGATIVE_M05-OFF,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348
+K05-C_NEGATIVE_M05-OFF,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,2.2737367544323206e-13,n=348
+K06-C_NEGATIVE_M05-OFF,realized formation = available orders x delivery ratio,PASS,2.1316282072803006e-14,n=360
+K07-C_NEGATIVE_M05-OFF,Annual production capital = ledger closing capital,PASS,0.0,n=360
+K08-C_NEGATIVE_M05-OFF,Annual production investment = realized formation,PASS,0.0,n=360
+K09-C_NEGATIVE_M05-OFF,Annual supply potential = ledger capacity,PASS,0.0,n=360
+K10-C_NEGATIVE_M05-OFF,Annual desired demand = ledger desired,PASS,0.0,n=360
+K11-C_NEGATIVE_M05-OFF,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap)
+K12-C_NEGATIVE_M05-OFF,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0
+K01-C_NEGATIVE_M05-ON,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360
+K02-C_NEGATIVE_M05-ON,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348
+K03-C_NEGATIVE_M05-ON,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12
+K04-C_NEGATIVE_M05-ON,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348
+K05-C_NEGATIVE_M05-ON,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,2.2737367544323206e-13,n=348
+K06-C_NEGATIVE_M05-ON,realized formation = available orders x delivery ratio,PASS,2.1316282072803006e-14,n=360
+K07-C_NEGATIVE_M05-ON,Annual production capital = ledger closing capital,PASS,0.0,n=360
+K08-C_NEGATIVE_M05-ON,Annual production investment = realized formation,PASS,0.0,n=360
+K09-C_NEGATIVE_M05-ON,Annual supply potential = ledger capacity,PASS,0.0,n=360
+K10-C_NEGATIVE_M05-ON,Annual desired demand = ledger desired,PASS,0.0,n=360
+K11-C_NEGATIVE_M05-ON,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap)
+K12-C_NEGATIVE_M05-ON,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0
+K01-C_BASE_1PCT-OFF,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360
+K02-C_BASE_1PCT-OFF,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348
+K03-C_BASE_1PCT-OFF,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12
+K04-C_BASE_1PCT-OFF,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348
+K05-C_BASE_1PCT-OFF,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,3.410605131648481e-13,n=348
+K06-C_BASE_1PCT-OFF,realized formation = available orders x delivery ratio,PASS,1.4210854715202004e-14,n=360
+K07-C_BASE_1PCT-OFF,Annual production capital = ledger closing capital,PASS,0.0,n=360
+K08-C_BASE_1PCT-OFF,Annual production investment = realized formation,PASS,0.0,n=360
+K09-C_BASE_1PCT-OFF,Annual supply potential = ledger capacity,PASS,0.0,n=360
+K10-C_BASE_1PCT-OFF,Annual desired demand = ledger desired,PASS,0.0,n=360
+K11-C_BASE_1PCT-OFF,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap)
+K12-C_BASE_1PCT-OFF,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0
+K01-C_BASE_1PCT-ON,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360
+K02-C_BASE_1PCT-ON,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348
+K03-C_BASE_1PCT-ON,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12
+K04-C_BASE_1PCT-ON,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348
+K05-C_BASE_1PCT-ON,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,3.410605131648481e-13,n=348
+K06-C_BASE_1PCT-ON,realized formation = available orders x delivery ratio,PASS,1.4210854715202004e-14,n=360
+K07-C_BASE_1PCT-ON,Annual production capital = ledger closing capital,PASS,0.0,n=360
+K08-C_BASE_1PCT-ON,Annual production investment = realized formation,PASS,0.0,n=360
+K09-C_BASE_1PCT-ON,Annual supply potential = ledger capacity,PASS,0.0,n=360
+K10-C_BASE_1PCT-ON,Annual desired demand = ledger desired,PASS,0.0,n=360
+K11-C_BASE_1PCT-ON,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap)
+K12-C_BASE_1PCT-ON,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0
+P01-A_NEGATIVE_M05-OFF,log inflation = sum of its seven components,PASS,2.983724378680108e-16,n=360
+P02-A_NEGATIVE_M05-OFF,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348
+P03-A_NEGATIVE_M05-OFF,Annual implicit deflator = adjusted deflator,PASS,4.440892098500626e-16,n=360
+P04-A_NEGATIVE_M05-OFF,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080
+P05-A_NEGATIVE_M05-OFF,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348
+P06-A_NEGATIVE_M05-OFF,external reference is 2% in this version,PASS,,
+P07-A_NEGATIVE_M05-OFF,condition A: base deflator = inherited legacy core price (A keeps its own old price base),PASS,0.0,n=360 A growth is not a flat 2%: legacy core price recursion
+P08-A_NEGATIVE_M05-OFF,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12
+P01-A_NEGATIVE_M05-ON,log inflation = sum of its seven components,PASS,2.983724378680108e-16,n=360
+P02-A_NEGATIVE_M05-ON,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348
+P03-A_NEGATIVE_M05-ON,Annual implicit deflator = adjusted deflator,PASS,4.440892098500626e-16,n=360
+P04-A_NEGATIVE_M05-ON,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080
+P05-A_NEGATIVE_M05-ON,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348
+P06-A_NEGATIVE_M05-ON,external reference is 2% in this version,PASS,,
+P07-A_NEGATIVE_M05-ON,condition A: base deflator = inherited legacy core price (A keeps its own old price base),PASS,0.0,n=360 A growth is not a flat 2%: legacy core price recursion
+P08-A_NEGATIVE_M05-ON,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12
+P01-C_NEGATIVE_M05-OFF,log inflation = sum of its seven components,PASS,3.0184188481996443e-16,n=360
+P02-C_NEGATIVE_M05-OFF,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348
+P03-C_NEGATIVE_M05-OFF,Annual implicit deflator = adjusted deflator,PASS,4.440892098500626e-16,n=360
+P04-C_NEGATIVE_M05-OFF,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080
+P05-C_NEGATIVE_M05-OFF,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348
+P06-C_NEGATIVE_M05-OFF,external reference is 2% in this version,PASS,,
+P07-C_NEGATIVE_M05-OFF,base deflator growth = 2% + direct crisis price shock (old base kept once),PASS,2.7755575615628914e-16,n=348
+P08-C_NEGATIVE_M05-OFF,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12
+P01-C_NEGATIVE_M05-ON,log inflation = sum of its seven components,PASS,3.0531133177191805e-16,n=360
+P02-C_NEGATIVE_M05-ON,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348
+P03-C_NEGATIVE_M05-ON,Annual implicit deflator = adjusted deflator,PASS,4.440892098500626e-16,n=360
+P04-C_NEGATIVE_M05-ON,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080
+P05-C_NEGATIVE_M05-ON,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348
+P06-C_NEGATIVE_M05-ON,external reference is 2% in this version,PASS,,
+P07-C_NEGATIVE_M05-ON,base deflator growth = 2% + direct crisis price shock (old base kept once),PASS,2.7755575615628914e-16,n=348
+P08-C_NEGATIVE_M05-ON,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12
+P01-C_BASE_1PCT-OFF,log inflation = sum of its seven components,PASS,2.0296264668928643e-16,n=360
+P02-C_BASE_1PCT-OFF,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348
+P03-C_BASE_1PCT-OFF,Annual implicit deflator = adjusted deflator,PASS,0.0,n=360
+P04-C_BASE_1PCT-OFF,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080
+P05-C_BASE_1PCT-OFF,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348
+P06-C_BASE_1PCT-OFF,external reference is 2% in this version,PASS,,
+P07-C_BASE_1PCT-OFF,base deflator growth = 2% + direct crisis price shock (old base kept once),PASS,2.7755575615628914e-16,n=348
+P08-C_BASE_1PCT-OFF,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12
+P01-C_BASE_1PCT-ON,log inflation = sum of its seven components,PASS,2.0296264668928643e-16,n=360
+P02-C_BASE_1PCT-ON,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348
+P03-C_BASE_1PCT-ON,Annual implicit deflator = adjusted deflator,PASS,0.0,n=360
+P04-C_BASE_1PCT-ON,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080
+P05-C_BASE_1PCT-ON,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348
+P06-C_BASE_1PCT-ON,external reference is 2% in this version,PASS,,
+P07-C_BASE_1PCT-ON,base deflator growth = 2% + direct crisis price shock (old base kept once),PASS,2.7755575615628914e-16,n=348
+P08-C_BASE_1PCT-ON,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12
+R01-A_NEGATIVE_M05-OFF,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270
+R02-A_NEGATIVE_M05-OFF,"physical limit = min(workforce, materials)",PASS,0.0,n=270
+R03-A_NEGATIVE_M05-OFF,backlog close = open + damage - repairs,PASS,7.105427357601002e-14,n=360
+R04-A_NEGATIVE_M05-OFF,backlog open(t+1) = backlog close(t),PASS,0.0,n=348
+R05-A_NEGATIVE_M05-OFF,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=153
+R06-A_NEGATIVE_M05-OFF,policy-compliant series: zero supplemental issuance,PASS,0.0,
+F01-A_NEGATIVE_M05-OFF,CENTRAL balance = pb - interest paid + interest received,PASS,1.000017846308765e-09,n=360
+F02-A_NEGATIVE_M05-OFF,CENTRAL debt close = open + net issuance - net redemption,PASS,4.547473508864641e-13,n=360
+F03-A_NEGATIVE_M05-OFF,net issuance = ordinary + supplemental issue,PASS,0.0,n=360
+F04-A_NEGATIVE_M05-OFF,"uncovered need = max(need - net financing, 0)",PASS,1.4155343563970746e-14,n=360
+F05-A_NEGATIVE_M05-OFF,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,0.0,n=360
+F06-A_NEGATIVE_M05-OFF,supplemental close = open + issue,PASS,0.0,n=360
+F07-A_NEGATIVE_M05-OFF-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360
+F07-A_NEGATIVE_M05-OFF-pb,general government pb = sum of three scopes,PASS,1.000017846308765e-09,n=360
+F07-A_NEGATIVE_M05-OFF-balance,general government balance = sum of three scopes,PASS,1.4210854715202004e-14,n=360
+F07-A_NEGATIVE_M05-OFF-interest_paid,general government interest_paid = sum of three scopes,PASS,1.7763568394002505e-15,n=360
+F07-A_NEGATIVE_M05-OFF-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360
+F07-A_NEGATIVE_M05-OFF-uncovered_need,general government uncovered_need = sum of three scopes,PASS,7.105427357601002e-15,n=360
+F07-A_NEGATIVE_M05-OFF-tax,general government tax = sum of three scopes,PASS,2.999996695507434e-09,n=360
+F08-A_NEGATIVE_M05-OFF,debt open(t+1) = debt close(t),PASS,0.0,n=348
+F09-A_NEGATIVE_M05-OFF,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720
+F10-A_NEGATIVE_M05-OFF,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800
+F11-A_NEGATIVE_M05-OFF,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360
+R01-A_NEGATIVE_M05-ON,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270
+R02-A_NEGATIVE_M05-ON,"physical limit = min(workforce, materials)",PASS,0.0,n=270
+R03-A_NEGATIVE_M05-ON,backlog close = open + damage - repairs,PASS,7.105427357601002e-14,n=360
+R04-A_NEGATIVE_M05-ON,backlog open(t+1) = backlog close(t),PASS,0.0,n=348
+R05-A_NEGATIVE_M05-ON,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=153
+R06-A_NEGATIVE_M05-ON,"annual issue <= 4, zero outside 2028-2055",PASS,0.0,
+R07-A_NEGATIVE_M05-ON,cumulative stock <= 40 and non-decreasing (no principal redemption),PASS,0.0,
+R08-A_NEGATIVE_M05-ON,stock close = open + issue,PASS,0.0,n=360
+R09-A_NEGATIVE_M05-ON,peacetime (BACKGROUND) issuance is zero,PASS,,
+R10-A_NEGATIVE_M05-ON,"issue = min(cap, max(request - ordinary room, 0), 40 - stock) within window",PASS,0.0,n=270
+F01-A_NEGATIVE_M05-ON,CENTRAL balance = pb - interest paid + interest received,PASS,1.000017846308765e-09,n=360
+F02-A_NEGATIVE_M05-ON,CENTRAL debt close = open + net issuance - net redemption,PASS,4.547473508864641e-13,n=360
+F03-A_NEGATIVE_M05-ON,net issuance = ordinary + supplemental issue,PASS,0.0,n=360
+F04-A_NEGATIVE_M05-ON,"uncovered need = max(need - net financing, 0)",PASS,1.4155343563970746e-14,n=360
+F05-A_NEGATIVE_M05-ON,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,0.0,n=360
+F06-A_NEGATIVE_M05-ON,supplemental close = open + issue,PASS,0.0,n=360
+F07-A_NEGATIVE_M05-ON-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360
+F07-A_NEGATIVE_M05-ON-pb,general government pb = sum of three scopes,PASS,1.000017846308765e-09,n=360
+F07-A_NEGATIVE_M05-ON-balance,general government balance = sum of three scopes,PASS,1.4210854715202004e-14,n=360
+F07-A_NEGATIVE_M05-ON-interest_paid,general government interest_paid = sum of three scopes,PASS,1.7763568394002505e-15,n=360
+F07-A_NEGATIVE_M05-ON-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360
+F07-A_NEGATIVE_M05-ON-uncovered_need,general government uncovered_need = sum of three scopes,PASS,7.105427357601002e-15,n=360
+F07-A_NEGATIVE_M05-ON-tax,general government tax = sum of three scopes,PASS,2.999996695507434e-09,n=360
+F08-A_NEGATIVE_M05-ON,debt open(t+1) = debt close(t),PASS,0.0,n=348
+F09-A_NEGATIVE_M05-ON,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720
+F10-A_NEGATIVE_M05-ON,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800
+F11-A_NEGATIVE_M05-ON,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360
+R01-C_NEGATIVE_M05-OFF,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270
+R02-C_NEGATIVE_M05-OFF,"physical limit = min(workforce, materials)",PASS,0.0,n=270
+R03-C_NEGATIVE_M05-OFF,backlog close = open + damage - repairs,PASS,2.842170943040401e-14,n=360
+R04-C_NEGATIVE_M05-OFF,backlog open(t+1) = backlog close(t),PASS,0.0,n=348
+R05-C_NEGATIVE_M05-OFF,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=158
+R06-C_NEGATIVE_M05-OFF,policy-compliant series: zero supplemental issuance,PASS,0.0,
+F01-C_NEGATIVE_M05-OFF,CENTRAL balance = pb - interest paid + interest received,PASS,1.0000107408814074e-09,n=360
+F02-C_NEGATIVE_M05-OFF,CENTRAL debt close = open + net issuance - net redemption,PASS,4.547473508864641e-13,n=360
+F03-C_NEGATIVE_M05-OFF,net issuance = ordinary + supplemental issue,PASS,0.0,n=360
+F04-C_NEGATIVE_M05-OFF,"uncovered need = max(need - net financing, 0)",PASS,8.881784197001252e-15,n=360
+F05-C_NEGATIVE_M05-OFF,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,0.0,n=360
+F06-C_NEGATIVE_M05-OFF,supplemental close = open + issue,PASS,0.0,n=360
+F07-C_NEGATIVE_M05-OFF-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360
+F07-C_NEGATIVE_M05-OFF-pb,general government pb = sum of three scopes,PASS,1.0000036354540498e-09,n=360
+F07-C_NEGATIVE_M05-OFF-balance,general government balance = sum of three scopes,PASS,1.4210854715202004e-14,n=360
+F07-C_NEGATIVE_M05-OFF-interest_paid,general government interest_paid = sum of three scopes,PASS,3.552713678800501e-15,n=360
+F07-C_NEGATIVE_M05-OFF-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360
+F07-C_NEGATIVE_M05-OFF-uncovered_need,general government uncovered_need = sum of three scopes,PASS,7.105427357601002e-15,n=360
+F07-C_NEGATIVE_M05-OFF-tax,general government tax = sum of three scopes,PASS,3.0000251172168646e-09,n=360
+F08-C_NEGATIVE_M05-OFF,debt open(t+1) = debt close(t),PASS,0.0,n=348
+F09-C_NEGATIVE_M05-OFF,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720
+F10-C_NEGATIVE_M05-OFF,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800
+F11-C_NEGATIVE_M05-OFF,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360
+R01-C_NEGATIVE_M05-ON,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270
+R02-C_NEGATIVE_M05-ON,"physical limit = min(workforce, materials)",PASS,0.0,n=270
+R03-C_NEGATIVE_M05-ON,backlog close = open + damage - repairs,PASS,2.842170943040401e-14,n=360
+R04-C_NEGATIVE_M05-ON,backlog open(t+1) = backlog close(t),PASS,0.0,n=348
+R05-C_NEGATIVE_M05-ON,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=165
+R06-C_NEGATIVE_M05-ON,"annual issue <= 4, zero outside 2028-2055",PASS,4.0,
+R07-C_NEGATIVE_M05-ON,cumulative stock <= 40 and non-decreasing (no principal redemption),PASS,29.744047638472672,
+R08-C_NEGATIVE_M05-ON,stock close = open + issue,PASS,1.7763568394002505e-15,n=360
+R09-C_NEGATIVE_M05-ON,peacetime (BACKGROUND) issuance is zero,PASS,,
+R10-C_NEGATIVE_M05-ON,"issue = min(cap, max(request - ordinary room, 0), 40 - stock) within window",PASS,8.326672684688674e-16,n=270
+F01-C_NEGATIVE_M05-ON,CENTRAL balance = pb - interest paid + interest received,PASS,1.0000107408814074e-09,n=360
+F02-C_NEGATIVE_M05-ON,CENTRAL debt close = open + net issuance - net redemption,PASS,4.547473508864641e-13,n=360
+F03-C_NEGATIVE_M05-ON,net issuance = ordinary + supplemental issue,PASS,1.4210854715202004e-14,n=360
+F04-C_NEGATIVE_M05-ON,"uncovered need = max(need - net financing, 0)",PASS,1.5987211554602254e-14,n=360
+F05-C_NEGATIVE_M05-ON,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,2.4147350785597155e-15,n=360
+F06-C_NEGATIVE_M05-ON,supplemental close = open + issue,PASS,1.7763568394002505e-15,n=360
+F07-C_NEGATIVE_M05-ON-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360
+F07-C_NEGATIVE_M05-ON-pb,general government pb = sum of three scopes,PASS,1.0000036354540498e-09,n=360
+F07-C_NEGATIVE_M05-ON-balance,general government balance = sum of three scopes,PASS,2.842170943040401e-14,n=360
+F07-C_NEGATIVE_M05-ON-interest_paid,general government interest_paid = sum of three scopes,PASS,3.552713678800501e-15,n=360
+F07-C_NEGATIVE_M05-ON-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360
+F07-C_NEGATIVE_M05-ON-uncovered_need,general government uncovered_need = sum of three scopes,PASS,7.105427357601002e-15,n=360
+F07-C_NEGATIVE_M05-ON-tax,general government tax = sum of three scopes,PASS,3.0000251172168646e-09,n=360
+F08-C_NEGATIVE_M05-ON,debt open(t+1) = debt close(t),PASS,0.0,n=348
+F09-C_NEGATIVE_M05-ON,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720
+F10-C_NEGATIVE_M05-ON,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800
+F11-C_NEGATIVE_M05-ON,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360
+R01-C_BASE_1PCT-OFF,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270
+R02-C_BASE_1PCT-OFF,"physical limit = min(workforce, materials)",PASS,0.0,n=270
+R03-C_BASE_1PCT-OFF,backlog close = open + damage - repairs,PASS,2.842170943040401e-14,n=360
+R04-C_BASE_1PCT-OFF,backlog open(t+1) = backlog close(t),PASS,0.0,n=348
+R05-C_BASE_1PCT-OFF,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=154
+R06-C_BASE_1PCT-OFF,policy-compliant series: zero supplemental issuance,PASS,0.0,
+F01-C_BASE_1PCT-OFF,CENTRAL balance = pb - interest paid + interest received,PASS,1.0000107408814074e-09,n=360
+F02-C_BASE_1PCT-OFF,CENTRAL debt close = open + net issuance - net redemption,PASS,9.094947017729282e-13,n=360
+F03-C_BASE_1PCT-OFF,net issuance = ordinary + supplemental issue,PASS,0.0,n=360
+F04-C_BASE_1PCT-OFF,"uncovered need = max(need - net financing, 0)",PASS,0.0,n=360
+F05-C_BASE_1PCT-OFF,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,0.0,n=360
+F06-C_BASE_1PCT-OFF,supplemental close = open + issue,PASS,0.0,n=360
+F07-C_BASE_1PCT-OFF-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360
+F07-C_BASE_1PCT-OFF-pb,general government pb = sum of three scopes,PASS,1.000017846308765e-09,n=360
+F07-C_BASE_1PCT-OFF-balance,general government balance = sum of three scopes,PASS,2.842170943040401e-14,n=360
+F07-C_BASE_1PCT-OFF-interest_paid,general government interest_paid = sum of three scopes,PASS,1.7763568394002505e-15,n=360
+F07-C_BASE_1PCT-OFF-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360
+F07-C_BASE_1PCT-OFF-uncovered_need,general government uncovered_need = sum of three scopes,PASS,0.0,n=360
+F07-C_BASE_1PCT-OFF-tax,general government tax = sum of three scopes,PASS,3.999986120106769e-09,n=360
+F08-C_BASE_1PCT-OFF,debt open(t+1) = debt close(t),PASS,0.0,n=348
+F09-C_BASE_1PCT-OFF,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720
+F10-C_BASE_1PCT-OFF,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800
+F11-C_BASE_1PCT-OFF,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360
+R01-C_BASE_1PCT-ON,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270
+R02-C_BASE_1PCT-ON,"physical limit = min(workforce, materials)",PASS,0.0,n=270
+R03-C_BASE_1PCT-ON,backlog close = open + damage - repairs,PASS,2.842170943040401e-14,n=360
+R04-C_BASE_1PCT-ON,backlog open(t+1) = backlog close(t),PASS,0.0,n=348
+R05-C_BASE_1PCT-ON,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=154
+R06-C_BASE_1PCT-ON,"annual issue <= 4, zero outside 2028-2055",PASS,0.0,
+R07-C_BASE_1PCT-ON,cumulative stock <= 40 and non-decreasing (no principal redemption),PASS,0.0,
+R08-C_BASE_1PCT-ON,stock close = open + issue,PASS,0.0,n=360
+R09-C_BASE_1PCT-ON,peacetime (BACKGROUND) issuance is zero,PASS,,
+R10-C_BASE_1PCT-ON,"issue = min(cap, max(request - ordinary room, 0), 40 - stock) within window",PASS,0.0,n=270
+F01-C_BASE_1PCT-ON,CENTRAL balance = pb - interest paid + interest received,PASS,1.0000107408814074e-09,n=360
+F02-C_BASE_1PCT-ON,CENTRAL debt close = open + net issuance - net redemption,PASS,9.094947017729282e-13,n=360
+F03-C_BASE_1PCT-ON,net issuance = ordinary + supplemental issue,PASS,0.0,n=360
+F04-C_BASE_1PCT-ON,"uncovered need = max(need - net financing, 0)",PASS,0.0,n=360
+F05-C_BASE_1PCT-ON,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,0.0,n=360
+F06-C_BASE_1PCT-ON,supplemental close = open + issue,PASS,0.0,n=360
+F07-C_BASE_1PCT-ON-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360
+F07-C_BASE_1PCT-ON-pb,general government pb = sum of three scopes,PASS,1.000017846308765e-09,n=360
+F07-C_BASE_1PCT-ON-balance,general government balance = sum of three scopes,PASS,2.842170943040401e-14,n=360
+F07-C_BASE_1PCT-ON-interest_paid,general government interest_paid = sum of three scopes,PASS,1.7763568394002505e-15,n=360
+F07-C_BASE_1PCT-ON-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360
+F07-C_BASE_1PCT-ON-uncovered_need,general government uncovered_need = sum of three scopes,PASS,0.0,n=360
+F07-C_BASE_1PCT-ON-tax,general government tax = sum of three scopes,PASS,3.999986120106769e-09,n=360
+F08-C_BASE_1PCT-ON,debt open(t+1) = debt close(t),PASS,0.0,n=348
+F09-C_BASE_1PCT-ON,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720
+F10-C_BASE_1PCT-ON,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800
+F11-C_BASE_1PCT-ON,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360

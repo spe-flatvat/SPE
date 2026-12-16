@@ -1,0 +1,640 @@
+id,name,status,max_abs_diff,detail,part
+UI01,"real browser 390px: 684 selector combinations, 61,560 displayed table cells = source annual CSV",PASS,,views=684 cells=61560 mismatches=0 browser=153.0.8010.12,Checks_browser
+UI02,no horizontal overflow in any view,PASS,,overflow views=0,Checks_browser
+UI03,no console errors / page errors / external HTTP requests,PASS,,console=0 page=0 external=0,Checks_browser
+UI04,all in-page link targets exist in the delivered folder,PASS,,links=4,Checks_browser
+UI05,older versions on route A show 'not computed' status instead of numbers,PASS,,,Checks_browser
+UI06,"page states: not formally adopted / finite funding is a diagnostic condition / coefficients uncalibrated / CPI, market absorption etc. out of scope / blank = not computed",PASS,,,Checks_browser
+UI07,page contains an explicit statement that results are not for policy ranking / adoption decisions,INFO,,absent: the page says 正式未採用 only,Checks_browser
+UI08,page explains the difference between conditional central debt and uncovered need,INFO,,labels differ (条件付き中央債務 / 中央未充当) but no sentence explains them on the page,Checks_browser
+UI09,legend / baseline switch: legend entries 6 (both baselines) / 4 / 3,PASS,,"{'own=True,common=True': 6, 'own=True,common=False': 6, 'own=False,common=True': 4, 'own=False,common=False': 3}",Checks_browser
+FX01,Native_Dependencies.json: every pinned blob (bytes + SHA-256) re-fetched from its commit,PASS,,"297 entries, 33 unique blobs, bad=0",Checks_fixed_inputs
+FX02,Fixed_Inputs.json commits exist in the retrieved repository,PASS,,"all present (B10-1..4, B9, B1 and the request)",Checks_fixed_inputs
+FX03,B10-4 Run.py/Finance.py/Settings.json at the pinned commit equal the B10-4 manifest (they are staged by B10-5 Run.py),PASS,,,Checks_fixed_inputs
+FX04,B10-5 Run.py pins B10-4 manifest SHA-256 ad136819...; actual B10-4 Manifest.csv hash,PASS,,,Checks_fixed_inputs
+FX05-B10-5,B10-5: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=73 manifest=71 sums=72 bad=[] extra=[],Checks_fixed_inputs
+FX05-B10-4,B10-4: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=33 manifest=31 sums=32 bad=[] extra=[],Checks_fixed_inputs
+FX05-B10-3,B10-3: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=39 manifest=37 sums=38 bad=[] extra=[],Checks_fixed_inputs
+FX05-B10-2,B10-2: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=34 manifest=32 sums=33 bad=[] extra=[],Checks_fixed_inputs
+FX05-B10-1,B10-1: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=32 manifest=30 sums=31 bad=[] extra=[],Checks_fixed_inputs
+FX05-B9,B9: Manifest.csv and SHA256SUMS.txt match real bytes,PASS,,files=43 manifest=42 sums=0 bad=[] extra=[] (this folder has no SHA256SUMS.txt; Manifest only),Checks_fixed_inputs
+D01-A_NEGATIVE_M05-B9,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0,Checks_part1
+D02-A_NEGATIVE_M05-B9,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12,Checks_part1
+D03-A_NEGATIVE_M05-B9,"real GDP = min(desired, supply potential)",PASS,0.0,n=360,Checks_part1
+D04-A_NEGATIVE_M05-B9,"unmet demand = max(desired - supply, 0)",PASS,1.1368683772161605e-13,n=360,Checks_part1
+D05-A_NEGATIVE_M05-B9,nominal GDP = real GDP x implicit deflator (B9: deflator derived from price index),PASS,2.273736754432321e-13,n=360,Checks_part1
+D06-A_NEGATIVE_M05-B9,price_index = 100 x deflator / deflator(2026),PASS,2.8421709430404014e-14,n=360,Checks_part1
+D07-A_NEGATIVE_M05-B9,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161605e-13,n=360,Checks_part1
+D08-A_NEGATIVE_M05-B9,central debt real = nominal debt / deflator,PASS,6.821210263296962e-13,n=360,Checks_part1
+D10-A_NEGATIVE_M05-B9,inflation_pct = year-on-year price index change,PASS,4.463096558993129e-14,n=348,Checks_part1
+D01-A_NEGATIVE_M05-OFF,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0,Checks_part1
+D02-A_NEGATIVE_M05-OFF,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12,Checks_part1
+D03-A_NEGATIVE_M05-OFF,"real GDP = min(desired, supply potential)",PASS,0.0,n=360,Checks_part1
+D04-A_NEGATIVE_M05-OFF,"unmet demand = max(desired - supply, 0)",PASS,5.684341886080803e-14,n=360,Checks_part1
+D05-A_NEGATIVE_M05-OFF,nominal GDP = real GDP x implicit deflator,PASS,2.273736754432321e-13,n=360,Checks_part1
+D06-A_NEGATIVE_M05-OFF,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080803e-14,n=360,Checks_part1
+D07-A_NEGATIVE_M05-OFF,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161605e-13,n=360,Checks_part1
+D08-A_NEGATIVE_M05-OFF,central debt real = nominal debt / deflator,PASS,4.547473508864641e-13,n=360,Checks_part1
+D09-A_NEGATIVE_M05-OFF,central uncovered real = nominal / deflator,PASS,3.552713678800501e-15,n=360,Checks_part1
+D10-A_NEGATIVE_M05-OFF,inflation_pct = year-on-year price index change,PASS,5.5178084323870286e-14,n=348,Checks_part1
+D01-A_NEGATIVE_M05-ON,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0,Checks_part1
+D02-A_NEGATIVE_M05-ON,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12,Checks_part1
+D03-A_NEGATIVE_M05-ON,"real GDP = min(desired, supply potential)",PASS,0.0,n=360,Checks_part1
+D04-A_NEGATIVE_M05-ON,"unmet demand = max(desired - supply, 0)",PASS,5.684341886080803e-14,n=360,Checks_part1
+D05-A_NEGATIVE_M05-ON,nominal GDP = real GDP x implicit deflator,PASS,2.273736754432321e-13,n=360,Checks_part1
+D06-A_NEGATIVE_M05-ON,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080803e-14,n=360,Checks_part1
+D07-A_NEGATIVE_M05-ON,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161605e-13,n=360,Checks_part1
+D08-A_NEGATIVE_M05-ON,central debt real = nominal debt / deflator,PASS,4.547473508864641e-13,n=360,Checks_part1
+D09-A_NEGATIVE_M05-ON,central uncovered real = nominal / deflator,PASS,3.552713678800501e-15,n=360,Checks_part1
+D10-A_NEGATIVE_M05-ON,inflation_pct = year-on-year price index change,PASS,5.5178084323870286e-14,n=348,Checks_part1
+D01-C_NEGATIVE_M05-B9,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0,Checks_part1
+D02-C_NEGATIVE_M05-B9,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12,Checks_part1
+D03-C_NEGATIVE_M05-B9,"real GDP = min(desired, supply potential)",PASS,0.0,n=360,Checks_part1
+D04-C_NEGATIVE_M05-B9,"unmet demand = max(desired - supply, 0)",PASS,1.1368683772161605e-13,n=360,Checks_part1
+D05-C_NEGATIVE_M05-B9,nominal GDP = real GDP x implicit deflator (B9: deflator derived from price index),PASS,4.547473508864641e-13,n=360,Checks_part1
+D06-C_NEGATIVE_M05-B9,price_index = 100 x deflator / deflator(2026),PASS,2.8421709430404014e-14,n=360,Checks_part1
+D07-C_NEGATIVE_M05-B9,debt_pct = 100 x central debt / nominal GDP,PASS,1.7053025658242404e-13,n=360,Checks_part1
+D08-C_NEGATIVE_M05-B9,central debt real = nominal debt / deflator,PASS,6.821210263296962e-13,n=360,Checks_part1
+D10-C_NEGATIVE_M05-B9,inflation_pct = year-on-year price index change,PASS,4.440892098500626e-14,n=348,Checks_part1
+D01-C_NEGATIVE_M05-OFF,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0,Checks_part1
+D02-C_NEGATIVE_M05-OFF,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12,Checks_part1
+D03-C_NEGATIVE_M05-OFF,"real GDP = min(desired, supply potential)",PASS,0.0,n=360,Checks_part1
+D04-C_NEGATIVE_M05-OFF,"unmet demand = max(desired - supply, 0)",PASS,1.1368683772161605e-13,n=360,Checks_part1
+D05-C_NEGATIVE_M05-OFF,nominal GDP = real GDP x implicit deflator,PASS,2.273736754432321e-13,n=360,Checks_part1
+D06-C_NEGATIVE_M05-OFF,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080803e-14,n=360,Checks_part1
+D07-C_NEGATIVE_M05-OFF,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161605e-13,n=360,Checks_part1
+D08-C_NEGATIVE_M05-OFF,central debt real = nominal debt / deflator,PASS,4.547473508864641e-13,n=360,Checks_part1
+D09-C_NEGATIVE_M05-OFF,central uncovered real = nominal / deflator,PASS,3.552713678800501e-15,n=360,Checks_part1
+D10-C_NEGATIVE_M05-OFF,inflation_pct = year-on-year price index change,PASS,5.506706202140776e-14,n=348,Checks_part1
+D01-C_NEGATIVE_M05-ON,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0,Checks_part1
+D02-C_NEGATIVE_M05-ON,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12,Checks_part1
+D03-C_NEGATIVE_M05-ON,"real GDP = min(desired, supply potential)",PASS,0.0,n=360,Checks_part1
+D04-C_NEGATIVE_M05-ON,"unmet demand = max(desired - supply, 0)",PASS,1.1368683772161605e-13,n=360,Checks_part1
+D05-C_NEGATIVE_M05-ON,nominal GDP = real GDP x implicit deflator,PASS,2.273736754432321e-13,n=360,Checks_part1
+D06-C_NEGATIVE_M05-ON,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080803e-14,n=360,Checks_part1
+D07-C_NEGATIVE_M05-ON,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161605e-13,n=360,Checks_part1
+D08-C_NEGATIVE_M05-ON,central debt real = nominal debt / deflator,PASS,4.547473508864641e-13,n=360,Checks_part1
+D09-C_NEGATIVE_M05-ON,central uncovered real = nominal / deflator,PASS,3.552713678800501e-15,n=360,Checks_part1
+D10-C_NEGATIVE_M05-ON,inflation_pct = year-on-year price index change,PASS,5.506706202140776e-14,n=348,Checks_part1
+D01-C_BASE_1PCT-B9,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0,Checks_part1
+D02-C_BASE_1PCT-B9,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12,Checks_part1
+D03-C_BASE_1PCT-B9,"real GDP = min(desired, supply potential)",PASS,0.0,n=360,Checks_part1
+D04-C_BASE_1PCT-B9,"unmet demand = max(desired - supply, 0)",PASS,1.7763568394002505e-15,n=360,Checks_part1
+D05-C_BASE_1PCT-B9,nominal GDP = real GDP x implicit deflator (B9: deflator derived from price index),PASS,4.547473508864641e-13,n=360,Checks_part1
+D06-C_BASE_1PCT-B9,price_index = 100 x deflator / deflator(2026),PASS,2.8421709430404014e-14,n=360,Checks_part1
+D07-C_BASE_1PCT-B9,debt_pct = 100 x central debt / nominal GDP,PASS,8.526512829121202e-14,n=360,Checks_part1
+D08-C_BASE_1PCT-B9,central debt real = nominal debt / deflator,PASS,4.547473508864641e-13,n=360,Checks_part1
+D10-C_BASE_1PCT-B9,inflation_pct = year-on-year price index change,PASS,4.440892098500626e-14,n=348,Checks_part1
+D01-C_BASE_1PCT-OFF,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0,Checks_part1
+D02-C_BASE_1PCT-OFF,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12,Checks_part1
+D03-C_BASE_1PCT-OFF,"real GDP = min(desired, supply potential)",PASS,0.0,n=360,Checks_part1
+D04-C_BASE_1PCT-OFF,"unmet demand = max(desired - supply, 0)",PASS,3.552713678800501e-15,n=360,Checks_part1
+D05-C_BASE_1PCT-OFF,nominal GDP = real GDP x implicit deflator,PASS,2.273736754432321e-13,n=360,Checks_part1
+D06-C_BASE_1PCT-OFF,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080803e-14,n=360,Checks_part1
+D07-C_BASE_1PCT-OFF,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161605e-13,n=360,Checks_part1
+D08-C_BASE_1PCT-OFF,central debt real = nominal debt / deflator,PASS,6.821210263296962e-13,n=360,Checks_part1
+D09-C_BASE_1PCT-OFF,central uncovered real = nominal / deflator,PASS,0.0,n=360,Checks_part1
+D10-C_BASE_1PCT-OFF,inflation_pct = year-on-year price index change,PASS,5.3734794391857577e-14,n=348,Checks_part1
+D01-C_BASE_1PCT-ON,"keys: 4 risk x 3 policy x 30 years, no duplicates",PASS,,rows=360 dup=0,Checks_part1
+D02-C_BASE_1PCT-ON,2026 anchor real 580 / nominal 600 for all series,PASS,,n=12,Checks_part1
+D03-C_BASE_1PCT-ON,"real GDP = min(desired, supply potential)",PASS,0.0,n=360,Checks_part1
+D04-C_BASE_1PCT-ON,"unmet demand = max(desired - supply, 0)",PASS,3.552713678800501e-15,n=360,Checks_part1
+D05-C_BASE_1PCT-ON,nominal GDP = real GDP x implicit deflator,PASS,2.273736754432321e-13,n=360,Checks_part1
+D06-C_BASE_1PCT-ON,price_index = 100 x deflator / deflator(2026),PASS,5.684341886080803e-14,n=360,Checks_part1
+D07-C_BASE_1PCT-ON,debt_pct = 100 x central debt / nominal GDP,PASS,1.1368683772161605e-13,n=360,Checks_part1
+D08-C_BASE_1PCT-ON,central debt real = nominal debt / deflator,PASS,6.821210263296962e-13,n=360,Checks_part1
+D09-C_BASE_1PCT-ON,central uncovered real = nominal / deflator,PASS,0.0,n=360,Checks_part1
+D10-C_BASE_1PCT-ON,inflation_pct = year-on-year price index change,PASS,5.52891066263328e-14,n=348,Checks_part1
+K01-A_NEGATIVE_M05-OFF,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360,Checks_part1
+K02-A_NEGATIVE_M05-OFF,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348,Checks_part1
+K03-A_NEGATIVE_M05-OFF,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12,Checks_part1
+K04-A_NEGATIVE_M05-OFF,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348,Checks_part1
+K05-A_NEGATIVE_M05-OFF,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,2.842170943040401e-13,n=348 A rows: see K05-A note,Checks_part1
+K06-A_NEGATIVE_M05-OFF,realized formation = available orders x delivery ratio,PASS,1.4210854715202004e-14,n=360,Checks_part1
+K07-A_NEGATIVE_M05-OFF,Annual production capital = ledger closing capital,PASS,0.0,n=360,Checks_part1
+K08-A_NEGATIVE_M05-OFF,Annual production investment = realized formation,PASS,0.0,n=360,Checks_part1
+K09-A_NEGATIVE_M05-OFF,Annual supply potential = ledger capacity,PASS,0.0,n=360,Checks_part1
+K10-A_NEGATIVE_M05-OFF,Annual desired demand = ledger desired,PASS,0.0,n=360,Checks_part1
+K11-A_NEGATIVE_M05-OFF,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap),Checks_part1
+K12-A_NEGATIVE_M05-OFF,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0,Checks_part1
+K01-A_NEGATIVE_M05-ON,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360,Checks_part1
+K02-A_NEGATIVE_M05-ON,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348,Checks_part1
+K03-A_NEGATIVE_M05-ON,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12,Checks_part1
+K04-A_NEGATIVE_M05-ON,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348,Checks_part1
+K05-A_NEGATIVE_M05-ON,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,2.842170943040401e-13,n=348 A rows: see K05-A note,Checks_part1
+K06-A_NEGATIVE_M05-ON,realized formation = available orders x delivery ratio,PASS,1.4210854715202004e-14,n=360,Checks_part1
+K07-A_NEGATIVE_M05-ON,Annual production capital = ledger closing capital,PASS,0.0,n=360,Checks_part1
+K08-A_NEGATIVE_M05-ON,Annual production investment = realized formation,PASS,0.0,n=360,Checks_part1
+K09-A_NEGATIVE_M05-ON,Annual supply potential = ledger capacity,PASS,0.0,n=360,Checks_part1
+K10-A_NEGATIVE_M05-ON,Annual desired demand = ledger desired,PASS,0.0,n=360,Checks_part1
+K11-A_NEGATIVE_M05-ON,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap),Checks_part1
+K12-A_NEGATIVE_M05-ON,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0,Checks_part1
+K01-C_NEGATIVE_M05-OFF,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360,Checks_part1
+K02-C_NEGATIVE_M05-OFF,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348,Checks_part1
+K03-C_NEGATIVE_M05-OFF,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12,Checks_part1
+K04-C_NEGATIVE_M05-OFF,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348,Checks_part1
+K05-C_NEGATIVE_M05-OFF,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,2.273736754432321e-13,n=348,Checks_part1
+K06-C_NEGATIVE_M05-OFF,realized formation = available orders x delivery ratio,PASS,2.131628207280301e-14,n=360,Checks_part1
+K07-C_NEGATIVE_M05-OFF,Annual production capital = ledger closing capital,PASS,0.0,n=360,Checks_part1
+K08-C_NEGATIVE_M05-OFF,Annual production investment = realized formation,PASS,0.0,n=360,Checks_part1
+K09-C_NEGATIVE_M05-OFF,Annual supply potential = ledger capacity,PASS,0.0,n=360,Checks_part1
+K10-C_NEGATIVE_M05-OFF,Annual desired demand = ledger desired,PASS,0.0,n=360,Checks_part1
+K11-C_NEGATIVE_M05-OFF,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap),Checks_part1
+K12-C_NEGATIVE_M05-OFF,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0,Checks_part1
+K01-C_NEGATIVE_M05-ON,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360,Checks_part1
+K02-C_NEGATIVE_M05-ON,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348,Checks_part1
+K03-C_NEGATIVE_M05-ON,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12,Checks_part1
+K04-C_NEGATIVE_M05-ON,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348,Checks_part1
+K05-C_NEGATIVE_M05-ON,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,2.273736754432321e-13,n=348,Checks_part1
+K06-C_NEGATIVE_M05-ON,realized formation = available orders x delivery ratio,PASS,2.131628207280301e-14,n=360,Checks_part1
+K07-C_NEGATIVE_M05-ON,Annual production capital = ledger closing capital,PASS,0.0,n=360,Checks_part1
+K08-C_NEGATIVE_M05-ON,Annual production investment = realized formation,PASS,0.0,n=360,Checks_part1
+K09-C_NEGATIVE_M05-ON,Annual supply potential = ledger capacity,PASS,0.0,n=360,Checks_part1
+K10-C_NEGATIVE_M05-ON,Annual desired demand = ledger desired,PASS,0.0,n=360,Checks_part1
+K11-C_NEGATIVE_M05-ON,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap),Checks_part1
+K12-C_NEGATIVE_M05-ON,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0,Checks_part1
+K01-C_BASE_1PCT-OFF,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360,Checks_part1
+K02-C_BASE_1PCT-OFF,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348,Checks_part1
+K03-C_BASE_1PCT-OFF,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12,Checks_part1
+K04-C_BASE_1PCT-OFF,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348,Checks_part1
+K05-C_BASE_1PCT-OFF,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,3.410605131648481e-13,n=348,Checks_part1
+K06-C_BASE_1PCT-OFF,realized formation = available orders x delivery ratio,PASS,1.4210854715202004e-14,n=360,Checks_part1
+K07-C_BASE_1PCT-OFF,Annual production capital = ledger closing capital,PASS,0.0,n=360,Checks_part1
+K08-C_BASE_1PCT-OFF,Annual production investment = realized formation,PASS,0.0,n=360,Checks_part1
+K09-C_BASE_1PCT-OFF,Annual supply potential = ledger capacity,PASS,0.0,n=360,Checks_part1
+K10-C_BASE_1PCT-OFF,Annual desired demand = ledger desired,PASS,0.0,n=360,Checks_part1
+K11-C_BASE_1PCT-OFF,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap),Checks_part1
+K12-C_BASE_1PCT-OFF,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0,Checks_part1
+K01-C_BASE_1PCT-ON,capital close = open + formation - depreciation + repair - damage,PASS,4.547473508864641e-13,n=360,Checks_part1
+K02-C_BASE_1PCT-ON,open(t+1) = close(t) (2027 onward),PASS,0.0,n=348,Checks_part1
+K03-C_BASE_1PCT-ON,"2026 anchor: K=1,740, formation and depreciation zero",PASS,,n=12,Checks_part1
+K04-C_BASE_1PCT-ON,depreciation = 5% of opening capital (2027+),PASS,1.4210854715202004e-14,n=348,Checks_part1
+K05-C_BASE_1PCT-ON,supply = 580 x tech x direct shock x ((K-damage)/1740)^0.35 x (L/L2026)^0.65,PASS,3.410605131648481e-13,n=348,Checks_part1
+K06-C_BASE_1PCT-ON,realized formation = available orders x delivery ratio,PASS,1.4210854715202004e-14,n=360,Checks_part1
+K07-C_BASE_1PCT-ON,Annual production capital = ledger closing capital,PASS,0.0,n=360,Checks_part1
+K08-C_BASE_1PCT-ON,Annual production investment = realized formation,PASS,0.0,n=360,Checks_part1
+K09-C_BASE_1PCT-ON,Annual supply potential = ledger capacity,PASS,0.0,n=360,Checks_part1
+K10-C_BASE_1PCT-ON,Annual desired demand = ledger desired,PASS,0.0,n=360,Checks_part1
+K11-C_BASE_1PCT-ON,realized formation <= ordinary funding cap (+ recovery replacement not counted),PASS,0.0,max(formation - cap),Checks_part1
+K12-C_BASE_1PCT-ON,"delivery ratio within [0,1], formation >= 0",PASS,,min formation=0,Checks_part1
+P01-A_NEGATIVE_M05-OFF,log inflation = sum of its seven components,PASS,2.983724378680108e-16,n=360,Checks_part1
+P02-A_NEGATIVE_M05-OFF,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348,Checks_part1
+P03-A_NEGATIVE_M05-OFF,Annual implicit deflator = adjusted deflator,PASS,4.440892098500626e-16,n=360,Checks_part1
+P04-A_NEGATIVE_M05-OFF,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080,Checks_part1
+P05-A_NEGATIVE_M05-OFF,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348,Checks_part1
+P06-A_NEGATIVE_M05-OFF,external reference is 2% in this version,PASS,,,Checks_part1
+P07-A_NEGATIVE_M05-OFF,condition A: base deflator = inherited legacy core price (A keeps its own old price base),PASS,0.0,n=360 A growth is not a flat 2%: legacy core price recursion,Checks_part1
+P08-A_NEGATIVE_M05-OFF,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12,Checks_part1
+P01-A_NEGATIVE_M05-ON,log inflation = sum of its seven components,PASS,2.983724378680108e-16,n=360,Checks_part1
+P02-A_NEGATIVE_M05-ON,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348,Checks_part1
+P03-A_NEGATIVE_M05-ON,Annual implicit deflator = adjusted deflator,PASS,4.440892098500626e-16,n=360,Checks_part1
+P04-A_NEGATIVE_M05-ON,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080,Checks_part1
+P05-A_NEGATIVE_M05-ON,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348,Checks_part1
+P06-A_NEGATIVE_M05-ON,external reference is 2% in this version,PASS,,,Checks_part1
+P07-A_NEGATIVE_M05-ON,condition A: base deflator = inherited legacy core price (A keeps its own old price base),PASS,0.0,n=360 A growth is not a flat 2%: legacy core price recursion,Checks_part1
+P08-A_NEGATIVE_M05-ON,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12,Checks_part1
+P01-C_NEGATIVE_M05-OFF,log inflation = sum of its seven components,PASS,3.0184188481996443e-16,n=360,Checks_part1
+P02-C_NEGATIVE_M05-OFF,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348,Checks_part1
+P03-C_NEGATIVE_M05-OFF,Annual implicit deflator = adjusted deflator,PASS,4.440892098500626e-16,n=360,Checks_part1
+P04-C_NEGATIVE_M05-OFF,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080,Checks_part1
+P05-C_NEGATIVE_M05-OFF,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348,Checks_part1
+P06-C_NEGATIVE_M05-OFF,external reference is 2% in this version,PASS,,,Checks_part1
+P07-C_NEGATIVE_M05-OFF,base deflator growth = 2% + direct crisis price shock (old base kept once),PASS,2.7755575615628914e-16,n=348,Checks_part1
+P08-C_NEGATIVE_M05-OFF,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12,Checks_part1
+P01-C_NEGATIVE_M05-ON,log inflation = sum of its seven components,PASS,3.05311331771918e-16,n=360,Checks_part1
+P02-C_NEGATIVE_M05-ON,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348,Checks_part1
+P03-C_NEGATIVE_M05-ON,Annual implicit deflator = adjusted deflator,PASS,4.440892098500626e-16,n=360,Checks_part1
+P04-C_NEGATIVE_M05-ON,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080,Checks_part1
+P05-C_NEGATIVE_M05-ON,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348,Checks_part1
+P06-C_NEGATIVE_M05-ON,external reference is 2% in this version,PASS,,,Checks_part1
+P07-C_NEGATIVE_M05-ON,base deflator growth = 2% + direct crisis price shock (old base kept once),PASS,2.7755575615628914e-16,n=348,Checks_part1
+P08-C_NEGATIVE_M05-ON,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12,Checks_part1
+P01-C_BASE_1PCT-OFF,log inflation = sum of its seven components,PASS,2.0296264668928643e-16,n=360,Checks_part1
+P02-C_BASE_1PCT-OFF,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348,Checks_part1
+P03-C_BASE_1PCT-OFF,Annual implicit deflator = adjusted deflator,PASS,0.0,n=360,Checks_part1
+P04-C_BASE_1PCT-OFF,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080,Checks_part1
+P05-C_BASE_1PCT-OFF,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348,Checks_part1
+P06-C_BASE_1PCT-OFF,external reference is 2% in this version,PASS,,,Checks_part1
+P07-C_BASE_1PCT-OFF,base deflator growth = 2% + direct crisis price shock (old base kept once),PASS,2.7755575615628914e-16,n=348,Checks_part1
+P08-C_BASE_1PCT-OFF,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12,Checks_part1
+P01-C_BASE_1PCT-ON,log inflation = sum of its seven components,PASS,2.0296264668928643e-16,n=360,Checks_part1
+P02-C_BASE_1PCT-ON,adjusted deflator(t) = adjusted(t-1) x exp(log inflation),PASS,6.661338147750939e-16,n=348,Checks_part1
+P03-C_BASE_1PCT-ON,Annual implicit deflator = adjusted deflator,PASS,0.0,n=360,Checks_part1
+P04-C_BASE_1PCT-ON,consumption/investment/recovery price = adjusted deflator,PASS,0.0,n=1080,Checks_part1
+P05-C_BASE_1PCT-ON,external reference enters at 0.5 x ln(1 + reference),PASS,6.418476861114186e-17,n=348,Checks_part1
+P06-C_BASE_1PCT-ON,external reference is 2% in this version,PASS,,,Checks_part1
+P07-C_BASE_1PCT-ON,base deflator growth = 2% + direct crisis price shock (old base kept once),PASS,2.7755575615628914e-16,n=348,Checks_part1
+P08-C_BASE_1PCT-ON,2026 deflator = 600/580,PASS,2.220446049250313e-16,n=12,Checks_part1
+R01-A_NEGATIVE_M05-OFF,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270,Checks_part1
+R02-A_NEGATIVE_M05-OFF,"physical limit = min(workforce, materials)",PASS,0.0,n=270,Checks_part1
+R03-A_NEGATIVE_M05-OFF,backlog close = open + damage - repairs,PASS,7.105427357601003e-14,n=360,Checks_part1
+R04-A_NEGATIVE_M05-OFF,backlog open(t+1) = backlog close(t),PASS,0.0,n=348,Checks_part1
+R05-A_NEGATIVE_M05-OFF,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=153,Checks_part1
+R06-A_NEGATIVE_M05-OFF,policy-compliant series: zero supplemental issuance,PASS,0.0,,Checks_part1
+F01-A_NEGATIVE_M05-OFF,CENTRAL balance = pb - interest paid + interest received,PASS,1.000017846308765e-09,n=360,Checks_part1
+F02-A_NEGATIVE_M05-OFF,CENTRAL debt close = open + net issuance - net redemption,PASS,4.547473508864641e-13,n=360,Checks_part1
+F03-A_NEGATIVE_M05-OFF,net issuance = ordinary + supplemental issue,PASS,0.0,n=360,Checks_part1
+F04-A_NEGATIVE_M05-OFF,"uncovered need = max(need - net financing, 0)",PASS,1.4155343563970746e-14,n=360,Checks_part1
+F05-A_NEGATIVE_M05-OFF,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,0.0,n=360,Checks_part1
+F06-A_NEGATIVE_M05-OFF,supplemental close = open + issue,PASS,0.0,n=360,Checks_part1
+F07-A_NEGATIVE_M05-OFF-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360,Checks_part1
+F07-A_NEGATIVE_M05-OFF-pb,general government pb = sum of three scopes,PASS,1.000017846308765e-09,n=360,Checks_part1
+F07-A_NEGATIVE_M05-OFF-balance,general government balance = sum of three scopes,PASS,1.4210854715202004e-14,n=360,Checks_part1
+F07-A_NEGATIVE_M05-OFF-interest_paid,general government interest_paid = sum of three scopes,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-A_NEGATIVE_M05-OFF-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-A_NEGATIVE_M05-OFF-uncovered_need,general government uncovered_need = sum of three scopes,PASS,7.105427357601002e-15,n=360,Checks_part1
+F07-A_NEGATIVE_M05-OFF-tax,general government tax = sum of three scopes,PASS,2.999996695507434e-09,n=360,Checks_part1
+F08-A_NEGATIVE_M05-OFF,debt open(t+1) = debt close(t),PASS,0.0,n=348,Checks_part1
+F09-A_NEGATIVE_M05-OFF,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720,Checks_part1
+F10-A_NEGATIVE_M05-OFF,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800,Checks_part1
+F11-A_NEGATIVE_M05-OFF,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360,Checks_part1
+R01-A_NEGATIVE_M05-ON,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270,Checks_part1
+R02-A_NEGATIVE_M05-ON,"physical limit = min(workforce, materials)",PASS,0.0,n=270,Checks_part1
+R03-A_NEGATIVE_M05-ON,backlog close = open + damage - repairs,PASS,7.105427357601003e-14,n=360,Checks_part1
+R04-A_NEGATIVE_M05-ON,backlog open(t+1) = backlog close(t),PASS,0.0,n=348,Checks_part1
+R05-A_NEGATIVE_M05-ON,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=153,Checks_part1
+R06-A_NEGATIVE_M05-ON,"annual issue <= 4, zero outside 2028-2055",PASS,0.0,,Checks_part1
+R07-A_NEGATIVE_M05-ON,cumulative stock <= 40 and non-decreasing (no principal redemption),PASS,0.0,,Checks_part1
+R08-A_NEGATIVE_M05-ON,stock close = open + issue,PASS,0.0,n=360,Checks_part1
+R09-A_NEGATIVE_M05-ON,peacetime (BACKGROUND) issuance is zero,PASS,,,Checks_part1
+R10-A_NEGATIVE_M05-ON,"issue = min(cap, max(request - ordinary room, 0), 40 - stock) within window",PASS,0.0,n=270,Checks_part1
+F01-A_NEGATIVE_M05-ON,CENTRAL balance = pb - interest paid + interest received,PASS,1.000017846308765e-09,n=360,Checks_part1
+F02-A_NEGATIVE_M05-ON,CENTRAL debt close = open + net issuance - net redemption,PASS,4.547473508864641e-13,n=360,Checks_part1
+F03-A_NEGATIVE_M05-ON,net issuance = ordinary + supplemental issue,PASS,0.0,n=360,Checks_part1
+F04-A_NEGATIVE_M05-ON,"uncovered need = max(need - net financing, 0)",PASS,1.4155343563970746e-14,n=360,Checks_part1
+F05-A_NEGATIVE_M05-ON,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,0.0,n=360,Checks_part1
+F06-A_NEGATIVE_M05-ON,supplemental close = open + issue,PASS,0.0,n=360,Checks_part1
+F07-A_NEGATIVE_M05-ON-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360,Checks_part1
+F07-A_NEGATIVE_M05-ON-pb,general government pb = sum of three scopes,PASS,1.000017846308765e-09,n=360,Checks_part1
+F07-A_NEGATIVE_M05-ON-balance,general government balance = sum of three scopes,PASS,1.4210854715202004e-14,n=360,Checks_part1
+F07-A_NEGATIVE_M05-ON-interest_paid,general government interest_paid = sum of three scopes,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-A_NEGATIVE_M05-ON-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-A_NEGATIVE_M05-ON-uncovered_need,general government uncovered_need = sum of three scopes,PASS,7.105427357601002e-15,n=360,Checks_part1
+F07-A_NEGATIVE_M05-ON-tax,general government tax = sum of three scopes,PASS,2.999996695507434e-09,n=360,Checks_part1
+F08-A_NEGATIVE_M05-ON,debt open(t+1) = debt close(t),PASS,0.0,n=348,Checks_part1
+F09-A_NEGATIVE_M05-ON,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720,Checks_part1
+F10-A_NEGATIVE_M05-ON,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800,Checks_part1
+F11-A_NEGATIVE_M05-ON,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360,Checks_part1
+R01-C_NEGATIVE_M05-OFF,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270,Checks_part1
+R02-C_NEGATIVE_M05-OFF,"physical limit = min(workforce, materials)",PASS,0.0,n=270,Checks_part1
+R03-C_NEGATIVE_M05-OFF,backlog close = open + damage - repairs,PASS,2.8421709430404014e-14,n=360,Checks_part1
+R04-C_NEGATIVE_M05-OFF,backlog open(t+1) = backlog close(t),PASS,0.0,n=348,Checks_part1
+R05-C_NEGATIVE_M05-OFF,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=158,Checks_part1
+R06-C_NEGATIVE_M05-OFF,policy-compliant series: zero supplemental issuance,PASS,0.0,,Checks_part1
+F01-C_NEGATIVE_M05-OFF,CENTRAL balance = pb - interest paid + interest received,PASS,1.0000107408814074e-09,n=360,Checks_part1
+F02-C_NEGATIVE_M05-OFF,CENTRAL debt close = open + net issuance - net redemption,PASS,4.547473508864641e-13,n=360,Checks_part1
+F03-C_NEGATIVE_M05-OFF,net issuance = ordinary + supplemental issue,PASS,0.0,n=360,Checks_part1
+F04-C_NEGATIVE_M05-OFF,"uncovered need = max(need - net financing, 0)",PASS,8.881784197001252e-15,n=360,Checks_part1
+F05-C_NEGATIVE_M05-OFF,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,0.0,n=360,Checks_part1
+F06-C_NEGATIVE_M05-OFF,supplemental close = open + issue,PASS,0.0,n=360,Checks_part1
+F07-C_NEGATIVE_M05-OFF-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360,Checks_part1
+F07-C_NEGATIVE_M05-OFF-pb,general government pb = sum of three scopes,PASS,1.0000036354540498e-09,n=360,Checks_part1
+F07-C_NEGATIVE_M05-OFF-balance,general government balance = sum of three scopes,PASS,1.4210854715202004e-14,n=360,Checks_part1
+F07-C_NEGATIVE_M05-OFF-interest_paid,general government interest_paid = sum of three scopes,PASS,3.552713678800501e-15,n=360,Checks_part1
+F07-C_NEGATIVE_M05-OFF-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-C_NEGATIVE_M05-OFF-uncovered_need,general government uncovered_need = sum of three scopes,PASS,7.105427357601002e-15,n=360,Checks_part1
+F07-C_NEGATIVE_M05-OFF-tax,general government tax = sum of three scopes,PASS,3.0000251172168646e-09,n=360,Checks_part1
+F08-C_NEGATIVE_M05-OFF,debt open(t+1) = debt close(t),PASS,0.0,n=348,Checks_part1
+F09-C_NEGATIVE_M05-OFF,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720,Checks_part1
+F10-C_NEGATIVE_M05-OFF,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800,Checks_part1
+F11-C_NEGATIVE_M05-OFF,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360,Checks_part1
+R01-C_NEGATIVE_M05-ON,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270,Checks_part1
+R02-C_NEGATIVE_M05-ON,"physical limit = min(workforce, materials)",PASS,0.0,n=270,Checks_part1
+R03-C_NEGATIVE_M05-ON,backlog close = open + damage - repairs,PASS,2.8421709430404014e-14,n=360,Checks_part1
+R04-C_NEGATIVE_M05-ON,backlog open(t+1) = backlog close(t),PASS,0.0,n=348,Checks_part1
+R05-C_NEGATIVE_M05-ON,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=165,Checks_part1
+R06-C_NEGATIVE_M05-ON,"annual issue <= 4, zero outside 2028-2055",PASS,4.0,,Checks_part1
+R07-C_NEGATIVE_M05-ON,cumulative stock <= 40 and non-decreasing (no principal redemption),PASS,29.744047638472672,,Checks_part1
+R08-C_NEGATIVE_M05-ON,stock close = open + issue,PASS,1.7763568394002505e-15,n=360,Checks_part1
+R09-C_NEGATIVE_M05-ON,peacetime (BACKGROUND) issuance is zero,PASS,,,Checks_part1
+R10-C_NEGATIVE_M05-ON,"issue = min(cap, max(request - ordinary room, 0), 40 - stock) within window",PASS,8.326672684688674e-16,n=270,Checks_part1
+F01-C_NEGATIVE_M05-ON,CENTRAL balance = pb - interest paid + interest received,PASS,1.0000107408814074e-09,n=360,Checks_part1
+F02-C_NEGATIVE_M05-ON,CENTRAL debt close = open + net issuance - net redemption,PASS,4.547473508864641e-13,n=360,Checks_part1
+F03-C_NEGATIVE_M05-ON,net issuance = ordinary + supplemental issue,PASS,1.4210854715202004e-14,n=360,Checks_part1
+F04-C_NEGATIVE_M05-ON,"uncovered need = max(need - net financing, 0)",PASS,1.5987211554602254e-14,n=360,Checks_part1
+F05-C_NEGATIVE_M05-ON,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,2.414735078559716e-15,n=360,Checks_part1
+F06-C_NEGATIVE_M05-ON,supplemental close = open + issue,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-C_NEGATIVE_M05-ON-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360,Checks_part1
+F07-C_NEGATIVE_M05-ON-pb,general government pb = sum of three scopes,PASS,1.0000036354540498e-09,n=360,Checks_part1
+F07-C_NEGATIVE_M05-ON-balance,general government balance = sum of three scopes,PASS,2.8421709430404014e-14,n=360,Checks_part1
+F07-C_NEGATIVE_M05-ON-interest_paid,general government interest_paid = sum of three scopes,PASS,3.552713678800501e-15,n=360,Checks_part1
+F07-C_NEGATIVE_M05-ON-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-C_NEGATIVE_M05-ON-uncovered_need,general government uncovered_need = sum of three scopes,PASS,7.105427357601002e-15,n=360,Checks_part1
+F07-C_NEGATIVE_M05-ON-tax,general government tax = sum of three scopes,PASS,3.0000251172168646e-09,n=360,Checks_part1
+F08-C_NEGATIVE_M05-ON,debt open(t+1) = debt close(t),PASS,0.0,n=348,Checks_part1
+F09-C_NEGATIVE_M05-ON,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720,Checks_part1
+F10-C_NEGATIVE_M05-ON,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800,Checks_part1
+F11-C_NEGATIVE_M05-ON,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360,Checks_part1
+R01-C_BASE_1PCT-OFF,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270,Checks_part1
+R02-C_BASE_1PCT-OFF,"physical limit = min(workforce, materials)",PASS,0.0,n=270,Checks_part1
+R03-C_BASE_1PCT-OFF,backlog close = open + damage - repairs,PASS,2.8421709430404014e-14,n=360,Checks_part1
+R04-C_BASE_1PCT-OFF,backlog open(t+1) = backlog close(t),PASS,0.0,n=348,Checks_part1
+R05-C_BASE_1PCT-OFF,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=154,Checks_part1
+R06-C_BASE_1PCT-OFF,policy-compliant series: zero supplemental issuance,PASS,0.0,,Checks_part1
+F01-C_BASE_1PCT-OFF,CENTRAL balance = pb - interest paid + interest received,PASS,1.0000107408814074e-09,n=360,Checks_part1
+F02-C_BASE_1PCT-OFF,CENTRAL debt close = open + net issuance - net redemption,PASS,9.094947017729282e-13,n=360,Checks_part1
+F03-C_BASE_1PCT-OFF,net issuance = ordinary + supplemental issue,PASS,0.0,n=360,Checks_part1
+F04-C_BASE_1PCT-OFF,"uncovered need = max(need - net financing, 0)",PASS,0.0,n=360,Checks_part1
+F05-C_BASE_1PCT-OFF,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,0.0,n=360,Checks_part1
+F06-C_BASE_1PCT-OFF,supplemental close = open + issue,PASS,0.0,n=360,Checks_part1
+F07-C_BASE_1PCT-OFF-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360,Checks_part1
+F07-C_BASE_1PCT-OFF-pb,general government pb = sum of three scopes,PASS,1.000017846308765e-09,n=360,Checks_part1
+F07-C_BASE_1PCT-OFF-balance,general government balance = sum of three scopes,PASS,2.8421709430404014e-14,n=360,Checks_part1
+F07-C_BASE_1PCT-OFF-interest_paid,general government interest_paid = sum of three scopes,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-C_BASE_1PCT-OFF-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-C_BASE_1PCT-OFF-uncovered_need,general government uncovered_need = sum of three scopes,PASS,0.0,n=360,Checks_part1
+F07-C_BASE_1PCT-OFF-tax,general government tax = sum of three scopes,PASS,3.999986120106769e-09,n=360,Checks_part1
+F08-C_BASE_1PCT-OFF,debt open(t+1) = debt close(t),PASS,0.0,n=348,Checks_part1
+F09-C_BASE_1PCT-OFF,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720,Checks_part1
+F10-C_BASE_1PCT-OFF,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800,Checks_part1
+F11-C_BASE_1PCT-OFF,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360,Checks_part1
+R01-C_BASE_1PCT-ON,"work = min(need, physical limit, funding limit)",PASS,0.0,n=270,Checks_part1
+R02-C_BASE_1PCT-ON,"physical limit = min(workforce, materials)",PASS,0.0,n=270,Checks_part1
+R03-C_BASE_1PCT-ON,backlog close = open + damage - repairs,PASS,2.8421709430404014e-14,n=360,Checks_part1
+R04-C_BASE_1PCT-ON,backlog open(t+1) = backlog close(t),PASS,0.0,n=348,Checks_part1
+R05-C_BASE_1PCT-ON,repairs = 0.85 x work (constant domestic share),PASS,8.881784197001252e-16,n=154,Checks_part1
+R06-C_BASE_1PCT-ON,"annual issue <= 4, zero outside 2028-2055",PASS,0.0,,Checks_part1
+R07-C_BASE_1PCT-ON,cumulative stock <= 40 and non-decreasing (no principal redemption),PASS,0.0,,Checks_part1
+R08-C_BASE_1PCT-ON,stock close = open + issue,PASS,0.0,n=360,Checks_part1
+R09-C_BASE_1PCT-ON,peacetime (BACKGROUND) issuance is zero,PASS,,,Checks_part1
+R10-C_BASE_1PCT-ON,"issue = min(cap, max(request - ordinary room, 0), 40 - stock) within window",PASS,0.0,n=270,Checks_part1
+F01-C_BASE_1PCT-ON,CENTRAL balance = pb - interest paid + interest received,PASS,1.0000107408814074e-09,n=360,Checks_part1
+F02-C_BASE_1PCT-ON,CENTRAL debt close = open + net issuance - net redemption,PASS,9.094947017729282e-13,n=360,Checks_part1
+F03-C_BASE_1PCT-ON,net issuance = ordinary + supplemental issue,PASS,0.0,n=360,Checks_part1
+F04-C_BASE_1PCT-ON,"uncovered need = max(need - net financing, 0)",PASS,0.0,n=360,Checks_part1
+F05-C_BASE_1PCT-ON,supplemental interest = CENTRAL effective rate x opening supplemental stock,PASS,0.0,n=360,Checks_part1
+F06-C_BASE_1PCT-ON,supplemental close = open + issue,PASS,0.0,n=360,Checks_part1
+F07-C_BASE_1PCT-ON-debt_close,general government debt_close = sum of three scopes,PASS,4.547473508864641e-13,n=360,Checks_part1
+F07-C_BASE_1PCT-ON-pb,general government pb = sum of three scopes,PASS,1.000017846308765e-09,n=360,Checks_part1
+F07-C_BASE_1PCT-ON-balance,general government balance = sum of three scopes,PASS,2.8421709430404014e-14,n=360,Checks_part1
+F07-C_BASE_1PCT-ON-interest_paid,general government interest_paid = sum of three scopes,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-C_BASE_1PCT-ON-interest_received,general government interest_received = sum of three scopes,PASS,1.7763568394002505e-15,n=360,Checks_part1
+F07-C_BASE_1PCT-ON-uncovered_need,general government uncovered_need = sum of three scopes,PASS,0.0,n=360,Checks_part1
+F07-C_BASE_1PCT-ON-tax,general government tax = sum of three scopes,PASS,3.999986120106769e-09,n=360,Checks_part1
+F08-C_BASE_1PCT-ON,debt open(t+1) = debt close(t),PASS,0.0,n=348,Checks_part1
+F09-C_BASE_1PCT-ON,Annual gg_pb / tax = GG scope values,PASS,0.0,n=720,Checks_part1
+F10-C_BASE_1PCT-ON,Annual central debt / uncovered / interest / issuance = CENTRAL scope,PASS,0.0,n=1800,Checks_part1
+F11-C_BASE_1PCT-ON,Recovery issue = Fiscal issue = Annual issue,PASS,0.0,n=360,Checks_part1
+S00,crisis series matched between delivered Series_Summary and my recompute,PASS,,rows=81 (3 paths x 3 modes x 9 crisis series = 81),Checks_part2
+S01-signed_own_bg,Series_Summary signed_own_bg re-aggregated from annual CSV (81 crisis rows),PASS,6.821210263296962e-13,n=81,Checks_part2
+S01-loss_only,Series_Summary loss_only re-aggregated from annual CSV (81 crisis rows),PASS,6.821210263296962e-13,n=81,Checks_part2
+S01-signed_sq_bg,Series_Summary signed_sq_bg re-aggregated from annual CSV (81 crisis rows),PASS,9.094947017729282e-13,n=81,Checks_part2
+S01-signed_bg_level_vs_sq,Series_Summary signed_bg_level_vs_sq re-aggregated from annual CSV (81 crisis rows),PASS,2.273736754432321e-13,n=81,Checks_part2
+S01-signed_level_vs_b9,Series_Summary signed_level_vs_b9 re-aggregated from annual CSV (81 crisis rows),PASS,7.958078640513122e-13,n=81,Checks_part2
+S01-signed_bg_level_vs_b9,Series_Summary signed_bg_level_vs_b9 re-aggregated from annual CSV (81 crisis rows),PASS,1.1368683772161605e-13,n=81,Checks_part2
+S01-signed_crisis_gap_change_vs_b9,Series_Summary signed_crisis_gap_change_vs_b9 re-aggregated from annual CSV (81 crisis rows),PASS,6.252776074688883e-13,n=81,Checks_part2
+S01-cumulative_tax_vs_off,Series_Summary cumulative_tax_vs_off re-aggregated from annual CSV (81 crisis rows),PASS,2.8199664825478976e-14,n=54,Checks_part2
+S01-cumulative_issuance,Series_Summary cumulative_issuance re-aggregated from annual CSV (81 crisis rows),PASS,0.0,n=81,Checks_part2
+S01-cumulative_interest,Series_Summary cumulative_interest re-aggregated from annual CSV (81 crisis rows),PASS,2.7755575615628914e-16,n=81,Checks_part2
+S01-gdp2055,Series_Summary gdp2055 re-aggregated from annual CSV (81 crisis rows),PASS,0.0,n=81,Checks_part2
+S02-bg,background rows: signed_bg_level_vs_sq / vs_b9 re-aggregated,PASS,0.0,n=0,Checks_part2
+S03-apparent_improvement_years,apparent_improvement_years equals my per-series count,PASS,0.0,,Checks_part2
+S03-gap_improves_with_lower_background_years,gap_improves_with_lower_background_years equals my per-series count,PASS,0.0,,Checks_part2
+S04-OFF,apparent improvement: 514 (gap improves while background falls) / 415 (crisis level also not improved); denominator 810,PASS,,514/415/810,Checks_part2
+S04-ON,apparent improvement: 514 (gap improves while background falls) / 415 (crisis level also not improved); denominator 810,PASS,,514/415/810,Checks_part2
+S05,OFF and ON apparent-improvement flags identical,PASS,0.0,n=810,Checks_part2
+S06-physical_clear_year,physical_clear_year: my recomputation vs delivered (B9 definition),PASS,,match 54/54,Checks_part2
+S06-gdp_recovery_year,gdp_recovery_year: my recomputation vs delivered (B9 definition),PASS,,match 81/81,Checks_part2
+S06-household_recovery_year,household_recovery_year: my recomputation vs delivered (B9 definition),PASS,,match 81/81,Checks_part2
+S06-fiscal_recovery_year,fiscal_recovery_year: my recomputation vs delivered (B9 definition),PASS,,match 81/81,Checks_part2
+S07,B9 mode rows in Series_Summary equal the fixed B9 Series_Summary (GDP/HH/fiscal recovery years),INFO,,compared separately in part 3,Checks_part2
+B01-A_NEGATIVE_M05,B9-mode annual in B10-5 equals fixed B9 original on common columns,PASS,0.0,cols=22 rows=360 bad=[],Checks_part2
+B01-C_NEGATIVE_M05,B9-mode annual in B10-5 equals fixed B9 original on common columns,PASS,0.0,cols=22 rows=360 bad=[],Checks_part2
+B01-C_BASE_1PCT,B9-mode annual in B10-5 equals fixed B9 original on common columns,PASS,0.0,cols=22 rows=360 bad=[],Checks_part2
+B02-OFF,reused B10-4 representative rows equal the fixed B10-4 annual output,PASS,0.0,rows=180 cols=15 bad=[],Checks_part2
+B02-ON,reused B10-4 representative rows equal the fixed B10-4 annual output,PASS,0.0,rows=180 cols=15 bad=[],Checks_part2
+O01,supplemental issuance occurs only in F / C-0.5% / Nankai and Compound,PASS,,"[{'path': 'C_NEGATIVE_M05', 'risk_case': 'COMPOUND', 'policy': 'F', 'cumulative_issue': 29.744047638472672, 'max_abs_ON_minus_OFF': 31.07614285624686}, {'path': 'C_NEGATIVE_M05', 'risk_case': 'NANKAI', 'policy': 'F', 'cumulative_issue': 13.824267948508442, 'max_abs_ON_minus_OFF': 39.615090052010146}]",Checks_part2
+O02,series without issuance: ON identical to OFF on 7 key outputs,PASS,2.000206222874112e-09,"series=34; threshold = declared absolute tolerance 1e-6 (first run used 1e-9 and flagged 2e-9, a fixed-point iteration residual)",Checks_part2
+O03,peacetime series: ON identical to OFF,PASS,,,Checks_part2
+O04-NANKAI,"Report table values for F issuance (issue, interest, tax, GDP, backlog, uncovered, debt diff) recomputed",PASS,0.0049099479898515,"recomputed=(np.float64(13.82), np.float64(0.35), np.float64(0.97), np.float64(0.73), np.float64(12.08), np.float64(0.0), np.float64(10.41), np.float64(37.5), np.float64(-39.62))",Checks_part2
+O04-COMPOUND,"Report table values for F issuance (issue, interest, tax, GDP, backlog, uncovered, debt diff) recomputed",PASS,0.0047283588321165,"recomputed=(np.float64(29.74), np.float64(0.7), np.float64(1.8), np.float64(1.27), np.float64(26.5), np.float64(2.53), np.float64(13.22), np.float64(13.29), np.float64(31.08))",Checks_part2
+H01,"Report headline 2055 real GDP table (policy-compliant, 36 cells) matches the annual CSV",PASS,0.0,[],Checks_part2
+A00,"A_Compatibility: 3 policies x 4 risks x 30 years x {OFF,ON} = 720 rows, no duplicates",PASS,,rows=720,Checks_part2
+A01-OFF,A: new supply capacity in compatibility file = B10-1 ledger capacity,PASS,0.0,n=360,Checks_part2
+A02-OFF,A: technology and direct disruption in compatibility file = ledger,PASS,0.0,n=720,Checks_part2
+A03-OFF,A: legacy demand core in ledger = inherited legacy real core (B10-1 keeps old core as demand base),PASS,0.0,n=360,Checks_part2
+A04-OFF,A: inherited legacy core is not copied into supply (supply != inherited core after 2027) and C is not substituted,PASS,36.39911130372275,,Checks_part2
+A05-OFF,A differs from C (capacity and legacy demand core) - C is not used as a stand-in for A,PASS,11.46892240934568,,Checks_part2
+A01-ON,A: new supply capacity in compatibility file = B10-1 ledger capacity,PASS,0.0,n=360,Checks_part2
+A02-ON,A: technology and direct disruption in compatibility file = ledger,PASS,0.0,n=720,Checks_part2
+A03-ON,A: legacy demand core in ledger = inherited legacy real core (B10-1 keeps old core as demand base),PASS,0.0,n=360,Checks_part2
+A04-ON,A: inherited legacy core is not copied into supply (supply != inherited core after 2027) and C is not substituted,PASS,36.39911130372275,,Checks_part2
+A05-ON,A differs from C (capacity and legacy demand core) - C is not used as a stand-in for A,PASS,11.46892240934568,,Checks_part2
+A07-OFF-SQ,A peacetime legacy real core = B9 ledger core (SQ),PASS,0.0,n=30,Checks_part2
+A07-OFF-F,A peacetime legacy real core = B9 ledger core (F),PASS,0.0,n=30,Checks_part2
+A07-OFF-N3,A peacetime legacy real core = B9 ledger core (N3),INFO,1.4941136280095293,n=30,Checks_part2
+A08-OFF,"N3 receives the SQ legacy demand core of condition A (same risk, year); exceptions are listed in the detail",INFO,0.0258357887943248,"n=120; differing series-years=2 (max 0.0258, 2029 Taiwan/Compound)",Checks_part2
+A07-ON-SQ,A peacetime legacy real core = B9 ledger core (SQ),PASS,0.0,n=30,Checks_part2
+A07-ON-F,A peacetime legacy real core = B9 ledger core (F),PASS,0.0,n=30,Checks_part2
+A07-ON-N3,A peacetime legacy real core = B9 ledger core (N3),INFO,1.4941136280095293,n=30,Checks_part2
+A08-ON,"N3 receives the SQ legacy demand core of condition A (same risk, year); exceptions are listed in the detail",INFO,0.0258357887943248,"n=120; differing series-years=2 (max 0.0258, 2029 Taiwan/Compound)",Checks_part2
+A06,B9 ledger columns available for legacy-core comparison,INFO,,"['direct_core_multiplier', 'b5_b6_core_real', 'b5_b6_unadjusted_core', 'b5_b7_legacy_current_markup', 'b5_b7_price_core_output', 'b5_native_core_deflator']",Checks_part2
+V01,"F_VAT_OFF has 3 paths x peacetime x F x 30 years = 90 rows, all converged",PASS,,rows=90,Checks_part2
+V02-A_NEGATIVE_M05,"VAT trace: F standard rate, food rate, fixed-quantity basket index equal across policy/finance/VAT_OFF scenarios",PASS,0.0,scenarios=['BASE'],Checks_part2
+V03-A_NEGATIVE_M05,F_VAT_OFF *_vs_same_model_f columns = VAT_OFF - same-version policy-compliant F peacetime,PASS,5.684341886080803e-14,n=30,Checks_part2
+V04-A_NEGATIVE_M05,F_VAT_OFF 2055 real GDP gap to same-version F,INFO,,-0.56,Checks_part2
+V02-C_NEGATIVE_M05,"VAT trace: F standard rate, food rate, fixed-quantity basket index equal across policy/finance/VAT_OFF scenarios",PASS,0.0,scenarios=['BASE'],Checks_part2
+V03-C_NEGATIVE_M05,F_VAT_OFF *_vs_same_model_f columns = VAT_OFF - same-version policy-compliant F peacetime,PASS,1.1390888232654106e-13,n=30,Checks_part2
+V04-C_NEGATIVE_M05,F_VAT_OFF 2055 real GDP gap to same-version F,INFO,,-1.73,Checks_part2
+V02-C_BASE_1PCT,"VAT trace: F standard rate, food rate, fixed-quantity basket index equal across policy/finance/VAT_OFF scenarios",PASS,0.0,scenarios=['BASE'],Checks_part2
+V03-C_BASE_1PCT,F_VAT_OFF *_vs_same_model_f columns = VAT_OFF - same-version policy-compliant F peacetime,PASS,2.220446049250313e-16,n=30,Checks_part2
+V04-C_BASE_1PCT,F_VAT_OFF 2055 real GDP gap to same-version F,INFO,,-1.00,Checks_part2
+V05,the residual-return stop is a change of an input to the macro model; its mechanism inside the model is not re-derived here,INFO,,numerical consequence only,Checks_part2
+C01,"Convergence.csv: 108 rows, all converged",PASS,,rows=108,Checks_part2
+C02,native residuals: work residual / supplemental issue residual / funding over nominal (max),INFO,8.178924204571556e-10,"iter max=7.0, issue residual=4.44e-16, funding over=6.11e-10",Checks_part2
+C03-A_NEGATIVE_M05-OFF,annual converged flag all True,PASS,,,Checks_part2
+C03-A_NEGATIVE_M05-ON,annual converged flag all True,PASS,,,Checks_part2
+C03-C_NEGATIVE_M05-OFF,annual converged flag all True,PASS,,,Checks_part2
+C03-C_NEGATIVE_M05-ON,annual converged flag all True,PASS,,,Checks_part2
+C03-C_BASE_1PCT-OFF,annual converged flag all True,PASS,,,Checks_part2
+C03-C_BASE_1PCT-ON,annual converged flag all True,PASS,,,Checks_part2
+PV01,row provenance counts (native / reused B10-4 / shared peacetime) recounted from the annual source column,PASS,,"{('OFF', 'B105_NATIVE'): 810, ('ON', 'B105_NATIVE'): 720, ('ON', 'B105_OFF_BACKGROUND_REUSED'): 90, ('OFF', 'B104_REUSED'): 270, ('ON', 'B104_REUSED'): 270}",Checks_part2
+PV02,"shared-peacetime rows in ON are identical to OFF (same-version, peacetime issuance cannot occur)",PASS,0.0,"[('A_NEGATIVE_M05', 90, 0.0, ['BACKGROUND'], ['F', 'N3', 'SQ'])]",Checks_part2
+T01,signed vs SQ-peacetime = signed vs own peacetime + (own peacetime - SQ peacetime),PASS,4.547473508864641e-13,n=81,Checks_part3
+T02,crisis level vs B9 = background level vs B9 + change of crisis gap vs B9,PASS,1.1368683772161605e-13,n=81,Checks_part3
+T03-physical_clear_year,B9-mode rows of the B10-5 summary carry the fixed B9 physical_clear_year,PASS,,match 27/27,Checks_part3
+T03-gdp_recovery_year,B9-mode rows of the B10-5 summary carry the fixed B9 gdp_recovery_year,PASS,,match 27/27,Checks_part3
+T03-household_recovery_year,B9-mode rows of the B10-5 summary carry the fixed B9 household_recovery_year,PASS,,match 27/27,Checks_part3
+T03-fiscal_recovery_year,B9-mode rows of the B10-5 summary carry the fixed B9 fiscal_recovery_year,PASS,,match 27/27,Checks_part3
+T04,B9-mode real GDP 2055 equals fixed B9,PASS,0.0,n=27,Checks_part3
+X01,"Sensitivity.csv B10-4 rows (OFF/LOW/HIGH/P3/P3OFF, 15 series) = fixed B10-4 control annual 2055 real GDP",PASS,0.0,n=15 bad=[],Checks_part3
+X02,Sensitivity.csv B10-3 reference 0/1/3% rows = fixed B10-3 sensitivity annual 2055 real GDP,PASS,0.0,n=9 bad=[],Checks_part3
+X03,Sensitivity.csv ON rows = this deliverable 2055,PASS,0.0,n=3,Checks_part3
+E01,2055 supply = 580 x tech x direct shock x capital factor x labor factor (recomputed from factors),PASS,1.1368683772161605e-13,n=72,Checks_part3
+E02,"peacetime capital: ratio K2055/1740 and mean formation/depreciation by path-policy (structure, not a data error)",INFO,,"A_NEGA/F: K=0.80, F/D=0.84; A_NEGA/N3: K=0.74, F/D=0.78; A_NEGA/SQ: K=0.77, F/D=0.82; C_NEGA/F: K=0.84, F/D=0.87; C_NEGA/N3: K=0.80, F/D=0.84; C_NEGA/SQ: K=0.81, F/D=0.85; C_BASE/F: K=1.00, F/D=1.00; C_BASE/N3: K=0.93, F/D=0.95; C_BASE/SQ: K=0.96, F/D=0.97",Checks_part3
+E03,series whose binding side (demand vs supply) at 2055 changed from B9 to B10-5 OFF,INFO,,12 of 36,Checks_part3
+E04,years in which crisis real GDP exceeds the same policy's peacetime (OFF),INFO,,"{'F': 37, 'N3': 166, 'SQ': 75}",Checks_part3
+E05,"of those, years that are also demand-bound (no unmet demand) - supports the 'reconstruction demand lifts a demand-bound economy' reading",INFO,,"{'F': 33, 'N3': 151, 'SQ': 73}",Checks_part3
+E06,peacetime realized inflation (CAGR 2026-2055) vs the external reference 2% / base deflator,INFO,,A_NEGA/F: realized 1.33% base 2.03%; A_NEGA/N3: realized 1.15% base 2.03%; A_NEGA/SQ: realized 1.31% base 2.03%; C_NEGA/F: realized 1.68% base 2.00%; C_NEGA/N3: realized 1.28% base 2.00%; C_NEGA/SQ: realized 1.63% base 2.00%; C_BASE/F: realized 1.07% base 2.00%; C_BASE/N3: realized 0.91% base 2.00%; C_BASE/SQ: realized 1.05% base 2.00%,Checks_part3
+I01-SQ,"C/-0.5% OFF: compound vs peacetime - cumulative realized formation, 2055 capital, mean utilization 2030-2055",INFO,,formation cum 1842.6 vs 1956.3; K2055 1368 vs 1396; utilization 1.000 vs 0.999,Checks_part4
+I01-F,"C/-0.5% OFF: compound vs peacetime - cumulative realized formation, 2055 capital, mean utilization 2030-2055",INFO,,formation cum 1898.4 vs 2032.0; K2055 1379 vs 1438; utilization 1.000 vs 1.000,Checks_part4
+I01-N3,"C/-0.5% OFF: compound vs peacetime - cumulative realized formation, 2055 capital, mean utilization 2030-2055",INFO,,formation cum 1895.6 vs 1908.2; K2055 1406 vs 1377; utilization 0.997 vs 0.970,Checks_part4
+I02,"peacetime 2055: A vs C legacy demand core, desired, supply, binding side",INFO,,A/SQ: core 371 desired 384 supply 398 demand; C/SQ: core 436 desired 456 supply 402 supply; A/F: core 372 desired 392 supply 405 demand; C/F: core 438 desired 464 supply 408 supply; A/N3: core 371 desired 341 supply 392 demand; C/N3: core 436 desired 409 supply 403 supply,Checks_part4
+I03-A_NEGATIVE_M05,"SQ peacetime: realized formation / depreciation, 2027-2035 mean (a value below 1 means net capital decline from the start)",INFO,,0.858; K2055/K2026 = 0.764; ordinary cap/GDP 2027 = 0.150,Checks_part4
+I03-C_NEGATIVE_M05,"SQ peacetime: realized formation / depreciation, 2027-2035 mean (a value below 1 means net capital decline from the start)",INFO,,0.875; K2055/K2026 = 0.803; ordinary cap/GDP 2027 = 0.150,Checks_part4
+I03-C_BASE_1PCT,"SQ peacetime: realized formation / depreciation, 2027-2035 mean (a value below 1 means net capital decline from the start)",INFO,,0.924; K2055/K2026 = 0.958; ordinary cap/GDP 2027 = 0.150,Checks_part4
+I04,"2055 realized price level / old 2% base price level (peacetime, OFF); values below 1 mean fixed old-basis nominal items outgrow the realized price",INFO,,A_NEGA/F: 0.820; A_NEGA/N3: 0.778; A_NEGA/SQ: 0.815; C_NEGA/F: 0.912; C_NEGA/N3: 0.815; C_NEGA/SQ: 0.900; C_BASE/F: 0.768; C_BASE/N3: 0.733; C_BASE/SQ: 0.763,Checks_part4
+I05,"2055 contract price / realized deflator (peacetime, OFF)",INFO,,A_NEGA/F: 1.007; A_NEGA/N3: 1.011; A_NEGA/SQ: 1.007; C_NEGA/F: 0.999; C_NEGA/N3: 1.006; C_NEGA/SQ: 0.999; C_BASE/F: 1.011; C_BASE/N3: 1.014; C_BASE/SQ: 1.011,Checks_part4
+U-A_NEGATIVE_M05-OFF,embedded page data = source CSV (19 metrics; 360 rows),PASS,4.547473508864641e-13,rows=360 merged=360 cells=6828 bad=0,Checks_part5
+U-A_NEGATIVE_M05-ON,embedded page data = source CSV (19 metrics; 360 rows),PASS,4.547473508864641e-13,rows=360 merged=360 cells=6828 bad=0,Checks_part5
+U-A_NEGATIVE_M05-B9,embedded page data = source CSV (19 metrics; 360 rows),PASS,4.547473508864641e-13,rows=360 merged=360 cells=5748 bad=0,Checks_part5
+U-C_NEGATIVE_M05-OFF,embedded page data = source CSV (19 metrics; 360 rows),PASS,4.547473508864641e-13,rows=360 merged=360 cells=6828 bad=0,Checks_part5
+U-C_NEGATIVE_M05-ON,embedded page data = source CSV (19 metrics; 360 rows),PASS,4.547473508864641e-13,rows=360 merged=360 cells=6828 bad=0,Checks_part5
+U-C_NEGATIVE_M05-B9,embedded page data = source CSV (19 metrics; 360 rows),PASS,4.547473508864641e-13,rows=360 merged=360 cells=5748 bad=0,Checks_part5
+U-C_NEGATIVE_M05-B104ON,older-version page data = fixed source annual CSV (180 rows; columns present in source only),PASS,4.547473508864641e-13,rows=180 merged=180 cells=1440 badcols=0,Checks_part5
+U-C_NEGATIVE_M05-B104OFF,older-version page data = fixed source annual CSV (180 rows; columns present in source only),PASS,4.547473508864641e-13,rows=180 merged=180 cells=1440 badcols=0,Checks_part5
+U-C_NEGATIVE_M05-B101,older-version page data = fixed source annual CSV (180 rows; columns present in source only),PASS,4.547473508864641e-13,rows=180 merged=180 cells=1440 badcols=0,Checks_part5
+U-C_NEGATIVE_M05-B102,older-version page data = fixed source annual CSV (180 rows; columns present in source only),PASS,4.547473508864641e-13,rows=180 merged=180 cells=1440 badcols=0,Checks_part5
+U-C_NEGATIVE_M05-B103,older-version page data = fixed source annual CSV (180 rows; columns present in source only),PASS,4.547473508864641e-13,rows=180 merged=180 cells=1440 badcols=0,Checks_part5
+U-C_BASE_1PCT-OFF,embedded page data = source CSV (19 metrics; 360 rows),PASS,4.547473508864641e-13,rows=360 merged=360 cells=6828 bad=0,Checks_part5
+U-C_BASE_1PCT-ON,embedded page data = source CSV (19 metrics; 360 rows),PASS,4.547473508864641e-13,rows=360 merged=360 cells=6828 bad=0,Checks_part5
+U-C_BASE_1PCT-B9,embedded page data = source CSV (19 metrics; 360 rows),PASS,4.547473508864641e-13,rows=360 merged=360 cells=5748 bad=0,Checks_part5
+U-C_BASE_1PCT-B104ON,older-version page data = fixed source annual CSV (90 rows; columns present in source only),PASS,4.547473508864641e-13,rows=90 merged=90 cells=720 badcols=0,Checks_part5
+U-C_BASE_1PCT-B104OFF,older-version page data = fixed source annual CSV (90 rows; columns present in source only),PASS,4.547473508864641e-13,rows=90 merged=90 cells=720 badcols=0,Checks_part5
+U-C_BASE_1PCT-B101,older-version page data = fixed source annual CSV (90 rows; columns present in source only),PASS,4.547473508864641e-13,rows=90 merged=90 cells=720 badcols=0,Checks_part5
+U-C_BASE_1PCT-B102,older-version page data = fixed source annual CSV (90 rows; columns present in source only),PASS,4.547473508864641e-13,rows=90 merged=90 cells=720 badcols=0,Checks_part5
+U-C_BASE_1PCT-B103,older-version page data = fixed source annual CSV (90 rows; columns present in source only),PASS,4.547473508864641e-13,rows=90 merged=90 cells=720 badcols=0,Checks_part5
+U-total,cells compared between embedded data and source CSV (native versions),INFO,,58212,Checks_part5
+G01,scope: only conditions A and C appear; no N / C3 series,PASS,,,Checks_part6
+G03,F VAT standard rate: first/last year values,INFO,,nan -> nan; N3: 0.100 -> 0.200,Checks_part6
+G04,B2-3 (FACILITY) / B2-4 (FEEDBACK) are not among the native dependencies,PASS,,matching paths: [],Checks_part6
+G05-A_NEGATIVE_M05,ledger damage = Taiwan damage + Nankai damage,PASS,0.0,n=360,Checks_part6
+G06-A_NEGATIVE_M05,Nankai damage rate (damage / opening capital) at the shock year: B10-5 vs B9,INFO,0.0276569911754495,"rows=6; B10 rate mean 0.0589, B9 0.0864",Checks_part6
+G06b-A_NEGATIVE_M05,"Nankai damage amount (real trn): B10-5 vs B9 ledger - absolute input unchanged (the B9 amount is tied to the old capital proxy 1,160 = 2/3 x 1,740, not to the B10 productive capital K)",PASS,0.0051635194727452,"{'COMPOUND': 0.005163519472745293, 'NANKAI': 0.0}",Checks_part6
+G07-A_NEGATIVE_M05-workforce_limit_b8,workforce_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),PASS,0.0,n=270,Checks_part6
+G07-A_NEGATIVE_M05-materials_limit_b8,materials_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,1.2733209547551765,n=270,Checks_part6
+G07-A_NEGATIVE_M05-physical_limit,physical_limit: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,1.2733209547551765,n=270,Checks_part6
+G05-C_NEGATIVE_M05,ledger damage = Taiwan damage + Nankai damage,PASS,0.0,n=360,Checks_part6
+G06-C_NEGATIVE_M05,Nankai damage rate (damage / opening capital) at the shock year: B10-5 vs B9,INFO,0.0276301890622657,"rows=6; B10 rate mean 0.0589, B9 0.0864",Checks_part6
+G06b-C_NEGATIVE_M05,"Nankai damage amount (real trn): B10-5 vs B9 ledger - absolute input unchanged (the B9 amount is tied to the old capital proxy 1,160 = 2/3 x 1,740, not to the B10 productive capital K)",PASS,0.0028803939476773,"{'COMPOUND': 0.002880393947677362, 'NANKAI': 0.0}",Checks_part6
+G07-C_NEGATIVE_M05-workforce_limit_b8,workforce_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),PASS,0.0,n=270,Checks_part6
+G07-C_NEGATIVE_M05-materials_limit_b8,materials_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,1.3999999999999997,n=270,Checks_part6
+G07-C_NEGATIVE_M05-physical_limit,physical_limit: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,1.3999999999999997,n=270,Checks_part6
+G05-C_BASE_1PCT,ledger damage = Taiwan damage + Nankai damage,PASS,0.0,n=360,Checks_part6
+G06-C_BASE_1PCT,Nankai damage rate (damage / opening capital) at the shock year: B10-5 vs B9,INFO,0.0279209045567486,"rows=6; B10 rate mean 0.0586, B9 0.0864",Checks_part6
+G06b-C_BASE_1PCT,"Nankai damage amount (real trn): B10-5 vs B9 ledger - absolute input unchanged (the B9 amount is tied to the old capital proxy 1,160 = 2/3 x 1,740, not to the B10 productive capital K)",PASS,0.0035072317926818,"{'COMPOUND': 0.003507231792681864, 'NANKAI': 0.0}",Checks_part6
+G07-C_BASE_1PCT-workforce_limit_b8,workforce_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),PASS,0.0,n=270,Checks_part6
+G07-C_BASE_1PCT-materials_limit_b8,materials_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,0.8160692029727796,n=270,Checks_part6
+G07-C_BASE_1PCT-physical_limit,physical_limit: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,0.8160692029727796,n=270,Checks_part6
+G08,B9 F VAT trace columns available for rate comparison,INFO,,"['scenario', 'condition', 'path', 'risk_case', 'policy', 'year', 'A_relief_trn', 'B_used_trn', 'C_cash_trn', 'F_remaining_unrecoverable_trn', 'business_total_fixed_volume_benefit_trn', 'education_coverage']",Checks_part6
+G09-A_NEGATIVE_M05,"F standard rate trajectory (policy scenario), first/last year",INFO,,scenario=BASE; 0.1000 -> 0.0500; food 0.0500,Checks_part6
+G09-C_NEGATIVE_M05,"F standard rate trajectory (policy scenario), first/last year",INFO,,scenario=BASE; 0.1000 -> 0.0500; food 0.0500,Checks_part6
+G09-C_BASE_1PCT,"F standard rate trajectory (policy scenario), first/last year",INFO,,scenario=BASE; 0.1000 -> 0.0500; food 0.0500,Checks_part6
+G10-VAT_OFF,"F revised VAT trace (rates, fixed-quantity basket, coverage) in B10-5 policy trace = B9 trace (VAT_OFF); rows=180",PASS,0.0,revised VAT inherited unchanged,Checks_part6
+G10-BASE,"F revised VAT trace (rates, fixed-quantity basket, coverage) in B10-5 policy trace = B9 trace (BASE); rows=810",PASS,0.0,revised VAT inherited unchanged,Checks_part6
+N1-rep-OFF,prevailing weakness / expansion = minimum of the two previous annual observations,PASS,0.0,n=540,Checks_part7
+N2-rep-OFF,ordinary demand shift = authorized - cap (the realized deviation from the old 15% envelope),PASS,1.5987211554602254e-14,n=270,Checks_part7
+N2a-rep-OFF,"ordinary wanted = cap x (1 - 10% neutral - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))",PASS,1.4210854715202004e-14,n=261,Checks_part7
+N2b-rep-OFF,years in which the funding cap (prior profit proxy / price term) binds below the wanted investment,INFO,,19 of 270 rows; max unfunded 0.057,Checks_part7
+N3-rep-OFF,"skill/labor maintenance factor = 1 - min(0.10 x prevailing weakness, 0.5%)",PASS,1.1102230246251563e-16,n=261,Checks_part7
+N4-rep-OFF,"ordinary wanted = cap + shift ; authorized = min(wanted, funding cap)",PASS,1.4210854715202004e-14,n=504,Checks_part7
+N5-rep-OFF,"weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)",PASS,2.1093153265705486e-16,n=261,Checks_part7
+N6-rep-OFF,ordinary funding cap before price = 15% of previous-year real GDP,PASS,1.4210854715202004e-14,n=252,Checks_part7
+N7-rep-OFF,"replacement shortfall = max(depreciation - realized formation, 0) (not deducted again)",PASS,7.105427357601002e-15,n=261,Checks_part7
+N8-rep-OFF,no-extra-disposal: weak years do not remove capital beyond depreciation/damage (extra disposal = 0),PASS,0.0,n=270,Checks_part7
+N9-rep-OFF,ledger depreciation is 5% of opening capital,PASS,1.4210854715202004e-14,n=261,Checks_part7
+N10-rep-OFF,native supply capacity = 580 x tech x shock x ((K-damage)/1740)^0.35 x (L/L0)^0.65,PASS,3.410605131648481e-13,n=261,Checks_part7
+N11-rep-OFF,ordinary investment authorized cannot exceed the funding cap; unfunded >= 0,PASS,7.032352131175479e-15,n=270,Checks_part7
+N1-rep-ON,prevailing weakness / expansion = minimum of the two previous annual observations,PASS,0.0,n=540,Checks_part7
+N2-rep-ON,ordinary demand shift = authorized - cap (the realized deviation from the old 15% envelope),PASS,1.5987211554602254e-14,n=270,Checks_part7
+N2a-rep-ON,"ordinary wanted = cap x (1 - 10% neutral - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))",PASS,1.4210854715202004e-14,n=261,Checks_part7
+N2b-rep-ON,years in which the funding cap (prior profit proxy / price term) binds below the wanted investment,INFO,,19 of 270 rows; max unfunded 0.060,Checks_part7
+N3-rep-ON,"skill/labor maintenance factor = 1 - min(0.10 x prevailing weakness, 0.5%)",PASS,1.1102230246251563e-16,n=261,Checks_part7
+N4-rep-ON,"ordinary wanted = cap + shift ; authorized = min(wanted, funding cap)",PASS,1.4210854715202004e-14,n=504,Checks_part7
+N5-rep-ON,"weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)",PASS,2.1093153265705486e-16,n=261,Checks_part7
+N6-rep-ON,ordinary funding cap before price = 15% of previous-year real GDP,PASS,1.4210854715202004e-14,n=252,Checks_part7
+N7-rep-ON,"replacement shortfall = max(depreciation - realized formation, 0) (not deducted again)",PASS,8.881784197001252e-15,n=261,Checks_part7
+N8-rep-ON,no-extra-disposal: weak years do not remove capital beyond depreciation/damage (extra disposal = 0),PASS,0.0,n=270,Checks_part7
+N9-rep-ON,ledger depreciation is 5% of opening capital,PASS,1.4210854715202004e-14,n=261,Checks_part7
+N10-rep-ON,native supply capacity = 580 x tech x shock x ((K-damage)/1740)^0.35 x (L/L0)^0.65,PASS,3.410605131648481e-13,n=261,Checks_part7
+N11-rep-ON,ordinary investment authorized cannot exceed the funding cap; unfunded >= 0,PASS,7.032352131175479e-15,n=270,Checks_part7
+N1-A_NEGATIVE_M05-OFF,prevailing weakness / expansion = minimum of the two previous annual observations,PASS,0.0,n=720,Checks_part7
+N2-A_NEGATIVE_M05-OFF,ordinary demand shift = authorized - cap (the realized deviation from the old 15% envelope),PASS,1.4210854715202004e-14,n=360,Checks_part7
+N2a-A_NEGATIVE_M05-OFF,"ordinary wanted = cap x (1 - 10% neutral - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))",PASS,2.8421709430404014e-14,n=348,Checks_part7
+N2b-A_NEGATIVE_M05-OFF,years in which the funding cap (prior profit proxy / price term) binds below the wanted investment,INFO,,0 of 360 rows; max unfunded 0.000,Checks_part7
+N3-A_NEGATIVE_M05-OFF,"skill/labor maintenance factor = 1 - min(0.10 x prevailing weakness, 0.5%)",PASS,2.220446049250313e-16,n=348,Checks_part7
+N4-A_NEGATIVE_M05-OFF,"ordinary wanted = cap + shift ; authorized = min(wanted, funding cap)",PASS,2.8421709430404014e-14,n=672,Checks_part7
+N5-A_NEGATIVE_M05-OFF,"weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)",PASS,1.876753960572408e-16,n=348,Checks_part7
+N6-A_NEGATIVE_M05-OFF,ordinary funding cap before price = 15% of previous-year real GDP,PASS,1.4210854715202004e-14,n=336,Checks_part7
+N7-A_NEGATIVE_M05-OFF,"replacement shortfall = max(depreciation - realized formation, 0) (not deducted again)",PASS,8.881784197001252e-15,n=348,Checks_part7
+N8-A_NEGATIVE_M05-OFF,no-extra-disposal: weak years do not remove capital beyond depreciation/damage (extra disposal = 0),PASS,0.0,n=360,Checks_part7
+N9-A_NEGATIVE_M05-OFF,ledger depreciation is 5% of opening capital,PASS,1.4210854715202004e-14,n=348,Checks_part7
+N10-A_NEGATIVE_M05-OFF,native supply capacity = 580 x tech x shock x ((K-damage)/1740)^0.35 x (L/L0)^0.65,PASS,2.842170943040401e-13,n=348,Checks_part7
+N11-A_NEGATIVE_M05-OFF,ordinary investment authorized cannot exceed the funding cap; unfunded >= 0,PASS,0.0,n=360,Checks_part7
+N1-A_NEGATIVE_M05-ON,prevailing weakness / expansion = minimum of the two previous annual observations,PASS,0.0,n=540,Checks_part7
+N2-A_NEGATIVE_M05-ON,ordinary demand shift = authorized - cap (the realized deviation from the old 15% envelope),PASS,1.4210854715202004e-14,n=270,Checks_part7
+N2a-A_NEGATIVE_M05-ON,"ordinary wanted = cap x (1 - 10% neutral - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))",PASS,2.8421709430404014e-14,n=261,Checks_part7
+N2b-A_NEGATIVE_M05-ON,years in which the funding cap (prior profit proxy / price term) binds below the wanted investment,INFO,,0 of 270 rows; max unfunded 0.000,Checks_part7
+N3-A_NEGATIVE_M05-ON,"skill/labor maintenance factor = 1 - min(0.10 x prevailing weakness, 0.5%)",PASS,2.220446049250313e-16,n=261,Checks_part7
+N4-A_NEGATIVE_M05-ON,"ordinary wanted = cap + shift ; authorized = min(wanted, funding cap)",PASS,2.8421709430404014e-14,n=504,Checks_part7
+N5-A_NEGATIVE_M05-ON,"weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)",PASS,1.876753960572408e-16,n=261,Checks_part7
+N6-A_NEGATIVE_M05-ON,ordinary funding cap before price = 15% of previous-year real GDP,PASS,1.4210854715202004e-14,n=252,Checks_part7
+N7-A_NEGATIVE_M05-ON,"replacement shortfall = max(depreciation - realized formation, 0) (not deducted again)",PASS,8.881784197001252e-15,n=261,Checks_part7
+N8-A_NEGATIVE_M05-ON,no-extra-disposal: weak years do not remove capital beyond depreciation/damage (extra disposal = 0),PASS,0.0,n=270,Checks_part7
+N9-A_NEGATIVE_M05-ON,ledger depreciation is 5% of opening capital,PASS,1.4210854715202004e-14,n=261,Checks_part7
+N10-A_NEGATIVE_M05-ON,native supply capacity = 580 x tech x shock x ((K-damage)/1740)^0.35 x (L/L0)^0.65,PASS,2.842170943040401e-13,n=261,Checks_part7
+N11-A_NEGATIVE_M05-ON,ordinary investment authorized cannot exceed the funding cap; unfunded >= 0,PASS,0.0,n=270,Checks_part7
+N1-C_NEGATIVE_M05-OFF,prevailing weakness / expansion = minimum of the two previous annual observations,PASS,0.0,n=360,Checks_part7
+N2-C_NEGATIVE_M05-OFF,ordinary demand shift = authorized - cap (the realized deviation from the old 15% envelope),PASS,7.202571872255703e-15,n=180,Checks_part7
+N2a-C_NEGATIVE_M05-OFF,"ordinary wanted = cap x (1 - 10% neutral - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))",PASS,2.8421709430404014e-14,n=174,Checks_part7
+N2b-C_NEGATIVE_M05-OFF,years in which the funding cap (prior profit proxy / price term) binds below the wanted investment,INFO,,19 of 180 rows; max unfunded 0.052,Checks_part7
+N3-C_NEGATIVE_M05-OFF,"skill/labor maintenance factor = 1 - min(0.10 x prevailing weakness, 0.5%)",PASS,1.1102230246251563e-16,n=174,Checks_part7
+N4-C_NEGATIVE_M05-OFF,"ordinary wanted = cap + shift ; authorized = min(wanted, funding cap)",PASS,2.8421709430404014e-14,n=336,Checks_part7
+N5-C_NEGATIVE_M05-OFF,"weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)",PASS,2.1093153265705486e-16,n=174,Checks_part7
+N6-C_NEGATIVE_M05-OFF,ordinary funding cap before price = 15% of previous-year real GDP,PASS,1.4210854715202004e-14,n=168,Checks_part7
+N7-C_NEGATIVE_M05-OFF,"replacement shortfall = max(depreciation - realized formation, 0) (not deducted again)",PASS,7.105427357601002e-15,n=174,Checks_part7
+N8-C_NEGATIVE_M05-OFF,no-extra-disposal: weak years do not remove capital beyond depreciation/damage (extra disposal = 0),PASS,0.0,n=180,Checks_part7
+N9-C_NEGATIVE_M05-OFF,ledger depreciation is 5% of opening capital,PASS,1.4210854715202004e-14,n=174,Checks_part7
+N10-C_NEGATIVE_M05-OFF,native supply capacity = 580 x tech x shock x ((K-damage)/1740)^0.35 x (L/L0)^0.65,PASS,2.273736754432321e-13,n=174,Checks_part7
+N11-C_NEGATIVE_M05-OFF,ordinary investment authorized cannot exceed the funding cap; unfunded >= 0,PASS,7.202571872255703e-15,n=180,Checks_part7
+N1-C_NEGATIVE_M05-ON,prevailing weakness / expansion = minimum of the two previous annual observations,PASS,0.0,n=360,Checks_part7
+N2-C_NEGATIVE_M05-ON,ordinary demand shift = authorized - cap (the realized deviation from the old 15% envelope),PASS,7.202571872255703e-15,n=180,Checks_part7
+N2a-C_NEGATIVE_M05-ON,"ordinary wanted = cap x (1 - 10% neutral - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))",PASS,2.8421709430404014e-14,n=174,Checks_part7
+N2b-C_NEGATIVE_M05-ON,years in which the funding cap (prior profit proxy / price term) binds below the wanted investment,INFO,,19 of 180 rows; max unfunded 0.049,Checks_part7
+N3-C_NEGATIVE_M05-ON,"skill/labor maintenance factor = 1 - min(0.10 x prevailing weakness, 0.5%)",PASS,1.1102230246251563e-16,n=174,Checks_part7
+N4-C_NEGATIVE_M05-ON,"ordinary wanted = cap + shift ; authorized = min(wanted, funding cap)",PASS,2.8421709430404014e-14,n=336,Checks_part7
+N5-C_NEGATIVE_M05-ON,"weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)",PASS,2.1093153265705486e-16,n=174,Checks_part7
+N6-C_NEGATIVE_M05-ON,ordinary funding cap before price = 15% of previous-year real GDP,PASS,1.4210854715202004e-14,n=168,Checks_part7
+N7-C_NEGATIVE_M05-ON,"replacement shortfall = max(depreciation - realized formation, 0) (not deducted again)",PASS,7.105427357601002e-15,n=174,Checks_part7
+N8-C_NEGATIVE_M05-ON,no-extra-disposal: weak years do not remove capital beyond depreciation/damage (extra disposal = 0),PASS,0.0,n=180,Checks_part7
+N9-C_NEGATIVE_M05-ON,ledger depreciation is 5% of opening capital,PASS,1.4210854715202004e-14,n=174,Checks_part7
+N10-C_NEGATIVE_M05-ON,native supply capacity = 580 x tech x shock x ((K-damage)/1740)^0.35 x (L/L0)^0.65,PASS,2.273736754432321e-13,n=174,Checks_part7
+N11-C_NEGATIVE_M05-ON,ordinary investment authorized cannot exceed the funding cap; unfunded >= 0,PASS,7.202571872255703e-15,n=180,Checks_part7
+N1-C_BASE_1PCT-OFF,prevailing weakness / expansion = minimum of the two previous annual observations,PASS,0.0,n=540,Checks_part7
+N2-C_BASE_1PCT-OFF,ordinary demand shift = authorized - cap (the realized deviation from the old 15% envelope),PASS,1.5987211554602254e-14,n=270,Checks_part7
+N2a-C_BASE_1PCT-OFF,"ordinary wanted = cap x (1 - 10% neutral - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))",PASS,4.263256414560601e-14,n=261,Checks_part7
+N2b-C_BASE_1PCT-OFF,years in which the funding cap (prior profit proxy / price term) binds below the wanted investment,INFO,,0 of 270 rows; max unfunded 0.000,Checks_part7
+N3-C_BASE_1PCT-OFF,"skill/labor maintenance factor = 1 - min(0.10 x prevailing weakness, 0.5%)",PASS,1.1102230246251563e-16,n=261,Checks_part7
+N4-C_BASE_1PCT-OFF,"ordinary wanted = cap + shift ; authorized = min(wanted, funding cap)",PASS,4.263256414560601e-14,n=504,Checks_part7
+N5-C_BASE_1PCT-OFF,"weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)",PASS,1.491862189340054e-16,n=261,Checks_part7
+N6-C_BASE_1PCT-OFF,ordinary funding cap before price = 15% of previous-year real GDP,PASS,1.4210854715202004e-14,n=252,Checks_part7
+N7-C_BASE_1PCT-OFF,"replacement shortfall = max(depreciation - realized formation, 0) (not deducted again)",PASS,1.7763568394002505e-15,n=261,Checks_part7
+N8-C_BASE_1PCT-OFF,no-extra-disposal: weak years do not remove capital beyond depreciation/damage (extra disposal = 0),PASS,0.0,n=270,Checks_part7
+N9-C_BASE_1PCT-OFF,ledger depreciation is 5% of opening capital,PASS,1.4210854715202004e-14,n=261,Checks_part7
+N10-C_BASE_1PCT-OFF,native supply capacity = 580 x tech x shock x ((K-damage)/1740)^0.35 x (L/L0)^0.65,PASS,3.410605131648481e-13,n=261,Checks_part7
+N11-C_BASE_1PCT-OFF,ordinary investment authorized cannot exceed the funding cap; unfunded >= 0,PASS,0.0,n=270,Checks_part7
+N1-C_BASE_1PCT-ON,prevailing weakness / expansion = minimum of the two previous annual observations,PASS,0.0,n=540,Checks_part7
+N2-C_BASE_1PCT-ON,ordinary demand shift = authorized - cap (the realized deviation from the old 15% envelope),PASS,1.5987211554602254e-14,n=270,Checks_part7
+N2a-C_BASE_1PCT-ON,"ordinary wanted = cap x (1 - 10% neutral - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))",PASS,4.263256414560601e-14,n=261,Checks_part7
+N2b-C_BASE_1PCT-ON,years in which the funding cap (prior profit proxy / price term) binds below the wanted investment,INFO,,0 of 270 rows; max unfunded 0.000,Checks_part7
+N3-C_BASE_1PCT-ON,"skill/labor maintenance factor = 1 - min(0.10 x prevailing weakness, 0.5%)",PASS,1.1102230246251563e-16,n=261,Checks_part7
+N4-C_BASE_1PCT-ON,"ordinary wanted = cap + shift ; authorized = min(wanted, funding cap)",PASS,4.263256414560601e-14,n=504,Checks_part7
+N5-C_BASE_1PCT-ON,"weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)",PASS,1.491862189340054e-16,n=261,Checks_part7
+N6-C_BASE_1PCT-ON,ordinary funding cap before price = 15% of previous-year real GDP,PASS,1.4210854715202004e-14,n=252,Checks_part7
+N7-C_BASE_1PCT-ON,"replacement shortfall = max(depreciation - realized formation, 0) (not deducted again)",PASS,1.7763568394002505e-15,n=261,Checks_part7
+N8-C_BASE_1PCT-ON,no-extra-disposal: weak years do not remove capital beyond depreciation/damage (extra disposal = 0),PASS,0.0,n=270,Checks_part7
+N9-C_BASE_1PCT-ON,ledger depreciation is 5% of opening capital,PASS,1.4210854715202004e-14,n=261,Checks_part7
+N10-C_BASE_1PCT-ON,native supply capacity = 580 x tech x shock x ((K-damage)/1740)^0.35 x (L/L0)^0.65,PASS,2.273736754432321e-13,n=261,Checks_part7
+N11-C_BASE_1PCT-ON,ordinary investment authorized cannot exceed the funding cap; unfunded >= 0,PASS,0.0,n=270,Checks_part7
+RR-rep-OFF,B10-4 representative native OFF (9 series): rerun vs delivered,PASS,0.0,rows=270/270 numeric cells=4860 bad=[],Checks_rerun
+RR-rep-ON,B10-4 representative native ON (9 series): rerun vs delivered,PASS,0.0,rows=270/270 numeric cells=4950 bad=[],Checks_rerun
+RR-A_NEGATIVE_M05-OFF,B10-5 native A_NEGATIVE_M05 OFF (360 rows): rerun vs delivered,PASS,0.0,rows=360/360 numeric cells=6480 bad=[],Checks_rerun
+RR-A_NEGATIVE_M05-ON,B10-5 native A_NEGATIVE_M05 ON (270 rows): rerun vs delivered,PASS,0.0,rows=270/270 numeric cells=5130 bad=[],Checks_rerun
+RR-A_NEGATIVE_M05-VAT,F VAT_OFF native A_NEGATIVE_M05: rerun vs delivered,PASS,0.0,rows=30/30 numeric cells=540 bad=[],Checks_rerun
+RR-C_NEGATIVE_M05-OFF,B10-5 native C_NEGATIVE_M05 OFF (180 rows): rerun vs delivered,PASS,0.0,rows=180/180 numeric cells=3240 bad=[],Checks_rerun
+RR-C_NEGATIVE_M05-ON,B10-5 native C_NEGATIVE_M05 ON (180 rows): rerun vs delivered,PASS,0.0,rows=180/180 numeric cells=3420 bad=[],Checks_rerun
+RR-C_NEGATIVE_M05-VAT,F VAT_OFF native C_NEGATIVE_M05: rerun vs delivered,PASS,0.0,rows=30/30 numeric cells=540 bad=[],Checks_rerun
+RR-C_BASE_1PCT-OFF,B10-5 native C_BASE_1PCT OFF (270 rows): rerun vs delivered,PASS,0.0,rows=270/270 numeric cells=4860 bad=[],Checks_rerun
+RR-C_BASE_1PCT-ON,B10-5 native C_BASE_1PCT ON (270 rows): rerun vs delivered,PASS,0.0,rows=270/270 numeric cells=5130 bad=[],Checks_rerun
+RR-C_BASE_1PCT-VAT,F VAT_OFF native C_BASE_1PCT: rerun vs delivered,PASS,0.0,rows=30/30 numeric cells=540 bad=[],Checks_rerun
+RR-total,numeric cells compared between my re-execution and delivered CSV,INFO,,39690,Checks_rerun

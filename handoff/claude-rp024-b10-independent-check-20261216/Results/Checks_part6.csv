@@ -1,0 +1,28 @@
+id,name,status,max_abs_diff,detail
+G01,scope: only conditions A and C appear; no N / C3 series,PASS,,
+G03,F VAT standard rate: first/last year values,INFO,,nan -> nan; N3: 0.100 -> 0.200
+G04,B2-3 (FACILITY) / B2-4 (FEEDBACK) are not among the native dependencies,PASS,,matching paths: []
+G05-A_NEGATIVE_M05,ledger damage = Taiwan damage + Nankai damage,PASS,0.0,n=360
+G06-A_NEGATIVE_M05,Nankai damage rate (damage / opening capital) at the shock year: B10-5 vs B9,INFO,0.027656991175449584,"rows=6; B10 rate mean 0.0589, B9 0.0864"
+G06b-A_NEGATIVE_M05,"Nankai damage amount (real trn): B10-5 vs B9 ledger - absolute input unchanged (the B9 amount is tied to the old capital proxy 1,160 = 2/3 x 1,740, not to the B10 productive capital K)",PASS,0.005163519472745293,"{'COMPOUND': 0.005163519472745293, 'NANKAI': 0.0}"
+G07-A_NEGATIVE_M05-workforce_limit_b8,workforce_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),PASS,0.0,n=270
+G07-A_NEGATIVE_M05-materials_limit_b8,materials_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,1.2733209547551763,n=270
+G07-A_NEGATIVE_M05-physical_limit,physical_limit: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,1.2733209547551763,n=270
+G05-C_NEGATIVE_M05,ledger damage = Taiwan damage + Nankai damage,PASS,0.0,n=360
+G06-C_NEGATIVE_M05,Nankai damage rate (damage / opening capital) at the shock year: B10-5 vs B9,INFO,0.02763018906226579,"rows=6; B10 rate mean 0.0589, B9 0.0864"
+G06b-C_NEGATIVE_M05,"Nankai damage amount (real trn): B10-5 vs B9 ledger - absolute input unchanged (the B9 amount is tied to the old capital proxy 1,160 = 2/3 x 1,740, not to the B10 productive capital K)",PASS,0.002880393947677362,"{'COMPOUND': 0.002880393947677362, 'NANKAI': 0.0}"
+G07-C_NEGATIVE_M05-workforce_limit_b8,workforce_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),PASS,0.0,n=270
+G07-C_NEGATIVE_M05-materials_limit_b8,materials_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,1.3999999999999995,n=270
+G07-C_NEGATIVE_M05-physical_limit,physical_limit: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,1.3999999999999995,n=270
+G05-C_BASE_1PCT,ledger damage = Taiwan damage + Nankai damage,PASS,0.0,n=360
+G06-C_BASE_1PCT,Nankai damage rate (damage / opening capital) at the shock year: B10-5 vs B9,INFO,0.027920904556748657,"rows=6; B10 rate mean 0.0586, B9 0.0864"
+G06b-C_BASE_1PCT,"Nankai damage amount (real trn): B10-5 vs B9 ledger - absolute input unchanged (the B9 amount is tied to the old capital proxy 1,160 = 2/3 x 1,740, not to the B10 productive capital K)",PASS,0.003507231792681864,"{'COMPOUND': 0.003507231792681864, 'NANKAI': 0.0}"
+G07-C_BASE_1PCT-workforce_limit_b8,workforce_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),PASS,0.0,n=270
+G07-C_BASE_1PCT-materials_limit_b8,materials_limit_b8: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,0.8160692029727796,n=270
+G07-C_BASE_1PCT-physical_limit,physical_limit: B10-5 equals B9 ledger (physical coefficients unchanged),INFO,0.8160692029727796,n=270
+G08,B9 F VAT trace columns available for rate comparison,INFO,,"['scenario', 'condition', 'path', 'risk_case', 'policy', 'year', 'A_relief_trn', 'B_used_trn', 'C_cash_trn', 'F_remaining_unrecoverable_trn', 'business_total_fixed_volume_benefit_trn', 'education_coverage']"
+G09-A_NEGATIVE_M05,"F standard rate trajectory (policy scenario), first/last year",INFO,,scenario=BASE; 0.1000 -> 0.0500; food 0.0500
+G09-C_NEGATIVE_M05,"F standard rate trajectory (policy scenario), first/last year",INFO,,scenario=BASE; 0.1000 -> 0.0500; food 0.0500
+G09-C_BASE_1PCT,"F standard rate trajectory (policy scenario), first/last year",INFO,,scenario=BASE; 0.1000 -> 0.0500; food 0.0500
+G10-VAT_OFF,"F revised VAT trace (rates, fixed-quantity basket, coverage) in B10-5 policy trace = B9 trace (VAT_OFF); rows=180",PASS,0.0,revised VAT inherited unchanged
+G10-BASE,"F revised VAT trace (rates, fixed-quantity basket, coverage) in B10-5 policy trace = B9 trace (BASE); rows=810",PASS,0.0,revised VAT inherited unchanged

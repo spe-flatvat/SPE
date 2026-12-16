@@ -1,5 +1,7 @@
 """Extend the pinned B10-4 native runner to the missing B9 series."""
 import argparse
+import csv
+import hashlib
 from pathlib import Path
 import os
 import subprocess
@@ -14,12 +16,20 @@ PATHS = ("A_NEGATIVE_M05", "C_NEGATIVE_M05", "C_BASE_1PCT")
 def main(args):
     with TemporaryDirectory() as directory:
         stage = Path(directory)
+        manifest = {}
+        if args.b104_copy:
+            data = (args.b104_copy / "Manifest.csv").read_bytes()
+            if hashlib.sha256(data).hexdigest() != "ad136819e9f5aaaab14a60c32649cc8e62c87aaddaf830886db7653a98bc0bf9":
+                raise ValueError("B10-4 fixed manifest mismatch")
+            manifest = {r["path"]: r["sha256"] for r in csv.DictReader(data.decode().splitlines())}
         for name in ("Run.py", "Finance.py", "Settings.json"):
             if args.b104_copy:
                 data = (args.b104_copy / name).read_bytes()
             else:
                 data = subprocess.check_output(["git", "-C", str(args.repo), "cat-file", "blob",
                                                 f"{PIN}:{BASE}/{name}"])
+            if manifest and hashlib.sha256(data).hexdigest() != manifest[name]:
+                raise ValueError(f"B10-4 fixed asset mismatch: {name}")
             (stage / name).write_bytes(data)
         entry = stage / "Run.py"
         code = entry.read_text()
@@ -42,7 +52,7 @@ def main(args):
         customize = [f"        source=source.replace('if c=={{family!r}}]', {path_selector!r})"]
         if args.vat_off:
             target = "                group = model.run_group(job)"
-            addition = '                job=(*job[:4],dict(job[4],vat=0.0))\n' + target
+            addition = r'                job=(*job[:4],dict(job[4],vat=0.0))\n' + target
             code = code.replace("                + pre)", f"                + {addition!r})")
         if family == "A":
             customize.append("""        source=patch(source,'args.out.resolve(), "C")','args.out.resolve(), "A")')""")

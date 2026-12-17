@@ -1,0 +1,7 @@
+id,name,status,max_abs_diff,detail
+T01,Report peacetime table (9 rows x 6 columns) reproduced from annual CSVs,PASS,0.00429685097373067,rows=9 bad=[]
+T02,"Report crisis table (9 rows x 8 values): N3 years above peacetime, N3 loss-only, F backlog 2055, F central uncovered 2055",PASS,,cells=72 bad=[]
+T03,"frame_switch_years = years where 'backlog open > 0' flips (recovery-frame on/off), all F crisis series, both methods",PASS,,bad=[]
+T04,N3 crisis-above-own-peacetime years and share in demand-bound years (INFO; attribution not identified),INFO,,"years {'B113_reallocation': 119, 'B113_uniform': 105}; of which demand-bound {'B113_reallocation': 101, 'B113_uniform': 101}"
+T05,all-policy years above own peacetime by method,INFO,,"{'F': {'B113_reallocation': 24, 'B113_uniform': 20}, 'N3': {'B113_reallocation': 119, 'B113_uniform': 105}, 'SQ': {'B113_reallocation': 36, 'B113_uniform': 22}}"
+T06,"reallocation activity by route (INFO): total transfer, C/+1% has near-zero uniform wear shortfall",INFO,,"{'A/−0.5%': 765.625, 'C/+1%': 7.523, 'C/−0.5%': 2591.013}"

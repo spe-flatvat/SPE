@@ -1,0 +1,18 @@
+id,name,status,max_abs_diff,detail
+N1,prevailing weakness / expansion = min of the previous two annual observations,PASS,0.0,n=4320
+N2,demand shift = authorized - 0.15 x previous real GDP (B11 pre-existing envelope),PASS,4.263256414560601e-14,n=2088
+N2b,pre-existing demand envelope = 0.15 x previous-year real GDP,PASS,1.4210854715202004e-14,n=2088
+N3,"ordinary wanted = ordinary finance x (0.9 - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))",PASS,5.684341886080802e-14,n=2088
+N4,"authorized = min(wanted, funding cap) and unfunded = max(wanted - cap, 0)",PASS,2.8504976157250894e-14,n=4176
+N5,"skill factor = 1 - min(0.10 x prevailing weakness, 0.5%)",PASS,2.220446049250313e-16,n=2088
+N6,"weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)",PASS,1.9949319973733282e-16,n=2088
+N7,"replacement shortfall = max(depreciation - realized formation, 0)",PASS,4.3076653355456074e-14,n=2088
+N8,no extra disposal of capital,PASS,0.0,n=2160
+N9,ledger depreciation = 0.0779 x opening capital (B11 parameter),PASS,5.684341886080802e-14,n=2088
+N10,native supply = 580 x tech x shock x ((K-damage)/K0)^0.35 x (L/L0)^0.65 with K0 = 2.8388 x 580,PASS,4.547473508864641e-13,n=2088
+N11,ordinary finance = 0.2576 x previous real GDP,PASS,4.263256414560601e-14,n=2088
+P1,"log inflation = sum of seven components (external, inertia, demand, idle, cost, productivity, shock)",PASS,3.191891195797325e-16,n=2088
+P2,adjusted deflator(t) = adjusted deflator(t-1) x exp(log inflation),PASS,8.881784197001252e-16,n=2088
+P3,external reference enters at 0.5 x ln(1.02) per year (2% reference),PASS,6.418476861114186e-17,n=2088
+P4,GDP deflator in the ledger = adjusted deflator (one price state; no second price path multiplied),PASS,4.440892098500626e-16,n=2160
+N11x,native ordinary funding base exceptions (A/N3 demand-bound years; rows where before-price cap != 0.2576 x previous GDP) (INFO),INFO,,"[('B113_reallocation__A_NEGATIVE_M05', 24), ('B113_uniform__A_NEGATIVE_M05', 15), ('B113_uniform__A_NEGATIVE_M05', 8)]"

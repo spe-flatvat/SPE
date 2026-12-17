@@ -1,0 +1,249 @@
+id,name,status,max_abs_diff,detail,part
+UI01,real browser 390px: displayed table = annual CSV for every computed route x version x risk x metric,PASS,,views=1876 cells=168840 uncomputed(status shown)=17 mismatches=0 browser=153.0.8010.12,Checks_B11_browser
+UI02,difference / cumulative views (5 baselines x 2) = my own computation from the annual CSVs,PASS,,views=1800 cells=162000 mismatches=0,Checks_B11_browser
+UI03,no horizontal overflow in any view,PASS,,overflow views=0,Checks_B11_browser
+UI04,no console errors / page errors / external HTTP requests,PASS,,console=0 page=0 external=0,Checks_B11_browser
+UI05,in-page link targets exist in the delivered folder,PASS,,links=4 missing=[],Checks_B11_browser
+UI06,default view = uniform-delivery method (B113_uniform),PASS,,B113_uniform,Checks_B11_browser
+UI07,"page states: provisional funding cap, renewal priority is a conditional candidate, no formal calibration/adoption/policy ranking judgement; unidentified/unconnected items",PASS,,,Checks_B11_browser
+UI08,page distinguishes conditional central debt (balance) from uncovered need (annual shortfall) in a sentence,PASS,,sentence: 条件付き中央債務は残高、中央未充当は当年の未充足額です,Checks_B11_browser
+UI09,legend counts by baseline switches,INFO,,"{'own=True,common=True': 6, 'own=True,common=False': 6, 'own=False,common=True': 4, 'own=False,common=False': 3}",Checks_B11_browser
+UI10,CSV link produces data for the displayed series (INFO),INFO,,href=Annual/C_NEGATIVE_M05__B113_reallocation__COMPOUND.csv lines=None,Checks_B11_browser
+F01,target folder file count = 202 (git archive of the fixed commit),PASS,,202,Checks_B11_fixed_inputs
+F02,Manifest.csv: every listed file has the real SHA-256 and size,PASS,,listed=200 bad=[],Checks_B11_fixed_inputs
+F03,SHA256SUMS.txt: every listed file has the real SHA-256,PASS,,listed=201 bad=[],Checks_B11_fixed_inputs
+F04,self-reference: Manifest lists neither itself nor SHA256SUMS; SHA256SUMS lists Manifest but not itself,PASS,,,Checks_B11_fixed_inputs
+F05,coverage: every file except the two ledgers is in Manifest; every file except SHA256SUMS is in SHA256SUMS,PASS,,unlisted(manifest)=[],Checks_B11_fixed_inputs
+F06-3357cf16,commit 3357cf16337a present in the full clone,PASS,,commit,Checks_B11_fixed_inputs
+F06-65bc170a,commit 65bc170a9baa present in the full clone,PASS,,commit,Checks_B11_fixed_inputs
+F07-request,Fixed_Inputs commit request = 441756b50666 exists,PASS,,commit,Checks_B11_fixed_inputs
+F07-B11-3,Fixed_Inputs commit B11-3 = 8e3ac9bd0304 exists,PASS,,commit,Checks_B11_fixed_inputs
+F07-B11-2,Fixed_Inputs commit B11-2 = a590a95ce948 exists,PASS,,commit,Checks_B11_fixed_inputs
+F07-B11-1,Fixed_Inputs commit B11-1 = 36969610f527 exists,PASS,,commit,Checks_B11_fixed_inputs
+F07-B10-5,Fixed_Inputs commit B10-5 = e841d10f4fe7 exists,PASS,,commit,Checks_B11_fixed_inputs
+F07-B10_Claude,Fixed_Inputs commit B10_Claude = 67bbc8cf06c5 exists,PASS,,commit,Checks_B11_fixed_inputs
+F07-B9,Fixed_Inputs commit B9 = 9ce5e961a153 exists,PASS,,commit,Checks_B11_fixed_inputs
+F08-B11-3,B11-3 pinned folder: all Manifest entries match the real bytes at 8e3ac9bd,PASS,,entries=41 bad=[],Checks_B11_fixed_inputs
+F08-B11-2,B11-2 pinned folder: all Manifest entries match the real bytes at a590a95c,PASS,,entries=87 bad=[],Checks_B11_fixed_inputs
+F08-B11-1,B11-1 pinned folder: all Manifest entries match the real bytes at 36969610,PASS,,entries=42 bad=[],Checks_B11_fixed_inputs
+F08-B10-5,B10-5 pinned folder: all Manifest entries match the real bytes at e841d10f,PASS,,entries=71 bad=[],Checks_B11_fixed_inputs
+F08-B10-check,B10-check pinned folder: all Manifest entries match the real bytes at 67bbc8cf,PASS,,entries=86 bad=[],Checks_B11_fixed_inputs
+F08-B9,B9 pinned folder: all Manifest entries match the real bytes at 9ce5e961,PASS,,entries=42 bad=[],Checks_B11_fixed_inputs
+D01,"30 years 2026-2055 x 3 policies, unique keys",PASS,0.0,n=24 series-files=24 [],Checks_B11_part1
+D03,all rows converged,PASS,0.0,n=2160 series-files=24 [],Checks_B11_part1
+D02a,2026 real GDP 580,PASS,0.0,n=72 series-files=24 [],Checks_B11_part1
+D02b,2026 nominal GDP 600,PASS,0.0,n=72 series-files=24 [],Checks_B11_part1
+D02c,2026 capital = K/GDP*580,PASS,0.0,n=72 series-files=24 [],Checks_B11_part1
+D04a,"real GDP = min(desired, supply)",PASS,0.0,n=2160 series-files=24 [],Checks_B11_part1
+D04b,"unmet = max(desired-supply,0)",PASS,1.1723955140041653e-13,n=2160 series-files=24 [],Checks_B11_part1
+D05c,price_index = 100 x deflator / (600/580),PASS,8.526512829121202e-14,n=2160 series-files=24 [],Checks_B11_part1
+D05,nominal = real x deflator,PASS,2.273736754432321e-13,n=2160 series-files=24 [],Checks_B11_part1
+D06,"binding label = SUPPLY iff desired > supply, else DEMAND (2026 = ANCHOR); supply_binding numeric flag agrees",PASS,0.0,n=24 series-files=24 [],Checks_B11_part1
+K06,supply = 580*tech*disruption*((K_open-damage)/K0)^0.35*L^0.65,PASS,4.547473508864641e-13,n=2160 series-files=24 [],Checks_B11_part1
+K06b,Annual supply = Investment capacity,PASS,0.0,n=2160 series-files=24 [],Checks_B11_part1
+K01,K_close = K_open + formation - depreciation + repair - damage,PASS,9.094947017729282e-13,n=2160 series-files=24 [],Checks_B11_part1
+K02,K_open(t) = K_close(t-1),PASS,0.0,n=2088 series-files=24 [],Checks_B11_part1
+K03,depreciation = delta x K_open (t>2026),PASS,5.684341886080803e-14,n=2088 series-files=24 [],Checks_B11_part1
+K04,net formation = formation - depreciation,PASS,4.307665335545608e-14,n=2088 series-files=24 [],Checks_B11_part1
+K05,Annual capital_close = Investment capital_close,PASS,0.0,n=2160 series-files=24 [],Checks_B11_part1
+K07,formation_gdp = formation/real GDP,PASS,1.3877787807814454e-16,n=2088 series-files=24 [],Checks_B11_part1
+K08,depreciation_gdp = depreciation/real GDP,PASS,1.3877787807814454e-16,n=2088 series-files=24 [],Checks_B11_part1
+K09,"formation, depreciation >= 0; K_close > 0",PASS,0.0,n=2160 series-files=24 [],Checks_B11_part1
+E01,"ordinary_wanted = ordinary_finance*(neutral - min(2w,.35) + min(2e,.10))",PASS,5.684341886080803e-14,n=2088 series-files=24 [],Checks_B11_part1
+E02,"ordinary_authorized <= funding cap, >= 0",PASS,0.0,n=2160 series-files=24 [],Checks_B11_part1
+E03,"available_orders = max(financed - displaced, 0)",PASS,4.263256414560601e-14,n=2088 series-files=24 [],Checks_B11_part1
+E04,uniform delivery: formation = available*ratio + transfer,PASS,5.684341886080803e-14,n=2088 series-files=24 [],Checks_B11_part1
+R09,"peacetime (no Recovery ledger): backlog = 0, repairs = 0, damage = 0",PASS,0.0,n=6 series-files=24 [],Checks_B11_part1
+F01,debt_close = debt_open + net_issuance - net_redemption,PASS,9.094947017729282e-13,n=8640 series-files=24 [],Checks_B11_part1
+F03,"uncovered = max(need-net financing,0) form: >=0",PASS,0.0,n=8640 series-files=24 [],Checks_B11_part1
+F04,no supplemental issuance in B11 (supplemental_issue = 0),PASS,0.0,n=8640 series-files=24 [],Checks_B11_part1
+F05,scopes include CENTRAL and sum rows,PASS,0.0,n=24 series-files=24 [],Checks_B11_part1
+F06,debt_open(t) = debt_close(t-1),PASS,0.0,n=8352 series-files=24 [],Checks_B11_part1
+R01,backlog_close = open + damage - repairs,PASS,2.8421709430404014e-14,n=1620 series-files=24 [],Checks_B11_part1
+R02,backlog_open(t) = backlog_close(t-1),PASS,0.0,n=1566 series-files=24 [],Checks_B11_part1
+R03,"work = min(need, physical, funding)",PASS,0.0,n=1620 series-files=24 [],Checks_B11_part1
+R04,repairs = 0.85 x work,PASS,8.881784197001252e-16,n=1620 series-files=24 [],Checks_B11_part1
+R05,"physical limit = min(workforce, materials)",PASS,0.0,n=1620 series-files=24 [],Checks_B11_part1
+R06,backlog >= 0; work >= 0,PASS,0.0,n=1620 series-files=24 [],Checks_B11_part1
+R07,Investment.repair = Recovery.repairs,PASS,0.0,n=1620 series-files=24 [],Checks_B11_part1
+R08,Investment.damage = damage_tw + damage_na,PASS,0.0,n=1620 series-files=24 [],Checks_B11_part1
+L01,uniform_formation = available_orders x delivery_ratio,PASS,5.684341886080803e-14,n=1044 bad=0,Checks_B11_part2
+L02,ordinary_preallocation_delivered = identifiable ordinary orders x ratio,PASS,5.684341886080803e-14,n=1044 bad=0,Checks_B11_part2
+L03,"donor = min(max(0,consumption increment) x ratio, resource room [supply-based])",PASS,7.105427357601002e-15,n=1044 bad=0,Checks_B11_part2
+L03b,same with room based on realized real GDP,PASS,7.105427357601002e-15,n=1044 bad=0,Checks_B11_part2
+L04,"transfer = min(donor, ordinary unfilled order, wear shortfall)",PASS,4.263256414560601e-14,n=1044 bad=0,Checks_B11_part2
+L05,formation = uniform formation + transfer,PASS,5.684341886080803e-14,n=1044 bad=0,Checks_B11_part2
+L06,Annual transfer = Investment transfer,PASS,0.0,n=1080 bad=0,Checks_B11_part2
+L07,consumption debit = transfer,PASS,0.0,n=1044 bad=0,Checks_B11_part2
+L08,consumption_real = native proxy - transfer,PASS,1.1368683772161605e-13,n=1080 bad=0,Checks_B11_part2
+L09,investment_real = native proxy + transfer (consumption fall = investment rise),PASS,2.8421709430404014e-14,n=1080 bad=0,Checks_B11_part2
+L10,consumption + investment unchanged by the switch,PASS,1.1368683772161605e-13,n=1080 bad=0,Checks_B11_part2
+L11,"donor, transfer >= 0; transfer <= donor",PASS,0.0,n=1044 bad=0,Checks_B11_part2
+L12,transfer <= wear shortfall (replacement ceiling),PASS,0.0,n=1044 bad=0,Checks_B11_part2
+L13,formation <= ordered (available) orders (ordered formation ceiling),PASS,0.0,n=1044 bad=0,Checks_B11_part2
+L14,transfer <= ordinary unfilled orders,PASS,0.0,n=1044 bad=0,Checks_B11_part2
+L15,consumption stays non-negative,PASS,0.0,n=1080 bad=0,Checks_B11_part2
+M01,ledger consumption_debit = transfer,PASS,0.0,n=1044 bad=0,Checks_B11_part2
+M02,ledger mobilizable_before = donor,PASS,0.0,n=1044 bad=0,Checks_B11_part2
+M03,ledger mobilizable_after = donor - transfer,PASS,5.3290705182007506e-15,n=1044 bad=0,Checks_B11_part2
+M04,ordinary_delivered = pre-allocation ordinary delivery + transfer,PASS,4.263256414560601e-14,n=1044 bad=0,Checks_B11_part2
+M05,"replacement_delivered = min(formation, wear)",PASS,5.684341886080803e-14,n=1044 bad=0,Checks_B11_part2
+M06,expansion_delivered = formation - replacement,PASS,5.684341886080803e-14,n=1044 bad=0,Checks_B11_part2
+M07,policy_and_other delivered = formation - ordinary delivered,PASS,2.886579864025407e-14,n=1044 bad=0,Checks_B11_part2
+M08,policy_and_other delivered = policy orders x delivery ratio (policy orders not displaced),PASS,2.4868995751603507e-14,n=1044 bad=0,Checks_B11_part2
+M09,unmet_ordinary = identifiable ordinary orders - ordinary delivered,PASS,4.440892098500626e-14,n=1044 bad=0,Checks_B11_part2
+M10,resource_gdp = realized real GDP (output),PASS,0.0,n=1080 bad=0,Checks_B11_part2
+M12,protected gross recovery = 1.2 x repair work (peacetime: 0); 1.2 is a ledger-observed constant ratio,PASS,8.881784197001252e-16,n=1053 bad=0,Checks_B11_part2
+M11,resource ceiling: formation + unspent donor + protected gross recovery <= resource (output),PASS,0.0,n=1044 bad=0,Checks_B11_part2
+N01,up to the first transfer year: K_open identical to uniform method,PASS,0.0,n=64 bad=0,Checks_B11_part2
+N02,up to and including the first transfer year: desired demand identical to uniform (no double add),PASS,0.0,n=64 bad=0,Checks_B11_part2
+N03,next-year K_open uplift vs uniform = this-year formation uplift (reflected once),PASS,3.694822225952521e-13,n=32 bad=0,Checks_B11_part2
+N04,first-transfer-year formation uplift = transfer,PASS,3.497202527569243e-14,n=32 bad=0,Checks_B11_part2
+U01,uniform method: allocation transfer absent or zero,PASS,0.0,n=1080 bad=0,Checks_B11_part2
+U02,uniform method: K stock-flow and formation = available x ratio,PASS,5.684341886080803e-14,n=1044 bad=0,Checks_B11_part2
+L90,"transfer activity (INFO): rows with transfer>0, binding constraint counts, total",INFO,,"{'n_rows': 1044, 'n_transfer': 536, 'n_room_binds': 0, 'n_wear_binds': 193, 'n_order_binds': 139, 'n_donor_binds': 204, 'sumtr': 3364.160704861658}",Checks_B11_part2
+S00,series matched between delivered Series_Summary and recompute,INFO,,"delivered rows=201 matched=201 (modes ['B10', 'B10ON', 'B112', 'B113', 'B113_reallocation', 'B113_uniform', 'B9'])",Checks_B11_part3
+S01-signed_own_bg,signed_own_bg: delivered = independent recompute,PASS,6.821210263296962e-13,n=141,Checks_B11_part3
+S01-loss_only,loss_only: delivered = independent recompute,PASS,6.821210263296962e-13,n=141,Checks_B11_part3
+S01-signed_sq_bg,signed_sq_bg: delivered = independent recompute,PASS,9.094947017729282e-13,n=141,Checks_B11_part3
+S01-signed_bg_level_vs_sq,signed_bg_level_vs_sq: delivered = independent recompute,PASS,3.410605131648481e-13,n=141,Checks_B11_part3
+S01-signed_level_vs_b9,signed_level_vs_b9: delivered = independent recompute,PASS,7.958078640513122e-13,n=114,Checks_B11_part3
+S01-signed_bg_level_vs_b9,signed_bg_level_vs_b9: delivered = independent recompute,PASS,4.547473508864641e-13,n=114,Checks_B11_part3
+S01-signed_crisis_gap_change_vs_b9,signed_crisis_gap_change_vs_b9: delivered = independent recompute,PASS,8.526512829121202e-13,n=114,Checks_B11_part3
+S01-real_gdp_trn_2055,real_gdp_trn_2055: delivered = independent recompute,PASS,0.0,n=201,Checks_B11_part3
+S02-own_above,count of years crisis GDP above own peacetime (crisis series),PASS,,n=141,Checks_B11_part3
+S02b,peacetime rows: own_above delivered as 0 (by definition),PASS,,n=60,Checks_B11_part3
+S03-apparent_b9,apparent_b9: apparent-improvement year count recomputed,PASS,0.0,n=114 total=916,Checks_B11_part3
+S03-apparent_b10,apparent_b10: apparent-improvement year count recomputed,PASS,0.0,n=114 total=5,Checks_B11_part3
+S03-apparent_uniform,apparent_uniform: apparent-improvement year count recomputed,PASS,0.0,n=114 total=1408,Checks_B11_part3
+S04-physical_clear_year,physical_clear_year: delivered = recomputed (B9 definition; blank = not reached/not applicable),PASS,,match 201/201 [],Checks_B11_part3
+S04-gdp_recovery_year,gdp_recovery_year: delivered = recomputed (B9 definition; blank = not reached/not applicable),PASS,,match 201/201 [],Checks_B11_part3
+S04-household_recovery_year,household_recovery_year: delivered = recomputed (B9 definition; blank = not reached/not applicable),PASS,,match 201/201 [],Checks_B11_part3
+S04-fiscal_recovery_year,fiscal_recovery_year: delivered = recomputed (B9 definition; blank = not reached/not applicable),PASS,,match 201/201 [],Checks_B11_part3
+S05-B113_uniform-apparent_b9,B113_uniform: total apparent-improvement years vs b9 (27 crisis series x 29-30 years),INFO,,sum=13 gapimp=17,Checks_B11_part3
+S05-B113_uniform-apparent_b10,B113_uniform: total apparent-improvement years vs b10 (27 crisis series x 29-30 years),INFO,,sum=0 gapimp=0,Checks_B11_part3
+S05-B113_reallocation-apparent_b9,B113_reallocation: total apparent-improvement years vs b9 (27 crisis series x 29-30 years),INFO,,sum=46 gapimp=52,Checks_B11_part3
+S05-B113_reallocation-apparent_b10,B113_reallocation: total apparent-improvement years vs b10 (27 crisis series x 29-30 years),INFO,,sum=0 gapimp=0,Checks_B11_part3
+T01-own_above,N3 crisis years above own peacetime (9 crisis series) uniform -> reallocation,INFO,,105.00 -> 119.00,Checks_B11_part3
+T01-loss_only,N3 loss-only cumulative (9 crisis series) uniform -> reallocation,INFO,,2872.69 -> 2666.13,Checks_B11_part3
+T01,Report peacetime table (9 rows x 6 columns) reproduced from annual CSVs,PASS,0.0042968509737306,rows=9 bad=[],Checks_B11_part4
+T02,"Report crisis table (9 rows x 8 values): N3 years above peacetime, N3 loss-only, F backlog 2055, F central uncovered 2055",PASS,,cells=72 bad=[],Checks_B11_part4
+T03,"frame_switch_years = years where 'backlog open > 0' flips (recovery-frame on/off), all F crisis series, both methods",PASS,,bad=[],Checks_B11_part4
+T04,N3 crisis-above-own-peacetime years and share in demand-bound years (INFO; attribution not identified),INFO,,"years {'B113_reallocation': 119, 'B113_uniform': 105}; of which demand-bound {'B113_reallocation': 101, 'B113_uniform': 101}",Checks_B11_part4
+T05,all-policy years above own peacetime by method,INFO,,"{'F': {'B113_reallocation': 24, 'B113_uniform': 20}, 'N3': {'B113_reallocation': 119, 'B113_uniform': 105}, 'SQ': {'B113_reallocation': 36, 'B113_uniform': 22}}",Checks_B11_part4
+T06,"reallocation activity by route (INFO): total transfer, C/+1% has near-zero uniform wear shortfall",INFO,,"{'A/−0.5%': 765.625, 'C/+1%': 7.523, 'C/−0.5%': 2591.013}",Checks_B11_part4
+A01,"raw ESRI workbooks (fcm1n, a3, ss1, s22n): SHA-256 = Sources.csv saved_sha256",PASS,,4/4,Checks_B11_part5
+A02a,nonhousing 2020-24 mean formation/GDP = 23.185975% (re-extracted from raw),PASS,2.775557561562892e-17,n=1,Checks_B11_part5
+A02b,nonhousing 2020-24 mean CFC/GDP = 22.114689% (raw),PASS,2.775557561562892e-17,n=1,Checks_B11_part5
+A02c,ratio of mean shares = 1.048442 (raw),PASS,0.0,n=1,Checks_B11_part5
+A02d,"K/GDP (mean opening nonhousing stock/GDP, current price) = 2.8387741187228124 (raw)",PASS,4.440892098500626e-16,n=1,Checks_B11_part5
+A02e,delta = mean CFC/GDP / mean opening K/GDP = 0.07790225103535901 (raw),PASS,0.0,n=1,Checks_B11_part5
+A02f,cap = mean formation/GDP / 0.9 = 0.2576219467189541 (assumed neutral share 0.9; not an observation),PASS,5.551115123125783e-17,n=1,Checks_B11_part5
+A03,distinction: mean of annual formation/CFC ratios vs ratio of mean shares (INFO),INFO,,mean of ratios=1.048499; ratio of means=1.048442; delta by mean of annual (CFC/K)=0.077908,Checks_B11_part5
+A04,scope/valuation limits of the observed values (INFO),INFO,,"nominal current-price stocks and flows (not real, not chain-linked); includes all non-dwelling assets (land improvements, IP, defence, cultivated); CFC is accounting depreciation (not physical service loss); GDP-based shares include pre-2026 prices only; no observation of orders, delivery rates or funding caps",Checks_B11_part5
+A05,"delivered SNA_Bridge nonhousing 2020-24 equals my raw re-extraction (formation, CFC, open K)",PASS,5.551115123125783e-17,n=15,Checks_B11_part5
+B01,"Cases.json: both methods use identical case-7 constants (k, delta, cap, neutral, unlinked)",PASS,,"{'k': 2.8387741187228124, 'delta': 0.07790225103535901, 'cap': 0.2576219467189541, 'neutral': 0.9, 'linked': False}",Checks_B11_part5
+B02,Fixed_Inputs.json common constants = Cases.json; no effective-K / additional issue / additional credit,PASS,,,Checks_B11_part5
+C02x,"FINDING: A route, policy N3: before-price funding cap is below cap x previous real GDP in some demand-bound late years (B10-5 had exactly 0.15 x previous GDP); cause not identifiable from ledger columns",INFO,8.93006510229715,series=8 years=47; policies=['N3']; routes=['A_NEGATIVE_M05'],Checks_B11_part5
+C14,Investment ledgers lacking funding-price/source columns (INFO),INFO,,"3 files: ['B113_uniform/A_NEGATIVE_M05/BACKGROUND', 'B113_uniform/C_NEGATIVE_M05/COMPOUND', 'B113_uniform/C_BASE_1PCT/BACKGROUND']",Checks_B11_part5
+C01,ordinary_finance = cap x previous-year real GDP (unlinked from K/delta),PASS,4.263256414560601e-14,n=2088,Checks_B11_part5
+C02,before-price funding cap = cap x previous real GDP (rows without a documented exception),PASS,4.263256414560601e-14,n=2041,Checks_B11_part5
+C03,ordinary funding cap = before-price cap + price effect,PASS,2.8421709430404014e-14,n=1827,Checks_B11_part5
+C04,price effect <= 0 (price conversion never raises the funding cap),PASS,0.0,n=1827,Checks_B11_part5
+C05,"ordinary_authorized = min(wanted, funding cap)",PASS,0.0,n=2088,Checks_B11_part5
+C06,demand_shift = authorized - 0.15 x previous real GDP (pre-existing demand envelope removed),PASS,3.5527136788005016e-14,n=2088,Checks_B11_part5
+C07,source_unidentified_real = realized formation (no observed funding source),PASS,0.0,n=2088,Checks_B11_part5
+C08,source_unidentified_nominal = real x deflator,PASS,8.526512829121202e-14,n=1827,Checks_B11_part5
+C09,envelope_minus_formation = before-price cap - formation (rows without the A/N3 funding-base exception),PASS,4.263256414560601e-14,n=2041,Checks_B11_part5
+C10,depreciation/GDP bridge: depreciation_gdp = delta x K_open / real GDP,PASS,1.6653345369377348e-16,n=2088,Checks_B11_part5
+C11,delta is not linked to cap: depreciation share of K constant while cap share of GDP constant,PASS,0.0,n=2088,Checks_B11_part5
+C12,funding shortfall flag: formation may exceed funded orders (INFO-level) - reported as count only,PASS,0.0,n=24,Checks_B11_part5
+G01,no additional issuance or credit: supplemental_issue = 0 in all scopes,PASS,0.0,n=8640,Checks_B11_part5
+G02,central ordinary issuance <= frame cap,PASS,0.0,n=2160,Checks_B11_part5
+G03,central net issuance = ordinary issuance (no other issuance source),PASS,0.0,n=2160,Checks_B11_part5
+G04,GG debt/PB/interest/uncovered = sum of three scopes,PASS,1.000017846308765e-09,n=8640,Checks_B11_part5
+C13,"funding source: the whole realized ordinary formation is recorded as source-unidentified (assumed cap, not observed)",INFO,,cap 0.2576 x previous GDP is a jointly assumed envelope (neutral 0.9 x cap = observed formation share); financing/tax/credit source not identified,Checks_B11_part5
+I03,"labor index differs from B10-5 (INFO): lower by up to the shown fraction; skill factor is 1.0 in the check series, so it is not the B10-2 skill factor; presumably endogenous (labor follows output/demand) - cause not isolated",INFO,0.0100000000000001,"mean rel diff -0.0041; by method {'B113_reallocation': -0.004, 'B113_uniform': -0.0043}",Checks_B11_part6
+I01,technology index equals B10-5 (unchanged growth/technology input),PASS,0.0,n=2160,Checks_B11_part6
+I02,direct disruption factor equals B10-5,PASS,0.0,n=2160,Checks_B11_part6
+I04,"Taiwan damage (real) equals B10-5 (fixed disaster rate, old-exposure basis)",PASS,0.0,n=1620,Checks_B11_part6
+I05,workforce limit equals B10-5,PASS,0.0,n=1620,Checks_B11_part6
+I06,"Nankai damage: anchored to the old capital proxy, differs from B10-5 by at most (INFO)",INFO,0.0289086727146354,sum diff relative: 0.999751..1.000000,Checks_B11_part6
+A00,"A_Compatibility.csv rows (A route, 3 policies x 4 risks x 30 yrs x 2 methods)",PASS,,"rows=720 cols=['mode', 'condition', 'path', 'risk_case', 'policy', 'year', 'A_legacy_core', 'C_legacy_core', 'gap', 'A_inherited_price', 'A_effective_price', 'source']",Checks_B11_part6
+A01,A_Compatibility.source values (INFO),INFO,,"{'NATIVE_NEW': 630, 'B11-2ケース7固定': 90}",Checks_B11_part6
+A02,inherited price missing rows are marked: source of NaN rows (N/A provenance),INFO,,NaN inherited-price rows=90; sources among NaN: {'B11-2ケース7固定': 90}; by mode {'B113_uniform': 90},Checks_B11_part6
+A04-B113_uniform-BACKGROUND,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33311313898542,,Checks_B11_part6
+A05-B113_uniform-BACKGROUND,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.223291440665889,years differing > 1e-6: 8,Checks_B11_part6
+A04-B113_uniform-TAIWAN,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33272826531532,,Checks_B11_part6
+A05-B113_uniform-TAIWAN,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.531939059082788,years differing > 1e-6: 9,Checks_B11_part6
+A04-B113_uniform-NANKAI,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33311313898542,,Checks_B11_part6
+A05-B113_uniform-NANKAI,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.223291440665889,years differing > 1e-6: 12,Checks_B11_part6
+A06-SQ,"A legacy core in B11 vs fixed B10-5 (SQ, Nankai): identical (restored core unchanged)",PASS,0.0,,Checks_B11_part6
+A06-F,"A legacy core in B11 vs fixed B10-5 (F, Nankai): identical (restored core unchanged)",PASS,0.0,,Checks_B11_part6
+A06-N3,"A legacy core in B11 vs fixed B10-5 (N3, Nankai): DIFFERS",INFO,3.223291440665889,,Checks_B11_part6
+A04-B113_uniform-COMPOUND,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33272826531532,,Checks_B11_part6
+A05-B113_uniform-COMPOUND,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.531939059082788,years differing > 1e-6: 14,Checks_B11_part6
+A04-B113_reallocation-BACKGROUND,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33311313898542,,Checks_B11_part6
+A05-B113_reallocation-BACKGROUND,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.20966376236197,years differing > 1e-6: 8,Checks_B11_part6
+A04-B113_reallocation-TAIWAN,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33272826531532,,Checks_B11_part6
+A05-B113_reallocation-TAIWAN,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.531939059082788,years differing > 1e-6: 9,Checks_B11_part6
+A04-B113_reallocation-NANKAI,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33311313898542,,Checks_B11_part6
+A05-B113_reallocation-NANKAI,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.20966376236197,years differing > 1e-6: 12,Checks_B11_part6
+A04-B113_reallocation-COMPOUND,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33272826531532,,Checks_B11_part6
+A05-B113_reallocation-COMPOUND,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.531939059082788,years differing > 1e-6: 14,Checks_B11_part6
+A03,A: legacy demand core in the ledger = A_Compatibility legacy core,PASS,0.0,n=720,Checks_B11_part6
+V01,"F revised VAT policy inputs (standard rate, food rate, fixed basket index, relief rate, coverages) in my re-execution equal the fixed B10-5 trace",PASS,,cells=7980 bad=[],Checks_B11_part6
+V02,"F VAT rates: standard 10%->5%, food 8%->1%->5% path; statutory basket index path from the trace (INFO)",INFO,,standard_rate range 0.05..0.1; food_rate 0.01..0.08,Checks_B11_part6
+V03,Native_Schedules.json (delivered) equals the Schedule.json produced by my re-execution (6 jobs),PASS,,mismatched=[],Checks_B11_part6
+V04,B2-3 (facility) / B2-4 (feedback) are not among the dependencies of my re-executed runs,PASS,,jobs with hits=[],Checks_B11_part6
+V05,"50:50 split of F transition/VAT proceeds, N3 B1-fixed tax rate: only verifiable through the fixed native validations (not independently re-derived here)",INFO,,the 50:50 rule and the B1 N3 tax are fixed inputs read by the pinned runner; I compared outputs only through re-execution parity and through the delivered native validation (Checks.csv F_statutory_VAT rows),Checks_B11_part6
+N1,prevailing weakness / expansion = min of the previous two annual observations,PASS,0.0,n=4320,Checks_B11_part7
+N2,demand shift = authorized - 0.15 x previous real GDP (B11 pre-existing envelope),PASS,4.263256414560601e-14,n=2088,Checks_B11_part7
+N2b,pre-existing demand envelope = 0.15 x previous-year real GDP,PASS,1.4210854715202004e-14,n=2088,Checks_B11_part7
+N3,"ordinary wanted = ordinary finance x (0.9 - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))",PASS,5.684341886080803e-14,n=2088,Checks_B11_part7
+N4,"authorized = min(wanted, funding cap) and unfunded = max(wanted - cap, 0)",PASS,2.8504976157250894e-14,n=4176,Checks_B11_part7
+N5,"skill factor = 1 - min(0.10 x prevailing weakness, 0.5%)",PASS,2.220446049250313e-16,n=2088,Checks_B11_part7
+N6,"weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)",PASS,1.994931997373328e-16,n=2088,Checks_B11_part7
+N7,"replacement shortfall = max(depreciation - realized formation, 0)",PASS,4.307665335545608e-14,n=2088,Checks_B11_part7
+N8,no extra disposal of capital,PASS,0.0,n=2160,Checks_B11_part7
+N9,ledger depreciation = 0.0779 x opening capital (B11 parameter),PASS,5.684341886080803e-14,n=2088,Checks_B11_part7
+N10,native supply = 580 x tech x shock x ((K-damage)/K0)^0.35 x (L/L0)^0.65 with K0 = 2.8388 x 580,PASS,4.547473508864641e-13,n=2088,Checks_B11_part7
+N11,ordinary finance = 0.2576 x previous real GDP,PASS,4.263256414560601e-14,n=2088,Checks_B11_part7
+P1,"log inflation = sum of seven components (external, inertia, demand, idle, cost, productivity, shock)",PASS,3.191891195797325e-16,n=2088,Checks_B11_part7
+P2,adjusted deflator(t) = adjusted deflator(t-1) x exp(log inflation),PASS,8.881784197001252e-16,n=2088,Checks_B11_part7
+P3,external reference enters at 0.5 x ln(1.02) per year (2% reference),PASS,6.418476861114186e-17,n=2088,Checks_B11_part7
+P4,GDP deflator in the ledger = adjusted deflator (one price state; no second price path multiplied),PASS,4.440892098500626e-16,n=2160,Checks_B11_part7
+N11x,native ordinary funding base exceptions (A/N3 demand-bound years; rows where before-price cap != 0.2576 x previous GDP) (INFO),INFO,,"[('B113_reallocation__A_NEGATIVE_M05', 24), ('B113_uniform__A_NEGATIVE_M05', 15), ('B113_uniform__A_NEGATIVE_M05', 8)]",Checks_B11_part7
+X01,"decomposition identity: ln(supply_realloc/supply_uniform) = capital + labor + technology terms (peacetime 2055, 9 series)",PASS,2.6367796834847473e-16,,Checks_B11_part8
+X02,C/-0.5% peacetime 2055: GDP gain is carried by the capital term (supply-bound all years); consumption falls (INFO),INFO,,SQ: dK=+140.6 (+10.2%) dGDP=+14.07 dC=-5.97 cap/labor ln share=0.0340/0.0000; F: dK=+184.5 (+13.3%) dGDP=+18.27 dC=-6.84 cap/labor ln share=0.0436/0.0000; N3: dK=+42.8 (+2.8%) dGDP=+4.37 dC=-9.02 cap/labor ln share=0.0097/0.0006,Checks_B11_part8
+X03,A/-0.5% peacetime 2055 (INFO): small differences; mixture of demand-bound and supply-bound years,INFO,,SQ: dGDP=+0.53 dC=+0.14 supply-bound years 29->23; F: dGDP=+2.42 dC=+0.67 supply-bound years 29->29; N3: dGDP=-0.18 dC=-0.17 supply-bound years 8->8,Checks_B11_part8
+X04,C/+1% peacetime (INFO): method difference negligible because uniform delivery already covers wear,INFO,,SQ: dGDP=+0.0000 cum transfer=0.000; F: dGDP=-0.0036 cum transfer=0.400; N3: dGDP=+0.0000 cum transfer=0.000,Checks_B11_part8
+X05,"closure scope (INFO): realized capital formation is not the same quantity as Annual investment_real_trn (see values below); desired demand minus consumption minus annual investment leaves a large residual with no ledger breakdown, so full demand-account closure cannot be verified; only the transferred amount (consumption down = investment up) closes",INFO,,"mean formation 129.3, annual investment 51.9, residual demand 210.1",Checks_B11_part8
+RG01,delivered Analyze.py/Integrate.py/UI.py re-run on my re-execution: exit status 0,PASS,,rc=0,Checks_B11_regen
+RG02,regenerated files that are byte-identical to the delivered file,PASS,,171/171; differing=[],Checks_B11_regen
+RG03,"delivered files NOT regenerated (code, docs, ledgers, logs, schedules, validations) (INFO)",INFO,,31 files; listed in Not_Regenerated_Delivered_Files_B11.csv,Checks_B11_regen
+RR-B113_reallocation__A_NEGATIVE_M05-BACKGROUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_reallocation__A_NEGATIVE_M05-COMPOUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_reallocation__A_NEGATIVE_M05-NANKAI,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_reallocation__A_NEGATIVE_M05-TAIWAN,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_reallocation__C_BASE_1PCT-COMPOUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_reallocation__C_BASE_1PCT-NANKAI,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_reallocation__C_BASE_1PCT-TAIWAN,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_reallocation__C_NEGATIVE_M05-BACKGROUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_reallocation__C_NEGATIVE_M05-NANKAI,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_reallocation__C_NEGATIVE_M05-TAIWAN,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_uniform__A_NEGATIVE_M05-COMPOUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11880 [],Checks_B11_rerun
+RR-B113_uniform__A_NEGATIVE_M05-NANKAI,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11880 [],Checks_B11_rerun
+RR-B113_uniform__A_NEGATIVE_M05-TAIWAN,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11880 [],Checks_B11_rerun
+RR-B113_uniform__C_BASE_1PCT-COMPOUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11880 [],Checks_B11_rerun
+RR-B113_uniform__C_BASE_1PCT-NANKAI,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11880 [],Checks_B11_rerun
+RR-B113_uniform__C_BASE_1PCT-TAIWAN,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11880 [],Checks_B11_rerun
+RR-B113_uniform__C_NEGATIVE_M05-BACKGROUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11880 [],Checks_B11_rerun
+RR-B113_uniform__C_NEGATIVE_M05-NANKAI,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11880 [],Checks_B11_rerun
+RR-B113_uniform__C_NEGATIVE_M05-TAIWAN,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11880 [],Checks_B11_rerun
+RR-B113_reallocation__C_BASE_1PCT-BACKGROUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_reallocation__C_NEGATIVE_M05-COMPOUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=12600 [],Checks_B11_rerun
+RR-B113_uniform__A_NEGATIVE_M05-BACKGROUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11790 [],Checks_B11_rerun
+RR-B113_uniform__C_BASE_1PCT-BACKGROUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11790 [],Checks_B11_rerun
+RR-B113_uniform__C_NEGATIVE_M05-COMPOUND,re-executed native output equals delivered ledgers (Annual/Investment/Fiscal shared columns),PASS,0.0,cells=11790 [],Checks_B11_rerun
+RR-TOTAL,numeric cells compared (re-execution vs delivered),INFO,,293490 cells over 24 series-sets (3 policies each),Checks_B11_rerun

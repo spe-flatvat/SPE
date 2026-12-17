@@ -1,0 +1,32 @@
+id,name,status,max_abs_diff,detail
+A01,"raw ESRI workbooks (fcm1n, a3, ss1, s22n): SHA-256 = Sources.csv saved_sha256",PASS,,4/4
+A02a,nonhousing 2020-24 mean formation/GDP = 23.185975% (re-extracted from raw),PASS,2.7755575615628914e-17,n=1
+A02b,nonhousing 2020-24 mean CFC/GDP = 22.114689% (raw),PASS,2.7755575615628914e-17,n=1
+A02c,ratio of mean shares = 1.048442 (raw),PASS,0.0,n=1
+A02d,"K/GDP (mean opening nonhousing stock/GDP, current price) = 2.8387741187228124 (raw)",PASS,4.440892098500626e-16,n=1
+A02e,delta = mean CFC/GDP / mean opening K/GDP = 0.07790225103535901 (raw),PASS,0.0,n=1
+A02f,cap = mean formation/GDP / 0.9 = 0.2576219467189541 (assumed neutral share 0.9; not an observation),PASS,5.551115123125783e-17,n=1
+A03,distinction: mean of annual formation/CFC ratios vs ratio of mean shares (INFO),INFO,,mean of ratios=1.048499; ratio of means=1.048442; delta by mean of annual (CFC/K)=0.077908
+A04,scope/valuation limits of the observed values (INFO),INFO,,"nominal current-price stocks and flows (not real, not chain-linked); includes all non-dwelling assets (land improvements, IP, defence, cultivated); CFC is accounting depreciation (not physical service loss); GDP-based shares include pre-2026 prices only; no observation of orders, delivery rates or funding caps"
+A05,"delivered SNA_Bridge nonhousing 2020-24 equals my raw re-extraction (formation, CFC, open K)",PASS,5.551115123125783e-17,n=15
+B01,"Cases.json: both methods use identical case-7 constants (k, delta, cap, neutral, unlinked)",PASS,,"{'k': 2.8387741187228124, 'delta': 0.07790225103535901, 'cap': 0.2576219467189541, 'neutral': 0.9, 'linked': False}"
+B02,Fixed_Inputs.json common constants = Cases.json; no effective-K / additional issue / additional credit,PASS,,
+C02x,"FINDING: A route, policy N3: before-price funding cap is below cap x previous real GDP in some demand-bound late years (B10-5 had exactly 0.15 x previous GDP); cause not identifiable from ledger columns",INFO,8.93006510229715,series=8 years=47; policies=['N3']; routes=['A_NEGATIVE_M05']
+C14,Investment ledgers lacking funding-price/source columns (INFO),INFO,,"3 files: ['B113_uniform/A_NEGATIVE_M05/BACKGROUND', 'B113_uniform/C_NEGATIVE_M05/COMPOUND', 'B113_uniform/C_BASE_1PCT/BACKGROUND']"
+C01,ordinary_finance = cap x previous-year real GDP (unlinked from K/delta),PASS,4.263256414560601e-14,n=2088
+C02,before-price funding cap = cap x previous real GDP (rows without a documented exception),PASS,4.263256414560601e-14,n=2041
+C03,ordinary funding cap = before-price cap + price effect,PASS,2.842170943040401e-14,n=1827
+C04,price effect <= 0 (price conversion never raises the funding cap),PASS,0.0,n=1827
+C05,"ordinary_authorized = min(wanted, funding cap)",PASS,0.0,n=2088
+C06,demand_shift = authorized - 0.15 x previous real GDP (pre-existing demand envelope removed),PASS,3.552713678800501e-14,n=2088
+C07,source_unidentified_real = realized formation (no observed funding source),PASS,0.0,n=2088
+C08,source_unidentified_nominal = real x deflator,PASS,8.526512829121202e-14,n=1827
+C09,envelope_minus_formation = before-price cap - formation (rows without the A/N3 funding-base exception),PASS,4.263256414560601e-14,n=2041
+C10,depreciation/GDP bridge: depreciation_gdp = delta x K_open / real GDP,PASS,1.6653345369377348e-16,n=2088
+C11,delta is not linked to cap: depreciation share of K constant while cap share of GDP constant,PASS,0.0,n=2088
+C12,funding shortfall flag: formation may exceed funded orders (INFO-level) - reported as count only,PASS,0.0,n=24
+G01,no additional issuance or credit: supplemental_issue = 0 in all scopes,PASS,0.0,n=8640
+G02,central ordinary issuance <= frame cap,PASS,0.0,n=2160
+G03,central net issuance = ordinary issuance (no other issuance source),PASS,0.0,n=2160
+G04,GG debt/PB/interest/uncovered = sum of three scopes,PASS,1.000017846308765e-09,n=8640
+C13,"funding source: the whole realized ordinary formation is recorded as source-unidentified (assumed cap, not observed)",INFO,,cap 0.2576 x previous GDP is a jointly assumed envelope (neutral 0.9 x cap = observed formation share); financing/tax/credit source not identified

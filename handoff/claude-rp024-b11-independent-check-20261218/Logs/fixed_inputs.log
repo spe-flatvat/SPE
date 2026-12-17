@@ -1,0 +1,21 @@
+F01      PASS               target folder file count = 202 (git archive of the fixed commit)  202
+F02      PASS               Manifest.csv: every listed file has the real SHA-256 and size  listed=200 bad=[]
+F03      PASS               SHA256SUMS.txt: every listed file has the real SHA-256  listed=201 bad=[]
+F04      PASS               self-reference: Manifest lists neither itself nor SHA256SUMS; SHA256SUMS lists Manifest but not itself  
+F05      PASS               coverage: every file except the two ledgers is in Manifest; every file except SHA256SUMS is in SHA256SUMS  unlisted(manifest)=[]
+F06-3357cf16 PASS               commit 3357cf16337a present in the full clone  commit
+F06-65bc170a PASS               commit 65bc170a9baa present in the full clone  commit
+F07-request PASS               Fixed_Inputs commit request = 441756b50666 exists  commit
+F07-B11-3 PASS               Fixed_Inputs commit B11-3 = 8e3ac9bd0304 exists  commit
+F07-B11-2 PASS               Fixed_Inputs commit B11-2 = a590a95ce948 exists  commit
+F07-B11-1 PASS               Fixed_Inputs commit B11-1 = 36969610f527 exists  commit
+F07-B10-5 PASS               Fixed_Inputs commit B10-5 = e841d10f4fe7 exists  commit
+F07-B10_Claude PASS               Fixed_Inputs commit B10_Claude = 67bbc8cf06c5 exists  commit
+F07-B9   PASS               Fixed_Inputs commit B9 = 9ce5e961a153 exists  commit
+F08-B11-3 PASS               B11-3 pinned folder: all Manifest entries match the real bytes at 8e3ac9bd  entries=41 bad=[]
+F08-B11-2 PASS               B11-2 pinned folder: all Manifest entries match the real bytes at a590a95c  entries=87 bad=[]
+F08-B11-1 PASS               B11-1 pinned folder: all Manifest entries match the real bytes at 36969610  entries=42 bad=[]
+F08-B10-5 PASS               B10-5 pinned folder: all Manifest entries match the real bytes at e841d10f  entries=71 bad=[]
+F08-B10-check PASS               B10-check pinned folder: all Manifest entries match the real bytes at 67bbc8cf  entries=86 bad=[]
+F08-B9   PASS               B9 pinned folder: all Manifest entries match the real bytes at 9ce5e961  entries=42 bad=[]
+SUMMARY {'PASS': 20}

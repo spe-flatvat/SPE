@@ -1,0 +1,25 @@
+id,name,status,max_abs_diff,detail
+S00,series matched between delivered Series_Summary and recompute,INFO,,"delivered rows=201 matched=201 (modes ['B10', 'B10ON', 'B112', 'B113', 'B113_reallocation', 'B113_uniform', 'B9'])"
+S01-signed_own_bg,signed_own_bg: delivered = independent recompute,PASS,6.821210263296962e-13,n=141
+S01-loss_only,loss_only: delivered = independent recompute,PASS,6.821210263296962e-13,n=141
+S01-signed_sq_bg,signed_sq_bg: delivered = independent recompute,PASS,9.094947017729282e-13,n=141
+S01-signed_bg_level_vs_sq,signed_bg_level_vs_sq: delivered = independent recompute,PASS,3.410605131648481e-13,n=141
+S01-signed_level_vs_b9,signed_level_vs_b9: delivered = independent recompute,PASS,7.958078640513122e-13,n=114
+S01-signed_bg_level_vs_b9,signed_bg_level_vs_b9: delivered = independent recompute,PASS,4.547473508864641e-13,n=114
+S01-signed_crisis_gap_change_vs_b9,signed_crisis_gap_change_vs_b9: delivered = independent recompute,PASS,8.526512829121202e-13,n=114
+S01-real_gdp_trn_2055,real_gdp_trn_2055: delivered = independent recompute,PASS,0.0,n=201
+S02-own_above,count of years crisis GDP above own peacetime (crisis series),PASS,,n=141
+S02b,peacetime rows: own_above delivered as 0 (by definition),PASS,,n=60
+S03-apparent_b9,apparent_b9: apparent-improvement year count recomputed,PASS,0.0,n=114 total=916
+S03-apparent_b10,apparent_b10: apparent-improvement year count recomputed,PASS,0.0,n=114 total=5
+S03-apparent_uniform,apparent_uniform: apparent-improvement year count recomputed,PASS,0.0,n=114 total=1408
+S04-physical_clear_year,physical_clear_year: delivered = recomputed (B9 definition; blank = not reached/not applicable),PASS,,match 201/201 []
+S04-gdp_recovery_year,gdp_recovery_year: delivered = recomputed (B9 definition; blank = not reached/not applicable),PASS,,match 201/201 []
+S04-household_recovery_year,household_recovery_year: delivered = recomputed (B9 definition; blank = not reached/not applicable),PASS,,match 201/201 []
+S04-fiscal_recovery_year,fiscal_recovery_year: delivered = recomputed (B9 definition; blank = not reached/not applicable),PASS,,match 201/201 []
+S05-B113_uniform-apparent_b9,B113_uniform: total apparent-improvement years vs b9 (27 crisis series x 29-30 years),INFO,,sum=13 gapimp=17
+S05-B113_uniform-apparent_b10,B113_uniform: total apparent-improvement years vs b10 (27 crisis series x 29-30 years),INFO,,sum=0 gapimp=0
+S05-B113_reallocation-apparent_b9,B113_reallocation: total apparent-improvement years vs b9 (27 crisis series x 29-30 years),INFO,,sum=46 gapimp=52
+S05-B113_reallocation-apparent_b10,B113_reallocation: total apparent-improvement years vs b10 (27 crisis series x 29-30 years),INFO,,sum=0 gapimp=0
+T01-own_above,N3 crisis years above own peacetime (9 crisis series) uniform -> reallocation,INFO,,105.00 -> 119.00
+T01-loss_only,N3 loss-only cumulative (9 crisis series) uniform -> reallocation,INFO,,2872.69 -> 2666.13

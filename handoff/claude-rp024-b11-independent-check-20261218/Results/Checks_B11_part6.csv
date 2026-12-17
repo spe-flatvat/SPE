@@ -1,0 +1,35 @@
+id,name,status,max_abs_diff,detail
+I03,"labor index differs from B10-5 (INFO): lower by up to the shown fraction; skill factor is 1.0 in the check series, so it is not the B10-2 skill factor; presumably endogenous (labor follows output/demand) - cause not isolated",INFO,0.01000000000000014,"mean rel diff -0.0041; by method {'B113_reallocation': -0.004, 'B113_uniform': -0.0043}"
+I01,technology index equals B10-5 (unchanged growth/technology input),PASS,0.0,n=2160
+I02,direct disruption factor equals B10-5,PASS,0.0,n=2160
+I04,"Taiwan damage (real) equals B10-5 (fixed disaster rate, old-exposure basis)",PASS,0.0,n=1620
+I05,workforce limit equals B10-5,PASS,0.0,n=1620
+I06,"Nankai damage: anchored to the old capital proxy, differs from B10-5 by at most (INFO)",INFO,0.028908672714635486,sum diff relative: 0.999751..1.000000
+A00,"A_Compatibility.csv rows (A route, 3 policies x 4 risks x 30 yrs x 2 methods)",PASS,,"rows=720 cols=['mode', 'condition', 'path', 'risk_case', 'policy', 'year', 'A_legacy_core', 'C_legacy_core', 'gap', 'A_inherited_price', 'A_effective_price', 'source']"
+A01,A_Compatibility.source values (INFO),INFO,,"{'NATIVE_NEW': 630, 'B11-2ケース7固定': 90}"
+A02,inherited price missing rows are marked: source of NaN rows (N/A provenance),INFO,,NaN inherited-price rows=90; sources among NaN: {'B11-2ケース7固定': 90}; by mode {'B113_uniform': 90}
+A04-B113_uniform-BACKGROUND,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33311313898542,
+A05-B113_uniform-BACKGROUND,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.2232914406658892,years differing > 1e-6: 8
+A04-B113_uniform-TAIWAN,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33272826531532,
+A05-B113_uniform-TAIWAN,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.531939059082788,years differing > 1e-6: 9
+A04-B113_uniform-NANKAI,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33311313898542,
+A05-B113_uniform-NANKAI,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.2232914406658892,years differing > 1e-6: 12
+A06-SQ,"A legacy core in B11 vs fixed B10-5 (SQ, Nankai): identical (restored core unchanged)",PASS,0.0,
+A06-F,"A legacy core in B11 vs fixed B10-5 (F, Nankai): identical (restored core unchanged)",PASS,0.0,
+A06-N3,"A legacy core in B11 vs fixed B10-5 (N3, Nankai): DIFFERS",INFO,3.2232914406658892,
+A04-B113_uniform-COMPOUND,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33272826531532,
+A05-B113_uniform-COMPOUND,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.531939059082788,years differing > 1e-6: 14
+A04-B113_reallocation-BACKGROUND,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33311313898542,
+A05-B113_reallocation-BACKGROUND,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.20966376236197,years differing > 1e-6: 8
+A04-B113_reallocation-TAIWAN,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33272826531532,
+A05-B113_reallocation-TAIWAN,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.531939059082788,years differing > 1e-6: 9
+A04-B113_reallocation-NANKAI,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33311313898542,
+A05-B113_reallocation-NANKAI,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.20966376236197,years differing > 1e-6: 12
+A04-B113_reallocation-COMPOUND,A is not a copy of C: legacy core and capacity differ from C,PASS,65.33272826531532,
+A05-B113_reallocation-COMPOUND,"FINDING: A route, N3 legacy demand core vs SQ (B10-5: equal within 0.026); B11 N3 core is lower in the years listed",INFO,3.531939059082788,years differing > 1e-6: 14
+A03,A: legacy demand core in the ledger = A_Compatibility legacy core,PASS,0.0,n=720
+V01,"F revised VAT policy inputs (standard rate, food rate, fixed basket index, relief rate, coverages) in my re-execution equal the fixed B10-5 trace",PASS,,cells=7980 bad=[]
+V02,"F VAT rates: standard 10%->5%, food 8%->1%->5% path; statutory basket index path from the trace (INFO)",INFO,,standard_rate range 0.05..0.1; food_rate 0.01..0.08
+V03,Native_Schedules.json (delivered) equals the Schedule.json produced by my re-execution (6 jobs),PASS,,mismatched=[]
+V04,B2-3 (facility) / B2-4 (feedback) are not among the dependencies of my re-executed runs,PASS,,jobs with hits=[]
+V05,"50:50 split of F transition/VAT proceeds, N3 B1-fixed tax rate: only verifiable through the fixed native validations (not independently re-derived here)",INFO,,the 50:50 rule and the B1 N3 tax are fixed inputs read by the pinned runner; I compared outputs only through re-execution parity and through the delivered native validation (Checks.csv F_statutory_VAT rows)

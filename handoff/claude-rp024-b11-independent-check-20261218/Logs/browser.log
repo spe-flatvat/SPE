@@ -1,0 +1,12 @@
+{'browser': '153.0.8010.12', 'views': 1876, 'cells': 168840, 'uncomputed_views': 17, 'mismatch_count': 0, 'basis_views': 1800, 'basis_cells': 162000, 'basis_mismatch_count': 0}
+UI01     PASS               real browser 390px: displayed table = annual CSV for every computed route x version x risk x metric  views=1876 cells=168840 uncomputed(status shown)=17 mismatches=0 browser=153.0.8010.12
+UI02     PASS               difference / cumulative views (5 baselines x 2) = my own computation from the annual CSVs  views=1800 cells=162000 mismatches=0
+UI03     PASS               no horizontal overflow in any view  overflow views=0
+UI04     PASS               no console errors / page errors / external HTTP requests  console=0 page=0 external=0
+UI05     PASS               in-page link targets exist in the delivered folder  links=4 missing=[]
+UI06     PASS               default view = uniform-delivery method (B113_uniform)  B113_uniform
+UI07     PASS               page states: provisional funding cap, renewal priority is a conditional candidate, no formal calibration/adoption/policy ranking judgement; unidentified/unconnected items  
+UI08     PASS               page distinguishes conditional central debt (balance) from uncovered need (annual shortfall) in a sentence  sentence: 条件付き中央債務は残高、中央未充当は当年の未充足額です
+UI09     INFO               legend counts by baseline switches  {'own=True,common=True': 6, 'own=True,common=False': 6, 'own=False,common=True': 4, 'own=False,common=False': 3}
+UI10     INFO               CSV link produces data for the displayed series (INFO)  href=Annual/C_NEGATIVE_M05__B113_reallocation__COMPOUND.csv lines=None
+SUMMARY {'PASS': 8, 'INFO': 2}

@@ -1,0 +1,11 @@
+id,name,status,max_abs_diff,detail
+UI01,real browser 390px: displayed table = annual CSV for every computed route x version x risk x metric,PASS,,views=1876 cells=168840 uncomputed(status shown)=17 mismatches=0 browser=153.0.8010.12
+UI02,difference / cumulative views (5 baselines x 2) = my own computation from the annual CSVs,PASS,,views=1800 cells=162000 mismatches=0
+UI03,no horizontal overflow in any view,PASS,,overflow views=0
+UI04,no console errors / page errors / external HTTP requests,PASS,,console=0 page=0 external=0
+UI05,in-page link targets exist in the delivered folder,PASS,,links=4 missing=[]
+UI06,default view = uniform-delivery method (B113_uniform),PASS,,B113_uniform
+UI07,"page states: provisional funding cap, renewal priority is a conditional candidate, no formal calibration/adoption/policy ranking judgement; unidentified/unconnected items",PASS,,
+UI08,page distinguishes conditional central debt (balance) from uncovered need (annual shortfall) in a sentence,PASS,,sentence: 条件付き中央債務は残高、中央未充当は当年の未充足額です
+UI09,legend counts by baseline switches,INFO,,"{'own=True,common=True': 6, 'own=True,common=False': 6, 'own=False,common=True': 4, 'own=False,common=False': 3}"
+UI10,CSV link produces data for the displayed series (INFO),INFO,,href=Annual/C_NEGATIVE_M05__B113_reallocation__COMPOUND.csv lines=None

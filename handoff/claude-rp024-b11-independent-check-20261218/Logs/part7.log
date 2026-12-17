@@ -1,0 +1,18 @@
+N1       PASS            0  prevailing weakness / expansion = min of the previous two annual observations  n=4320
+N2       PASS     4.26e-14  demand shift = authorized - 0.15 x previous real GDP (B11 pre-existing envelope)  n=2088
+N2b      PASS     1.42e-14  pre-existing demand envelope = 0.15 x previous-year real GDP  n=2088
+N3       PASS     5.68e-14  ordinary wanted = ordinary finance x (0.9 - min(2 x weakness, 35pt) + min(2 x expansion, 10pt))  n=2088
+N4       PASS     2.85e-14  authorized = min(wanted, funding cap) and unfunded = max(wanted - cap, 0)  n=4176
+N5       PASS     2.22e-16  skill factor = 1 - min(0.10 x prevailing weakness, 0.5%)  n=2088
+N6       PASS     1.99e-16  weakness signal = min(idle capacity, larger of realized-sales decline and desired-demand decline)  n=2088
+N7       PASS     4.31e-14  replacement shortfall = max(depreciation - realized formation, 0)  n=2088
+N8       PASS            0  no extra disposal of capital  n=2160
+N9       PASS     5.68e-14  ledger depreciation = 0.0779 x opening capital (B11 parameter)  n=2088
+N10      PASS     4.55e-13  native supply = 580 x tech x shock x ((K-damage)/K0)^0.35 x (L/L0)^0.65 with K0 = 2.8388 x 580  n=2088
+N11      PASS     4.26e-14  ordinary finance = 0.2576 x previous real GDP  n=2088
+P1       PASS     3.19e-16  log inflation = sum of seven components (external, inertia, demand, idle, cost, productivity, shock)  n=2088
+P2       PASS     8.88e-16  adjusted deflator(t) = adjusted deflator(t-1) x exp(log inflation)  n=2088
+P3       PASS     6.42e-17  external reference enters at 0.5 x ln(1.02) per year (2% reference)  n=2088
+P4       PASS     4.44e-16  GDP deflator in the ledger = adjusted deflator (one price state; no second price path multiplied)  n=2160
+N11x     INFO               native ordinary funding base exceptions (A/N3 demand-bound years; rows where before-price cap != 0.2576 x previous GDP) (INFO)  [('B113_reallocation__A_NEGATIVE_M05', 24), ('B113_uniform__A_NEGATIVE_M05', 15), ('B113_uniform__A_NEGATIVE_M05', 8)]
+SUMMARY {'PASS': 16, 'INFO': 1}

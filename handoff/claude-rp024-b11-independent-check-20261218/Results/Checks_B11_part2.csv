@@ -1,0 +1,36 @@
+id,name,status,max_abs_diff,detail
+L01,uniform_formation = available_orders x delivery_ratio,PASS,5.684341886080802e-14,n=1044 bad=0
+L02,ordinary_preallocation_delivered = identifiable ordinary orders x ratio,PASS,5.684341886080802e-14,n=1044 bad=0
+L03,"donor = min(max(0,consumption increment) x ratio, resource room [supply-based])",PASS,7.105427357601002e-15,n=1044 bad=0
+L03b,same with room based on realized real GDP,PASS,7.105427357601002e-15,n=1044 bad=0
+L04,"transfer = min(donor, ordinary unfilled order, wear shortfall)",PASS,4.263256414560601e-14,n=1044 bad=0
+L05,formation = uniform formation + transfer,PASS,5.684341886080802e-14,n=1044 bad=0
+L06,Annual transfer = Investment transfer,PASS,0.0,n=1080 bad=0
+L07,consumption debit = transfer,PASS,0.0,n=1044 bad=0
+L08,consumption_real = native proxy - transfer,PASS,1.1368683772161603e-13,n=1080 bad=0
+L09,investment_real = native proxy + transfer (consumption fall = investment rise),PASS,2.842170943040401e-14,n=1080 bad=0
+L10,consumption + investment unchanged by the switch,PASS,1.1368683772161603e-13,n=1080 bad=0
+L11,"donor, transfer >= 0; transfer <= donor",PASS,0.0,n=1044 bad=0
+L12,transfer <= wear shortfall (replacement ceiling),PASS,0.0,n=1044 bad=0
+L13,formation <= ordered (available) orders (ordered formation ceiling),PASS,0.0,n=1044 bad=0
+L14,transfer <= ordinary unfilled orders,PASS,0.0,n=1044 bad=0
+L15,consumption stays non-negative,PASS,0.0,n=1080 bad=0
+M01,ledger consumption_debit = transfer,PASS,0.0,n=1044 bad=0
+M02,ledger mobilizable_before = donor,PASS,0.0,n=1044 bad=0
+M03,ledger mobilizable_after = donor - transfer,PASS,5.329070518200751e-15,n=1044 bad=0
+M04,ordinary_delivered = pre-allocation ordinary delivery + transfer,PASS,4.263256414560601e-14,n=1044 bad=0
+M05,"replacement_delivered = min(formation, wear)",PASS,5.684341886080802e-14,n=1044 bad=0
+M06,expansion_delivered = formation - replacement,PASS,5.684341886080802e-14,n=1044 bad=0
+M07,policy_and_other delivered = formation - ordinary delivered,PASS,2.886579864025407e-14,n=1044 bad=0
+M08,policy_and_other delivered = policy orders x delivery ratio (policy orders not displaced),PASS,2.4868995751603507e-14,n=1044 bad=0
+M09,unmet_ordinary = identifiable ordinary orders - ordinary delivered,PASS,4.440892098500626e-14,n=1044 bad=0
+M10,resource_gdp = realized real GDP (output),PASS,0.0,n=1080 bad=0
+M12,protected gross recovery = 1.2 x repair work (peacetime: 0); 1.2 is a ledger-observed constant ratio,PASS,8.881784197001252e-16,n=1053 bad=0
+M11,resource ceiling: formation + unspent donor + protected gross recovery <= resource (output),PASS,0.0,n=1044 bad=0
+N01,up to the first transfer year: K_open identical to uniform method,PASS,0.0,n=64 bad=0
+N02,up to and including the first transfer year: desired demand identical to uniform (no double add),PASS,0.0,n=64 bad=0
+N03,next-year K_open uplift vs uniform = this-year formation uplift (reflected once),PASS,3.694822225952521e-13,n=32 bad=0
+N04,first-transfer-year formation uplift = transfer,PASS,3.497202527569243e-14,n=32 bad=0
+U01,uniform method: allocation transfer absent or zero,PASS,0.0,n=1080 bad=0
+U02,uniform method: K stock-flow and formation = available x ratio,PASS,5.684341886080802e-14,n=1044 bad=0
+L90,"transfer activity (INFO): rows with transfer>0, binding constraint counts, total",INFO,,"{'n_rows': 1044, 'n_transfer': 536, 'n_room_binds': 0, 'n_wear_binds': 193, 'n_order_binds': 139, 'n_donor_binds': 204, 'sumtr': 3364.160704861658}"

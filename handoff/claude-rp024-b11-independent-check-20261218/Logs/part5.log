@@ -1,0 +1,32 @@
+A01      PASS               raw ESRI workbooks (fcm1n, a3, ss1, s22n): SHA-256 = Sources.csv saved_sha256  4/4
+A02a     PASS     2.78e-17  nonhousing 2020-24 mean formation/GDP = 23.185975% (re-extracted from raw)  n=1
+A02b     PASS     2.78e-17  nonhousing 2020-24 mean CFC/GDP = 22.114689% (raw)  n=1
+A02c     PASS            0  ratio of mean shares = 1.048442 (raw)  n=1
+A02d     PASS     4.44e-16  K/GDP (mean opening nonhousing stock/GDP, current price) = 2.8387741187228124 (raw)  n=1
+A02e     PASS            0  delta = mean CFC/GDP / mean opening K/GDP = 0.07790225103535901 (raw)  n=1
+A02f     PASS     5.55e-17  cap = mean formation/GDP / 0.9 = 0.2576219467189541 (assumed neutral share 0.9; not an observation)  n=1
+A03      INFO               distinction: mean of annual formation/CFC ratios vs ratio of mean shares (INFO)  mean of ratios=1.048499; ratio of means=1.048442; delta by mean of annual (CFC/K)=0.077908
+A04      INFO               scope/valuation limits of the observed values (INFO)  nominal current-price stocks and flows (not real, not chain-linked); includes all non-dwelling assets (land improvements, IP, defence, cultivated); CFC is accounting depreciation (not physical service loss); GDP-based shares include pre-2026 prices only; no observation of orders, delivery rates or funding caps
+A05      PASS     5.55e-17  delivered SNA_Bridge nonhousing 2020-24 equals my raw re-extraction (formation, CFC, open K)  n=15
+B01      PASS               Cases.json: both methods use identical case-7 constants (k, delta, cap, neutral, unlinked)  {'k': 2.8387741187228124, 'delta': 0.07790225103535901, 'cap': 0.2576219467189541, 'neutral': 0.9, 'linked': False}
+B02      PASS               Fixed_Inputs.json common constants = Cases.json; no effective-K / additional issue / additional credit  
+C02x     INFO         8.93  FINDING: A route, policy N3: before-price funding cap is below cap x previous real GDP in some demand-bound late years (B10-5 had exactly 0.15 x previous GDP); cause not identifiable from ledger columns  series=8 years=47; policies=['N3']; routes=['A_NEGATIVE_M05']
+C14      INFO               Investment ledgers lacking funding-price/source columns (INFO)  3 files: ['B113_uniform/A_NEGATIVE_M05/BACKGROUND', 'B113_uniform/C_NEGATIVE_M05/COMPOUND', 'B113_uniform/C_BASE_1PCT/BACKGROUND']
+C01      PASS     4.26e-14  ordinary_finance = cap x previous-year real GDP (unlinked from K/delta)  n=2088
+C02      PASS     4.26e-14  before-price funding cap = cap x previous real GDP (rows without a documented exception)  n=2041
+C03      PASS     2.84e-14  ordinary funding cap = before-price cap + price effect  n=1827
+C04      PASS            0  price effect <= 0 (price conversion never raises the funding cap)  n=1827
+C05      PASS            0  ordinary_authorized = min(wanted, funding cap)  n=2088
+C06      PASS     3.55e-14  demand_shift = authorized - 0.15 x previous real GDP (pre-existing demand envelope removed)  n=2088
+C07      PASS            0  source_unidentified_real = realized formation (no observed funding source)  n=2088
+C08      PASS     8.53e-14  source_unidentified_nominal = real x deflator  n=1827
+C09      PASS     4.26e-14  envelope_minus_formation = before-price cap - formation (rows without the A/N3 funding-base exception)  n=2041
+C10      PASS     1.67e-16  depreciation/GDP bridge: depreciation_gdp = delta x K_open / real GDP  n=2088
+C11      PASS            0  delta is not linked to cap: depreciation share of K constant while cap share of GDP constant  n=2088
+C12      PASS            0  funding shortfall flag: formation may exceed funded orders (INFO-level) - reported as count only  n=24
+G01      PASS            0  no additional issuance or credit: supplemental_issue = 0 in all scopes  n=8640
+G02      PASS            0  central ordinary issuance <= frame cap  n=2160
+G03      PASS            0  central net issuance = ordinary issuance (no other issuance source)  n=2160
+G04      PASS        1e-09  GG debt/PB/interest/uncovered = sum of three scopes  n=8640
+C13      INFO               funding source: the whole realized ordinary formation is recorded as source-unidentified (assumed cap, not observed)  cap 0.2576 x previous GDP is a jointly assumed envelope (neutral 0.9 x cap = observed formation share); financing/tax/credit source not identified
+SUMMARY {'PASS': 26, 'INFO': 5}

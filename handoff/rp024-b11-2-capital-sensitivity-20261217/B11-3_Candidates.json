@@ -1,0 +1,473 @@
+{
+  "adoption": "OWNER_DECISION_PENDING",
+  "observed_nonhousing": {
+    "formation_gdp": 0.23185975204705872,
+    "depreciation_gdp": 0.22114689402942458,
+    "formation_cfc_ratio_of_average_shares": 1.0484422721135245
+  },
+  "unidentified": [
+    "funding sources",
+    "ex ante wanted orders",
+    "delivery capacity and timing",
+    "capital services and productive asset scope",
+    "replacement and reconstruction overlap"
+  ],
+  "next_comparison": [
+    "track asset-specific depreciation and effective capital separately",
+    "compare alternative finance sources under resource and cash closure",
+    "separate B10's nominal price response from real quantities",
+    "keep the native control and compare recovery against same-case peacetime"
+  ],
+  "cases": [
+    {
+      "case_id": "B10_control",
+      "status": "reference",
+      "reason": "fixed native reexecution",
+      "settings": {
+        "k": 3,
+        "delta": 0.05,
+        "cap": 0.15,
+        "neutral": 0.9,
+        "linked": true
+      },
+      "metrics_C_NEGATIVE_M05_BACKGROUND": [
+        {
+          "policy": "F",
+          "real_gdp_trn_2055": 408.2807276940055,
+          "capital_retention_2055": 0.826226328768137,
+          "mean_formation_gdp": 0.1429355916504653,
+          "mean_depreciation_gdp": 0.16483096723650437,
+          "mean_formation_cfc": 0.8688223598715817,
+          "supply_years": 24.0,
+          "cum_delta_gdp_b10": 0.0,
+          "delta_b10_gg_pb_2055": 0.0,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        },
+        {
+          "policy": "N3",
+          "real_gdp_trn_2055": 402.6360292892911,
+          "capital_retention_2055": 0.7912791944893874,
+          "mean_formation_gdp": 0.13937484325245736,
+          "mean_depreciation_gdp": 0.16618266552273483,
+          "mean_formation_cfc": 0.8392101142207715,
+          "supply_years": 2.0,
+          "cum_delta_gdp_b10": 0.0,
+          "delta_b10_gg_pb_2055": 0.0,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        },
+        {
+          "policy": "SQ",
+          "real_gdp_trn_2055": 402.43635653467067,
+          "capital_retention_2055": 0.8025004883344223,
+          "mean_formation_gdp": 0.1387068296834721,
+          "mean_depreciation_gdp": 0.1636526930076406,
+          "mean_formation_cfc": 0.8488605844453063,
+          "supply_years": 24.0,
+          "cum_delta_gdp_b10": 0.0,
+          "delta_b10_gg_pb_2055": 0.0,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        }
+      ]
+    },
+    {
+      "case_id": "initial_scope_only_nh",
+      "status": "normalization_diagnostic",
+      "reason": "changes effective opening K while keeping legacy disaster exposure unchanged",
+      "settings": {
+        "k": 2.8387741187228124,
+        "delta": 0.05,
+        "cap": 0.15,
+        "neutral": 0.9,
+        "linked": false
+      },
+      "metrics_C_NEGATIVE_M05_BACKGROUND": [
+        {
+          "policy": "F",
+          "real_gdp_trn_2055": 416.3083877673618,
+          "capital_retention_2055": 0.8736436725522473,
+          "mean_formation_gdp": 0.14378426150665938,
+          "mean_depreciation_gdp": 0.15888028729108855,
+          "mean_formation_cfc": 0.9070935687791443,
+          "supply_years": 24.0,
+          "cum_delta_gdp_b10": 135.4372770134744,
+          "delta_b10_gg_pb_2055": 2.7203594859999924,
+          "delta_b10_central_uncovered_need_2055": -4.443313387291241
+        },
+        {
+          "policy": "N3",
+          "real_gdp_trn_2055": 406.44088711563234,
+          "capital_retention_2055": 0.8211376316860162,
+          "mean_formation_gdp": 0.13919444364493855,
+          "mean_depreciation_gdp": 0.16122317910851564,
+          "mean_formation_cfc": 0.8645783243453083,
+          "supply_years": 0.0,
+          "cum_delta_gdp_b10": -22.743535134289345,
+          "delta_b10_gg_pb_2055": 1.0679007749999982,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        },
+        {
+          "policy": "SQ",
+          "real_gdp_trn_2055": 409.66007809356876,
+          "capital_retention_2055": 0.8442432654047111,
+          "mean_formation_gdp": 0.13889026629736004,
+          "mean_depreciation_gdp": 0.15747653524875432,
+          "mean_formation_cfc": 0.8835992379121408,
+          "supply_years": 22.0,
+          "cum_delta_gdp_b10": 120.77187164882213,
+          "delta_b10_gg_pb_2055": 2.481549016999992,
+          "delta_b10_central_uncovered_need_2055": -3.903820879196644
+        }
+      ]
+    },
+    {
+      "case_id": "nonhousing_retention_normalized_K3",
+      "status": "isolated_loss_stress",
+      "reason": "quantifies loss without simultaneously assuming funding capacity",
+      "settings": {
+        "k": 3,
+        "delta": 0.07790225103535901,
+        "cap": 0.15,
+        "neutral": 0.9,
+        "linked": false
+      },
+      "metrics_C_NEGATIVE_M05_BACKGROUND": [
+        {
+          "policy": "F",
+          "real_gdp_trn_2055": 324.8342749752743,
+          "capital_retention_2055": 0.4212551782714302,
+          "mean_formation_gdp": 0.12866936257894554,
+          "mean_depreciation_gdp": 0.20657329961760448,
+          "mean_formation_cfc": 0.6229903443746706,
+          "supply_years": 27.0,
+          "cum_delta_gdp_b10": -1483.2578793313742,
+          "delta_b10_gg_pb_2055": -29.784901472,
+          "delta_b10_central_uncovered_need_2055": 39.35594333361755
+        },
+        {
+          "policy": "N3",
+          "real_gdp_trn_2055": 331.9835623256493,
+          "capital_retention_2055": 0.4554787692752113,
+          "mean_formation_gdp": 0.13764348196550077,
+          "mean_depreciation_gdp": 0.2100523746245158,
+          "mean_formation_cfc": 0.6566306601113597,
+          "supply_years": 27.0,
+          "cum_delta_gdp_b10": -889.6099991947183,
+          "delta_b10_gg_pb_2055": -15.899439173000005,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        },
+        {
+          "policy": "SQ",
+          "real_gdp_trn_2055": 320.60206225424656,
+          "capital_retention_2055": 0.41053888994896215,
+          "mean_formation_gdp": 0.125857572104919,
+          "mean_depreciation_gdp": 0.2056713652627735,
+          "mean_formation_cfc": 0.6119217933085145,
+          "supply_years": 27.0,
+          "cum_delta_gdp_b10": -1443.940472576311,
+          "delta_b10_gg_pb_2055": -30.929163255000006,
+          "delta_b10_central_uncovered_need_2055": 40.85543230311895
+        }
+      ]
+    },
+    {
+      "case_id": "neutral_utilization_100",
+      "status": "bounded_diagnostic",
+      "reason": "keeps the existing envelope; tests reserve utilization with no new funding source",
+      "settings": {
+        "k": 3,
+        "delta": 0.05,
+        "cap": 0.15,
+        "neutral": 1,
+        "linked": false
+      },
+      "metrics_C_NEGATIVE_M05_BACKGROUND": [
+        {
+          "policy": "F",
+          "real_gdp_trn_2055": 413.69871215548653,
+          "capital_retention_2055": 0.8572245018731091,
+          "mean_formation_gdp": 0.14970765603360625,
+          "mean_depreciation_gdp": 0.16818547037209655,
+          "mean_formation_cfc": 0.894156113282737,
+          "supply_years": 28.0,
+          "cum_delta_gdp_b10": 195.89063994223733,
+          "delta_b10_gg_pb_2055": 1.8786239629999955,
+          "delta_b10_central_uncovered_need_2055": -3.3584179342576945
+        },
+        {
+          "policy": "N3",
+          "real_gdp_trn_2055": 411.3631100377416,
+          "capital_retention_2055": 0.8587965961456113,
+          "mean_formation_gdp": 0.15452198688654564,
+          "mean_depreciation_gdp": 0.17308843817614572,
+          "mean_formation_cfc": 0.8953472797646499,
+          "supply_years": 1.0,
+          "cum_delta_gdp_b10": 166.7887943099231,
+          "delta_b10_gg_pb_2055": 2.516859541999999,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        },
+        {
+          "policy": "SQ",
+          "real_gdp_trn_2055": 409.5350591437526,
+          "capital_retention_2055": 0.8415923703422165,
+          "mean_formation_gdp": 0.14714952440704282,
+          "mean_depreciation_gdp": 0.16765885027470268,
+          "mean_formation_cfc": 0.8815393258764286,
+          "supply_years": 25.0,
+          "cum_delta_gdp_b10": 238.56874966488522,
+          "delta_b10_gg_pb_2055": 2.404895246999999,
+          "delta_b10_central_uncovered_need_2055": -4.112641408546814
+        }
+      ]
+    },
+    {
+      "case_id": "nonhousing_2020_2024_envelope90",
+      "status": "conditional_scope_and_funding_stress",
+      "reason": "near observed formation rates; test documented scope and funding before calibration",
+      "settings": {
+        "k": 2.8387741187228124,
+        "delta": 0.07790225103535901,
+        "cap": 0.2576219467189541,
+        "neutral": 0.9,
+        "linked": false
+      },
+      "metrics_C_NEGATIVE_M05_BACKGROUND": [
+        {
+          "policy": "F",
+          "real_gdp_trn_2055": 409.89223071462567,
+          "capital_retention_2055": 0.8325405475524282,
+          "mean_formation_gdp": 0.22741203522457223,
+          "mean_depreciation_gdp": 0.2482423982057712,
+          "mean_formation_cfc": 0.9192894347332128,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": 133.66862641630877,
+          "delta_b10_gg_pb_2055": -7.277750949999998,
+          "delta_b10_central_uncovered_need_2055": 15.098191245261411
+        },
+        {
+          "policy": "N3",
+          "real_gdp_trn_2055": 422.3589528192595,
+          "capital_retention_2055": 0.9177756031550242,
+          "mean_formation_gdp": 0.24450713062658508,
+          "mean_depreciation_gdp": 0.2550887703862605,
+          "mean_formation_cfc": 0.962210939749317,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": 851.1442405241581,
+          "delta_b10_gg_pb_2055": 5.0146398959999985,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        },
+        {
+          "policy": "SQ",
+          "real_gdp_trn_2055": 406.813944142087,
+          "capital_retention_2055": 0.8248452976836047,
+          "mean_formation_gdp": 0.22643901190640175,
+          "mean_depreciation_gdp": 0.24828739496489718,
+          "mean_formation_cfc": 0.9152102263356497,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": 196.48690960005678,
+          "delta_b10_gg_pb_2055": -3.4710309160000037,
+          "delta_b10_central_uncovered_need_2055": 10.780570482994804
+        }
+      ]
+    },
+    {
+      "case_id": "nonhousing_2020_2024_envelope100",
+      "status": "paired_hypothesis",
+      "reason": "same neutral wanted amount; separates envelope and expansion headroom",
+      "settings": {
+        "k": 2.8387741187228124,
+        "delta": 0.07790225103535901,
+        "cap": 0.23185975204705872,
+        "neutral": 1.0,
+        "linked": false
+      },
+      "metrics_C_NEGATIVE_M05_BACKGROUND": [
+        {
+          "policy": "F",
+          "real_gdp_trn_2055": 393.9866289951498,
+          "capital_retention_2055": 0.7412847258015556,
+          "mean_formation_gdp": 0.2068676305453425,
+          "mean_depreciation_gdp": 0.23871961181440476,
+          "mean_formation_cfc": 0.8682968730871313,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": -137.16488302614903,
+          "delta_b10_gg_pb_2055": -10.984381182999996,
+          "delta_b10_central_uncovered_need_2055": 19.435711940894826
+        },
+        {
+          "policy": "N3",
+          "real_gdp_trn_2055": 408.9721820100089,
+          "capital_retention_2055": 0.8354396292825759,
+          "mean_formation_gdp": 0.22647238392198987,
+          "mean_depreciation_gdp": 0.24660148299228177,
+          "mean_formation_cfc": 0.9207437955211126,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": 609.0590166085475,
+          "delta_b10_gg_pb_2055": 1.5228437970000002,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        },
+        {
+          "policy": "SQ",
+          "real_gdp_trn_2055": 390.7035391114865,
+          "capital_retention_2055": 0.7326213102078841,
+          "mean_formation_gdp": 0.20554352708791904,
+          "mean_depreciation_gdp": 0.23860191246965776,
+          "mean_formation_cfc": 0.8631548858391701,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": -75.74675403248966,
+          "delta_b10_gg_pb_2055": -8.115752901000008,
+          "delta_b10_central_uncovered_need_2055": 16.291467296794913
+        }
+      ]
+    },
+    {
+      "case_id": "linked_envelope_at_nh_scale",
+      "status": "structural_control",
+      "reason": "keeps the 90-percent neutral replacement ratio at the new K and loss rate",
+      "settings": {
+        "k": 2.8387741187228124,
+        "delta": 0.07790225103535901,
+        "cap": 0.22114689402942458,
+        "neutral": 0.9,
+        "linked": true
+      },
+      "metrics_C_NEGATIVE_M05_BACKGROUND": [
+        {
+          "policy": "F",
+          "real_gdp_trn_2055": 385.741435008426,
+          "capital_retention_2055": 0.6969811785740538,
+          "mean_formation_gdp": 0.1956244543122147,
+          "mean_depreciation_gdp": 0.23276851221299366,
+          "mean_formation_cfc": 0.841287056352609,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": -313.3772543535125,
+          "delta_b10_gg_pb_2055": -13.128113811000006,
+          "delta_b10_central_uncovered_need_2055": 21.931984987797485
+        },
+        {
+          "policy": "N3",
+          "real_gdp_trn_2055": 397.3403263200512,
+          "capital_retention_2055": 0.7712343618569565,
+          "mean_formation_gdp": 0.21110805285399345,
+          "mean_depreciation_gdp": 0.23868233507994746,
+          "mean_formation_cfc": 0.8855814284109526,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": 372.53336091141426,
+          "delta_b10_gg_pb_2055": -1.4037379230000013,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        },
+        {
+          "policy": "SQ",
+          "real_gdp_trn_2055": 382.33311771164824,
+          "capital_retention_2055": 0.6878067097113432,
+          "mean_formation_gdp": 0.1941040594731949,
+          "mean_depreciation_gdp": 0.2325498591175842,
+          "mean_formation_cfc": 0.8355001058669606,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": -254.26969189723746,
+          "delta_b10_gg_pb_2055": -10.704657923,
+          "delta_b10_central_uncovered_need_2055": 19.428969405406477
+        }
+      ]
+    },
+    {
+      "case_id": "funding_only",
+      "status": "isolated_upper_stress",
+      "reason": "tests response to expansion with baseline loss calibration",
+      "settings": {
+        "k": 3,
+        "delta": 0.05,
+        "cap": 0.2576219467189541,
+        "neutral": 0.9,
+        "linked": false
+      },
+      "metrics_C_NEGATIVE_M05_BACKGROUND": [
+        {
+          "policy": "F",
+          "real_gdp_trn_2055": 488.70568875484696,
+          "capital_retention_2055": 1.3689006584988717,
+          "mean_formation_gdp": 0.24113729721490446,
+          "mean_depreciation_gdp": 0.2018812232152815,
+          "mean_formation_cfc": 1.2184488081400624,
+          "supply_years": 20.0,
+          "cum_delta_gdp_b10": 1536.1949581803706,
+          "delta_b10_gg_pb_2055": 18.110725426000002,
+          "delta_b10_central_uncovered_need_2055": -26.693798964735528
+        },
+        {
+          "policy": "N3",
+          "real_gdp_trn_2055": 432.68106528112617,
+          "capital_retention_2055": 1.2477756247394167,
+          "mean_formation_gdp": 0.23605575131697756,
+          "mean_depreciation_gdp": 0.20980767072203116,
+          "mean_formation_cfc": 1.1541550290526534,
+          "supply_years": 6.0,
+          "cum_delta_gdp_b10": 963.7980712350645,
+          "delta_b10_gg_pb_2055": 13.131267528000002,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        },
+        {
+          "policy": "SQ",
+          "real_gdp_trn_2055": 478.79751088749856,
+          "capital_retention_2055": 1.322132123482131,
+          "mean_formation_gdp": 0.2354795509939152,
+          "mean_depreciation_gdp": 0.20132377782234714,
+          "mean_formation_cfc": 1.194307089303279,
+          "supply_years": 14.0,
+          "cum_delta_gdp_b10": 1482.8806364263928,
+          "delta_b10_gg_pb_2055": 20.041028948999994,
+          "delta_b10_central_uncovered_need_2055": -11.134648708925788
+        }
+      ]
+    },
+    {
+      "case_id": "all_2020_2024_envelope90",
+      "status": "different_asset_scope_stress",
+      "reason": "national total including housing; effective productive scope unresolved",
+      "settings": {
+        "k": 3.660510817795365,
+        "delta": 0.0734790496342681,
+        "cap": 0.3060234659919933,
+        "neutral": 0.9,
+        "linked": false
+      },
+      "metrics_C_NEGATIVE_M05_BACKGROUND": [
+        {
+          "policy": "F",
+          "real_gdp_trn_2055": 395.9147493856245,
+          "capital_retention_2055": 0.7506035709091092,
+          "mean_formation_gdp": 0.25190728079018554,
+          "mean_depreciation_gdp": 0.2914910592313453,
+          "mean_formation_cfc": 0.8661799933979534,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": -117.0993417825494,
+          "delta_b10_gg_pb_2055": -13.946933720999994,
+          "delta_b10_central_uncovered_need_2055": 23.309289359385374
+        },
+        {
+          "policy": "N3",
+          "real_gdp_trn_2055": 408.86703616269284,
+          "capital_retention_2055": 0.8373505707097403,
+          "mean_formation_gdp": 0.27508526238649333,
+          "mean_depreciation_gdp": 0.3007587880159639,
+          "mean_formation_cfc": 0.9170460592622609,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": 560.8055164206684,
+          "delta_b10_gg_pb_2055": 8.109760543999997,
+          "delta_b10_central_uncovered_need_2055": 0.0
+        },
+        {
+          "policy": "SQ",
+          "real_gdp_trn_2055": 393.3983465429782,
+          "capital_retention_2055": 0.7462094545939566,
+          "mean_formation_gdp": 0.2514186340793694,
+          "mean_depreciation_gdp": 0.2918526040230377,
+          "mean_formation_cfc": 0.8634560637250266,
+          "supply_years": 29.0,
+          "cum_delta_gdp_b10": -46.411529725895434,
+          "delta_b10_gg_pb_2055": -9.802745482000006,
+          "delta_b10_central_uncovered_need_2055": 19.905902881880316
+        }
+      ]
+    }
+  ]
+}

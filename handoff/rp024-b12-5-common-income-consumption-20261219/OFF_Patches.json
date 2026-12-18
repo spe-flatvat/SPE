@@ -1,0 +1,6 @@
+[
+  [
+    "   legacy=(t.get('b5_state') or {}).get('b10_legacy_demand_core',legacy)",
+    "   if b6_config.get('legacy_core_state'):\n    legacy=b6_core_native\n   else:\n    legacy=(t.get('b5_state') or {}).get('b10_legacy_demand_core',legacy)"
+  ]
+]

@@ -1,0 +1,18 @@
+     id status                                                              desc                                       detail
+0   A01   PASS                                            2026年実質GDP=580（全版・全系列）                                  max|diff|=0
+1   A02   PASS                                   B10+版: lnY=Σ項の再構成誤差が事前許容1e-09以内                                 max=5.83e-16
+2   A03   PASS                                       B9: lnY=Σ項（残差項ln_utilを含む定義）                                 max=2.22e-16
+3   A04   PASS     供給能力=580×技術×攪乱×((K−損傷)/K0)^0.35×L^0.65 の独立再現（台帳capacityとの相対差）                                 max=5.55e-16
+4   A05   PASS                                       期首資本=K0+累積(形成+修復−減耗−損傷)の恒等式                      max abs diff=2.5e-12 兆円
+5   A06   PASS                          資本項=形成側+減耗側+当期損傷（期別Shapley累積）の完全分解、NaNなし                           max=4.44e-16 NaN=0
+6   A07   PASS             技術水準=(1+g)^(t−2026)（C/−0.5%: g=−0.005、C/+1%: g=+0.01）                           max|diff|=2.22e-16
+7   A08   PASS                                         技術水準が版・政策間で同一（政策別の成長加算なし）                                 max spread=0
+8   A09   PASS                          B9台帳SQのネイティブ有効労働指数 = Claude GDP構造診断の労働指数                                 max=2.22e-16
+9   A10   PASS                            B9/B10-5原フォルダのC平時実質GDP = B11-5固定参照表示台帳                                  max|diff|=0
+10  A11   PASS  C平時Investment台帳: B11-5はB11-4とバイト同一、B11-3とは数値列が一致（provenance列のみ差）  B11-4バイト同一 4/4; B11-3 数値列max|diff|=0（3ファイル）
+11  A14   PASS                         B11-2対照(B10_control)のC平時実質GDP = B10-5 OFF                                  max|diff|=0
+12  A15   PASS                          B11-2ケース7のC平時実質GDP = B11-5 uniform（同一定数）                                  max|diff|=0
+13  A16   INFO            C/+1% 平時の uniform 対 reallocation の実質GDP最大差（配分調整はほぼ無影響）                          max|diff|=0.0512 兆円
+14  A12   INFO                                      C/−0.5% 平時の供給拘束年数（B10+各版・政策）                 min=2 max=29（2026アンカー除く29年中）
+15  A13   INFO                      説明用算術: 580×0.995^29 = 501.53 兆円。期待値・合否基準ではない                           技術項のみの対数 = -0.1454
+{'PASS': 13, 'INFO': 3}

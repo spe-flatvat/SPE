@@ -1,0 +1,14 @@
+{'PASS': 118, 'INFO': 13, 'FAIL': 5, '未検証': 1}
+kind          status
+INFO          INFO       13
+再現            PASS        7
+再現（内部評価・別計上）  PASS        1
+未検証           未検証         1
+独立            FAIL        5
+              PASS      110
+dtype: int64
+FAIL I16e-SQ SQ: 需要へのシフト=決裁額−枠 max=62.4 tol=1e-06
+FAIL I16e-F F: 需要へのシフト=決裁額−枠 max=62.4 tol=1e-06
+FAIL I16e-N3 N3: 需要へのシフト=決裁額−枠 max=62.4 tol=1e-06
+FAIL I20a 標準VAT率の年次経路（SQ/F/N3）が固定B10-5と一致（F VAT・N3税率の維持） max=nan
+FAIL I21c N3の時間順序: 需要拘束(2034)→希望額差が負へ(同年)→期首資本差が負へ 需要拘束2034、希望額差<0 初年2033、資本差<0 初年2038、需要拘束後にGDP差<0 初年2038

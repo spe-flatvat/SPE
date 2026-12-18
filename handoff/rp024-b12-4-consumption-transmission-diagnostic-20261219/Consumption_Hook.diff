@@ -1,0 +1,25 @@
+--- Growth.py
++++ Growth.py (hook)
+@@
+-def n3(source):
++def n3(source):
++    source = original_n3(source)
++    source = one(source, "  Ctarget=", '''  intervention=True and getattr(production,'b123_n3',False)
++  applied_cash=(0.0, 2.584394233401712, 2.473159136612945, 3.7366865667986073, 4.475223434487299, 5.169405501987102, 6.4627164805648505, 7.901479146827169, 9.148006295389624, 10.562960260238615, 12.10228644241178, 13.742585984962059, 15.501407179686252, 17.333182760641293, 18.951340667775433, 20.47533045800759, 21.921637669283513, 23.400714425662088, 24.795063719427375, 26.363739170545063, 27.71698410679665, 29.240733367903783, 30.664397006120957, 32.10230985677007, 33.45463598246792, 34.93767564452418, 36.14492882709396, 37.58366098567351, 38.69645930509931, 39.84484264422396)[y-2026] if intervention else b4_cash
++  Ctarget=''')
++    if True:
++        source = one(source, "mpc*(cash+feedback-ss['household'])",
++                         "mpc*(cash+(feedback+(applied_cash-b4_cash) if intervention else feedback)-ss['household'])")
++    return one(source,"  annual.append(row)",'''  if b5_state is not None:
++   b5_state.update(b124_cash_natural=b4_cash,b124_cash_applied=applied_cash,
++       b124_active=intervention,
++       b124_target=Ctarget,b124_filtered=C,b124_base_component=t['C'],
++       b124_gap_income=par['income_feedback']*b5_state['lagged_gap']*d,
++       b124_cash_weight=par['domestic_share']*mpc,b124_lambda=par['lambda_C'],
++       b124_policy_cash=cash,b124_investment_shift=investment_shift,
++       b124_deflator=d,b124_initial=y==2026)
++  # The downstream attribution callback reads this local after the annual row is built.
++  if intervention: feedback += applied_cash-b4_cash
++  annual.append(row)''')
++
++def original_n3(source):

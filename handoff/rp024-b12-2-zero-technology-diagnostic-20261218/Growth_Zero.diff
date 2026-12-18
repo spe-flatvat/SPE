@@ -1,0 +1,11 @@
+--- B11+F1/Growth.py
++++ B12-2/Growth.py
+@@ -41,7 +41,7 @@
+         # Only the direct noncapital disruption remains in technology services.
+         disruption = self.options["multipliers"][i]
+         if i:
+-            self.technology *= 1. + self.options["b10_technology_growth"]
++            self.technology *= 1.  # B12-2: zero supply technology growth
+         state = dict(year=year, capital_open=self.capital, damage=damage,
+                      repair=physical["repairs_real_trn"], technology=self.technology,
+                      disruption=disruption, labor=labor,

@@ -1,0 +1,14 @@
+--- a/Growth.py
++++ b/Growth.py
+@@ -187,7 +187,10 @@
+     source=one(source,anchor,"""  legacy=t['coreY']
+   investment_shift=0.
+   if production:
+-   legacy=(t.get('b5_state') or {}).get('b10_legacy_demand_core',legacy)
++   if b6_config.get('legacy_core_state'):
++    legacy=b6_core_native
++   else:
++    legacy=(t.get('b5_state') or {}).get('b10_legacy_demand_core',legacy)
+    production_state=production.open(y,t['labor'],legacy)
+    t=dict(t,coreY=production_state["capacity"],coreN=production_state["capacity"]*d,
+           labor=production_state["labor"])

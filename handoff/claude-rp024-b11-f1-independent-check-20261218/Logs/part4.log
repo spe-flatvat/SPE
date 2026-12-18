@@ -1,0 +1,9 @@
+D1       PASS               B11-4 baseline statistic reproduced (before): N3 crisis years above own peacetime, uniform -> reallocation = 105 -> 119  105 -> 119
+D2       PASS               B11-4 baseline statistic reproduced (before): N3 loss-only cumulative 2872.69 -> 2666.13  2872.6930 -> 2666.1279
+D3-B113_uniform INFO               after replacing the 6 A/N3 crisis series: N3 years above own peacetime (9 crisis series) 105 -> 105; loss-only 2872.69 -> 2881.96; signed -2342.13 -> -2349.44  year count unchanged: True; the phenomenon is not removed by the legacy-core fix
+D3-B113_reallocation INFO               after replacing the 6 A/N3 crisis series: N3 years above own peacetime (9 crisis series) 119 -> 119; loss-only 2666.13 -> 2673.19; signed -2134.08 -> -2139.83  year count unchanged: True; the phenomenon is not removed by the legacy-core fix
+D4       INFO               B11-4 Series_Summary rows that depend on the replaced N3 data (A route, N3, both methods)  8 of 72 B11 rows; other B11 rows (SQ/F of A, all of C) have no N3 input
+D5       INFO               own-peacetime gap of SQ and F rows uses the same policy peacetime only (definition, not tested here), so their summary rows are not expected to change  SQ/F rows were independently shown unchanged in the internal re-execution (IN02); summary-row parity itself is not recomputed
+D6       PASS               all per-series files of the F1 delivery belong to route A_NEGATIVE_M05 (nothing for C or for SQ/F as an output)  files=26 outside-scope=[]
+D7       PASS               delivered per-series ledgers contain only policy N3  {'N3'}
+SUMMARY {'PASS': 4, 'INFO': 4}

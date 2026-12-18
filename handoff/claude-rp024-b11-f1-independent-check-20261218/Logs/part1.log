@@ -1,0 +1,27 @@
+C01-request PASS               pinned commit exists: request  dfeb98d9c6ee
+C01-f1fix PASS               pinned commit exists: f1fix  876c7e14d3b5
+C01-fixreq PASS               pinned commit exists: fixreq  a677b11a15b6
+C01-diag PASS               pinned commit exists: diag  7d3ff905d08b
+C01-b114 PASS               pinned commit exists: b114  3357cf16337a
+C01-claude_b11 PASS               pinned commit exists: claude_b11  fd12536c2b0c
+C01-b103 PASS               pinned commit exists: b103  2d4a70abcfcf
+C01-b105 PASS               pinned commit exists: b105  e841d10f4fe7
+C02      PASS               delivered file count  49 files (expected 49)
+C03      PASS               Manifest.csv rows equal real bytes (size, SHA-256)  rows=47 bad=[]
+C04      PASS               SHA256SUMS.txt lines equal real SHA-256  lines=48 bad=[]
+C05      PASS               self-reference: Manifest lists neither ledger; SHA256SUMS lists Manifest and not itself  manifest=47 sums=48; all 49 covered=True
+C06      PASS               extracted F1 folder equals the pinned git tree (file set)  git files=49
+C07      PASS               causal-diagnosis folder Manifest equals real bytes (reused evidence, same pinned commit)  rows=9 bad=[]
+C08-Run.py PASS               Run_F1.py expected hash of engine Run.py equals pristine B11-4 file  
+C08-Fetch.py PASS               Run_F1.py expected hash of engine Fetch.py equals pristine B11-4 file  
+C08-Allocation.py PASS               Run_F1.py expected hash of engine Allocation.py equals pristine B11-4 file  
+C08-git  PASS               Run_F1.py expected hash of engine git equals pristine B11-4 file  
+C09      PASS               engine folder file count equals pinned B11-4 tree (202)  
+S01      PASS               pre-patch line occurs exactly once in B10-3 Growth.py and inside function n3  count=1
+S02      PASS               Growth_F1.diff changes exactly one line into a 4-line conditional (original line kept as the else branch)  removed=1 added=4
+S03      PASS               the patched line belongs to function n3 (N3-only hook); other policy functions untouched  owner=n3; functions=['production_model', 'common', 'n3']
+S04      PASS               Capacity.py saves b6_core_native BEFORE applying the labor correction (coreY x b6_factor^labor_response)  save at line 105, correction follows at line 106
+S06      INFO               implicit fallback remains: the else branch keeps b5_state.get('b10_legacy_demand_core', coreY) when legacy_core_state is false/absent; `b6_config.get` presumes a dict (guarded by `if production`, which requires b6_config)  no new fallback introduced for A; C unchanged
+S07      PASS               legacy_core_state is set only as `condition=="A"` (B10-3 Run.py); condition C gets False, so the new branch cannot fire for C  occurrences=1
+X00      INFO               code of the delivered Run_F1.py/Compare.py is not imported by this check; only engine file hashes were compared  
+SUMMARY {'PASS': 24, 'INFO': 2}

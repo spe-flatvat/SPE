@@ -1,0 +1,57 @@
+F1a      PASS            0  after fix: N3 legacy demand core == fixed same-year SQ legacy core (same mode/risk), all 240 rows  n=240
+F1b      PASS            0  years where before==SQ are unchanged by the fix (no collateral change to the legacy core)  n=154
+F1c      PASS            0  every contaminated year moved (the fix acts exactly where the contamination was)  n=86
+F1d      PASS     1.14e-13  mechanism: contaminated legacy core (before) = SQ legacy x B6^0.65, B6 = 1 - min(1%, 10% x previous-year unmet share) [labor correction applied twice]  n=240
+L1       PASS     2.22e-16  capacity_labor_factor = labor_index^0.65 (after)  n=240
+L2       PASS     2.84e-13  supply capacity = 580 x tech x disruption x ((K_open-damage)/K0)^0.35 x labor_index^0.65 (after; labor correction on the SUPPLY side)  n=240
+L3       PASS            0  supply-side labor factor is NOT replaced by legacy core: capacity differs from legacy_demand_core in 2028-55 (capacity is supply, legacy is demand; 2027 equal because no labor correction yet)  n=224
+F3a      PASS     1.11e-16  skill factor = 1 - min(0.10 x weakness, 0.5%)  [F3: skill component]  n=240
+F3b      PASS            0  B6 labor factor = 1 - min(1%, 10% x previous-year unmet share) lies in [0.99, 1]  [F3: previous-year unmet-demand component]  n=240
+F2a      PASS     2.84e-14  ordinary_finance = CAP x previous real GDP (GDP-linked ordinary frame)  n=232
+F2b      PASS            0  before-price funding cap = min(ordinary_finance, preceding operating-surplus proxy)  n=232
+F2c      PASS     5.68e-14  wanted = ordinary_finance x (0.9 - min(2 x weakness, .35) + min(2 x expansion, .10))  [desired]  n=232
+F2d      PASS            0  authorized = min(wanted, funding cap)  [decision]  n=232
+F2e      PASS     4.26e-14  demand_shift = authorized - 0.15 x previous GDP (old envelope subtraction kept)  n=232
+I1       PASS     4.55e-13  K_close = K_open + formation - depreciation + repair - damage  n=240
+I2       PASS     4.26e-14  depreciation = DELTA x K_open (2027-55; 2026 is the zero-flow anchor)  n=232
+I3       PASS            0  K_open(t+1) = K_close(t)  n=232
+I4       PASS            0  real GDP = min(desired, supply)  n=240
+I5       PASS            0  supply potential (annual) = capacity (investment ledger)  n=240
+I6       PASS     2.27e-13  nominal GDP = real GDP x implicit deflator  n=240
+I7       PASS            0  2026 anchor: real 580, nominal 600  n=8
+I8       PASS            0  all 30 years converged  n=240
+I9       PASS            0  years 2026-55 (30 rows, no gaps)  n=240
+A1       PASS     2.84e-14  uniform formation = available_orders x delivery_ratio  n=116
+A2u      PASS            0  uniform: formation = uniform formation, no transfer  n=0
+G1       PASS     4.55e-13  debt_close = debt_open + net_issuance - net_redemption (each scope)  n=960
+G2       PASS            0  debt_open(t+1) = debt_close(t) (each scope)  n=928
+G3       PASS        1e-09  general-government PB = sum of the three scopes  n=240
+U-technology PASS            0  technology: identical before/after (exogenous input; not changed by F1)  n=240
+U-disruption PASS            0  disruption: identical before/after (exogenous input; not changed by F1)  n=240
+U-damage PASS            0  damage: identical before/after (exogenous input; not changed by F1)  n=240
+U-pol_vat PASS            0  N3 policy VAT rate/basket index (B1 policy input) identical before/after  n=240
+R1       PASS     8.88e-16  repairs = 0.85 x work units  n=180
+R2       PASS     2.84e-14  backlog_close = backlog_open + damage - repairs  n=180
+R3       PASS            0  backlog_open(t+1) = backlog_close(t)  n=174
+R4       PASS            0  Investment repair = Recovery repairs  n=180
+A2       PASS     7.11e-15  donor = min(max(0, consumption increment) x ratio, resource room)  n=116
+A3       PASS     1.43e-14  transfer = min(donor, ordinary unfilled orders, wear shortfall)  n=116
+A4       PASS     2.84e-14  formation = uniform + transfer  n=116
+A5       PASS            0  transfer >= 0, <= donor  n=120
+A6       PASS            0  Allocation ledger consumption_debit = transfer  n=116
+F1e      PASS               contaminated years before the fix (sum over 8 series)  86 (reported 86); per series [8, 9, 12, 14, 8, 9, 12, 14]
+F1f      INFO         3.53  max |N3 legacy core - SQ legacy core| before the fix  before fix: up to this many trn real
+F2f      INFO               F2 finding re-explained (INFO): in A/N3 demand-bound late years the cap binds through the operating-surplus proxy (min rule), not through a changed ordinary frame; after F1 the min rule and 0.15 x previous-GDP envelope subtraction are unchanged  series with proxy binding: 8/8; years total 47; min cap/finance 0.9092
+S1       PASS     5.69e-14  2055 real GDP before/after and delta equal delivered Summary.csv (8 series)  n=8
+S2       PASS     1.71e-13  cumulative GDP delta equals delivered Summary.csv  n=8
+S3       PASS     2.84e-13  cumulative own-peacetime gap before/after equal delivered Summary.csv  n=16
+S4       PASS            0  2055 backlog and central-uncovered deltas equal delivered Summary.csv  n=16
+S5       PASS               recovery years (physical/GDP/household/fiscal) before and after, independent B9-definition re-judgement, equal delivered Summary.csv  mismatches=[]
+S6       PASS               recovery judgements unchanged by the fix in all 6 crisis series (4 columns, before = after)  
+S7       PASS               2055 real GDP increase over the 8 series (report: 0.007..0.065 at 3 decimals)  0.007..0.065
+S8       INFO               peacetime cumulative GDP increase 0.292..0.357; crisis cumulative decline of crisis-minus-peacetime gap 1.184..2.831 (reported figures; own-gap change per crisis series shown)  peacetime cum delta 0.292..0.357; crisis cum delta -2.831..-1.184; own-gap change -3.188..-1.476
+S9       PASS            0  unchanged in all 8 series: 2055 backlog and 2055 central-uncovered (|delta| max)  
+S10      PASS               Report 'annual propagation' table (10 metrics: location of the max abs difference, before, delta) reproduced from my own before/after data  mismatches=[]
+S11      PASS               Report before/after table (8 rows x 6 values: 2055 GDP before/after, cumulative delta, crisis-minus-own-peacetime change, 2055 backlog/uncovered delta) equals my rounding of my own numbers  rows=8 mismatches=[]
+S12      PASS               Report recovery table (6 crisis series x 4 recovery years, before->after) equals my independent re-judgement  rows=6 mismatches=[]
+SUMMARY {'PASS': 53, 'INFO': 3}

@@ -1,0 +1,14 @@
+RP01-B113_uniform PASS               re-executed native Validation.json equals delivered (rows, cells, non-converged keys, nominal_over)  mine={'annual_rows': 450, 'cells_checked': 13050, 'nonconverged_keys': []}
+IN01-B113_uniform PASS               re-execution: no non-converged key (independent reading of the Validation file)  
+RP02-B113_uniform PASS               re-executed A/N3 native annual rows and columns: same row count and column set as delivered Native_Annual  rows 120/120, cols 262/262
+RP03-B113_uniform PASS            0  re-executed A/N3 native annual values: every cell identical to the delivered original text (string equality)  cells=31440 identical=31440 text-different=0
+RP01-B113_reallocation PASS               re-executed native Validation.json equals delivered (rows, cells, non-converged keys, nominal_over)  mine={'annual_rows': 450, 'cells_checked': 13050, 'nonconverged_keys': []}
+IN01-B113_reallocation PASS               re-execution: no non-converged key (independent reading of the Validation file)  
+RP02-B113_reallocation PASS               re-executed A/N3 native annual rows and columns: same row count and column set as delivered Native_Annual  rows 120/120, cols 272/272
+RP03-B113_reallocation PASS            0  re-executed A/N3 native annual values: every cell identical to the delivered original text (string equality)  cells=32640 identical=32640 text-different=0
+IN02     PASS            0  A route internal SQ and F rows of the re-execution equal fixed B11-4 (annual + investment columns; non-impact of the N3-only hook)  26220 cells in 16 series-policy sets
+RP04     INFO               re-execution vs delivered A/N3: numeric cells compared (string-identical cells / all cells)  64080/64080
+IN03-B113_uniform PASS               re-execution Schedule.json (price, risk, labor, B6/B7/B8 settings) equals delivered F1 schedule AND fixed B11-4 schedule  
+IN03-B113_reallocation PASS               re-execution Schedule.json (price, risk, labor, B6/B7/B8 settings) equals delivered F1 schedule AND fixed B11-4 schedule  
+IN04     INFO               staged runner text contains the F1 patch (legacy=b6_core_native); informational listing  [('B113_reallocation__A_NEGATIVE_M05', 'Native_Entry.py', 1), ('B113_uniform__A_NEGATIVE_M05', 'Native_Entry.py', 1)]
+SUMMARY {'PASS': 11, 'INFO': 2}

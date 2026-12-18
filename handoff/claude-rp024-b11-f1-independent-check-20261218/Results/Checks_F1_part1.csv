@@ -1,0 +1,27 @@
+id,name,status,max_abs_diff,detail
+C01-request,pinned commit exists: request,PASS,,dfeb98d9c6ee
+C01-f1fix,pinned commit exists: f1fix,PASS,,876c7e14d3b5
+C01-fixreq,pinned commit exists: fixreq,PASS,,a677b11a15b6
+C01-diag,pinned commit exists: diag,PASS,,7d3ff905d08b
+C01-b114,pinned commit exists: b114,PASS,,3357cf16337a
+C01-claude_b11,pinned commit exists: claude_b11,PASS,,fd12536c2b0c
+C01-b103,pinned commit exists: b103,PASS,,2d4a70abcfcf
+C01-b105,pinned commit exists: b105,PASS,,e841d10f4fe7
+C02,delivered file count,PASS,,49 files (expected 49)
+C03,"Manifest.csv rows equal real bytes (size, SHA-256)",PASS,,rows=47 bad=[]
+C04,SHA256SUMS.txt lines equal real SHA-256,PASS,,lines=48 bad=[]
+C05,self-reference: Manifest lists neither ledger; SHA256SUMS lists Manifest and not itself,PASS,,manifest=47 sums=48; all 49 covered=True
+C06,extracted F1 folder equals the pinned git tree (file set),PASS,,git files=49
+C07,"causal-diagnosis folder Manifest equals real bytes (reused evidence, same pinned commit)",PASS,,rows=9 bad=[]
+C08-Run.py,Run_F1.py expected hash of engine Run.py equals pristine B11-4 file,PASS,,
+C08-Fetch.py,Run_F1.py expected hash of engine Fetch.py equals pristine B11-4 file,PASS,,
+C08-Allocation.py,Run_F1.py expected hash of engine Allocation.py equals pristine B11-4 file,PASS,,
+C08-git,Run_F1.py expected hash of engine git equals pristine B11-4 file,PASS,,
+C09,engine folder file count equals pinned B11-4 tree (202),PASS,,
+S01,pre-patch line occurs exactly once in B10-3 Growth.py and inside function n3,PASS,,count=1
+S02,Growth_F1.diff changes exactly one line into a 4-line conditional (original line kept as the else branch),PASS,,removed=1 added=4
+S03,the patched line belongs to function n3 (N3-only hook); other policy functions untouched,PASS,,"owner=n3; functions=['production_model', 'common', 'n3']"
+S04,Capacity.py saves b6_core_native BEFORE applying the labor correction (coreY x b6_factor^labor_response),PASS,,"save at line 105, correction follows at line 106"
+S06,"implicit fallback remains: the else branch keeps b5_state.get('b10_legacy_demand_core', coreY) when legacy_core_state is false/absent; `b6_config.get` presumes a dict (guarded by `if production`, which requires b6_config)",INFO,,no new fallback introduced for A; C unchanged
+S07,"legacy_core_state is set only as `condition==""A""` (B10-3 Run.py); condition C gets False, so the new branch cannot fire for C",PASS,,occurrences=1
+X00,code of the delivered Run_F1.py/Compare.py is not imported by this check; only engine file hashes were compared,INFO,,

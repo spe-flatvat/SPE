@@ -1,0 +1,22 @@
+[
+  [
+    "   legacy=(t.get('b5_state') or {}).get('b10_legacy_demand_core',legacy)",
+    "   if b6_config.get('legacy_core_state'):\n    legacy=b6_core_native\n   else:\n    legacy=(t.get('b5_state') or {}).get('b10_legacy_demand_core',legacy)"
+  ],
+  [
+    "            self.technology *= 1. + self.options[\"b10_technology_growth\"]",
+    "            self.technology *= 1.  # B12-2: zero supply technology growth"
+  ],
+  [
+    "def common(source):",
+    "def cycle_original_common(source):"
+  ],
+  [
+    "def n3(source):",
+    "def cycle_original_n3(source):"
+  ],
+  [
+    "import os",
+    "import os\n\n\"\"\"Read-only observations from the native demand and allocation locals.\"\"\"\n\n\ndef capture(source, n3):\n    if n3:\n        close=\"   \"+\"production.close(production_state,(I,privI,pubI),z['desired'],Y,b5_state)\"\n        values=\"\"\"consumption=C, target=Ctarget, legacy_table_C=t['C'], filtered_policy_investment=I,\n   extra_private_investment=privI, extra_public_investment=pubI,\n   extra_government_purchases=g*s['domestic']/d, education=t['education_nom']/d+t['education_level'],\n   service=w['service_production_nominal_delta_trn']/d, finite_other=t['finite'],\n   supply_absorption=par['capacity_absorption']*supply, natural_b4=b4_cash, policy_cash=cash\"\"\"\n    else:\n        close=\"        \"+\"production.close(production_state,(I,),desired,Y,b5_state)\"\n        values=\"\"\"consumption=C, target=Ctarget, legacy_table_C=0., filtered_policy_investment=I,\n            extra_private_investment=0., extra_public_investment=0., extra_government_purchases=0.,\n            education=education_nom/coreD+education_level,\n            service=0., finite_other=finite-production_state['demand_shift'],\n            supply_absorption=p['capacity_absorption']*supply, natural_b4=b4_cash, policy_cash=cash\"\"\"\n    spaces=close[:len(close)-len(close.lstrip())]\n    return one(source,close,close+\"\\n\"+spaces+\n               \"b5_state.update({'b126_'+key: value for key,value in dict(\"+values+\").items()})\")\n\n\ndef common(source):\n    return capture(cycle_original_common(source),False)\n\n\ndef n3(source):\n    return capture(cycle_original_n3(source),True)\n"
+  ]
+]

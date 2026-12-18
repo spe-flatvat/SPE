@@ -1,0 +1,4 @@
+--- B10-3 staged Run.py
++++ B10-3 staged Run.py
+-if selection and self.b4["mode"]!="OFF":
++if (selection or not mode["vat"]) and self.b4["mode"]!="OFF":

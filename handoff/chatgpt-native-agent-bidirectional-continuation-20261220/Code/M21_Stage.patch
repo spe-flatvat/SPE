@@ -1,0 +1,12 @@
+--- a/engine/rp024/b11-4-engine/Run.py
++++ b/engine/rp024/b11-4-engine/Run.py
+@@ -88,6 +88,9 @@
+                      for old,new in growth_patches(settings)+(allocation_patches() if settings["id"]==IMPROVED else []))
+         lines.append("        growth.write_text(growth_source)")
+         injection="\n".join(lines)+"\n"
++        if os.environ.get('SPE_AGENT_MODE') == 'ON':
++            injection += '        from NativeDispatch import stage_common_dispatch\n        stage_common_dispatch(stage, args.out)\n'
++
+         source=replace(source,"        code = entry.read_text()",
+             "        code = entry.read_text()\n"
+             "        anchor_growth = '        # Embed the hook'\n"

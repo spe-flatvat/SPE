@@ -1,0 +1,23 @@
+[PASS] S1 固定Run.py(c8c7f178)の枠式: REGIME→前年残工事>1e-9ならREF_FY21、それ以外REF_FY19。cap=比率×当年名目GDP×倍率。前年は reference_backlog[max(i-1,0)] 
+[PASS] S2 固定Settings.jsonの候補モードは frame=REGIME・倍率1.0。比率 FY19=0.06569993（決算FY2019 新規国債の対GDP比6.57%）、FY21=0.10391385（FY2021の10.39%）。Claude共通財政発行監査(78572e9)は REGIME を第一候補に推奨、比率は未較正と明記 
+[PASS] C1 ON危機810行: 枠=比率(前年残工事で切替)×名目GDP を台帳 frame_cap_nominal と照合 max_diff=5.19e-11
+[PASS] C1 OFF危機810行: 枠=比率(前年残工事で切替)×名目GDP を台帳 frame_cap_nominal と照合 max_diff=5.19e-11
+[PASS] C1 OFF平時270行: 枠=比率(前年残工事で切替)×名目GDP を台帳 frame_cap_nominal と照合 max_diff=3.28e-11
+[PASS] C2 台帳の枠/名目GDPが2水準（6.57%と10.39%）のみ。両水準比 FY19/FY21 0.6323（段差−36.8%）
+[PASS] C3 普通純発行=min(必要額, 枠)、未充当=必要額−普通発行（枠と実発行の区別） max_diff=1.42e-14
+[PASS] C4 中央未充当=必要額−普通発行−追加発行(ON)の関係 max_diff=2.84e-14
+[PASS] C5 切替年=残工事が0になった年(物理復旧年)の翌年（ON・OFF合計49系列で全一致）。切替なしはON 2・OFF 3系列（期間内に残工事が残る） 
+[PASS] C6 切替年の枠変化率（GDP成長を含む） -37.3%〜-35.2%、前年比枠の減少額 24.9〜45.0兆円
+[INFO] C7 ONとOFFで切替年が異なる系列（理由=物理復旧年の差）: A_NEGATIVE_M05|NANKAI|F OFF 2055→ON 2054; C_NEGATIVE_M05|NANKAI|F OFF None→ON 2055 
+[PASS] D1 債務差=Σ(純発行差−純償還差)の恒等式（静的算術） max=1.1e-12
+[INFO] D2 ON−OFF債務差の内訳（直接追加発行／普通発行差:切替年のずれた年／その他の年）: A|NEGATIVE_M05|COMPOUND|F: Δ債務+24.4=追加+23.6+普通差[切替差年なし]+0.0+その他普通+0.8-償還差+0.0; A|NEGATIVE_M05|NANKAI|F: Δ債務-26.6=追加+3.0+普通差[切替差年2054]-29.4+その他普通-0.1-償還差+0.0; C|NEGATIVE_M05|COMPOUND|F: Δ債務+38.4=追加+36.5+普通差[切替差年なし]+0.0+その他普通+1.9-償還差+0.0; C|NEGATIVE_M05|NANKAI|F: Δ債務-9.7=追加+20.8+普通差[切替差年2055]-31.3+その他普通+0.8-償還差+0.0 
+[PASS] F0 固定Analyze_Financing.pyの定義: 事象年(台湾2027・南海/複合2031)の翌年から、①中央未充当(自系列平時差)≤0.01 かつ ②GG PB差/平時名目GDP≥−1%、③3年連続の最初の年 
+[PASS] F1 財政回復年を台帳から自作再判定: 一致 54/54 []
+[PASS] F2 PB=一次収入−一次支出(台帳) max_diff=1.00e-09
+[INFO] F3 ON/OFFの一次支出差と復旧公費の対応（静的）: 復旧公費は一次支出に含まれ、停止中のOFFでは0 corr(一次支出差,復旧公費, ON4系列)=0.353
+[INFO] F4 財政回復年・条件別満足年数・復旧公費支出年数（OFF→ON）: A|NEGATIVE_M05|COMPOUND|F[OFF] 回復2052.0 未充当条件OK24年 PB条件OK4年 復旧公費支出22年 停止中(残工事あり・公費0)2年; A|NEGATIVE_M05|COMPOUND|F[ON] 回復nan 未充当条件OK24年 PB条件OK0年 復旧公費支出24年 停止中(残工事あり・公費0)0年; C|NEGATIVE_M05|NANKAI|F[OFF] 回復2048.0 未充当条件OK24年 PB条件OK8年 復旧公費支出19年 停止中(残工事あり・公費0)5年; C|NEGATIVE_M05|NANKAI|F[ON] 回復2050.0 未充当条件OK23年 PB条件OK6年 復旧公費支出23年 停止中(残工事あり・公費0)0年; C|NEGATIVE_M05|COMPOUND|F[OFF] 回復nan 未充当条件OK24年 PB条件OK0年 復旧公費支出17年 停止中(残工事あり・公費0)7年; C|NEGATIVE_M05|COMPOUND|F[ON] 回復nan 未充当条件OK24年 PB条件OK0年 復旧公費支出24年 停止中(残工事あり・公費0)0年; A|NEGATIVE_M05|NANKAI|F[OFF] 回復2051.0 未充当条件OK23年 PB条件OK5年 復旧公費支出23年 停止中(残工事あり・公費0)0年; A|NEGATIVE_M05|NANKAI|F[ON] 回復nan 未充当条件OK22年 PB条件OK3年 復旧公費支出22年 停止中(残工事あり・公費0)0年 
+[INFO] F5 未充当条件（差≤0.01）が負の差で満たされる年（危機枠FY21比率が平時FY19より大きい間は未充当が平時より小さくなる） ON/OFF4系列のうち 176/192 年次、うちregime=FY21 176
+[PASS] F6 復旧公費を足し戻したPB差(ON)と(OFF)の差の最大（静的算術。PB差のON−OFF差の大部分は復旧公費の差で説明される） max|diff|=0.141兆円
+[INFO] F7 PB差のON−OFF差と復旧公費差(符号反転)の相関・最大乖離 corr=0.9999, max|gap-recon|=0.141
+[INFO] F8 PB条件を満たさないが復旧公費を足し戻すと−1%以内となる年次（4系列×ON/OFF。表示注記の根拠。判定定義は変更しない）: A|NEGATIVE_M05|COMPOUND|F[OFF]18年; A|NEGATIVE_M05|COMPOUND|F[ON]22年; A|NEGATIVE_M05|NANKAI|F[OFF]18年; A|NEGATIVE_M05|NANKAI|F[ON]20年; C|NEGATIVE_M05|NANKAI|F[OFF]15年; C|NEGATIVE_M05|NANKAI|F[ON]17年 
+{'PASS': 15, 'INFO': 7}

@@ -1,0 +1,44 @@
+group,check,result,detail
+OFF-real,capital_close = fixed capital_close,PASS,2.27e-13
+OFF-real,capacity = fixed capacity,PASS,1.71e-13
+OFF-real,real GDP = fixed real GDP,PASS,1.71e-13
+OFF-real,nominal GDP = fixed nominal GDP,PASS,
+OFF-real,depreciation = delta(0.0779) x opening K = fixed Investment.csv depreciation,PASS,2.84e-14
+OFF-fiscal,ledger GOV+SS primary balance = fixed GG pb,PASS,1.00e-09
+OFF-fiscal,GOV+SS bond liabilities = fixed CENTRAL+LOCAL+SS debt_close,PASS,4.55e-13
+OFF-ledger,"dNW_s = net lending_s (all sectors, all years)",PASS,1.32e-12
+OFF-ledger,sum over sectors of net lending = 0,PASS,1.56e-13
+OFF-ledger,sum over sectors of net worth is constant (=opening),PASS,
+OFF-ledger,instrument counterpart checks (DEP/LOAN/BOND/FUND) at final year,PASS,"[('DEP assets = FIN deposit liability', '0.0e+00'), ('LOAN liabilities = FIN loan asset', '0.0e+00'), ('BOND issued = BOND held', '0.0e+00'), ('FUND claims = FUND liabilities', '0.0e+00')]"
+OFF-gdp,GDP expenditure: C + I + UNID remainder = nominal GDP,PASS,
+OFF-gdp,income side: comp + indirect tax + operating surplus (balancing) = nominal GDP,PASS,operating surplus is defined as the balancing item (SNA); not an independent check
+OFF-ledger,NFC saving - capex = NFC net lending,PASS,
+OFF-ledger,unfunded events recorded (not hidden): SS/GOV negative closing deposits listed,PASS,22 events
+OFF-ledger,"DEP roll-forward: close_asset = open_asset + flow (HH,NFC,GOV,SS,UNID)",PASS,
+ON-base,ON with default (no-op) rules reproduces OFF (all columns),PASS,0.00e+00
+ON-diag,DIAG_credit_limit_0.30: stock-flow and net-lending identities,PASS,
+ON-diag,DIAG_credit_limit_0.30: real GDP <= capacity and K recursion K'=K-dep+formation,PASS,
+ON-diag,DIAG_credit_limit_0.15: stock-flow and net-lending identities,PASS,
+ON-diag,DIAG_credit_limit_0.15: real GDP <= capacity and K recursion K'=K-dep+formation,PASS,
+ON-diag,DIAG_hh_drawdown_0.005: stock-flow and net-lending identities,PASS,
+ON-diag,DIAG_hh_drawdown_0.005: real GDP <= capacity and K recursion K'=K-dep+formation,PASS,
+ON-diag,DIAG_hh_wealth_slope_0.05: stock-flow and net-lending identities,PASS,
+ON-diag,DIAG_hh_wealth_slope_0.05: real GDP <= capacity and K recursion K'=K-dep+formation,PASS,
+ON-diag,DIAG_nfc_payout_0.30: stock-flow and net-lending identities,PASS,
+ON-diag,DIAG_nfc_payout_0.30: real GDP <= capacity and K recursion K'=K-dep+formation,PASS,
+TEST,"T1 positive income transfer GOV->HH 5: HH deposit +5, GOV -5 in 2030",PASS,
+TEST,T1 other sectors' 2030 net lending unchanged; sum NL=0,PASS,
+TEST,T1 real economy unchanged by a pure transfer (no automatic saving->consumption conversion),PASS,
+TEST,"T2 negative transfer (levy HH->GOV 5): HH -5, GOV +5",PASS,
+TEST,T2 later-year effect only via explicit interest on deposits (r_dep) - no hidden channel,PASS,2031 HH dev -5.015000
+TEST,"T3b drawdown intent under binding supply: no GDP, no deposit change (unrealised demand is not converted)",PASS,
+TEST,"T3 drawdown (artificial capacity slack): extra consumption realised > 0, HH deposits lower and NFC deposits higher than OFF, GDP not above capacity",PASS,extra total 702.477; HH dev 2031 -144.327
+TEST,T3 drawdown: identities hold,PASS,
+TEST,T4 funding constraint: realised capex <= intent; rationed amount reported; capital and GDP not higher than OFF,PASS,rationed total 3491.87 trn nominal
+TEST,"T4 distinguishes available funds / intent / realised: columns nfc_sgross, I_nom_fixed(intent), I_nom(realised)",PASS,
+TEST,"T5 insufficient NFC funds: explicit LOAN draw from FIN (liability up), no negative-balance plug",PASS,
+TEST,T6 insufficient GOV funds: negative balance is NOT clipped and is listed as unfunded,PASS,
+TEST,T7 policy-interface: empty ArtificialAdapter reproduces SQ adapter exactly,PASS,
+HH-cells,29 income cells reused; household-count-weighted MPC 0.696 and income-weighted 0.577 (as in the structure research),PASS,0.6958 / 0.5768
+HH-cells,identified cash +1 spread by income weights: consumption + saving = 1 (no automatic saving->consumption beyond cell MPC),PASS,cons 0.5768 sav 0.4232
+HH-cells,wealth-adjusted MPC interface with slope 0 returns the fixed MPC,PASS,

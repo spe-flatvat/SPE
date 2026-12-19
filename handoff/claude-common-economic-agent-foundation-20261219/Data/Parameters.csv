@@ -1,0 +1,17 @@
+parameter,value,basis,class,note
+delta (減耗率),0.07790225103535901,B113_reallocation (Patches.json); Investment.csv depreciation/capital_open = 128.265/1646.489,FIXED_MODEL,構造調査の「5%」は Growth.py 旧定数。現行実行経路は B11 較正の0.0779で上書き (OFF再現で一致を検算)
+capacity exponent alpha,0.35,B113,FIXED_MODEL,capacity=580*tech*disruption*(K_open/K0)^0.35*labor_index^0.65
+K0,1646.488988859231,B113 k=2.8388 x 580,FIXED_MODEL,
+labor exponent,0.65,fixed model,FIXED_MODEL,
+household MPC (base),固定モデルのまま(セルMPC0.95/0.85/0.75/0.60/0.45 + 無識別流入は0.72),M21 C4/B6,FIXED_MODEL,消費水準自体は固定モデル(旧需要核xB6係数x差分C)を使用 = OFF/ON-base
+r_dep (預金金利),0.003,診断仮定(観測値未取得),DIAGNOSTIC_UNCALIBRATED,
+r_loan (貸出金利),0.012,診断仮定,DIAGNOSTIC_UNCALIBRATED,
+ss_benefit_to_hh,1.0,診断仮定; 感度表 0/0.5/0.6/0.75/1.0 を Results に出力,DIAGNOSTIC_UNCALIBRATED,社会保障給付のうち家計の現金受取とみなす割合。現物給付(医療・介護)は提供者向け。
+ROW保有国債比率,0,診断仮定,DIAGNOSTIC_UNCALIBRATED,国債は全額FIN(日銀含む)保有
+nfc_credit_limit_ratio,None(base) / 0.30,0.15,0.10(診断・試験),診断仮定,DIAGNOSTIC_UNCALIBRATED,銀行信用供給の上限=NFC貸出/前年名目GDP
+payout_ratio,0(base) / 0.30(診断),診断仮定,DIAGNOSTIC_UNCALIBRATED,
+hh_drawdown_rate,0(base) / 0.005(診断),診断仮定,DIAGNOSTIC_UNCALIBRATED,
+hh_mpc_wealth_slope,0(base) / 0.05(診断),診断仮定,DIAGNOSTIC_UNCALIBRATED,
+GOV->SS 移転 t_ss,SS primary_revenue - social_contributions,固定財政 scope から導出,DERIVED,政府内部移転の相手先は未特定(GOVからと仮置き)
+imputed contribution,social_contributions - employer - household,固定モデル項目 b5_imputed_contribution 相当,DERIVED,支払主体はUNID(未特定)として明示
+UNID demand,nominal GDP - C - I,GDP支出側の未特定残(政府需要・純輸出・在庫),DERIVED,観測値ではない。フィードバックしない

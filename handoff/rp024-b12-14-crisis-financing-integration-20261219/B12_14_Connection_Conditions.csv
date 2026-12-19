@@ -1,0 +1,6 @@
+item,connection,caution
+接続点1,"B10-4固定コード Finance.py: draw_limit/funded_patch/b104_integrated を B113_reallocation(B12系)のB10-3 solverへ適用（mode['b104_rules']={first 2028,last 2055,annual 4,total 40}）",B12系エンジン(固定B11-4)は B10-4のRun/Finance/Settingsを取得済みだが有限調達ONは未起動(Fixed_Inputs additional_issue=False)。ONの起動は新規ネイティブ実行で、本Workでは行わない
+接続点2,反復: 価格・資材アクセス・通常余地の更新→施工と追加発行の再計算(発行残差<1e-9),B12-12の内部VAT_OFF補助(必須内部評価)にもON接続を持たせるか、B12-14で方針決定
+接続点3,会計: 追加分を中央普通勘定から控除し追加純発行へ戻す、利払いは翌年から既存条件付き金利、償還未モデル化,債務・未充当・PBの読み方（B10-5の読み方）を継承。二重計上防止の回帰検査が必要
+接続点4,B12-5/6所得・消費、B12-8/9/11投資判断、更新優先振替との相互作用,復旧施工の増加は残工事・損壊・資本修復→供給能力→GDP→稼働率・所得ラグ→投資信号へ波及。独立の波及経路は新規実行まで未識別
+接続点5,復旧停止系列の事前/事後の区別,静的不足額（Static_Shortfall_Guide.csv）をONの発行額と同一視しない

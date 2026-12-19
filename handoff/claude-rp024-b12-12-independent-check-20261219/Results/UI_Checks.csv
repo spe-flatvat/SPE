@@ -1,0 +1,17 @@
+id,kind,status,desc,detail
+U-DATA,UI(データ),PASS,HTML内蔵データ(gzip復号)を自前で展開し、B12-12・B11-5更新優先/一律・B10・B10ON・B9の各版を元CSV(台帳・B11-5補正統合)と28指標＋収束旗で全セル照合,"{""B1212"": {""cells"": 31320, ""mismatch"": 0}, ""B113_reallocation"": {""cells"": 31320, ""mismatch"": 0}, ""B113_uniform"": {""cells"": 31320, ""mismatch"": 0}, ""B10"": {""cells"": 31320, ""mismatch"": 0}, ""B10ON"": {""cells"": 31320, ""mismatch"": 0}, ""B9"": {""cells"": 31320, ""mismatch"": 0}}"
+U-DATA-LIMITED,INFO,INFO,B11-2/B11-3(限定範囲)の内蔵行数と、B12-12有限追加発行(未計算)の内蔵行数。限定範囲・未計算は元CSV照合の対象外（固定参考）,"{""B112"": 360, ""B113"": 270, ""B1212_FINITE"": 0}"
+U-SUM,UI(データ),PASS,内蔵の回復・累積差集計にB12-12の36系列が追加されている,summaries=237
+U-LINKS,UI(参照),PASS,画面の参考リンク3件(データURL)の内容が納品のSeries_Summary.csv・Provenance.csv・Report.mdと実バイト一致,"{""Series_Summary.csv"": true, ""Provenance.csv"": true, ""Report.md"": true}"
+U-TABLE,UI(実機相当),PASS,390 CSS px・オフラインChromiumで、版=B12-12の年次表(施策3列×30年)を 絶対水準／自系列平時差／共通SQ平時差／B11-5更新優先差（各差は年次・累積）× 3経路×4危機×28指標 のすべての表示で読取り、CSVからの独立再計算(1e-9)と全セル照合,表示2352件・セル211680件・不一致0 
+U-OVERFLOW,UI(実機相当),PASS,上記全表示で横スクロール（ページ幅の溢れ）なし（innerWidth=scrollWidth=390）,違反=0/2352
+U-RECOVERY,UI(実機相当),PASS,危機9系列×3経路の要約表示（自系列平時差・損失のみ・SQ平時差・回復年4種）を画面から読取り、納品Series_Summary.csv（再集計T1/T3で台帳と一致済）と照合（金額は表示の2桁±0.0051（千以上は表示が整数丸めのため±0.51）、年は完全一致）,27行・不一致0 []
+U-EXPORT,UI(実機相当),PASS,『表示用指標の年次CSV』のエクスポート(12条件×90行)を画面から取得し、28指標×全行をCSVと全セル照合,出力12件・セル30240・不一致0
+U-CHART,UI(実機相当),PASS,グラフ(canvas): 表示値・累積・指標を切り替えるたびに描画が変わり（全6画像が相異）、各画像が空白でなく、施策を絞ると凡例・列が減る,"画像6件 非空白画素=[6859, 7050, 6099, 7864, 6488, 6490] 凡例 全施策6→SQのみ2"
+U-UNCALC,UI(実機相当),PASS,『B12-12 有限追加発行（未計算）』を選ぶと『未計算です』と表示され、数値表は出さない（数値の捏造なし）,status表示=True
+U-LIMITED,INFO,INFO,限定範囲の固定参考版(B11-3)の表示行と未計算セル表記,行=30 'N/A'表記セル数=6
+U-OVERFLOW2,UI(実機相当),PASS,全9版×全7表示値(絶対水準＋6種の差)の組合せで横スクロールなし,違反=0/63
+U-ERRORS,UI(実機相当),PASS,ページエラー・コンソールエラーなし,[]
+U-OFFLINE,UI(実機相当),PASS,オフライン実行で外部通信なし（要求は読み込んだHTML自身のみ）,['file:///home/claude/b22/T/handoff/rp024-b12-12-integrated-full-series-20261219/Comparison_Standalone.html']
+U-OPS,INFO,INFO,実操作数と機械照合セル数の区別,UI操作(選択・切替)=2530回、表示検査2352画面、機械照合セル211680（表）＋30240（CSV出力）＋内蔵データ187920（元CSV）、グラフ画像6、要約表示27行
+U-UNVER,未検証,未検証,Android実機・iOS・Chrome以外のブラウザ・画面の見た目の美観/可読性の主観評価・長時間操作の安定性は未検証（Chromium headless shell 390 CSS pxのエミュレーションのみ）,

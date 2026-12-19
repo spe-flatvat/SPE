@@ -1,0 +1,336 @@
+# B12-12 検算コードの初期実行ログ（自作側の不具合を含む実際のコンソール出力。開示のため原文のまま収録）
+# Check12.py: 実行1=JSON辞書キーがタプルで例外終了（自作側）、実行2=pandas to_jsonの索引重複で例外終了（自作側）、実行3=R-SRC(参照clone違い)・I4-tax(式の誤り)・I6-bg0(欠測処理)・T6の4件FAIL、実行4以降で自作側を修正、実行5はI6-bg0の空配列例外、実行6〜8は修正確認。最終実行は Check12_final_run.log
+
+===== Check12 実行1 (check_initial_run1.log) =====
+/home/claude/b22/Check12.py:205: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  B5 = pd.concat([pd.read_csv(os.path.join(P("B115"), "Annual", f)) for f in sorted(os.listdir(P("B115", "Annual"))) if "__B113_reallocation__" in f], ignore_index=True); B5["route"] = B5.condition + "_" + B5.path
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+/home/claude/b22/Check12.py:213: PerformanceWarning: indexing past lexsort depth may impact performance.
+  x = x.sort_values("year").set_index("year"); xb = bg.loc[(r, p)]; x5 = B5[(B5.route == r) & (B5.risk_case == risk) & (B5.policy == p)].sort_values("year").set_index("year"); xb5 = bg5.loc[(r, p)]; sq = sqbg.loc[r]
+Traceback (most recent call last):
+  File "/home/claude/b22/Check12.py", line 238, in <module>
+    chk("T2-N3above", "独立", "PASS" if (n3a, n3b) == (94, 119) else "FAIL", "N3が危機下で自系列平時のGDPを上回る年次: B11-5更新優先119→B12-12 94（独立集計）", f"B12-12={n3a} B11-5={n3b}; 内訳(B12-12) " + json.dumps(Sd[Sd.policy == 'N3'].groupby(['route', 'risk']).above_own.sum().loc[lambda s: s > 0].to_dict(), ensure_ascii=False))
+                                                                                                                                                                                                             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/local/lib/python3.13/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+TypeError: keys must be str, int, float, bool or None, not tuple
+
+===== Check12 実行2 (check_run2.log) =====
+Traceback (most recent call last):
+  File "/home/claude/b22/Check12.py", line 310, in <module>
+    chk("C2-A-C1", "INFO", "INFO", "A−0.5%・C＋1%のN3複合損失が小さい構造（同区分表）", pd.concat([cc.loc["A_NEGATIVE_M05"][cls_cols + ["total_d_gdp"]].assign(route="A"), cc.loc["C_BASE_1PCT"][cls_cols + ["total_d_gdp"]].assign(route="C+1")]).round(2).to_json(force_ascii=False))
+                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/generic.py", line 2623, in to_json
+    return json.to_json(
+           ~~~~~~~~~~~~^
+        path_or_buf=path_or_buf,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+        mode=mode,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/json/_json.py", line 231, in to_json
+    s = writer(
+        ~~~~~~^
+        obj,
+        ^^^^
+    ...<7 lines>...
+        indent=indent,
+        ^^^^^^^^^^^^^^
+    ).write()
+    ^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/json/_json.py", line 285, in __init__
+    self._format_axes()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/io/json/_json.py", line 341, in _format_axes
+    raise ValueError(
+        f"DataFrame index must be unique for orient='{self.orient}'."
+    )
+ValueError: DataFrame index must be unique for orient='columns'.
+
+===== Check12 実行3 (check_run3.log) =====
+kind          status
+INFO          INFO      12
+              PASS       1
+再現            FAIL       1
+              PASS       8
+再現（内部評価・別計上）  PASS       1
+未検証           未検証        2
+独立            FAIL       3
+              PASS      56
+独立（内部）        PASS       1
+dtype: int64
+FAIL: ['R-SRC', 'I4-tax', 'I6-bg0', 'T6-compound']
+INFO: 12 未検証: 2
+
+===== Check12 実行4 (check_run4.log) =====
+kind          status
+INFO          INFO      12
+              PASS       1
+再現            PASS       9
+再現（内部評価・別計上）  PASS       1
+未検証           未検証        2
+独立            FAIL       2
+              PASS      57
+独立（内部）        PASS       1
+dtype: int64
+FAIL: ['I6-bg0', 'T6-compound']
+INFO: 12 未検証: 2
+
+===== Check12 実行5 (check_run5.log) =====
+Traceback (most recent call last):
+  File "/home/claude/b22/Check12.py", line 194, in <module>
+    bgv = RECV[RECV.risk_case == "BACKGROUND"][["damage_tw_real_trn", "damage_na_real_trn", "backlog_real_trn"]]; bgz = float(np.nan_to_num(bgv.apply(pd.to_numeric, errors="coerce").abs().to_numpy(dtype=float), nan=0.).max())
+                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py", line 41, in _amax
+    return umr_maximum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation maximum which has no identity
+
+===== Check12 実行6 (check_run6.log) =====
+kind          status
+INFO          INFO      12
+              PASS       1
+再現            PASS       9
+再現（内部評価・別計上）  PASS       1
+未検証           未検証        2
+独立            FAIL       1
+              PASS      58
+独立（内部）        PASS       1
+dtype: int64
+FAIL: ['T6-compound']
+INFO: 12 未検証: 2
+
+===== Check12 実行7 (check_run7.log) =====
+kind          status
+INFO          INFO      12
+              PASS       1
+再現            PASS       9
+再現（内部評価・別計上）  PASS       1
+未検証           未検証        2
+独立            FAIL       1
+              PASS      58
+独立（内部）        PASS       1
+dtype: int64
+FAIL: ['T6-compound']
+INFO: 12 未検証: 2
+
+===== Check12 実行8 (check_run8.log) =====
+kind          status
+INFO          INFO      12
+              PASS       1
+再現            PASS       9
+再現（内部評価・別計上）  PASS       1
+未検証           未検証        2
+独立            FAIL       1
+              PASS      58
+独立（内部）        PASS       1
+dtype: int64
+FAIL: ['T6-compound']
+INFO: 12 未検証: 2
+
+# Check_UI12.py: 試験1=相対パスでgoto失敗、試験2=B11-5 CSVに無い指標列(supplemental_issue)でKeyError、実行3=累積チェックボックス無効状態でuncheckタイムアウト、実行4=要約表示の千区切り数値を解析できず U-RECOVERY 2件FAIL（自作側）、実行5=全PASS(最終は Check_UI12_final_run.log)
+
+===== UI ui_probe.log =====
+Traceback (most recent call last):
+  File "/home/claude/b22/Check_UI12.py", line 88, in <module>
+    pg.goto(open and "file://" + HTML); pg.locator("#annual tbody tr").first.wait_for()
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9903, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_page.py", line 566, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 157, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_INVALID_URL at file://in/T/Comparison_Standalone.html
+Call log:
+  - navigating to "file://in/T/Comparison_Standalone.html", waiting until "load"
+
+
+real	0m1.536s
+user	0m1.369s
+sys	0m0.174s
+
+===== UI ui_run1.log =====
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 3641, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 168, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 197, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7668, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7676, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'supplemental_issue'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/b22/Check_UI12.py", line 111, in <module>
+    exp = expected(route, risk, pol, metric, basis, cum)
+  File "/home/claude/b22/Check_UI12.py", line 77, in expected
+    else: b = ref(route, risk, pol, "B113_reallocation")[metric]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/frame.py", line 4378, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 3648, in get_loc
+    raise KeyError(key) from err
+KeyError: 'supplemental_issue'
+
+===== UI ui_run2.log =====
+/home/claude/b22/Check_UI12.py:31: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  if _f not in _d.columns: _d[_f] = np.nan
+Traceback (most recent call last):
+  File "/home/claude/b22/Check_UI12.py", line 124, in <module>
+    pg.select_option("#basis", "level"); pg.uncheck("#cumulative"); pg.check("#own"); pg.check("#common")
+                                         ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 12706, in uncheck
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.uncheck(
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+        )
+        ^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_page.py", line 1151, in uncheck
+    return await self._main_frame.uncheck(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 922, in uncheck
+    await self._channel.send("uncheck", self._timeout, locals_to_params(locals()))
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.uncheck: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#cumulative")
+    - locator resolved to <input disabled id="cumulative" type="checkbox"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
+
+===== UI ui_initial_run.log =====
+/home/claude/b22/Check_UI12.py:31: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  if _f not in _d.columns: _d[_f] = np.nan
+status
+FAIL     1
+INFO     3
+PASS    11
+未検証      1
+dtype: int64
+['U-RECOVERY']

@@ -1,0 +1,14 @@
+id,topic,location(file:lines),formula_or_rule,lag,coefficient_or_input,verification,classification,note
+E01,拡張信号(B12-8新),B12-8 Investment_Signal.py realized_expansion,"max(0, min(売上伸び, 受注代理伸び, 稼働率) − max(0,1−稼働率))。売上＝実現GDP、受注代理＝希望需要（受注実測なし）",同年(前年比),非稼働率を閾値に使う構造は未較正,"S-sig,Z1,Z8",較正課題,受注の水準(超過)には反応しない
+E02,拡張信号(旧),B10-3 Growth.py DemandProduction.close expansion=,"max(0, min(受注代理伸び,稼働率), 1−実現GDP/希望需要)",同年,—,S-sig(OFF),既存仕様,供給不足の水準（未充足受注）で発動。売上・受注が伸びなくても正
+E03,持続条件,"Growth.py persistent_expansion=min(expansion,previous_expansion)",直前2年の信号の最小値(2026・2027は0を種値),直前2年,—,S-prev,既存仕様,単年の正では発動しない
+E04,拡張率・希望,Growth.py 84-103,"拡張率＝min(0.10,2×持続信号)、希望＝枠×(1−0.10−min(0.35,2×持続弱化)＋拡張率)",前年,"RESERVE0.10,MAX0.35,SKILL0.10,係数2",S-wanted,既存仕様(較正課題),
+E05,中立希望,同上,中立希望＝0.90×資金枠（枠＝0.2576×前年GDP）。減耗(0.0779×資本)とは直接接続しない,前年GDP,"0.2576,0.90","M1,M3",設計課題,資本/GDP>約2.98(fill=1)で中立希望<減耗
+E06,弱化,同上,"min(非稼働率, max(0,−受注伸び,−売上伸び))。両信号は同年に同時正にならない",同年,—,"S-weak,S-excl",既存仕様,B12-8で不変
+E07,決裁,Growth.py reprice,"min(資金上限(調整前上限＋価格効果), 希望)",同年,price factor,"S-auth,M1",既存仕様,B12-8条件の全180年次で資金上限は束縛しない
+E08,納入率,Growth.py close,"min(1,実現GDP/希望需要)。需要拘束で1",同年,—,"D(B12-6),N8",既存仕様,供給拘束期は1未満で納入が減る
+E09,更新優先振替,B11-4 Allocation.py 4-13,"min(原資, 未納入通常投資, 減耗不足)",同年,原資=C,S2-alloc,既存仕様,需要拘束下は0（B12-6 N8）
+E10,資本・減耗,Growth.py close,K＝K前−0.0779K前−損傷＋形成＋修復,前年,δ=0.0779,S2-cap,既存仕様,
+E11,供給能力,Growth.py open,580×技術×攪乱×((K−損傷)/K0)^0.35×労働指数^0.65,前年末資本,技術=1(0%),"Z10a,Z10",既存仕様,労働指数は外生の減少経路＋技能係数
+E12,全形成の分解,Maintenance_vs_Investment_Decomposition.csv,全形成＝通常納入＋振替＋その他(政策投資等・用途未識別),同年,—,M2,識別不能(その他),定義上の残差。勘定閉鎖ではない
+E13,観測・置換,B12-8 Run_Investment.py,B12-6固定スタックに拡張信号1行の置換と信号関数の取込のみを追加(2項目),—,—,"R-PATCHDIFF,R-OFF=B126",既存仕様,OFFは既存仕様へ完全復帰

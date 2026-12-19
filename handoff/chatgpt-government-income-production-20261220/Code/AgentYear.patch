@@ -1,0 +1,96 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -110,6 +110,49 @@
+                         "(gdp - noncash_g - m * domestic_payroll) / (1 - m) - ext")
+         src=exact_patch(src, "M_imp = m * (hh_c_r + i_hh_r + firm_r + ext)",
+                         "M_imp = m * (hh_c_r + i_hh_r + firm_r + ext - domestic_payroll)")
++    if os.getenv("SPE_GOV_INCOME") in ("PAYROLL", "FULL"):
++        src=exact_patch(src, '        pay = L.pay; frac_dom = 1 - m',
++                        """        from IncomeProduction import payroll_split
++        gov_wage, gov_emp, gov_imputed = payroll_split(float(iv["fiscal_payroll"]), comp, emp, imp)
++        d.update(gov_compensation=float(iv["fiscal_payroll"]), gov_wage=gov_wage,
++                 gov_employer=gov_emp, gov_imputed=gov_imputed,
++                 private_wage=wages-gov_wage-gov_imputed, private_employer=emp-gov_emp,
++                 gov_intermediate=float(iv["fiscal_supplies"]), gov_cfc=cfc["GG"],
++                 gov_output_cost=float(iv["fiscal_payroll"]+iv["fiscal_supplies"])+cfc["GG"],
++                 gov_final_before_sales=G_cash+cfc["GG"], gov_fiscal_cfc=float(iv["fiscal_depreciation"]))
++        pay = L.pay; frac_dom = 1 - m""")
++        src=exact_patch(src, 'pay("GOV", "NFC", "gov_payroll_via_producer_aggregate", float(iv["fiscal_payroll"]));',
++                        'pay("GOV", "HH", "government_cash_wage", gov_wage); pay("GOV", "SS", "employer_contribution", gov_emp); pay("GOV", "HH", "government_imputed_compensation", gov_imputed);')
++        src=exact_patch(src, 'pay("NFC", "HH", "wage", wages); pay("NFC", "SS", "employer_contribution", emp);',
++                        'pay("NFC", "HH", "wage", wages-gov_wage-gov_imputed); pay("NFC", "SS", "employer_contribution", emp-gov_emp);')
++    if os.getenv("SPE_GOV_INCOME") == "FULL":
++        src=exact_patch(src, '        # ---------- (2) desired demand ----------',
++                        """        owner_os = os_hh * P["owner_os_share"]
++        owner_cfc = cfc["HH"] * P["owner_cfc_share"]
++        owner_service = gdp * P["owner_service_ratio"]
++        noncash_g += owner_service
++        # ---------- (2) desired demand ----------""")
++        src=exact_patch(src, 'hh_c_des = max(0.0, hh_c_des);',
++                        'hh_c_des = max(0.0, hh_c_des-owner_service);')
++        src=exact_patch(src, 'cash_in = hh_disp + iv["household_cash_gap"] + cfc["HH"] - repay',
++                        'cash_in = hh_disp + iv["household_cash_gap"] + cfc["HH"] - owner_os - owner_cfc - repay')
++        src=exact_patch(src, 'os_hh + cfc["HH"]); pay("NFC", "FIN",',
++                        'os_hh + cfc["HH"] - owner_os - owner_cfc); pay("NFC", "FIN",')
++        src=exact_patch(src, '        gdp_exp = (hh_c_r + npish_c',
++                        '        gdp_exp = (owner_service + hh_c_r + npish_c')
++        src=exact_patch(src, 'if par["hh_beh"]: st["C"] = hh_c_r',
++                        'if par["hh_beh"]: st["C"] = hh_c_r + owner_service')
++        src=exact_patch(src, 'HH_consumption=hh_c_r, HH_housing_inv=',
++                        'HH_consumption=hh_c_r + owner_service, HH_market_consumption=hh_c_r, owner_service=owner_service, owner_os=owner_os, owner_cfc=owner_cfc, HH_housing_inv=')
++        src=exact_patch(src, 'HH_saving=hh_disp - hh_c_r,',
++                        'HH_saving=hh_disp - hh_c_r - owner_service,')
++        src=exact_patch(src, 'pay("UNID", "GOV", "other_revenue_unclassified_payer", other_rev)',
++                        """total_classified_revenue = 0.0
++        for label, share in P["other_revenue_shares"].items():
++            classified = min(max(0., other_rev-total_classified_revenue), iv["fiscal_other_revenue"]*share)
++            pay("UNID", "GOV", label, classified)
++            total_classified_revenue += classified
++        pay("UNID", "GOV", "other_revenue_unclassified_payer", other_rev-total_classified_revenue)""")
+     # 2026 remains the unchanged anchor. No baseline future-year rows enter BehRun.
+     ns=dict(vars(behavior_run))
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+@@ -206,7 +249,7 @@
+         row["AP_" + sector] = outstanding(sector, "payer")
+         row["AR_" + sector] = outstanding(sector, "payee")
+         trial.nw_prev[sector] = trial._nw(sector)
+-    row["HH_cash_resource"] = row["HH_disposable"] + trial.cash_gap["HH"]
++    row["HH_cash_resource"] = row["HH_disposable"] + trial.cash_gap["HH"] - row.get("owner_os", 0.0)
+ 
+ 
+ def main(a):
+@@ -248,6 +291,14 @@
+         raise ValueError("Government improvements require the preceding cash closure")
+     bridge_rows = []
+     source_rows = []
++    income_mode = os.getenv("SPE_GOV_INCOME", "")
++    if income_mode not in ("", "PAYROLL", "FULL") or income_mode and not (upstream and accounting):
++        raise ValueError("Government income needs the verified government accounting route")
++    if income_mode == "FULL":
++        from IncomeProduction import observed_cells, revenue_shares
++        p.update(observed_cells(a.statistics))
++        p["other_revenue_shares"] = revenue_shares(pinned(a.repo,"747273674daed0d648c58aa8fdc07ebe203e6046",
++            "handoff/chatgpt-national-fiscal-closure-20261121/SNA2024_GFS.xlsx"))
+     cash_rows = []
+     cash_tables = {k: [] for k in ("ledger", "repayments", "unpaid_lines", "memo_closure_residual",
+                                    "noncash", "negative_funding", "reserve_drawn")}
+@@ -333,7 +384,9 @@
+                 comp=wage_scale*income_state["wage_bill"]
+                 scale=demo.loc[year]/demo.loc[2026]
+                 idx=dict(n=real*d/600,household_resource=max(0.,inc)/income0,
+-                         consumption=max(0.,c)/cons0,prices=d/ANCHOR,
++                         consumption=(max(0.,c-p["owner_service_ratio"]*real*d)/
++                                      (cons0-p["owner_service_ratio"]*600.) if income_mode=="FULL" else max(0.,c)/cons0),
++                         prices=d/ANCHOR,
+                          wage_bill=comp/comp0,wage=(comp/comp0)/(labor/labor0),
+                          population=scale.population,age65=scale.elderly,age75=scale.age75,
+                          medical=med_index)
+@@ -378,6 +431,8 @@
+                     from Government import inputs
+                     gov = inputs(rules, fiscal)
+                     iv.update({f"fiscal_{key}": value for key,value in gov.items()})
++                    if income_mode == "FULL":
++                        iv["fiscal_other_revenue"] = sum(v["other_revenue"] for v in rules.values())
+                 trial=isolated(state,year,n,iv,fiscal)
+                 assert (len(state.rows),len(state.led.flows),state.Kc)==opening_receipt
+                 row=trial.rows[-1]

@@ -1,0 +1,11 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -44,6 +44,8 @@
+         settlement_claims = claims
+     accounting = os.getenv("SPE_GOV_ACCOUNTING") == "ON"
+     noncash = ("imputed_contribution_unclassified_payer",)
++    if os.getenv("SPE_GOV_INCOME") in ("PAYROLL", "FULL"):
++        noncash += ("government_imputed_compensation",)
+     if accounting and year == 2026:
+         noncash += ("demand_remainder_unidentified",)
+     closing, result = settle_year(

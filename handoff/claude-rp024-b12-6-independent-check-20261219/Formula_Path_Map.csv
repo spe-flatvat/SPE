@@ -1,0 +1,18 @@
+id,topic,scope,location(file:lines),formula_or_rule,lag,coefficient_or_input,verification,classification,note
+M01,外生技術指数,全6系列,"B12-2 Run_Zero.py(OLD,ZERO置換)を Run_Cycle.py が B12-5 Run_Common.py に注入",技術指数＝1（成長率0%）。旧需要側 −0.5% 経路は維持,—,b10_technology_growth＝0（供給側のみ）,"A3,A4(OFF=B12-2)",既存仕様(B12-2診断固定値・正式規則でない),適用範囲は供給能力式のみ
+M02,供給能力,全,B10-3 Growth.py:34-38 Production.open,580×技術×攪乱×((K−損傷)/K0)^0.35×労働指数^0.65,前年末資本,"資本弾力性0.35, K0=2.8388×580","C-next,C-ratio",既存仕様,労働指数に技能係数(skill_factor)が入る(C-skill)
+M03,実現GDP・拘束,全,B10-3 Growth.py common/n3 150-211,"Y＝min(希望需要,供給能力)、稼働率＝Y/供給能力",同年,—,A2,既存仕様,希望需要に供給能力は入らない
+M04,所得形成用コア,全(ON),B12-5 Common_Income.py,前年稼働率×当年供給能力(2026=1),前年,稼働率の全適用(未較正),"B-lag,B-core",較正課題,旧ギャップ所得は退役(B-gap)。OFFは旧帰還を保持(B-offgap)
+M05,所得主項差・自然b4・消費目標,全(ON),"B12-5 Common_Income.py / C4-3 Household.py:67,97",主項差＝0.6×(所得形成用コア−旧コア)×デフレーター、b4は賃金−0.6×コア×d＋現金,同年,"MPC0.72, 国内比0.8","B-main,B-b4",既存仕様,B12-5検算の再利用
+M06,消費の部分調整,全,N3:84 / F:254,C＝0.4C前年＋0.6目標,前年C,λ=0.6,B-cpa,既存仕様(較正課題),
+M07,配分前/後消費,全,B12-5 household patch,配分前＝0.6×旧コア＋C(ON)、配分後＝配分前−更新振替,同年,—,"B-base,B-cons",既存仕様,
+M08,希望需要の内訳,全,B12-6 Demand_Trace.py(観測)＋B10-3 Growth.py 150-211,希望＝旧コア＋通常投資ネット差＋C＋政策投資＋追加投資＋教育・サービス・その他,同年,旧コア内包(0.4残り＋基準投資枠)は識別不能,"D1,D2",識別不能(旧コア),残差は差で定義＝算術0(D5)
+M09,外付け残差(SQ/F),"SQ,F",B5 Income.py channels(care_services)、B6 education facility,残差≒ケアサービス需要/デフレーター(SQ≒99.6%)、F＋教育施設国内需要(≒3.14倍・回帰同定),同年,care_domestic_response,"D4-SQ,D4-F",部分識別,式は固定ソースで完全には確認していない
+M10,通常投資の枠・希望,全,B10-3 Growth.py:84-125,"枠＝0.2576×前年GDP、希望＝枠×(1−0.10−min(0.35,2弱さ)＋min(0.10,2拡張))",前年,"RESERVE0.10,MAX0.35,SKILL0.10","N1,N4",既存仕様(較正課題),B12-6では全180年次で資金上限は効かない(N5)
+M11,決裁・営業余剰代理,全,B10-3 Growth.py,"決裁＝min(資金上限,希望)、営業余剰代理＝GDP−実質賃金費用−実質事業主保険料(翌年上限へ)",翌年,price_funding_factor,"N2,N3",既存仕様,
+M12,納入率・形成,全,B10-3 Growth.py:50-72,"納入率＝min(1,Y/希望)、形成＝(決裁等)×納入率＋振替",同年,—,C-form,既存仕様,需要拘束下は納入率=1で未納入の通常投資が0
+M13,更新優先振替,全,B11-4 Allocation.py:4-13 / Run.py:40-75,"振替＝min(原資, 未納入の通常投資, 減耗不足)",同年,原資＝C(ON)／N3 OFFのみC−t[C],"G1,G2,G3",既存仕様→設計未確定,N3需要拘束期は未納入0のため原資の定義に依らず振替0
+M14,資本・減耗,全,B10-3 Growth.py close,K＝K前−0.0779K前−損傷＋形成＋修復,前年,δ=0.0779,"C-dep,C-cap",既存仕様,
+M15,技能損失(需要弱化→労働指数),全,"B10-3 Growth.py(skill_factor, SKILL_LOSS_CAP0.005)",弱化が持続すると有効労働指数が下がる(供給能力へ),同年,"SKILL_RESPONSE0.10,CAP0.5%",C-skill,既存仕様,需要拘束→供給の第2経路
+M16,一般政府PB,全,Fiscal_BASE.csv(GENERAL_GOVERNMENT),PB＝基礎的収入−基礎的支出,同年,—,X1,既存仕様,支出側内訳は未分解
+M17,観測フック,全,B12-6 Demand_Trace.py(production.close直後に台帳へ書込),観測のみ。OFFはB12-2と一致,—,—,"A4,H1",既存仕様,ONの無観測追加計算は範囲外

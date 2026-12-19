@@ -1,0 +1,104 @@
+id,kind,status,desc,detail
+R-OFF1,再現,PASS,固定ランナー再実行(OFF・3政策×30年＝90年次＋内部VAT_OFF90年次): native 8原本が納品原本と実バイト一致,8/8
+R-OFF2,再現,PASS,OFF: 2回の独立実行で9原本が実バイト一致（決定的）,9/9
+R-PATCH-OFF,再現,PASS,OFF: 固定ランナーが適用したパッチ一覧(Patches.json)が納品原本と実バイト一致,
+R-ON1,再現,PASS,固定ランナー再実行(ON・3政策×30年＝90年次＋内部VAT_OFF90年次): native 8原本が納品原本と実バイト一致,8/8
+R-ON2,再現,PASS,ON: 2回の独立実行で9原本が実バイト一致（決定的）,9/9
+R-PATCH-ON,再現,PASS,ON: 固定ランナーが適用したパッチ一覧(Patches.json)が納品原本と実バイト一致,
+R-REGEN,再現,PASS,固定Analyze_Cycle再実行の出力が納品原本と実バイト一致,32/32（出力32）
+R-VER,再現,PASS,"納品Verification.json: 対象180年次・内部VAT_OFF180年次・追加検証5,142件・失敗0・OFF/B12-2共通native22,320セル一致","{""target_years"": 180, ""internal_years"": 180, ""inherited_checks"": {""OFF"": 6678, ""ON"": 6678}, ""focused_checks"": 5142, ""off_exact_shared_native_cells"": 22320, ""failures"": 0, ""tolerances"": {""demand"": 1e-09, ""level"": 1e-06, ""index"": 1e-09}}"
+R-CUSTODY,再現,PASS,納品46原本: SHA256SUMS(45行・Manifest含む・自身除く)とManifest(44行・自身とSHA256SUMS除く)を実バイトで照合,files=46 sums=45 manifest=44 bad_sums=[] bad_manifest=[]
+R-SRC,再現,PASS,Source_Receipts.csv(固定入力のCommit・パス・サイズ・SHA-256)を固定Commitから git show で独立照合,13件 不一致=[]
+R-PILOT,再現,PASS,旧VATパイロット差分(Pilot_Patch.diff)がB12-5固定成果と実バイト一致（B12-6はVATパイロット機構を変更しない）,
+R-Analyze_Cycle.py,INFO,INFO,固定コード Analyze_Cycle.py は本検算で読み込まず実行のみ（再現は同一コード、独立検算は Check.py）,16086B
+R-Run_Cycle.py,INFO,INFO,固定コード Run_Cycle.py は本検算で読み込まず実行のみ（再現は同一コード、独立検算は Check.py）,1700B
+R-Demand_Trace.py,INFO,INFO,固定コード Demand_Trace.py は本検算で読み込まず実行のみ（再現は同一コード、独立検算は Check.py）,1532B
+INT-OFF,再現（内部評価・別計上）,PASS,OFF 内部VAT_OFF補助計算90年次: 全収束、OFF=B12-5の旧補助設定を保持(共通構造なし),rows=90
+INT-ON,再現（内部評価・別計上）,PASS,ON 内部VAT_OFF補助計算90年次: 全収束、ON=共通構造・技術0%適用,rows=90
+A1,独立,PASS,2026年アンカー（全6系列で実質GDP580・名目GDP600・消費348）,違反=[]
+A2,独立,PASS,"実現GDP＝min(希望需要, 供給能力) と拘束区分（需要＜供給のとき需要拘束）を全180年次で再計算",max=0 tol=1e-06 拘束区分不一致=[]
+A3,独立,PASS,外生技術指数が全180年次(ON・OFF×3政策×30年)で1（技術成長率0%の適用）,max=0 tol=1e-09
+A4,独立,PASS,OFF 3政策の主要17指標がB12-2固定成果(技術0%)と一致（B12-6のOFFは再現対象の再実行）,max=0 tol=1e-06 セル=1530
+A5,独立,PASS,B12-6 ON と B12-5 ON(技術−0.5%)の2027年SQ供給能力比≒1/0.995（技術スイッチのみの差の初年確認）,max=0 tol=0 ratio=1.005025
+A6,INFO,INFO,B12-6 ONとB12-5 ONの差（2055年実質GDP）は技術0%と−0.5%の切替に帰着するが、その後の動学は内生で単独効果を識別しない,SQ +80.7601 F +84.3560 N3 +21.8388
+A7,INFO,INFO,B12-6 ONのパッチ一覧とB12-5 ONのパッチ一覧の項目数差（B12-6追加＝技術スイッチ(2)＋観測フック(関数改名2・取込1)）,B12-6=8 B12-5=4 差=4
+T1,独立,PASS,報告表1（拘束初年／年数、最低稼働率、2055年実質GDP）を独立再集計し4桁表示で全一致,不一致=[]
+T3,独立,PASS,Period_Summary.csv（拘束初年・年数・最低稼働率・年・2055年GDP）が独立再集計と一致（6系列）,max=1.11e-16 tol=1e-06
+T4,独立,PASS,報告表2（2055年ON−OFF: 消費・家計資源・形成・期末資本・税収・PB）を独立再集計（4桁表示許容±0.00051）,不一致={}
+T5,独立,PASS,報告表2（30年累積 実質GDP・実質消費のON−OFF）を独立再集計,不一致={}
+T6,独立,PASS,本文: 期末中央債務差 SQ+57.7389/F+82.0930/N3−0.3995、中央未充当差 F+0.6739・SQ/N3ゼロ,"{""SQ"": [57.7389, 0.0], ""F"": [82.093, 0.6739], ""N3"": [-0.3995, 0.0]}"
+T7,独立,PASS,本文: B12-5 ON(技術−0.5%)との2055年実質GDP差 SQ+80.7601/F+84.3560/N3+21.8388、N3の供給能力+65.7870・希望需要−10.8535・期末資本−18.8554,"不一致={} N3=(np.float64(65.787), np.float64(-10.8535), np.float64(-18.8554))"
+B-lag,独立,PASS,ON 90年次: 所得用コアに使う稼働率＝前年の実現GDP/前年供給能力（2026=1）,max=2.22e-16 tol=1e-09
+B-core,独立,PASS,ON 90年次: 所得形成用コア＝当年供給能力×前年稼働率,max=1.14e-13 tol=1e-06
+B-main,独立,PASS,ON 90年次: 所得主項差＝0.6×(所得形成用コア−旧コア)×デフレーター,max=5.68e-14 tol=1e-06
+B-gap,独立,PASS,ON 90年次: 旧ギャップ所得（inherited_lagged_income）が0（旧帰還の退役、二重計上なし）,max=0 tol=1e-06
+B-base,独立,PASS,ON 90年次: 配分前消費＝0.6×旧コア＋C（共通基準消費）,max=5.68e-14 tol=1e-06
+B-cpa,独立,PASS,ON・OFF 180年次: 消費の部分調整 C＝0.4C前年＋0.6×目標,max=7.11e-15 tol=1e-06
+B-cons,独立,PASS,ON・OFF 180年次: 配分後消費＝配分前消費−更新優先振替（消費側の借方1回のみ）,max=5.68e-14 tol=1e-06
+B-ins,独立,PASS,ON・OFF 180年次: 社会保険料総額＝賃金総額×85.211123494/360,max=5.68e-14 tol=1e-06
+B-b4,独立,PASS,ON 90年次: 自然b4＝賃金総額(ギャップ前)−0.6×所得形成用コア×デフレーター＋現金調整,max=1.14e-13 tol=1e-06
+B-offgap,INFO,INFO,OFFでは旧ギャップ所得が存在する（B12-5共通構造OFF＝旧帰還の保持）。ON−OFF差に旧帰還の切替が含まれる（B12-6報告の限定どおり）,OFF最大|旧ギャップ所得|=6.725
+C-dep,独立,PASS,ON・OFF×3政策 29年: 減耗＝0.0779×前年末資本,max=2.84e-14 tol=1e-06
+C-cap,独立,PASS,ON・OFF×3政策 29年: 期末資本＝前年末資本−減耗−損傷＋形成＋修復,max=6.82e-13 tol=1e-06
+C-form,独立,PASS,ON・OFF×3政策 29年: 形成＝一様形成＋更新優先振替（二重計上なし）,max=2.84e-14 tol=1e-06
+C-rep,独立,PASS,"ON・OFF×3政策 29年: 形成＝更新充当＋拡張、更新充当＝min(形成,減耗)",max=2.84e-14 tol=1e-06
+C-next,独立,PASS,ON・OFF×3政策 29年: 翌期供給能力＝580×攪乱×((前年末資本−損傷)/K0)^0.35×労働指数^0.65×技術（技術=1）を自前式で再計算,max=2.27e-13 tol=1e-06
+C-ratio,独立,PASS,ON/OFFの供給能力比＝前年末資本比^0.35×労働指数比^0.65（台帳の労働指数を使用。技術・攪乱は共通）を全3政策29年で確認,max=4.44e-16 tol=1e-08 許容1e-8
+C-skill,INFO,INFO,需要弱化が技能損失(skill_factor<1)を通じて有効労働指数を下げる経路が存在する（C-ratioで資本経由のみとすると最大0.35%ずれる）。供給能力へのONとOFFの差は資本と労働指数（技能）の両経路,ON/OFF労働指数比の最大乖離=0.00533 N3 ON最小skill_factor=0.998417 SQ ON=0.999362 OFF-N3=0.998209
+G1-OFF-SQ,独立,PASS,"OFF SQ: 更新優先振替＝min(原資, 未納入の通常投資, 減耗不足)（式を独立実装して29年再計算）",max=6.94e-17 tol=1e-06
+G1-OFF-F,独立,PASS,"OFF F: 更新優先振替＝min(原資, 未納入の通常投資, 減耗不足)（式を独立実装して29年再計算）",max=8.88e-16 tol=1e-06
+G1-OFF-N3,独立,PASS,"OFF N3: 更新優先振替＝min(原資, 未納入の通常投資, 減耗不足)（式を独立実装して29年再計算）",max=8.88e-16 tol=1e-06
+G1-ON-SQ,独立,PASS,"ON SQ: 更新優先振替＝min(原資, 未納入の通常投資, 減耗不足)（式を独立実装して29年再計算）",max=1.43e-14 tol=1e-06
+G1-ON-F,独立,PASS,"ON F: 更新優先振替＝min(原資, 未納入の通常投資, 減耗不足)（式を独立実装して29年再計算）",max=1.42e-14 tol=1e-06
+G1-ON-N3,独立,PASS,"ON N3: 更新優先振替＝min(原資, 未納入の通常投資, 減耗不足)（式を独立実装して29年再計算）",max=4.44e-16 tol=1e-06
+G2,独立,PASS,N3_Donor_Arithmetic.csv（60行: C・基準表C・旧式/新式原資下の振替・実績）を台帳入力から独立再計算（台帳固定の算術）,max=4.44e-16 tol=1e-06
+G3,INFO,INFO,【台帳固定の算術。動学反実仮想ではない】N3 2055年: 新式原資(C)・旧式原資(C−t[C])の双方で振替ゼロとなる理由の独立判定,"{""OFF"": {""C"": -43.3597, ""t_C"": -52.0474, ""donor_old"": 8.6877, ""unmet_ordinary"": 0.0, ""wear_gap"": 14.6673, ""room"": 328.8549, ""old_zero"": ""未納入の通常投資0"", ""new_zero"": ""原資0(増分≦0)""}, ""ON"": {""C"": -28.9773, ""t_C"": -50.463, ""donor_old"": 21.4856, ""unmet_ordinary"": 0.0, ""wear_gap"": 13.5883, ""room"": 340.7457, ""old_zero"": ""未納入の通常投資0"", ""new_zero"": ""原資0(増分≦0)""}}"
+G4,INFO,INFO,N3: 正の原資の年数と、実際に振替が生じる年数（正の原資≠実際の振替）,"{""OFF"": {""old_pos"": 29, ""new_pos"": 3, ""tr_old"": 2, ""tr_new"": 2, ""act"": 2}, ""ON"": {""old_pos"": 29, ""new_pos"": 3, ""tr_old"": 2, ""tr_new"": 2, ""act"": 2}}"
+D1,独立,PASS,希望需要の内訳（旧コア・通常投資ネット差・C・政策投資・追加投資・政府購入・教育・サービス・有限その他・供給吸収）を台帳から独立に差し引き、納品の外付け残差列と一致（全180年次）,max=1.14e-13 tol=1e-06
+D2,独立,PASS,N3の観測項の和＝希望需要（残差0、算術1e-9）。N3は旧コア内包項が識別不能のため内訳は0.6基準代理／0.4その他に留まる,max=1.14e-13 tol=1e-09
+D3,独立,PASS,報告の外付け残差最大（SQ 1.1322／F 1.8517兆円。OFF列）を再集計,"max=0.000127 tol=0.0002 {""OFF-SQ"": 1.1322, ""OFF-F"": 1.8516, ""ON-SQ"": 1.132, ""ON-F"": 1.8235}"
+D4-SQ,INFO,INFO,SQの外付け残差のソース追跡: 差し引き残差≒ケアサービス需要(b5_care_services/デフレーター)。識別できた項と残る未識別項を区別（同定は数値的であり、固定ソース式で完全に証明したものではない）,差し引き残差最大=1.1322 ケア控除後最大=0.0044
+D4-F,INFO,INFO,Fの外付け残差のソース追跡: 差し引き残差≒ケアサービス需要(b5_care_services/デフレーター)＋教育施設の国内需要(約3.14倍・回帰同定で式は未確定)。識別できた項と残る未識別項を区別（同定は数値的であり、固定ソース式で完全に証明したものではない）,差し引き残差最大=1.8516 ケア控除後最大=0.7239 施設3.14倍控除後最大=0.0212
+D5,INFO,INFO,残差は『希望需要−観測項の和』として差で定義されるため算術上は恒等的に0となる。N3を除くSQ/Fの外付け項は経済的勘定閉鎖を意味せず、閉鎖(V4)は引き続き未達,
+D6,INFO,INFO,GDP−配分後消費−資本形成（会計恒等式ではない。政府購入・純輸出・在庫・教育等の別項と形成の定義差を含む。貯蓄推定には用いない）,"{""OFF-SQ-2055"": 67.904, ""OFF-F-2055"": 64.365, ""OFF-N3-2055"": 110.743, ""ON-SQ-2055"": 99.824, ""ON-F-2055"": 96.251, ""ON-N3-2055"": 108.252}"
+D7,独立,PASS,Resource_Allocation.csv の形成・消費・振替・政策投資が台帳と一致（180年次）。資本形成と投資指標は別定義のため合算せず,max=0 tol=1e-06
+D8,INFO,INFO,投資指標(investment_real_trn)と資本形成(formation)は定義が異なり同額でない（重複加算の禁止の確認: 2055年の最大差）,120.846
+N1,独立,PASS,"通常投資の希望＝枠×(1−0.10−min(0.35,2×弱さ)＋min(0.10,2×拡張)) を台帳(持続弱さ・持続拡張)から全180年次で再計算",max=5.68e-14 tol=1e-06
+N2,独立,PASS,"決裁＝min(資金上限, 希望) を全180年次で再計算",max=0 tol=1e-06
+N3,独立,PASS,営業余剰代理＝実質GDP−実質賃金費用−実質事業主保険料を再計算,max=7.11e-14 tol=1e-06
+N4,独立,PASS,通常投資の枠＝0.2576219×前年実質GDP（前年ラグ）を再計算,max=5.68e-14 tol=1e-06
+N5,INFO,INFO,通常投資の年次拘束判定（各系列: 資金上限が効く年数・希望＝枠の年数・弱さ/拡張が正の年数・需要拘束年数・未納入年数・振替年数）。表は Results/Ordinary_Investment_Constraint_Summary.csv,"[{""mode"":""OFF"",""policy"":""F"",""years"":29,""funding_cap_binding_years"":0,""wanted_eq_finance_years"":10,""weakness_pos_years"":8,""expansion_pos_years"":16,""expansion_at_cap_years"":10,""demand_bound_years"":12,""undelivered_years"":17,""transfer_pos_years"":3,""min_wanted_over_finance"":0.8682730573,""min_delivery_ratio"":0.9116002126},{""mode"":""OFF"",""policy"":""N3"",""years"":29,""funding_cap_binding_years"":0,""wanted_eq_finance_years"":4,""weakness_pos_years"":16,""expansion_pos_years"":6,""expansion_at_cap_years"":4,""demand_bound_years"":22,""undelivered_years"":7,""transfer_pos_years"":2,""min_wanted_over_finance"":0.8641798052,""min_delivery_ratio"":0.9212732967},{""mode"":""OFF"",""policy"":""SQ"",""years"":29,""funding_cap_binding_years"":0,""wanted_eq_finance_years"":7,""weakness_pos_years"":9,""expansion_pos_years"":13,""expansion_at_cap_years"":7,""demand_bound_years"":15,""undelivered_years"":14,""transfer_pos_years"":2,""min_wanted_over_finance"":0.876866649,""min_delivery_ratio"":0.9174362947},{""mode"":""ON"",""policy"":""F"",""years"":29,""funding_cap_binding_years"":0,""wanted_eq_finance_years"":19,""weakness_pos_years"":0,""expansion_pos_years"":27,""expansion_at_cap_years"":19,""demand_bound_years"":0,""undelivered_years"":29,""transfer_pos_years"":10,""min_wanted_over_finance"":0.9,""min_delivery_ratio"":0.9064659757},{""mode"":""ON"",""policy"":""N3"",""years"":29,""funding_cap_binding_years"":0,""wanted_eq_finance_years"":4,""weakness_pos_years"":17,""expansion_pos_years"":7,""expansion_at_cap_years"":4,""demand_bound_years"":21,""undelivered_years"":8,""transfer_pos_years"":2,""min_"
+N6,INFO,INFO,弱化加算が正になった系列・初年・年数（需要拘束に入った後に立ち上がる遅れの確認）,"{""min"":{""('OFF', 'F')"":2046,""('OFF', 'N3')"":2036,""('OFF', 'SQ')"":2043,""('ON', 'N3')"":2037,""('ON', 'SQ')"":2054},""count"":{""('OFF', 'F')"":8,""('OFF', 'N3')"":16,""('OFF', 'SQ')"":9,""('ON', 'N3')"":17,""('ON', 'SQ')"":2}}"
+N8,独立,PASS,"需要拘束の全年(全6系列・計74系列年)で納入率＝1・未納入の通常投資＝0・更新優先振替＝0（納入率=min(1,Y/希望)でY=希望のため。原資の定義(C／C−t[C])に依らず振替機構は需要拘束下で作動しない）",
+N9,INFO,INFO,供給拘束年の振替が正の年数（機構が作動するのは供給拘束年のみ）,"{""OFF-F"": 3, ""OFF-N3"": 2, ""OFF-SQ"": 2, ""ON-F"": 10, ""ON-N3"": 2, ""ON-SQ"": 9}"
+N7,INFO,INFO,N3 ON 2035-2040の拡張・弱さ・希望/枠・納入率（需要拘束後に拡張がゼロ化し弱さの立上がりが遅れるか）,"{""binding_state"":{""2035"":""DEMAND"",""2036"":""DEMAND"",""2037"":""DEMAND"",""2038"":""DEMAND"",""2039"":""DEMAND"",""2040"":""DEMAND""},""expansion"":{""2035"":0.0096,""2036"":0.0,""2037"":0.0,""2038"":0.0,""2039"":0.0,""2040"":0.0},""weakness"":{""2035"":0.0,""2036"":0.0,""2037"":0.0063,""2038"":0.0109,""2039"":0.0124,""2040"":0.0052},""wanted_over_finance"":{""2035"":0.9192,""2036"":0.9,""2037"":0.8874,""2038"":0.8782,""2039"":0.8753,""2040"":0.8897},""delivery_ratio"":{""2035"":1.0,""2036"":1.0,""2037"":1.0,""2038"":1.0,""2039"":1.0,""2040"":1.0}}"
+F1,INFO,INFO,N3 ON 2035→2036: 所得用コアは下がるが名目賃金総額は上がる理由の分解（Δln名目賃金＝Δlnデフレーター＋Δln実質賃金費用。実質賃金費用はコア低下方向、デフレーター上昇が上回るか）,Δln名目賃金=+0.00590 Δlnデフレーター=+0.01392 Δln実質賃金費用=-0.00801 Δln所得用コア=-0.00940
+F2,INFO,INFO,SQ ON 2052-2055: 稼働率・所得用コア・消費目標・形成・期末資本の推移,"{""utilization"":{""2052"":0.9987,""2053"":0.9921,""2054"":0.9927,""2055"":0.9921},""earned_core"":{""2052"":514.7973,""2053"":510.7396,""2054"":503.8771,""2055"":500.4557},""target"":{""2052"":23.4073,""2053"":24.3768,""2054"":23.2528,""2055"":22.7694},""formation"":{""2052"":121.3357,""2053"":119.7439,""2054"":117.8664,""2055"":115.8323},""capital_close"":{""2052"":1672.3555,""2053"":1661.8191,""2054"":1650.2261,""2055"":1637.502}}"
+F3-1,独立,FAIL,報告本文の数値を独立再計算で照合: N3 2035稼働率99.372%（報告本文の値と独立実測が許容を超えて不一致）,独立実測N3 2035稼働率=99.37089%（報告99.372%）
+F3-2,独立,PASS,報告本文の数値を独立再計算で照合: N3 2036供給能力565.4131・所得用コア561.8560,
+F3-3,独立,PASS,報告本文の数値を独立再計算で照合: N3 消費目標−18.6479→−21.1865,
+F3-4,独立,PASS,報告本文の数値を独立再計算で照合: N3 通常投資決裁134.6711→130.6748,
+F3-5,独立,PASS,報告本文の数値を独立再計算で照合: N3 形成136.3731→132.8487,
+F3-6,独立,PASS,報告本文の数値を独立再計算で照合: N3 期末資本 2036=1699.5880(ピーク)→2037=1697.2999,
+F3-7,独立,PASS,報告本文の数値を独立再計算で照合: N3 賃金398.7284→401.0897(実質賃金費用),
+F3-8,独立,PASS,報告本文の数値を独立再計算で照合: SQ 2052稼働率99.8668%,
+F3-9,独立,PASS,報告本文の数値を独立再計算で照合: SQ 2053所得用コア押下げ0.6814・2054差4.0060,
+F3-10,独立,PASS,報告本文の数値を独立再計算で照合: SQ 消費目標24.3768→23.2528(2053→2054),
+F3-11,独立,PASS,報告本文の数値を独立再計算で照合: SQ 形成121.3357→115.8323(2052→2055),
+F3-12,独立,PASS,報告本文の数値を独立再計算で照合: SQ 期末資本1672.3555→1637.5020(2052→2055),
+F3-13,独立,PASS,報告本文の数値を独立再計算で照合: F ONは全年稼働率1・所得用コア＝供給能力,
+F4,INFO,INFO,有限経路(2026-2055)の稼働率の動き: 最低値・上向き/下向きの年数・符号反転数・ステップ比（有限30年の観測。一般安定性の証明ではない）,"[{""mode"":""OFF"",""policy"":""SQ"",""min_util"":0.9555,""final_util"":0.9574,""demand_years"":15,""upturn_years"":4,""downturn_years"":11,""sign_changes"":7,""max_abs_step_ratio"":33.1206,""last_5_step_ratio_mean"":1.2158,""returned_to_supply_after_demand"":false},{""mode"":""OFF"",""policy"":""F"",""min_util"":0.9593,""final_util"":0.9612,""demand_years"":12,""upturn_years"":4,""downturn_years"":8,""sign_changes"":7,""max_abs_step_ratio"":10.0404,""last_5_step_ratio_mean"":0.9137,""returned_to_supply_after_demand"":false},{""mode"":""OFF"",""policy"":""N3"",""min_util"":0.8834,""final_util"":0.8855,""demand_years"":22,""upturn_years"":5,""downturn_years"":17,""sign_changes"":9,""max_abs_step_ratio"":13.6537,""last_5_step_ratio_mean"":1.1618,""returned_to_supply_after_demand"":false},{""mode"":""ON"",""policy"":""SQ"",""min_util"":0.9921,""final_util"":0.9921,""demand_years"":4,""upturn_years"":1,""downturn_years"":3,""sign_changes"":2,""max_abs_step_ratio"":4.9215,""last_5_step_ratio_mean"":null,""returned_to_supply_after_demand"":false},{""mode"":""ON"",""policy"":""F"",""min_util"":1.0,""final_util"":1.0,""demand_years"":0,""upturn_years"":0,""downturn_years"":0,""sign_changes"":0,""max_abs_step_ratio"":null,""last_5_step_ratio_mean"":null,""returned_to_supply_after_demand"":false},{""mode"":""ON"",""policy"":""N3"",""min_util"":0.9093,""final_util"":0.9101,""demand_years"":21,""upturn_years"":6,""downturn_years"":15,""sign_changes"":9,""max_abs_step_ratio"":36.3458,""last_5_step_ratio_mean"":1.5745,""returned_to_supply_after_demand"":false}]"
+F5,INFO,INFO,需要拘束に入った系列で供給拘束へ戻った系列（報告: なし）,"{""OFF-SQ"": false, ""OFF-F"": false, ""OFF-N3"": false, ""ON-SQ"": false, ""ON-F"": false, ""ON-N3"": false}"
+L2,未検証,未検証,需要拘束下の一般的な動学安定性（任意の長さ・初期条件・係数での安定）。本検算は30年の有限経路の観測のみで、単独ショックの因果乗数・一般安定性・長期（2055年以降）は未検証。先行検算(B12-5 L1)の一次近似1周ゲイン0.152-0.159は参照値に留まる,
+X1,独立,PASS,一般政府PB＝基礎的収入−基礎的支出（財政恒等式、ON・OFF×3政策×30年）と年次台帳のgg_pbとの一致,max=1e-09 tol=1e-06
+X2,INFO,INFO,2055年ON−OFF: 識別できる会計寄与（PB＝基礎的収入の差−基礎的支出の差）。GDP増とPB悪化の因果は未識別（支出側の内訳は固定台帳に未分解）,"{""SQ"": {""d_pb"": -0.3624, ""d_revenue"": 11.9971, ""d_expenditure"": 12.3595, ""d_tax"": 6.8161}, ""F"": {""d_pb"": -1.4604, ""d_revenue"": 14.1821, ""d_expenditure"": 15.6425, ""d_tax"": 7.5243}, ""N3"": {""d_pb"": -2.0767, ""d_revenue"": 1.3958, ""d_expenditure"": 3.4725, ""d_tax"": 2.8938}}"
+X3,INFO,INFO,2055年ON−OFF: 消費・家計資源・形成・GDPの符号（SQ/F: 消費減・形成増、N3: 消費増・家計資源減・形成増）の独立再確認,"{""SQ"": {""cons"": -13.397, ""res"": 2.772, ""form"": 7.073, ""gdp"": 25.596}, ""F"": {""cons"": -15.731, ""res"": 3.456, ""form"": 11.765, ""gdp"": 27.92}, ""N3"": {""cons"": 14.382, ""res"": -4.733, ""form"": 4.1, ""gdp"": 15.991}}"
+X4,独立,PASS,全政策で2055年のGDP増とPB悪化が同時に起きる（報告の記述）,"{""SQ"": [1.0, -1.0], ""F"": [1.0, -1.0], ""N3"": [1.0, -1.0]}"
+X5,INFO,INFO,家計実質資源と配分後消費は定義が異なり、差を貯蓄と推定しない（検算も推定しない）。N3 2055のON−OFF: 消費・資源の差のみ記録,消費+14.382 資源-4.733
+K1,独立,PASS,Comparison.csv(ON/OFF/差の主要列)を自前の台帳読取から再構成して一致,max=4.55e-13 tol=1e-06 セル=1260
+K2,独立,PASS,Dynamics.csv(180行)の主要列を自前の台帳読取と照合,max=2.22e-16 tol=1e-06 セル=1800
+K3,独立,PASS,Effects_Summary.csv（ON−OFFの2055年値・30年累積）を自前再集計と照合,max=6.25e-13 tol=1e-06
+P1,独立,PASS,ON−OFFの配分後消費差＝基準消費差＋C差−振替差（会計恒等式）を全3政策30年で再計算,max=1.24e-13 tol=1e-06
+P2,INFO,INFO,2055年のON−OFF消費差の分解: SQ/Fは基準消費の定義変更(0.6×供給能力→0.6×旧コア)が大きな負、Cが正。N3は基準が同一(旧コア)でC差のみ。基準定義の変更はB12-5共通式の一部で、需要拘束の効果と混在する,"{""SQ"": {""d_baseline"": -35.951, ""d_C"": 22.554, ""d_transfer"": 0.0, ""d_consumption"": -13.397}, ""F"": {""d_baseline"": -39.569, ""d_C"": 24.905, ""d_transfer"": 1.067, ""d_consumption"": -15.731}, ""N3"": {""d_baseline"": 0.0, ""d_C"": 14.382, ""d_transfer"": 0.0, ""d_consumption"": 14.382}}"
+V4,識別不能,識別不能,B12-5 V4（FのVAT補助計算パイロット整合化と共通式の効果の分離）は識別不能のまま。B12-6のON/OFF差にもVATパイロットのモード差が含まれる（報告のとおり）,
+H1,INFO,INFO,"観測フックの非介入性: 納品OFFがB12-2固定成果と一致(A4・納品22,320セル)し、ONはB12-5固定ランナーの検算(6,678件×2)に合格。ただしONと同条件の『無観測追加計算』は範囲外のため、ONのフック非介入は静的差分(追加関数・既存行後の台帳更新)の確認に留まる",

@@ -1,0 +1,109 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -153,6 +153,14 @@
+             pay("UNID", "GOV", label, classified)
+             total_classified_revenue += classified
+         pay("UNID", "GOV", "other_revenue_unclassified_payer", other_rev-total_classified_revenue)""")
++    if os.getenv("SPE_FINANCE") in ("INTEREST", "FULL"):
++        src=exact_patch(src,
++                        'for s_, (r_, p_) in prop.items(): pay("CLR", s_, "property_income_received", r_); pay(s_, "CLR", "property_income_paid", p_)',
++                        """from Finance import match_property
++        self.interest_claims = match_property(L, prop, gdp, self.gdpO, P["interest_limits"],
++                                              par["r_dep"], par["r_loan"])""")
++        src=exact_patch(src, 'hh_disp + iv["household_cash_gap"]) * (1 + bp["income_shock"])',
++                        'hh_disp + iv["household_cash_gap"] - iv["hh_old_cash"]) * (1 + bp["income_shock"])')
+     # 2026 remains the unchanged anchor. No baseline future-year rows enter BehRun.
+     ns=dict(vars(behavior_run))
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+@@ -250,6 +258,10 @@
+         row["AR_" + sector] = outstanding(sector, "payee")
+         trial.nw_prev[sector] = trial._nw(sector)
+     row["HH_cash_resource"] = row["HH_disposable"] + trial.cash_gap["HH"] - row.get("owner_os", 0.0)
++    trial.hh_old_cash = sum(amount*((payee=="HH")-(payer=="HH"))
++                            for _,payer,payee,_,_,amount in trial.cash_result["repayments"])
++    if os.getenv("SPE_FINANCE") in ("INTEREST", "FULL"):
++        row["HH_old_arrears_net_cash"] = trial.hh_old_cash
+ 
+ 
+ def main(a):
+@@ -299,6 +311,13 @@
+         p.update(observed_cells(a.statistics))
+         p["other_revenue_shares"] = revenue_shares(pinned(a.repo,"747273674daed0d648c58aa8fdc07ebe203e6046",
+             "handoff/chatgpt-national-fiscal-closure-20261121/SNA2024_GFS.xlsx"))
++    finance_mode = os.getenv("SPE_FINANCE", "")
++    if finance_mode not in ("", "INTEREST", "FULL") or finance_mode and income_mode != "FULL":
++        raise ValueError("Financial improvements require the predecessor income route")
++    interest_rows = []
++    if finance_mode:
++        from Finance import limits
++        p["interest_limits"] = limits(a.statistics)
+     cash_rows = []
+     cash_tables = {k: [] for k in ("ledger", "repayments", "unpaid_lines", "memo_closure_residual",
+                                    "noncash", "negative_funding", "reserve_drawn")}
+@@ -374,6 +393,11 @@
+             guess=[min(cap,annual[-1]["real_gdp"]), cons0, income0]
+             if cash_enabled:
+                 guess += [state.cash_gap["HH"], state.cash_gap["NFC"]]
++            if finance_mode:
++                guess.append(state.hh_old_cash)
++            if finance_mode == "FULL":
++                from Finance import FixedPointStep
++                stepper = FixedPointStep()
+             converged=False
+             opening_receipt=(len(state.rows),len(state.led.flows),state.Kc)
+             for i in range(1,401):
+@@ -433,6 +457,8 @@
+                     iv.update({f"fiscal_{key}": value for key,value in gov.items()})
+                     if income_mode == "FULL":
+                         iv["fiscal_other_revenue"] = sum(v["other_revenue"] for v in rules.values())
++                if finance_mode:
++                    iv["hh_old_cash"] = guess[5]
+                 trial=isolated(state,year,n,iv,fiscal)
+                 assert (len(state.rows),len(state.led.flows),state.Kc)==opening_receipt
+                 row=trial.rows[-1]
+@@ -441,6 +467,8 @@
+                 target=[min(cap,latent/d),row["HH_consumption"],row["HH_disposable"]]
+                 if cash_enabled:
+                     target.extend([trial.cash_gap["HH"], trial.cash_gap["NFC"]])
++                    if finance_mode:
++                        target.append(trial.hh_old_cash)
+                 errors=[v-u for u,v in zip(guess,target)]
+                 finance = [r[key] for r in fiscal.values()
+                            for key in ("pb","tax","debt_close","primary_expenditure")]
+@@ -463,12 +491,17 @@
+                      price_index=d,nominal_tax=gg["tax"],public_balance=gg["pb"],nfc_room=row["F_room"]))
+                 if cash_enabled:
+                     history[-1].update(household_cash_residual=errors[3], firm_cash_residual=errors[4])
++                    if finance_mode:
++                        history[-1]["hh_old_cash_residual"] = errors[5]
+                 if max(map(abs,errors))<=TOL and abs(history[-1]["expenditure_residual"])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:
+                     converged=True
+                     break
+                 if not all(math.isfinite(v) for v in target) or target[0]<=0.:
+                     break
+-                guess=[u+0.35*e for u,e in zip(guess,errors)]
++                if finance_mode == "FULL" and i>=65:
++                    guess=stepper.update(guess,errors)
++                else:
++                    guess=[u+0.35*e for u,e in zip(guess,errors)]
+             if not converged:
+                 pd.DataFrame(history).to_csv(eq/"Iterations.csv",index=False)
+                 print(f"STOP nonconvergence {year}: {history[-1]}",flush=True)
+@@ -494,6 +527,8 @@
+                                gg_pb=gg["pb"],gg_debt=gg["debt_close"],ss_uncovered=fiscal["SOCIAL_SECURITY"]["uncovered_need"],
+                                interpretation="M21_NATIVE_STAGE_AGENT_ON"))
+             fiscal_out.extend(dict(r,year=year,scope=s) for s,r in fiscal.items())
++            if finance_mode:
++                interest_rows.extend((year,*r) for r in trial.interest_claims)
+             if upstream:
+                 from Government import PRIMARY
+                 source_rows.extend(dict(year=year,scope=scope,**{k:values[k] for k in PRIMARY},
+@@ -524,6 +559,8 @@
+             }
+             for key, values in cash_tables.items():
+                 pd.DataFrame(values,columns=schemas[key].split()).to_csv(eq/(key+".csv"),index=False)
++        if finance_mode:
++            pd.DataFrame(interest_rows,columns="year payer payee instrument opening rate modeled matched".split()).to_csv(eq/"Direct_Interest_Basis.csv",index=False)
+         if upstream:
+             pd.DataFrame(source_rows).to_csv(eq/"Fiscal_Source_Components.csv",index=False)
+             pd.DataFrame(bridge_rows).to_csv(eq/"Government_Upstream.csv",index=False)

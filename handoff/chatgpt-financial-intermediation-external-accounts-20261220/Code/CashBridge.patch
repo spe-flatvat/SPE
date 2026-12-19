@@ -1,0 +1,20 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -48,8 +48,15 @@
+         noncash += ("government_imputed_compensation",)
+     if accounting and year == 2026:
+         noncash += ("demand_remainder_unidentified",)
+-    closing, result = settle_year(
+-        opening, year, settlement_claims, financing, OPTIONS, SHARES,
++    full_external = os.getenv("SPE_FINANCE") == "FULL"
++    if full_external:
++        from Finance import own_cash_settler
++        settlement = own_cash_settler()
++        options = dict(OPTIONS, row_fin=False)
++    else:
++        settlement, options = settle_year, OPTIONS
++    closing, result = settlement(
++        opening, year, settlement_claims, financing, options, SHARES,
+         noncash,
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
+     if accounting:

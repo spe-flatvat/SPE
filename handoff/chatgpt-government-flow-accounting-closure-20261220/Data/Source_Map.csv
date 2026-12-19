@@ -1,0 +1,12 @@
+component,source_pin,anchor_or_formula,accounting_decision
+fiscal_components,f6861604ce1107a42247b6407b877f704798c744,GFS components payroll supplies depreciation net_fixed_capital,external scopes only for GOV bridge
+government_payroll,f6861604ce1107a42247b6407b877f704798c744,payroll × wage × population,domestic producer clearing then inherited aggregate wage transfer
+government_supplies,f6861604ce1107a42247b6407b877f704798c744,supplies × prices × population,producer and ROW purchase shares inherited
+gross_fixed_capital,f6861604ce1107a42247b6407b877f704798c744,depreciation plus net fixed capital,GFS gross capital replaces GDP ratio and enters real capital once
+model_capital_CFC,bfa7394ad572c3caf758cf5e01e5dd15619fbcab,B11 depreciation and legacy model CFC allocations,physical CFC and GFS gross-up retain separate definitions
+production_subsidies,6d68061c02e6774647d1feda4aee35e91d0ce673,2024s6_jp DV14 and inherited GDP scaling,existing GOV-to-NFC amount kept
+assistance,6d68061c02e6774647d1feda4aee35e91d0ce673,2024s6_jp DV47,existing bounded GOV-to-HH matching
+outward_transfers,6d68061c02e6774647d1feda4aee35e91d0ce673,2024s6_jp DV51 and DV76,existing bounded GOV-to-ROW matching
+anchor_demand_remainder,60f5953698dcd553853565d9713a7148f10d7be0,run_income.py GDP minus inherited C I and noncash G,no counterparty evidence for cash claim
+anchor_other_government_payment,d239e3ef160c0cbd0f2713df24e026d6a59bd801,GG primary expense minus SS primary expense government capex and subsidies,fixed anchor original split unresolved
+other_government_revenue,d239e3ef160c0cbd0f2713df24e026d6a59bd801,GG primary revenue minus tax and contributions,unidentified payer retained

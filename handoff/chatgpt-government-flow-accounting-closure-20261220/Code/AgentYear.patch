@@ -1,0 +1,82 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -97,6 +97,19 @@
+                         'avail_h = max(0., avail_h - iv["cash_hold_hh"]); fund_h = avail_h + room_h')
+         src=exact_patch(src, 'fund_n = avail_n + room_n',
+                         'avail_n = max(0., avail_n - iv["cash_hold_nfc"]); fund_n = avail_n + room_n')
++    if os.getenv("SPE_GOV_UPSTREAM") == "ON":
++        src=exact_patch(src, "i_gg = self.gg_gfcf_ratio * gdp;",
++                        'i_gg = float(iv["fiscal_gross_capital"]);')
++        src=exact_patch(src, "gov_part = G_np - ss_part; gov_unid = rest - gov_part;",
++                        'gov_part = float(iv["fiscal_payroll"] + iv["fiscal_supplies"]); G_np = ss_part + gov_part; gov_unid = rest - gov_part;')
++        src=exact_patch(src, 'buy("GOV", "gov_goods_services_and_staff_via_producer_aggregate", gov_part);',
++                        'pay("GOV", "NFC", "gov_payroll_via_producer_aggregate", float(iv["fiscal_payroll"])); buy("GOV", "gov_supplies_via_producer_aggregate", float(iv["fiscal_supplies"]));')
++        src=exact_patch(src, "Ytot_dem = (1 - m) * (Dpriv + ext) + noncash_g",
++                        'domestic_payroll = float(iv["fiscal_payroll"]); Ytot_dem = (1 - m) * (Dpriv + ext) + noncash_g + m * domestic_payroll')
++        src=exact_patch(src, "(gdp - noncash_g) / (1 - m) - ext",
++                        "(gdp - noncash_g - m * domestic_payroll) / (1 - m) - ext")
++        src=exact_patch(src, "M_imp = m * (hh_c_r + i_hh_r + firm_r + ext)",
++                        "M_imp = m * (hh_c_r + i_hh_r + firm_r + ext - domestic_payroll)")
+     # 2026 remains the unchanged anchor. No baseline future-year rows enter BehRun.
+     ns=dict(vars(behavior_run))
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+@@ -229,9 +242,17 @@
+     prod=Growth.production_model(float(demo.loc[2026,"L_used"]))
+     annual=[]; fiscal_out=[]; history=[]
+     cash_enabled = os.getenv("SPE_FISCAL_CASH") == "ON"
++    upstream = os.getenv("SPE_GOV_UPSTREAM") == "ON"
++    accounting = os.getenv("SPE_GOV_ACCOUNTING") == "ON"
++    if (upstream or accounting) and (not cash_enabled or os.getenv("SPE_CLOSURE") != "ON"):
++        raise ValueError("Government improvements require the preceding cash closure")
++    bridge_rows = []
++    source_rows = []
+     cash_rows = []
+     cash_tables = {k: [] for k in ("ledger", "repayments", "unpaid_lines", "memo_closure_residual",
+                                    "noncash", "negative_funding", "reserve_drawn")}
++    if accounting:
++        cash_tables["accounting_journal"] = []
+     names=("Annual.csv","Investment.csv","Native_Annual_C_NEGATIVE_M05__BACKGROUND.csv",
+            "Native_Fiscal_C_NEGATIVE_M05__BACKGROUND.csv")
+     with TemporaryDirectory() as tmp:
+@@ -353,6 +374,10 @@
+                     iv.update(patient_claim=med["baseline_patient_model_trn"],
+                               cash_hold_hh=340. if shock == "HH" and year == 2027 else 0.,
+                               cash_hold_nfc=340. if shock == "NFC" and year == 2027 else 0.)
++                if upstream:
++                    from Government import inputs
++                    gov = inputs(rules, fiscal)
++                    iv.update({f"fiscal_{key}": value for key,value in gov.items()})
+                 trial=isolated(state,year,n,iv,fiscal)
+                 assert (len(state.rows),len(state.led.flows),state.Kc)==opening_receipt
+                 row=trial.rows[-1]
+@@ -414,6 +439,16 @@
+                                gg_pb=gg["pb"],gg_debt=gg["debt_close"],ss_uncovered=fiscal["SOCIAL_SECURITY"]["uncovered_need"],
+                                interpretation="M21_NATIVE_STAGE_AGENT_ON"))
+             fiscal_out.extend(dict(r,year=year,scope=s) for s,r in fiscal.items())
++            if upstream:
++                from Government import PRIMARY
++                source_rows.extend(dict(year=year,scope=scope,**{k:values[k] for k in PRIMARY},
++                                        transfer_in_balanced=values["transfer_in"]*ratio)
++                                   for scope,values in rules.items())
++                bridge_rows.append(dict(year=year, **gov, accrual_outlays=gov["external_budget"],
++                                        subsidies=p["gdp_subs"]/state.gdpO*real*d,
++                                        unknown=gov["external_budget"]-gov["gross_capital"]
++                                        -gov["producer_operations"]-p["gdp_subs"]/state.gdpO*real*d,
++                                        unknown_revenue=gg["primary_revenue"]-gg["tax"]-contribution))
+             if cash_enabled:
+                 assert cash_rows[-1]["year"] + 1 == year
+                 cash_rows.append(trial.cash_result["annual"])
+@@ -430,9 +465,13 @@
+                 "noncash": "year payer payee item amount",
+                 "negative_funding": "year sector funding",
+                 "reserve_drawn": "year scheme amount",
++                "accounting_journal": "year sector accrual_net transformed_net cash_net repayment_net financing_net noncash_removed closure_memo_net",
+             }
+             for key, values in cash_tables.items():
+                 pd.DataFrame(values,columns=schemas[key].split()).to_csv(eq/(key+".csv"),index=False)
++        if upstream:
++            pd.DataFrame(source_rows).to_csv(eq/"Fiscal_Source_Components.csv",index=False)
++            pd.DataFrame(bridge_rows).to_csv(eq/"Government_Upstream.csv",index=False)
+         pd.DataFrame(medical.rows).to_csv(eq/"Medical_Claims.csv",index=False)
+         pd.DataFrame(annual).to_csv(eq/"Kernel_ON_Annual.csv",index=False)
+         pd.DataFrame(fiscal_out).to_csv(eq/"Kernel_ON_Fiscal.csv",index=False)

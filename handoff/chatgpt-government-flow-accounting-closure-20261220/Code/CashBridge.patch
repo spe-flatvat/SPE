@@ -1,0 +1,31 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -42,10 +42,27 @@
+         settlement_claims = carve_patient(claims, patient_claim)
+     else:
+         settlement_claims = claims
++    accounting = os.getenv("SPE_GOV_ACCOUNTING") == "ON"
++    noncash = ("imputed_contribution_unclassified_payer",)
++    if accounting and year == 2026:
++        noncash += ("demand_remainder_unidentified",)
+     closing, result = settle_year(
+         opening, year, settlement_claims, financing, OPTIONS, SHARES,
+-        ("imputed_contribution_unclassified_payer",),
++        noncash,
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
++    if accounting:
++        from Government import net_claims
++        accrued = net_claims(claims)
++        transformed = net_claims((p,q,i,a) for _,p,q,i,a,_ in result["ledger"])
++        cash = net_claims((p,q,i,a) for _,p,q,i,_,a in result["ledger"])
++        paid_old = net_claims((p,q,i,a) for _,p,q,i,_,a in result["repayments"])
++        removed = net_claims((p,q,i,a) for _,p,q,i,a in result["noncash"])
++        memo = net_claims((p,q,i,a) for _,_,p,q,i,a,_ in result["memo_closure_residual"])
++        sectors = set(opening["dep"]) | set(closing["dep"]) | set(accrued) | {"FIN"}
++        result["accounting_journal"] = [
++            (year,k,accrued[k],transformed[k],cash[k],paid_old[k],financing.get(k,0.),
++             removed[k],memo[k]) for k in sorted(sectors)
++        ]
+     # Orders and financing transactions are excluded from the operating-income
+     # correction. Repayments move cash without creating new income or output.
+     gap = defaultdict(float)

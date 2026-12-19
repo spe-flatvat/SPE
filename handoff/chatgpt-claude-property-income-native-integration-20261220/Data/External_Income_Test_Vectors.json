@@ -1,0 +1,326 @@
+[
+ {
+  "id": "B0_work_2027",
+  "params": {
+   "cap_mode": "work",
+   "equity_yield_scale_asset": 1.0,
+   "equity_yield_scale_liab": 1.0,
+   "dividend_share_shift": 0.0,
+   "open_scale": 1.0,
+   "compounding": true,
+   "index_ref_year": 2027,
+   "first_cap_year": 2027
+  },
+  "state_in": {
+   "equity_asset": 356.735,
+   "equity_liab": 35.91,
+   "ref_os": null,
+   "ref_profit": null
+  },
+  "os_total": 100.0,
+  "profit_aftertax": 90.0,
+  "expect": {
+   "claims": [
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_dividend",
+     16.12191254991978
+    ],
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_interest",
+     0.6654473663625915
+    ],
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_portfolio_bond_interest",
+     16.94648267705157
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_dividend",
+     3.0794127220314222
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_interest",
+     0.6305272902379101
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_portfolio_bond_interest",
+     3.5044652620807084
+    ]
+   ],
+   "noncash": [
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_reinvested",
+     11.890544210590427
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_reinvested",
+     1.6832117944997207
+    ]
+   ],
+   "state_out": {
+    "equity_asset": 368.6255442105904,
+    "equity_liab": 37.593211794499716,
+    "ref_os": 100.0,
+    "ref_profit": 90.0
+   }
+  }
+ },
+ {
+  "id": "K1_none_zero_profit",
+  "params": {
+   "cap_mode": "none",
+   "equity_yield_scale_asset": 1.0,
+   "equity_yield_scale_liab": 1.0,
+   "dividend_share_shift": 0.0,
+   "open_scale": 1.0,
+   "compounding": true,
+   "index_ref_year": 2027,
+   "first_cap_year": 2027
+  },
+  "state_in": {
+   "equity_asset": 356.735,
+   "equity_liab": 35.91,
+   "ref_os": null,
+   "ref_profit": null
+  },
+  "os_total": 100.0,
+  "profit_aftertax": 0.0,
+  "expect": {
+   "claims": [
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_dividend",
+     16.12191254991978
+    ],
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_interest",
+     0.6654473663625915
+    ],
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_portfolio_bond_interest",
+     16.94648267705157
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_dividend",
+     3.0794127220314222
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_interest",
+     0.6305272902379101
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_portfolio_bond_interest",
+     3.5044652620807084
+    ]
+   ],
+   "noncash": [
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_reinvested",
+     11.890544210590427
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_reinvested",
+     1.6832117944997207
+    ]
+   ],
+   "state_out": {
+    "equity_asset": 368.6255442105904,
+    "equity_liab": 37.593211794499716,
+    "ref_os": 100.0,
+    "ref_profit": 0.0
+   }
+  }
+ },
+ {
+  "id": "work_zero_profit",
+  "params": {
+   "cap_mode": "work",
+   "equity_yield_scale_asset": 1.0,
+   "equity_yield_scale_liab": 1.0,
+   "dividend_share_shift": 0.0,
+   "open_scale": 1.0,
+   "compounding": true,
+   "index_ref_year": 2027,
+   "first_cap_year": 2027
+  },
+  "state_in": {
+   "equity_asset": 356.735,
+   "equity_liab": 35.91,
+   "ref_os": null,
+   "ref_profit": null
+  },
+  "os_total": 100.0,
+  "profit_aftertax": 0.0,
+  "expect": {
+   "claims": [
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_dividend",
+     16.12191254991978
+    ],
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_interest",
+     0.6654473663625915
+    ],
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_portfolio_bond_interest",
+     16.94648267705157
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_dividend",
+     0.0
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_interest",
+     0.6305272902379101
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_portfolio_bond_interest",
+     3.5044652620807084
+    ]
+   ],
+   "noncash": [
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_reinvested",
+     11.890544210590427
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_reinvested",
+     0.0
+    ]
+   ],
+   "state_out": {
+    "equity_asset": 368.6255442105904,
+    "equity_liab": 35.91,
+    "ref_os": 100.0,
+    "ref_profit": 0.0
+   }
+  }
+ },
+ {
+  "id": "os_index_half_os",
+  "params": {
+   "cap_mode": "os_index",
+   "equity_yield_scale_asset": 1.0,
+   "equity_yield_scale_liab": 1.0,
+   "dividend_share_shift": 0.0,
+   "open_scale": 1.0,
+   "compounding": true,
+   "index_ref_year": 2027,
+   "first_cap_year": 2027
+  },
+  "state_in": {
+   "equity_asset": 356.735,
+   "equity_liab": 35.91,
+   "ref_os": 100.0,
+   "ref_profit": null
+  },
+  "os_total": 50.0,
+  "profit_aftertax": 40.0,
+  "expect": {
+   "claims": [
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_dividend",
+     16.12191254991978
+    ],
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_interest",
+     0.6654473663625915
+    ],
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_portfolio_bond_interest",
+     16.94648267705157
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_dividend",
+     1.5397063610157111
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_interest",
+     0.6305272902379101
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_portfolio_bond_interest",
+     3.5044652620807084
+    ]
+   ],
+   "noncash": [
+    [
+     "ROW",
+     "CLR",
+     "property_income_external_direct_reinvested",
+     11.890544210590427
+    ],
+    [
+     "CLR",
+     "ROW",
+     "property_income_external_direct_reinvested",
+     0.8416058972498603
+    ]
+   ],
+   "state_out": {
+    "equity_asset": 368.6255442105904,
+    "equity_liab": 36.75160589724986,
+    "ref_os": 100.0,
+    "ref_profit": null
+   }
+  }
+ }
+]

@@ -1,0 +1,29 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -240,7 +240,8 @@
+     row = trial.rows[-1]
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+-        row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]))
++        row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
++        row.get("os_nfc",0.)+row.get("os_fin",0.))
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -331,6 +332,8 @@
+     if asset_mode:
+         cash_tables["domestic_coupon_basis"]=[]
+         cash_tables["external_asset_income_basis"]=[]
++    if os.getenv("SPE_CLAUDE_PROPERTY"):
++        cash_tables["holder_equity"]=[]
+     if os.getenv("SPE_PRIMARY"):
+         cash_tables["reinvest_equity"]=[]
+     if external_mode:
+@@ -577,6 +580,7 @@
+                 "reserve_drawn": "year scheme amount",
+                 "domestic_coupon_basis": "year holder bond_open modeled_debt target matched",
+                 "external_asset_income_basis": "year payer payee item instrument principal_open diagnostic_yield accrual",
++                "holder_equity": "year holder issuer opening addition closing",
+                 "reinvest_equity": "year assets_open liabilities_open asset_addition liability_addition assets_close liabilities_close",
+                 "trade_offset": "year exporter importer export_invoice import_invoice symmetric_setoff",
+                 "accounting_journal": "year sector accrual_net transformed_net cash_net repayment_net financing_net noncash_removed closure_memo_net",

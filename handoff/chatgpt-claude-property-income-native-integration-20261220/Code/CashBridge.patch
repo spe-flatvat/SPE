@@ -1,0 +1,40 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -23,7 +23,7 @@
+     return deposits
+ 
+ 
+-def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None):
++def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0.):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -60,7 +60,16 @@
+         settlement_claims,coupon_basis=match_government_coupon(
+             settlement_claims,{s:ledger._open[(s,"BOND")][0] for s in ("HH","NFC")},
+             ledger._open[("GOV","BOND")][1])
+-        settlement_claims,asset_basis=asset_link(settlement_claims,opening,year,domestic_profit)
++        native_mode = os.getenv("SPE_CLAUDE_PROPERTY", "")
++        if native_mode:
++            from NativeProperty import form_claims
++            settlement_claims, equity_income, asset_basis, holder_equity, income_state, holder_stock = form_claims(
++                settlement_claims, opening, year, os_total, domestic_profit, native_mode)
++            settlement_claims = settlement_claims + equity_income
++        else:
++            settlement_claims,asset_basis=asset_link(settlement_claims,opening,year,domestic_profit)
++    if os.getenv("SPE_CLAUDE_PROPERTY") and asset_mode != "FULL":
++        raise ValueError("Claude integration requires the full asset route")
+     accounting = os.getenv("SPE_GOV_ACCOUNTING") == "ON"
+     noncash = ("imputed_contribution_unclassified_payer",)
+     if os.getenv("SPE_GOV_INCOME") in ("PAYROLL", "FULL"):
+@@ -83,6 +92,10 @@
+     if asset_mode:
+         result["domestic_coupon_basis"]=[(year,*r) for r in coupon_basis]
+         result["external_asset_income_basis"]=asset_basis
++        if asset_mode == "FULL" and native_mode:
++            closing["claude_income"] = income_state
++            closing["claude_holder"] = holder_stock
++            result["holder_equity"] = holder_equity
+     if primary:
+         reinvest = [row for row in result["noncash"] if row[3] == REINVEST]
+         eq = equity_pair(reinvest, year, opening)

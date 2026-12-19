@@ -1,0 +1,55 @@
+group,check,result,detail
+OBS,GDP income side = comp + net OS/mixed + CFC + (taxes - subsidies) + discrepancy,PASS,residual -0.0001
+OBS,GDP expenditure side = C + G + GFCF + inventories(~0) + X - M,PASS,residual -0.0199
+OBS,HH primary balance = comp + net OS + property rec - property pay,PASS,residual 0.0000
+OBS,HH disposable = primary - tax - net soc. contr. - other pay + cash benefits + other rec,PASS,residual 0.0000
+OBS,HH saving = disposable + pension adj - consumption,PASS,residual 0.0001
+OBS,Net OS by sector sums to GDP-side net OS/mixed,PASS,residual 0.0000
+OBS,Production taxes: GG receipt = GDP-side taxes,PASS,residual 0.0000
+OBS,Private consumption = HH + NPISH final consumption,PASS,residual 0.0000
+OBS,GFCF by sector sums to GDP GFCF (HH+NFC+FIN+GG+NPISH),PASS,residual -0.0001
+OBS,CFC by sector sums to GDP-side CFC,PASS,residual 0.0000
+OBS,Sector net lending + ROW = -statistical discrepancy,PASS,residual 0.0000
+OBS,Net primary income from abroad = GNI abroad receipts - payments,PASS,residual 0.1073
+REGR,"foundation OFF (vendored ledger with NPISH/CLR added) reproduces the delivered foundation sector summary, 59 columns, tol 1e-9",PASS,max|diff|=4.547e-13
+REGR,foundation OFF reproduces fixed B12-12 real GDP path,PASS,
+LEDGER,"I0_base_old_openings_old_income: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=1.02e-12
+LEDGER,I0_base_old_openings_old_income: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.21e-13
+LEDGER,"I1_base_BOJ_openings: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=1.74e-12
+LEDGER,I1_base_BOJ_openings: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.21e-13
+LEDGER,"I2_+income_formation: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=8.17e-13
+LEDGER,I2_+income_formation: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.42e-13
+LEDGER,"I3_+property_other_transfers: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=1.56e-12
+LEDGER,I3_+property_other_transfers: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.85e-13
+LEDGER,"I4_+cash_inkind_split(=FULL): stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=1.42e-12
+LEDGER,I4_+cash_inkind_split(=FULL): counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.60e-13
+LEDGER,"I5_FULL+SS_reserve_drawdown(diag): stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=1.17e-12
+LEDGER,I5_FULL+SS_reserve_drawdown(diag): counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.60e-13
+LEDGER,"J0_FULL_old_openings: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=9.09e-13
+LEDGER,J0_FULL_old_openings: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.74e-13
+LEDGER,"A1_openings_only: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=1.74e-12
+LEDGER,A1_openings_only: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.21e-13
+LEDGER,"A2_income_formation_only: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=1.54e-12
+LEDGER,A2_income_formation_only: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.42e-13
+LEDGER,"A3_property_only: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=1.36e-12
+LEDGER,A3_property_only: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.28e-13
+LEDGER,"A4_other_transfers_only: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=1.25e-12
+LEDGER,A4_other_transfers_only: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=9.95e-14
+LEDGER,"A5_cash_inkind_only: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=8.17e-13
+LEDGER,A5_cash_inkind_only: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.46e-13
+LEDGER,"A6_SS_drawdown_only: stock-flow (dNW = net lending for all sectors, 30 yrs) tol 1e-8",PASS,max=1.08e-12
+LEDGER,A6_SS_drawdown_only: counterpart (sum of sector net lending = 0) tol 1e-8,PASS,max=1.21e-13
+LEDGER,FULL: CLR (property/transfer clearing account) is explicitly reported; its net lending is the unmatched bilateral residual (not allocated),PASS,"CLR NL 2027=-5.612, 2055=-8.844"
+INCOME,"GDP income identity from the paid components (wages + employer contributions + sector net OS + model CFC + production taxes - subsidies = GDP; 2027/2040/2055), tol 1e-8. Expenditure side: G/X-M are not separately paid in the ledger (unidentified payee UNID); demand remainder is reported, not an identity",PASS,max=1.14e-13
+INCOME,net OS by sector sums to total net OS,PASS,
+INCOME,comp/GDP stays within 0.40-0.60 (sanity; observed FY2024 0.489),PASS,range 0.497-0.521
+INCOME,net OS non-negative for every sector and year,PASS,min=3.305
+INKIND,SS benefits = cash + in-kind(market) + in-kind(non-market); HH receives only the cash part from SS,PASS,
+INKIND,in-kind non-market part is not paid to any household/producer (booked to explicit UNID),PASS,
+INKIND,HH consumption (fixed demand path x observed HH share) is unchanged by in-kind benefits (no addition of in-kind to HH cash income or consumption),PASS,
+INKIND,"unmodelled model/obs difference: cash share is observed-composition based (0.49 from GG paid cash/in-kind), not scheme-specific; see Report",PASS,cash share=0.4914
+PENSION,"observed FY2024 HH saving identity holds only with the pension-entitlement adjustment (-0.866 trn); model cash accounts exclude it (unidentified scheme-level), no netting applied",PASS,adj=-0.866
+TRIAL,trial() twice leaves committed ledger/rows unchanged (discard),PASS,
+TRIAL,committed year after trials equals a direct run (no duplication),PASS,
+INTERFACE,adapter-supplied transfer GOV->HH 5.0 in 2030 changes HH net lending by +5.0 and GOV by -5.0 in 2030 only (common side has no policy rates),PASS,
+INTERFACE,adapter-supplied transfer leaves GDP income side unchanged (no re-solve),PASS,

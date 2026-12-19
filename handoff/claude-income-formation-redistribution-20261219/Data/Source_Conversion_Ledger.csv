@@ -1,0 +1,12 @@
+item,source,conversion,status
+NFC deposits (cash),"BOJ sjlong 2026-03 end STOCK, JPY 100 million",/1e4 -> trillion; used as 2026 opening without rescaling,OBSERVED value 367.9669
+NFC loans,BOJ sjlong 2026-03 end STOCK,/1e4; booked as LOAN liability,OBSERVED value 592.1435
+HH deposits/liabilities/insurance-pension,BOJ sjlong 2026-03 end,/1e4; HH liabilities total booked as LOAN,OBSERVED
+"HH OTHER, NFC OTHER",total financial assets minus DEP (and FUND),"classification residual of observed totals, no revaluation",DERIVED
+GOV/SS opening,B12-12 fixed fiscal openings,kept (instrument composition not in fixed model),MODEL_FIXED
+FY2024 flows -> model-year ratios,SNA FY2024 originals,"ratio to FY2024 GDP 642.41 x model nominal GDP (k = GDP_t/642.41), not a forecast of any item",ASSUMPTION
+HH primary income P_t,fixed b5_wage_bill (0.6 x GDP 2026),interpreted as HH net primary income (observed 0.590 of GDP) and decomposed by observed composition,HYPOTHESIS H1 (tested in Results/Double_Count_Test_Old_Share.csv)
+CFC by sector,SNA CFC shares applied to model CFC (0.0779 K),"model CFC ~22% of GDP vs SNA 27.2%; difference kept, anchor not changed",DEFINITION DIFFERENCE
+GFCF by sector,SNA GFCF shares applied to fixed realised formation,model formation share differs from SNA (21.6% vs 27.8% of GDP),ASSUMPTION
+cash/in-kind share,GG benefits paid: cash 74.53 / in-kind 77.15,cash share 0.4915; in-kind market purchases share = HH in-kind market 55.79 / GG in-kind paid,ASSUMPTION
+property income & other transfers,SNA sector tables,settled via clearing account CLR; bilateral matrix not available,UNIDENTIFIED COUNTERPARTY

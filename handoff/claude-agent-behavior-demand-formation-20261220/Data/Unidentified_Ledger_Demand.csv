@@ -1,0 +1,12 @@
+account,item,why_unidentified,treatment
+UNID,gov_other_outlay_not_purchase_unidentified_payee,"fixed-fiscal GG cash outlay in excess of identified operating purchases (other current transfers, grants, capital transfers; payee split not retrieved)",paid to UNID; not demand; reported annually (G_unid_outlay)
+UNID,ss_nonmarket_outlay_exceeding_identified_G,SS non-market in-kind outlay beyond the identified G operating purchases,paid to UNID if positive
+UNID,imputed_contribution_unclassified_payer,imputed social contributions with no identified payer,unchanged from income-formation build
+UNID,other_revenue_unclassified_payer,GG revenue other than tax and contributions,unchanged
+CLR,property_income_and_other_transfers,bilateral counterparties unavailable,CLR net lending reported
+ECONOMY,demand_gap_vs_fixed_gdp,fixed nominal GDP minus expenditure side of realised demand,reported diagnostic residual; not forced to G or X; no balancing inventory
+HH,household_distribution,no retrieved distribution of income/wealth/credit by household class,single aggregate HH; no invented distribution
+ECONOMY,price_indices,consumption and investment price indices are not separated in the fixed path used here,implicit GDP deflator used for all components
+ECONOMY,pension_entitlement_adjustment,scheme-level adjustment not extracted,cash basis; not applied
+ECONOMY,statistical_discrepancy,6.43 trn in FY2024,not allocated
+SS,reserve_drawdown_legal_conditions,unconfirmed,not used in this build

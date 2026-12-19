@@ -1,0 +1,29 @@
+parameter,value,status,basis
+rho_y,0.5,UNCAL,weight on lagged permanent income (adaptive expectation); no observed basis
+kappa_c,0.7,UNCAL,partial adjustment speed of consumption; no observed basis
+mpc_trans,0.3,UNCAL,MPC out of transitory income; no observed basis
+c_wealth,0.04,UNCAL,MPC out of liquid assets above/below target (wealth ratio); no observed basis
+floor_h,0.35,UNCAL,minimum liquid buffer as share of observed liquid-assets/income ratio 3.385 (1125.70/332.51); share is a diagnostic
+dd_h,0.5,UNCAL,max share of excess liquid assets drawn per year
+amort_h,0.04,UNCAL,HH loan amortisation rate (scheduled repayment not observed)
+credit_h_mult,1.0,UNCAL,HH credit limit = observed leverage 414.35/332.51 x multiplier x permanent income
+phi_e,0.1,UNCAL,partial adjustment of capital gap to expected demand
+u_star,0.95,UNCAL,target utilisation of fixed-path capacity
+floor_n,0.3,UNCAL,minimum NFC cash as share of observed cash/GDP 367.97/600
+dd_n,0.5,UNCAL,max share of excess NFC cash used per year
+credit_n_mult,1.0,UNCAL,NFC credit limit = observed loans/gross operating surplus 592.14/(50.82+114.44) x multiplier x model gross OS
+profit_cap,1.5,UNCAL,cap on profitability factor
+g_ema,0.5,UNCAL,weight on previous growth in demand expectation
+income_shock,0.0,TEST_ONLY,TEST/SENSITIVITY ONLY
+credit_squeeze,1.0,TEST_ONLY,TEST/SENSITIVITY ONLY (1 = neutral)
+liquidity_shock,0.0,TEST_ONLY,TEST/SENSITIVITY ONLY
+apc0,obs: HH consumption / (disposable + pension adjustment) = 329.00/331.64,OBS_INIT,FY2024 i5 household account
+w_star,obs: 1125.7015/332.51,OBS_INIT,BOJ 2026-03 deposits / FY2024 disposable (timing mismatch declared)
+hous_ratio,obs: HH GFCF 24.34 / disposable 332.51,OBS_INIT,FY2024 c4/i5
+npish_c_ratio,obs: 11.36/329.00,OBS_INIT,FY2024 i6/i5
+x_ratio,obs: 141.65/642.41,OBS_INIT,FY2024 a1
+m_ratio,obs: 147.45 / (C+G+GFCF+X excluding non-cash CFC),OBS_INIT,"FY2024 a1, c-series CFC"
+G operating purchases,obs: (129.10-22.31-55.79)/642.41 of GDP,OBS_INIT,"FY2024 a1, i4, i5"
+"r_dep,r_loan",0.0056/0.0061 (incremental stocks),UNCAL,inherited from the income-formation build
+delivery_ratio,B12-12 Investment.csv delivery_ratio by year,FIXED_INPUT,B12-12 fixed path
+depreciation,B11 0.0779 x K (fixed path),FIXED_INPUT,B11/B12-12

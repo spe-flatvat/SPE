@@ -1,0 +1,5 @@
+old_core_item_replaced,new_formation,output_column,note
+fixed household consumption (consumption_real x deflator x observed HH share),"income, liquid assets, credit room, expectations -> desired -> financed -> realised",HH_consumption (Results),Old fixed C stays as column C_hh_old_fixed for comparison only
+fixed realised formation I_nom split by observed sector shares,"business investment from replacement priority + expansion, internal funds, cash, credit room, delivery ratio; HH housing from income; GG/NPISH investment = observed ratio x GDP","I_firm, HH_housing_inv, I_gg, I_npish",I_old_fixed kept as comparison; B12 delivery ratio and depreciation reused (not re-derived)
+unidentified demand remainder (UNID -> NFC),"G, X, M identified from SNA originals; remainder is reported as demand_gap_vs_fixed_gdp and not paid",demand_gap_vs_fixed_gdp,gap = fixed nominal GDP - expenditure side; positive = demand shortfall vs fixed supply path
+fixed fiscal GG cash outlay payee UNID,identified operating purchases -> producer aggregate; remainder stays UNID (not demand),G_unid_outlay,payee unidentified; not added to GDP

@@ -1,0 +1,92 @@
+group,check,result,detail
+REGR,"new engine with all behaviour switches off (new code path forced) reproduces income-model FULL, 56 columns, tol 5e-3",PASS,max|diff|=2.92e-03
+REGR,"switches off (delegated path) reproduces income-model FULL exactly, tol 1e-9",PASS,max|diff|=0.00e+00
+REGR,reference figure reproduced: fixed HH consumption 2027 = 349.6,PASS,349.640
+REGR,reference figure reproduced: HH disposable 2027 = 302.6,PASS,302.608
+REGR,reference figure reproduced: HH saving 2027 = -47.0,PASS,-47.032
+REGR,reference figure reproduced: HH net lending 2027 = -41.75,PASS,-41.746
+REGR,reference figure reproduced: NFC loans 2055 = 592.1,PASS,592.144
+REGR,reference figure reproduced: UNID net lending 2055 = 105.3,PASS,105.318
+LEDGER,R0_income_FULL: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.4e-12/1.6e-13
+LEDGER,R0_income_FULL: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,B1_household_behaviour_only: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.3e-12/1.0e-13
+LEDGER,B1_household_behaviour_only: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,B2_firm_behaviour_only: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.4e-12/2.0e-13
+LEDGER,B2_firm_behaviour_only: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,B3_gov_foreign_identification_only: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.3e-12/1.5e-13
+LEDGER,B3_gov_foreign_identification_only: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,B4_integrated: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,9.9e-13/2.1e-13
+LEDGER,B4_integrated: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,B5_hh_plus_gov_foreign: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,9.8e-13/1.3e-13
+LEDGER,B5_hh_plus_gov_foreign: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,B6_firm_plus_gov_foreign: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,8.8e-13/1.7e-13
+LEDGER,B6_firm_plus_gov_foreign: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,B7_integrated_old_openings: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.1e-12/1.6e-13
+LEDGER,B7_integrated_old_openings: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,S_income_-5pct: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.1e-12/1.6e-13
+LEDGER,S_income_-5pct: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,S_income_+5pct: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,8.0e-13/1.4e-13
+LEDGER,S_income_+5pct: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,S_credit_x0.5: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,9.9e-13/2.1e-13
+LEDGER,S_credit_x0.5: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,S_credit_x1.5: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,9.9e-13/2.1e-13
+LEDGER,S_credit_x1.5: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,S_liquidity_+5pctYp_each_year: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,9.9e-13/2.1e-13
+LEDGER,S_liquidity_+5pctYp_each_year: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,S_wealth_effect_x2: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.4e-12/2.0e-13
+LEDGER,S_wealth_effect_x2: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,S_demand_outlook_phi_e_x3: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,9.1e-13/1.4e-13
+LEDGER,S_demand_outlook_phi_e_x3: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,S_floor_h_x2: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,9.9e-13/2.1e-13
+LEDGER,S_floor_h_x2: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,T1_HH_deposit_windfall_2030: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.3e-12/1.4e-13
+LEDGER,T1_HH_deposit_windfall_2030: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,T2_credit_squeeze_2032_2034: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,9.9e-13/2.1e-13
+LEDGER,T2_credit_squeeze_2032_2034: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,T3_expansion_trigger_unconstrained_2030: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.1e-12/1.5e-13
+LEDGER,T3_expansion_trigger_unconstrained_2030: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,T4_HH_income_loss_2030: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.1e-12/2.1e-13
+LEDGER,T4_HH_income_loss_2030: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,T5_HH_income_loss_no_liquid_buffer_with_credit_2030: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.2e-12/1.2e-13
+LEDGER,T5_HH_income_loss_no_liquid_buffer_with_credit_2030: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+LEDGER,T6_HH_income_loss_no_liquid_buffer_credit_squeezed_2030: stock-flow and counterpart sum (30 yrs x 9 sectors),PASS,1.3e-12/9.9e-14
+LEDGER,T6_HH_income_loss_no_liquid_buffer_credit_squeezed_2030: instrument counterparts (DEP/LOAN/BOND/FUND),PASS,
+EXPENDITURE,"integrated: GDP expenditure side + diagnostic gap = fixed nominal GDP (identity of the diagnostic, tol 1e-8)",PASS,
+EXPENDITURE,integrated: expenditure side recomputed from components (C+I+G+X-M) equals reported side,PASS,
+EXPENDITURE,demand gap is reported and NOT closed by a fictitious transaction (no UNID demand-remainder payment in integrated run),PASS,gap range -0.00..42.42
+EXPENDITURE,rationing never turns a shortfall into negative demand and unrealised amounts are non-negative,PASS,
+EXPENDITURE,no balancing inventory: inventory change is 0 in all runs (observed ~0),PASS,
+HOUSEHOLD,desired >= financed >= realised (consumption),PASS,
+HOUSEHOLD,financed outlay (C + housing) <= funding capacity (cash income - repayment + drawdown + credit room),PASS,
+HOUSEHOLD,planned borrowing <= credit room,PASS,
+HOUSEHOLD,"HH loan stock never exceeds max(credit limit = observed leverage x permanent income, previous-year stock) (opening stock already exceeds the limit: only declines are allowed)",PASS,
+HOUSEHOLD,household liquid assets (DEP) non-negative in every year of the integrated run,PASS,min 1000.56
+HOUSEHOLD,"illiquid assets (FUND, OTHER) are not used for consumption funding: HH FUND and OTHER unchanged over the run",PASS,no code path touches HH FUND/OTHER
+FIRM,financed investment <= funding capacity,PASS,
+FIRM,delivered = delivery_ratio (fixed B12-12) x financed orders; undelivered orders are not paid,PASS,
+FIRM,desired = repl + exp >= financed >= delivered (orders are separated: wanted / approved-financed / delivered / unfilled),PASS,
+FIRM,replacement is funded before expansion (expansion financed only if replacement fully financed),PASS,
+FIRM,"capital candidate K' = K(1-0.0779...) + total delivered formation (business+housing+public+NPISH, counted once; replacement and expansion are one flow), tol 1e-8",PASS,max=0.0e+00
+FIRM,capital candidate is a separate column; fixed capital/capacity/GDP path unchanged (gdp_nominal equals fixed path),PASS,
+FIRM,business capex paid in ledger 2027 = delivered business formation (no double count),PASS,93.5862 vs 93.5862
+IMPORT,"import leakage 2027: payments to ROW (import content) = reported M (cash spending incl. exports' import content), tol 1e-8",PASS,133.7347 vs 133.7347
+INKIND,2027: G = identified operating purchases + market in-kind + non-cash CFC; non-market in-kind not added again; cash benefits not in G,PASS,
+FIRM,business capex paid in ledger 2040 = delivered business formation (no double count),PASS,105.0687 vs 105.0687
+IMPORT,"import leakage 2040: payments to ROW (import content) = reported M (cash spending incl. exports' import content), tol 1e-8",PASS,150.3527 vs 150.3527
+INKIND,2040: G = identified operating purchases + market in-kind + non-cash CFC; non-market in-kind not added again; cash benefits not in G,PASS,
+FIRM,business capex paid in ledger 2055 = delivered business formation (no double count),PASS,125.4426 vs 125.4426
+IMPORT,"import leakage 2055: payments to ROW (import content) = reported M (cash spending incl. exports' import content), tol 1e-8",PASS,178.5668 vs 178.5668
+INKIND,2055: G = identified operating purchases + market in-kind + non-cash CFC; non-market in-kind not added again; cash benefits not in G,PASS,
+INKIND,HH cash receipts from SS equal the cash share only (in-kind not in HH income) in integrated run,PASS,
+STOCKFLOW,"household deposit roll-forward: DEP_close - DEP_open = net cash flow + loan draw - repayment (by snapshot), 30 yrs",PASS,covered by dNW = NL for HH (ledger check) and instrument snapshots
+TRIAL,"trial twice leaves committed ledger, behaviour state, capital candidate and rows unchanged (discard)",PASS,
+TRIAL,trial result equals committed result and committed year equals a direct run (no duplicated asset/liability update),PASS,
+ARTIFICIAL,"T1 windfall of 150 to HH: consumption rises (wealth effect on liquid assets above target, partial adjustment), saving rises, loans repaid/borrowing falls; not unbound (consumption rise < windfall)",PASS,"dC2030=52.16, dNL=94.59"
+ARTIFICIAL,T2 credit squeeze 2032-34: planned HH borrowing and NFC credit room are zero in squeeze years; realised consumption/investment weakly below integrated,PASS,"dC2033=0.00, dI2033=0.00"
+ARTIFICIAL,"T3 NFC cash 300 with outlook override (u*=0.4, credit x3, phi_e 0.3): expansion orders are wanted and financed (non-zero), delivered once, investment rises vs integrated",PASS,"exp_wanted=249.5, dI=140.15"
+ARTIFICIAL,T4 income loss (levy 80 on HH): consumption falls less than the loss (smoothing via permanent income/liquid assets) and household deposits fall,PASS,dC=-44.38
+ARTIFICIAL,"T5/T6 income loss 80 in 2030 with liquid buffer set unavailable (floor_h=3.0 test override): with credit available the household plans borrowing (>0, <= room); with credit squeezed to 0 planned borrowing is 0 and realised consumption is not above the credit case; deposits are never negative by construction of the floor/limit check",PASS,borrow plan 40.80/0.00; C 262.2/241.1; room 316.9
+INTERFACE,adapter supplies transactions and parameter overrides only; common side holds no policy rates (test adapters carry no content of their own),PASS,
+ANCHOR,"M20 anchors read from the fixed inputs: nominal GDP 2026 = 600 and real GDP 2026 = 580 (unchanged); the '600/412' wording in the previous report section 3 is not an input constant (transcription error of that report, no model effect)",PASS,600.0/580.0
+ANCHOR,depreciation rate 0.0779 maintained (B11 calibration 0.07790225103535901),PASS,
+ANCHOR,2026 anchor year runs on the fixed path (no behaviour decisions); behaviour starts 2027,PASS,

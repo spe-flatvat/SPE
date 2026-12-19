@@ -1,0 +1,39 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -314,6 +314,9 @@
+     finance_mode = os.getenv("SPE_FINANCE", "")
+     if finance_mode not in ("", "INTEREST", "FULL") or finance_mode and income_mode != "FULL":
+         raise ValueError("Financial improvements require the predecessor income route")
++    external_mode = os.getenv("SPE_EXTERNAL", "")
++    if external_mode not in ("", "OPENING", "FULL") or external_mode and finance_mode != "FULL":
++        raise ValueError("External settlement requires the no-automatic-funding finance route")
+     interest_rows = []
+     if finance_mode:
+         from Finance import limits
+@@ -321,6 +324,8 @@
+     cash_rows = []
+     cash_tables = {k: [] for k in ("ledger", "repayments", "unpaid_lines", "memo_closure_residual",
+                                    "noncash", "negative_funding", "reserve_drawn")}
++    if external_mode:
++        cash_tables["trade_offset"]=[]
+     if accounting:
+         cash_tables["accounting_journal"] = []
+     names=("Annual.csv","Investment.csv","Native_Annual_C_NEGATIVE_M05__BACKGROUND.csv",
+@@ -340,6 +345,9 @@
+                     return {"firm_cash_limit": .55} if year==2027 else {}
+ 
+             state.adapter=Artificial()
++        if external_mode:
++            from ExternalSettlement import apply_opening, row_opening
++            apply_opening(state, row_opening(a.statistics))
+         state.year(2026)
+         state.unpaid=[]
+         state.funding=[]
+@@ -555,6 +563,7 @@
+                 "noncash": "year payer payee item amount",
+                 "negative_funding": "year sector funding",
+                 "reserve_drawn": "year scheme amount",
++                "trade_offset": "year exporter importer export_invoice import_invoice symmetric_setoff",
+                 "accounting_journal": "year sector accrual_net transformed_net cash_net repayment_net financing_net noncash_removed closure_memo_net",
+             }
+             for key, values in cash_tables.items():

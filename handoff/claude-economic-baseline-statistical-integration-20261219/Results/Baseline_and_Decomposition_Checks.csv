@@ -1,0 +1,19 @@
+group,check,result,detail
+OBS,"HH saving = disposable - consumption + pension-entitlement adjustment; implied adjustment small (|adj|<1.0 trn, rounding 0.1; the adjustment itself is not retrieved)",PASS,implied adjustment -0.70 trn (not observed)
+OBS,benefit total FY2026 = pension+medical+welfare (rounding 0.1),PASS,
+OBS,contributions FY2023 budget 77.5 = 41.0 + 36.5,PASS,components quoted in the note of O14
+REGRESSION,vendored model with defaults reproduces foundation OFF summary (all numeric columns),PASS,4.55e-13
+SCENARIO,"S0_foundation_old: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"S1_obs_openings: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"S2_S1+alpha_stat: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"S3_S2+SS_reserve_drawdown: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"S4_S3+wage_rebased: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"S5_S4+cons_rebased: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"A2_alpha_stat_only: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"A2lo_alpha_lo: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"A2hi_alpha_hi: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"A3_wage_rebased_only: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"A4_cons_rebased_only: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"A5_SS_drawdown_only: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"A6_rates_high: stock-flow, sum NL=0, counterpart identities",PASS,
+SCENARIO,"A7_obs_openings_GDPscaled: stock-flow, sum NL=0, counterpart identities",PASS,

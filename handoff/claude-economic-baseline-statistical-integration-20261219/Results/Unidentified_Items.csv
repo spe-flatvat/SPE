@@ -1,0 +1,8 @@
+item,location,treatment
+"UNID demand (government demand + net exports + inventories, unidentified)",ledger sector UNID,derived remainder GDP-C-I; not fed back
+UNID payer of imputed social contributions (contrib - employer - household),SS receipts,explicit; amount in Flow ledger
+GOV other expenditure payees / other revenue payers,UNID,explicit
+"HH operating surplus/mixed income, imputed rent, HH property income beyond deposit interest",not modelled (model puts all gross operating surplus in NFC residual),IMPLIED_FROM_IDENTITY only
+NFC deposit/loan composition & ambiguity of loan 592 vs 392,Opening NFC,AMBIGUOUS_LAYOUT flagged
+Revaluation/other changes in volume,not computed,0 by construction; observed stock changes include large revaluation (e.g. HH 2026Q2 +97.9 of +112.8)
+statistical discrepancy of SNA,not retrieved,UNRETRIEVED

@@ -1,0 +1,12 @@
+sector,instrument,side,observed_or_source_value_trn,model_value_trn,adjustment,status,obs_ids
+HH,DEP,A,1126.0,1126.0,none,OBSERVED_SECONDARY,O19
+HH,LOAN,L,414.0,414.0,HH liabilities treated wholly as LOAN (composition not separated),OBSERVED_PRIMARY_LAYOUT,O18
+HH,FUND,A,570.7,570.7,date mismatch (2025-03),OBSERVED_SECONDARY_OLDER,O32
+HH,OTHER,A,709.3,709.3,DERIVED = total - DEP - FUND (composition: equities/trusts/bonds etc.; unmodelled),DERIVED_CLASSIFICATION,"O17,O19,O32"
+NFC,DEP,A,368.0,368.0,none,OBSERVED_PRIMARY_LAYOUT_AMBIGUOUS,O22
+NFC,LOAN,L,592.0,592.0,candidate 592 vs 392; 592 chosen (see O23 note),OBSERVED_PRIMARY_LAYOUT_AMBIGUOUS,O23
+NFC,OTHER,A,1428.0,1428.0,DERIVED = total financial assets - DEP (equity/FDI etc.; unmodelled),DERIVED_CLASSIFICATION,"O20,O22"
+GOV,BOND,L,1300.7193000000002,1300.7193000000002,kept = M21 fixed fiscal opening (instrument composition not in fixed model); BOJ values only compared,MODEL_FIXED,B12-12
+GOV,OTHER,A,439.5239,439.5239,kept = M21 fixed fiscal opening (instrument composition not in fixed model); BOJ values only compared,MODEL_FIXED,B12-12
+SS,BOND,L,1.8336,1.8336,kept = M21 fixed fiscal opening (instrument composition not in fixed model); BOJ values only compared,MODEL_FIXED,B12-12
+SS,OTHER,A,381.406,381.406,kept = M21 fixed fiscal opening (instrument composition not in fixed model); BOJ values only compared,MODEL_FIXED,B12-12

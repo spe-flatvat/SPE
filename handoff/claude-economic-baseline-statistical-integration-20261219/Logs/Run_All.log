@@ -1,0 +1,31 @@
+{'PASS': 18}
+Empty DataFrame
+Columns: [group, check, result, detail]
+Index: []
+               name     value        lo        hi                                                                                                                           basis                                            cls
+0  cash_share_alpha  0.516586  0.491742  0.566273  (pension + 0.3 x welfare/other)/total benefits; medical in-kind; derived from MHLW composition, NOT from household net lending  DERIVED_FROM_STATISTICS_with_diagnostic_param
+1        wage_scale  0.843285       NaN       NaN                                                   (obs comp/HH consumption) x model C - model employer contrib, over model wage                             DIAGNOSTIC_OVERLAY
+2        cons_scale  0.899942       NaN       NaN                                                                                obs C/GDP(forecast denominator) over model C/GDP                             DIAGNOSTIC_OVERLAY
+                                                ratio  model  observed                                                                   obs_denominator  model_minus_observed
+0                        HH consumption / nominal GDP  0.600     0.540                                          FY2025 GDP forecast 629.3 (not observed)                 0.060
+1  compensation (wage+employer contrib) / nominal GDP  0.665     0.513                                                                              same                 0.151
+2    compensation / HH consumption (denominator-free)  1.108     0.951                                                                              none                 0.157
+3     HH income tax / compensation (denominator-free)  0.088     0.121                                                                              none                -0.033
+4    social contributions (employer+HH) / nominal GDP  0.138       NaN                                 observed GDP FY2023 not retrieved -> not computed                   NaN
+5                     SS benefit outlay / nominal GDP  0.211     0.208  FY2026 GDP forecast 691.9 (not observed); observed = budget-basis total benefits                 0.003
+            group                               scenario  year  HH_NL  NFC_NL  UNID_NL  GOV_NL  SS_NL  FIN_NL  DEP_HH  DEP_NFC  LOAN_NFC  DEP_SS  unid_demand_pct_gdp  nfc_sgross  SS_unfunded_2055_cum
+0      sequential  S0_foundation_old(alpha1,NFC0,obs?no)  2027   48.0   -33.7     -3.2   -16.0    3.2     1.7  1225.5     65.5       0.0     6.9                 18.2        96.7                 443.4
+3      sequential                        S1_obs_openings  2027   48.0   -39.7     -3.2   -16.0    3.2     7.7  1219.5    421.5     592.0     6.9                 18.2        90.7                 443.4
+6      sequential                       S2_S1+alpha_stat  2027  -14.1   -39.7     58.8   -16.0    3.2     7.9  1096.1    421.5     592.0     6.9                 18.2        90.7                 443.4
+9      sequential              S3_S2+SS_reserve_drawdown  2027  -14.1   -39.7     58.8   -16.0    3.2     7.9  1096.1    421.5     592.0     6.9                 18.2        90.7                  62.0
+12     sequential               S4_S3+wage_rebased(diag)  2027  -71.2    17.4     58.8   -16.0    3.2     7.9   982.6    535.0     592.0     6.9                 18.2       147.8                  62.0
+15     sequential               S5_S4+cons_rebased(diag)  2027  -34.9    17.4     22.6   -16.0    3.2     7.8  1054.9    535.0     592.0     6.9                 24.2       147.8                  62.0
+18  one_at_a_time                   A1_obs_openings_only  2027   48.0   -39.7     -3.2   -16.0    3.2     7.7  1219.5    421.5     592.0     6.9                 18.2        90.7                 443.4
+21  one_at_a_time                     A2_alpha_stat_only  2027  -14.1   -33.7     58.8   -16.0    3.2     1.9  1102.1     65.5       0.0     6.9                 18.2        96.7                 443.4
+24  one_at_a_time                          A2lo_alpha_lo  2027  -17.3   -33.7     62.0   -16.0    3.2     1.9  1095.8     65.5       0.0     6.9                 18.2        96.7                 443.4
+27  one_at_a_time                          A2hi_alpha_hi  2027   -7.8   -33.7     52.4   -16.0    3.2     1.9  1114.8     65.5       0.0     6.9                 18.2        96.7                 443.4
+30  one_at_a_time                   A3_wage_rebased_only  2027   -9.1    23.4     -3.2   -16.0    3.2     1.7  1112.0    179.0       0.0     6.9                 18.2       153.8                 443.4
+33  one_at_a_time                   A4_cons_rebased_only  2027   84.3   -33.7    -39.4   -16.0    3.2     1.6  1297.8     65.5       0.0     6.9                 24.2        96.7                 443.4
+36  one_at_a_time                    A5_SS_drawdown_only  2027   48.0   -33.7     -3.2   -16.0    3.2     1.7  1225.5     65.5       0.0     6.9                 18.2        96.7                  62.0
+39  one_at_a_time        A6_rates_high(r_dep1%,r_loan2%)  2027   53.0   -33.0     -3.2   -16.0    3.2    -3.9  1235.0     66.2       0.0     6.9                 18.2        97.4                 443.4
+42  one_at_a_time              A7_obs_openings_GDPscaled  2027   48.2   -38.9     -3.2   -16.0    3.2     6.7  1070.4    374.2     513.4     6.9                 18.2        91.5                 443.4

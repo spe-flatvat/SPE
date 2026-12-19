@@ -1,0 +1,10 @@
+target,route,result,concrete_constraint,consequence
+内閣府SNA 年次推計 xlsx(2024a2/a3/i13/c1/sca 等),shell curl,FAIL,esri.cao.go.jp への接続が403(セッションの許可ホスト外),代替経路へ
+同上,WebFetch(xlsx URL),FAIL,xlsx本体を[binary data]と返し表を読めない,セル値の機械可読取得は未達
+内閣府 論文No.23 PDF(所得支出勘定概要),WebFetch(pdf),PARTIAL,本文記載の数値のみ。図は値ラベル無し,FY2024家計可処分所得333等のみ取得
+内閣府 家計QE ポイント資料PDF,WebFetch(pdf),OK,家計可処分所得・雇用者報酬・財産所得(純)・経常税・消費・貯蓄の暦年値取得,観測基準(CY2025)に採用
+日銀 資金循環 解説PDF(exsj01),WebFetch(pdf),PARTIAL,図のレイアウトが文字抽出で崩れ、項目と部門の対応が曖昧,NFC現預金368/借入592(候補392)は曖昧フラグ付き
+日銀 資金循環 時系列XLSX・速報XLSX,shell/WebFetch,FAIL,boj.or.jp 403 / xlsx不可,セル単位の取得は未達
+財務省 法人企業統計 年次・四半期PDF,WebSearch+WebFetch,PARTIAL,検索結果の抽出文で金額の上位桁が欠落(例: 兆 6,499 億円),売上・経常利益・設備投資・現預金の信頼できる数値は未取得(利益剰余金601兆円=FY2023のみ)
+厚労省 社会保障の給付と負担(PDF),WebSearch,OK,給付総額・内訳・保険料・公費,給付の現金/現物比の統計根拠に使用
+総務省 家計調査・家計構造調査,WebSearch,NOT_ATTEMPTED_DEEP,一次表の取得に至らず,標本平均のマクロ外挿は行わない

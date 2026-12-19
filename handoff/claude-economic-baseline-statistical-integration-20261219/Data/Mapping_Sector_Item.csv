@@ -1,0 +1,10 @@
+sna_or_source_item,foundation_sector,foundation_item,note
+家計(個人企業を含む),HH,HH,SNA家計は個人企業を含む(営業余剰・混合所得を家計が受取)。モデルは総営業余剰をNFC側残差に置く＝定義差
+非金融法人企業,NFC,NFC,モデルのNFCは民間非政府の資本全体(住宅・個人企業資本を含む)＝定義差
+金融機関(日銀含む),FIN,FIN,期首純資産は0の導出値
+一般政府(中央・地方),GOV,GOV,債務はモデル固定値(M21)を維持。BOJ値は比較
+社会保障基金,SS,SS,政府内部の重複(GOV→SS移転)は固定財政scopeから導出
+海外,ROW/UNID,ROW(口座のみ)/UNID,観測ROW資金過不足とモデルUNID(政府需要+純輸出+在庫の未特定)は同一ではない
+対家計民間非営利団体,(HHに集約せず未特定),UNID,NPISHは本ビルドで分離・取得していない(未達)
+現物社会移転,SS→提供者(UNID),ss_benefits_other_payee,家計現金受取に算入しない
+現金社会給付,SS→HH,ss_benefits_to_hh,割合=Derived_Parameters.cash_share_alpha

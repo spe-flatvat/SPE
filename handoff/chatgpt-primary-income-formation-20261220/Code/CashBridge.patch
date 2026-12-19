@@ -1,0 +1,33 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -47,10 +47,18 @@
+     if external_mode == "FULL":
+         from ExternalSettlement import setoff
+         settlement_claims, offset = setoff(settlement_claims)
++    primary = os.getenv("SPE_PRIMARY", "")
++    if primary:
++        from PrimaryIncome import REINVEST, allocation, equity_pair, split_property
++        if primary not in ("CLASSIFY","FULL") or external_mode != "FULL":
++            raise ValueError("Primary-income treatment needs the final external route")
++        settlement_claims = split_property(settlement_claims, allocation(os.environ["SPE_PRIMARY_TABLE"]))
+     accounting = os.getenv("SPE_GOV_ACCOUNTING") == "ON"
+     noncash = ("imputed_contribution_unclassified_payer",)
+     if os.getenv("SPE_GOV_INCOME") in ("PAYROLL", "FULL"):
+         noncash += ("government_imputed_compensation",)
++    if primary == "FULL":
++        noncash += (REINVEST,)
+     if accounting and year == 2026:
+         noncash += ("demand_remainder_unidentified",)
+     full_external = os.getenv("SPE_FINANCE") == "FULL"
+@@ -64,6 +72,11 @@
+         opening, year, settlement_claims, financing, options, SHARES,
+         noncash,
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
++    if primary:
++        reinvest = [row for row in result["noncash"] if row[3] == REINVEST]
++        eq = equity_pair(reinvest, year, opening)
++        result["reinvest_equity"] = [eq]
++        closing["reinvest_assets"],closing["reinvest_liabilities"] = eq[-2:]
+     if external_mode:
+         result["trade_offset"] = [(year,"NFC","ROW","exports","import_content_of_exports",offset)]
+     if accounting:

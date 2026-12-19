@@ -1,0 +1,13 @@
+項目,式（自作）,固定成果の位置,台帳列,照合
+供給能力,580×技術×攪乱×((期首資本−損傷)/K0)^0.35×労働指数^0.65,B12-9固定ON/OFFネイティブ,supply_potential_real_trn,P1-cap PASS
+必要資本(産出),K0×(産出/(580×技術×攪乱×労働指数^0.65))^(1/0.35)（現労働・技術固定の条件付き算術）,（新規・静的）,real_gdp_trn,P1-inv-K PASS
+必要資本(希望),同上で産出を希望需要に置換,（新規・静的）,desired_real_trn,P1-inv-K PASS
+必要労働指数,(希望需要/(580×技術×攪乱×資本係数))^(1/0.65)（現資本・技術固定）,（新規・静的）,desired_real_trn,P1-inv-L PASS
+対数寄与,ln(能力/580)=0.35ln(K/K0)+0.65ln L+ln技術+ln攪乱（会計）,（新規・静的）,b5_b10_labor_index 他,P1-log PASS
+希望需要の分解,希望=投資受注+実現消費+その他残差（残差は未識別）,（新規・静的）,b5_b10_available_orders; consumption_real_trn,P2-close PASS
+自己誘発指標,Δ投資受注/Δ希望需要（ON−OFFの台帳差）,（新規・静的）,同上,P2-self INFO
+資金枠,0.2576219467189541×前年実質GDP,既存ランナー,b5_b10_ordinary_finance,P4-frame PASS
+希望の上限,希望≦枠,B12-9 Maintenance.py,b5_b10_ordinary_wanted,P4-bound PASS
+決裁,min(資金上限,希望)＝希望,既存ランナー,b5_b10_ordinary_authorized,P4-auth PASS
+A停止年の静的引上げ,max(0,min(枠,前年減耗)−0.90×枠)（停止年のみ）,B12-9 Maintenance.py,b5_b10_b129_prior_wear,P3 INFO
+累積不足と残高,ΔK=Σ余剰−Σ不足−Σ(損傷−修復),Claude B12-9検算 D3/D4,Results/Capital_Balance_vs_Cumulative_Shortfall.csv,P3-reuse PASS

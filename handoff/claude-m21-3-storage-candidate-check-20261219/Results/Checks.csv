@@ -1,0 +1,46 @@
+id,area,item,result,detail
+M01,§1-2 取得・同一性・一時適用,M21-2固定版から全納品原本を自己取得（空bare・GitHub）,PASS,207件（うちCandidate/ 185件）
+M02,§1-2 取得・同一性・一時適用,SHA256SUMS掲載206件の実バイトSHA-256,PASS,欠落0 不一致0
+M03,§1-2 取得・同一性・一時適用,Manifest掲載205件の実バイト・サイズ,PASS,不一致0
+M04,§1-2 取得・同一性・一時適用,台帳に載らない納品原本（自己参照を除く）,INFO,SHA256SUMS外・Manifest外=1件: SHA256SUMS.txt
+M05,§1-2 取得・同一性・一時適用,台帳の自己参照規則（SHA256SUMS⊄Manifest、Manifest∈SHA256SUMS、SHA256SUMS自身は自己非列挙）,INFO,Manifest自己列挙=False SHA256SUMS自己列挙=False Manifestを含む=True
+M06,§1-2 取得・同一性・一時適用,Storage_Manifest行数＝M21-1台帳の新規追加行数,PASS,185 / 185、合計23673195
+M07,§1-2 取得・同一性・一時適用,候補185件の収納先・出典・SHA-256・サイズがM21-1台帳と一致,PASS,不一致0
+M08,§1-2 取得・同一性・一時適用,Candidate/内の実バイト・サイズが台帳と一致（固定ソース原本と同一）,PASS,不一致0
+M09,§1-2 取得・同一性・一時適用,Gitモード（固定ソースのtree＝Storage_Manifest＝M21-2のCandidate tree）が一致,PASS,不一致0 []　100755=1件（['engine/rp024/b11-4-engine/git']）
+M10,§1-2 取得・同一性・一時適用,git_blobが固定ソースのblob IDと一致,PASS,不一致0
+M11,§1-2 取得・同一性・一時適用,配置が `engine/rp024/` `reviews/RP-024/` のみ（`engine/baselines/` 配下なし）,PASS,範囲外0
+M12,§1-2 取得・同一性・一時適用,候補パスの重複なし,PASS,
+M13,§1-2 取得・同一性・一時適用,現在のmain HEADが固定main（792e9d90…）と同一（変化なし）,PASS,現在 792e9d9012a844f50e1433d29ca0393c601a700f
+M14,§1-2 取得・同一性・一時適用,M21-2納品の Apply_Candidate.py で一時worktreeへ適用,PASS,Applied 185 additions at 792e9d9012a844f50e1433d29ca0393c601a700f
+M15,§1-2 取得・同一性・一時適用,既存追跡151件が不変（差分なし）、変更は追加185件のみ,PASS,追跡151、status行185
+M16,§1-2 取得・同一性・一時適用,既存151件（M20基準13件を含む）の実体ブロブが固定mainと一致,PASS,M20 13件
+M17,§1-2 取得・同一性・一時適用,適用後の185件の実バイト・実行ビットが候補どおり,PASS,
+M18,§1-2 取得・同一性・一時適用,git add後のindexモードが候補のGitモードと一致（一時worktree内のみ）,PASS,index 336件
+N01,§3 代表ネイティブ実計算,OFF(COMPOUNDのみ): OFF Annual（COMPOUND×3政策×30年）,INFO,行90/90、共通列302、比較セル27180、数値不一致セル0、文字列差360、最大絶対差0.0、バイト同一=False。固定側のみの列: both_eligible;material_limit_real_trn;normal_replacement_real_trn;private_remaining_cost_real_trn;public_remaining_cost_real_trn;shared_limit_binding;workforce_limit_real_trn。事前宣言の『文字列差0』は未達だが、原因は選択により BACKGROUND を走らせないため背景比較4列が空・後処理7列が無いこと（N03で同時実行して解消を確認）
+N02,§3 代表ネイティブ実計算,OFF(COMPOUNDのみ): OFF Fiscal（財政・中央勘定。キー=risk_case/policy/year/scope）,PASS,行360/360、共通列36、比較セル12960、数値不一致セル0、文字列差0、最大絶対差0.0、バイト同一=True
+N03,§3 代表ネイティブ実計算,OFF(BACKGROUND+COMPOUND同時実行): OFF Annual（COMPOUND×3政策×30年）,PASS,行90/90、共通列309、比較セル27810、数値不一致セル0、文字列差0、最大絶対差0.0、バイト同一=False
+N04,§3 代表ネイティブ実計算,OFF(BACKGROUND+COMPOUND同時実行): OFF Fiscal（財政・中央勘定。キー=risk_case/policy/year/scope）,PASS,行360/360、共通列36、比較セル12960、数値不一致セル0、文字列差0、最大絶対差0.0、バイト同一=False
+N05,§3 代表ネイティブ実計算,ON(COMPOUND): ON Annual（COMPOUND×3政策×30年）,PASS,行90/90、共通列308、比較セル27720、数値不一致セル0、文字列差0、最大絶対差0.0、バイト同一=True
+N06,§3 代表ネイティブ実計算,ON(COMPOUND): ON Fiscal（財政・中央勘定。キー=risk_case/policy/year/scope）,PASS,行360/360、共通列36、比較セル12960、数値不一致セル0、文字列差0、最大絶対差0.0、バイト同一=True
+N07,§3 代表ネイティブ実計算,OFF・ON・OFF+BG の3実行がすべて収束（終了コード0）、Validation.json の nonconverged_keys 空・nominal_over 空,PASS,所要 OFF 152秒・ON 140秒・OFF+BG 156秒（2CPU、Python 3.13.18、numpy 2.5.3、pandas 3.0.5）
+N08,§3 代表ネイティブ実計算,Schedule.json・Dependencies.json が固定B12-12/14の経路ファイルとバイト同一（OFF・ON各）,PASS,Validation.jsonは実行した risk 数が違うため行数が異なる（180/270 対 450/360）
+N09,§3 代表ネイティブ実計算,F×C−0.5%×複合 ON の累積追加発行 36.49317475188692兆円（固定値）と一致、F系列30年の主要列差0,PASS,Results/Native_F_Series_Comparison*.csv
+N10,§3 代表ネイティブ実計算,実行が要求した固定ファイル52件（21コミット）は M21-1/M21-2 の385件台帳に無い,INFO,うち33件はmain既存M20台帳（バイト一致）、19件はどちらの台帳にも無い。全件、固定SHAのGit原本から取得でき、36コミットの保全包含内。Results/Native_Extra_Fixed_Requests.csv
+N11,§3 代表ネイティブ実計算,代表実行で通った範囲：旧M20鎖の import／B3・B10系ステージ／Integrate 経路の実行時読込52件,INFO,fixed_blocks（B11-2/B11-3ケース別CSV）に到達したかは未確認（要求ログに現れない＝今回の代表経路では不使用）
+U1,§4 UI・注記・留保,B1212: 収納済みHTMLの埋め込み値（C−0.5%×複合、3政策×30年=90行）が今回のネイティブ実計算（実質・名目GDP）と一致,PASS,90行、不一致0セル（2指標）
+U2,§4 UI・注記・留保,B1214_ON: 収納済みHTMLの埋め込み値（C−0.5%×複合、3政策×30年=90行）が今回のネイティブ実計算（実質・名目GDP）と一致,PASS,90行、不一致0セル（2指標）
+N1,§4 UI・注記・留保,Interpretation_Notes.mdに引継ぎ: B12-16注記1（枠10.39%→6.57%、約25〜45兆円、未較正）,PASS,全キー語あり
+N2,§4 UI・注記・留保,Interpretation_Notes.mdに引継ぎ: B12-16注記2（2054〜55年のON−OFF差は枠切替の時期が支配的）,PASS,全キー語あり
+N3,§4 UI・注記・留保,Interpretation_Notes.mdに引継ぎ: B12-16注記3＋B12-15補足（F A南海 OFF 2051→ON未達）,PASS,全キー語あり
+N4,§4 UI・注記・留保,Interpretation_Notes.mdに引継ぎ: B12-16注記4（ONは年4兆円・累計40兆円の診断枠）,PASS,全キー語あり
+N5,§4 UI・注記・留保,Interpretation_Notes.mdに引継ぎ: 既存Finding非Close（C5・F3-1・C8・B12-12丸め差）,PASS,全キー語あり
+N6,§4 UI・注記・留保,Interpretation_Notes.mdに引継ぎ: 留保・HOLD（B12-7、RP-023／M19–25、RP-024 PENDING、M20、N/C3、R4、資金源・市場吸収・償還、旧需要コア、F VAT補助）,PASS,全キー語あり
+N7,§4 UI・注記・留保,B12-16 Report.mdの注記原文にも同キー数値が存在（出典との整合）,PASS,
+U3,§4 UI・注記・留保,M21-2のUIスモーク（Check_UI_Smoke.py）を一時worktreeで再実行：両HTML 390px・オフライン・年表30年・CSV 90行,PASS,Chromium 158.0.8127.36（Logs/UI_Smoke_Rerun.log）。HTML・年次原本は固定版とバイト同一（M07/M08）のため全面再検証はしていない
+T01,§5 保全タグ候補,36固定Commitがすべて既存main・既存タグ・候補2本のいずれかに包含される（実git merge-base --is-ancestor）,PASS,既存main/タグで3件、残り33件を候補1で23件・候補2のみで10件
+T02,§5 保全タグ候補,候補は2本とも必要（単独では33件を覆えない）,PASS,候補1単独23件、候補2単独10件（既存外33件に対し）
+T03,§5 保全タグ候補,候補対象SHAが実在し、候補1⊂work/chatgpt-handoff、候補2⊂work/claude-handoff,PASS,作業枝が整理されるとタグ未作成のままでは候補1・2のみが支えている33件が失われうる（作成はOwner判断）
+T04,§5 保全タグ候補,実行が要求した台帳外21Commitの包含,PASS,既存main/タグで11件、候補で10件、未包含0
+T05,§5 保全タグ候補,M21-1の台帳外参照SHA（commit型17件）の包含,PASS,既存main/タグで13件、候補で4件
+T06,§5 保全タグ候補,残るリスク（タグ・push・保護設定は変更しない）,INFO,Git包含はref存在に依存（タグ未作成・枝整理で喪失）／外部実行環境（raw.githubusercontent.com取得・Python/ライブラリ版）／台帳外ファイル52件の自己回収手順未整備

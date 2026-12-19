@@ -1,0 +1,10 @@
+#!/bin/sh
+# 環境適応: raw.githubusercontent.com が遮断されるため、同じ固定 commit:path のバイトを固定SHAのGit原本から供給し、要求を記録する。
+# 記録: $SHIM_LOG に "commit<TAB>path"。それ以外のURLは実curlへ。
+for a; do url=$a; done
+case "$url" in
+ https://raw.githubusercontent.com/spe-flatvat/SPE/*) cp=${url#https://raw.githubusercontent.com/spe-flatvat/SPE/}; c=${cp%%/*}; p=${cp#*/}
+   printf '%s\t%s\n' "$c" "$p" >> "$SHIM_LOG"
+   exec /usr/bin/git -C "$SHIM_REPO" show "$c:$p";;
+ *) exec /usr/bin/curl "$@";;
+esac

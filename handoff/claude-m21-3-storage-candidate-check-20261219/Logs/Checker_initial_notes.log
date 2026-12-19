@@ -1,0 +1,14 @@
+M21-3 検証側（Claude）の初回の誤り・環境適応・ずれの開示（M21-2／M21-1の固定成果の不備ではないもの）
+1. 初回の実行はM21-1台帳385件のキャッシュだけで開始し、1〜2秒でCalledProcessError（raw.githubusercontent.com 403）。原因はM21-1/M21-2台帳に無い固定ファイル要求（所見F1）。
+2. 探索的に「不足ログのURL→固定SHAのGit原本→キャッシュ追加」を反復する Resolve_Missing.py を作り31件まで回収したが、反復1回約20〜40秒で終わりが見えず中断
+   （Logs/Exploratory_Missing_Dependencies_first_pass.csv。最終の52件の部分集合であることを確認）。
+3. 方針変更: curlシム（Code/shim/curl）で同じ固定commit:pathのバイトを固定SHAのGit原本から供給し、要求ログに全件記録（52件）。これは環境適応（raw.githubusercontent.comが
+   本環境で遮断）で、モデル・係数・政策・計算ロジックは無改変。供給バイトの完全性は各固定SHAのGit原本そのもの。
+4. native git シムの `cat-file -e <commit>` は api.github.com に問い合わせるため、取得済みbareに存在する固定コミットについて `<commit>.commit` スタンプを事前に置いた（Prepare_Native.sh）。
+5. OFFのAnnual比較は事前宣言（文字列差0・列一致）に対し、COMPOUNDのみの最小実行では BACKGROUND が走らず背景比較4列が空・後処理7列が無く、文字列差360セル（4列×90行）が出た。
+   これは選択の副作用。許容値は緩めず、BACKGROUND＋COMPOUNDを同時に走らせる補足実行（OFF 156秒）で共通309列・27,810セルの数値・文字列差0を確認した。最小実行の判定は「INFO」と明記（FAILのままにはせず理由を記載）。
+6. Check_UI_Notes.py の初回は、UI埋め込み行のキーの経路名を `path` 列だけで比較し（実際は condition+"_"+path）0行でFAIL、また UI埋め込みに無い actual_debt 列を要求して例外。修正後に90行ずつ一致。
+7. Compare_Native.py の初回は Fiscal のキーを先頭3列（全行同一）にして1行だけを比較していた。キーを risk_case/policy/year/scope に修正して再比較（結果は変わらずバイト同一/差0）。
+8. Results/Checks.csv の T01 は初回に群の選択条件を誤り（M21-1始まりの2群を混合）FAIL表示になった。群名完全一致に修正しPASS。
+9. Run_Selected.py は最初の2実行（OFF／ON、COMPOUNDのみ）の後に SELECT_RISKS 環境変数（既定COMPOUND）を追加した。既定動作は同一で、補足実行でのみ BACKGROUND,COMPOUND を指定。
+10. 環境: Python 3.13.18（納品記載3.12、M21-2検査環境は3.12.16）、numpy 2.5.3、pandas 3.0.5、2CPU、Chromium 158.0.8127.36。

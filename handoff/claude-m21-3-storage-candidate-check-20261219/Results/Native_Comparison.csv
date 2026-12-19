@@ -1,0 +1,5 @@
+item,rows_mine,rows_fixed,cols_mine,cols_fixed,common_cols,only_in_fixed_cols,only_in_mine_cols,keys_only_mine,keys_only_fixed,compared_cells,nonidentical_numeric_cells,text_diff_cells,max_abs_diff,max_rel_diff,byte_identical,result
+OFF Annual（COMPOUND×3政策×30年）,90,90,302,309,302,both_eligible;material_limit_real_trn;normal_replacement_real_trn;private_remaining_cost_real_trn;public_remaining_cost_real_trn;shared_limit_binding;workforce_limit_real_trn,,0,0,27180,0,360,0.0,0.0,False,FAIL
+OFF Fiscal（財政・中央勘定。キー=risk_case/policy/year/scope）,360,360,36,36,36,,,0,0,12960,0,0,0.0,0.0,True,PASS
+ON Annual（COMPOUND×3政策×30年）,90,90,308,308,308,,,0,0,27720,0,0,0.0,0.0,True,PASS
+ON Fiscal（財政・中央勘定。キー=risk_case/policy/year/scope）,360,360,36,36,36,,,0,0,12960,0,0,0.0,0.0,True,PASS

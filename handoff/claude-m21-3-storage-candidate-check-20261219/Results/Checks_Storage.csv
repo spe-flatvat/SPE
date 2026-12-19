@@ -1,0 +1,19 @@
+id,item,result,detail
+M01,M21-2固定版から全納品原本を自己取得（空bare・GitHub）,PASS,207件（うちCandidate/ 185件）
+M02,SHA256SUMS掲載206件の実バイトSHA-256,PASS,欠落0 不一致0
+M03,Manifest掲載205件の実バイト・サイズ,PASS,不一致0
+M04,台帳に載らない納品原本（自己参照を除く）,INFO,SHA256SUMS外・Manifest外=1件: SHA256SUMS.txt
+M05,台帳の自己参照規則（SHA256SUMS⊄Manifest、Manifest∈SHA256SUMS、SHA256SUMS自身は自己非列挙）,INFO,Manifest自己列挙=False SHA256SUMS自己列挙=False Manifestを含む=True
+M06,Storage_Manifest行数＝M21-1台帳の新規追加行数,PASS,185 / 185、合計23673195
+M07,候補185件の収納先・出典・SHA-256・サイズがM21-1台帳と一致,PASS,不一致0
+M08,Candidate/内の実バイト・サイズが台帳と一致（固定ソース原本と同一）,PASS,不一致0
+M09,Gitモード（固定ソースのtree＝Storage_Manifest＝M21-2のCandidate tree）が一致,PASS,不一致0 []　100755=1件（['engine/rp024/b11-4-engine/git']）
+M10,git_blobが固定ソースのblob IDと一致,PASS,不一致0
+M11,配置が `engine/rp024/` `reviews/RP-024/` のみ（`engine/baselines/` 配下なし）,PASS,範囲外0
+M12,候補パスの重複なし,PASS,
+M13,現在のmain HEADが固定main（792e9d90…）と同一（変化なし）,PASS,現在 792e9d9012a844f50e1433d29ca0393c601a700f
+M14,M21-2納品の Apply_Candidate.py で一時worktreeへ適用,PASS,Applied 185 additions at 792e9d9012a844f50e1433d29ca0393c601a700f
+M15,既存追跡151件が不変（差分なし）、変更は追加185件のみ,PASS,追跡151、status行185
+M16,既存151件（M20基準13件を含む）の実体ブロブが固定mainと一致,PASS,M20 13件
+M17,適用後の185件の実バイト・実行ビットが候補どおり,PASS,
+M18,git add後のindexモードが候補のGitモードと一致（一時worktree内のみ）,PASS,index 336件

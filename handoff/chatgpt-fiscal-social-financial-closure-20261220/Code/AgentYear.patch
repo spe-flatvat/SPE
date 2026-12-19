@@ -1,0 +1,66 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -92,6 +92,11 @@
+                         'hh_c_ok = min(hh_c_des, max(0., fund_h))')
+         src=exact_patch(src, 'avail_n = max(0.0, IF)',
+                         'avail_n = max(0.0, IF + iv["firm_cash_gap"])')
++    if os.getenv("SPE_CLOSURE") == "ON":
++        src=exact_patch(src, 'fund_h = avail_h + room_h',
++                        'avail_h = max(0., avail_h - iv["cash_hold_hh"]); fund_h = avail_h + room_h')
++        src=exact_patch(src, 'fund_n = avail_n + room_n',
++                        'avail_n = max(0., avail_n - iv["cash_hold_nfc"]); fund_n = avail_n + room_n')
+     # 2026 remains the unchanged anchor. No baseline future-year rows enter BehRun.
+     ns=dict(vars(behavior_run))
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+@@ -133,6 +138,7 @@
+     trial.A=pd.DataFrame([{"gg_pb":fiscal["GENERAL_GOVERNMENT"]["pb"]}],index=[year])
+     trial.F={s:pd.DataFrame([row],index=[year]) for s,row in fiscal.items()}
+     trial.year(year)
++    trial.patient_claim = iv.get("patient_claim")
+     if os.getenv("SPE_FISCAL_CASH") == "ON":
+         apply_cash(trial, getattr(state, "cash_state", None), year)
+     else:
+@@ -169,7 +175,7 @@
+     ledger = trial.led
+     row = trial.rows[-1]
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+-        ledger, opening, row["gdp_nominal"])
++        ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None))
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -246,6 +252,12 @@
+         state.year(2026)
+         state.unpaid=[]
+         state.funding=[]
++        closure = os.getenv("SPE_CLOSURE") == "ON"
++        shock = os.getenv("SPE_CLOSURE_CASH_TEST", "")
++        if shock not in ("", "HH", "NFC") or (shock and not closure):
++            raise ValueError("cash test requires closure and a single target sector")
++        if closure:
++            state.patient_claim = medical.rows[-1]["baseline_patient_model_trn"]
+         if cash_enabled:
+             apply_cash(state, None, 2026)
+             cash_rows.append(state.cash_result["annual"])
+@@ -337,6 +349,10 @@
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
+                 if cash_enabled:
+                     iv.update(household_cash_gap=guess[3], firm_cash_gap=guess[4])
++                if closure:
++                    iv.update(patient_claim=med["baseline_patient_model_trn"],
++                              cash_hold_hh=340. if shock == "HH" and year == 2027 else 0.,
++                              cash_hold_nfc=340. if shock == "NFC" and year == 2027 else 0.)
+                 trial=isolated(state,year,n,iv,fiscal)
+                 assert (len(state.rows),len(state.led.flows),state.Kc)==opening_receipt
+                 row=trial.rows[-1]
+@@ -353,6 +369,10 @@
+                 finance += [row["F_room"],row["HH_room"],row["LOAN_L_NFC"],row["LOAN_L_HH"]]
+                 if cash_enabled:
+                     cash = trial.cash_result["annual"]
++                    if closure:
++                        finance += [trial.rows[-1]["AR_"+k] for k in trial.led.A]
++                        finance += [trial.cash_state["dep"].get(k, 0.) for k in
++                                    ("SS_PEN","SS_MED","SS_LTC","SS_OTH")]
+                     finance += [cash[k] for k in ("new_unpaid","repaid","payables_close",
+                                                  "bop_ca_financed","ext_claims_close","memo_closure_residual")]
+                 cash_change = math.inf if previous is None else max(abs(u-v) for u,v in zip(previous,finance))

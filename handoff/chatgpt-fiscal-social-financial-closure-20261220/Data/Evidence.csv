@@ -1,0 +1,11 @@
+id,origin,reference,period,unit,value,use
+gdp_ref,CAO,2024a1_jp AF15,2024,JPY_trillion,642.4147,existing nominal scaling
+assistance,CAO,2024s6_jp DV47,FY2024,JPY_trillion,10.1608,existing GOV-to-HH partial identification
+external_transfers,CAO,2024s6_jp DV51 and DV76,FY2024,JPY_trillion,0.7458,existing GOV-to-ROW partial identification
+ss_scheme_shares,Claude verified from MHLW,R06-syukei2,FY2024,ratio,,diagnostic public contribution benefit shares
+pension_reserve,Claude verified from MHLW,MHLW_001618016 2-1,FY2024-end,JPY_trillion,260.0757,observation only no drawdown
+pension_rate,MHLW,https://www.mhlw.go.jp/web/t_doc?dataId=85001000 Article 85,statute,ratio,,legal basis narrower than model pension aggregate
+medical_finance,MHLW,https://www.mhlw.go.jp/content/12400000/001416337.pdf page 8,FY2024 budget,JPY_trillion,8.7,public part of late-elderly 18.4 total only not a rule for SS_MED
+iip_assets,MOF,MOF_IIP_2024.html table assets total,2024 calendar end,JPY_billion,1659022,market-valued national position context only
+iip_liabilities,MOF,MOF_IIP_2024.html table liabilities total,2024 calendar end,JPY_billion,1125972,market-valued national position context only
+iip_net,MOF,MOF_IIP_2024.html table net total,2024 calendar end,JPY_billion,533050,not an input to model incremental position

@@ -1,0 +1,35 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -23,7 +23,7 @@
+     return deposits
+ 
+ 
+-def cash_trial(ledger, opening, nominal):
++def cash_trial(ledger, opening, nominal, patient_claim=None):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -36,13 +36,22 @@
+     if opening is None:
+         opening = dict(dep=split({s: ledger._open[(s, "DEP")][0] for s in ledger.A
+                                   if s != "FIN"}), arrears=[], ext=0.0, reserve={})
++    closure = os.getenv("SPE_CLOSURE") == "ON"
++    if closure:
++        from Closure import carve_patient
++        settlement_claims = carve_patient(claims, patient_claim)
++    else:
++        settlement_claims = claims
+     closing, result = settle_year(
+-        opening, year, claims, financing, OPTIONS, SHARES,
++        opening, year, settlement_claims, financing, OPTIONS, SHARES,
+         ("imputed_contribution_unclassified_payer",),
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
+     # Orders and financing transactions are excluded from the operating-income
+     # correction. Repayments move cash without creating new income or output.
+     gap = defaultdict(float)
++    if closure:
++        from Closure import operating_gap
++        return closing, result, operating_gap(claims, result)
+     for _, payer, payee, item, accrued, paid in result["ledger"]:
+         if item.startswith(("capex_purchase", "consumption_incl_vat")):
+             continue

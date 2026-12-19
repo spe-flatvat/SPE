@@ -1,0 +1,20 @@
+id,kind,status,desc,detail
+U1,UI(データ),PASS,"内蔵データのB12-14 ON・B12-12 OFF(各1,080行×36指標+収束旗)をCSVと全セル照合","{'B1214_ON': (39960, 0), 'B1212': (39960, 0)}"
+U2,UI(固定参考),PASS,固定参考7版(B11-5更新優先/一律・B10・B10ON・B9・B11-2・B11-3)の内蔵行が、B12-12固定版の内蔵データと完全一致（追加8指標は空欄）、B12-12 OFFは共通28指標が一致,"['B113_uniform', 'B113_reallocation', 'B10', 'B10ON', 'B9', 'B112', 'B113']"
+U3,UI(データ),PASS,内蔵の回復・損失集計72件をLoss_and_Recovery_Summary.csvと照合,n=72 bad=0
+U4,UI(参照),PASS,画面の参考リンク3件がB12-14のLoss_and_Recovery_Summary.csv・Source_Receipts.csv・Report.mdと実バイト一致,
+U5,UI(表示),PASS,政策準拠OFFと診断ONの区別、正式未採用、条件付き債務=残高の注記、政策優劣を示さない表示（禁止語なし）,[]
+U6,UI(表示),INFO,未計算・適用外はN/A表示、新版一律納入は未計算と明記,
+B0,UI(操作),PASS,初期表示はB12-14 ON、指標36,B1214_ON/36
+B1,UI(操作),PASS,390 CSS px・オフラインで ON/OFF×3経路×4危機×36指標=864ビューの表セル77760件をCSVと照合し、横溢れなしを確認,fails=0 []
+B2,UI(操作),PASS,「政策準拠OFFとの差」「年次差の累積」(ON−OFF)をC−0.5複合・8指標で自前計算と照合 728件,[]
+B3,UI(操作),PASS,同施策平時差・共通SQ平時差の表示値を自前計算と照合 180件,[]
+B4,UI(操作),PASS,ON・C−0.5複合の集計表示（純損失/損失年のみ/上振れ/復旧停止なし/累積発行36.49/利払い1.5/2055残工事6.92）,miss=[]
+B5,UI(操作),PASS,OFF切替でC−0.5複合Fの復旧停止2049年〜・追加発行0が表示される,
+B6,UI(操作),PASS,CSV出力(ON・C−0.5南海 90行×36指標=3240セル)が台帳と一致、ファイル名正常,C_NEGATIVE_M05__B1214_ON__NANKAI__Display.csv bad=0
+B7,UI(操作),PASS,グラフ(canvas)が絶対水準・OFF差・累積で再描画される（3状態が相違）,
+B8,UI(表示),INFO,限定範囲版の平時など未計算条件での表示,
+B9,UI(操作),PASS,施策・基準線の切替で列数が変化,7->3
+B10,UI(安全),PASS,コンソール/ページエラー0、外部通信0（CSP default-src none）,errors=[] ext=[]
+B11,UI(範囲),未検証,Android実機・他ブラウザ・実利用者の操作は未検証。Chromium 158.0.8127.36 ヘッドレス390px限定,
+B12,件数,INFO,機械照合セルと実操作件数の区別,"{""select"": 909, ""views"": 864, ""cells"": 77760, ""export"": 1, ""export_cells"": 3240, ""chart"": 0, ""summary"": 0, ""overflow"": 864}"

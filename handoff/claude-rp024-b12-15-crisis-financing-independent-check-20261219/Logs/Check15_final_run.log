@@ -1,0 +1,49 @@
+/home/claude/b25/code/Check15.py:139: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  mm['d_net']=mm.net_loss_on-mm.net_loss_off
+[PASS] R1 Manifest66行・SHA256SUMS67行の実バイト照合 bad=0/0
+[PASS] S0 ON危機810年次・平時再利用270年次・OFF1,080年次 on=810
+[PASS] O1 OFF1,080年次がB12-12固定Annual.csvと一致 max_diff=0.00e+00
+[PASS] P1 平時270年次はOFF固定値の再利用（数値一致） max_diff=0.00e+00
+[PASS] P2 平時再利用270年次の追加発行・施工が全て0（background_needは通常財政の中央必要額で復旧必要量ではない） 0.0
+[PASS] M0 2028年より前はON=OFF（発行開始前に影響なし） max_diff=0.00e+00
+[PASS] M1 追加発行ゼロの系列はON=OFF（数値） series=23 max_diff=0.00e+00
+[PASS] M2 ON年次とRecovery810年次の結合 
+[PASS] M3 発行額=min(当年枠, max(0, 実現公費−通常財政余地))を自作式で再構成（累計は台帳値） max_diff=3.76e-11
+[PASS] M4 年4兆円・累計40兆円・2028年以前0 max_annual=4.000000 max_cum=36.4932
+[PASS] M5 発行残差・施工残差の収束(<1e-9) 6.9e-11/6.1e-10
+[PASS] M6 施工=min(必要, 物理上限, 資金上限)を自作式で検算 max_diff=0.00e+00
+[PASS] F0 中央勘定810年次（危機・ON） 
+[PASS] F1 普通発行=純発行−追加発行（二重計上なし） 1.42e-14
+[PASS] F2 追加残高: 期首=前期末、期末=期首+発行（償還なし） 0.0e+00/3.6e-15
+[PASS] F3 追加利払い=期首追加残高×金利（翌年から）の自作比較 max|r_impl-effective_rate|=1.25e-16; r_impl range 0.00583-0.01012
+[PASS] F4 追加利払いは初回発行年以前に0（発行翌年から） bad=0
+[PASS] F5 Annual_ONとNative_Fiscalの発行・利払い一致 0.0e+00/0.0e+00
+[PASS] F6 債務増分=純発行−純償還（追加分を含む） max=8.38e-13
+[PASS] S1 追加発行4系列と累計の独立再集計（報告 2.98/23.60/20.84/36.49） {"A|NEGATIVE_M05|COMPOUND|F": 23.6006, "A|NEGATIVE_M05|NANKAI|F": 2.9816, "C|NEGATIVE_M05|COMPOUND|F": 36.4932, "C|NEGATIVE_M05|NANKAI|F": 20.8395}
+[PASS] S2 年上限到達3系列・累計上限到達0 [('A|NEGATIVE_M05|COMPOUND|F', 3), ('A|NEGATIVE_M05|NANKAI|F', 0), ('C|NEGATIVE_M05|COMPOUND|F', 8), ('C|NEGATIVE_M05|NANKAI|F', 4)]
+[PASS] L1 B1214_ON: 純損失=損失年のみ−上振れ=−自系列平時差、共通SQ平時差を自作再集計 signed=3.4e-13 loss=3.4e-13 up=1.7e-13 id=2.8e-14/0.0e+00 sq=3.4e-13
+[PASS] L1 B1212: 純損失=損失年のみ−上振れ=−自系列平時差、共通SQ平時差を自作再集計 signed=3.4e-13 loss=3.4e-13 up=1.7e-13 id=2.8e-14/0.0e+00 sq=2.9e-13
+[INFO] L2 ON−OFFで純損失が変わる系列と変化量（負=損失縮小） {"A|NEGATIVE_M05|NANKAI|F": -0.253, "A|NEGATIVE_M05|COMPOUND|F": -2.626, "C|NEGATIVE_M05|NANKAI|F": -3.496, "C|NEGATIVE_M05|COMPOUND|F": -6.145}
+[PASS] L3 上振れ累積のON−OFF差（全系列） max=0.00e+00
+[PASS] Y1 B1214_ON: GDP回復年（危機年の翌年から、自系列平時99%以上が3年）の自作再判定一致 27/27 []
+[PASS] Y1 B1212: GDP回復年（危機年の翌年から、自系列平時99%以上が3年）の自作再判定一致 27/27 []
+[PASS] Y2 B1214_ON: 家計回復年の自作再判定一致 27/27 []
+[PASS] Y2 B1212: 家計回復年の自作再判定一致 27/27 []
+[PASS] Y3 ON: 物理復旧年（残工事ゼロの初年）の自作再判定一致 27/27 []
+[INFO] Y4 F系列の物理復旧年（ON） [('NEGATIVE_M05', 'TAIWAN', 'F', 2033), ('NEGATIVE_M05', 'NANKAI', 'F', 2053), ('NEGATIVE_M05', 'COMPOUND', 'F', 2055), ('NEGATIVE_M05', 'TAIWAN', 'F', 2033), ('NEGATIVE_M05', 'NANKAI', 'F', 2054), ('BASE_1PCT', 'TAIWAN', 'F', 2033), ('BASE_1PCT', 'NANKAI', 'F', 2053), ('BASE_1PCT', 'COMPOUND', 'F', 2054)]
+[PASS] K1 Patches.json(14項目)がB12-12とバイト同一、Cases.json(技術条件)が同値 
+[PASS] W0 ON/OFF各27系列の年次拘束条件分類（資金/物理/同時/必要量充足）を生成 
+[INFO] W1 C−0.5複合F OFF: 施工年21.0 資金拘束11.0 物理拘束17.0 同時0.0 年上限到達0.0 停止7.0 残工事34.233 cum_work=108.89
+[INFO] W1 C−0.5複合F ON: 施工年28.0 資金拘束8.0 物理拘束20.0 同時0.0 年上限到達8.0 停止0.0 残工事6.917 cum_work=141.02
+[INFO] W2 C−0.5複合F: 2055年末の残工事・累計残枠 backlog=6.917 remaining_cap=3.507
+[INFO] W3 C−0.5複合F: 資金上限が物理上限を上回り施工が物理(資材)上限で頭打ちの年数（残枠があっても追加施工できない年） 2028-2047
+[PASS] T1 F停止系列 A|NEGATIVE_M05|COMPOUND|F: OFF停止2年→ON停止0年 work OFF 127.78→ON 149.16; backlog end OFF 18.18→ON 0.00
+[PASS] T1 F停止系列 C|NEGATIVE_M05|NANKAI|F: OFF停止5年→ON停止0年 work OFF 98.27→ON 117.91; backlog end OFF 16.70→ON 0.00
+[PASS] T1 F停止系列 C|NEGATIVE_M05|COMPOUND|F: OFF停止7年→ON停止0年 work OFF 108.89→ON 141.02; backlog end OFF 34.23→ON 6.92
+[INFO] V1 追加発行4系列のON−OFF（債務・中央未充当・利払い・税収・GDP・資本・物価）を年次台帳から再集計 → Issuing_Series_ON_OFF_Fiscal.csv 
+[PASS] P3 固定Finance.py(B10-4 c8c7f178)の式: 施工=min(必要,物理,資金上限)、発行=min(枠,max(0,実公費−通常余地))。必要施工0なら施工0・実公費0・発行0（追加利払い・追加残高も0） 
+[PASS] P4 再現実行で内部VAT補助(ONモード・平時270年次)の復旧施工・残工事・修復が0（VAT_OFF補助でありポリシー準拠ONの直接再現ではない） max=0.0e+00
+[INFO] P5 平時9系列の再利用判定: 静的(P3)・同型経路の実績(M1: 追加発行ゼロ23系列でON=OFF全年数値一致)・補助実行(P4)から再利用可と判断。ポリシー準拠の平時ON内部実行は0件（新規実行せず）。厳密な直接再現は未実施 
+[INFO] D1 中央普通発行の枠(frame_cap_nominal)の前年比−15%超の段差を全ON・OFF台帳で走査: ON|A_NEGATIVE_M05|COMPOUND|N3|2055(72.5→45.7); ON|A_NEGATIVE_M05|COMPOUND|SQ|2055(83.7→53.2); ON|A_NEGATIVE_M05|NANKAI|F|2054(79.5→50.7); ON|A_NEGATIVE_M05|NANKAI|N3|2053(66.9→42.0); ON|A_NEGATIVE_M05|NANKAI|SQ|2054(77.5→49.3); ON|A_NEGATIVE_M05|TAIWAN|F|2034(70.7→45.2); ON|A_NEGATIVE_M05|TAIWAN|N3|2034(70.5→45.0); ON|A_NEGATIVE_M05|TAIWAN|SQ|2034(70.5→45.0); ON|C_BASE_1PCT|COMPOUND|F|2055(126.9→81.9); ON|C_BASE_1PCT|COMPOUND|N3|2053(102.3→64.7); ON|C_BASE_1PCT|COMPOUND|SQ|2055(122.5→78.6); ON|C_BASE_1PCT|NANKAI|F|2054(115.8→74.7); ON|C_BASE_1PCT|NANKAI|N3|2052(94.1→59.5); ON|C_BASE_1PCT|NANKAI|SQ|2054(111.6→71.8); ON|C_BASE_1PCT|TAIWAN|F|2034(77.8→50.4); ON|C_BASE_1PCT|TAIWAN|N3|2034(77.5→50.1); ON|C_BASE_1PCT|TAIWAN|SQ|2034(77.5→50.2); ON|C_NEGATIVE_M05|COMPOUND|N3|2055(81.3→51.7); ON|C_NEGATIVE_M05|COMPOUND|SQ|2055(88.2→56.4); ON|C_NEGATIVE_M05|NANKAI|F|2055(84.8→54.2); ON|C_NEGATIVE_M05|NANKAI|N3|2054(75.2→47.8); ON|C_NEGATIVE_M05|NANKAI|SQ|2054(81.3→52.0); ON|C_NEGATIVE_M05|TAIWAN|F|2034(70.9→45.3); ON|C_NEGATIVE_M05|TAIWAN|N3|2034(70.5→45.0); ON|C_NEGATIVE_M05|TAIWAN|SQ|2034(70.6→45.1); OFF|A_NEGATIVE_M05|COMPOUND|N3|2055(72.5→45.7); OFF|A_NEGATIVE_M05|COMPOUND|SQ|2055(83.7→53.2); OFF|A_NEGATIVE_M05|NANKAI|F|2055(80.1→51.0); OFF|A_NEGATIVE_M05|NANKAI|N3|2053(66.9→42.0); OFF|A_NEGATIVE_M05|NANKAI|SQ|2054(77.5→49.3); OFF|A_NEGATIVE_M05|TAIWAN|F|2034(70.7→45.2); OFF|A_NEGATIVE_M05|TAIWAN|N3|2034(70.5→45.0); OFF|A_NEGATIVE_M05|TAIWAN|SQ|2034(70.5→45.0); OFF|C_BASE_1PCT|COMPOUND|F|2055(126.9→81.9); OFF|C_BASE_1PCT|COMPOUND|N3|2053(102.3→64.7); OFF|C_BASE_1PCT|COMPOUND|SQ|2055(122.5→78.6); OFF|C_BASE_1PCT|NANKAI|F|2054(115.8→74.7); OFF|C_BASE_1PCT|NANKAI|N3|2052(94.1→59.5); OFF|C_BASE_1PCT|NANKAI|SQ|2054(111.6→71.8); OFF|C_BASE_1PCT|TAIWAN|F|2034(77.8→50.4); OFF|C_BASE_1PCT|TAIWAN|N3|2034(77.5→50.1); OFF|C_BASE_1PCT|TAIWAN|SQ|2034(77.5→50.2); OFF|C_NEGATIVE_M05|COMPOUND|N3|2055(81.3→51.7); OFF|C_NEGATIVE_M05|COMPOUND|SQ|2055(88.2→56.4); OFF|C_NEGATIVE_M05|NANKAI|N3|2054(75.2→47.8); OFF|C_NEGATIVE_M05|NANKAI|SQ|2054(81.3→52.0); OFF|C_NEGATIVE_M05|TAIWAN|F|2034(70.9→45.3); OFF|C_NEGATIVE_M05|TAIWAN|N3|2034(70.5→45.0); OFF|C_NEGATIVE_M05|TAIWAN|SQ|2034(70.6→45.1) 
+[INFO] I1 B12-14の自己検査件数 継承62541+追加15372=77,913、継承失敗0。参考であり、本独立検算の件数とは合算しない 
+{'PASS': 36, 'INFO': 10}

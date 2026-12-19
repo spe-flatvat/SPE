@@ -1,0 +1,37 @@
+             route      risk                                        file  rows  max_num_diff  string_diffs  same_row_order  raw_row_text_identical status
+0   A_NEGATIVE_M05    TAIWAN    Native_Annual_A_NEGATIVE_M05__TAIWAN.csv    90           0.0             0            True                    True   PASS
+1   A_NEGATIVE_M05    TAIWAN    Native_Fiscal_A_NEGATIVE_M05__TAIWAN.csv   360           0.0             0            True                    True   PASS
+2   A_NEGATIVE_M05    NANKAI    Native_Annual_A_NEGATIVE_M05__NANKAI.csv    90           0.0             0            True                    True   PASS
+3   A_NEGATIVE_M05    NANKAI    Native_Fiscal_A_NEGATIVE_M05__NANKAI.csv   360           0.0             0            True                    True   PASS
+4   A_NEGATIVE_M05  COMPOUND  Native_Annual_A_NEGATIVE_M05__COMPOUND.csv    90           0.0             0            True                    True   PASS
+5   A_NEGATIVE_M05  COMPOUND  Native_Fiscal_A_NEGATIVE_M05__COMPOUND.csv   360           0.0             0            True                    True   PASS
+6   C_NEGATIVE_M05    TAIWAN    Native_Annual_C_NEGATIVE_M05__TAIWAN.csv    90           0.0             0            True                    True   PASS
+7   C_NEGATIVE_M05    TAIWAN    Native_Fiscal_C_NEGATIVE_M05__TAIWAN.csv   360           0.0             0            True                    True   PASS
+8   C_NEGATIVE_M05    NANKAI    Native_Annual_C_NEGATIVE_M05__NANKAI.csv    90           0.0             0            True                    True   PASS
+9   C_NEGATIVE_M05    NANKAI    Native_Fiscal_C_NEGATIVE_M05__NANKAI.csv   360           0.0             0            True                    True   PASS
+10  C_NEGATIVE_M05  COMPOUND  Native_Annual_C_NEGATIVE_M05__COMPOUND.csv    90           0.0             0            True                    True   PASS
+11  C_NEGATIVE_M05  COMPOUND  Native_Fiscal_C_NEGATIVE_M05__COMPOUND.csv   360           0.0             0            True                    True   PASS
+12     C_BASE_1PCT    TAIWAN       Native_Annual_C_BASE_1PCT__TAIWAN.csv    90           0.0             0            True                    True   PASS
+13     C_BASE_1PCT    TAIWAN       Native_Fiscal_C_BASE_1PCT__TAIWAN.csv   360           0.0             0            True                    True   PASS
+14     C_BASE_1PCT    NANKAI       Native_Annual_C_BASE_1PCT__NANKAI.csv    90           0.0             0            True                    True   PASS
+15     C_BASE_1PCT    NANKAI       Native_Fiscal_C_BASE_1PCT__NANKAI.csv   360           0.0             0            True                    True   PASS
+16     C_BASE_1PCT  COMPOUND     Native_Annual_C_BASE_1PCT__COMPOUND.csv    90           0.0             0            True                    True   PASS
+17     C_BASE_1PCT  COMPOUND     Native_Fiscal_C_BASE_1PCT__COMPOUND.csv   360           0.0             0            True                    True   PASS
+series PASS files 18 18
+            route                              file  equal
+0  A_NEGATIVE_M05      A_NEGATIVE_M05_Schedule.json   True
+1  A_NEGATIVE_M05    A_NEGATIVE_M05_Validation.json   True
+2  A_NEGATIVE_M05  A_NEGATIVE_M05_Dependencies.json   True
+3  C_NEGATIVE_M05      C_NEGATIVE_M05_Schedule.json   True
+4  C_NEGATIVE_M05    C_NEGATIVE_M05_Validation.json   True
+5  C_NEGATIVE_M05  C_NEGATIVE_M05_Dependencies.json   True
+6     C_BASE_1PCT         C_BASE_1PCT_Schedule.json   True
+7     C_BASE_1PCT       C_BASE_1PCT_Validation.json   True
+8     C_BASE_1PCT     C_BASE_1PCT_Dependencies.json   True
+Internal_VAT A_NEGATIVE_M05 (90, 285) (90, 9) ['condition', 'path', 'risk_case', 'policy', 'year', 'scenario', 'real_gdp_trn', 'nominal_gdp_trn', 'resolution_converged']
+Internal_VAT C_NEGATIVE_M05 (90, 285) (90, 9) ['condition', 'path', 'risk_case', 'policy', 'year', 'scenario', 'real_gdp_trn', 'nominal_gdp_trn', 'resolution_converged']
+Internal_VAT C_BASE_1PCT (90, 285) (90, 9) ['condition', 'path', 'risk_case', 'policy', 'year', 'scenario', 'real_gdp_trn', 'nominal_gdp_trn', 'resolution_converged']
+            route  rows  max_diff status
+0  A_NEGATIVE_M05    90       0.0   PASS
+1  C_NEGATIVE_M05    90       0.0   PASS
+2     C_BASE_1PCT    90       0.0   PASS

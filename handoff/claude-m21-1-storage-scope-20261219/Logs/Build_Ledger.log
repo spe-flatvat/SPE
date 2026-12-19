@@ -1,0 +1,79 @@
+{
+ "inventory_rows": 385,
+ "commits": 36,
+ "by_category": {
+  "DELIV_B12-12": 68,
+  "DELIV_B12-14": 68,
+  "ENGINE_B11-4": 9,
+  "ENGINE_STATIC_FETCH": 4,
+  "DEP_RUNTIME": 32,
+  "DEP_RECEIPT": 85,
+  "DEP_FETCH_PIN": 31,
+  "DELIV_CLAUDE_B12-12CHK": 29,
+  "DELIV_CLAUDE_B12-15": 30,
+  "DELIV_CLAUDE_B12-16": 16,
+  "MAIN_EXISTING_M20": 13
+ },
+ "verify_state": {
+  "VERIFIED_AGAINST_LEDGER": 327,
+  "RETRIEVED_BYTES_RECORDED": 58
+ },
+ "storage_class": {
+  "新規追加（結果台帳・入力・検証記録）": 58,
+  "中間引継ぎ保持（handoff枝に残置）": 21,
+  "新規追加（実装・再現コード）": 9,
+  "新規追加（ネイティブ年次・財政原本）": 38,
+  "新規追加（比較UI原本。public/反映は範囲外・留保）": 2,
+  "新規追加（保全台帳。自己非列挙規則を維持）": 4,
+  "新規追加（報告・再現手順）": 4,
+  "参照のみ（別フォルダの同一バイト。先行行を正とし再収納しない）": 14,
+  "新規追加（実行エンジン・固定コピー）": 9,
+  "参照のみ（固定コミット参照・エンジン静的参照）": 4,
+  "参照のみ（固定コミット参照）": 148,
+  "新規追加（独立検算・診断の証跡）": 61,
+  "既存（不変・上書き禁止）": 13
+ },
+ "m20_overlap": 0,
+ "problems": [],
+ "scanned_text_files": 50,
+ "edges": {
+  "IMPORT": 283,
+  "DYNAMIC_PATTERN": 36,
+  "FIXED_DEPENDENCY": 381,
+  "SHA_REFERENCE": 36,
+  "PATH_REFERENCE": 25
+ },
+ "non_stdlib_imports": {
+  "Run_Full|LOCAL_IN_LEDGER": 1,
+  "Analyze|ENGINE_MODULE_IN_LEDGER": 4,
+  "Integrate|ENGINE_MODULE_IN_LEDGER": 3,
+  "UI|ENGINE_MODULE_IN_LEDGER": 2,
+  "playwright|THIRD_PARTY_EXTERNAL": 4,
+  "Run|ENGINE_MODULE_IN_LEDGER": 7,
+  "Run_Financing|LOCAL_IN_LEDGER": 2,
+  "Fetch|ENGINE_MODULE_IN_LEDGER": 5,
+  "Allocation|ENGINE_MODULE_IN_LEDGER": 1,
+  "Capital|LOCAL_OR_ENGINE_MODULE_UNRESOLVED": 1,
+  "numpy|THIRD_PARTY_EXTERNAL": 7,
+  "Plan|LOCAL_IN_LEDGER": 1,
+  "Household|LOCAL_IN_LEDGER": 1,
+  "Supply|LOCAL_OR_ENGINE_MODULE_UNRESOLVED": 1,
+  "C4|LOCAL_OR_ENGINE_MODULE_UNRESOLVED": 4,
+  "C4_Fiscal|LOCAL_OR_ENGINE_MODULE_UNRESOLVED": 1,
+  "Runtime_Sens|LOCAL_OR_ENGINE_MODULE_UNRESOLVED": 2,
+  "Sens_Run|LOCAL_OR_ENGINE_MODULE_UNRESOLVED": 2,
+  "Calibration|LOCAL_OR_ENGINE_MODULE_UNRESOLVED": 2,
+  "Results|LOCAL_IN_LEDGER": 1,
+  "Transmission|LOCAL_IN_LEDGER": 2,
+  "Resilience|LOCAL_IN_LEDGER": 1,
+  "Patch|LOCAL_IN_LEDGER": 1,
+  "Capacity|LOCAL_IN_LEDGER": 3,
+  "Growth|LOCAL_IN_LEDGER": 2,
+  "pandas|THIRD_PARTY_EXTERNAL": 6
+ },
+ "not_in_ledger_sha_count": 17,
+ "ledger_commits_also_in_m20_ledger": [
+  "6ffd83bb2ce4"
+ ],
+ "conflicts": 0
+}

@@ -1,0 +1,12 @@
+M21-1 作成側（Claude）の初回の誤り・修正の開示（納品物・固定成果の不備ではない）
+1. Build_Ledger 初回: エンジン固定ファイルを Run/Allocation/Fetch/Analyze/git/Manifest/Fixed_Inputs の7件としていたが、
+   B12-12 Analyze_Full.py と B12-14 Analyze_Financing.py が engine の Integrate.py・UI.py もimportするため、静的import解析で
+   漏れに気づき9件に追加。
+2. 同じく初回は、エンジン内のPIN定数・fetch()参照（B11-2 Cases.json／Manifest、B11-3 Manifest、capital-recovery Parameters.json）を
+   拾っておらず、台帳に4件（ENGINE_STATIC_FETCH）を追加。うち Parameters.json は実行時記録と重複。
+3. 重複判定の初回: 同一フォルダ内の同一バイト（例：経路別 Dependencies.json／Schedule.json）まで「再収納しない」と誤判定。
+   フォルダ内の別パスは別原本のため、別フォルダ間の同一バイトに限定して14行とした。
+4. SHA参照の分類: 初回は台帳外の40桁SHA2件が local repo に無く型不明だった。固定SHAをfetchして2件ともコミットと確認。
+5. B系列依頼書⇔納品物の対応: 初回は名前置換のみで7件が「未確認」。Claude側納品は `claude-` 接頭辞が付くため、接頭辞付きも検索して59/59。
+6. 取得照合結果CSVは、台帳列の追加（重複判定）のたびに作り直した（最終版は最終台帳に対する1回分のみを納品）。
+7. 数値の再計算・モデル実行は行っていない。全項目は固定コミットのバイト読取と静的解析。許容値の事後緩和なし（バイト比較は完全一致のみ）。

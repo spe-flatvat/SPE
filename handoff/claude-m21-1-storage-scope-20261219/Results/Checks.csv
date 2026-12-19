@@ -1,0 +1,16 @@
+id,kind,item,result,detail
+K01,検査,Storage_Inventory行数と取得照合行数が一致,PASS,385 / 385
+K02,検査,全行が空bareへのGitHub再取得で実バイトSHA-256・サイズ一致（VERIFIED）,PASS,{'VERIFIED': 385}
+K03,検査,idが一意・sha256とbytesが全行にある,PASS,
+K04,検査,取得照合の期待値が台帳（inventory）と一致,PASS,
+K05,検査,新規追加の収納先候補が一意（同一パスへ2行が入らない）,PASS,185行
+K06,検査,新規追加候補とmain固定SHAの既存パスの衝突0件,PASS,main 151ファイル
+K07,検査,新規追加候補がM20固定基準ディレクトリの下にない,PASS,
+K08,検査,M20既存13行がmain固定SHA上の実在ブロブと一致,PASS,
+K09,検査,b12-12: 納品フォルダ自身の台帳と実バイト一致（SHA256SUMS 67行・Manifest 66行）。台帳は自己非列挙・SHA256SUMSがManifestを含む規則,PASS,フォルダ内inventory行 68、SHA256SUMS+SHA256SUMS自身=1行、Manifest+SHA256SUMS=2
+K10,検査,b12-14: 納品フォルダ自身の台帳と実バイト一致（SHA256SUMS 67行・Manifest 66行）。台帳は自己非列挙・SHA256SUMSがManifestを含む規則,PASS,フォルダ内inventory行 68、SHA256SUMS+SHA256SUMS自身=1行、Manifest+SHA256SUMS=2
+K11,検査,b12-15: 納品フォルダ自身の台帳と実バイト一致（SHA256SUMS 29行・Manifest 28行）。台帳は自己非列挙・SHA256SUMSがManifestを含む規則,PASS,フォルダ内inventory行 30、SHA256SUMS+SHA256SUMS自身=1行、Manifest+SHA256SUMS=2
+K12,検査,b12-16: 納品フォルダ自身の台帳と実バイト一致（SHA256SUMS 15行・Manifest 14行）。台帳は自己非列挙・SHA256SUMSがManifestを含む規則,PASS,フォルダ内inventory行 16、SHA256SUMS+SHA256SUMS自身=1行、Manifest+SHA256SUMS=2
+K13,検査,b12-12chk: 納品フォルダ自身の台帳と実バイト一致（SHA256SUMS 29行・Manifest 28行）。台帳は自己非列挙・SHA256SUMSがManifestを含む規則,PASS,フォルダ内inventory行 30、SHA256SUMS+SHA256SUMS自身=1行、Manifest+SHA256SUMS=2
+K14,検査,依頼書59件すべてに対応する納品ディレクトリを固定ツリーで確認,PASS,
+K15,検査,B12-7（課税ベース改定）は依頼書・納品ディレクトリとも存在しない（留保維持）,PASS,

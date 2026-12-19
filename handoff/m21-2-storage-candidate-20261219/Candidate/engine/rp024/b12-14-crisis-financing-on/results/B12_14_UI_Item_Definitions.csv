@@ -1,0 +1,11 @@
+item,unit,definition,source
+recovery_stalled,0/1,施工量0のまま以後再開せず残工事が残る（Recovery_Stall_Summary.csv）,"Recovery.csv work_units, backlog"
+stall_onset_year,年,停止の最初の年,同上
+peacetime_demand_bound_years,年数(0-29),同政策・同経路の平時で希望需要<供給能力の年数,Annual.csv desired/supply_potential
+years_demand_bound_own,年数,当該系列（危機含む）の需要拘束年数,同上
+loss_supply_supply 他3列,実質兆円,累積GDP自系列平時差の4区分（危機/平時の供給・需要拘束）。合計=累積差。静的算術で動学的寄与ではない,Claude B12-12 Cause_Decomposition_Summary.csv
+above_own_years,年数,危機GDPが自系列平時を上回る年数(>1e-9),Series_Summary
+apparent_improvement_years,年数,B11-5比で危機差改善・平時水準低下・絶対水準未達が同時成立,Series_Summary
+allocation_shift_total,実質兆円,更新優先振替の年次合計（増やすこと自体は目的でない）,Investment.csv allocation_transfer
+allocation_active_years,年数,振替≧0.05の年数,Allocation_Binding_Summary.csv
+years_increment_le0,年数,消費増分≦0で供与可能額が0となった年数,同上

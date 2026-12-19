@@ -1,0 +1,3 @@
+#!/bin/bash
+set -eu
+python3 -B "$1/StageHook.py" --mode ON --repo ../fiscal-source.git --m213 handoff/claude-m21-3-storage-candidate-check-20261219 --main main --base handoff/rp024-b12-12-integrated-full-series-20261219 --agent handoff/claude-common-economic-agent-foundation-20261219 --runtime runtime --claude handoff/claude-agent-behavior-demand-formation-20261220 --income handoff/claude-income-formation-redistribution-20261219 --work handoff/chatgpt-native-agent-integration-foundation-20261219 --statistics handoff/chatgpt-primary-statistics-acquisition-20261219/Data/Extracted --out "$2" "${@:3}"

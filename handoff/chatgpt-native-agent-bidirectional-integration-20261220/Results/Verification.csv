@@ -1,0 +1,11 @@
+check,value,criterion,result
+Native OFF fields/scopes,363.0,363,PASS
+Claude checks under own tolerances,91.0,91,PASS
+Claude new-path FULL independent strict regression,0.00292,≤1e-8 nominal trn,FAIL
+Final GDP/consumption/income/expenditure residual,9.980794857256114e-09,≤1e-8 trn,PASS
+Balance carryover,0.0,≤1e-8 nominal trn,PASS
+Net lending and net worth changes,9.521272659185342e-13,≤1e-8 nominal trn,PASS
+Capital recurrence,4.547473508864641e-13,≤1e-8 real trn,PASS
+Artificial demand GDP response,-11.468962404658328,nonzero,PASS
+Artificial subsequent capital/capacity response,-0.1303382338717256,nonzero,PASS
+Repeat file bytes,6.0,6,PASS

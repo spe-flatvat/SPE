@@ -1,0 +1,6 @@
+Checker-side initial issues (disclosed; no declared tolerance was changed after observation)
+1. Reproduction tolerance 1e-9 was fixed before the first run; the first run met it (max line difference 1.4e-14, stock 3.4e-13).
+2. test_ext.py T8a initially contained a vacuous clause ("< 1e9"); found on review before delivery and removed.
+3. analyze.py contains an information-only check row ("Per-item effects sum") that is not an assertion; it is labelled "info" and is not counted as PASS evidence. The substantive additivity check is the 42.694871 item-sum check.
+4. First print of the Unpaid decomposition used a wrong column selection in an ad-hoc inspection (KeyError); the delivered CSV is produced by analyze.py, not by that inspection.
+5. The prior (opening-only) run's unpaid lines are taken from commit 1ea9af04 because the 79bda945 delivery lacks the opening-only unpaid_lines; Work's report states the opening-only run equals the prior run numerically (2972.12); the line-level identity of the two was not independently re-run.

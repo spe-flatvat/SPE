@@ -1,0 +1,50 @@
+                                                                                                         check result                                                    value tolerance
+0                                                       Reproduction of Work external income lines (240 lines)   PASS  lines=240 max|d accrual|=1.42e-14 max|d stock|=3.41e-13      1e-9
+1                                 2055 GNI-diagnostic net external income increment decomposes to the item sum   PASS                               sum=42.694871 vs 42.694871      1e-6
+2                                                             Per-item effects (stock + cap) sum to item delta   PASS                                                  see CSV      info
+3                                            Cap first binds in 2047 and inward distribution is zero from 2052   PASS                                               first=2047     exact
+4                                 Cap never binds if only pre-tax operating surplus is used (no tax deduction)   PASS                                                        0     exact
+5                                                    B0 scenario GNI diagnostic equals Work FULL (2055 791.73)   PASS                                               791.731635      1e-9
+6                                      Asset-side equity roll-forward: close = open + reinvest (B0, all years)   PASS                                             see B0 lines      info
+7  Work books reinvested-earnings wealth in the CLR closure account (2055 wealth change 42.60 = 30.77 + 11.83)   PASS                                                42.603885      0.01
+8                                        Unpaid-line increase equals 289.63 (3263.66-2974.03 before repayment)   PASS                                               289.634266      1e-9
+                        scenario  net_ext_2055  net_ext_cum  cash_net_2055  noncash_net_2055  noncash_net_cum  di_equity_asset_2055  di_equity_liab_2055  gni_diag_2055  net_ext_over_gdp_2055  di_equity_net_over_gdp_2055  d_net_ext_2055_vs_B0  d_net_ext_cum_vs_B0  d_noncash_net_cum_vs_B0  d_di_equity_net_over_gdp_2055_vs_B0
+0                        B0_work         85.97      1613.70          55.20             30.77           527.40                953.97               105.75         791.73                   0.12                         1.20                  0.00                 0.00                     0.00                                 0.00
+1               C1_K1_plus_Y_low         60.60      1388.43          39.50             21.10           436.66                887.53               130.05         766.36                   0.09                         1.07                -25.37              -225.26                   -90.73                                -0.13
+2           C2_K2_plus_D_minus20        116.70      1982.11          51.60             65.10          1003.26               1499.90               175.82         822.46                   0.17                         1.88                 30.73               368.41                   475.86                                 0.67
+3          C3_K1_Y_low_D_minus20         76.86      1585.76          35.11             41.75           766.95               1350.85               263.07         782.62                   0.11                         1.54                 -9.11               -27.93                   239.56                                 0.34
+4       D_minus20_dividend_share        125.75      1986.25          55.64             70.11          1005.55               1499.90               173.53         831.51                   0.18                         1.88                 39.78               372.55                   478.15                                 0.68
+5        D_plus20_dividend_share         59.97      1349.18          49.54             10.44           222.77                602.56                58.96         765.73                   0.09                         0.77                -26.00              -264.52                  -304.62                                -0.43
+6                    K1_cap_none         67.99      1511.37          43.57             24.42           491.23                953.97               141.92         773.75                   0.10                         1.15                -17.98              -102.32                   -36.16                                -0.05
+7                K2_cap_os_index         80.77      1629.84          51.83             28.93           533.10                953.97               100.05         786.53                   0.11                         1.21                 -5.20                16.14                     5.70                                 0.01
+8   K3_cap_signed_aftertax_index         87.64      1714.69          55.20             32.44           565.51                953.97                67.64         793.40                   0.12                         1.26                  1.66               100.99                    38.11                                 0.05
+9         N_no_compounding_bound         41.49      1124.74          29.60             11.89           314.33                356.74                35.91         747.25                   0.06                         0.45                -44.48              -488.96                  -213.07                                -0.75
+10           O_sna_opening_scale         74.54      1418.95          48.62             25.92           442.80                803.48                90.47         780.30                   0.11                         1.01                -11.44              -194.75                   -84.60                                -0.19
+11         Y_high_observed_ratio         97.93      1777.64          62.08             35.85           598.26               1031.17               112.08         803.69                   0.14                         1.30                 11.96               163.94                    70.86                                 0.10
+12          Y_low_observed_ratio         76.05      1473.77          49.49             26.56           466.82                887.53                99.89         781.81                   0.11                         1.12                 -9.92              -139.93                   -60.58                                -0.09
+   year                                   side                     item cash_or_noncash  prior_gdp_scaled   full  delta  opening_stock  stock_or_yield_effect_vs_gdp_scaling  profit_cap_effect
+0  2055                        asset(ROW->CLR)          direct_dividend       cash-type             19.00  41.72  22.73         923.20                                 22.73               0.00
+1  2055                        asset(ROW->CLR)        direct_reinvested        non-cash             14.01  30.77  16.76         923.20                                 16.76              -0.00
+2  2055                        asset(ROW->CLR)          direct_interest       cash-type              0.78   0.67  -0.12          27.80                                 -0.12               0.00
+3  2055                        asset(ROW->CLR)  portfolio_bond_interest       cash-type             19.97  16.95  -3.02         367.52                                 -3.02               0.00
+4  2055                    liability(CLR->ROW)          direct_dividend       cash-type             -3.63  -0.00   3.63         105.75                                 -5.44               9.07
+5  2055                    liability(CLR->ROW)        direct_reinvested        non-cash             -1.98  -0.00   1.98         105.75                                 -2.97               4.96
+6  2055                    liability(CLR->ROW)          direct_interest       cash-type             -0.74  -0.63   0.11          22.65                                  0.11               0.00
+7  2055                    liability(CLR->ROW)  portfolio_bond_interest       cash-type             -4.13  -3.50   0.62         237.45                                  0.62               0.00
+8  2055  non-replaced lines (derived residual)                    other           mixed              0.33   0.33  -0.00            NaN                                   NaN               0.00
+                       d_accrued  d_paid  d_unpaid
+debtor_class                                      
+closure/proxy account     231.15   21.08    210.07
+real sector               -10.60  -90.17     79.57
+{
+ "first_negative_after_tax_profit_year": 2052,
+ "years_negative": 4,
+ "tax_exceeds_os_first_year": 2052,
+ "os_anchor_2026": 210.7975600000722,
+ "os_2027": 86.9386567058059,
+ "os_2055": 34.73241926758051,
+ "corp_tax_2027": 37.27367814114176,
+ "corp_tax_2055": 43.72407841743542,
+ "foreign_direct_ownership_share": 0.016865444235848136,
+ "nfc_share_of_outward_di": 0.7802353246906395
+}

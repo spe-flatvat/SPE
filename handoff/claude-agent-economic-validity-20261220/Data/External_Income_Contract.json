@@ -1,0 +1,60 @@
+{
+ "name": "External property income contract",
+ "version": "1.0",
+ "status": "DRAFT / not adopted",
+ "function": "Code/ext_income_api.py::external_property_income(state, year, claims, params, os_total, profit_aftertax, table, holder_shares) -> (new_state, new_claims, noncash, records, attribution)",
+ "replaces": "Work Code/AssetIncome.py::asset_link + payout (cap on min(total, max(0, profit_aftertax)))",
+ "unchanged": [
+  "domestic coupon routing (match_government_coupon)",
+  "bond reclassification",
+  "reinvestment non-cash separation",
+  "cash settlement / carry-forward",
+  "ROW opening asset",
+  "government wage / imputed rent / domestic loan interest"
+ ],
+ "state": {
+  "equity_asset": "outward DI equity stock (open)",
+  "equity_liab": "inward DI equity stock (open)",
+  "ref_os": "reference operating surplus (index modes)",
+  "ref_profit": "reference after-tax profit (signed mode)"
+ },
+ "params": {
+  "cap_mode": "work | none | os_index | signed_aftertax_index",
+  "equity_yield_scale_asset/_liab": "float",
+  "dividend_share_shift": "float",
+  "open_scale": "float",
+  "compounding": "bool",
+  "index_ref_year": 2027,
+  "first_cap_year": 2027
+ },
+ "inputs": {
+  "claims": "[(payer,payee,item,amount_trn)] annual claims containing the property_income_external_* lines (replaced) and CLR->holder property_income_received legs",
+  "os_total": "os_nfc+os_fin (trn)",
+  "profit_aftertax": "os_total - corporate tax of all firms (trn)",
+  "table": "Work External_Yields.csv",
+  "holder_shares": "{sector: share} identified holders of outward DI (BOJ 2026Q1 NFC 0.7802); remainder stays CLR"
+ },
+ "outputs": {
+  "new_state": "rolled-over stocks",
+  "new_claims": "cash claims only (dividend, direct interest, bond interest); holder routing cuts ROW->CLR and CLR->holder legs by the same amount",
+  "noncash": "reinvested earnings (equity position increments), never settled in cash",
+  "records": "per item/side stock, accrual, uncapped_total, cap flag",
+  "attribution": "identified holder income / equity increments; issuer of inward DI remains unidentified"
+ },
+ "invariants": [
+  "close equity = open + reinvest (both sides)",
+  "asset-side income independent of domestic profit",
+  "reinvested earnings not in cash claims",
+  "holder routing conserves totals (no new money)",
+  "no deposit/BOP/credit field is produced",
+  "trial leaves no persistent update; one commit per year; duplicate commit raises"
+ ],
+ "annual_iteration_position": "after the domestic year function builds claims and before Settlement.settle; os_total/profit_aftertax come from the same trial; reinvest stock carried to the next year only on commit",
+ "open_points": [
+  "cap_mode choice (Owner/Work)",
+  "profit definition and corporate tax base (B12-7 reserved)",
+  "issuer-side attribution of inward DI",
+  "valuation basis (IIP vs SNA vs market)",
+  "foreign-side earnings drivers"
+ ]
+}

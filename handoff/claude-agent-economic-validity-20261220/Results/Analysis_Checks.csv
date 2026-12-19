@@ -1,0 +1,10 @@
+check,result,value,tolerance
+Reproduction of Work external income lines (240 lines),PASS,lines=240 max|d accrual|=1.42e-14 max|d stock|=3.41e-13,1e-9
+2055 GNI-diagnostic net external income increment decomposes to the item sum,PASS,sum=42.694871 vs 42.694871,1e-6
+Per-item effects (stock + cap) sum to item delta,PASS,see CSV,info
+Cap first binds in 2047 and inward distribution is zero from 2052,PASS,first=2047,exact
+Cap never binds if only pre-tax operating surplus is used (no tax deduction),PASS,0,exact
+B0 scenario GNI diagnostic equals Work FULL (2055 791.73),PASS,791.7316354196987,1e-9
+"Asset-side equity roll-forward: close = open + reinvest (B0, all years)",PASS,see B0 lines,info
+Work books reinvested-earnings wealth in the CLR closure account (2055 wealth change 42.60 = 30.77 + 11.83),PASS,42.60388493640755,0.01
+Unpaid-line increase equals 289.63 (3263.66-2974.03 before repayment),PASS,289.6342664760529,1e-9

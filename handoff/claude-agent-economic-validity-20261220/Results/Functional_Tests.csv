@@ -1,0 +1,19 @@
+test,result,observed,expected
+T1 asset yield x2 doubles asset equity income only,PASS,32.243825,"2x asset, liability unchanged"
+T2 opening stock x2 doubles both equity incomes (uncapped year),PASS,23.781088,2x
+T3a work cap: zero profit -> inward earnings 0,PASS,0/0,0/0
+T3b no cap: inward earnings independent of profit,PASS,3.079413,3.079413
+T3c asset side never depends on domestic profit,PASS,equal,equal
+T4a reinvested earnings are non-cash and not in claims,PASS,claims=6 noncash=2,claims exclude reinvest; 2 non-cash lines
+T4b equity roll-forward: close = open + reinvest on both sides,PASS,ok,ok
+T5 carry-forward: session rollover equals manual chaining,PASS,380.912419,380.912419
+"T6 loss year (signed mode): liability equity falls, no dividend",PASS,34.9575<35.9100,equity decreases
+T6b Work cap with negative profit: losses ignored (equity unchanged) -> documented asymmetry,PASS,unchanged,unchanged
+T7a trial leaves state unchanged and reruns identically,PASS,ok,ok
+T7b duplicate commit rejected,PASS,True,DuplicateCommit
+T7c non-consecutive commit rejected,PASS,True,ValueError
+T8a direct holder routing conserves total ROW outflow,PASS,ok,ROW total unchanged
+T8b NFC cash receipts unchanged by re-routing (CLR leg reduced by the same amount),PASS,50.000000,50.000000
+T8c holder-attributed non-cash equity increments sum to the asset-side reinvestment,PASS,ok,sum equal
+T9 API creates no deposit / BOP funding / credit field and no negative cash claim,PASS,ok,none
+T10 state carries only equity stocks and index references,PASS,"['equity_asset', 'equity_liab', 'ref_os', 'ref_profit']",4 keys

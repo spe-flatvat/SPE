@@ -1,0 +1,52 @@
+{
+ "declared_before_run": {
+  "tolerances": {
+   "reproduction": 1e-09,
+   "decomposition_sum": 1e-06,
+   "functional_tests": 1e-09,
+   "unpaid_total": 1e-09
+  },
+  "loosened_after_observation": false
+ },
+ "mode": "partial re-derivation on FIXED Work path (GDP, operating surplus, corporate tax, claims other than the 8 external property lines are fixed); NOT endogenous recalculation; GDP/income/consumption/investment/tax base are not recomputed",
+ "fixed_conditions": {
+  "scenario": "SQ C-0.5% peacetime 2026-2055",
+  "nominal_anchor_2026": "600 nominal / 580 real (HOLD unchanged)",
+  "policy": "unchanged"
+ },
+ "observed": [
+  "IIP 2025-end opening stocks (Work External_Yields.csv)",
+  "SNA FY2023/FY2024 reinvested earnings on direct investment (2024i2/2024i3)",
+  "SNA DI external asset (2024ss5)",
+  "BOJ 2026Q1 NFC outward DI assets, ROW DI liabilities, NFC/FIN equity liabilities (sjlong)"
+ ],
+ "diagnostic_not_observed": [
+  "diagnostic yields (anchor income / opening stock)",
+  "dividend-reinvestment split (BOP allocation ratio)"
+ ],
+ "uncalibrated_candidates": [
+  "cap_mode os_index / signed_aftertax_index",
+  "yield scale = FY2024/FY2023 observed ratio",
+  "dividend-share shift +-0.20",
+  "SNA opening-stock scale 0.8422",
+  "no-compounding bound (not accounting consistent)",
+  "NFC holder share 0.7802 for outward DI (identified part only)"
+ ],
+ "forbidden_kept": [
+  "automatic BOP funding",
+  "fictitious funds",
+  "unlimited credit",
+  "arbitrary income allocation",
+  "deletion of receivables",
+  "double counting",
+  "unapproved policy change"
+ ],
+ "not_done": [
+  "settlement/unpaid re-derivation under scenarios (needs native Settlement)",
+  "F/N3",
+  "crisis series",
+  "all-series recompute",
+  "calibration",
+  "adoption"
+ ]
+}

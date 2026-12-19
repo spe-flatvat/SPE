@@ -1,0 +1,18 @@
+項目,式（自作）,固定成果の位置,台帳列,照合
+限界決裁額,min(上限,希望)−min(上限,max(0,希望−拡張加算)),B12-11 Decision_Filter.py marginal_authorized,b5_b1211_excluded,S-excluded PASS
+判断用需要,実際の希望需要−限界決裁額,Run_Filter.py b1211_observe,b5_b1211_decision_demand,S-decision PASS
+判断用未充足率,1−GDP/判断用需要（供給能力を使い切り判断用需要>GDPの年のみ）,Decision_Filter.py adjusted_unmet,b5_b1211_filtered_signal,S-filt_sig PASS
+生の未充足率,1−GDP/希望需要（同条件）,B12-9 Maintenance.py unmet_at_capacity,b5_b1211_raw_signal,S-raw_sig PASS
+水準信号,直前2年の判断用未充足率の最小（初2年0）,B12-11 ON,b5_b10_b129_level,S-level PASS
+適用信号,max(持続伸び,水準),B12-9 継承,b5_b10_b129_signal,S-signal PASS
+拡張加算,min(max(0,枠−中立−引上げ),枠×min(0.10,2×信号)),B12-9 継承,b5_b10_b129_expansion,S-expansion PASS
+希望,中立+引上げ−弱化控除+拡張,B12-9 継承,b5_b10_ordinary_wanted,S-wanted PASS
+決裁,min(資金上限,希望),既存ランナー,b5_b10_ordinary_authorized,S-auth PASS
+識別可能な通常受注,決裁額−置換え＋min(0,政策純受注),既存ランナー,ordinary_identifiable_orders,S2-iden PASS
+実際の総需要,フィルターで変えない,B12-9 継承,b5_b10_desired,S3-actual PASS
+納入比,min(1,GDP/実際の希望需要),既存ランナー,delivery_ratio,S2-ratio PASS
+全形成,利用可能受注×納入比＋更新優先振替,既存ランナー,formation,S2-form PASS
+資本,期末=期首−減耗−損傷+形成+修復,既存ランナー,capital_close,S2-cap PASS
+静的候補比較,従来／限界額除外／通常決裁全額除外 の水準信号・加算・希望,B12-11 Static_Filter.py,Static_Summary.csv,M1-static PASS
+動学要約,需要拘束年数・最低稼働率・枠張付・加算・累積未充足・旧不足 ほか,B12-11 Period_Summary.csv,（台帳から再集計）,D1 PASS
+信号低下と加算,同一状態で生の水準と判断用水準から加算を再構成,（新規）,Annual_Signal_Binding_Decomposition.csv,F1 PASS

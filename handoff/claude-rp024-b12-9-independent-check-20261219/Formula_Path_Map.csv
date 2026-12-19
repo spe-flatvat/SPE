@@ -1,0 +1,24 @@
+項目,式（自作）,固定成果の対応位置,台帳列,照合結果
+資金枠,0.2576219467189541×前年実質GDP（初年0）,既存ランナー(B11-4)の通常投資資金枠,b5_b10_ordinary_finance,S-fin PASS
+中立希望,0.90×資金枠,Maintenance.py desired_parts neutral,（枠から導出）,S-wanted PASS
+A前年減耗,前年のモデル減耗（初年・2027年は0）,Run_Maintenance.py history[-1][0],b5_b10_b129_prior_wear,S-prior_wear PASS
+A停止条件,前年の希望需要<供給能力（厳密不等式）,Run_Maintenance.py history[-1][1],b5_b10_b129_prior_demand_bound,S-prior_bound PASS
+A引上げ,max(0,min(枠,前年減耗)−中立希望)（前年拘束なら0）,Maintenance.py uplift,b5_b10_b129_uplift,S-uplift PASS
+B未充足,1−GDP/希望需要（希望需要>GDPかつGDP≧供給能力のとき。他は0）,Maintenance.py unmet_at_capacity,（希望需要・GDP・能力から導出）,S-level PASS
+B水準,直前2年(t−1,t−2)の未充足の最小値（初2年0）,Run_Maintenance.py level,b5_b10_b129_level,S-level PASS; S3-Blag PASS
+B適用信号,max(持続伸び,水準)（B有効時）,Maintenance.py signal,b5_b10_b129_signal,S-signal PASS; 持続伸びは実経路で全年0
+弱化控除,枠×min(0.35,2×弱化),Maintenance.py deduction,b5_b10_b129_deduction,S-deduction PASS
+拡張加算,min(max(0,枠−中立−引上げ),枠×min(0.10,2×適用信号)),Maintenance.py addition,b5_b10_b129_expansion,S-expansion PASS
+通常投資希望,中立希望+A引上げ−弱化控除+拡張加算,Run_Maintenance.py preference,b5_b10_ordinary_wanted,S-wanted PASS
+決裁,min(資金上限,希望),既存ランナー,b5_b10_ordinary_authorized,S-auth PASS
+納入比,min(1,実現GDP/希望需要),既存ランナー,delivery_ratio,S2-ratio PASS
+全形成,利用可能受注×納入比+更新優先振替,既存ランナー,formation,S2-form PASS
+利用可能受注,識別可能な通常受注+max(0,政策純受注),既存ランナー,available_orders,S2-avail PASS（初回は式の想定誤りでFAIL→チェッカー側修正）
+更新優先振替,min(寄与者,未納通常受注,減耗不足),既存ランナー,allocation_transfer,S2-alloc PASS
+減耗,0.07790225103535901×期首資本,既存ランナー,depreciation,S2-dep PASS
+資本恒等式,期末=期首−減耗−損傷+形成+修復,既存ランナー,capital_close,S2-cap PASS
+供給能力,580×技術×攪乱×((期首資本−損傷)/K0)^0.35×労働指数^0.65,既存ランナー,capacity,S2-capf PASS
+実現GDP,min(希望需要,供給能力),既存ランナー,real_gdp_trn,S-gdp PASS
+静的A単独・B単独・A/B同時,固定B12-8台帳の状態を所与に上記式で希望額のみ再構成,Static_AB_D.csv,A_only_wanted/B_only_wanted/AB_wanted_same_state,M2-delivered PASS; M3-recount PASS
+累積更新不足,Σmax(0,減耗−全形成),Period_Summary.csv shortfall_sum,（台帳から導出）,C1 PASS
+資本残高差と累積,ΔK=Σ(形成差−減耗差−損傷差+修復差),（新規）,capital_close,D1 PASS; D3 PASS

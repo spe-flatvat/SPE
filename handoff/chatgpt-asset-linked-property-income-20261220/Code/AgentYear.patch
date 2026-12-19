@@ -1,0 +1,44 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -239,7 +239,8 @@
+     ledger = trial.led
+     row = trial.rows[-1]
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+-        ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None))
++        ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
++        row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]))
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -324,6 +325,12 @@
+     cash_rows = []
+     cash_tables = {k: [] for k in ("ledger", "repayments", "unpaid_lines", "memo_closure_residual",
+                                    "noncash", "negative_funding", "reserve_drawn")}
++    asset_mode=os.getenv("SPE_ASSET", "")
++    if asset_mode not in ("","OPENING","FULL") or asset_mode and os.getenv("SPE_PRIMARY")!="FULL":
++        raise ValueError("Asset-linked stage needs the primary-income improvement")
++    if asset_mode:
++        cash_tables["domestic_coupon_basis"]=[]
++        cash_tables["external_asset_income_basis"]=[]
+     if os.getenv("SPE_PRIMARY"):
+         cash_tables["reinvest_equity"]=[]
+     if external_mode:
+@@ -350,6 +357,9 @@
+         if external_mode:
+             from ExternalSettlement import apply_opening, row_opening
+             apply_opening(state, row_opening(a.statistics))
++        if asset_mode:
++            from AssetIncome import reclassify_bonds, domestic_bonds
++            reclassify_bonds(state,domestic_bonds(a.statistics))
+         state.year(2026)
+         state.unpaid=[]
+         state.funding=[]
+@@ -565,6 +575,8 @@
+                 "noncash": "year payer payee item amount",
+                 "negative_funding": "year sector funding",
+                 "reserve_drawn": "year scheme amount",
++                "domestic_coupon_basis": "year holder bond_open modeled_debt target matched",
++                "external_asset_income_basis": "year payer payee item instrument principal_open diagnostic_yield accrual",
+                 "reinvest_equity": "year assets_open liabilities_open asset_addition liability_addition assets_close liabilities_close",
+                 "trade_offset": "year exporter importer export_invoice import_invoice symmetric_setoff",
+                 "accounting_journal": "year sector accrual_net transformed_net cash_net repayment_net financing_net noncash_removed closure_memo_net",

@@ -1,0 +1,36 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -23,7 +23,7 @@
+     return deposits
+ 
+ 
+-def cash_trial(ledger, opening, nominal, patient_claim=None):
++def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -53,6 +53,14 @@
+         if primary not in ("CLASSIFY","FULL") or external_mode != "FULL":
+             raise ValueError("Primary-income treatment needs the final external route")
+         settlement_claims = split_property(settlement_claims, allocation(os.environ["SPE_PRIMARY_TABLE"]))
++    asset_mode=os.getenv("SPE_ASSET", "")
++    coupon_basis,asset_basis=[],[]
++    if asset_mode=="FULL":
++        from AssetIncome import asset_link, match_government_coupon
++        settlement_claims,coupon_basis=match_government_coupon(
++            settlement_claims,{s:ledger._open[(s,"BOND")][0] for s in ("HH","NFC")},
++            ledger._open[("GOV","BOND")][1])
++        settlement_claims,asset_basis=asset_link(settlement_claims,opening,year,domestic_profit)
+     accounting = os.getenv("SPE_GOV_ACCOUNTING") == "ON"
+     noncash = ("imputed_contribution_unclassified_payer",)
+     if os.getenv("SPE_GOV_INCOME") in ("PAYROLL", "FULL"):
+@@ -72,6 +80,9 @@
+         opening, year, settlement_claims, financing, options, SHARES,
+         noncash,
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
++    if asset_mode:
++        result["domestic_coupon_basis"]=[(year,*r) for r in coupon_basis]
++        result["external_asset_income_basis"]=asset_basis
+     if primary:
+         reinvest = [row for row in result["noncash"] if row[3] == REINVEST]
+         eq = equity_pair(reinvest, year, opening)

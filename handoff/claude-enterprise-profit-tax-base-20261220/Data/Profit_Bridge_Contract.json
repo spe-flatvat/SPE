@@ -1,0 +1,13 @@
+{
+ "name": "corporate_profit_bridge", "version": "1.0", "unit": "trillion JPY nominal, annual", "scope": "corporate sector NFC+FIN",
+ "function": "profit_bridge.step(x, params, state) -> (out, new_state); pure, no I/O, inputs and state not mutated",
+ "input_x": {"os_net": "net operating surplus after CFC (signed)", "prop_rec": "property income received, accrual", "prop_paid_nondiv": "property income paid excluding distributed income (dividends and withdrawals)",
+   "div_existing": "distributed income paid under the existing path (>=0)", "tax_existing": "existing accrued corporate tax (>=0)", "transfers_net": "other current transfers received minus paid",
+   "cfc_cash": "cash CFC allowance (>=0)", "capex": "investment spending (>=0)", "noncash_in": "non-cash income included in prop_rec (>=0, default 0)", "noncash_out": "non-cash payments included in prop_paid_nondiv (>=0, default 0)", "residual": "unattributed cash residual passed through, never profit"},
+ "params": {"tax_mode": "existing|diagnostic", "tau": "diagnostic effective rate on taxable base", "dist_mode": "existing|profit_linked", "payout_cap": "declared <= payout_cap*max(0,after-tax profit)", "lcf": "loss carry-forward switch (assumption, default false)", "lcf_cap": "usage cap share of positive base", "tax_paid_ratio": "null = paid in full"},
+ "state": {"loss_cf": "carried loss", "tax_arrears": "unpaid tax carried", "div_payable": "declared and unpaid distributions"},
+ "output_keys": ["entrepreneurial_profit","tax_base","taxable_after_lcf","lcf_use","loss_cf_close","tax_existing","tax_diagnostic","tax_accrued","tax_paid","tax_new_arrears","tax_repaid","tax_arrears_close","after_tax_profit","dividends_existing","dividends_declared","dividends_paid","dividends_payable_close","retention_accrual","noncash_income","gross_saving_cash","investable_funds","capex","funding_gap","unattributed_cash_residual","net_lending_reproduced"],
+ "invariants": ["entrepreneurial_profit + transfers_net = tax_accrued + dividends_declared + retention_accrual", "investable_funds = entrepreneurial_profit - tax_paid - dividends_paid + transfers_net + cfc_cash - noncash_in + noncash_out", "profit keeps its sign", "non-cash income never enters cash"],
+ "errors": {"KeyError": "missing required input", "ValueError": "negative amount where non-negative required", "RuntimeError": "duplicate commit of a year / commit without trial"},
+ "tolerance": 1e-9
+}

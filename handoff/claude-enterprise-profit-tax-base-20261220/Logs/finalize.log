@@ -1,0 +1,23 @@
+                                                                    item  model_2027_over_gdp  sna_fy2024_over_gdp  ratio_model_to_sna                                                                    note
+0                                        net operating surplus (NFC+FIN)               0.1446               0.0992              1.4569                               model net of cfc_model; SNA net OS FY2024
+1  corporate tax (model fiscal frame) vs all current income/wealth taxes               0.0620               0.0549              1.1283  scope of model 6.198% not stated in source; SNA broad scope is closest
+2                                     corporate tax vs income taxes only               0.0620               0.0410              1.5122                                                                        
+3                         dividends paid (bridge, SNA composition share)               0.0734               0.0811              0.9051                      model aggregate property paid x SNA dividend share
+4                                 net saving (accrual retention, bridge)               0.0879               0.0482              1.8215                      model retention excludes the unattributed residual
+5                                                 entrepreneurial income               0.2271               0.1882              1.2072                                                                        
+      work_cap_os_minus_tax  bridge_after_tax_profit  bridge_retention_accrual  bridge_minus_work_cap  net_property_plus_div_addback  work_cap_binding_zero_inward  foreign_direct_ownership_share_BOJ_2026Q1
+2027                  49.66                    99.32                     52.85                  49.66                          49.66                         False                                       0.02
+2047                  11.79                    68.87                     15.83                  57.09                          57.09                         False                                       0.02
+2051                   1.54                    60.30                      5.78                  58.76                          58.76                         False                                       0.02
+2052                  -1.04                    58.18                      3.25                  59.22                          59.22                          True                                       0.02
+2055                  -8.99                    51.67                     -4.59                  60.66                          60.66                          True                                       0.02
+          gdp     comp      cfc  os_total  os_corp  net_prod_tax_resid  cfc_over_gdp  K_over_realGDP  dep_rate_implied  tax_over_gdp  tax_over_os_corp
+year                                                                                                                                                  
+2026  600.000  298.215    0.000   243.528  210.798              58.257         0.000           2.839               NaN         0.062             0.176
+2027  601.365  295.990  134.008   119.424   86.939              51.943         0.223           2.861             0.078         0.062             0.429
+2036  645.401  317.862  161.773   108.870   73.984              56.897         0.251           3.218             0.078         0.062             0.541
+2046  668.704  334.255  182.670    92.408   55.722              59.371         0.273           3.507             0.078         0.062             0.744
+2055  705.435  355.901  211.483    73.794   34.732              64.258         0.300           3.848             0.078         0.062             1.259
+     year sector   case  d_accrual_net  d_cash_net    d_AP     d_AR  noncash_removed
+234  2055    FIN  JOINT          0.177       0.189   0.000    1.766            0.000
+238  2055    NFC  JOINT          0.108       0.000  29.974  150.818           24.009

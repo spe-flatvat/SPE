@@ -1,0 +1,6 @@
+検証側の初回不具合（修正済み・開示）
+1. test_bridge.py 初回実行で2件FAIL。(a) T10b/T10d: pandas の Series[2027:] が整数インデックスで位置スライスとなり空配列(nan)を返した。.loc[2027:] に修正し再実行して34件PASS。(b) T6b は初版で `or True` を含み空虚に通る試験だった。期待値 -42（符号付き、0へクリップしない）を厳密に比較する試験へ置換。
+2. profit_bridge.py 初版は未払税を投資可能資金から差し引く符号誤り（未払は企業内に残るので加算が正）。恒等式試験の設計時に発見し、現金恒等式 investable = entre - tax_paid - div_paid + transfers + cfc - noncash_in + noncash_out に合わせて修正。
+3. 初版の net_lending_reproduced に不要項(noncash*0.0)と未使用状態(cash)があり削除。
+4. SNA FY2024 の金融機関貯蓄恒等式(T11b)は社会給付・年金受給権調整を含めて組み直した。
+5. 未説明の現金残差（2027 -7.38 → 2055 +1.70 兆円）は原因項目を特定できず、利益に算入せず unattributed_cash_residual として分離した。

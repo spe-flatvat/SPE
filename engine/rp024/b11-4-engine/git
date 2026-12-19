@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Serve immutable native runner blob reads from verified pinned files."""
+import os
+from pathlib import Path
+import sys
+
+args=sys.argv[1:]
+if args[:1]==["-C"]:
+    args=args[2:]
+if (args[:2]==["cat-file","blob"] and len(args)==3) or (args[:1]==["show"] and len(args)==2):
+    from Fetch import fetch
+    root=Path(os.environ["SPE_FIXED_BLOBS"])
+    commit,path=args[-1].split(":",1)
+    if len(commit)!=40 or any(c not in "0123456789abcdef" for c in commit):
+        raise ValueError("expected a fixed commit")
+    if Path(path).is_absolute() or ".." in Path(path).parts:
+        raise ValueError("expected a repository path")
+    sys.stdout.buffer.write(fetch(root,commit,path).read_bytes())
+elif args[:2]==["cat-file","-e"] and len(args)==3:
+    import subprocess
+    pin=args[2]
+    if len(pin)!=40 or any(c not in "0123456789abcdef" for c in pin):
+        raise ValueError("expected a fixed commit")
+    stamp=Path(os.environ["SPE_FIXED_BLOBS"])/f"{pin}.commit"
+    if not stamp.exists():
+        import json
+        raw=subprocess.check_output(["curl","-fsSL","--max-time","20",
+            f"https://api.github.com/repos/spe-flatvat/SPE/git/commits/{pin}"])
+        if json.loads(raw)["sha"]!=pin:
+            raise ValueError("commit mismatch")
+        stamp.touch()
+elif args[:3]==["worktree","add","--detach"] and len(args)==5:
+    from shutil import copytree
+    target=Path(args[3]).resolve()
+    source=Path(os.environ["SPE_FIXED_TREES"])/args[4]
+    if target.name not in {"tree","fiscal-input"} or not source.with_suffix(".ready").exists():
+        raise ValueError(f"Missing pinned worktree {args[4]}")
+    copytree(source,target)
+elif args[:3]==["worktree","remove","--force"] and len(args)==4:
+    from shutil import rmtree
+    target=Path(args[3]).resolve()
+    if target.name not in {"tree","fiscal-input"} or not target.is_relative_to(Path(os.environ["SPE_B11_STAGE"])):
+        raise ValueError("expected private staged worktree")
+    rmtree(target)
+else:
+    raise ValueError(f"unsupported native git invocation {args!r}")

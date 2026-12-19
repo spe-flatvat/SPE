@@ -1,0 +1,19 @@
+formula_or_path,delivered_location,independent_check_ids,how_checked,status
+技術指数(ZERO置換の解除),納品Run_Full.py:ZERO置換を共通パッチから除外し経路別成長率(A−0.5%/C−0.5%/C＋1%)を適用 / Analyze_Full.py technology_schedule,"I-TECH,I-TECH-VOFF,I-TECH-SAME,R-PATCHDIFF","(1+g)^(年−2026)を1,080主系列＋270内部補助で独立再計算、パッチ差分は技術0%置換の1項目のみ",PASS
+供給能力式(技術・労働・資本の各1回),納品Investment.csv capacity,I2-capf,580×技術×攪乱×((K−損壊)/K0)^0.35×労働指数^0.65を1e-6で再現（二重適用なし）,PASS
+"GDP=min(希望需要,供給能力)・納入比",Annual.csv,"I-gdp,I2-ratio","自前式で全1,080+270年次一致",PASS
+資本恒等式・減耗・形成・利用可能受注,Investment.csv,"I2-cap,I2-dep,I2-form,I2-avail,I2-iden",K'=K−減耗−損壊+形成+修復、減耗0.0779K、形成=利用可能受注×納入比+更新優先振替,PASS
+更新優先振替,Allocation.csv/Investment.csv allocation_transfer,I2-alloc,自前allocate()で全年一致,PASS
+価格恒等式(名目=実質×デフレーター),Annual.csv,I2-price,1e-6,PASS
+2026アンカー(実質580・名目600・消費348),Annual.csv,I2-anchor,全36系列,PASS
+B12-5/6 所得・消費・稼働率ラグ,Native annual b5_b125_*,"I3-util,I3-core,I3-incr,I3-cons,I3-real",稼働率=前年GDP/前年能力、稼得核=能力×稼働率、増分=0.4×前+0.6×目標、消費=基準+増分、実現=消費−振替,PASS（目標値自体の導出は継承検算に依拠＝未再導出）
+B12-8/9 A引上げ・B水準信号・弱化控除,Native b5_b10_b129_*,"I-uplift,I-deduction,I-level,I-signal,I-expansion,I-wanted",判断連鎖を自前式で再構成し1e-9〜1e-6で一致,PASS
+B12-11 限界決裁額フィルター,Native b5_b1211_*,"I-excluded,I-decision,I-raw_sig,I-filt_sig,I-ex_le_auth,I-demand_same,I-capbind","除外額=min(上限,希望)−min(上限,max(0,希望−拡張))。上限が切る257件(主系列)でも一致",PASS（上限が切る枝が初めて動学的に発現=INFO）
+B12-5 VAT補助接続・内部VAT_OFF,Run_Full.pilot patch / VAT_OFF natives,"INT-VATOFF,I-TECH-VOFF,I-*のVAT_OFF側",内部補助270行の全収束、補助にも同一の技術・判断連鎖,PASS（Fの補助効果の分離は不能のまま）
+追加発行OFF・財政恒等式,Annual.csv supplemental_issue / Fiscal,"I4-addl,I4-debt,I4-tax,I4-uncov",追加発行は全行0、債務増分=中央純発行、税収=4税目合計,PASS
+SQ共通財政・F改訂VAT・N3 B1,Native policy_vat_*,"I5-SQ-VAT,I5-F-VAT,I5-N3-B1",SQ=10%、Fバスケット指数は危機・経路に依らず同一、N3税率経路を記述,PASS/INFO
+AのN3旧需要コア=SQ(F1限定修正),Investment.csv legacy_demand_core,I5-A-core,120年次で差0,PASS
+危機の物理条件・順守OFF・残工事,Recovery.csv,"I6-physical,I6-bg0,I6-backlog,E-stall",損壊は政策間同一、平時は記録なし、残工事恒等式、復旧停止3系列,PASS/INFO
+B11-5比再集計・N3超過119→94・見かけ上の改善168,"Series_Summary.csv, Comparison_*.csv","T1-*,T2-*,T3-recov,T4-*,T5-2055,T6-compound",36系列の累積差・回復年・比較CSV3種差を独立再計算,PASS（T6報告丸め1件=FAIL・非Close）
+投資枠張り付き・資本充足度・縮小整合,Investment_Decision.csv,"P1-pin,P1-shr,P1-suf,P2-P4",独立再計算で旗・充足度一致,PASS/INFO
+比較UIデータ・表示・CSV・グラフ・未計算・リンク・溢れ・外部通信,Comparison_Standalone.html,U-DATA〜U-OFFLINE,"内蔵データ全セル、表示2,352画面、CSV出力、要約表示、390px溢れ、オフライン",PASS（Android実機等は未検証）

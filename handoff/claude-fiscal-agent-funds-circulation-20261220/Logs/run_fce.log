@@ -1,0 +1,48 @@
+                                         0                                       1                               2                        3              4                                        5                                      6
+stage                       S0_work_replay  S1_counterparty_closure_identification  S2_fiscal_ss_scheme_connection  S3_settlement_repayment  S4_integrated  S4b_integrated_pension_reserve_scenario  S4c_integrated_floor10pct_sensitivity
+lines                                  912                                     287                             325                      287            322                                      322                                    322
+cumulative_new_unpaid          2946.600968                              450.330585                      472.205741               449.538338     472.063449                               471.805143                             471.450522
+cumulative_repaid                      0.0                                     0.0                             0.0                 6.597011       7.061378                               266.878772                               5.417286
+payables_end2055               2946.600968                              450.330585                      472.205741               442.941327     465.002071                               204.926371                             466.033237
+payables_real_end2055          1195.873783                              450.330585                      472.205741               442.941327     465.002071                               204.926371                             466.033237
+memo_closure_residual_cum              0.0                              319.848215                      323.158335               319.836573     323.146693                               323.146693                             323.155909
+bop_ca_financed_cum                    0.0                              866.048806                      850.268154               865.969146     850.238752                               850.238752                             850.185033
+ext_claims_end2055                     0.0                              866.048806                      850.268154               865.969146     850.238752                               850.238752                             850.185033
+demand_items_accrual          19832.397007                            19832.397007                    19832.397007             19832.397007   19832.397007                             19832.397007                           19832.397007
+demand_items_cash_realised    18830.025722                            19600.772121                     19679.41462             19601.175038   19679.556903                             19679.556903                           19679.843556
+demand_cash_shortfall          1002.371285                              231.624886                      152.982387               231.221969     152.840105                               152.840105                             152.553451
+hh_cash_receipts              12435.277225                             13157.08615                    13056.738291             13157.477777    13056.74066                             13056.998939                           13057.065021
+hh_accrual_receipts           13131.353226                              13409.7094                      13409.7094               13409.7094     13409.7094                               13409.7094                             13409.7094
+unid_deposit_end2055           1783.526334                                1603.303                        1603.303              1606.198713     1606.30985                               1606.30985                             1606.30985
+noncash_memo_cum                       0.0                               67.968911                       67.968911                67.968911      67.968911                                67.968911                              67.968911
+reserve_drawn_cum                      0.0                                     0.0                             0.0                      0.0            0.0                                 260.0757                                    0.0
+negative_funding_cases                   0                                       0                               0                        0              0                                        0                                      0
+payables_end2055_HH                    0.0                                     0.0                             0.0                      0.0            0.0                                      0.0                                    0.0
+payables_end2055_NFC            621.529865                                     0.0                             0.0                      0.0            0.0                                      0.0                                    0.0
+payables_end2055_GOV            106.207735                                4.731252                        4.912837                      0.0            0.0                                      0.0                                    0.0
+payables_end2055_SS             437.842726                              435.236197                             0.0               434.113804            0.0                                      0.0                                    0.0
+payables_end2055_SS_PEN                0.0                                     0.0                      281.904065                      0.0     281.645759                                21.570059                             281.645759
+payables_end2055_SS_MED                0.0                                     0.0                             0.0                      0.0            0.0                                      0.0                                    0.0
+payables_end2055_SS_LTC                0.0                                     0.0                        6.425881                      0.0        6.28359                                  6.28359                                6.28359
+payables_end2055_SS_OTH                0.0                                     0.0                       168.59982                      0.0       168.2452                                 168.2452                               168.2452
+payables_end2055_NPISH           30.293457                               10.363137                       10.363137                 8.827522       8.827522                                 8.827522                               9.858688
+{'PASS': 48}
+             metric                             factor   shapley_trn
+0    total_payables                            row_fin -2.040448e+03
+1    total_payables                           clr_memo -3.971293e+02
+2    total_payables                          unid_memo -1.261924e+02
+3    total_payables                   base_Work_replay  2.946601e+03
+4    total_payables          remaining_after_all_three  3.828317e+02
+5    total_payables  check_base+sum(shapley)-remaining  3.410605e-13
+6      real_debtors                            row_fin -8.130421e+02
+7      real_debtors                           clr_memo  0.000000e+00
+8      real_debtors                          unid_memo  0.000000e+00
+9      real_debtors                   base_Work_replay  1.195874e+03
+10     real_debtors          remaining_after_all_three  3.828317e+02
+11     real_debtors  check_base+sum(shapley)-remaining  1.136868e-13
+12  closure_debtors                            row_fin -1.227405e+03
+13  closure_debtors                           clr_memo -3.971293e+02
+14  closure_debtors                          unid_memo -1.261924e+02
+15  closure_debtors                   base_Work_replay  1.750727e+03
+16  closure_debtors          remaining_after_all_three  0.000000e+00
+17  closure_debtors  check_base+sum(shapley)-remaining  2.273737e-13

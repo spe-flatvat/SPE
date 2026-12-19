@@ -1,0 +1,18 @@
+{
+  "declared_before_run": {
+    "tolerances": {"clearing_iteration": 1e-10, "replay_line_difference": 1e-9, "replay_total_unpaid": 1e-6, "ledger_identities": 1e-8, "deposit_identity": 1e-7, "payables_equal_receivables": 1e-9, "functional_tests": 1e-9},
+    "loosened_after_observation": false
+  },
+  "fixed_conditions": {"scenario": "SQ C-0.5% peacetime 2026-2055 (Work M21 agent-ON fixed result)", "nominal_anchor_2026": "600 nominal / 580 real (HOLD, unchanged)", "depreciation_rate_B11": 0.07790225103535901, "policy_conditions": "unchanged (no tax / benefit / debt-forgiveness change)"},
+  "mode": "partial re-derivation on FIXED annual accrual claims; cash outcomes are NOT fed back into GDP / demand / income",
+  "uncalibrated_assumptions": {
+    "repayment_priority": "FIFO by year of origin, then payer/payee/item; payer deposit above operating floor",
+    "operating_floor_fraction_of_annual_outgoing": {"base": 0.0, "sensitivity": 0.10},
+    "bop_financial_account": "ROW pays in full; net payment surplus financed by FIN purchase of a foreign claim; ROW deposit stays 0; not calibrated to observed NIIP",
+    "unid_identification_scaling": "FY2024 observed amounts x nominal_GDP_t / 642.4147 trn (2024a1_jp AF15)",
+    "ss_scheme_shares": "FY2024 observed function shares (MHLW R06-syukei2); fixed over 2026-2055 (ageing not re-weighted)",
+    "ss_opening_deposit_scheme_split": "contribution shares",
+    "pension_reserve_drawdown_scenario": "S4b only: own-scheme reserve 260.0757 trn (MHLW_001618016 2-1, FY2024-end); legal conditions unconfirmed; not adopted"
+  },
+  "not_done": ["F/N3 full connection", "crisis series", "all-series recompute", "native bidirectional feedback", "calibration", "formal adoption"]
+}

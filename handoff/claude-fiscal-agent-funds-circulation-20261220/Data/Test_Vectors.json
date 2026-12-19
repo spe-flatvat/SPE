@@ -1,0 +1,180 @@
+[
+ {
+  "id": "T1_shortage",
+  "opts": {},
+  "state": {
+   "dep": {
+    "HH": 5.0,
+    "NFC": 0.0
+   },
+   "arrears": [],
+   "ext": 0.0
+  },
+  "claims": [
+   [
+    "HH",
+    "NFC",
+    "x",
+    10.0
+   ]
+  ],
+  "financing": {},
+  "expect": {
+   "new_unpaid": 5.0,
+   "dep": {
+    "HH": 0.0,
+    "NFC": 5.0
+   },
+   "payables_close": 5.0
+  }
+ },
+ {
+  "id": "T2_repayment_next_year",
+  "opts": {
+   "repay": true
+  },
+  "state": {
+   "dep": {
+    "HH": 0.0,
+    "NFC": 5.0
+   },
+   "arrears": [
+    {
+     "year": 1,
+     "payer": "HH",
+     "payee": "NFC",
+     "item": "x",
+     "amount": 5.0,
+     "out": 5.0
+    }
+   ],
+   "ext": 0.0
+  },
+  "year": 2,
+  "claims": [
+   [
+    "NFC",
+    "HH",
+    "wage",
+    3.0
+   ]
+  ],
+  "financing": {
+   "HH": 20.0
+  },
+  "expect": {
+   "repaid": 5.0,
+   "payables_close": 0.0,
+   "claims_total": 3.0
+  }
+ },
+ {
+  "id": "T7a_CA_surplus",
+  "opts": {
+   "row_fin": true
+  },
+  "state": {
+   "dep": {
+    "NFC": 0.0,
+    "ROW": 0.0
+   },
+   "arrears": [],
+   "ext": 0.0
+  },
+  "claims": [
+   [
+    "ROW",
+    "NFC",
+    "exports",
+    10.0
+   ],
+   [
+    "NFC",
+    "ROW",
+    "imports",
+    4.0
+   ]
+  ],
+  "financing": {},
+  "expect": {
+   "ext": 6.0,
+   "payables_close": 0.0,
+   "dep": {
+    "NFC": 6.0
+   }
+  }
+ },
+ {
+  "id": "T8_closure_memo",
+  "opts": {
+   "clr_memo": true
+  },
+  "state": {
+   "dep": {
+    "HH": 0.0,
+    "CLR": 0.0
+   },
+   "arrears": [],
+   "ext": 0.0
+  },
+  "claims": [
+   [
+    "CLR",
+    "HH",
+    "p",
+    10.0
+   ],
+   [
+    "HH",
+    "CLR",
+    "p",
+    4.0
+   ]
+  ],
+  "financing": {},
+  "expect": {
+   "memo_closure_residual": 6.0,
+   "payables_close": 0.0
+  }
+ },
+ {
+  "id": "T9_reserve",
+  "opts": {
+   "ss_reserve_draw": true
+  },
+  "state": {
+   "dep": {
+    "SS_PEN": 0.0,
+    "HH": 0.0,
+    "SS_MED": 30.0
+   },
+   "arrears": [],
+   "ext": 0.0,
+   "reserve": {
+    "SS_PEN": 5.0
+   }
+  },
+  "claims": [
+   [
+    "SS_PEN",
+    "HH",
+    "ss_cash_benefits",
+    10.0
+   ],
+   [
+    "HH",
+    "SS_PEN",
+    "household_contribution",
+    2.0
+   ]
+  ],
+  "financing": {},
+  "expect": {
+   "reserve_drawn": 5.0,
+   "payables_close": 3.0,
+   "dep": {
+    "SS_MED": 30.0
+   }
+  }
+ }
+]

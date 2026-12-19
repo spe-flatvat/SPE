@@ -1,0 +1,49 @@
+check,result,value,tolerance
+S0 replay line count equals Work 912,PASS,912.0,exact
+S0 replay total unpaid equals Work 2946.60,PASS,2946.600968298047,1e-6
+S0 replay max line difference,PASS,1.8474111129762605e-13,1e-9
+S0_work_replay: cash paid by payers equals cash received (total),PASS,7.275957614183426e-12,1e-8
+S0_work_replay: payables stock equals receivables stock,PASS,1.8189894035458565e-12,1e-9
+S0_work_replay: payables created - repaid = closing stock,PASS,0.0,1e-8
+S0_work_replay: deposit identity (sum deposits = opening + financing + BOP deposit creation + reserve sales),PASS,0.0,1e-7
+S0_work_replay: ledger accrual = transformed claims; accrual - paid = new unpaid + memo,PASS,0.0,1e-8
+S0_work_replay: negative-funding cases (not forced to zero),PASS,0.0,information
+S1_counterparty_closure_identification: cash paid by payers equals cash received (total),PASS,0.0,1e-8
+S1_counterparty_closure_identification: payables stock equals receivables stock,PASS,2.8421709430404007e-13,1e-9
+S1_counterparty_closure_identification: payables created - repaid = closing stock,PASS,0.0,1e-8
+S1_counterparty_closure_identification: deposit identity (sum deposits = opening + financing + BOP deposit creation + reserve sales),PASS,9.094947017729282e-13,1e-7
+S1_counterparty_closure_identification: ledger accrual = transformed claims; accrual - paid = new unpaid + memo,PASS,0.0,1e-8
+S1_counterparty_closure_identification: negative-funding cases (not forced to zero),PASS,0.0,information
+S2_fiscal_ss_scheme_connection: cash paid by payers equals cash received (total),PASS,0.0,1e-8
+S2_fiscal_ss_scheme_connection: payables stock equals receivables stock,PASS,1.1368683772161603e-13,1e-9
+S2_fiscal_ss_scheme_connection: payables created - repaid = closing stock,PASS,0.0,1e-8
+S2_fiscal_ss_scheme_connection: deposit identity (sum deposits = opening + financing + BOP deposit creation + reserve sales),PASS,1.8189894035458565e-12,1e-7
+S2_fiscal_ss_scheme_connection: ledger accrual = transformed claims; accrual - paid = new unpaid + memo,PASS,-1.382431946694851e-10,1e-8
+S2_fiscal_ss_scheme_connection: negative-funding cases (not forced to zero),PASS,0.0,information
+S3_settlement_repayment: cash paid by payers equals cash received (total),PASS,7.275957614183426e-12,1e-8
+S3_settlement_repayment: payables stock equals receivables stock,PASS,1.1368683772161603e-13,1e-9
+S3_settlement_repayment: payables created - repaid = closing stock,PASS,5.684341886080802e-14,1e-8
+S3_settlement_repayment: deposit identity (sum deposits = opening + financing + BOP deposit creation + reserve sales),PASS,9.094947017729282e-13,1e-7
+S3_settlement_repayment: ledger accrual = transformed claims; accrual - paid = new unpaid + memo,PASS,0.0,1e-8
+S3_settlement_repayment: negative-funding cases (not forced to zero),PASS,0.0,information
+S4_integrated: cash paid by payers equals cash received (total),PASS,0.0,1e-8
+S4_integrated: payables stock equals receivables stock,PASS,1.7053025658242404e-13,1e-9
+S4_integrated: payables created - repaid = closing stock,PASS,0.0,1e-8
+S4_integrated: deposit identity (sum deposits = opening + financing + BOP deposit creation + reserve sales),PASS,1.8189894035458565e-12,1e-7
+S4_integrated: ledger accrual = transformed claims; accrual - paid = new unpaid + memo,PASS,-1.382431946694851e-10,1e-8
+S4_integrated: negative-funding cases (not forced to zero),PASS,0.0,information
+S4b_integrated_pension_reserve_scenario: cash paid by payers equals cash received (total),PASS,0.0,1e-8
+S4b_integrated_pension_reserve_scenario: payables stock equals receivables stock,PASS,2.842170943040401e-14,1e-9
+S4b_integrated_pension_reserve_scenario: payables created - repaid = closing stock,PASS,1.9895196601282805e-13,1e-8
+S4b_integrated_pension_reserve_scenario: deposit identity (sum deposits = opening + financing + BOP deposit creation + reserve sales),PASS,9.094947017729282e-13,1e-7
+S4b_integrated_pension_reserve_scenario: ledger accrual = transformed claims; accrual - paid = new unpaid + memo,PASS,-1.382431946694851e-10,1e-8
+S4b_integrated_pension_reserve_scenario: negative-funding cases (not forced to zero),PASS,0.0,information
+S4c_integrated_floor10pct_sensitivity: cash paid by payers equals cash received (total),PASS,7.275957614183426e-12,1e-8
+S4c_integrated_floor10pct_sensitivity: payables stock equals receivables stock,PASS,2.2737367544323206e-13,1e-9
+S4c_integrated_floor10pct_sensitivity: payables created - repaid = closing stock,PASS,5.684341886080802e-14,1e-8
+S4c_integrated_floor10pct_sensitivity: deposit identity (sum deposits = opening + financing + BOP deposit creation + reserve sales),PASS,1.8189894035458565e-12,1e-7
+S4c_integrated_floor10pct_sensitivity: ledger accrual = transformed claims; accrual - paid = new unpaid + memo,PASS,-1.382431946694851e-10,1e-8
+S4c_integrated_floor10pct_sensitivity: negative-funding cases (not forced to zero),PASS,0.0,information
+S1 vs S0 claims differ only by non-cash tagging (imputed contribution),PASS,67.96891085033712,1e-8
+S2 scheme split preserves total claims (S2 = S1),PASS,1.382431946694851e-10,1e-8
+Shapley additivity: base + sum(phi) = remaining (all metrics),PASS,3.410605131648481e-13,1e-9

@@ -1,0 +1,7 @@
+Checker-side initial failures and corrections (disclosed; no tolerance was loosened after observation)
+1. First run of run_fce.py: check "S1 vs S0 claims differ only by non-cash tagging" FAILED (value 67.97). Cause: Engine._transform() recorded non-cash lines on every call, and the check itself called it again (double count in the memo ledger). Fixed by recording only inside step() (record=True). Tolerance 1e-8 unchanged.
+2. Functional tests T3b and T4c were first written with vacuous assertions (repaid>=0; "or True"). Found on review before delivery; replaced by substantive tests (floor 0 vs 2.0 x outgoing -> repaid 6.0 vs 0.0; state carried between years).
+3. Unidentified ledger: item filter contains("identified") also matched "unidentified" (identified_in_S1 showed 250.19 trn in 2026). Fixed with endswith("_identified") -> 10.19 trn.
+4. Mapping table amounts first used item-prefix matching across payers (public investment 69.0 trn included HH/NFC capex). Fixed with payer filters (GOV 23.45 trn in 2055).
+5. Column label ss_open_deposit in SS_Aggregate_Gap_S0.csv was a closing deposit; renamed ss_closing_deposit_S0.
+6. Tolerances (1e-6 / 1e-8 / 1e-9 / 1e-7) were fixed in the code before the first run (Data/Settings.json); none was changed afterwards.

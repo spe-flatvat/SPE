@@ -1,0 +1,63 @@
+{
+ "name": "FCE settlement contract",
+ "version": "1.0",
+ "status": "DRAFT / not adopted; for Business Work native integration",
+ "function": {
+  "python": "Code/fce_api.py::settle_year(state, year, claims, financing, opts, shares, noncash_items, unid_ident_fn) -> (new_state, result)",
+  "replaces": "Work Code/Settlement.py::settle(ledger) (annual proportional gross clearing without carry-forward)",
+  "reuses_unchanged": [
+   "M21 yearly function that generates claims (ledger.flows payer!=payee)",
+   "fiscal kernel financing flows (bond issuance, loan draw/repay) as 'financing'",
+   "GDP / income / demand formation"
+  ]
+ },
+ "state": {
+  "dep": "{sector: trn} opening deposits; sectors HH NFC GOV SS|SS_PEN|SS_MED|SS_LTC|SS_OTH NPISH CLR ROW UNID (FIN is issuer: dep_FIN = -sum(others))",
+  "arrears": "[{year,payer,payee,item,amount,out}] open payables (receivables are the mirror image)",
+  "ext": "net foreign claims held through FIN (BOP conduit)",
+  "reserve": "{scheme: trn} own-scheme reserve (S4b only)"
+ },
+ "claims": "[(payer,payee,item,amount_trn)] annual accrual claims; payer==payee excluded; repayments of earlier payables must NOT be passed as claims",
+ "financing": "{sector: trn} deposit-changing flows that are not claims (e.g. GOV bond issuance +, HH loan repayment -); funding = opening deposit + financing",
+ "options": {
+  "row_fin": "ROW pays in full, CA financed by FIN foreign claim",
+  "clr_memo": "CLR shortfall = non-payable closure residual",
+  "unid_memo": "UNID shortfall = non-payable closure residual",
+  "noncash": "items in noncash_items leave cash settlement (memo)",
+  "unid_ident": "GOV->UNID outlay partially re-routed to identified payees",
+  "ss_scheme": "SS flows split to PEN/MED/LTC/OTH by Data/SS_Scheme_Allocation_Shares.csv",
+  "repay": "FIFO repayment from payer deposit above floor",
+  "ss_reserve_draw": "scenario: own-scheme reserve sale",
+  "floor_frac": "operating floor as fraction of annual outgoing"
+ },
+ "result": {
+  "annual": "payables_close new_unpaid repaid memo_closure_residual bop_ca_financed ext_claims_close cash_in_* cash_out_* dep_* pay_* recv_*",
+  "unpaid_lines": "payables created",
+  "repayments": "settlement of existing debt (NOT income, NOT demand)",
+  "memo_closure_residual": "statistical discrepancy / anchor-year remainder, not payable",
+  "ledger": "(year,payer,payee,item,accrual,paid)",
+  "negative_funding": "sectors whose funding < 0 (shown, never forced to zero)"
+ },
+ "invariants": [
+  "sum(paid by payers) == sum(received by payees)",
+  "payables stock == receivables stock",
+  "created - repaid == closing stock",
+  "accrual - paid == new unpaid + memo",
+  "sum deposits == opening + financing + BOP deposit creation + reserve sales",
+  "no cross-scheme movement of cash or reserve",
+  "repayment never enters claims / income / GDP demand"
+ ],
+ "forbidden": [
+  "unlimited credit",
+  "fictitious funds",
+  "forced zero-deposit correction",
+  "unapproved benefit cuts / tax changes / debt forgiveness",
+  "cross-scheme fund diversion"
+ ],
+ "procedure": {
+  "trial": "Session.trial(year[,claims,fin]) leaves no persistent update; repeat with the same opening state",
+  "convergence": "iterate trial with Work's native feedback (income -> consumption -> claims) until max|delta claims| < tol; FCE itself is a pure function of (state, claims, financing)",
+  "commit": "Session.commit(year) once; second commit raises DuplicateCommit; non-consecutive year raises ValueError",
+  "rollover": "closing state of the committed year is the opening state of the next year"
+ }
+}

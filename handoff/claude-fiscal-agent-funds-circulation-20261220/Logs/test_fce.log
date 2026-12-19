@@ -1,0 +1,20 @@
+                                                                                     test result                                     observed
+0                                                T1 funding shortage shown as unfulfilled   PASS           unpaid=5.000000 dep_HH=0 dep_NFC=5
+1                       T2 repayment of earlier payable from later surplus; stock cleared   PASS                      repaid=5.000000 stock=0
+2                               T2b repayment is not a new claim (claims_total unchanged)   PASS                             claims_total=3.0
+3                                                      T3 cash surplus leaves no payables   PASS                          stock=0 dep_HH=90.0
+4                             T3b operating-balance floor 0.0 x outgoing limits repayment   PASS                                   repaid=6.0
+5                             T3b operating-balance floor 2.0 x outgoing limits repayment   PASS                                   repaid=0.0
+6                                 T4a trial leaves no persistent update and is repeatable   PASS                                       rows=0
+7                                                           T4b duplicate commit rejected   PASS                                         True
+8         T4c rollover: year-2 opening = year-1 closing (state carried, payables carried)   PASS           open2==close1:True payables_y1=5.0
+9                                                   T4d non-consecutive rollover rejected   PASS                                         True
+10                                 T5 pure year-function equals continuous run (30 years)   PASS                                   max diff=0
+11                  T6 no cross-scheme diversion (MED surplus coexists with PEN payables)   PASS  years with MED dep>1 and PEN payables>1: 29
+12                       T7a CA surplus: ROW pays in full, foreign claims +6, no payables   PASS                          ext=6.0 dep_NFC=6.0
+13                                                      T7b CA deficit: foreign claims -6   PASS                                     ext=-6.0
+14  T7c without BOP conduit the CA surplus is an unfulfilled ROW payable (Work behaviour)   PASS                                   unpaid=6.0
+15   T8 closure residual kept as memo (statistical discrepancy), no payable, no repayment   PASS                                     memo=6.0
+16             T9 reserve drawdown limited to own balance; other scheme deposit untouched   PASS          drawn=5.0 MED dep=30.0 payables=3.0
+17                       T10 same-opening iteration reaches a fixed point (stub feedback)   PASS                       x=1.999999999998 it=41
+18                        T11 integrated run: no negative closing deposit of real sectors   PASS                                      cases=0

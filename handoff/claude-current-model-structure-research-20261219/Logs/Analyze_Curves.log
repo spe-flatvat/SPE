@@ -1,0 +1,46 @@
+                                                              check result                              detail
+0                         R1 rows = 3 paths x 3 policies x 30 years   PASS                                 270
+1                       2026 anchor real=580 nominal=600 all series   PASS                                    
+2                             no missing values in real/nominal GDP   PASS                                    
+3                                GDP=min(desired,capacity) A-0.5 SQ   PASS                  max resid 0.00e+00
+4                                 GDP=min(desired,capacity) A-0.5 F   PASS                  max resid 0.00e+00
+5                                GDP=min(desired,capacity) A-0.5 N3   PASS                  max resid 0.00e+00
+6                                GDP=min(desired,capacity) C-0.5 SQ   PASS                  max resid 0.00e+00
+7                                 GDP=min(desired,capacity) C-0.5 F   PASS                  max resid 0.00e+00
+8                                GDP=min(desired,capacity) C-0.5 N3   PASS                  max resid 0.00e+00
+9                                  GDP=min(desired,capacity) C+1 SQ   PASS                  max resid 0.00e+00
+10                                  GDP=min(desired,capacity) C+1 F   PASS                  max resid 0.00e+00
+11                                 GDP=min(desired,capacity) C+1 N3   PASS                  max resid 0.00e+00
+12                                       capacity identity A-0.5 SQ   PASS                            2.22e-16
+13                                        capacity identity A-0.5 F   PASS                            4.44e-16
+14                                       capacity identity A-0.5 N3   PASS                            4.44e-16
+15                                       capacity identity C-0.5 SQ   PASS                            4.44e-16
+16                                        capacity identity C-0.5 F   PASS                            4.44e-16
+17                                       capacity identity C-0.5 N3   PASS                            4.44e-16
+18                                         capacity identity C+1 SQ   PASS                            3.33e-16
+19                                          capacity identity C+1 F   PASS                            3.33e-16
+20                                         capacity identity C+1 N3   PASS                            4.44e-16
+21            log decomposition closes (capital+labor+tech = total)   PASS                            5.96e-16
+22                    capital stock identity (BACKGROUND, 270 rows)   PASS                            4.55e-13
+23                               capital_open(t)=capital_close(t-1)   PASS                            0.00e+00
+24           tax_revenue = consumption+income+corporate+other (rel)   PASS  2.93e-16 (reported; INFO if >1e-6)
+25                               available_orders identity A-0.5 SQ   PASS                            2.84e-14
+26  formation = available x delivery + allocation_transfer A-0.5 SQ   PASS                            2.84e-14
+27                                available_orders identity A-0.5 F   PASS                            2.84e-14
+28   formation = available x delivery + allocation_transfer A-0.5 F   PASS                            2.84e-14
+29                               available_orders identity A-0.5 N3   PASS                            2.84e-14
+30  formation = available x delivery + allocation_transfer A-0.5 N3   PASS                            2.84e-14
+31                               available_orders identity C-0.5 SQ   PASS                            2.84e-14
+32  formation = available x delivery + allocation_transfer C-0.5 SQ   PASS                            4.26e-14
+33                                available_orders identity C-0.5 F   PASS                            2.84e-14
+34   formation = available x delivery + allocation_transfer C-0.5 F   PASS                            1.42e-14
+35                               available_orders identity C-0.5 N3   PASS                            2.84e-14
+36  formation = available x delivery + allocation_transfer C-0.5 N3   PASS                            5.68e-14
+37                                 available_orders identity C+1 SQ   PASS                            0.00e+00
+38    formation = available x delivery + allocation_transfer C+1 SQ   PASS                            5.68e-14
+39                                  available_orders identity C+1 F   PASS                            2.84e-14
+40     formation = available x delivery + allocation_transfer C+1 F   PASS                            2.84e-14
+41                                 available_orders identity C+1 N3   PASS                            0.00e+00
+42    formation = available x delivery + allocation_transfer C+1 N3   PASS                            2.84e-14
+43          capital gap closure: sum(dform)-sum(ddep)=dK_close_2055   PASS                            1.62e-12
+44                    formation split closes (4 parts = dformation)   PASS                            1.99e-13

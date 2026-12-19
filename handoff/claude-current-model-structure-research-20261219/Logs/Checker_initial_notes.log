@@ -1,0 +1,7 @@
+検算者側の誤りと修正（開示）
+1. Analyze_Curves.py 初回実行（形成恒等式の検算）：formation = (ordinary_authorized + policy_net_orders) × delivery_ratio と仮定して検算したところ FAIL 8件（最大残差 14.1）。
+   原因：B113 配分転換項 allocation_transfer を式から落としていた。
+   確認：Investment.csv の列から 形成 = available_orders × delivery_ratio + allocation_transfer（BACKGROUND 2027–2055、残差 5.7e-14）を実測し、検算式を修正。許容差（絶対1e-6）は変更していない。
+   併せて available_orders = max(0, ordinary_authorized + policy_net_orders − displaced) も恒等式として検算（PASS）。
+2. 対応表・Report 初稿の数値（件数表、通常投資枠の政策差、N3税収倍率、税収比の幅、Δdesired の範囲）に原本と合わない記述があり、原本CSVと突合して修正した。
+3. 能力式の初期資本：Growth.py の INITIAL_CAPITAL=1,740 で検算すると最大1.9%ずれ、1,646.49（B113）で 4.4e-16。実行経路は後者と判断（パッチ列の精読は未実施）。

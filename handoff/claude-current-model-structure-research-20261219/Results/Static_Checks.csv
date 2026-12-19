@@ -1,0 +1,46 @@
+check,result,detail
+R1 rows = 3 paths x 3 policies x 30 years,PASS,270
+2026 anchor real=580 nominal=600 all series,PASS,
+no missing values in real/nominal GDP,PASS,
+"GDP=min(desired,capacity) A-0.5 SQ",PASS,max resid 0.00e+00
+"GDP=min(desired,capacity) A-0.5 F",PASS,max resid 0.00e+00
+"GDP=min(desired,capacity) A-0.5 N3",PASS,max resid 0.00e+00
+"GDP=min(desired,capacity) C-0.5 SQ",PASS,max resid 0.00e+00
+"GDP=min(desired,capacity) C-0.5 F",PASS,max resid 0.00e+00
+"GDP=min(desired,capacity) C-0.5 N3",PASS,max resid 0.00e+00
+"GDP=min(desired,capacity) C+1 SQ",PASS,max resid 0.00e+00
+"GDP=min(desired,capacity) C+1 F",PASS,max resid 0.00e+00
+"GDP=min(desired,capacity) C+1 N3",PASS,max resid 0.00e+00
+capacity identity A-0.5 SQ,PASS,2.22e-16
+capacity identity A-0.5 F,PASS,4.44e-16
+capacity identity A-0.5 N3,PASS,4.44e-16
+capacity identity C-0.5 SQ,PASS,4.44e-16
+capacity identity C-0.5 F,PASS,4.44e-16
+capacity identity C-0.5 N3,PASS,4.44e-16
+capacity identity C+1 SQ,PASS,3.33e-16
+capacity identity C+1 F,PASS,3.33e-16
+capacity identity C+1 N3,PASS,4.44e-16
+log decomposition closes (capital+labor+tech = total),PASS,5.96e-16
+"capital stock identity (BACKGROUND, 270 rows)",PASS,4.55e-13
+capital_open(t)=capital_close(t-1),PASS,0.00e+00
+tax_revenue = consumption+income+corporate+other (rel),PASS,2.93e-16 (reported; INFO if >1e-6)
+available_orders identity A-0.5 SQ,PASS,2.84e-14
+formation = available x delivery + allocation_transfer A-0.5 SQ,PASS,2.84e-14
+available_orders identity A-0.5 F,PASS,2.84e-14
+formation = available x delivery + allocation_transfer A-0.5 F,PASS,2.84e-14
+available_orders identity A-0.5 N3,PASS,2.84e-14
+formation = available x delivery + allocation_transfer A-0.5 N3,PASS,2.84e-14
+available_orders identity C-0.5 SQ,PASS,2.84e-14
+formation = available x delivery + allocation_transfer C-0.5 SQ,PASS,4.26e-14
+available_orders identity C-0.5 F,PASS,2.84e-14
+formation = available x delivery + allocation_transfer C-0.5 F,PASS,1.42e-14
+available_orders identity C-0.5 N3,PASS,2.84e-14
+formation = available x delivery + allocation_transfer C-0.5 N3,PASS,5.68e-14
+available_orders identity C+1 SQ,PASS,0.00e+00
+formation = available x delivery + allocation_transfer C+1 SQ,PASS,5.68e-14
+available_orders identity C+1 F,PASS,2.84e-14
+formation = available x delivery + allocation_transfer C+1 F,PASS,2.84e-14
+available_orders identity C+1 N3,PASS,0.00e+00
+formation = available x delivery + allocation_transfer C+1 N3,PASS,2.84e-14
+capital gap closure: sum(dform)-sum(ddep)=dK_close_2055,PASS,1.62e-12
+formation split closes (4 parts = dformation),PASS,1.99e-13

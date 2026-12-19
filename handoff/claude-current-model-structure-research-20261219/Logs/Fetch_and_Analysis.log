@@ -1,0 +1,6 @@
+取得・分析経路
+- main 2d168a8bc17e6879d3fa1614e0159568514729c6：git fetch（固定SHA）→ git archive 展開。
+- 依頼 a2a95965e304b53b91436252d67d76b64c7542e5、M21-4 da0be8738b4ca6caa95c6d9b8d41b728a37bb12b：固定SHAで取得。
+- B12-12 2812582f56f0e9e2cf564cf3c00732934c14c6db の11ファイル：M21-3取得キャッシュから使用し、Git blob と固定Manifest に照合（Logs/Input_Identity.csv、11/11一致）。
+- main収納側 results/ に存在するのは Investment.csv, Investment_Decision.csv, VAT.csv, Allocation.csv（固定版とバイト一致を確認）。Annual.csv・Native_* は main にはなく固定B12-12コミットのみに存在（M21台帳の固定依存）。
+- 新規モデル実行・全系列再計算・係数変更は行っていない。

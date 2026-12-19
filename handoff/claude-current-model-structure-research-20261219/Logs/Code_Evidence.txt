@@ -1,0 +1,108 @@
+## macro: consumption target / partial adjustment / GDP=min / tax cap: chatgpt-n3-f-parity-implementation-20261122/Resolved_Macro_Source.py.txt sha256=d7e71f75c3c19d4ea283308b40af5894e62e24db696f4ca8ce40a4bf609f395d bytes=65453
+241: feedback=p['income_feedback']*gap*coreD
+247: Ctarget=p['domestic_share']*(p['generic_mpc']*(cash+feedback-ss['household'])+ss['weighted_demand']+_pension[i]['consumption_impulse_trn']-p['generic_mpc']*_pension[i]['household_cash_delta_trn']+w['quantity_nominal_volume_delta_trn']-p['generic_mpc']*w['quantity_replaced_price_benefit_trn']+(p['gen
+249: C=(1-p['lambda_C'])*C+p['lambda_C']*Ctarget
+250: I=(1-p['lambda_I'])*I+p['lambda_I']*invest_nom/coreD
+261: desired=coreY+p['capacity_absorption']*supply+C+I+education_nom/coreD+education_level+finite+w['service_production_nominal_delta_trn']/coreD
+262: capacity=coreY+supply+p['slack']*coreY+education_level
+263: Y=min(desired,capacity) if spec['supply_cap'] else desired;unmet=max(desired-Y,0.);pressure=p['price_pressure_coefficient']*unmet/coreY;N=Y*coreD*(1+pressure if spec.get('price_feedback',True) else 1)
+264: if i or oil:tax=min(tax*(1+(N/prevN-1)*p['elasticity'])*(c['exogenous_shocks']['quake_tax_factor'] if y==2031 else 1.),N*p['tax_cap_ratio'])
+275: if i:K=(1-p['depreciation'])*K+I;H=(1-p['education_decay'])*H+education_nom/coreD
+281: retained_used=value(firm['release']);retained_use_cumulative+=retained_used
+293: corporate_realized_investment=firm_Istate,corporate_cash_buffer_partial=firm_cash_stock,corporate_external_funding_need_partial=max(-firm_cash_stock,0.),corporate_cash_change=firm_sources,corporate_cash_uninvested=firm_uninvested,corporate_retained_use_cumulative=retained_use_cumulative,medical_inte
+## household cells MPC: chatgpt-c4-3-household-correction-20261209/Household.py sha256=735df36edf48f086fd08dd14f9b75201abafd2cab859b873bb2b8d2994b12bc7 bytes=6832
+33: active=x["mpc"] if v.get("mpc_mode")=="cell" else mpc
+37: correction=math.fsum((r[4]-mpc)*r[3] for r in result)
+38: effective=math.fsum(r[4]*r[3] for r in result)+mpc*residue
+39: if not math.isclose(effective,mpc*cash+correction,abs_tol=1e-10):
+41: return dict(cells=result,raw=cash,residue=residue,effective=effective,correction=correction,
+71: src=src[:b]+"\n        Ctarget+=p['domestic_share']*hh_trace['correction']/coreD\n        hh_trace['target']=Ctarget"+src[b:]
+100: src=src[:b]+"\n  Ctarget+=par['domestic_share']*hh_trace['correction']/d\n  hh_trace['target']=Ctarget"+src[b:]
+## household settings: chatgpt-c4-3-household-correction-20261209/Settings.json sha256=7dd478e27bb77ca5c4c026b6e4120d8ca6fe97808a589085da4521e5fc6cc156 bytes=674
+6: "mpc_mode": "cell"
+10: "mpc_mode": "cell",
+11: "alloc": [
+14: "vatnet": true
+37: "mpc_mode": "cell",
+38: "alloc": [
+44: "mpc_mode": "cell",
+45: "vatnet": true
+## capacity function / investment authorization: rp024-b10-3-price-nominal-real-dynamics-20261216/Growth.py sha256=496eedcc03a5fed7a9b031007ca006ebcb4ab6b343327bce1d10eea4112fa1df bytes=11250
+7: INITIAL_OUTPUT = 580.
+8: INITIAL_CAPITAL = 3. * INITIAL_OUTPUT
+9: DEPRECIATION = .05
+10: CAPITAL_ELASTICITY = .35
+11: NORMAL_FINANCE_SHARE = DEPRECIATION * INITIAL_CAPITAL / INITIAL_OUTPUT
+17: self.capital = INITIAL_CAPITAL
+18: self.previous_output = INITIAL_OUTPUT
+29: self.technology *= 1. + self.options["b10_technology_growth"]
+38: state["capacity"] = INITIAL_OUTPUT * self.technology * disruption * (
+39: (self.capital-damage)/INITIAL_CAPITAL)**CAPITAL_ELASTICITY * (
+40: state["labor_index"]**(1.-CAPITAL_ELASTICITY))
+51: depreciation = DEPRECIATION*self.capital if not initial else 0.
+53: if min(closing, fill, state["capacity"]) <= 0.:
+66: RESERVE_SHARE = .10
+67: MAX_SLOWDOWN = .35
+75: self.last_sales = INITIAL_OUTPUT
+76: self.previous_desired = INITIAL_OUTPUT
+77: self.previous_margin = INITIAL_OUTPUT
+94: preference = baseline*(1.-RESERVE_SHARE-min(MAX_SLOWDOWN,2.*weak)+
+95: min(RESERVE_SHARE,2.*strong))
+96: authorized = min(capacity,preference)
+99: ordinary_funding_cap=capacity,ordinary_wanted=preference,ordinary_authorized=authorized,
+100: funding_reserve=capacity-authorized,ordinary_unfunded=preference-authorized,
+101: demand_shift=authorized-baseline)
+109: authorized=min(ceiling,state["ordinary_wanted"])
+113: ordinary_authorized=authorized,funding_reserve=ceiling-authorized,
+114: ordinary_unfunded=state["ordinary_wanted"]-authorized,
+115: demand_shift=authorized-state["ordinary_finance"])
+119: state["ordinary_finance"] = state["ordinary_authorized"]
+125: utilization=output/state["capacity"]
+164: coreY=production_state["capacity"]
+192: t=dict(t,coreY=production_state["capacity"],coreN=production_state["capacity"]*d,
+## labor factor: rp024-b10-3-price-nominal-real-dynamics-20261216/Capacity.py sha256=7d3f48ec747fc596c85a15cb458982b098cc43e76c04198ddfd4dc2631c47e8b bytes=7322
+9: def labor_factor(config, lag):
+10: return 1. - min(config["labor_cap"], config["labor_response"] * lag)
+23: renewal_deferred = min(benchmark * min(config["renewal_cap"],loss_share),short)
+67: coreY*=b6_factor**p['labor_response']
+107: t=dict(t,coreY=t['coreY']*b6_factor**par['labor_response'],labor=t['labor']*b6_factor)
+## VAT investment link: chatgpt-f-vat-transmission-addon-20261210/VAT.py sha256=39f481b44a9492fc2565ebe9718ec486e54d802c7008837cf18c53696462022c bytes=3090
+5: rate=options.get("vat_investment_share",0.)
+6: residual=tuple(options.get("fixed_residual",[0.]*30))
+7: anchor="        invest_nom+=firm_response*admin_firm"
+10: invest_nom += vat_investment_add_nominal""")
+30: residual=options.get("fixed_residual",[0.]*30)[i] if policy=="F" else 0.
+31: allocated=options.get("vat_investment_share",0.)*max(0.,residual) if i else 0.
+## F GFS mapping: chatgpt-f-common-fiscal-20261129/Policy.py sha256=af5f608fd19723bb0c97726b7f911b8baeac7936c05a12d2a1beae6ab13a4ffc bytes=7646
+20: UNASSIGNED = {
+72: change("vat", "consumption_tax", vat*(national if sector=="CENTRAL" else 1-national),
+78: change("cash_C", "cash_benefits", p["C_cash_trn"], "C_cash_trn")
+79: change("B_public", "other_primary_expense",
+82: change("education", "education", p["net_additional_education_spend_trn"],
+84: change("training", "corporate_tax", -p["training_credit_trn"], "training_credit_trn")
+88: change("medical_program", "other_primary_expense", p["government_cost_delta_trn"]
+93: change("pension_contribution", "social_contributions", p["pension_reform_contribution_delta_trn"],
+95: change("pension_benefit", "cash_benefits", p["pension_reform_payment_delta_trn"],
+97: change("medical", "medical", assembled["medical"]*medical_factor,
+## N3 GFS mapping: chatgpt-n3-common-fiscal-20261129/Policy.py sha256=da8956feeaf4aaa80e6e8379416f3d559664e91e1a54a2d00b29c1eb87d8a543 bytes=6296
+6: "VAT": ("consumption_tax", "shares", "covered VAT delta versus fixed SQ tariff reference"),
+7: "LABOUR_BUSINESS_TAX": ("income_tax", "shares", "synthetic labour/business direct delta net of modeled baseline"),
+8: "FINANCIAL_TAX": ("income_tax", "shares", "synthetic financial income delta; joint tax base remains unverified"),
+9: "DIVIDEND_TAX": ("income_tax", "shares", "incremental dividend withholding separated from business tax"),
+10: "CORPORATE_TAX": ("corporate_tax", "shares", "modeled corporate net delta on lagged profit base"),
+12: "PUBLIC_PENSION": ("cash_benefits", "SOCIAL_SECURITY", "covered public benefit reduction"),
+13: "PENSION_DIVERSION": ("social_contributions", "SOCIAL_SECURITY", "loss of existing public receipts to unclassified fund"),
+15: "IN_KIND": ("other_primary_expense", "CENTRAL", "incremental public in-kind services; conditional government attribution"),
+16: "MEDICAL_CLAIMS": ("medical", "SOCIAL_SECURITY", "replacement ratio of covered claims excluding household patient charges"),
+18: "HYPOTHETICAL_I": ("capital_formation", "CENTRAL", "existing representative branch final public investment amount; central comparison attribution only"),
+43: "VAT": "native VAT direct tax + lagged VAT rebase − common SQ direct tax",
+44: "LABOUR_BUSINESS_TAX": "midpoints policy_labour_business_flat30_tax_delta_trn",
+45: "FINANCIAL_TAX": "midpoints policy_household_financial20_tax_delta_trn",
+46: "DIVIDEND_TAX": "midpoints dividend × 20%",
+47: "CORPORATE_TAX": "midpoints policy_corporate_tax_delta_trn",
+49: "PUBLIC_PENSION": "midpoints policy_pension_benefit_delta_trn",
+50: "PENSION_DIVERSION": "annual pension_contribution_trn with public sign reversed",
+52: "IN_KIND": "midpoints policy_in_kind_trn",
+53: "MEDICAL_CLAIMS": "native payer split versus existing SQ reference claims",
+55: "HYPOTHETICAL_I": "fixed R100_I Allocation_Bridge spending_I_nominal_trn",
+71: op = "replace" if label=="MEDICAL_CLAIMS" else "delta"

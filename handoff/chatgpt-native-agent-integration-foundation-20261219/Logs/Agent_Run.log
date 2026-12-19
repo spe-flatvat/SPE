@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/9e8c942d9ff8/ea/agent/Code/run_all.py", line 124, in <module>
+    cells = H.load_cells(f"{OUT}/Data/Household_Income_Cells.csv"); w = H.cell_weights(cells)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9e8c942d9ff8/ea/agent/Code/spe_agents/households.py", line 6, in load_cells
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'ea/replay/Data/Household_Income_Cells.csv'
+{'PASS': 43}
+Empty DataFrame
+Columns: [group, check, result, detail]
+Index: []

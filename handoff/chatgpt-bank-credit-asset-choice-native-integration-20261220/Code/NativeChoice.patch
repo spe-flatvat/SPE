@@ -1,0 +1,37 @@
+--- NativeChoice.py
++++ NativeChoice.py
+@@ -48,7 +48,26 @@
+     gov = decisions["GOV"]["ev"]["lo" if standard=="ROBUST" else "mid"]
+     fixed = [KINDS[k] for k in ("NFC","HH","ROW","GOV")]
+ 
++    bank_mode = x.get("bank_mode", "")
++    bank_screen = {}
++    screened_limits = dict(limits)
++    if bank_mode:
++        from NativeBank import portfolio as bank_portfolio
++        from bank_credit import credit_screen
++        reason = "EXISTING_BORROWER_LIMIT"
++        if bank_mode in ("L1", "L3"):
++            screened_limits["NFC"], reason = credit_screen(
++                min(demand["NFC"], limits["NFC"]), x["signed_operating_cash"], p["maturity"],
++                x["debt_nfc_at_screen"], x["debt_nfc_limit"])
++        bank_screen = dict(bank_mode=bank_mode, signed_operating_cash=x["signed_operating_cash"],
++                           signed_debt_room=x["signed_debt_room"], debt_nfc_at_screen=x["debt_nfc_at_screen"],
++                           debt_nfc_limit=x["debt_nfc_limit"], bank_nfc_screened=min(demand["NFC"], screened_limits["NFC"]),
++                           bank_nfc_screen_reason=reason)
++
+     def plan(liq, cap):
++        if bank_mode:
++            return bank_portfolio(demand, screened_limits, decisions, KINDS,
++                                  mode, bank_mode, liq, cap, cost, p["k_min"])
+         if market:
+             from gov_bond_market import fin_voluntary
+             proposal=fin_voluntary(demand["GOV"],[candidates[k] for k in demand if k!="GOV"],decisions,
+@@ -86,5 +105,7 @@
+                 sale_shadow=shadow, sale_target=sale["q"] if sale["approve"] else 0.,
+                 sale_expected_coupon_cost=sale["forgone_income"], sale_expected_capacity_value=sale["capacity_value"],
+                 hh_willing=wish, sale_limit=limit, government_coupon=coupon)
++    if bank_mode:
++        meta["bank_screen"] = bank_screen
+     meta["gov_allocated"] = next((a["approved"] for a in result if a["id"]=="GOV" and market),0.)
+     return {a["id"]:a["approved"] for a in result}, trace, meta

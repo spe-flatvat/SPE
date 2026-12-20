@@ -1,0 +1,25 @@
+--- NativeCredit.py
++++ NativeCredit.py
+@@ -134,6 +134,10 @@
+                       government_purchase=govt_purchase, bond_coupon=.00698)
+         if market is not None:
+             choice["government_voluntary"]=max(0.,market["offer"]-trial.cash_result["government_market"]["hh_wish"]-trial.cash_result["government_market"]["nfc_wish"])
++    bank_mode = os.getenv("SPE_BANK_STRUCT", "")
++    if bank_mode:
++        assert choice and bank_mode in ("L1", "L2A", "L2B", "L3")
++        choice.update(bank_mode=bank_mode, signed_operating_cash=row["D_nfc_operating_cash_raw"])
+     screen, _ = step(dict(x, **choice), session.p, base)
+     if choice:
+         trial.cash_result["credit_choice"] = screen["choice"]
+@@ -157,6 +161,11 @@
+                   screening_base_nfc=x["nfc_base"], screening_base_hh=x["hh_income"],
+                   legacy_open_nfc=base["loans_nfc"]-base["inc_nfc"],
+                   legacy_open_hh=base["loans_hh"]-base["inc_hh"])
++    if bank_mode:
++        result.update(screen["choice"]["meta"]["bank_screen"])
++        result.update(bank_cash_flow=x["cash_net_fin"],
++                      bank_reserve_close_residual=outcome["reserves_close"]-base["reserves"]
++                          -x["cash_net_fin"]+outcome["reserve_leak_memo"])
+     controls = [screen["approved_hh"], screen["approved_nfc"],
+                 outcome["principal_hh"], outcome["principal_nfc"],
+                 base["inc_hh"], base["inc_nfc"], outcome["dividend_limit"]]

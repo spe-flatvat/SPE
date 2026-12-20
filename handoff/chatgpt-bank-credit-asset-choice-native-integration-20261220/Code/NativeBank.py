@@ -1,0 +1,35 @@
+"""Optional bank diagnostics within the existing annual portfolio trial."""
+import bank_credit
+
+
+def portfolio(demand, limits, decisions, kinds, mode, branch, liquid, capital, cost, capital_cost):
+    scores = {k: decisions[k]["ev"]["mid"]["per_liq"] for k in demand}
+    ordered = list(demand)
+    exclusions = {}
+    if branch in ("L2B", "L3") or mode == "C2":
+        exclusions = {k: decisions[k]["reason"] for k in demand if not decisions[k]["ok"]}
+        ordered = bank_credit.order_by_score(scores, ids=[k for k in demand if k not in exclusions])
+    elif branch == "L2A" and not decisions["ROW"]["ok"]:
+        exclusions["ROW"] = decisions["ROW"]["reason"]
+        ordered.remove("ROW")
+    requested = {k: min(v, limits.get(k, v)) for k, v in demand.items()}
+    volume = max(0., capital) / capital_cost
+    allocation = bank_credit.allocate(requested, ordered, max(0., liquid), cost, volume)
+    rows = []
+    used = 0.
+    for k in ordered + list(exclusions):
+        approved = allocation["approved"][k]
+        reason = allocation["reasons"][k]
+        if k in exclusions:
+            reason = exclusions[k]
+        elif approved < requested[k] - 1e-12 and volume - used <= approved + 1e-12:
+            reason = "REJECT_CAPITAL" if approved <= 1e-12 else "PARTIAL_CAPITAL"
+        elif approved < demand[k] - 1e-12 and reason == "APPROVED":
+            reason = "BORROWER_LIMIT"
+        used += approved
+        ref = decisions[k]["ev"]["mid"]
+        rows.append(dict(id=k, kind=kinds[k], requested=demand[k], screened=requested[k],
+                         approved=approved, reason=reason, score=scores[k],
+                         profit_annual=ref["profit_annual"], exp_loss=ref["worst_loss"],
+                         liq_used=approved * cost, cap_used=approved * capital_cost))
+    return rows, max(0., allocation["liquidity_left"]), max(0., capital - used * capital_cost)

@@ -1,0 +1,11 @@
+--- fin_credit.py
++++ fin_credit.py
+@@ -67,6 +67,8 @@
+     if "choice_mode" in x:
+         from NativeChoice import portfolio
+         raw_liquidity = s["reserves"] - encumbered - p["liq_min"] * s["deposits"]
++        x = dict(x, signed_debt_room=p["lev_nfc"] * x["nfc_base"] - s["loans_nfc"],
++                 debt_nfc_at_screen=s["loans_nfc"], debt_nfc_limit=p["lev_nfc"] * x["nfc_base"])
+         approved, trace, meta = portfolio(x, p, assets_pre, s["equity"]-provision, raw_liquidity,
+                                           {"HH":cap_hh,"NFC":cap_nfc})
+         a_hh, a_nfc = approved["HH"], approved["NFC"]

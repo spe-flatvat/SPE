@@ -1,0 +1,11 @@
+--- NativeAsset.py
++++ NativeAsset.py
+@@ -21,6 +21,8 @@
+     if mode and mode != "C1":
+         from credit_choice import hh_securities_purchase
+         wish = hh_securities_purchase(max(0.,hh_available-cfg["floor"]),CASH_SHARE,.00698,0.)
++    if "shared_hh_remaining" in cfg:
++        wish=min(cfg["shared_hh_remaining"],max(0.,closing["dep"]["HH"]-cfg["floor"]))
+     cap = bonds if mode == "C4" else opening_bonds*SALE_SHARE
+     limit = min(bonds,cap,deposits,wish,max(0.,cfg["sale_room"]))
+     fin={"bonds":bonds,"deposits":deposits}

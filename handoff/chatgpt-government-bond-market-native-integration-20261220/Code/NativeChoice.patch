@@ -1,0 +1,76 @@
+--- NativeChoice.py
++++ NativeChoice.py
+@@ -13,17 +13,22 @@
+     external = x["external_actual"]
+     sold = x["sold_actual"]
+     cost = p["liq_min"] + p["leak"]
++    market = "government_voluntary" in x
++    restored = x["government_purchase"] if market else 0.
+     # The trial balance already includes the ROW purchase. Return it to the
+     # shared budget exactly once. A sale releases liquidity via deposits.
+-    liquid = raw_liquidity + cost * external
+-    capital = equity - p["k_min"] * (assets - external)
++    liquid = raw_liquidity + cost * (external+restored)
++    capital = equity - p["k_min"] * (assets - external - restored)
+     order = "FIXED" if mode == "C1" else "RETURN"
+     standard = "ROBUST" if mode == "C3" else "CENTRAL"
+     demand = dict(NFC=x["demand_nfc"], HH=x["demand_hh"], ROW=x["external_demand"])
++    if market:
++        demand["GOV"] = x["government_voluntary"]
+     coupon = x["bond_coupon"]
+     candidates = {}
+     decisions = {}
+-    for name in (*demand, "GOV"):
++    gov_cases = {}
++    for name in dict.fromkeys((*demand, "GOV")):
+         tests = {}
+         for grade, (rate, funding, pd) in LOAN.items():
+             local = name in limits
+@@ -31,19 +36,24 @@
+                 [dict(p=1.-pd,recovered=1.,written_off=0.),
+                  dict(p=pd,recovered=0.,written_off=.5)] if local else None
+             )
+-            tests[grade] = candidate(
+-                name, KINDS[name], demand.get(name, x["government_purchase"]),
+-                coupon_rate=rate if local else coupon if name == "GOV" else None,
+-                coupon_basis=local or name=="GOV", maturity_years=p["maturity"] if local else None,
+-                scenarios=scenarios, funding_rate=funding, liquidity_use=cost,
+-                capital_use=p["k_min"], borrower_limit=limits.get(name),
+-            )
++            args=dict(coupon_rate=rate if local else coupon if name=="GOV" else None,
++                      coupon_basis=local or name=="GOV",maturity_years=p["maturity"] if local else None,
++                      scenarios=scenarios,funding_rate=funding,liquidity_use=cost,
++                      capital_use=p["k_min"],borrower_limit=limits.get(name))
++            if name=="GOV":
++                gov_cases[grade]=args
++            tests[grade] = candidate(name,KINDS[name],demand.get(name,x["government_purchase"]),**args)
+         candidates[name] = tests["mid"]
+         decisions[name] = decide(tests["mid"], tests, mode=standard)
+     gov = decisions["GOV"]["ev"]["lo" if standard=="ROBUST" else "mid"]
+-    fixed = [KINDS[k] for k in ("NFC","HH","ROW")]
++    fixed = [KINDS[k] for k in ("NFC","HH","ROW","GOV")]
+ 
+     def plan(liq, cap):
++        if market:
++            from gov_bond_market import fin_voluntary
++            proposal=fin_voluntary(demand["GOV"],[candidates[k] for k in demand if k!="GOV"],decisions,
++                                   gov_cases,max(0.,liq),max(0.,cap),order=order,mode=standard,fixed_order=fixed)
++            return proposal["alloc"],proposal["left_liq"],proposal["left_cap"]
+         return allocate([candidates[k] for k in demand], decisions, max(0., liq), max(0., cap),
+                         order=order, fixed_order=fixed, mode=standard)
+ 
+@@ -68,11 +78,13 @@
+                 exp_loss=0., liq_used=0., cap_used=0.)
+     trace = [dict(a,rank=i+1,recovery_status=decisions[a["id"]]["ev"]["lo" if standard=="ROBUST" else "mid"]["status"],
+                   diagnostic_only=True) for i,a in enumerate(result)]
+-    trace += [dict(bond,rank=0,recovery_status="COUPON_EXISTING",diagnostic_only=True)]
++    if not market:
++        trace += [dict(bond,rank=0,recovery_status="COUPON_EXISTING",diagnostic_only=True)]
+     meta = dict(liquidity_before=max(0., liquid), capital_before=max(0., capital),
+                 liquidity_after=unused_liq, capital_after=unused_cap,
+                 gov_residual_purchase=purchase, gov_capacity_reabsorbed=before-after,
+                 sale_shadow=shadow, sale_target=sale["q"] if sale["approve"] else 0.,
+                 sale_expected_coupon_cost=sale["forgone_income"], sale_expected_capacity_value=sale["capacity_value"],
+                 hh_willing=wish, sale_limit=limit, government_coupon=coupon)
++    meta["gov_allocated"] = next((a["approved"] for a in result if a["id"]=="GOV" and market),0.)
+     return {a["id"]:a["approved"] for a in result}, trace, meta

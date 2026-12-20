@@ -1,0 +1,20 @@
+--- fin_credit.py
++++ fin_credit.py
+@@ -53,7 +53,7 @@
+     cap_hh = max(0.0, p["lev_hh"] * x["hh_income"] - s["loans_hh"]); cap_nfc = max(0.0, p["lev_nfc"] * max(0.0, x["nfc_base"]) - s["loans_nfc"])
+     a_hh = min(x["demand_hh"], cap_hh); a_nfc = min(x["demand_nfc"], cap_nfc); borrower_limited = (a_hh < x["demand_hh"]) or (a_nfc < x["demand_nfc"])
+     cap_capital = max(0.0, (s["equity"] - provision) / p["k_min"] - assets_pre) if p["k_min"] > 0 else float("inf")
+-    encumbered = p["leak"] * x.get("foreign_bank_stock",0.)
++    encumbered = p["leak"] * x.get("foreign_bank_stock",0.) + x.get("gov_purchase_encumbrance",0.)
+     free_liq = max(0.0, s["reserves"] - encumbered - p["liq_min"] * s["deposits"])
+     # R - leak*q >= liq_min*(D + q) after executing new credit q.
+     liquidity_cost = p["leak"] + p["liq_min"]
+@@ -72,7 +72,7 @@
+         a_hh, a_nfc = approved["HH"], approved["NFC"]
+         total = a_hh + a_nfc
+         binding = "portfolio"
+-        choice = dict(bank=approved["ROW"], trace=trace, meta=meta)
++        choice = dict(bank=approved["ROW"], gov=approved.get("GOV",0.), trace=trace, meta=meta)
+     s["loans_hh"] += a_hh; s["loans_nfc"] += a_nfc; s["inc_hh"] += a_hh; s["inc_nfc"] += a_nfc; s["deposits"] += total      # loan creates deposit
+     if "cohort_year" in x:
+         for sector, draw in (("hh",a_hh),("nfc",a_nfc)):

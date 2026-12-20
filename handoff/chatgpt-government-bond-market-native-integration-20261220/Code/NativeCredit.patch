@@ -1,0 +1,20 @@
+--- NativeCredit.py
++++ NativeCredit.py
+@@ -105,11 +105,17 @@
+         from NativeExternal import envelope
+         sale = trial.cash_result["bond_sale"]
+         govt_purchase = max(0., float(trial.F["CENTRAL"].loc[year,"net_issuance"]))
++        market = getattr(trial,"gov_plan",None)
++        if market is not None:
++            govt_purchase=market["fin_actual"]
++            x["gov_purchase_encumbrance"]=session.p["leak"]*govt_purchase
+         choice = dict(choice_mode=choice_mode, external_actual=ext["bank_acquired"],
+                       external_demand=min(ext["due_eligible"], envelope(row["gdp_nominal"])),
+                       sold_actual=sale["sold"], hh_headroom=max(0.,sale["hh_available"]-sale["hh_floor"]),
+                       sale_limit=(sale["fin_bonds_before"] if choice_mode=="C4" else base["bonds"] * SALE_SHARE),
+                       government_purchase=govt_purchase, bond_coupon=.00698)
++        if market is not None:
++            choice["government_voluntary"]=max(0.,market["offer"]-trial.cash_result["government_market"]["hh_wish"])
+     screen, _ = step(dict(x, **choice), session.p, base)
+     if choice:
+         trial.cash_result["credit_choice"] = screen["choice"]

@@ -1,0 +1,27 @@
+test,status,detail
+T1 loan expected profit/per-liquidity/cash (hand vector),PASS,0.008500
+"T1b principal recovery is cash, not profit",PASS,
+"T2 unknown recovery = carry cost only (not zero risk, not loss)",PASS,
+T2b unknown claim declined with NEGATIVE_EXPECTED_RETURN,PASS,
+T3 discounted claim central scenario (hand vector),PASS,0.009100
+T4 allocation cap 10 (hand vector),PASS,"{'B': 20.0, 'A': 30.0}"
+T4b return order cap 8 (ranking reversal vs fixed),PASS,"{'B': 20.0, 'A': 20.0}"
+T4c fixed order domestic-first cap 8 (hand vector),PASS,"{'A': 30.0, 'B': 10.0}"
+T4d fixed order external-first cap 8,PASS,"{'B': 20.0, 'A': 20.0}"
+"T5 negative expected return declined, no capacity consumed",PASS,
+"T5b fixed (current) order ignores return, labelled",PASS,
+"T6 tie rule: known maturity first, then id; unknown last",PASS,"['m', 'z', 'a']"
+T6b ranking independent of input order,PASS,
+T7 bond sale finite and valued (hand vector),PASS,
+T7b sale rejected when capacity value < forgone coupon,PASS,
+T7c sale limited by sale cap and HH headroom,PASS,
+T8 capital constraint binds (hand vector),PASS,PARTIAL_CAPITAL
+T8b borrower limit binds,PASS,
+T8c zero capacity rejects,PASS,
+T9 dividend receivable earns no automatic yield (no contract basis),PASS,
+T10 HH purchase gate: security return below deposit => 0,PASS,
+T10b HH purchase zero without headroom,PASS,
+T11 trial/commit and duplicate-commit rejection,PASS,
+T11b discard leaves nothing,PASS,
+T11c OFF preserves state,PASS,
+"T12 2000 random sets x2 orders: no double use of shared capacity, order-independent",PASS,"violations 0, max overuse 1.78e-15"

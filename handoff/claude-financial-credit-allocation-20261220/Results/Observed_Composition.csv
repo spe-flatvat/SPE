@@ -1,0 +1,18 @@
+sector,item,value,basis
+deposit-taking institutions (FoF),total,2426.677,"OBSERVED 2025CY end, trillion JPY (source unit 100M JPY / 1e4)"
+deposit-taking institutions (FoF),cash_dep,620.7174,"OBSERVED 2025CY end, trillion JPY (source unit 100M JPY / 1e4)"
+deposit-taking institutions (FoF),loans,1029.9545,"OBSERVED 2025CY end, trillion JPY (source unit 100M JPY / 1e4)"
+deposit-taking institutions (FoF),debt_sec,285.9123,"OBSERVED 2025CY end, trillion JPY (source unit 100M JPY / 1e4)"
+deposit-taking institutions (FoF),equity_fund,131.9831,"OBSERVED 2025CY end, trillion JPY (source unit 100M JPY / 1e4)"
+deposit-taking institutions (FoF),foreign_sec,150.0843,"OBSERVED 2025CY end, trillion JPY (source unit 100M JPY / 1e4)"
+deposit-taking institutions (FoF),liab_total,2505.2524,"OBSERVED 2025CY end, trillion JPY (source unit 100M JPY / 1e4)"
+deposit-taking institutions (FoF),deposits,1732.8121,"OBSERVED 2025CY end, trillion JPY (source unit 100M JPY / 1e4)"
+model FIN L3 (2027 / 2055),loans_nfc,592.1 / 617.9,model value
+model FIN L3 (2027 / 2055),loans_hh,397.8 / 126.8,model value
+model FIN L3 (2027 / 2055),bonds,1316.5 / 1989.7,model value
+model FIN L3 (2027 / 2055),reserves_proxy,396.7 / 382.2,model value
+model FIN L3 (2027 / 2055),assets_total,2734.3 / 3810.3,model value
+ratio,observed loans / total assets,0.42443,OBSERVED composition
+ratio,observed debt securities / total assets,0.117821,OBSERVED (all debt securities; not only government bonds)
+ratio,model bonds / assets 2027,0.481461,model: FIN bond holding is the residual absorber of issuance
+ratio,model (loans_hh+loans_nfc) / assets 2027,0.362036,model

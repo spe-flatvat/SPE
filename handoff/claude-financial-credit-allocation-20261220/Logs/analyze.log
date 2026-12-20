@@ -1,0 +1,26 @@
+PASS L3 government bond sales cumulative re-derived 421.430348 
+PASS L3 external purchase cumulative re-derived 692.154269 
+PASS L3 minus E2 external purchase re-derived 100.377711 
+PASS L3 incremental domestic loans executed re-derived 0.800747 
+PASS 2050-55 NFC credit demand re-derived 255.911054 
+PASS sum of annual sales equals closing sold stock 421.430348 
+PASS sale reaches the 2% limit from 2046 (request > sold) 10 2045 request fully met; HH willingness (5% diag) exceeds the 2% sale cap afterwards
+PASS sold equals 2% of opening FIN bonds when limited (max abs diff) 0.0 
+PASS borrower and capital caps never bind 2051-55 (min cap / demand) 9.1 caps are several times the demand
+PASS domestic demand is zero 2043-2050 and positive from 2051 [0.0, 0.0, 47.376773, 47.656117] 
+INFO 2046-55: capacity released by sales vs used by external purchases vs absorbed by other deposit creation 292.4 vs 86.9 vs >= 304.1 gross government-bond purchase alone 462.4; the FIN is the residual buyer of new issuance under the unchanged fiscal frame, which re-creates deposits equal to most of what the sale destroys
+INFO 2051-55 unfunded domestic demand decomposition (order change / remainder), fixed capacity unfunded 255.110 = order 46.157 + remainder 208.954 order-only recovers 18.1% of the shortfall; the rest is the size of the shared liquidity capacity (single-year, no interaction split)
+INFO pre-2051 capacity went to external purchases while domestic demand was zero (2046-50 external quote sum) 40.729746 capacity once used is not carried forward: deposits stay in the system
+PASS order effect + remainder equals unfunded (identity) 0.0 
+INFO C0 reproduces the actual domestic approval within 0.5 (sum 2051-55: replica vs L3) 0.000 vs 0.801 the Work iterates the external quote jointly with the domestic share; the replica applies external-first strictly
+INFO C0 external approvals vs L3 external purchases 2045-55 (replica vs actual) 121.43 vs 120.63 replica requests min(common_cap, due_eligible); Work's partial-year/iteration details not reproduced
+INFO C1 order-only: domestic loans approved (2045-55) vs actual 46.957 vs 0.801 same capacity, domestic first; ignores return
+INFO C2 return-risk (central assumptions): domestic / external approved 46.957 / 0.000 external claim at face with no contract yield and unconfirmed recovery has zero expected profit in the central case and is declined; this says nothing about its settlement role for domestic firms
+INFO C3 return-risk (robust/pessimistic) 46.957 / 0.000 pessimistic loan assumptions (rate 0.5%, funding 0.10%, PD 2%): expected profit sign decides
+INFO C4 sale limit lifted to HH willingness: extra sales / domestic approved 196.56 / 194.380 HH deposits fall by the sale amount (first-order; consumption response not computed)
+PASS HH link: security purchase gate depends only on security vs deposit return; control 5% kept [50.0, 50.0, 0.0, 0.0] no behavioural coefficient introduced; transfer is a portfolio change, not income/GDP
+INFO HH deposits fall by sales (direct); L3 2055 HH deposit change vs E2 -321.972329 sold stock 421.430; consumption responses are endogenous and not claimed
+INFO bond sales judged: years with sale value > forgone coupon (central loan shadow price) 5 sales in 2046-50 are not supported by domestic use of the capacity (no domestic demand), but are the Work's liquidity-formation control
+PASS observed deposit-takers total assets (trillion JPY) matches Work unit correction (2,426.677) 2426.677 the previous Claude Report text (242.7) was a digit error; CSV values were correct
+INFO model bond share exceeds observed debt-security share (composition difference) 0.481 vs 0.118 scope differs (model FIN aggregate vs deposit-takers); not tuned
+CHECKS 25 PASS 13 INFO 12 FAIL 0

@@ -1,0 +1,67 @@
+check,status,value,tolerance,note
+input: case set and rows,INFO,"['C1M1', 'C1M2', 'C1OFF', 'C2M1']; 120 rows",,C1M1/C1M2/C1OFF/C2M1; target SQ C-0.5% peacetime 2026-2055
+C1M1: real GDP == capacity (all 30 years),PASS,max 0.000e+00,1e-06,"identity holds; means GDP is wholly capacity-determined (demand never binds, no unmet demand is computed)"
+C1M1: nominal GDP == real GDP x deflator,PASS,max 2.933e-11,1e-06,
+C1M1: HH consumption == real_hh x deflator; I_firm == real_firm x deflator,PASS,max 1.467e-11,1e-06,
+C1M2: real GDP == capacity (all 30 years),PASS,max 0.000e+00,1e-06,"identity holds; means GDP is wholly capacity-determined (demand never binds, no unmet demand is computed)"
+C1M2: nominal GDP == real GDP x deflator,PASS,max 2.933e-11,1e-06,
+C1M2: HH consumption == real_hh x deflator; I_firm == real_firm x deflator,PASS,max 1.467e-11,1e-06,
+C1OFF: real GDP == capacity (all 30 years),PASS,max 0.000e+00,1e-06,"identity holds; means GDP is wholly capacity-determined (demand never binds, no unmet demand is computed)"
+C1OFF: nominal GDP == real GDP x deflator,PASS,max 2.933e-11,1e-06,
+C1OFF: HH consumption == real_hh x deflator; I_firm == real_firm x deflator,PASS,max 1.467e-11,1e-06,
+C2M1: real GDP == capacity (all 30 years),PASS,max 0.000e+00,1e-06,"identity holds; means GDP is wholly capacity-determined (demand never binds, no unmet demand is computed)"
+C2M1: nominal GDP == real GDP x deflator,PASS,max 2.137e-11,1e-06,
+C2M1: HH consumption == real_hh x deflator; I_firm == real_firm x deflator,PASS,max 1.592e-11,1e-06,
+C1M1: cumulative credit demand (NFC+HH) / approved / executed 2027-2055; years with approval; HH demand,INFO,"140.679 / 140.679 / 134.540; [2034, 2036, 2037, 2038, 2039, 2040]; HH 0.000",,credit is NFC-only and confined to a few years (before the liquidity room turns negative in 2048); household credit demand is zero throughout
+C1M1: first year signed liquidity room < 0,INFO,2048,,"liquidity, not capital, binds (capital room positive throughout)"
+C1M1: min signed capital room 2027-2055,INFO,100.506,,capital never binds
+C1M2: cumulative credit demand (NFC+HH) / approved / executed 2027-2055; years with approval; HH demand,INFO,"140.679 / 140.679 / 134.540; [2034, 2036, 2037, 2038, 2039, 2040]; HH 0.000",,credit is NFC-only and confined to a few years (before the liquidity room turns negative in 2048); household credit demand is zero throughout
+C1M2: first year signed liquidity room < 0,INFO,2048,,"liquidity, not capital, binds (capital room positive throughout)"
+C1M2: min signed capital room 2027-2055,INFO,100.506,,capital never binds
+C1OFF: cumulative credit demand (NFC+HH) / approved / executed 2027-2055; years with approval; HH demand,INFO,"140.679 / 140.679 / 134.540; [2034, 2036, 2037, 2038, 2039, 2040]; HH 0.000",,credit is NFC-only and confined to a few years (before the liquidity room turns negative in 2048); household credit demand is zero throughout
+C1OFF: first year signed liquidity room < 0,INFO,None,,"liquidity, not capital, binds (capital room positive throughout)"
+C1OFF: min signed capital room 2027-2055,INFO,nan,,capital never binds
+C2M1: cumulative credit demand (NFC+HH) / approved / executed 2027-2055; years with approval; HH demand,INFO,"140.679 / 140.679 / 134.540; [2034, 2036, 2037, 2038, 2039, 2040]; HH 0.000",,credit is NFC-only and confined to a few years (before the liquidity room turns negative in 2048); household credit demand is zero throughout
+C2M1: first year signed liquidity room < 0,INFO,2048,,"liquidity, not capital, binds (capital room positive throughout)"
+C2M1: min signed capital room 2027-2055,INFO,100.506,,capital never binds
+C1M1: deflator path 2026 -> 2027 -> 2055; implied annual inflation 2028-2055,INFO,1.0345 -> 1.0448 -> 1.6838; 1.72%/yr,,price path is an input of the baseline; not formed by demand-supply gap in fixed outputs
+C1M1: real GDP CAGR 2027-2055 / total change,INFO,-0.923%/yr / -22.9%,,capacity decline driven by baseline supply inputs; not decomposed in fixed outputs
+C1M1: accrual saving rate (disposable-consumption)/disposable 2027 -> 2041 -> 2055,INFO,0.023 -> 0.154 -> 0.288,,accrual (not cash) saving; observed SNA FY2024 household saving rate 0.8%
+Other_Liability_Decomposition.csv case coverage,INFO,"['C1M0', 'C1M1', 'C2M0', 'C2M1']",,cases in the file (only those also in Annual.csv are used here); only these cases are decomposed in the fixed file; other cases are not tested for this identity
+C1M1: FIN assets == deposits + equity + dividends payable + other liabilities,INFO,max 8.879e-11,1e-06,holds by construction because other liabilities is the balancing item (unidentified): not independent evidence of a closed balance sheet
+C1M1: reserves roll close = open + bank cash flow - reserve leak memo; open(t+1) = close(t),PASS,max 8.170e-12,1e-06,
+C1M1: deposits roll close = open + legacy net + created - destroyed,PASS,max 7.932e-11,1e-4,tolerance for this row declared before first run: deposit net is reported at ~1e-5 precision
+C1M1: dividends payable roll,PASS,max 1.000e-12,1e-06,
+C1M1: reserve proxy minus BOJ paired book 2027 / 2048 / 2055,INFO,2.3 / -139.0 / -231.0,,BOJ counter book held at 394.859 while the bank reserve proxy falls: the two sides of reserves are not one balance (proxy != counterparty)
+C1M1: other liabilities (unidentified) 2027 -> 2055; share of assets,INFO,987.1 -> 131.5; 0.368 -> 0.046,,unidentified is not treated as zero risk
+C2M1: FIN assets == deposits + equity + dividends payable + other liabilities,INFO,max 9.834e-11,1e-06,holds by construction because other liabilities is the balancing item (unidentified): not independent evidence of a closed balance sheet
+C2M1: reserves roll close = open + bank cash flow - reserve leak memo; open(t+1) = close(t),PASS,max 9.711e-12,1e-06,
+C2M1: deposits roll close = open + legacy net + created - destroyed,PASS,max 9.309e-11,1e-4,tolerance for this row declared before first run: deposit net is reported at ~1e-5 precision
+C2M1: dividends payable roll,PASS,max 2.998e-12,1e-06,
+C2M1: reserve proxy minus BOJ paired book 2027 / 2048 / 2055,INFO,2.3 / -134.3 / -225.9,,BOJ counter book held at 394.859 while the bank reserve proxy falls: the two sides of reserves are not one balance (proxy != counterparty)
+C2M1: other liabilities (unidentified) 2027 -> 2055; share of assets,INFO,987.1 -> 161.6,,unidentified is not treated as zero risk
+C1M1/C1M2/C2M1/C1OFF: BOJ facility draw summed over years (M2 gate; blank cells ignored),INFO,0.000000,,"zero execution is a gate result (counterparties/collateral unconfirmed), not a verified positive use and not evidence of zero need"
+C1M1: dividends declared vs paid 2027-2055 cumulative; payable 2055,INFO,416.8 / 290.1; 126.8,,owners' claims accumulate unpaid while equity rises (capital 2055 545.8)
+C1D2: sum over sectors cash in == cash out (annual),PASS,max 2.274e-12,1e-06,w8d64 D2 cash accounts (basis of M1 runs)
+C2D2: sum over sectors cash in == cash out (annual),PASS,max 2.274e-12,1e-06,w8d64 D2 cash accounts (basis of M1 runs)
+C1D2: sector net cash flow vs change in deposits (max abs gap by sector),INFO,CLR 52.0; GOV 47.5; HH 36.7; NFC 158.9; NPISH 1.9; ROW 168.2,,"net cash != change in deposit for HH, NFC, GOV, ROW, CLR (financing legs, unpaid settlement and non-deposit cash uses are not itemised in the fixed outputs): not reconcilable from fixed data"
+C1D2 2055: net cash ROW / NFC / CLR / HH / GOV,INFO,155.7 / -104.2 / -51.6 / 6.3 / -2.7,,ROW receives net cash yet ROW deposits stay 0
+unpaid payables stock (C1D2) 2027 / 2041 / 2048 / 2055,INFO,62.7 / 986.7 / 2210.1 / 4748.6,,ratio to nominal GDP 0.10 / 1.44 / 3.08 / 6.35
+household: AR_HH (receivable) 2055 vs HH disposable 2055 and HH cash inflow 2055,INFO,1313 vs 402 and 369,,household unpaid receivable is a multiple of annual income; cash saving vs accrual saving diverge
+government: share of primary deficit absorbed by rising unpaid (dAP_GOV) 2049-2055 cumulative,INFO,1.01,,from 2044 the deficit is increasingly settled by non-payment; gg_debt flat 2048-2055 (2091 -> 2122) while pb deficit 66-81/yr
+government: primary deficit / GDP 2027 -> 2055; first year AP_GOV > 0.5,INFO,0.032 -> 0.109; 2044,,gg_pb is the fixed output's primary balance; interest not itemised
+anchor->2027: nominal HH consumption change 2026->2027,INFO,347.99 -> 290.74 (-16.5%); real_hh -17.3%; real GDP -0.76%,,consumption steps down while GDP barely moves: the anchor consumption and the 2027 household rule are not on one definition
+old model (B12-12 C/NEGATIVE_M05/BACKGROUND/SQ) 2026 consumption_real vs new anchor consumption,INFO,348.000 (real) vs 347.985 (treated as nominal; real_hh 336.386),,same number 348 is a real value in the old model and a nominal value in the new: unit/definition inconsistency of ~3.4% at the anchor (M20 nominal-anchor HOLD unchanged)
+old vs new real GDP 2027 / 2028 / 2055,INFO,575.592 vs 575.592; 567.765 vs 572.645; 419.428 vs 443.952,,"2027 identical (shared baseline); paths separate from 2028: supply input of the new run differs, cause not identifiable from fixed outputs"
+old vs new capital 2055; real consumption 2055; unmet demand (old) 2055,INFO,1488 vs 1732; 263 vs 170; 73,,"old: supply-binding with unmet demand; new: no unmet-demand concept, consumption real 36% lower; capital old falls 10%, new falls 0.6% from 2027"
+C1/C2 first divergence year by variable (tol 1e-6),INFO,real_gdp:2043; HH_consumption:2042; I_firm:2042; gg_debt:2042; AP_GOV:2044; AR_HH:2042; DEP_HH:2042; bonds_close:2042; reserves_close:2042; equity_close:2042; loans_hh_close:None; government_unraised:2043; signed_liquidity_at_screen:2042; capital_close:2042; HH_disposable:2043,,identical through 2041 for real variables; bank-order choice enters only after fixed order and expected-return order diverge
+C1/C2 2055 relative difference: real GDP / HH consumption / government unpaid / AR_HH,INFO,1.42e-05 / 2.36e-03 / 0.016 / 0.024,,"GDP closeness is mechanical (capacity common, credit zero); the unpaid/receivable stocks differ by 1.5-2.4%, i.e. the mechanism acts on settlement stocks, not on output"
+C1/C2 cumulative difference in HH consumption 2026-2055 as share of cumulative GDP,INFO,0.00028,,single-year gaps are <0.3% of consumption; cumulative stays 0.0x% of GDP
+statistics: household saving 0.8% observed vs accrual 2.3% (2027) -> 29% (2055),INFO,0.0079 vs 0.0228 -> 0.2883,,"single-year observation, not a calibration target"
+"statistics: observed GFCF/GDP, CFC/GDP vs model firm investment/GDP, implied dep/GDP (2027)",INFO,"0.278, 0.272 vs 0.167, 0.138",,capital scope differs; not forced
+statistics: model HH disposable / GDP 2027 vs observed,INFO,0.495 vs 0.518,,within 2.5pp: closest aligned ratio
+reused: Work 73bc878f Checks.csv status counts (not independent),INFO,{'PASS': 217},,reused as given; counted separately from this evaluation
+C1M1: first year NFC deposits < 1 trn; last year of NFC credit demand,INFO,2041; 2040,,firm liquidity is exhausted after the credit window; afterwards firms are cash-short and settle by non-payment (unpaid NFC payables 1493 in 2055)
+C1M1: AR_HH annual increase 2040 vs 2041,INFO,10.0 vs 74.0,,break at 2041 coincides with the end of NFC credit and NFC deposit exhaustion; common to C1 and C2 (their divergence starts 2042)
+NFC: credit demand 2041-2055 vs NFC payables 2040 -> 2055,INFO,0.000 vs 0.0 -> 1492.5,,"after NFC deposits are exhausted firms generate no credit demand and the funding gap is carried as unpaid payables: unpaid, not bank credit, is the marginal funding source"
+capital vs capacity 2027 -> 2055,INFO,"capital +4.4%, capacity -22.9%",,"capacity falls while capital rises: capacity is not driven by the reproduced capital in the fixed outputs, so investment/capital-renewal policy does not reach GDP in this stage"

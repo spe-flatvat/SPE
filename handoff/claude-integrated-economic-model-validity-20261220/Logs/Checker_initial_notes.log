@@ -1,0 +1,7 @@
+Initial errors and corrections (disclosed; tolerances unchanged)
+1. analyze.py first run: 2 FAIL (C1M1, C2M1) reserve roll max 1.86e+00 -- the identity omitted reserve_leak_memo. Added the structural term (close = open + bank_cash_flow - reserve_leak_memo); max 8-10e-12. Tolerance 1e-6 not changed.
+2. First run also crashed with KeyError for cases C1M2/C1M0 in Other_Liability_Decomposition.csv (file holds C1M0/C1M1/C2M0/C2M1); restricted that identity to cases present in both files and disclosed coverage as INFO.
+3. Wrote a wrong wording that new bank credit is zero (based on sampled years 2027/2048/2055). Full-year aggregation shows NFC credit executed 134.5 trn in 2034-2040. Wording corrected in checks, defects and report.
+4. A first r6() call failed on a string (blank cell) in the old/new comparison; fixed by numeric conversion. A statistics row for 2026 bank loans/deposits/reserve proxy was blank (2026 closing cells empty); replaced by 2027 opening balances (= 2026 close).
+5. facility_draw summation returned nan because of blank cells; blanks are now ignored and the total is 0.000000.
+Not done: native 30-year recompute, causal attribution, all-series expansion.

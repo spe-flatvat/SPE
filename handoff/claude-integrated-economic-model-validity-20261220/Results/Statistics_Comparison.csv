@@ -1,0 +1,21 @@
+item,observed,model,note,alignment
+GDP nominal FY2024 (observed) vs model 2026 anchor,642.4147,600.0,scope/year differ (M20 anchor nominal 600 HOLD),ALIGNED_ORDER_OF_MAGNITUDE
+private final consumption / GDP (SNA national 1.7),0.529819,0.579975,model 2026 anchor,PROXY
+,,0.483462,model 2027,PROXY (step down vs anchor)
+,,0.382599,model 2055,no observed counterpart
+household sector consumption / disposable income (SNA household 4.1/2.4),0.989449,0.977238,model 2027 HH_consumption/HH_disposable,PROXY (model HH_consumption scope unconfirmed)
+household saving rate (net saving / disposable),0.007946,0.022762,model 2027 accrual,ALIGNED (definition: accrual)
+,,0.28831,model 2055 accrual,model assumption path
+household disposable income / GDP,0.517598,0.494723,model 2027,PROXY
+"GFCF / GDP (all sectors, SNA 1.9)",0.278275,0.166769,"model I_firm only (firm), 2027",NOT ALIGNED (firm-only vs all sectors)
+consumption of fixed capital / GDP (SNA 1.3),0.271903,0.137881,model implied depreciation / nominal GDP 2027 (derived),"PROXY (derived, capital scope differs)"
+GFCF / CFC (SNA),1.023436,1.157683,"model I_firm / implied depreciation, 2027 (nominal)",PROXY
+government final consumption + net exports + inventory / GDP,0.191937,0.349769,model residual GDP-C-I_firm 2027 (includes non-firm investment),NOT ALIGNED (residual)
+household cash & deposits (FoF 2025CY) vs model DEP_HH 2026,1139.9381,1079.651119,model/observed ratio 0.947,PROXY (single-year stock)
+deposit takers loans (FoF 2025CY) vs model bank loans 2026 (HH+NFC+other),1029.9545,1007.972697,model = 2027 opening balances (= 2026 close); ratio 0.979,PROXY
+deposit takers deposits (FoF) vs model FIN deposits 2026,1732.8121,1500.289301,model = 2027 opening deposits (= 2026 close); ratio 0.866,PROXY (scope: deposit takers vs model FIN)
+deposit takers cash & deposits assets (FoF) vs model reserve proxy 2026,620.7174,394.859,model = 2027 opening proxy; not a reserve balance,NOT ALIGNED (definition)
+general government debt securities + loans liabilities (FoF 2025CY) vs model gg_debt 2027,1294.5683,1345.534255,"scope unconfirmed (gross, includes FILP bonds)",PROXY
+BOJ lending (FoF 2025CY) vs model facility draw,80.0221,0,"gate result, not verified use","UNIDENTIFIED (observed >0, model 0)"
+government unpaid/delinquent stock,no observed counterpart,622.800242,model 2055,MODEL ASSUMPTION / unidentified
+payables stock (C1D2) / GDP 2055,no observed counterpart,6.352274,,MODEL ASSUMPTION / unidentified

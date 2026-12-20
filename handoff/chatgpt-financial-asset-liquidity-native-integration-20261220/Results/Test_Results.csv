@@ -1,0 +1,32 @@
+test,status,detail
+base balance and assets,PASS,
+capacity: capital and liquidity components,PASS,1195.4178/75.0
+"shared capacity: order decides, no double use",PASS,
+"external purchase: deposit creation, claim, encumbrance, balance",PASS,reserves unchanged
+purchase uses shared liquidity 1:1,PASS,35.0
+request above shared capacity rejected,PASS,
+reserve draw without counter account is not booked (leak stays a constraint),PASS,
+"recovery from debtor deposit: claim, deposit, release; reserves unchanged",PASS,
+recovery beyond claim rejected,PASS,
+securities sale to non-bank with identified buyer,PASS,
+sale without buyer capacity rejected,PASS,
+"explicit funding: reserves + borrowing, capacity",PASS,
+funding without identified counterparty rejected (no central-bank top-up),PASS,
+"provision is non-cash: equity down, carrying down, face unchanged",PASS,
+"FIN provision: equity and carrying down, reserves/deposits unchanged, capacity",PASS,
+"write-off uses provision, keeps legal claim memo, debtor liability unchanged",PASS,
+write-off above provision hits equity by the excess,PASS,
+"valuation is separate (no cash/income, face unchanged)",PASS,
+interest only with contract basis; never on dividend receivables,PASS,
+"due status: unknown, not yet due, due, past due, settled",PASS,
+"partial recovery FIFO, unspent remainder",PASS,
+zero debtor funds -> zero recovery (nothing created),PASS,
+"ample funds: full recovery, remainder 5",PASS,
+recovery after transfer is credited to the new holder; national net external change 0,PASS,
+transfer to same holder rejected,PASS,
+dividend limited by own settlement cash; unpaid stays payable (actual shortage),PASS,
+HH: external claims are not cash; headroom only above necessary reserve,PASS,
+OFF / empty flows keep state identical,PASS,
+trial does not change state; discard keeps it,PASS,
+commit applies once,PASS,
+"2000 random sequences: balance sheet identity, non-negative balances",PASS,max gap 9.09e-13

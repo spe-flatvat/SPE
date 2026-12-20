@@ -1,0 +1,88 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -212,6 +212,7 @@
+     trial.patient_claim = iv.get("patient_claim")
+     trial.fin_dividend_limit = iv.get("credit_dividend_limit")
+     trial.external_bank_room = iv.get("external_bank_room")
++    trial.asset_sale_room = iv.get("asset_sale_room")
+     if os.getenv("SPE_FISCAL_CASH") == "ON":
+         apply_cash(trial, getattr(state, "cash_state", None), year)
+     else:
+@@ -264,6 +265,8 @@
+     if getattr(trial,"external_bank_room",None) is not None:
+         external_config = dict(bank_room=trial.external_bank_room, floor=row["HH_floor"],
+             hh_draw=ledger.sector_acct[(year,"HH")].get("fin:loan_draw",0.))
++        if trial.asset_sale_room is not None:
++            external_config["sale_room"]=trial.asset_sale_room
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+@@ -370,6 +373,12 @@
+     enterprise_mode = os.getenv("SPE_ENTERPRISE", "")
+     native_credit = os.getenv("SPE_NATIVE_FIN", "")
+     ext_native = os.getenv("SPE_EXT_NATIVE","")
++    native_liq = os.getenv("SPE_NATIVE_ASSET","")
++    asset_rows = []
++    if native_liq:
++        from NativeAsset import sale_need
++        if ext_native!="E2" or native_liq not in ("L2","L3"):
++            raise ValueError("Finite sale diagnostic scoped to E2")
+     if ext_native:
+         from NativeExternal import MODES, bank_quote, envelope
+         if ext_native not in MODES or native_credit!="STANDARD" or os.getenv("SPE_REPAYMENT")!="R2":
+@@ -491,6 +500,8 @@
+                 guess.extend(NativeCredit.before(credit_session))
+             if ext_native:
+                 guess.extend([0.,0.,envelope(annual[-1]["gdp_nominal"]) if ext_native!="E1" else 0.])
++            if native_liq:
++                guess.append(0.)
+             converged=False
+             opening_receipt=(len(state.rows),len(state.led.flows),state.Kc)
+             for i in range(1,401):
+@@ -559,10 +570,13 @@
+                 if finance_mode:
+                     iv["hh_old_cash"] = guess[5]
+                 if native_credit:
+-                    credit_guess = guess[:-3] if ext_native else guess
++                    credit_guess = (guess[:-4] if native_liq else guess[:-3]) if ext_native else guess
+                     iv.update(NativeCredit.values(credit_guess[-NativeCredit.CONTROL_COUNT:]))
+                 if ext_native:
+-                    iv.update(external_hh_spend=guess[-3],external_nfc_cash=guess[-2],external_bank_room=max(0.,guess[-1]))
++                    g = guess[:-1] if native_liq else guess
++                    iv.update(external_hh_spend=g[-3],external_nfc_cash=g[-2],external_bank_room=max(0.,g[-1]))
++                    if native_liq:
++                        iv["asset_sale_room"]=max(0.,guess[-1])
+                 trial=isolated(state,year,n,iv,fiscal)
+                 assert (len(state.rows),len(state.led.flows),state.Kc)==opening_receipt
+                 row=trial.rows[-1]
+@@ -581,7 +595,11 @@
+                 if ext_native:
+                     ext = trial.cash_result["external_positions"]
+                     shared_bank_limit = bank_quote(ext_native, row["gdp_nominal"], credit_result,credit_session.p,ext)
+-                    target.extend([ext["investor_acquired"],ext["investor_acquired"]+ext["bank_acquired"],shared_bank_limit])
++                    sold=trial.cash_result["bond_sale"]["sold"] if native_liq else 0.
++                    target.extend([ext["investor_acquired"]+sold,ext["investor_acquired"]+ext["bank_acquired"],shared_bank_limit])
++                    if native_liq:
++                        sale_control=sale_need(row["gdp_nominal"],credit_result,credit_session.p,ext,trial.cash_result["bond_sale"])
++                        target.append(sale_control)
+                 errors=[v-u for u,v in zip(guess,target)]
+                 finance = [r[key] for r in fiscal.values()
+                            for key in ("pb","tax","debt_close","primary_expenditure")]
+@@ -652,6 +670,8 @@
+                     domestic_approved=credit_result["approved_total"],
+                     fin_domestic_capital=credit_result["cap_capital"],fin_domestic_liquidity=credit_result["cap_liquidity"],
+                     bank_leak_encumbrance=credit_session.p["leak"]*ext["bank_close"]))
++                if native_liq:
++                    asset_rows.append(dict(trial.cash_result["bond_sale"],sale_request=sale_control))
+                 external_entries.extend(trial.cash_result["external_entries"])
+                 external_acquisitions.extend(trial.cash_result["external_acquisitions"])
+                 external_books.extend(dict(item,year=year) for item in trial.cash_state["external_assignments"])
+@@ -726,6 +746,8 @@
+         pd.DataFrame(fiscal_out).to_csv(eq/"Kernel_ON_Fiscal.csv",index=False)
+         pd.DataFrame(history).to_csv(eq/"Iterations.csv",index=False)
+         pd.DataFrame(state.led.flows,columns=["year","payer","payee","item","amount_nominal_trn"]).to_csv(eq/"Transactions.csv",index=False)
++        if native_liq:
++            pd.DataFrame(asset_rows).to_csv(eq/"Bond_Sales.csv",index=False)
+         if ext_native:
+             for name, table in (("External_Annual",external_rows),("External_Entries",external_entries),
+                                 ("External_Acquisitions",external_acquisitions),("External_Books",external_books)):

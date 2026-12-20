@@ -1,0 +1,42 @@
+--- NativeExternal.py
++++ NativeExternal.py
+@@ -1,5 +1,8 @@
+ """Domestic assignment of identified ROW receivables after proportional clearing."""
+ from collections import defaultdict
++import os
++
++from ext_claims import new_claim, recover, transfer
+ from copy import deepcopy
+ 
+ from ext_settle import book, roll_identity, settle_bank_purchase, settle_investor_funded
+@@ -27,6 +30,7 @@
+     if mode not in MODES:
+         raise ValueError(mode)
+     existing=deepcopy(opening.get("external_assignments",[]))
++    detailed = os.getenv("SPE_NATIVE_ASSET")=="L3"
+     opening_by_owner=positions(existing)
+     servicing_net=defaultdict(float)
+     recovered=defaultdict(float)
+@@ -37,6 +41,9 @@
+                 if line["origin"]!=origin or line["item"]!=item or paid<=0.:
+                     continue
+                 q=min(paid,line["balance"])
++                if detailed and "face" in line:
++                    successor,q,_,_=recover(line,paid)
++                    line.update(successor)
+                 if q>1e-12:
+                     line["balance"]-=q
+                     paid-=q
+@@ -105,7 +112,11 @@
+             dep["NFC"]+=amount
+             current[item]-=amount
+             moved[holder]+=amount
+-            existing.append(dict(origin=year,item=item,owner=holder,balance=amount))
++            position = dict(origin=year,item=item,owner=holder,balance=amount)
++            if detailed:
++                claim_record, _ = transfer(new_claim(year,item,"NFC",amount,due_year=None),holder)
++                position.update(claim_record, valuation=0., writeoff=0.)
++            existing.append(position)
+             acquisitions.append(dict(year=year,claim=claim,owner=holder,gross_before=gross,
+                                      acquired=amount,valuation=0.))
+         remaining-=moved[holder]

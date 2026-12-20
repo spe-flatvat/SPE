@@ -1,0 +1,17 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -855,7 +855,13 @@
+                         wedge_residual=candidate["losses"]["domestic_orders"]-wedge,
+                         residual_vector=repr([float(x) for x in errors])))
+                 # The caller supplies the fixed control's gross identified domestic order bound.
+-                solved, wedge = solve(evaluate, guess[:-1], float(os.environ["SPE_TRADE_UPPER"]), TOL, record)
++                upper = float(os.environ["SPE_TRADE_UPPER"])
++                if year != int(os.getenv("SPE_C2_RESTART_YEAR","0")):
++                    solved, wedge = solve(evaluate, guess[:-1], upper, TOL, record)
++                else:
++                    upper = max(1.,sum(amount for (_,seller,_),amount in previous_orders.items() if seller=="NFC"))
++                    solved, wedge = solve(evaluate, guess[:-1], upper, TOL, record,
++                                          trial_seed=guess[:-1], initial_wedge=annual[-1]["cash_delivery_unpaid_domestic_orders"])
+                 guess = [*solved,wedge]
+             initial_guess = guess[:]
+             for i in range(1,1801 if hh_trial_restart else 401):

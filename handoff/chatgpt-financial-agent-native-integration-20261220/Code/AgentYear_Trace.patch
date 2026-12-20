@@ -1,0 +1,42 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -392,6 +392,7 @@
+             raise ValueError("cash test requires closure and a single target sector")
+         if closure:
+             state.patient_claim = medical.rows[-1]["baseline_patient_model_trn"]
++        financial_movements = []
+         if cash_enabled:
+             apply_cash(state, None, 2026)
+             cash_rows.append(state.cash_result["annual"])
+@@ -399,6 +400,14 @@
+                 cash_tables[key].extend(state.cash_result[key])
+         else:
+             settle_trial(state,2026)
++        def capture_financial_movements(ledger):
++            for sector in ledger.A:
++                account = ledger.sector_acct[(ledger.year, sector)]
++                financial_movements.append((ledger.year, sector,
++                    account.get("fin:loan_draw", 0.), account.get("fin:loan_repay", 0.),
++                    account.get("fin:bond_issue", 0.),
++                    ledger._flow[(sector, "BOND")]))
++        capture_financial_movements(state.led)
+         reference=state.N.loc[2026]
+         assert (reference.real_gdp_trn,reference.nominal_gdp_trn)==(580.,600.)
+         ps=price.begin(2026,ANCHOR)
+@@ -599,6 +608,7 @@
+                 cash_rows.append(trial.cash_result["annual"])
+                 for key in cash_tables:
+                     cash_tables[key].extend(trial.cash_result[key])
++            capture_financial_movements(trial.led)
+             state,prod,price,fin,medical=trial,opening,pp,fiscal,next_medical
+         if cash_enabled:
+             pd.DataFrame(cash_rows).to_csv(eq/"Cash_Annual.csv",index=False)
+@@ -631,6 +641,8 @@
+         pd.DataFrame(fiscal_out).to_csv(eq/"Kernel_ON_Fiscal.csv",index=False)
+         pd.DataFrame(history).to_csv(eq/"Iterations.csv",index=False)
+         pd.DataFrame(state.led.flows,columns=["year","payer","payee","item","amount_nominal_trn"]).to_csv(eq/"Transactions.csv",index=False)
++        pd.DataFrame(financial_movements, columns="year sector loan_draw loan_repay bond_issue nonfin_bond_purchase".split()).to_csv(
++            eq/"Financial_Movements.csv", index=False)
+         pd.DataFrame(state.led.snapshots,columns=["year","sector","instrument","open_asset","open_liability",
+                      "close_asset","close_liability","flow","revaluation"]).to_csv(eq/"Balance_Sheets.csv",index=False)
+         pd.DataFrame(state.unpaid,columns=["year","debtor","creditor","item","accrued","unpaid"]).to_csv(eq/"Bilateral_Arrears.csv",index=False)

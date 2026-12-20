@@ -1,0 +1,22 @@
+PASS T1 budget competition in fixed order, finite liquidity (V1) 
+PASS T2 net-score order allocates the same pool differently (V2) 
+PASS T3 below-hurdle candidate excluded, request kept as unmet (V3) 
+PASS T4 credit screen by repayment capacity (V4) 
+PASS T4b negative repayment capacity rejected 
+PASS T4c existing debt above the limit rejected (not masked as zero room) 
+PASS T4d collateral unconfirmed rejected 
+PASS T5 loan creates a loan and the deposit liability (V5) 
+PASS T6 external claim purchase: discount is the seller's loss, claim booked at price (V6) 
+PASS T7 recovery to the current holder, then a loss against equity (V7) 
+PASS T8 repayment reduces loan and borrower deposit (V8) 
+PASS T8b repayment above the borrower's deposit refused (no fictitious funds) 
+PASS T9 wish/application/approval/execution are distinct stages, once each (V9) 
+PASS T9b a stage without the previous stage, or above it, is refused 
+PASS T10 zero liquidity: nothing approved, all requests kept as unmet (V10) 
+PASS T11 a claim has one current holder; second registration (previous seller) rejected; recovery goes to the holder 
+PASS T12 risk-adjusted yield with loss multiplier 
+PASS T13 trial/commit and duplicate commit rejection 
+PASS T13b discard 
+PASS T13c OFF preserves state 
+PASS T14 500 random allocations: liquidity never exceeded, approved within request, unmet + approved = requested violations 0
+TOTAL 21 PASS 21 FAIL 0

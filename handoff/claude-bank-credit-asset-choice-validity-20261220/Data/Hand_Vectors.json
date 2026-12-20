@@ -1,0 +1,11 @@
+{"_note": "Fixed by hand before the first test run (trillion JPY).",
+ "V1_budget_competition": {"liquidity": 10.0, "liq_coef": 0.2, "cap_vol": 1000.0, "order": ["A", "B", "C"], "requested": {"A": 30.0, "B": 30.0, "C": 30.0}, "approved": {"A": 30.0, "B": 20.0, "C": 0.0}, "liquidity_left": 0.0},
+ "V2_score_order": {"liquidity": 4.0, "liq_coef": 0.2, "scores": {"A": 0.01, "B": 0.05, "C": 0.03}, "requested": {"A": 10.0, "B": 10.0, "C": 10.0}, "approved": {"B": 10.0, "C": 10.0, "A": 0.0}},
+ "V3_hurdle": {"liquidity": 100.0, "liq_coef": 0.2, "scores": {"A": 0.0, "B": 0.05}, "hurdle": 0.001, "requested": {"A": 10.0, "B": 10.0}, "approved": {"A": 0.0, "B": 10.0}},
+ "V4_screen": {"request": 50.0, "repay_capacity": 10.0, "payback_years": 3.0, "approved": 30.0, "neg_capacity_approved": 0.0, "over_limit_approved": 0.0},
+ "V5_loan_entries": {"x": 5.0, "bank_loan_asset": 5.0, "borrower_deposit": 5.0, "bank_deposit_liability": 5.0},
+ "V6_claim_purchase": {"face": 10.0, "price": 8.0, "seller_deposit": 8.0, "bank_claim": 8.0, "seller_equity_change": -2.0},
+ "V7_recovery_and_loss": {"claim": 8.0, "recovered": 3.0, "loss": 1.0, "bank_claim_after": 4.0, "bank_equity_change": -1.0},
+ "V8_repay": {"x": 4.0, "loan_before": 10.0, "loan_after": 6.0, "borrower_deposit_before": 7.0, "borrower_deposit_after": 3.0},
+ "V9_pipeline": {"wish": 100.0, "applied": 80.0, "approved": 50.0, "executed": 40.0},
+ "V10_zero_liquidity": {"liquidity": 0.0, "approved_total": 0.0, "unmet": 90.0}}

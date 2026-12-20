@@ -1,0 +1,5 @@
+Initial failures / corrections (disclosed; none loosened a tolerance)
+1. First analyze run: the 2051 C1E1 binding line printed operating cash raw 0.0 (wrong column index: printed the investment budget). Index corrected to the operating-cash column (-30.228). No value in a CSV was affected.
+2. First analyze run: the "cash before credit" identity (max(0,raw)+draw+external sale cash-gov purchase) differs from the Work's own column by up to 22.3 trn (first mismatch C1E1 2038 and C2E1 2035). The check is kept as INFO with the first mismatching years named; another term of the Work enters and is not identified here. The budget identity (cash + legacy room + native approval) holds to 8e-11.
+3. Unit tests: 21/21 on the first run (Logs/tests_first_run.log identical to Logs/tests.log). Hand vectors (Data/Hand_Vectors.json) were written before the first run.
+4. L1 (credit screening, payback 1/3/5 years x operating cash) is non-binding on every fixed request: L1 = L0 in every case. Reported as a result, not as a failure; the screen is a diagnostic assumption.

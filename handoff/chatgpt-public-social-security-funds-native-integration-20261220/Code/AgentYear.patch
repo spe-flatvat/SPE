@@ -1,0 +1,35 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -381,6 +381,7 @@
+         from Finance import limits
+         p["interest_limits"] = limits(a.statistics)
+     cash_rows = []
++    public_ss_annual, public_ss_bilateral = [], []
+     cash_tables = {k: [] for k in ("ledger", "repayments", "unpaid_lines", "memo_closure_residual",
+                                    "noncash", "negative_funding", "reserve_drawn")}
+     asset_mode=os.getenv("SPE_ASSET", "")
+@@ -496,6 +497,8 @@
+         if cash_enabled:
+             apply_cash(state, None, 2026)
+             cash_rows.append(state.cash_result["annual"])
++            public_ss_annual.extend(state.cash_result.get("public_ss_annual",[]))
++            public_ss_bilateral.extend(state.cash_result.get("public_ss_bilateral",[]))
+             for key in cash_tables:
+                 cash_tables[key].extend(state.cash_result[key])
+         else:
+@@ -868,10 +871,15 @@
+             if cash_enabled:
+                 assert cash_rows[-1]["year"] + 1 == year
+                 cash_rows.append(trial.cash_result["annual"])
++                public_ss_annual.extend(trial.cash_result.get("public_ss_annual",[]))
++                public_ss_bilateral.extend(trial.cash_result.get("public_ss_bilateral",[]))
+                 for key in cash_tables:
+                     cash_tables[key].extend(trial.cash_result[key])
+             capture_financial_movements(trial.led)
+             state,prod,price,fin,medical=trial,opening,pp,fiscal,next_medical
++        if os.getenv("SPE_PUBLIC_SS",""):
++            pd.DataFrame(public_ss_annual).to_csv(eq/"Public_SS_Annual.csv",index=False)
++            pd.DataFrame(public_ss_bilateral).to_csv(eq/"Public_SS_Bilateral.csv",index=False)
+         if cash_enabled:
+             pd.DataFrame(cash_rows).to_csv(eq/"Cash_Annual.csv",index=False)
+             schemas = {

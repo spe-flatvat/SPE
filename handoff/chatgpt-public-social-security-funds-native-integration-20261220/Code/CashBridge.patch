@@ -1,0 +1,14 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -183,6 +183,11 @@
+             (year,k,accrued[k],transformed[k],cash[k],paid_old[k],financing.get(k,0.),
+              removed[k],memo[k]) for k in sorted(sectors)
+         ]
++    ss_mode=os.getenv("SPE_PUBLIC_SS","")
++    if ss_mode:
++        from NativeSS import account
++        result["public_ss_annual"], result["public_ss_bilateral"] = account(
++            year, opening, closing, result, financing, ledger.A["SS"]["OTHER"], ss_mode)
+     # Orders and financing transactions are excluded from the operating-income
+     # correction. Repayments move cash without creating new income or output.
+     gap = defaultdict(float)

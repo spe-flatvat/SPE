@@ -1,0 +1,31 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -23,7 +23,7 @@
+     return deposits
+ 
+ 
+-def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode=""):
++def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -89,10 +89,18 @@
+         from Enterprise import accrue, close
+         settlement_claims, enterprise_accrual, enterprise_tax = accrue(
+             year, settlement_claims, enterprise_basis, enterprise_mode, noncash)
++    if fin_dividend_limit is not None:
++        from FINDividends import apply_limit, restore
++        opening_for_settlement, claims_for_settlement, controls = apply_limit(
++            opening, settlement_claims, year, fin_dividend_limit)
++    else:
++        opening_for_settlement, claims_for_settlement = opening, settlement_claims
+     closing, result = settlement(
+-        opening, year, settlement_claims, financing, options, SHARES,
++        opening_for_settlement, year, claims_for_settlement, financing, options, SHARES,
+         noncash,
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
++    if fin_dividend_limit is not None:
++        restore(closing, result, controls, year)
+     if enterprise_mode:
+         result["enterprise_profit"] = close(year, enterprise_accrual, result, opening, closing)
+         result["enterprise_tax_target"] = enterprise_tax

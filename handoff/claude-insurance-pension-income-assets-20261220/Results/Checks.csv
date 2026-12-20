@@ -1,0 +1,33 @@
+check,status,value,tolerance,note
+SNA FY2024 FIN: pension-entitlement adjustment = net contributions - benefits,PASS,-0.8662 vs -0.8662,1e-3,an accounting identity of non-cash reserve change; it is not household cash income and is not added to income
+FoF 14 liabilities: extracted reserve/entitlement items vs total,INFO,itemised 584.19 vs total 696.63; difference 112.45,,"the difference is not itemised in the extract (pension-insurance entitlements appear in both the insurance and the pension-fund view, plus other items); left UNIDENTIFIED, not allocated"
+"FoF 14 assets - liabilities (net, observed, unidentified residual of the sector)",INFO,-15.3921,,assets below liabilities by about 15 trillion in the FoF scope (pension funds have a negative claim on the pension manager); not reconciled further
+C1K1 insurance/pension bond and policy-reserve counter-liability identical to the Claude reclassification (233.585),PASS,233.585033/233.585033,1e-6,
+C1K1 bond and reserve constant 2027-55 (no trades) and custody = cumulative paid coupon; bank custody liability = insurer + BOJ custody,PASS,coupon paid 42.3092,1e-9,
+C1K3 insurance/pension bond and policy-reserve counter-liability identical to the Claude reclassification (233.585),PASS,233.585033/233.585033,1e-6,
+C1K3 bond and reserve constant 2027-55 (no trades) and custody = cumulative paid coupon; bank custody liability = insurer + BOJ custody,PASS,coupon paid 47.5087,1e-9,
+C2K1 insurance/pension bond and policy-reserve counter-liability identical to the Claude reclassification (233.585),PASS,233.585033/233.585033,1e-6,
+C2K1 bond and reserve constant 2027-55 (no trades) and custody = cumulative paid coupon; bank custody liability = insurer + BOJ custody,PASS,coupon paid 42.4605,1e-9,
+C2K3 insurance/pension bond and policy-reserve counter-liability identical to the Claude reclassification (233.585),PASS,233.585033/233.585033,1e-6,
+C2K3 bond and reserve constant 2027-55 (no trades) and custody = cumulative paid coupon; bank custody liability = insurer + BOJ custody,PASS,coupon paid 46.1738,1e-9,
+request value re-derived: C2K3 cumulative paid coupon to insurance/pension,PASS,46.1738,5e-3,
+C1K1 public social-security funds: 2026 balance-sheet rows (5) and cash columns (22) equal the K0 reference (reclassification does not change public funds),PASS,,1e-9,
+C2K1 public social-security funds: 2026 balance-sheet rows (5) and cash columns (24) equal the K0 reference (reclassification does not change public funds),PASS,,1e-9,
+Sector_Book contains no public social-security sector (SS_*): reclassification touched BANK/INS_PENSION/BOJ only,PASS,,,
+C1K3 P1/P2 insurer own funds stay zero every year (reserve attribution and payables balance the assets),PASS,1.1368683772161603e-13,1e-9,
+C1K3 P2 liquidity never negative; purchases <= investable and <= market unabsorbed,PASS,,,
+"C1K3 P2 replay through the double-entry functions equals the scalar path (liquid, bond, reserve, payable)",PASS,5.684341886080802e-14,1e-9,
+"C1K3 P2 replay: policy claims HH asset = INS+BANK reserve liability, consolidated books balanced",PASS,0.0,1e-9,HH policy claim opened at 233.585 only; consolidated identity holds when it does
+C1K3 P2 purchase of market-unabsorbed new issue,INFO,32.26 of 32.26 (100.0%),,"premium/benefit scaled by identified reserve share; first-order, government debt service on the new holdings not re-derived"
+C1K3 P1 household deposit effect of the parallel premium/benefit ledger,INFO,8.622,,observed net contributions < benefits so households receive net cash; NOT applied to the Work's flows (parallel ledger)
+C2K3 P1/P2 insurer own funds stay zero every year (reserve attribution and payables balance the assets),PASS,5.684341886080802e-14,1e-9,
+C2K3 P2 liquidity never negative; purchases <= investable and <= market unabsorbed,PASS,,,
+"C2K3 P2 replay through the double-entry functions equals the scalar path (liquid, bond, reserve, payable)",PASS,1.1368683772161603e-13,1e-9,
+"C2K3 P2 replay: policy claims HH asset = INS+BANK reserve liability, consolidated books balanced",PASS,0.0,1e-9,HH policy claim opened at 233.585 only; consolidated identity holds when it does
+C2K3 P2 purchase of market-unabsorbed new issue,INFO,36.03 of 37.26 (96.7%),,"premium/benefit scaled by identified reserve share; first-order, government debt service on the new holdings not re-derived"
+C2K3 P1 household deposit effect of the parallel premium/benefit ledger,INFO,8.643,,observed net contributions < benefits so households receive net cash; NOT applied to the Work's flows (parallel ledger)
+P3 sensitivity: purchases never exceed unabsorbed; unpaid benefits are retained (not credited) where liquidity is insufficient,PASS,,,
+P3 upper-scope share with benefits x2: unpaid benefits are retained as payables,INFO,max unpaid 302.63,,shows that the insurer cannot pay or invest when observed-scale benefits exceed identified liquidity; no credit or asset sale is invented
+Observed direction check: insurers/pension funds were net sellers of domestic debt securities in CY2025 (-2.1) while P2 buys new issue,INFO,-2.107,,"P2 is a feasibility diagnostic (available confirmed funds), not a behavioural forecast; price/yield and portfolio rules are unidentified"
+scope separation kept: public pension funds (SS_PEN) are a different sector and not mixed with private pension funds/insurance,PASS,,,
+"unidentified: insurer/pension split of FIN premiums/benefits, administration cost, employer vs household premium split, opening insurer cash, non-bond asset mix in the model, price/valuation",INFO,,,kept blank/zero; no residual forced

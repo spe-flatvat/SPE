@@ -1,0 +1,39 @@
+check,status,value,tolerance,note
+C1G1 offered/FIN/HH/unabsorbed/above-frame/unraised re-derived,INFO,1116.44/635.99/0.00/480.45/89.61/570.06,,2055 government payable 449.78
+C1G1 raised + unabsorbed = offered,PASS,0.0,1e-5,Work converges to a 1e-8 level annually
+C1G1 unraised = above-frame + unabsorbed,PASS,0.0,1e-5,
+C1G1 HH net bond holding increase vs purchases (new + secondary),PASS,0.0,1e-4,difference would be valuation/other flows
+C1G2 offered/FIN/HH/unabsorbed/above-frame/unraised re-derived,INFO,1114.63/94.27/1020.36/0.00/113.69/113.69,,2055 government payable 0.00
+C1G2 raised + unabsorbed = offered,PASS,0.0,1e-5,Work converges to a 1e-8 level annually
+C1G2 unraised = above-frame + unabsorbed,PASS,-0.0,1e-5,
+C1G2 HH net bond holding increase vs purchases (new + secondary),PASS,-0.0,1e-4,difference would be valuation/other flows
+C2G1 offered/FIN/HH/unabsorbed/above-frame/unraised re-derived,INFO,1117.17/930.01/0.00/187.15/123.71/310.86,,2055 government payable 416.26
+C2G1 raised + unabsorbed = offered,PASS,0.0,1e-5,Work converges to a 1e-8 level annually
+C2G1 unraised = above-frame + unabsorbed,PASS,0.0,1e-5,
+C2G1 HH net bond holding increase vs purchases (new + secondary),PASS,-0.0,1e-4,difference would be valuation/other flows
+C2G2 offered/FIN/HH/unabsorbed/above-frame/unraised re-derived,INFO,1110.67/155.18/955.48/0.00/127.24/127.24,,2055 government payable 118.33
+C2G2 raised + unabsorbed = offered,PASS,0.0,1e-5,Work converges to a 1e-8 level annually
+C2G2 unraised = above-frame + unabsorbed,PASS,-0.0,1e-5,
+C2G2 HH net bond holding increase vs purchases (new + secondary),PASS,-0.0,1e-4,difference would be valuation/other flows
+G2 HH new purchases 1020.36 / 955.48 re-derived,PASS,1020.364 / 955.482,5e-3,
+"FY2025 liabilities: GG 国債・財投債 + FI 国債・財投債 = long-term central government + FILP bond issuance (sheet 64, 2026/1Q)",PASS,933.8122 + 79.9437 vs 1013.7559,1e-6,the financial-institution-side liability is the Fiscal-Loan-Fund part of FILP bonds; resolves most of the 81.9 scope gap
+FY2025 long-term holders sum = issuance (every holder row),PASS,1013.7559 vs 1013.7559,1e-6,
+overseas 国債等 (FoF) = long-term holding + short-term bills held abroad,PASS,156.0012 = 80.2439 + 75.7573,1e-6,the 'holders > liabilities' gap came from this broader row (about 75.8) and from FI-side issuance (79.9)
+FoF household 国債・財投債 (FY) equals Work model opening HH bonds; NFC likewise,PASS,20.0373 / 9.0974,1e-6,"model HH 20.0373 and NFC 9.0974 are FY2025 observations; FIN 1291.8 and GOV 1319.1 are not observation-equal (scope: bills, local, other)"
+CY2025 (no sheet-64 quarter): holders (long-term overseas row) vs total liabilities,INFO,1023.3917 vs 1026.1778; residual 2.7861,,sheet 64 has no 2025/4Q so NPISH (FY: 2.98) cannot be separated; residual is of the NPISH order and left as is
+pension funds vs social security funds kept apart (sheet 64 social security funds = public; private pension funds are inside financial institutions),INFO,SS funds 73.427; insurance&pension (debt sec proxy) 236.878,,no mixing of the two; the FI-ex-BOJ gov-bond split among DTI/INS/OFI is UNIDENTIFIED and only proxied
+K1 consolidated bonds/loans/deposits/fund liabilities unchanged by the reclassification,PASS,,1e-9,
+"K1 consolidated reserves: asset equals liability (internal pair cancels, no net reserve creation in the consolidated view)",PASS,394.859,1e-9,
+"K1 net worth unchanged for DTI, GOV, HH (no fictitious net worth, government debt and deposits unchanged)",PASS,,1e-9,
+K1 identified central-bank swap = reserve proxy (counter-liability identified); remainder of the observed BOJ share has no identified funding,INFO,swapped 394.86 of 760.12; unidentified 365.26,,"BOJ funding by currency/government deposit/other liabilities is not matched to model accounts: left in the DTI aggregate and flagged, not forced"
+K1 insurance/pension reclassification limited by the identified FUND counter-liability,INFO,"moved 233.59 of proxy 233.59; unidentified 0.00; other-financial 19.55 (no identified counter, kept in DTI aggregate)",,"the insurance share is a debt-security proxy, not an observed government-bond holding"
+K1 DTI reserve/deposit ratio equals the model reserve proxy (credit capacity unchanged by reclassification),PASS,0.263189,,reclassification is not a behavioural change: no capacity gain; consolidated views identical
+model opening FIN equity (balance-sheet residual) vs credit-engine equity,INFO,-15.87 vs 200.14,,"the Work's balance sheet carries a balancing OTHER item; engine equity is a separate proxy: not reconciled, not tuned"
+coupon attribution on the reclassified opening stock (existing coupon only) and BOJ remittance sensitivity,INFO,"BOJ share 0.306, INS 0.181",,"attribution only: remittance is a government cash return, it is not added to government funds in any case here (no double counting with the Work's coupon flow); the model books reserve interest at 0"
+C1G1 market unabsorbed absorbed by HH(5% diag)/NFC (K2): remaining,INFO,"480.45 -> HH 402.63, NFC 22.23, left 55.59",,HH purchase reduces HH deposits by the same amount
+C2G1 market unabsorbed absorbed by HH(5% diag)/NFC (K2): remaining,INFO,"187.15 -> HH 137.74, NFC 0.00, left 49.41",,
+K3 potential from observed-flow scaling (INS+OFI from FI-ex-BOJ flow x proxy share; ROW 国債等 flow) vs remaining: coverage ratio C1G1,INFO,uncapped potential 802.0 vs remaining 55.6; C2G1 802.4 vs 49.4,,"observed 2025-scale non-bank flows (GDP-scaled) would be of this size if funded; model has no INS/ROW funding source (premium/benefit flows, yen deposits, BOP), so they stay unexecuted"
+"sectors with no confirmed funding path in the model are zero: central bank (no authority), insurers/pension, other financial, overseas",PASS,0,,"BOJ underwriting, reserve creation and automatic BOP are zero in the Work series (Government_Market_Annual boj_underwriting, reserves_added)"
+Work series: central-bank underwriting and reserve creation sums,PASS,0.0,0,
+C1G1 K2 cumulative HH purchases never exceed HH deposits (confirmed funds),PASS,402.626861,1e-9,deposits not reduced further in this static first-order view: later-year headroom is not re-derived
+C2G1 K2 cumulative HH purchases never exceed HH deposits (confirmed funds),PASS,137.739769,1e-9,deposits not reduced further in this static first-order view: later-year headroom is not re-derived

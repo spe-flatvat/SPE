@@ -1,0 +1,7 @@
+Checker-side initial failures / deviations (disclosed, tolerances not loosened)
+1. analyze.py first run: KeyError for sheet-41 cells O54-O56 (wrong cells guessed). Corrected to J54-J56 (2025FY debt-securities by holder: deposit-takers, insurance/pension, other financial intermediaries). No tolerance involved.
+2. K2 first version let households absorb the whole market-unabsorbed amount (C1G1 480.45) because the Work's hh_combined_wish (wish for new issue + existing-bond purchases) was used without deducting the existing-bond purchases the Work already made (hh_secondary): a double use of one household budget. Fixed with shared_budget (existing-bond purchases first). Result: C1G1 HH 402.63, left 55.59.
+3. K3 first coverage figure was capped by the remaining amount (ratio 1.000, meaningless); replaced by the uncapped observed-scale potential (802.0 / 802.4 cumulative).
+4. A vacuous "or True" in one analysis check and a placeholder line in the remittance loop were found in self-review and removed; the check now evaluates genuinely (it is an identity by construction, labelled so).
+5. tests.py: the T12 assertion contained a redundant disjunction; simplified. All 28 tests PASS in the final run; hand vectors (Data/Hand_Vectors.json) were fixed before the first run and not changed.
+6. Declared tolerance for observed reconciliation 1e-6 trillion JPY: met for FY2025 (exact). CY2025 holder-vs-liability residual 2.786 (NPISH order, 2.98 FY) is INFO, not forced.

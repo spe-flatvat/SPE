@@ -1,0 +1,9 @@
+{"_note": "Fixed by hand before the first test run.",
+ "base": {"DTI": {"BOND_A": 100, "LOAN_A": 50, "DEP_L": 120, "FUND_L": 20, "other_equity": 10}},
+ "V1_swap_BOJ_x30": {"DTI_BOND": 70, "DTI_RES": 30, "BOJ_BOND": 30, "BOJ_RESL": 30, "reserves_total_change": 0},
+ "V2_boj_buy_existing_x10": {"seller_BOND": 60, "seller_RES": 40, "BOJ_BOND": 40, "BOJ_RESL": 40, "reserve_creation": 10},
+ "V3_tax_x5": {"payer_DEP": 95, "bank_DEPL": 115, "bank_RES": 35, "BOJ_RESL": 35, "GOVDEP": 5},
+ "V4_interbank_x7": {"A_RES": 23, "B_RES": 7, "BOJ_RESL": 30},
+ "V5_boj_income": {"bonds": 40, "coupon": 0.01, "reserves": 40, "rate": 0.005, "expenses": 0.1, "income": 0.1, "remit": 0.1, "loss_case_income": -0.4, "carried": 0.4},
+ "V6_budget": {"insurer": 7.0, "foreign_conf_5_limit_3": 3.0, "shared_8_req_5_4": [5.0, 3.0, 0.0]},
+ "V7_cash_split": {"coupon": 0.7, "valuation": -2.0, "face_after": 90.0}}

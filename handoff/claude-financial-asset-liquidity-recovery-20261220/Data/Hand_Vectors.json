@@ -1,0 +1,133 @@
+{
+ "_note": "Paper arithmetic fixed BEFORE running tests (independent of the code). trn JPY.",
+ "base_fin": {
+  "equity": 100,
+  "reserves": 60,
+  "deposits": 300,
+  "loans_dom": 740,
+  "bonds": 700,
+  "other_liab": 1100,
+  "assets": 1500,
+  "k_min": 0.0371,
+  "liq_min": 0.15,
+  "leak": 0.05,
+  "cap_capital": 1195.4177897574125,
+  "cap_liquidity": 75
+ },
+ "T8_shared": {
+  "cap": 75,
+  "ext_first": {
+   "ext": 60,
+   "dom": 15
+  },
+  "dom_first": {
+   "dom": 50,
+   "ext": 25
+  }
+ },
+ "T9_purchase40": {
+  "assets": 1540,
+  "deposits": 340,
+  "ext_claims": 40,
+  "encumbrance": 2.0,
+  "cap_liquidity": 35,
+  "cap_capital": 1155.4177897574125
+ },
+ "T10_recover10": {
+  "ext_claims": 30,
+  "deposits": 330,
+  "assets": 1530,
+  "encumbrance": 1.5,
+  "cap_liquidity": 45,
+  "reserves": 60
+ },
+ "T11_sell20": {
+  "bonds": 680,
+  "deposits": 320,
+  "assets": 1520,
+  "cap_liquidity": 50
+ },
+ "T13_fund25": {
+  "reserves": 85,
+  "borrowing": 25,
+  "assets": 1525,
+  "cap_liquidity": 200
+ },
+ "T5_provision": {
+  "balance": 10,
+  "provision": 4,
+  "cash": 0,
+  "equity_change": -4,
+  "net_carrying": 6,
+  "write_off4": {
+   "balance": 6,
+   "provision": 0,
+   "legal_memo": 10,
+   "extra_equity_hit": 0
+  },
+  "write_off5": {
+   "balance": 5,
+   "extra_equity_hit": 1.0
+  },
+  "cap_capital_after_provision4_on_T9_state": 1051.6010781671157
+ },
+ "T6_valuation": {
+  "face": 10,
+  "factor": 0.8,
+  "carrying": 8,
+  "valuation": -2,
+  "face_after": 10
+ },
+ "T7_interest": {
+  "exports_contract": 0.2,
+  "exports_no_basis": 0,
+  "dividend_with_rate": 0,
+  "rate_none": 0
+ },
+ "T3_due": {
+  "unknown": "UNKNOWN_DUE",
+  "y2029": "NOT_YET_DUE",
+  "y2030": "DUE",
+  "y2031": "PAST_DUE",
+  "settled": "SETTLED"
+ },
+ "T1_fifo": {
+  "claims": {
+   "2027": 5,
+   "2028": 10
+  },
+  "funds12": [
+   5,
+   7,
+   3,
+   0
+  ],
+  "funds0": [
+   0,
+   0
+  ],
+  "funds20": [
+   5,
+   10,
+   5
+  ]
+ },
+ "T19_dividend": {
+  "own_cash": 3,
+  "due": 10,
+  "paid": 3,
+  "payable": 7
+ },
+ "T15_hh": {
+  "deposits": 500,
+  "floor": 400,
+  "ext_claims": 100,
+  "debt": 50,
+  "liquid": 100,
+  "net_worth": 550,
+  "cash_equivalent": 500,
+  "share": 0.3,
+  "headroom": 30
+ },
+ "_correction": "T5 cap_capital_after_provision4_on_T9_state corrected from 1051.5876010781671 (paper slip: 96/0.0371 = 2587.60108, not 2587.58760) to 1051.6010781671157 after the first test run flagged it; the code value was right."
+}

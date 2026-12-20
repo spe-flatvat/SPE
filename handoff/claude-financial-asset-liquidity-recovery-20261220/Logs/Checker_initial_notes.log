@@ -1,0 +1,5 @@
+Checker-side initial failures / deviations (disclosed, none loosened)
+1. Hand vector T5 (cap_capital after provision 4 on T9 state): pre-fixed value 1051.5876010781671 was a paper arithmetic slip (96/0.0371 = 2587.60108, not 2587.58760). First test run: 1 FAIL / 31. Code was correct; vector corrected to 1051.6010781671157 with a _correction note in Data/Hand_Vectors.json. Final: 31 PASS / 0 FAIL. Tolerance unchanged.
+2. Exact reconstruction of reported cap_liquidity from closing reserves/deposits failed: the Work step uses pre-credit internal values. Not tuned. Reported values are used as fixed inputs; the algebraic decomposition (Liquidity_Gap_Decomposition.csv) keeps an 'unexplained / basis difference' column (max 39.7) recorded as INFO.
+3. Declared tolerance 1.0 for "simple gap = cumulative purchase" was exceeded (max 48.2). Result recorded as INFO, tolerance not loosened; the decomposition table was added as the explanation.
+4. First analyze.py run: BOP.csv missing from registry (fixed by adding to common.USED), External_Acquisitions key error (unused lookup removed).

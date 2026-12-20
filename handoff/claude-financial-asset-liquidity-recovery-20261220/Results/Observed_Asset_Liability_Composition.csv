@@ -1,0 +1,27 @@
+sector,item,value_or_ratio,basis
+deposit-taking institutions (FoF 12),total,2426.677,"OBSERVED 2025CY end, JPY trn, nominal, resident sector"
+deposit-taking institutions (FoF 12),cash_dep,620.7174,"OBSERVED 2025CY end, JPY trn, nominal, resident sector"
+deposit-taking institutions (FoF 12),loans,1029.9545,"OBSERVED 2025CY end, JPY trn, nominal, resident sector"
+deposit-taking institutions (FoF 12),debt_sec,285.9123,"OBSERVED 2025CY end, JPY trn, nominal, resident sector"
+deposit-taking institutions (FoF 12),equity_fund,131.9831,"OBSERVED 2025CY end, JPY trn, nominal, resident sector"
+deposit-taking institutions (FoF 12),foreign_sec,150.0843,"OBSERVED 2025CY end, JPY trn, nominal, resident sector"
+deposit-taking institutions (FoF 12),liab_total,2505.2524,"OBSERVED 2025CY end, JPY trn, nominal, resident sector"
+deposit-taking institutions (FoF 12),deposits,1732.8121,"OBSERVED 2025CY end, JPY trn, nominal, resident sector"
+central bank (FoF 11),total,710.8956,OBSERVED
+central bank (FoF 11),loans,80.0221,OBSERVED
+central bank (FoF 11),jgb,503.0062,OBSERVED
+central bank (FoF 11),liab,665.7977,OBSERVED
+central bank (FoF 11),cash_dep,601.3164,OBSERVED
+central bank (FoF 11),cash,125.2404,OBSERVED
+central bank (FoF 11),boj_current,470.9445,OBSERVED
+insurance & pension funds (FoF 14),total,686.1256,OBSERVED
+insurance & pension funds (FoF 14),loans,42.6109,OBSERVED
+insurance & pension funds (FoF 14),debt_sec,245.3114,OBSERVED
+insurance & pension funds (FoF 14),equity_fund,124.7916,OBSERVED
+insurance & pension funds (FoF 14),foreign_sec,145.1734,OBSERVED
+ratio,deposit-takers cash&deposits asset / deposit liabilities,0.3582,includes interbank and cash; NOT a settlement-balance ratio
+ratio,BOJ current accounts (all holders) / deposit-takers deposit liabilities,0.2718,upper reference: holders other than deposit-takers are included
+ratio,(cash&deposits + debt securities) / deposit liabilities,0.5232,broader liquid-asset concept; not adopted
+ratio,foreign securities / total assets,0.0618,OBSERVED composition
+model,"E2 reserves / deposits 2027, 2045, 2055",0.2582 / 0.1432 / 0.1359,"diagnostic reserve proxy (Work); liq_min 0.15 is an assumption, not observed"
+model,"E2 capital ratio 2027, 2045, 2055",0.0807 / 0.1431 / 0.1897,equity/assets proxy; not a regulatory capital ratio; no observed counterpart in these tables

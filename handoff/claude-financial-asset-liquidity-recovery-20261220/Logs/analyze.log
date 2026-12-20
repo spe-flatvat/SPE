@@ -1,0 +1,29 @@
+PASS E2 bank acquisition cumulative re-derived 591.776558 
+PASS E2 domestic NFC demand 2050-55 re-derived 354.327888 
+PASS E2 I_firm 2055 re-derived 72.76207 
+PASS R2 I_firm 2055 re-derived 153.747291 
+PASS E2 real GDP 2055 re-derived 430.873404 
+PASS R2 real GDP 2055 re-derived 446.708885 
+PASS E2 HH consumption 2055 re-derived 333.527241 
+PASS R2 HH consumption 2055 re-derived 272.957764 
+PASS E2 bank purchase first zero year 2046 2045 is the partial year
+INFO simple gap (R2-E2 liquidity capacity) vs cumulative bank purchase: max abs residual while E2 cap>0 48.2373 purchases explain most of the gap but not all: reserves, encumbrance and other deposit differences enter (next table)
+INFO gap decomposition into reserves / encumbrance / purchase deposits / other deposits (max abs unexplained) 39.729 algebra of cap=(reserves-enc-0.15*deposits)/0.2 on reported closing values; unexplained part is the basis difference of the fixed step (pre-credit values)
+INFO first year liquidity capacity is 0 (E2 / R2) 2045 / 2051 the reserve proxy erodes in R2 too: deposits grow, the reserve proxy does not
+INFO capital ratio vs diagnostic minimum 0.0371 (E2 minimum over years) 0.0807 capital never binds; binding label is liquidity in 2050-2055
+PASS 2045 purchase cut is liquidity-bound (binding component) fin_domestic_liquidity 
+INFO E2 unfunded investment 2050-55 (sum F_unfunded) 370.702 wanted-minus-realised 370.702
+INFO E2 minus R2 in 2055: investment / consumption / capital / real GDP -80.985 / 60.569 / -208.494 / -15.835 composition shift: consumption up, investment down; sign of the sum is not a target
+INFO E2 HH deposits 2055 minus R2 254.731 NFC paid in E2 until 2045 so wages were not arrears; HH keep more deposits and consume more
+PASS domestic credit 2050-55: E2 approved total 0.0 approved is zero because the shared liquidity capacity is zero, not because borrower limits bind
+INFO actual FIN settlement shortage in E2 is limited to dividend payables 159.316 customer deposits and purchases are never short of settlement; the 2046 stop is a proxy-ratio bind. R2 shows the same dividend shortage in 2055
+INFO FoF deposit-takers balance sheet closes (assets listed vs total) 208.0254 remainder = other assets not extracted; sectors are never mixed
+PASS E2 external claim portfolio 2055 sum equals cumulative purchases 591.776558 trade credit 513.007, dividend receivable 78.770; all due dates unknown; recovery 0
+PASS recovery in fixed E2 (sum bank_recovered) 0.0 
+PASS recovery-only on fixed E2: ROW funds (dep_ROW) recover 0.0 no ROW source after 2026: zero recovery is kept; the function is shown with funds in Test_Results
+INFO diagnostic provision (non-cash) leaves liquidity capacity unchanged and capital non-binding max provision 295.9; min cap_capital after 3214.9 assumptions: due=origin+1y, LGD 0.5; neither observed; provision is not cash and does not restore liquidity
+INFO liquidity formation only: cumulative securities sales needed to run extra purchases and domestic credit (2045-55) 952.455 extra capacity used 714.3 of wanted 714.3; HH deposits fall by the same amount (first-order, consumption feedback not computed)
+INFO HH surplus coverage of required sales (max share of liquid surplus) 0.4919 HH asset choice is not evidenced: diagnostic only, not adopted
+INFO NFC fund room: unfunded investment 2050-55 vs domestic credit demand 2050-55 370.702 vs 354.328 demand exceeds the realised unfunded investment; the demand also covers other NFC outlays
+PASS BOP residual is displayed and not filled; domestic assignment is not counted as national net acquisition max |residual_open_scope| 32.554 fixed Work BOP table
+CHECKS 28 PASS 15 INFO 13 FAIL 0

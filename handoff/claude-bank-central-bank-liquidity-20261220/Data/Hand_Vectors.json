@@ -1,0 +1,10 @@
+{"_note": "Fixed by hand before the first test run (trillion JPY).",
+ "V1_liquidity": {"reserves": 100, "encumbered": 5, "liq_min": 0.1, "deposits": 800, "leak": 0.08, "raw": 15, "free": 15, "capacity": 83.33333333333333, "deposits_high": 1000, "raw_high": -5, "free_high": 0, "capacity_high": 0},
+ "V2_interbank": {"x": 10, "consolidated_reserve_change": 0, "consolidated_deposit_change": 0, "to_gov_reserve_change": -10, "to_gov_deposit_change": -10},
+ "V3_loan": {"x": 20, "loan": 20, "deposit": 20, "reserve_change_inside_fin": 0, "reserve_change_outside": -20},
+ "V4_boj_lend": {"collateral_face": 200, "eligible_share": 0.5, "haircut": 0.1, "pledged": 30, "capacity": 60, "request_high": 80, "approved_high": 60, "request_low": 40, "approved_low": 40, "no_collateral_approved": 0},
+ "V5_pledge": {"holdings": 100, "first": 60, "second_refused": 50, "release": 20, "second_after_release": 50, "pledged_after": 90},
+ "V6_interest": {"borrow": 60, "borrow_rate": 0.005, "reserve": 200, "reserve_rate": 0.001, "cost": 0.3, "income": 0.2, "net": -0.1},
+ "V7_sale": {"x": 10, "liq_min": 0.1, "customer_pool_gain": 1.0, "reserve_change": 0, "bond_change": -10, "deposit_change": -10},
+ "V8_repay": {"x": 20, "reserve_change": -20, "borrow_change": -20},
+ "V9_policy": {"delta_policy": 0.01, "beta_deposit": 0.3, "deposits": 1000, "reserves": 200, "boj_borrow": 50, "reserve_income": 2.0, "deposit_cost": 3.0, "borrow_cost": 0.5, "net_income_change": -1.5}}

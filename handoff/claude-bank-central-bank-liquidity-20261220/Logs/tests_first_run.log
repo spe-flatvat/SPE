@@ -1,0 +1,23 @@
+PASS T1 liquidity: signed raw, free, capacity (V1) 
+PASS T2 interbank payment cancels in the consolidated FIN (V2) 
+PASS T2b payment to a non-FIN payee drains reserves and deposits (V2) 
+PASS T3 a loan creates a loan asset and a deposit; reserves unchanged (V3) 
+PASS T3b the borrower pays outside the bank: reserves fall by the loan (V3) 
+PASS T4 collateral capacity and secured lending (V4) 
+PASS T4b no eligible collateral: nothing is lent (no unsecured replenishment) (V4) 
+PASS T4c BOJ loan: bank reserve asset and borrowing liability, BOJ loan asset and reserve liability booked together 
+PASS T5 collateral cannot be pledged twice; release frees headroom (V5) 
+PASS T6 interest on borrowing and on reserves (V6) 
+PASS T6b interest is paid in reserves 
+PASS T6c interest above the held reserves refused (no plug) 
+PASS T7 sale to a customer lowers bonds and deposits, not reserves; pool gain is liq_min x price (V7) 
+PASS T7b sale to another bank is settled in reserves and cancels in the consolidated FIN 
+PASS T7c sale without the buyer's funds or the seller's bonds refused 
+PASS T8 repayment of the BOJ loan reduces reserves and borrowing (V8) 
+PASS T9 policy-rate step: reserve income, deposit cost, borrowing cost (V9) 
+PASS T10 duplicate rate component (double counting) rejected 
+PASS T11 trial/commit and duplicate commit rejection 
+PASS T11b discard 
+PASS T11c OFF preserves state 
+PASS T12 500 random cases: lending never exceeds request or collateral headroom; free liquidity and capacity are non-negative violations 0
+TOTAL 22 PASS 22 FAIL 0

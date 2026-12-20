@@ -1,0 +1,22 @@
+--- NativeExternal.py
++++ NativeExternal.py
+@@ -29,6 +29,8 @@
+     """Trial-only successor with FCE still servicing the underlying invoices."""
+     if mode not in MODES:
+         raise ValueError(mode)
++    import os
++    choice_enabled = bool(os.getenv("SPE_CREDIT_CHOICE"))
+     existing=deepcopy(opening.get("external_assignments",[]))
+     detailed = os.getenv("SPE_NATIVE_ASSET")=="L3"
+     opening_by_owner=positions(existing)
+@@ -95,6 +97,10 @@
+             continue
+         for item,gross in list(current.items()):
+             share=min(gross,q*gross/eligible)
++            if choice_enabled and detailed:
++                from ext_claims import EPS
++                if share <= EPS:
++                    continue
+             claim=f"{year}:ROW:NFC:{item}"
+             if holder=="HH":
+                 route=settle_investor_funded(share,share,cap=share,claim=claim)

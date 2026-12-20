@@ -1,0 +1,62 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -375,6 +375,12 @@
+     ext_native = os.getenv("SPE_EXT_NATIVE","")
+     native_liq = os.getenv("SPE_NATIVE_ASSET","")
+     asset_rows = []
++    choice_mode = os.getenv("SPE_CREDIT_CHOICE", "")
++    choice_rows, capacity_rows = [], []
++    if choice_mode:
++        from NativeChoice import MODES as CHOICE_MODES
++        if native_liq != "L3" or choice_mode not in CHOICE_MODES:
++            raise ValueError("Credit choice requires L3 and C1–C4")
+     if native_liq:
+         from NativeAsset import sale_need
+         if ext_native!="E2" or native_liq not in ("L2","L3"):
+@@ -499,7 +505,7 @@
+             if native_credit:
+                 guess.extend(NativeCredit.before(credit_session))
+             if ext_native:
+-                guess.extend([0.,0.,envelope(annual[-1]["gdp_nominal"]) if ext_native!="E1" else 0.])
++                guess.extend([0.,0.,envelope(annual[-1]["gdp_nominal"]) if ext_native!="E1" and choice_mode not in ("C2","C3","C4") else 0.])
+             if native_liq:
+                 guess.append(0.)
+             converged=False
+@@ -594,11 +600,14 @@
+                     target.extend(controls)
+                 if ext_native:
+                     ext = trial.cash_result["external_positions"]
+-                    shared_bank_limit = bank_quote(ext_native, row["gdp_nominal"], credit_result,credit_session.p,ext)
++                    shared_bank_limit = (trial.cash_result["credit_choice"]["bank"] if choice_mode else
++                                         bank_quote(ext_native, row["gdp_nominal"], credit_result,credit_session.p,ext))
+                     sold=trial.cash_result["bond_sale"]["sold"] if native_liq else 0.
+                     target.extend([ext["investor_acquired"]+sold,ext["investor_acquired"]+ext["bank_acquired"],shared_bank_limit])
+                     if native_liq:
+-                        sale_control=sale_need(row["gdp_nominal"],credit_result,credit_session.p,ext,trial.cash_result["bond_sale"])
++                        sale_control=(trial.cash_result["credit_choice"]["meta"]["sale_target"]
++                                      if choice_mode and choice_mode != "C1" else
++                                      sale_need(row["gdp_nominal"],credit_result,credit_session.p,ext,trial.cash_result["bond_sale"]))
+                         target.append(sale_control)
+                 errors=[v-u for u,v in zip(guess,target)]
+                 finance = [r[key] for r in fiscal.values()
+@@ -662,6 +671,10 @@
+                             scheduled_to_date=cohort["due_cum"],
+                             normal=cohort["principal"]-cohort["due_cum"],
+                             overdue=max(0.,cohort["due_cum"]-cohort["paid"])))
++            if choice_mode:
++                chosen = trial.cash_result["credit_choice"]
++                choice_rows.extend(dict(r,year=year) for r in chosen["trace"])
++                capacity_rows.append(dict(chosen["meta"],year=year))
+             if ext_native:
+                 assert ext["bank_acquired"] <= shared_bank_limit + TOL
+                 assert ext["bank_acquired"]+ext["investor_acquired"]<=ext["common_cap"]+TOL
+@@ -746,6 +759,9 @@
+         pd.DataFrame(fiscal_out).to_csv(eq/"Kernel_ON_Fiscal.csv",index=False)
+         pd.DataFrame(history).to_csv(eq/"Iterations.csv",index=False)
+         pd.DataFrame(state.led.flows,columns=["year","payer","payee","item","amount_nominal_trn"]).to_csv(eq/"Transactions.csv",index=False)
++        if choice_mode:
++            pd.DataFrame(choice_rows).to_csv(eq/"Credit_Choice.csv",index=False)
++            pd.DataFrame(capacity_rows).to_csv(eq/"Capacity_Choice.csv",index=False)
+         if native_liq:
+             pd.DataFrame(asset_rows).to_csv(eq/"Bond_Sales.csv",index=False)
+         if ext_native:

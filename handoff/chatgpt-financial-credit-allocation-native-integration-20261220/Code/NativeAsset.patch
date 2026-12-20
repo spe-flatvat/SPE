@@ -1,0 +1,22 @@
+--- NativeAsset.py
++++ NativeAsset.py
+@@ -1,4 +1,5 @@
+ """Finite FIN-to-HH bond sales; government issuer liabilities do not change."""
++import os
+ from math import isfinite
+ 
+ from fin_liq import capacity, hh_position, sell_securities
+@@ -16,7 +17,12 @@
+     bonds = max(0.,ledger.A["FIN"]["BOND"])
+     opening_bonds = max(0.,ledger._open[("FIN","BOND")][0])
+     deposits = max(0.,sum(closing["dep"].values()))
+-    limit = min(bonds,opening_bonds*SALE_SHARE,deposits,wish,max(0.,cfg["sale_room"]))
++    mode = os.getenv("SPE_CREDIT_CHOICE", "")
++    if mode and mode != "C1":
++        from credit_choice import hh_securities_purchase
++        wish = hh_securities_purchase(max(0.,hh_available-cfg["floor"]),CASH_SHARE,.00698,0.)
++    cap = bonds if mode == "C4" else opening_bonds*SALE_SHARE
++    limit = min(bonds,cap,deposits,wish,max(0.,cfg["sale_room"]))
+     fin={"bonds":bonds,"deposits":deposits}
+     after=sell_securities(fin,limit,wish)
+     sold=fin["bonds"]-after["bonds"]

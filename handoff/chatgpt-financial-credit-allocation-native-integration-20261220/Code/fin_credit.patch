@@ -1,0 +1,28 @@
+--- fin_credit.py
++++ fin_credit.py
+@@ -63,6 +63,16 @@
+     scale = 1.0 if want <= bank_cap or want == 0 else bank_cap / want
+     a_hh *= scale; a_nfc *= scale; total = a_hh + a_nfc
+     binding = "existing_frame" if p["existing_credit_frame_on"] else ("none" if (scale == 1.0 and not borrower_limited) else ("capital" if (scale < 1.0 and cap_capital <= cap_liq) else ("liquidity" if scale < 1.0 else "borrower")))
++    choice = None
++    if "choice_mode" in x:
++        from NativeChoice import portfolio
++        raw_liquidity = s["reserves"] - encumbered - p["liq_min"] * s["deposits"]
++        approved, trace, meta = portfolio(x, p, assets_pre, s["equity"]-provision, raw_liquidity,
++                                          {"HH":cap_hh,"NFC":cap_nfc})
++        a_hh, a_nfc = approved["HH"], approved["NFC"]
++        total = a_hh + a_nfc
++        binding = "portfolio"
++        choice = dict(bank=approved["ROW"], trace=trace, meta=meta)
+     s["loans_hh"] += a_hh; s["loans_nfc"] += a_nfc; s["inc_hh"] += a_hh; s["inc_nfc"] += a_nfc; s["deposits"] += total      # loan creates deposit
+     if "cohort_year" in x:
+         for sector, draw in (("hh",a_hh),("nfc",a_nfc)):
+@@ -97,6 +107,8 @@
+                reserve_leak_memo=leak, net_interest_new=net_int_new, fisim_margin_not_added=0.0, dividends_declared=x["div_declared_fin"], dividends_paid=div_paid, dividend_limit=div_limit, dividends_payable_close=s["div_payable"],
+                equity_close=s["equity"], reserves_close=s["reserves"], deposits_close=s["deposits"], loans_hh_close=s["loans_hh"], loans_nfc_close=s["loans_nfc"], bonds_close=s["bonds"],
+                incremental_loans_close=s["inc_hh"] + s["inc_nfc"], assets_close=assets_post, capital_ratio=s["equity"] / assets_post if assets_post else float("nan"), liquidity_ratio=s["reserves"] / s["deposits"] if s["deposits"] else float("nan"))
++    if choice is not None:
++        out["choice"] = choice
+     return out, s
+ def attribute(paid, classes, holder_shares):
+     """Attribute FIN property income paid to income classes (shares from SNA labels) and to final holders only where the class label

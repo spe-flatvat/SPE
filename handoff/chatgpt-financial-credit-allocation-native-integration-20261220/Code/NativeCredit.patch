@@ -1,0 +1,25 @@
+--- NativeCredit.py
++++ NativeCredit.py
+@@ -98,7 +98,21 @@
+         x["cash_net_fin"] -= ext["bank_recovered"]
+         x["other_loans"] += ext["bank_close"]
+         x["foreign_bank_stock"] = ext["bank_close"]
+-    screen, _ = step(x, session.p, base)
++    choice_mode = os.getenv("SPE_CREDIT_CHOICE", "")
++    choice = {}
++    if choice_mode:
++        from NativeAsset import SALE_SHARE
++        from NativeExternal import envelope
++        sale = trial.cash_result["bond_sale"]
++        govt_purchase = max(0., float(trial.F["CENTRAL"].loc[year,"net_issuance"]))
++        choice = dict(choice_mode=choice_mode, external_actual=ext["bank_acquired"],
++                      external_demand=min(ext["due_eligible"], envelope(row["gdp_nominal"])),
++                      sold_actual=sale["sold"], hh_headroom=max(0.,sale["hh_available"]-sale["hh_floor"]),
++                      sale_limit=(sale["fin_bonds_before"] if choice_mode=="C4" else base["bonds"] * SALE_SHARE),
++                      government_purchase=govt_purchase, bond_coupon=.00698)
++    screen, _ = step(dict(x, **choice), session.p, base)
++    if choice:
++        trial.cash_result["credit_choice"] = screen["choice"]
+     execution = dict(x, demand_hh=row["credit_draw_hh"], demand_nfc=row["credit_draw_nfc"])
+     outcome = session.trial(year, execution)
+     result = dict(year=year, **outcome)

@@ -1,0 +1,31 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -429,6 +429,11 @@
+     loss_mode = os.getenv("SPE_CROSS_LOSS", "")
+     if loss_mode not in ("", "D1", "D2"):
+         raise ValueError(loss_mode)
++    bank_cb_mode = os.getenv("SPE_BANK_CB", "")
++    if bank_cb_mode not in ("", "M1", "M2") or bank_cb_mode and loss_mode != "D2":
++        raise ValueError("Bank-CB integration needs D2")
++    if bank_cb_mode:
++        cash_tables["Bank_Reserve_Entries"]=[]
+     if loss_mode:
+         cash_tables["Claim_Roll"]=[]
+     if asset_mode:
+@@ -550,7 +555,7 @@
+             public_ss_annual.extend(state.cash_result.get("public_ss_annual",[]))
+             public_ss_bilateral.extend(state.cash_result.get("public_ss_bilateral",[]))
+             for key in cash_tables:
+-                cash_tables[key].extend(state.cash_result[key])
++                cash_tables[key].extend(state.cash_result.get(key, []))
+         else:
+             settle_trial(state,2026)
+         def capture_financial_movements(ledger):
+@@ -980,6 +985,7 @@
+                 "domestic_coupon_basis": "year holder bond_open modeled_debt target matched",
+                 "external_asset_income_basis": "year payer payee item instrument principal_open diagnostic_yield accrual",
+                 "holder_equity": "year holder issuer opening addition closing",
++                "Bank_Reserve_Entries": "year phase counterparty item signed_proxy_flow evidence",
+                 "reinvest_equity": "year assets_open liabilities_open asset_addition liability_addition assets_close liabilities_close",
+                 "trade_offset": "year exporter importer export_invoice import_invoice symmetric_setoff",
+                 "accounting_journal": "year sector accrual_net transformed_net cash_net repayment_net financing_net noncash_removed closure_memo_net",

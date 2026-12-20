@@ -1,0 +1,42 @@
+--- NativeCredit.py
++++ NativeCredit.py
+@@ -141,6 +141,22 @@
+     if os.getenv("SPE_CROSS_LOSS") == "D2":
+         from NativeLoss import finance_provision
+         x["loss_other_target"] = finance_provision(trial.cash_state)
++    liquidity_mode = os.getenv("SPE_BANK_CB", "")
++    if liquidity_mode:
++        from NativeLiquidity import cash_components, facility
++        flows = cash_components(trial.cash_result, ext["bank_recovered"] if ext else 0.,
++                                allocation or {}, cb_plan[1]["interest_setoff"] if cb_plan else 0.)
++        from math import fsum
++        if abs(fsum(flows.values()) - x["cash_net_fin"]) > 1e-8:
++            raise ValueError(("Unidentified difference in reserve proxy bridge", year))
++        x["bank_cb_mode"] = liquidity_mode
++        # National facility terms are documented. The simulated aggregate has no award,
++        # bank-specific eligibility or pledged-lot inventory.
++        contract = facility(max(0.,-(base["reserves"] + x["cash_net_fin"]
++                            - session.p["liq_min"]*base["deposits"])), None) if liquidity_mode == "M2" else None
++        x["facility_draw"] = 0. if contract is None else contract["approved"]
++        if x["facility_draw"]:
++            raise ValueError("No verified native institution counterparty")
+     screen, _ = step(dict(x, **choice), session.p, base)
+     if choice:
+         trial.cash_result["credit_choice"] = screen["choice"]
+@@ -169,6 +185,16 @@
+         result.update(bank_cash_flow=x["cash_net_fin"],
+                       bank_reserve_close_residual=outcome["reserves_close"]-base["reserves"]
+                           -x["cash_net_fin"]+outcome["reserve_leak_memo"])
++    if liquidity_mode:
++        from NativeLiquidity import trial_record
++        result.update(facility_draw=x["facility_draw"], facility_collateral_locked=0.,
++                      facility_borrowing=0., facility_principal_paid=0., facility_interest=0.,
++                      dividend_current_paid=fin["explicit_dividend_paid"],
++                      dividend_prior_paid=fin["explicit_dividend_old_paid"],
++                      dividend_invoice_close=fin["explicit_dividend_close"],
++                      consolidated_fin_bonds=ledger.A["FIN"]["BOND"],
++                      fin_bond_excluded_pension=ledger.A["FIN"]["BOND"]-outcome["bonds_close"])
++        trial_record(trial, result, flows)
+     controls = [screen["approved_hh"], screen["approved_nfc"],
+                 outcome["principal_hh"], outcome["principal_nfc"],
+                 base["inc_hh"], base["inc_nfc"], outcome["dividend_limit"]]

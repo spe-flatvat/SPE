@@ -1,0 +1,48 @@
+--- fin_credit.py
++++ fin_credit.py
+@@ -64,7 +64,12 @@
+     a_hh = min(x["demand_hh"], cap_hh); a_nfc = min(x["demand_nfc"], cap_nfc); borrower_limited = (a_hh < x["demand_hh"]) or (a_nfc < x["demand_nfc"])
+     cap_capital = max(0.0, equity_screen / p["k_min"] - assets_pre) if p["k_min"] > 0 else float("inf")
+     encumbered = p["leak"] * x.get("foreign_bank_stock",0.) + x.get("gov_purchase_encumbrance",0.)
+-    free_liq = max(0.0, s["reserves"] - encumbered - p["liq_min"] * s["deposits"])
++    signed_liq = s["reserves"] - encumbered - p["liq_min"] * s["deposits"]
++    free_liq = max(0.0, signed_liq)
++    if x.get("bank_cb_mode"):
++        from NativeLiquidity import liquidity
++        free_liq = liquidity(s["reserves"],encumbered,p["liq_min"],s["deposits"],p["leak"])["free"]
++    screening_reserves, screening_deposits = s["reserves"], s["deposits"]
+     # R - leak*q >= liq_min*(D + q) after executing new credit q.
+     liquidity_cost = p["leak"] + p["liq_min"]
+     cap_liq = free_liq / liquidity_cost if liquidity_cost > 0 else float("inf")
+@@ -109,7 +114,15 @@
+         div_limit = min(div_limit, dividend_liquidity)
+     div_paid = x.get("settled_dividends", div_limit)
+     s["div_payable"] = due_div - div_paid
+-    s["equity"] = pre_equity - div_paid
++    if x.get("bank_cb_mode"):
++        # Retention already deducts the full declaration. Settling the resulting
++        # payable moves cash and debt with no second charge to equity.
++        pre_equity -= x["div_declared_fin"]
++        post_headroom = max(0., pre_equity - p["k_min"] * assets_post)
++        div_limit = min(div_limit, post_headroom)
++        s["equity"] = pre_equity
++    else:
++        s["equity"] = pre_equity - div_paid
+     out = dict(demand_hh=x["demand_hh"], demand_nfc=x["demand_nfc"], approved_hh=a_hh, approved_nfc=a_nfc, approved_total=total, rejected=x["demand_hh"] + x["demand_nfc"] - total,
+                binding=binding, cap_borrower_hh=cap_hh, cap_borrower_nfc=cap_nfc, cap_capital=cap_capital, cap_liquidity=cap_liq, deposits_created=total, deposits_destroyed=prin_hh + prin_nfc,
+                principal_repaid=prin_hh + prin_nfc, principal_hh=prin_hh, principal_nfc=prin_nfc, scheduled_due=sched_hh + sched_nfc,
+@@ -119,6 +132,14 @@
+                reserve_leak_memo=leak, net_interest_new=net_int_new, fisim_margin_not_added=0.0, dividends_declared=x["div_declared_fin"], dividends_paid=div_paid, dividend_limit=div_limit, dividends_payable_close=s["div_payable"],
+                equity_close=s["equity"], reserves_close=s["reserves"], deposits_close=s["deposits"], loans_hh_close=s["loans_hh"], loans_nfc_close=s["loans_nfc"], bonds_close=s["bonds"],
+                incremental_loans_close=s["inc_hh"] + s["inc_nfc"], assets_close=assets_post, capital_ratio=s["equity"] / assets_post if assets_post else float("nan"), liquidity_ratio=s["reserves"] / s["deposits"] if s["deposits"] else float("nan"))
++    if x.get("bank_cb_mode"):
++        out.update(signed_liquidity_at_screen=signed_liq,
++                   signed_capital_at_screen=equity_screen-p["k_min"]*assets_pre,
++                   proxy_at_screen=screening_reserves, deposits_at_screen=screening_deposits,
++                   proxy_encumbered=encumbered, liq_min_parameter=p["liq_min"],
++                   external_stock=x.get("foreign_bank_stock",0.),
++                   liquidity_cost_parameter=liquidity_cost, leakage_parameter=p["leak"],
++                   retention_for_equity=x["retention_fin"], other_loans=s["other_loans"])
+     if "loss_other_target" in x:
+         from credit_loss import credit_capacity
+         capacity = credit_capacity(equity_screen - p["k_min"]*assets_pre, free_liq,

@@ -1,0 +1,13 @@
+{"_note": "Hand-computed before running tests (paper arithmetic, independent of ext_settle.py). Units: trn JPY unless noted.",
+ "V1_yen_short": {"due": 10, "payer_dep": 4, "paid": 4, "unpaid": 6, "row_dep_after": 0, "nfc_dep_gain": 4},
+ "V2_yen_ample": {"due": 10, "payer_dep": 25, "paid": 10, "unpaid": 0, "row_dep_after": 15},
+ "V3_fx": {"due_jpy": 150, "rate": 150, "payer_units": 0.6, "paid_jpy": 90, "unpaid": 60, "units_paid": 0.6, "reval_rate1": 165, "valuation_jpy": 9.0, "cash": 0},
+ "V4_bank": {"due": 200, "equity": 100, "reserves": 60, "deposits": 300, "assets": 1500, "k_min": 0.0371, "liq_min": 0.15, "leak": 0.05, "cap_capital": 1195.4177897574125, "cap_liquidity": 75.0, "paid": 75.0, "reserves_after_leak": 56.25, "min_reserves_after": 56.25},
+ "V5_investor": {"due": 30, "dep": 100, "cap": 12, "paid_cap": 12, "floor": 85, "paid_floor": 15},
+ "V6_offset": {"a": 107, "b": 25, "amount": 25, "a_after": 82, "b_after": 0, "not_agreed_amount": 0},
+ "V7_old_recovery": {"old": {"2027": 5, "2028": 7}, "funds": 8, "rec2027": 5, "rec2028": 3, "remaining2028": 4, "funds_left": 0, "funds_zero_total": 0},
+ "V8_trade_credit": {"unpaid": 50, "envelope": 14.687, "trade_credit": 14.687, "arrears": 35.313},
+ "V9_reinvest": {"x": 13, "cash": 0, "claim_change": 0, "equity_resident": 13, "equity_row": 13},
+ "V10_bop": {"ca": 50, "ka": -2, "fa": 45, "residual": 3, "filled": false},
+ "V12_chain": {"due": 10, "row_dep": 4, "hh_dep": 100, "yen": 4, "investor": 6, "unpaid": 0, "nfc_claim_after": -10, "nfc_dep": 10, "hh_dep_after": 94, "row_dep_after": 0}
+}

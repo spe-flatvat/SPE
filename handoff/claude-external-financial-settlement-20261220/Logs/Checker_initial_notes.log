@@ -1,0 +1,15 @@
+Checker-side initial issues (Claude), disclosed as they occurred; none was hidden or tuned away.
+1. check_inputs.py first failed with FileNotFoundError: my scratch extraction used ad-hoc directory names that did not match common.py.
+   Fix: re-extracted the fixed commits with `git archive <commit> <base>` into <inputs>/<tag>/ (see Reproduce.md); result 24/24 IDENTICAL_TO_GIT_BLOB.
+2. analyze.py check "JOINT ledger equals CONTROL" first compared the sum of the ledger AP column with Annual payables (2055) and returned FAIL (2709.28 vs 3239.91).
+   Cause: my reading was wrong - the ledger AP column has no CLR-side debtors and the ledger AR sum departs from Annual receivables after 2042 (2055 gap -130.58).
+   Fix: identification now uses the sum of sector AR vs Annual receivables for 2027-2042 (max difference 1.14e-13); the post-2042 departure is reported as INFO. The ledger is used at ROW/NFC/HH level only.
+3. First BOP-style identity for the ROW account gave a residual that drifts from +0.07 (2027) to -24.1 (2055). I did not tune it. The ledger columns (transformed_net, closure memo) are not documented in the fixed deliveries,
+   so the residual is displayed as unidentified (INFO, declared tolerance 0.1 exceeded). No filling by automatic financing.
+4. Sign error: share of the 2043 HH cash-resource change explained by NFC wage+rent arrears first printed -0.9384; corrected to +0.9384 (cash not received = +23.522).
+5. A leftover placeholder line (unused variable) was removed from analyze.py.
+6. The "old-claim recovery kept separate" check first printed a hard-coded 0.0 as INFO; the real total is 1.7016 (NPISH, all payers) and 0.0 for ROW. Fixed to compute and report both (PASS on the ROW criterion).
+7. Non-determinism: a dict ordering of binding-constraint counts made Checks.csv differ between two runs; fixed with sorted(); after the fix all result CSVs are byte-identical across reruns.
+8. A progress message said "up to 36%" HH deposit reduction (CONTROL scale); the correct R2 figures are -32.1% (2042) and -45.0% (2055, maximum).
+9. RECLASS_ONLY equals CTRL by construction in the replay; the claim rests on the explicit recover_old check (ROW has no funds left after current dues), not on the replay itself.
+Not done: native endogenous re-run; STANDARD borrower deposit ledger and R2 sector ledger are not in the fixed deliveries.

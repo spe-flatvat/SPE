@@ -1,0 +1,30 @@
+test,status,detail
+V1 yen deposit shortage,PASS,paid=4 unpaid=6
+V1b yen deposit bookings,PASS,
+V2 yen deposit ample,PASS,
+V3 FX asset settlement units and JPY,PASS,paid=90.0
+V3b valuation separated from cash/income/GDP,PASS,val=9.0
+"V4 bank purchase caps (capital, liquidity) and binding",PASS,paid=75.0 binding=liquidity
+V4b liquidity floor held after leak,PASS,56.25
+V4c customer deposit vs own settlement asset separated,PASS,"L:DEP booked, reserve only in memo"
+V5 investor cap,PASS,
+V5b investor floor,PASS,
+V6 offset same party/currency/agreement,PASS,
+V6b offset refused without agreement or other currency,PASS,
+V7 old claim recovery FIFO,PASS,
+V7b no old recovery without leftover funds,PASS,
+V8 trade credit envelope vs arrears,PASS,
+V9 reinvested earnings non-cash,PASS,
+V10 BOP residual reported and not filled,PASS,
+V12 chain yen then investor: no double counting,PASS,unpaid=0.0
+V12b domestic net claim on ROW unchanged by investor route,PASS,claim holder changes only
+V12c A-L invariant unchanged for all routes,PASS,
+V12d opening + entries = closing,PASS,
+OFF keeps accounts and unpaid unchanged (no entries),PASS,
+trial does not change the session,PASS,
+discard keeps the session,PASS,
+duplicate commit for the same year rejected,PASS,
+commit changed accounts exactly once,PASS,
+"no funds -> nothing paid (no BOP auto top-up, no reserve sale)",PASS,
+invalid inputs rejected,PASS,
+"2000 random states: identities, bounds, no negative source, claim conserved",PASS,max identity error=2.27e-13

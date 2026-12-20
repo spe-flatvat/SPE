@@ -1,0 +1,40 @@
+PASS CONTROL ROW-origin current uncollected 2027-42 re-derived 554.5197 fixed value 554.5196997974614
+PASS STANDARD ROW-origin current uncollected 2027-42 re-derived 555.973042 fixed value 555.9730423577215
+PASS STANDARD ROW total from borrower transactions equals settled receipts 555.973042 
+INFO R2 ROW-origin current uncollected 2027-42 (new value, no fixed reference) 555.973042 item split exports / direct dividend holder
+PASS old-claim recovery 2027-42 kept separate from current uncollected all payers CONTROL 1.701636 / STANDARD 1.701636; ROW 0.000000 recovery of old claims is a separate column; cumulative uncollected is a flow sum, NOT a closing receivable
+PASS JOINT ledger equals CONTROL (sum of sector AR vs Annual receivables, 2027-2042) 1.14e-13 identification of the ledger case
+INFO ledger AR sum departs from Annual receivables after 2042 (2055 gap) first year 2043; 2055 gap -130.583 ledger used for ROW/NFC/HH level only; AP column lacks CLR-side debtors
+PASS R2 2055 payables = receivables = 3362.123 3362.122649 
+INFO NFC AR stock vs cumulative uncollected flows (2042) -81.40142 difference is documented, not forced to zero (ledger AR also contains items outside the settled-receipt table)
+INFO R2 minus CONTROL total payables 2055 (counterparty split not in fixed delivery) 122.210594 no R2 sector ledger: counterparty attribution unidentified
+INFO ledger identification residual of ROW account (max |resid|, trn/yr) 24.118341 residual reported, never filled; drifts smoothly from +0.07 (2027) to -24.1 (2055): ledger column definitions not documented, so not attributed
+PASS ROW has no spare cash after 2026 (max |cash_net|, max |DEP|) 8.82e-12/1.48e-11 ROW pays out only what it receives; unpaid exports persist
+PASS NFC deposit first reaches 0 (CONTROL) 2043 
+PASS set-off re-derived: one-sided cumulative 807.2587 Work report value 807.26; set-off already inside fixed inputs, no cash
+PASS Work case category total equals ledger ROW accrual in 2026-2027 (same fixed starting path)  cases diverge later, so only the common early years are compared
+PASS Work identified bridge unexplained (max abs) 3.410605131648481e-13 identity holds by construction; settlement feasibility is a separate question
+PASS 2043 consumption identity: desired change - unrealised change = market consumption change 0.0 
+INFO wage+rent arrears share of HH cash-resource change 0.9384 identified transmission; marginal causality of ROW-origin unpaid not identified
+PASS ROW cash & deposits 2025CY re-derived from the primary-statistics extract (sjlong 41!H21) 12.0506 independent of Work's BOJ_Residency table
+PASS IIP assets: instrument sum vs published total 0.0 
+PASS IIP liabilities: instrument sum vs published total -0.001 
+INFO observed net financial transactions 2025 (net acquisition of external assets) used as cap base 29.684 NIIP 2025 = 561.75; signs as published (assets/liabilities transactions are both negative)
+INFO observed net reinvested earnings FY2025 vs model non-cash (ROW) 2027 11.215 vs 10.525 non-cash direct-investment earnings stay non-cash in every route
+PASS valuation separated: Work USD valuation test re-computed with revalue()  valuation entries carry cash 0, income 0, GDP 0
+PASS yen-deposit and FX routes on the fixed ROW account (no balance) settle nothing 30.0 sources are empty: nothing is created
+PASS R2 NFC cohort replay reproduces fixed arrears_nfc_close (max abs diff) 2.84e-14 base replay before any route
+PASS opening reclass only: old-claim recovery from ROW leftover funds 0.0 opening trade-credit claim 14.687 recoverable only from funds left after current dues; ROW has none
+PASS CTRL replay equals fixed (arrears 2055) 138.382094 
+PASS RECLASS_ONLY equals CTRL (no cash effect)  
+INFO ROUTES_INVESTOR: NFC arrears 2055 (first-order, no macro feedback) 0.0 fixed 138.382; HH deposit 2042 reduced by 504.7
+INFO ROUTES_BANK: NFC arrears 2055 (first-order, no macro feedback) 0.0 cum bank purchase 493.4
+PASS domestic net claim on ROW unchanged by investor/bank routes (holder changes only) 0.0 unit tests V12b; replay keeps ROW AP total fixed
+INFO threshold share of ROW-origin unpaid receipts that must be settled (no new NFC payables) 0.8871 first-order arithmetic on fixed R2 flows; source not specified; not a target value
+INFO threshold share for NFC arrears 2055 = 0 0.5195 same caveat
+INFO binding constraint counts [CTRL] {} bank-purchase caps per year (capital / liquidity / FA cap / none)
+INFO binding constraint counts [RECLASS_ONLY] {} bank-purchase caps per year (capital / liquidity / FA cap / none)
+INFO binding constraint counts [ROUTES_INVESTOR] {} bank-purchase caps per year (capital / liquidity / FA cap / none)
+INFO binding constraint counts [ROUTES_BANK] {"cap": 15, "liquidity": 14} bank-purchase caps per year (capital / liquidity / FA cap / none)
+INFO binding constraint counts [COMBINED_RECLASS_INVESTOR] {} bank-purchase caps per year (capital / liquidity / FA cap / none)
+CHECKS 39 PASS 22 INFO 17 FAIL 0

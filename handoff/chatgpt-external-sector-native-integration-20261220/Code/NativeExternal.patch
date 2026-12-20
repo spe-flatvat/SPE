@@ -1,0 +1,16 @@
+--- NativeExternal.py
++++ NativeExternal.py
+@@ -51,9 +51,10 @@
+                     paid-=q
+                     owner=line["owner"]
+                     recovered[owner]+=q
+-                    servicing_net["NFC"]-=q
+-                    if owner!="FIN":
+-                        servicing_net[owner]+=q
++                    if not config.get("already_routed_recovery"):
++                        servicing_net["NFC"]-=q
++                        if owner!="FIN":
++                            servicing_net[owner]+=q
+                     repayments.append((y,payer,owner,RECOVERY_LABEL,origin,q))
+         if paid>1e-12:
+             repayments.append((y,payer,payee,item,origin,paid))

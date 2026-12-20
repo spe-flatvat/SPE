@@ -1,0 +1,14 @@
+--- Finance.py
++++ Finance.py
+@@ -53,6 +53,11 @@
+ 
+     scope = dict(fce.Engine.step.__globals__, CLOSURE=("CLR","UNID"))
+     step = FunctionType(fce.Engine.step.__code__, scope, "step", fce.Engine.step.__defaults__)
++    import os
++    mode=os.getenv("SPE_NATIVE_ROW","")
++    if mode:
++        from NativeROW import engine_step
++        step=engine_step({"E1":"PROPORTIONAL","E2":"PROPORTIONAL","E3T":"TRADE","E3I":"INCOME"}[mode])
+     engine = type("OwnCashEngine", (fce.Engine,), {"step": step})
+     api = dict(settle_year.__globals__, Engine=engine)
+     return FunctionType(settle_year.__code__, api, "settle_year", settle_year.__defaults__)

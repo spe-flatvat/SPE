@@ -1,0 +1,20 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -454,6 +454,8 @@
+     else:
+         TAX_RATES = {}
+     diagnosis = enterprise_mode in TAX_RATES
++    if os.getenv("SPE_NATIVE_ROW",""):
++        cash_tables["row_servicing"]=[]
+     if os.getenv("SPE_PRIMARY"):
+         cash_tables["reinvest_equity"]=[]
+     if external_mode:
+@@ -897,6 +899,8 @@
+                 "trade_offset": "year exporter importer export_invoice import_invoice symmetric_setoff",
+                 "accounting_journal": "year sector accrual_net transformed_net cash_net repayment_net financing_net noncash_removed closure_memo_net",
+             }
++            if os.getenv("SPE_NATIVE_ROW",""):
++                schemas["row_servicing"]="year debtor creditor item origin unpaid_open new_unpaid old_repaid unpaid_close residual"
+             if enterprise_mode:
+                 schemas["enterprise_profit"] = ENTERPRISE_SCHEMA
+             for key, values in cash_tables.items():

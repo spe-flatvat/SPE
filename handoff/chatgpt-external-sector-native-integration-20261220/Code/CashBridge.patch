@@ -1,0 +1,34 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -46,7 +46,10 @@
+         settlement_claims = claims
+     external_mode = os.getenv("SPE_EXTERNAL", "")
+     offset = 0.
+-    if external_mode == "FULL":
++    if external_mode == "FULL" and os.getenv("SPE_NATIVE_ROW",""):
++        from ext_sector import authorized_setoff
++        offset=authorized_setoff(0.,0.,True,False,False)
++    elif external_mode == "FULL":
+         from ExternalSettlement import setoff
+         settlement_claims, offset = setoff(settlement_claims)
+     primary = os.getenv("SPE_PRIMARY", "")
+@@ -107,12 +110,19 @@
+             opening, settlement_claims, year, fin_dividend_limit)
+     else:
+         opening_for_settlement, claims_for_settlement = opening, settlement_claims
++    if os.getenv("SPE_NATIVE_ROW",""):
++        options["row_assignments"]=opening.get("external_assignments",())
++        if external_config is not None:
++            external_config["already_routed_recovery"]=True
+     closing, result = settlement(
+         opening_for_settlement, year, claims_for_settlement, financing, options, SHARES,
+         noncash,
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
+     if fin_dividend_limit is not None:
+         restore(closing, result, controls, year)
++    if os.getenv("SPE_NATIVE_ROW",""):
++        from NativeROW import servicing
++        result["row_servicing"]=servicing(year,opening,closing,result)
+     if external_config is not None and "gov_plan" in external_config:
+         from NativeGov import household_wish, tagged_gap
+         from NativeSector import mode, opening_budgets

@@ -1,0 +1,63 @@
+--- NativeROW.py
++++ NativeROW.py
+@@ -19,7 +19,7 @@
+         return "UNIDENTIFIED"
+ 
+ 
+-def clear_rows(claims,funding,sectors,order,tol=TOL,maxit=20000):
++def clear_rows(claims,funding,sectors,order,tol=TOL,maxit=20000,old_map=None):
+     by_payer=defaultdict(list)
+     for idx,(p,q,item,amount) in enumerate(claims):
+         by_payer[p].append(idx)
+@@ -33,10 +33,17 @@
+     totals={k:sum(claims[i][3] for i in idx) for k,idx in row_groups.items()}
+     first={
+       "PROPORTIONAL":(),
++      "NO_OLD_PRIORITY":(),
+       "TRADE":("trade_export","trade_import_content"),
+       "INCOME":("primary_income","secondary_income"),
+     }[order]
+     ordered=old+list(first)+sorted(current-set(first))
++    servicing_groups=defaultdict(list)
++    if order=="NO_OLD_PRIORITY" and old_map is not None:
++        for idx,(_,_,token,_) in enumerate(claims):
++            if token in old_map:
++                line=old_map[token]
++                servicing_groups[line["year"],line["payee"],line["item"]].append(idx)
+     paid=[a for _,_,_,a in claims]
+     for it in range(maxit):
+         inc=defaultdict(float)
+@@ -53,7 +60,9 @@
+                 frac=min(1.,cap/total) if total else 0.
+                 for i in idx:new[i]=frac*claims[i][3]
+                 continue
+-            if order=="PROPORTIONAL":
++            if order=="NO_OLD_PRIORITY":
++                allot=settle_by_priority(cap,totals,"proportional")
++            elif order=="PROPORTIONAL":
+                 allot=settle_by_priority(cap,{k:totals[k] for k in old},old)
+                 left=max(0.,cap-sum(allot.values()))
+                 allot.update(settle_by_priority(left,{k:v for k,v in totals.items() if k in current},"proportional"))
+@@ -62,6 +71,13 @@
+             for key,idxs in row_groups.items():
+                 frac=allot.get(key,0.)/totals[key] if totals[key] else 0.
+                 for i in idxs:new[i]=frac*claims[i][3]
++        # Preserve the invoice's holder waterfall when its aggregate cash
++        # allotment changes. Allocate before recomputing eligible incoming cash.
++        for group in servicing_groups.values():
++            left=sum(new[idx] for idx in group)
++            for idx in group:
++                new[idx]=min(claims[idx][3],max(0.,left))
++                left-=new[idx]
+         change=sum(abs(a-b) for a,b in zip(paid,new))
+         paid=new
+         if change<=tol:return paid,it
+@@ -111,7 +127,7 @@
+     row_recovered=0.
+     sectors = set(self.dep)''')
+     replace('    frac, nit = clear(claims, funding, sorted(sectors), fixed_full=full)',
+-            '    assert not full\n    settled, nit = clear_rows(claims,funding,sorted(sectors),ORDER)')
++            '    assert not full\n    settled, nit = clear_rows(claims,funding,sorted(sectors),ORDER,old_map=old_map)')
+     replace('    for p, q, i, a in claims:\n        paid = frac[p] * a;', '''    for (p,q,i,a),paid in zip(claims,settled):
+         if i in old_map:
+             if paid>1e-12:

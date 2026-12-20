@@ -1,0 +1,24 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -175,6 +175,21 @@
+         primary_nfc = float(iv.get("gov_primary_nfc",0.))
+         if primary_nfc: L.issue_bond("GOV", "NFC", primary_nfc)
+         if iss-primary_hh-primary_nfc: L.issue_bond("GOV", "FIN", iss-primary_hh-primary_nfc)""")
++    if os.getenv("SPE_DISCONTINUITY"):
++        src=exact_patch(src, '            fin_repl = min(W_repl * self.sh_bus, fund_n);',
++                        """            d.update(D_nfc_deposit_open=dep_n,D_nfc_loan_open=loan_n,
++                     D_nfc_operating_cash_raw=IF+iv["firm_cash_gap"],
++                     D_nfc_cash_gap=iv["firm_cash_gap"],D_nfc_deposit_draw=bp["dd_n"]*max(0.,dep_n-floor_n),
++                     D_nfc_cash_before_credit=avail_n,
++                     D_legacy_credit_room=old_room_n,D_native_credit_approval=iv["credit_approve_nfc"],
++                     D_external_sale_cash=iv.get("external_nfc_cash",0.),
++                     D_principal=iv["credit_repay_nfc"],D_nfc_gov_purchase=iv.get("gov_primary_nfc",0.),
++                     D_nfc_investment_budget=fund_n,D_business_share=self.sh_bus,
++                     D_hh_cash_before_credit=avail_h,D_hh_cash_gap=iv["household_cash_gap"],
++                     D_hh_deposit_open=dep_h,D_hh_credit_room=room_h,
++                     D_hh_external_and_bond_spend=iv.get("external_hh_spend",0.))
++            fin_repl = min(W_repl * self.sh_bus, fund_n);""")
++
+     ns=dict(vars(behavior_run))
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+     return ns["BehRun"](str(anchor),str(opening),p,

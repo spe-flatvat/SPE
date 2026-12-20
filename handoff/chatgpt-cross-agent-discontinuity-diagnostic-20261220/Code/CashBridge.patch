@@ -1,0 +1,11 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -46,7 +46,7 @@
+         settlement_claims = claims
+     external_mode = os.getenv("SPE_EXTERNAL", "")
+     offset = 0.
+-    if external_mode == "FULL" and os.getenv("SPE_NATIVE_ROW",""):
++    if external_mode == "FULL" and os.getenv("SPE_NATIVE_ROW","") and os.getenv("SPE_DISCONTINUITY") != "OFFSET":
+         from ext_sector import authorized_setoff
+         offset=authorized_setoff(0.,0.,True,False,False)
+     elif external_mode == "FULL":

@@ -1,0 +1,12 @@
+--- Finance.py
++++ Finance.py
+@@ -57,7 +57,8 @@
+     mode=os.getenv("SPE_NATIVE_ROW","")
+     if mode:
+         from NativeROW import engine_step
+-        step=engine_step({"E1":"PROPORTIONAL","E2":"PROPORTIONAL","E3T":"TRADE","E3I":"INCOME"}[mode])
++        order={"E1":"PROPORTIONAL","E2":"PROPORTIONAL","E3T":"TRADE","E3I":"INCOME"}[mode]
++        step=engine_step("NO_OLD_PRIORITY" if os.getenv("SPE_DISCONTINUITY")=="NO_OLD_PRIORITY" else order)
+     engine = type("OwnCashEngine", (fce.Engine,), {"step": step})
+     api = dict(settle_year.__globals__, Engine=engine)
+     return FunctionType(settle_year.__code__, api, "settle_year", settle_year.__defaults__)

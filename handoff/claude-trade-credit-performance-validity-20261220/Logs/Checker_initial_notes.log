@@ -1,0 +1,7 @@
+Initial errors and corrections (disclosed; tolerances unchanged)
+1. tests.py first run: ModuleNotFoundError because trade_credit.py was not written yet (hand vectors were fixed first). After implementation the first real run passed 16/16 (Logs/tests_first_run.log); no vector or tolerance was changed.
+2. analyze.py draft note claimed subsystem control residuals were "~1e-5 or better" in sampled rows; the computed maxima are 0.02-1.9 (final iteration ~1e-11). Replaced by computed values.
+3. Credit-days grid (15,30,60,90) was non-binding (limit > unpaid), giving identical rows; added 1,2,5 days. Break-even 1.52-3.78 days.
+4. Capacity feedback comment contained hard-coded numbers; replaced by computed values.
+5. Placed input directory layout: registry path requires <inputs>/<tag>/<base>; moved extraction accordingly before check_inputs (10/10).
+Not done: native re-run, fixed-state reproduction of 2049, 30-year run, policy comparison.

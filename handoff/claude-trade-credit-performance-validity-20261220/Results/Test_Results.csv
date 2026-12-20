@@ -1,0 +1,17 @@
+test,pass,got,want
+V1 zero credit,True,"{'cash': 80, 'credit': 0.0, 'undelivered': 20.0, 'supply_short': 0, 'cash_unused': 0, 'unidentified_deferral': 0.0, 'delivered': 80.0, 'reason': 'NO_CREDIT_LIMIT'}","(80, 0, 20)"
+V2 finite limit,True,"{'cash': 60, 'credit': 25.0, 'undelivered': 15.0, 'supply_short': 0, 'cash_unused': 0, 'unidentified_deferral': 0.0, 'delivered': 85.0, 'reason': 'LIMIT_REACHED'}","(60, 25, 15)"
+V3 exhausted,True,"{'cash': 60, 'credit': 0.0, 'undelivered': 40.0, 'supply_short': 0, 'cash_unused': 0, 'unidentified_deferral': 0.0, 'delivered': 60.0, 'reason': 'LIMIT_EXHAUSTED'}","(0, 40)"
+V4 partial room,True,"{'cash': 60, 'credit': 15, 'undelivered': 25, 'supply_short': 0, 'cash_unused': 0, 'unidentified_deferral': 0.0, 'delivered': 75, 'reason': 'LIMIT_REACHED'}","(15, 25)"
+V5 seller refuses,True,"{'cash': 60, 'credit': 0.0, 'undelivered': 40.0, 'supply_short': 0, 'cash_unused': 0, 'unidentified_deferral': 0.0, 'delivered': 60.0, 'reason': 'SELLER_REFUSES'}","(0, 40)"
+V6 supply short,True,"{'cash': 60, 'credit': 10, 'undelivered': 30, 'supply_short': 30, 'cash_unused': 0, 'unidentified_deferral': 0.0, 'delivered': 70, 'reason': 'SUPPLY_SHORT'}","(60, 10, 30, 30)"
+V7a old debt full rate,True,"{'recovered': 30, 'remaining': 20, 'gdp_contribution': 0.0, 'income_contribution': 0.0}","(30, 20, 0, 0)"
+V7b old debt rate 0.4 caps at 20,True,"{'recovered': 20.0, 'remaining': 30.0, 'gdp_contribution': 0.0, 'income_contribution': 0.0}","(20, 30)"
+V8 double count rejected,True,"({'accepted': True, 'reason': 'RECOGNISED'}, {'accepted': False, 'reason': 'DOUBLE_COUNT_REJECTED'}, 80.0)","(True, False, 80)"
+V9 public unidentified,True,"{'cash': 60, 'credit': 0.0, 'undelivered': 40.0, 'supply_short': 0, 'cash_unused': 0, 'unidentified_deferral': 40, 'delivered': 60.0, 'reason': 'TERMS_UNIDENTIFIED'}","(0, 40, 40)"
+V10 risk fails,True,"{'cash': 60, 'credit': 0.0, 'undelivered': 40.0, 'supply_short': 0, 'cash_unused': 0, 'unidentified_deferral': 0.0, 'delivered': 60.0, 'reason': 'RISK_REJECTED'}","(0, 'RISK_REJECTED')"
+V11 credit roll,True,15,15
+V12 cash exceeds order,True,"{'cash': 50, 'credit': 0.0, 'undelivered': 0.0, 'supply_short': 0, 'cash_unused': 30, 'unidentified_deferral': 0.0, 'delivered': 50.0, 'reason': 'FULFILLED'}","(50, 0, 0, 30)"
+V13 conservation/limit/supply over 2000 inputs,True,0,0
+V14 negative input rejected,True,,
+V15 modes,True,"{'legacy': {'delivered': 100, 'unconditional_payable': 20}, 'cash_only': {'delivered': 80.0, 'undelivered': 20.0}, 'finite_credit': {'delivered': 80.0, 'credit': 0.0, 'undelivered': 20.0, 'reason': 'NO_CREDIT_LIMIT'}}","(100, 80, 80)"

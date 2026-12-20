@@ -1,0 +1,18 @@
+test,pass,got,want
+F1 allocation,True,"({'id': 'A', 'amount': 60, 'delivered': 60, 'supply_short': 0, 'unbacked': 0, 'unidentified': 0.0, 'status': 'IDENTIFIED'}, {'id': 'B', 'amount': 50, 'delivered': 30, 'supply_short': 0, 'unbacked': 20, 'unidentified': 0.0, 'status': 'IDENTIFIED'}, {'id': 'C', 'amount': 20, 'delivered': 10.0, 'supply_short': 10.0, 'unbacked': 0, 'unidentified': 0.0, 'status': 'IDENTIFIED'})",A60 B30/unb20 C10/short10
+F2 reallocation to backed,True,"{'A': {'id': 'A', 'amount': 60, 'delivered': 60, 'supply_short': 0, 'unbacked': 0, 'unidentified': 0.0, 'status': 'IDENTIFIED'}, 'B': {'id': 'B', 'amount': 50, 'delivered': 0, 'supply_short': 0, 'unbacked': 50, 'unidentified': 0.0, 'status': 'IDENTIFIED'}, 'C': {'id': 'C', 'amount': 60, 'delivered': 40.0, 'supply_short': 20.0, 'unbacked': 0, 'unidentified': 0.0, 'status': 'IDENTIFIED'}}",B0/unb50 C40/short20
+F3 shortfall,True,"{'orders': [{'id': 'A', 'amount': 30, 'delivered': 30, 'supply_short': 0, 'unbacked': 0, 'unidentified': 0.0, 'status': 'IDENTIFIED'}], 'delivered_total': 30.0, 'supply_unused': 70.0}","(30, 70)"
+F3b gdp equals deliveries not capacity,True,30,30
+F4 unidentified separated,True,"{'id': 'U', 'amount': 40, 'delivered': 25, 'supply_short': 0, 'unbacked': 0.0, 'unidentified': 15, 'status': 'UNIDENTIFIED'}","(25, 15, 0, 0)"
+F5 gdp 85,True,85,85
+F5b over capacity rejected,True,,
+F6 tax accrual/cash,True,"{'VAT': {'name': 'VAT', 'accrued': 8.0, 'cash': 5, 'unpaid': 3.0, 'dependent': True}, 'CORP': {'name': 'CORP', 'accrued': 12.0, 'cash': 12, 'unpaid': 0.0, 'dependent': True}, 'INCOME_TRANSFER_LINKED': {'name': 'INCOME_TRANSFER_LINKED', 'accrued': 8.0, 'cash': 8, 'unpaid': 0.0, 'dependent': False}}",8/12/8 unpaid 3/0/0
+F7 transfer is not a purchase,True,,
+F8 old debt,True,"{'recovered': 30, 'remaining': 20, 'gdp_contribution': 0.0, 'income_contribution': 0.0}",
+F9 capital,True,1060.0,1060
+"F10 journal balanced, undelivered unposted",True,"(170, 170)","(170, 170)"
+F11 session,True,"(10.0, 15.0, True)","(10, 15, True)"
+F12 double count,True,,
+F13 conservation over 2000 inputs,True,0,0
+F14 wedge views,True,"{'legacy': 10.0, 'identified_only': 4.0, 'unidentified': 6.0}","(10, 4, 6)"
+F15 negative rejected,True,,

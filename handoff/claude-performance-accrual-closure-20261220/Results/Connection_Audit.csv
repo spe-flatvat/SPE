@@ -1,0 +1,13 @@
+component,evidence_pattern,occurrences_in_fixed_code_text,status
+expenditure-side GDP,"expenditure -= losses[""domestic_orders""]",2,"CONNECTED (wedge = all undelivered orders to NFC, including unidentified public invoices)"
+household consumption (consumption-tax base),"consumption_target -= losses[""household_orders""]",3,CONNECTED (household orders only; HH purchases are almost always cash-fulfilled)
+capital formation / next-year capital and capacity,"invest -= losses[""capital_orders""] / d",2,"CONNECTED (all undelivered capex orders to NFC, including GOV capex with unidentified terms)"
+firm sales / intermediate inputs / value added / profit,NFC_os|tprod|corp|profit,0,"NOT CONNECTED in the delivered diffs (no hunk touches firm accrual, operating surplus or profit; static estimate, base code not in fixed inputs)"
+corporate tax base (profit),NFC_corp_tax,0,NOT CONNECTED (static estimate)
+"production/import taxes (tprod, incl. consumption tax on non-household purchases)",tprod,0,NOT CONNECTED beyond household consumption (static estimate)
+income tax / social contributions (wage-based),HH_income_tax|HH_soc_contr,0,NOT CONNECTED; wage bill follows GDP only via the existing trial
+"government/SS purchase invoices (payer GOV, SS_*)",eligible = payer in PRIVATE_BUYERS,2,TERMS_UNIDENTIFIED: excluded from private credit; yet their unpaid part enters the wedge and the books keep AP_GOV (inconsistent treatment)
+ROW-payee invoices (import content),"if payee==""NFC""",1,excluded from the domestic wedge; unpaid import-content invoices remain obligations
+"transfers, wages, interest, old-debt collection",PURCHASES membership,1,NON_PURCHASE: outside the wedge (verified on every invoice item)
+old-debt collection,gdp_from_old_cash,1,CONNECTED as zero GDP contribution
+supply allocation at invoice level,"settle_order(order,paid,order,terms)",1,NOT PRESERVED: supply room = order; aggregate trial only

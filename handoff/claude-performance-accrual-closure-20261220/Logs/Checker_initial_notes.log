@@ -1,0 +1,7 @@
+Initial errors and corrections (disclosed; tolerances unchanged)
+1. tests.py first execution: ModuleNotFoundError (fulfilment.py not yet written; hand vectors were fixed first, Logs/tests_before_implementation.log). After implementation the first real run passed 17/17 (Logs/tests_first_run.log); no vector or tolerance was changed.
+2. analyze.py draft note called the 2049 bracket upper bound a possible shortage; the fixed-state check shows needed wedges (21-46) are far below 344.6, so the wording was corrected (the binding limit is the fallback endpoint 32).
+3. A note attributed the formation fall to a demand-branch feedback; C2 (capacity branch) also falls, so the note now says the channel is undecomposed.
+4. A note said the capacity gap is "3-4x" the wedge; measured 1.4-3.8x; corrected.
+5. Input directory layout adjusted (<inputs>/<tag>/<base>) before check_inputs; ee37 CashDelivery/AgentYear.patch added to the registry (22 inputs).
+Not done: native re-run, fixed-state reproduction of C2 2052, policy comparison.

@@ -1,0 +1,9 @@
+scenario,rule,target_or_value,financed,withdrawn,note
+income cut 20% in 2040,H0 target (ratio x current Yd),201.345689,,,propensity applied to the cut income
+income cut 20% in 2040,H1 target (ratio x permanent Yd),226.551735,226.551735,0,withdrawal from investable surplus; unmet 0.0
+"liquidity shortage (deposits x0.1, cash income x0.5 of the cut)",H1 target,226.551735,120.728526,0.0,"unmet consumption 105.823209 is a forced reduction, nothing created"
+rate spread (bond yield - deposit rate pre-tax) 0.00063,prefer bond at hurdle 0.003 / 0.001,,,,net spread -0.00250; False / False
+rate spread (bond yield - deposit rate pre-tax) 0.00325,prefer bond at hurdle 0.003 / 0.001,,,,net spread -0.00040; False / False
+rate spread (bond yield - deposit rate pre-tax) 0.0125,prefer bond at hurdle 0.003 / 0.001,,,,net spread 0.00700; True / True
+no buyer for a household bond sale,"bond_sale(10, 6, 0, 1)",,,,"{'executed': 0.0, 'reason': 'NO_BUYER'}"
+buyer cash 4 for a 10 sale,"bond_sale(10, 6, 4, 1)",,,,"{'executed': 4.0, 'reason': 'BUYER_CASH'}"

@@ -1,0 +1,12 @@
+{"_note": "Fixed by hand before the first test run (trillion JPY unless noted).",
+ "V1_permanent_income": {"weights": [0.5, 0.3, 0.2], "history_recent_first": [100, 90, 80], "expected": 93.0},
+ "V2_funds_split": {"deposits": 100, "desired_consumption": 60, "living_months": 3, "precaution_factor": 0.5, "living": 15, "precaution": 30, "investable": 55,
+                    "low_deposits": 10, "low_living": 10, "low_precaution": 0, "low_investable": 0},
+ "V3_finite_withdrawal": {"target": 80, "cash_income": 70, "pools": [["inv", 5], ["bond", 4], ["prec", 20]], "draws": {"inv": 5, "bond": 4, "prec": 1}, "financed": 80, "unmet": 0},
+ "V4_zero_assets": {"target": 80, "cash_income": 70, "pools": [], "financed": 70, "unmet": 10},
+ "V5_bond_sale": {"wanted": 10, "holdings": 6, "buyer_cash": 4, "price": 1.0, "executed": 4, "reason": "BUYER_CASH", "no_buyer_reason": "NO_BUYER", "holdings_limit_reason": "HOLDINGS"},
+ "V6_asset_score": {"deposit_rate": 0.005, "bond_yield": 0.012, "tax": 0.2, "exp_loss": 0.001, "bond_liquidity_cost": 0.002, "deposit_net": 0.004, "bond_net": 0.0066, "hurdle_low": 0.001, "hurdle_high": 0.003},
+ "V7_purchase_pipeline": {"wish": 40, "issuance_room": 25, "deposits": 100, "investable": 55, "approved": 25, "executed": 25, "zero_room_approved": 0},
+ "V8_cash_income": {"wage": 100, "in_kind": 20, "imputed_rent": 30, "accrued_unpaid": 10, "valuation_gain": 5, "property_cash": 8, "cash_income": 108},
+ "V9_entries": {"consume": 5, "buy": 7, "sell": 3},
+ "V10_debt_before_consumption": {"cash": 50, "debt_service": 20, "target": 60, "pools": [["inv", 15]], "financed": 45, "unmet": 15, "debt_paid": 20}}

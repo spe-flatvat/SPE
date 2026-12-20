@@ -1,0 +1,141 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -220,6 +220,7 @@
+     trial.external_bank_room = iv.get("external_bank_room")
+     trial.asset_sale_room = iv.get("asset_sale_room")
+     trial.gov_plan = iv.get("gov_plan")
++    trial.cb_receipt = iv.get("cb_receipt",0.)
+     if os.getenv("SPE_FISCAL_CASH") == "ON":
+         apply_cash(trial, getattr(state, "cash_state", None), year)
+     else:
+@@ -277,6 +278,8 @@
+         if getattr(trial,"gov_plan",None) is not None:
+             external_config["gov_plan"]=trial.gov_plan
+             external_config["nfc_floor"]=row["F_floor"]
++            if getattr(trial,"cb_state",None) is not None:
++                external_config["cb_receipt"]=trial.cb_receipt
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+@@ -285,6 +288,10 @@
+         from NativeSector import coupon_allocation
+         trial.cash_result["sector_coupon"]=coupon_allocation(
+             trial.fin_sector_book, ledger._open[("FIN","BOND")][0], trial.cash_result["ledger"])
++    if getattr(trial,"cb_state",None) is not None:
++        import NativeCB as CB
++        trial.cash_result["cb_plan"]=CB.trial(os.environ["SPE_CB_INCOME"],trial.cb_state,
++                                 trial.fin_sector_book,trial.cash_result["sector_coupon"])
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -394,6 +401,12 @@
+     market_mode = os.getenv("SPE_GOV_MARKET","")
+     sector_mode = os.getenv("SPE_FIN_SECTOR","")
+     pension_mode = os.getenv("SPE_INS_PENSION","")
++    cb_mode = os.getenv("SPE_CB_INCOME","")
++    cb_rows, cb_entries = [], []
++    if cb_mode:
++        import NativeCB as CB
++        if cb_mode not in ("J1","J2","J2B") or pension_mode!="P2":
++            raise ValueError("BOJ income requires P2 and J1/J2/J2B")
+     pension_rows, pension_entries = [], []
+     if pension_mode:
+         import NativePension as Pension
+@@ -499,6 +512,8 @@
+             state.fin_sector_book=opening_book(state.led)
+             if pension_mode:
+                 Pension.start(state.fin_sector_book)
++            if cb_mode:
++                state.cb_state=CB.opening()
+             capture_book(2026,state.fin_sector_book)
+         if native_credit:
+             credit_session = NativeCredit.setup(state, native_credit)
+@@ -560,10 +575,17 @@
+                     guess.append(previous_market.get("nfc_actual",0.))
+             if pension_mode:
+                 guess.append(pension_rows[-1]["ins_actual"] if pension_rows else 0.)
++            if cb_mode:
++                guess.append(cb_rows[-1]["treasury_receipt"] if cb_rows else 0.)
+             converged=False
+             opening_receipt=(len(state.rows),len(state.led.flows),state.Kc)
+             for i in range(1,401):
+-                base_guess = guess[:-1] if pension_mode else guess
++                without_cb = guess[:-1] if cb_mode else guess
++                base_guess = without_cb[:-1] if pension_mode else without_cb
++                cb_receipt = 0.
++                if cb_mode:
++                    from fin_sector import get
++                    cb_receipt = min(max(0.,guess[-1]),max(0.,get(state.fin_sector_book,"BOJ","COUPON_CUSTODY","A")))
+                 core_guess = base_guess[:-(3 if buyers else 2)] if market_mode else base_guess
+                 real,c,inc=guess[:3]
+                 # Existing nominal wage contract factor; starting compensation is observed-share based.
+@@ -591,6 +613,8 @@
+                 for s,v in rules.items():
+                     tax=sum(v[k] for k in taxes)
+                     rec=tax+v["social_contributions"]+v["other_revenue"]+v["transfer_in"]*ratio+max(-v["other_nonfinancial"],0.)
++                    if cb_mode and s=="CENTRAL":
++                        rec+=cb_receipt
+                     exp=sum(v[k] for k in ("pension","medical","care","other_benefits","payroll","supplies","depreciation","net_fixed_capital","other_expense","transfer_out"))+max(v["other_nonfinancial"],0.)
+                     debt=fin[s]["debt_close"]; assets=fin[s]["assets_close"]
+                     r=float(fa.loc[s,"borrowing_rate"]); y=float(fa.loc[s,"asset_yield"])
+@@ -609,7 +633,7 @@
+                             # Cap the supplemental order before the recognized issue is posted.
+                             budget=Pension.opening_budget(state.fin_sector_book,credit_session.s["reserves"],real*d,
+                                 pension_rows[-1]["benefit_unpaid_diag"] if pension_rows else 0.)
+-                            order=min(max(0.,guess[-1]),budget["investable"],budget["willing"],placement["unabsorbed"])
++                            order=min(max(0.,without_cb[-1]),budget["investable"],budget["willing"],placement["unabsorbed"])
+                             for name in ("net_financing","net_issuance","ordinary_issuance","debt_close","net_debt","unallocated_cash"):
+                                 step[name]+=order
+                             placement["ins_actual"]=order
+@@ -656,6 +680,8 @@
+                     iv["gov_plan"]=placement
+                     iv["gov_primary_hh"]=placement["hh_actual"]
+                     iv["gov_primary_nfc"]=placement["nfc_actual"]
++                    if cb_mode:
++                        iv["cb_receipt"]=cb_receipt
+                 trial=isolated(state,year,n,iv,fiscal)
+                 assert (len(state.rows),len(state.led.flows),state.Kc)==opening_receipt
+                 row=trial.rows[-1]
+@@ -692,6 +718,9 @@
+                         target.append(nfc_target)
+                     if pension_mode:
+                         target.append(Pension.quote(placement,(fin_target,hh_target,nfc_target),budget))
++                if cb_mode:
++                    cb_next, cb_trace, cb_journal=trial.cash_result["cb_plan"]
++                    target.append(cb_trace["treasury_receipt"])
+                 errors=[v-u for u,v in zip(guess,target)]
+                 finance = [r[key] for r in fiscal.values()
+                            for key in ("pb","tax","debt_close","primary_expenditure")]
+@@ -725,7 +754,9 @@
+                 if market_mode:
+                     history[-1]["government_market_residual"]=max(map(abs,errors[-(3 if buyers else 2):]))
+                 if pension_mode:
+-                    history[-1]["insurance_market_residual"]=abs(errors[-1])
++                    history[-1]["insurance_market_residual"]=abs(errors[-2 if cb_mode else -1])
++                if cb_mode:
++                    history[-1]["boj_receipt_residual"]=abs(errors[-1])
+                 if max(map(abs,errors))<=TOL and abs(history[-1]["expenditure_residual"])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:
+                     converged=True
+                     break
+@@ -767,6 +798,11 @@
+                     closed_book,policy_trace,policy_entries=Pension.finalize(closed_book,placement,budget,allocation,year)
+                     pension_rows.append(policy_trace)
+                     pension_entries.extend((year,*entry) for entry in policy_entries)
++                if cb_mode:
++                    trial.cb_state=cb_next
++                    closed_book=CB.close(closed_book,cb_trace,cb_next)
++                    cb_rows.append(dict(cb_trace,year=year,treasury_posted=cb_receipt))
++                    cb_entries.extend((year,*line) for line in cb_journal)
+                 sector_session.trial(year,closed_book)
+                 sector_session.commit()
+                 trial.fin_sector_book=sector_session.committed[year]
+@@ -867,6 +903,9 @@
+         pd.DataFrame(fiscal_out).to_csv(eq/"Kernel_ON_Fiscal.csv",index=False)
+         pd.DataFrame(history).to_csv(eq/"Iterations.csv",index=False)
+         pd.DataFrame(state.led.flows,columns=["year","payer","payee","item","amount_nominal_trn"]).to_csv(eq/"Transactions.csv",index=False)
++        if cb_mode:
++            pd.DataFrame(cb_rows).to_csv(eq/"BOJ_Annual.csv",index=False)
++            pd.DataFrame(cb_entries,columns="year channel sector instrument side delta".split()).to_csv(eq/"BOJ_Entries.csv",index=False)
+         if pension_mode:
+             pd.DataFrame(pension_rows).to_csv(eq/"Insurance_Annual.csv",index=False)
+             pd.DataFrame(pension_entries,columns="year sector instrument side delta".split()).to_csv(eq/"Insurance_Entries.csv",index=False)

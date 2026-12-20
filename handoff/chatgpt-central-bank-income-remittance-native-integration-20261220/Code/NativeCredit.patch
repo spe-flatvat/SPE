@@ -1,0 +1,16 @@
+--- NativeCredit.py
++++ NativeCredit.py
+@@ -98,6 +98,13 @@
+         # proceeds within the consolidated FIN clearing result.
+         x["cash_net_fin"]-=sum(paid for accrued,paid in allocation.values())
+         x["retention_fin"]-=sum(accrued for accrued,paid in allocation.values())
++    cb_plan=trial.cash_result.get("cb_plan")
++    if cb_plan:
++        released=cb_plan[1]["interest_setoff"]
++        # Earmarked receipts were excluded above. Set-off frees previously
++        # restricted cash in the diagnostic bank capacity; no reserve is issued.
++        x["cash_net_fin"]+=released
++        x["retention_fin"]+=released
+     ext = trial.cash_result.get("external_positions")
+     if ext is not None:
+         # Own claim recovery retires a deposit liability; it is not reserve funding.

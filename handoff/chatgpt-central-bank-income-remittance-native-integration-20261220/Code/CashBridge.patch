@@ -1,0 +1,11 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -33,6 +33,8 @@
+         net[payee] += amount
+     financing = split({s: ledger.A[s]["DEP"] - ledger._open[(s, "DEP")][0] - net[s]
+                        for s in ledger.A if s != "FIN"})
++    if external_config is not None:
++        financing["GOV"] += external_config.get("cb_receipt",0.)
+     if opening is None:
+         opening = dict(dep=split({s: ledger._open[(s, "DEP")][0] for s in ledger.A
+                                   if s != "FIN"}), arrears=[], ext=0.0, reserve={})

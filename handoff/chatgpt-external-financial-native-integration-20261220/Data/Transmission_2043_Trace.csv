@@ -1,0 +1,16 @@
+step,value,note
+NFC deposit closing 2042 (ledger),1.821231,NFC cash exhausted in 2043: DEP 1.821 -> 0
+NFC new unpaid payables 2043 (ledger AP),43.773863,first year NFC cannot pay in full
+"change in unpaid wage (NFC->HH), 2043 vs 2042",22.302055,identified
+change in unpaid gross OS / imputed rent (NFC->HH),1.219962,identified
+change in total cash paid NFC->HH items,-22.596163,identified
+"change in HH cash receipts, all payers listed",-24.6008,identified lines (payee=HH)
+"change in HH cash payments, all lines listed",-30.434352,identified lines (payer=HH)
+HH cash resource change (fixed output),-25.067305,reference
+HH desired consumption change,-12.741286,reference
+unrealised consumption (supply allocation) change,16.3605,reference
+market consumption change = desired change - unrealised change,-29.101786,identity vs fixed -29.101786
+cash lost via NFC wage+rent arrears (identified),23.522017,= wage_unpaid_change + rent_unpaid_change
+share of HH cash-resource change explained by NFC wage+rent arrears,0.938354,ratio; remainder = other payers' arrears + definition differences
+remaining unidentified part of HH cash-resource change,1.545287,UNIDENTIFIED: not decomposed in fixed outputs
+cause of the supply-allocation unrealised increase (16.361),UNIDENTIFIED,fixed outputs give RAT_scale 0.937->0.896 only; needs endogenous re-run or capacity detail

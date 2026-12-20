@@ -1,0 +1,24 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -23,7 +23,7 @@
+     return deposits
+ 
+ 
+-def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None):
++def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -101,6 +101,12 @@
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
+     if fin_dividend_limit is not None:
+         restore(closing, result, controls, year)
++    if external_config is not None:
++        from NativeExternal import settle
++        settle(os.environ["SPE_EXT_NATIVE"], year, opening, closing, result, nominal, external_config)
++        ext = result["external_positions"]
++        financing["HH"] -= ext["investor_acquired"]
++        financing["NFC"] += ext["investor_acquired"] + ext["bank_acquired"]
+     if enterprise_mode:
+         result["enterprise_profit"] = close(year, enterprise_accrual, result, opening, closing)
+         result["enterprise_tax_target"] = enterprise_tax

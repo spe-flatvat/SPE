@@ -1,0 +1,21 @@
+--- fin_credit.py
++++ fin_credit.py
+@@ -53,7 +53,8 @@
+     cap_hh = max(0.0, p["lev_hh"] * x["hh_income"] - s["loans_hh"]); cap_nfc = max(0.0, p["lev_nfc"] * max(0.0, x["nfc_base"]) - s["loans_nfc"])
+     a_hh = min(x["demand_hh"], cap_hh); a_nfc = min(x["demand_nfc"], cap_nfc); borrower_limited = (a_hh < x["demand_hh"]) or (a_nfc < x["demand_nfc"])
+     cap_capital = max(0.0, (s["equity"] - provision) / p["k_min"] - assets_pre) if p["k_min"] > 0 else float("inf")
+-    free_liq = max(0.0, s["reserves"] - p["liq_min"] * s["deposits"])
++    encumbered = p["leak"] * x.get("foreign_bank_stock",0.)
++    free_liq = max(0.0, s["reserves"] - encumbered - p["liq_min"] * s["deposits"])
+     # R - leak*q >= liq_min*(D + q) after executing new credit q.
+     liquidity_cost = p["leak"] + p["liq_min"]
+     cap_liq = free_liq / liquidity_cost if liquidity_cost > 0 else float("inf")
+@@ -82,7 +83,7 @@
+     div_limit = min(due_div, headroom)
+     if "settled_dividends" in x:
+         cash_before_dividend = s["reserves"] + x["settled_dividends"]
+-        dividend_liquidity = max(0., cash_before_dividend - p["liq_min"] * s["deposits"])
++        dividend_liquidity = max(0., cash_before_dividend - encumbered - p["liq_min"] * s["deposits"])
+         div_limit = min(div_limit, dividend_liquidity)
+     div_paid = x.get("settled_dividends", div_limit)
+     s["div_payable"] = due_div - div_paid

@@ -1,0 +1,33 @@
+--- NativeCredit.py
++++ NativeCredit.py
+@@ -4,7 +4,7 @@
+ import pandas as pd
+ 
+ from Enterprise import SCHEMA
+-from fin_credit import Session, initial_state, step
++from fin_credit import P0, Session, initial_state, step
+ 
+ MODES = ("FUND", "STANDARD", "CAPITAL", "LIQUIDITY")
+ BORROWERS = ("HH", "NFC")
+@@ -23,7 +23,7 @@
+     reserves = item("BOJ", "Ab/L") * deposits / item("BANK", "A/L")
+     equity_ratio = item("FIN_ALL", "Ea/L") / item("FIN_ALL", "Z/A")
+     liquidity_ratio = reserves / deposits
+-    params = dict(k_min=equity_ratio * (1 if mode == "CAPITAL" else .5),
++    params = dict(leak=P0["leak"], k_min=equity_ratio * (1 if mode == "CAPITAL" else .5),
+                   liq_min=liquidity_ratio * (1 if mode == "LIQUIDITY" else .5),
+                   existing_credit_frame_on=mode == "FUND", rate_hh=0., rate_nfc=0., rate_dep=0.)
+     loans = ledger.A["FIN"]["LOAN"]
+@@ -92,6 +92,12 @@
+             # Remove all gross same-year draws, including the legacy draw.
+             x[label+"_funds"] = max(0., ledger.A[sector]["DEP"] + row["credit_paid_"+label]
+                                      - account.get("fin:loan_draw",0.))
++    ext = trial.cash_result.get("external_positions")
++    if ext is not None:
++        # Own claim recovery retires a deposit liability; it is not reserve funding.
++        x["cash_net_fin"] -= ext["bank_recovered"]
++        x["other_loans"] += ext["bank_close"]
++        x["foreign_bank_stock"] = ext["bank_close"]
+     screen, _ = step(x, session.p, base)
+     execution = dict(x, demand_hh=row["credit_draw_hh"], demand_nfc=row["credit_draw_nfc"])
+     outcome = session.trial(year, execution)

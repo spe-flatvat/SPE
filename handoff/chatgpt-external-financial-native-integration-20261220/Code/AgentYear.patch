@@ -1,0 +1,134 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -165,8 +165,8 @@
+         src=exact_patch(src, 'repay = bp["amort_h"] * loan_h;',
+             'repay = bp["amort_h"] * max(0., loan_h - iv.get("credit_inc_hh",0.));')
+         src=exact_patch(src,'        d = dict(year=t)','        active_credit = "credit_approve_hh" in iv and not pd.isna(iv["credit_approve_hh"])\n        d = dict(year=t)\n        if active_credit:\n            old = L._open\n')
+-        src=exact_patch(src,'            hh_c_ok = min(hh_c_des, max(0., fund_h));', '            if active_credit:\n                old_room_h = room_h\n                cash_h = max(0., old[("HH","DEP")][0] - repay)\n                avail_h -= iv["credit_repay_hh"]\n                room_h += max(0.,iv["credit_approve_hh"])\n                fund_h = avail_h + room_h\n                d.update(credit_request_hh=max(0., hh_c_des+i_hh_des-avail_h-old_room_h),\n                         credit_funds_hh=cash_h)\n            hh_c_ok = min(hh_c_des, max(0., fund_h));')
+-        src=exact_patch(src,'            fin_repl = min(W_repl * self.sh_bus, fund_n);', '            if active_credit:\n                old_room_n = room_n\n                avail_n = max(0., avail_n - iv["credit_repay_nfc"])\n                room_n += max(0.,iv["credit_approve_nfc"])\n                fund_n = avail_n + room_n\n                d.update(credit_request_nfc=max(0., (W_repl+W_exp)*self.sh_bus-avail_n-old_room_n),\n                         credit_funds_nfc=max(0.,old[("NFC","DEP")][0]))\n            fin_repl = min(W_repl * self.sh_bus, fund_n);')
++        src=exact_patch(src,'            hh_c_ok = min(hh_c_des, max(0., fund_h));', '            if active_credit:\n                old_room_h = room_h\n                cash_h = max(0., old[("HH","DEP")][0] - repay)\n                avail_h -= iv["credit_repay_hh"]+max(0.,iv.get("external_hh_spend",0.))\n                room_h += max(0.,iv["credit_approve_hh"])\n                fund_h = avail_h + room_h\n                d.update(credit_request_hh=max(0., hh_c_des+i_hh_des-avail_h-old_room_h),\n                         credit_funds_hh=cash_h)\n            hh_c_ok = min(hh_c_des, max(0., fund_h));')
++        src=exact_patch(src,'            fin_repl = min(W_repl * self.sh_bus, fund_n);', '            if active_credit:\n                old_room_n = room_n\n                avail_n = max(0., avail_n + max(0.,iv.get("external_nfc_cash",0.)) - iv["credit_repay_nfc"])\n                room_n += max(0.,iv["credit_approve_nfc"])\n                fund_n = avail_n + room_n\n                d.update(credit_request_nfc=max(0., (W_repl+W_exp)*self.sh_bus-avail_n-old_room_n),\n                         credit_funds_nfc=max(0.,old[("NFC","DEP")][0]))\n            fin_repl = min(W_repl * self.sh_bus, fund_n);')
+         src=exact_patch(src,'        from IncomeProduction import payroll_split', '        if active_credit:\n            for sector, legacy_room, draw in (("HH",old_room_h,hh_borrow),("NFC",old_room_n,firm_borrow)):\n                key=sector.lower()\n                new_draw = max(0., draw-legacy_room)\n                principal = max(0.,iv["credit_repay_"+key])\n                d["credit_draw_"+key] = new_draw\n                d["credit_paid_"+key] = principal\n                L.repay_loan(sector,principal)\n        from IncomeProduction import payroll_split')
+     # 2026 remains the unchanged anchor. No baseline future-year rows enter BehRun.
+     ns=dict(vars(behavior_run))
+@@ -211,6 +211,7 @@
+     trial.year(year)
+     trial.patient_claim = iv.get("patient_claim")
+     trial.fin_dividend_limit = iv.get("credit_dividend_limit")
++    trial.external_bank_room = iv.get("external_bank_room")
+     if os.getenv("SPE_FISCAL_CASH") == "ON":
+         apply_cash(trial, getattr(state, "cash_state", None), year)
+     else:
+@@ -259,10 +260,14 @@
+                          if y == year and payer == sector and label.startswith("capex_purchase")))
+             for sector in SECTORS
+         }
++    external_config = None
++    if getattr(trial,"external_bank_room",None) is not None:
++        external_config = dict(bank_room=trial.external_bank_room, floor=row["HH_floor"],
++            hh_draw=ledger.sector_acct[(year,"HH")].get("fin:loan_draw",0.))
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+-        row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None))
++        row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None), external_config)
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -280,6 +285,13 @@
+         row["AP_" + sector] = outstanding(sector, "payer")
+         row["AR_" + sector] = outstanding(sector, "payee")
+         trial.nw_prev[sector] = trial._nw(sector)
++    if external_config is not None:
++        ext = trial.cash_result["external_positions"]
++        for sector,key in (("HH","investor_close"),("FIN","bank_close")):
++            row["AR_"+sector] += ext[key]
++            row["AR_NFC"] -= ext[key]
++        row["HH_networth_with_external_claim"] = trial._nw("HH")+ext["investor_close"]
++        row["NFC_networth_with_reassigned_claims"] = trial._nw("NFC")-ext["investor_close"]-ext["bank_close"]
+     row["HH_cash_resource"] = row["HH_disposable"] + trial.cash_gap["HH"] - row.get("owner_os", 0.0)
+     trial.hh_old_cash = sum(amount*((payee=="HH")-(payer=="HH"))
+                             for _,payer,payee,_,_,amount in trial.cash_result["repayments"])
+@@ -357,6 +369,12 @@
+         cash_tables["holder_equity"]=[]
+     enterprise_mode = os.getenv("SPE_ENTERPRISE", "")
+     native_credit = os.getenv("SPE_NATIVE_FIN", "")
++    ext_native = os.getenv("SPE_EXT_NATIVE","")
++    if ext_native:
++        from NativeExternal import MODES, bank_quote, envelope
++        if ext_native not in MODES or native_credit!="STANDARD" or os.getenv("SPE_REPAYMENT")!="R2":
++            raise ValueError("External assignment requires scoped R2")
++        external_rows, external_entries, external_acquisitions, external_books = [],[],[],[]
+     if native_credit:
+         import NativeCredit
+         credit_rows = []
+@@ -471,6 +489,8 @@
+                 stepper = FixedPointStep()
+             if native_credit:
+                 guess.extend(NativeCredit.before(credit_session))
++            if ext_native:
++                guess.extend([0.,0.,envelope(annual[-1]["gdp_nominal"]) if ext_native!="E1" else 0.])
+             converged=False
+             opening_receipt=(len(state.rows),len(state.led.flows),state.Kc)
+             for i in range(1,401):
+@@ -539,7 +559,10 @@
+                 if finance_mode:
+                     iv["hh_old_cash"] = guess[5]
+                 if native_credit:
+-                    iv.update(NativeCredit.values(guess[-NativeCredit.CONTROL_COUNT:]))
++                    credit_guess = guess[:-3] if ext_native else guess
++                    iv.update(NativeCredit.values(credit_guess[-NativeCredit.CONTROL_COUNT:]))
++                if ext_native:
++                    iv.update(external_hh_spend=guess[-3],external_nfc_cash=guess[-2],external_bank_room=max(0.,guess[-1]))
+                 trial=isolated(state,year,n,iv,fiscal)
+                 assert (len(state.rows),len(state.led.flows),state.Kc)==opening_receipt
+                 row=trial.rows[-1]
+@@ -555,6 +578,10 @@
+                 if native_credit:
+                     credit_result, controls = NativeCredit.evaluate(credit_session,trial,year)
+                     target.extend(controls)
++                if ext_native:
++                    ext = trial.cash_result["external_positions"]
++                    shared_bank_limit = bank_quote(ext_native, row["gdp_nominal"], credit_result,credit_session.p,ext)
++                    target.extend([ext["investor_acquired"],ext["investor_acquired"]+ext["bank_acquired"],shared_bank_limit])
+                 errors=[v-u for u,v in zip(guess,target)]
+                 finance = [r[key] for r in fiscal.values()
+                            for key in ("pb","tax","debt_close","primary_expenditure")]
+@@ -583,6 +610,8 @@
+                     history[-1]["enterprise_tax_residual"] = errors[-1]
+                 if native_credit:
+                     history[-1]["credit_controls_residual"] = max(map(abs,errors[-NativeCredit.CONTROL_COUNT:]))
++                if ext_native:
++                    history[-1]["external_controls_residual"] = max(map(abs,errors[-3:]))
+                 if max(map(abs,errors))<=TOL and abs(history[-1]["expenditure_residual"])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:
+                     converged=True
+                     break
+@@ -615,6 +644,17 @@
+                             scheduled_to_date=cohort["due_cum"],
+                             normal=cohort["principal"]-cohort["due_cum"],
+                             overdue=max(0.,cohort["due_cum"]-cohort["paid"])))
++            if ext_native:
++                assert ext["bank_acquired"] <= shared_bank_limit + TOL
++                assert ext["bank_acquired"]+ext["investor_acquired"]<=ext["common_cap"]+TOL
++                external_rows.append(dict(ext, bank_shared_quote=shared_bank_limit,
++                    domestic_executed=credit_result["executed_total"],
++                    domestic_approved=credit_result["approved_total"],
++                    fin_domestic_capital=credit_result["cap_capital"],fin_domestic_liquidity=credit_result["cap_liquidity"],
++                    bank_leak_encumbrance=credit_session.p["leak"]*ext["bank_close"]))
++                external_entries.extend(trial.cash_result["external_entries"])
++                external_acquisitions.extend(trial.cash_result["external_acquisitions"])
++                external_books.extend(dict(item,year=year) for item in trial.cash_state["external_assignments"])
+             from spe_agents.ledger import SECTORS
+             assert all(ok for _,ok,_ in trial.led.check())
+             assert max(abs(row["NL_"+s]-row["dNW_"+s]) for s in SECTORS)<=TOL
+@@ -686,6 +726,10 @@
+         pd.DataFrame(fiscal_out).to_csv(eq/"Kernel_ON_Fiscal.csv",index=False)
+         pd.DataFrame(history).to_csv(eq/"Iterations.csv",index=False)
+         pd.DataFrame(state.led.flows,columns=["year","payer","payee","item","amount_nominal_trn"]).to_csv(eq/"Transactions.csv",index=False)
++        if ext_native:
++            for name, table in (("External_Annual",external_rows),("External_Entries",external_entries),
++                                ("External_Acquisitions",external_acquisitions),("External_Books",external_books)):
++                pd.DataFrame(table).to_csv(eq/(name+".csv"),index=False)
+         if native_credit:
+             pd.DataFrame(credit_rows).to_csv(eq/"Credit_Annual.csv",index=False)
+             if cohort_rows:

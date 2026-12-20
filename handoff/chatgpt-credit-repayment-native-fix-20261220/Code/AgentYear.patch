@@ -1,0 +1,34 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -360,6 +360,7 @@
+     if native_credit:
+         import NativeCredit
+         credit_rows = []
++        cohort_rows = []
+     if enterprise_mode:
+         from Enterprise import SCHEMA as ENTERPRISE_SCHEMA, TAX_RATES
+         cash_tables["enterprise_profit"] = []
+@@ -606,6 +607,14 @@
+                 assert approved["dividends_paid"] <= approved["dividend_limit"] + TOL
+                 assert abs(approved["deposits_close"] - trial.led.L["FIN"]["DEP"]) <= TOL
+                 credit_rows.append(dict(credit_result,status="COMMITTED"))
++                for sector in ("hh","nfc"):
++                    for cohort in credit_session.s.get("cohorts_"+sector,{}).get("cohorts",[]):
++                        cohort_rows.append(dict(year=year, borrower=sector.upper(),
++                            origin=cohort["year"], maturity_year=cohort["year"]+5,
++                            original=cohort["principal"], paid_to_date=cohort["paid"],
++                            scheduled_to_date=cohort["due_cum"],
++                            normal=cohort["principal"]-cohort["due_cum"],
++                            overdue=max(0.,cohort["due_cum"]-cohort["paid"])))
+             from spe_agents.ledger import SECTORS
+             assert all(ok for _,ok,_ in trial.led.check())
+             assert max(abs(row["NL_"+s]-row["dNW_"+s]) for s in SECTORS)<=TOL
+@@ -679,6 +688,8 @@
+         pd.DataFrame(state.led.flows,columns=["year","payer","payee","item","amount_nominal_trn"]).to_csv(eq/"Transactions.csv",index=False)
+         if native_credit:
+             pd.DataFrame(credit_rows).to_csv(eq/"Credit_Annual.csv",index=False)
++            if cohort_rows:
++                pd.DataFrame(cohort_rows).to_csv(eq/"Credit_Cohorts.csv",index=False)
+         pd.DataFrame(financial_movements, columns="year sector loan_draw loan_repay bond_issue nonfin_bond_purchase".split()).to_csv(
+             eq/"Financial_Movements.csv", index=False)
+         pd.DataFrame(state.led.snapshots,columns=["year","sector","instrument","open_asset","open_liability",

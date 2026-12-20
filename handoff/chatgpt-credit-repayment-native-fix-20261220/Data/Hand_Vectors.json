@@ -1,0 +1,125 @@
+[
+ {
+  "id": "V1",
+  "inputs": {
+   "inc": 100,
+   "arrears": 0,
+   "funds": 15
+  },
+  "expected": {
+   "paid": 15,
+   "arrears_close": 5,
+   "inc_close": 85,
+   "provision": 2.5
+  },
+  "got": {
+   "paid": 15.0,
+   "arrears_close": 5.0,
+   "inc_close": 85.0,
+   "scheduled": 20.0,
+   "due": 20.0,
+   "new_arrears": 5.0,
+   "provision": 2.5
+  }
+ },
+ {
+  "id": "V2",
+  "inputs": {
+   "inc": 85,
+   "arrears": 5,
+   "funds": 0
+  },
+  "expected": {
+   "scheduled": 17,
+   "arrears_close": 22,
+   "new_arrears": 17,
+   "provision": 8.5
+  },
+  "got": {
+   "paid": 0.0,
+   "arrears_close": 22.0,
+   "inc_close": 85.0,
+   "scheduled": 17.0,
+   "due": 22.0,
+   "new_arrears": 17.0,
+   "provision": 8.5
+  }
+ },
+ {
+  "id": "V3",
+  "inputs": {
+   "inc": 100,
+   "years": 5,
+   "funds": "ample"
+  },
+  "expected": {
+   "inc_close": 32.768
+  },
+  "got": {
+   "inc_close": 32.768
+  }
+ },
+ {
+  "id": "V4",
+  "inputs": {
+   "draw": 100,
+   "year": 2030,
+   "funds": "ample"
+  },
+  "expected": {
+   "paid": [
+    0,
+    20,
+    20,
+    20,
+    20,
+    20,
+    0
+   ]
+  },
+  "got": {
+   "paid": [
+    0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "id": "V5",
+  "inputs": {
+   "draw": 100,
+   "funds": 0
+  },
+  "expected": {
+   "arrears_2031": 20,
+   "arrears_2032": 40,
+   "not_yet_due_2032": 60
+  },
+  "got": {
+   "arrears_2031": 20.0,
+   "arrears_2032": 40.0,
+   "not_yet_due_2032": 60.0
+  }
+ },
+ {
+  "id": "V6",
+  "inputs": {
+   "c2030": 100,
+   "c2031": 50,
+   "funds_2031": 10
+  },
+  "expected": {
+   "paid_c1": 10,
+   "arrears_close": 10
+  },
+  "got": {
+   "paid_c1": 10.0,
+   "arrears_close": 10.0
+  }
+ }
+]

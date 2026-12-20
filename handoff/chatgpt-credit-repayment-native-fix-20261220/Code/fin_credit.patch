@@ -1,0 +1,51 @@
+--- fin_credit.py
++++ fin_credit.py
+@@ -30,8 +30,19 @@
+         paid = min(due, funds)
+         return paid, due - paid, scheduled
+ 
+-    paid_hh, arr_hh, sched_hh = serve(s["inc_hh"], s["arrears_hh"], x["hh_funds"])
+-    paid_nfc, arr_nfc, sched_nfc = serve(s["inc_nfc"], s["arrears_nfc"], x["nfc_funds"])
++    contracts = {}
++    for sector in ("hh", "nfc"):
++        if "cohort_year" in x:
++            from credit_engine import cohort_new, cohort_step
++            contractual, state = cohort_step(
++                s.get("cohorts_" + sector, cohort_new()), x["cohort_year"], 0.,
++                x[sector + "_funds"], int(p["maturity"]), p["loss_given_arrears"])
++            s["cohorts_" + sector] = state
++            contracts[sector] = contractual["paid"], contractual["arrears_close"], contractual["instalment_due"]
++        else:
++            contracts[sector] = serve(s["inc_"+sector], s["arrears_"+sector], x[sector+"_funds"])
++    paid_hh, arr_hh, sched_hh = contracts["hh"]
++    paid_nfc, arr_nfc, sched_nfc = contracts["nfc"]
+     prin_hh = min(paid_hh, s["inc_hh"]); prin_nfc = min(paid_nfc, s["inc_nfc"])    # principal destroyed with deposits
+     s["inc_hh"] -= prin_hh; s["inc_nfc"] -= prin_nfc; s["loans_hh"] -= prin_hh; s["loans_nfc"] -= prin_nfc; s["deposits"] -= prin_hh + prin_nfc
+     new_arrears = max(0.0, arr_hh - s["arrears_hh"]) + max(0.0, arr_nfc - s["arrears_nfc"]); s["arrears_hh"] = arr_hh; s["arrears_nfc"] = arr_nfc
+@@ -52,6 +63,14 @@
+     a_hh *= scale; a_nfc *= scale; total = a_hh + a_nfc
+     binding = "existing_frame" if p["existing_credit_frame_on"] else ("none" if (scale == 1.0 and not borrower_limited) else ("capital" if (scale < 1.0 and cap_capital <= cap_liq) else ("liquidity" if scale < 1.0 else "borrower")))
+     s["loans_hh"] += a_hh; s["loans_nfc"] += a_nfc; s["inc_hh"] += a_hh; s["inc_nfc"] += a_nfc; s["deposits"] += total      # loan creates deposit
++    if "cohort_year" in x:
++        for sector, draw in (("hh",a_hh),("nfc",a_nfc)):
++            if draw > 0.:
++                s["cohorts_" + sector]["cohorts"].append(
++                    dict(year=x["cohort_year"], principal=draw, paid=0., due_cum=0.))
++            cohort_balance = sum(c["principal"]-c["paid"] for c in s["cohorts_"+sector]["cohorts"])
++            if abs(cohort_balance - s["inc_" + sector]) > 1e-8:
++                raise ValueError("cohort and borrower principal differ")
+     leak = p["leak"] * total; s["reserves"] -= leak                                                                        # settlement outside modelled sectors (memo)
+     interest_new = (p["rate_hh"] * (s["inc_hh"]) + p["rate_nfc"] * (s["inc_nfc"])); dep_int_new = p["rate_dep"] * (s["inc_hh"] + s["inc_nfc"])
+     net_int_new = interest_new - dep_int_new
+@@ -70,7 +89,10 @@
+     s["equity"] = pre_equity - div_paid
+     out = dict(demand_hh=x["demand_hh"], demand_nfc=x["demand_nfc"], approved_hh=a_hh, approved_nfc=a_nfc, approved_total=total, rejected=x["demand_hh"] + x["demand_nfc"] - total,
+                binding=binding, cap_borrower_hh=cap_hh, cap_borrower_nfc=cap_nfc, cap_capital=cap_capital, cap_liquidity=cap_liq, deposits_created=total, deposits_destroyed=prin_hh + prin_nfc,
+-               principal_repaid=prin_hh + prin_nfc, principal_hh=prin_hh, principal_nfc=prin_nfc, scheduled_due=sched_hh + sched_nfc, new_arrears=new_arrears, arrears_close=s["arrears_hh"] + s["arrears_nfc"], provision=provision,
++               principal_repaid=prin_hh + prin_nfc, principal_hh=prin_hh, principal_nfc=prin_nfc, scheduled_due=sched_hh + sched_nfc,
++               scheduled_hh=sched_hh, scheduled_nfc=sched_nfc,
++               arrears_hh_close=arr_hh, arrears_nfc_close=arr_nfc,
++               normal_hh_close=s["inc_hh"]-arr_hh, normal_nfc_close=s["inc_nfc"]-arr_nfc, new_arrears=new_arrears, arrears_close=s["arrears_hh"] + s["arrears_nfc"], provision=provision,
+                reserve_leak_memo=leak, net_interest_new=net_int_new, fisim_margin_not_added=0.0, dividends_declared=x["div_declared_fin"], dividends_paid=div_paid, dividend_limit=div_limit, dividends_payable_close=s["div_payable"],
+                equity_close=s["equity"], reserves_close=s["reserves"], deposits_close=s["deposits"], loans_hh_close=s["loans_hh"], loans_nfc_close=s["loans_nfc"], bonds_close=s["bonds"],
+                incremental_loans_close=s["inc_hh"] + s["inc_nfc"], assets_close=assets_post, capital_ratio=s["equity"] / assets_post if assets_post else float("nan"), liquidity_ratio=s["reserves"] / s["deposits"] if s["deposits"] else float("nan"))

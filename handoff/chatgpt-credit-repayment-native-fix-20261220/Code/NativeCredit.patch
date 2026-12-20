@@ -1,0 +1,36 @@
+--- NativeCredit.py
++++ NativeCredit.py
+@@ -79,6 +79,19 @@
+              nfc_base=max(0., nfc["entrepreneurial_profit"] - nfc["tax_accrued"] + nfc["cfc"]),
+              settled_dividends=dividend_cash,
+              hh_funds=row["credit_funds_hh"], nfc_funds=row["credit_funds_nfc"])
++    mode = os.getenv("SPE_REPAYMENT", "")
++    if mode not in ("", "R1", "R2"):
++        raise ValueError(mode)
++    if mode:
++        x["cohort_year"] = year
++    if mode == "R2":
++        for sector in BORROWERS:
++            label = sector.lower()
++            account = ledger.sector_acct[(year,sector)]
++            # Reconstruct payables-era cash before the trial principal transfer.
++            # Remove all gross same-year draws, including the legacy draw.
++            x[label+"_funds"] = max(0., ledger.A[sector]["DEP"] + row["credit_paid_"+label]
++                                     - account.get("fin:loan_draw",0.))
+     screen, _ = step(x, session.p, base)
+     execution = dict(x, demand_hh=row["credit_draw_hh"], demand_nfc=row["credit_draw_nfc"])
+     outcome = session.trial(year, execution)
+@@ -94,7 +107,12 @@
+                   equity_open=base["equity"], reserves_open_proxy=base["reserves"],
+                   legacy_loan_net_hh=x["d_loans_hh_exist"],
+                   legacy_loan_net_nfc=x["d_loans_nfc_exist"],
+-                  legacy_deposit_net=x["d_deposits_exist"], bond_net=x["d_bonds_exist"])
++                  legacy_deposit_net=x["d_deposits_exist"], bond_net=x["d_bonds_exist"],
++                  opening_due_hh=base["arrears_hh"], opening_due_nfc=base["arrears_nfc"],
++                  repayment_funds_hh=x["hh_funds"], repayment_funds_nfc=x["nfc_funds"],
++                  screening_base_nfc=x["nfc_base"], screening_base_hh=x["hh_income"],
++                  legacy_open_nfc=base["loans_nfc"]-base["inc_nfc"],
++                  legacy_open_hh=base["loans_hh"]-base["inc_hh"])
+     controls = [screen["approved_hh"], screen["approved_nfc"],
+                 outcome["principal_hh"], outcome["principal_nfc"],
+                 base["inc_hh"], base["inc_nfc"], outcome["dividend_limit"]]

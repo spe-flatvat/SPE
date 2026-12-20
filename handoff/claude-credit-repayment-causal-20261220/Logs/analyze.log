@@ -1,0 +1,59 @@
+                                                                                                  check                  value result
+0                                                             headline_approved_vs_delivered_cumulative                    0.0   PASS
+1                                                             headline_executed_vs_delivered_cumulative                    0.0   PASS
+2                                                               headline_repaid_vs_delivered_cumulative                    0.0   PASS
+3                                                            headline_provision_vs_delivered_cumulative                    0.0   PASS
+4                                                          headline_new_arrears_vs_delivered_cumulative                    0.0   PASS
+5                                                                 incremental_close = executed - repaid                    0.0   PASS
+6                                                             arrears_close == incremental_close (2055)                    0.0   PASS
+7                                                             provision == 0.5 * cumulative new arrears                    0.0   PASS
+8                                                                approved but not executed (cumulative)                3.85589   INFO
+9                                                                          deposits_created == executed                    0.0   PASS
+10                                                               deposits_destroyed == principal_repaid                    0.0   PASS
+11                                                                           HH incremental credit zero                    0.0   PASS
+12                                                                 CAPITAL == STANDARD (credit columns)                    0.0   PASS
+13                                                   Overdue within principal (arrears<=inc) every year                    0.0   PASS
+14                                                                 replay scheduled_replay vs delivered                    0.0   PASS
+15                                                                      replay paid_replay vs delivered                    0.0   PASS
+16                                                             replay arrears_close_replay vs delivered                    0.0   PASS
+17                                                               replay new_arrears_replay vs delivered                    0.0   PASS
+18                                                                 replay provision_replay vs delivered                    0.0   PASS
+19                                                                 replay inc_close_replay vs delivered                    0.0   PASS
+20                                                                 contract total instalments over life             202.754233   INFO
+21                                                                pooled scheduled total (with arrears)             202.754233   INFO
+22                                   pooled rule, ample funds: balance left of a 100 loan after 5 years                 32.768   INFO
+23                                                                      pooled 5y residual == 100*0.8^5                   -0.0   PASS
+24  NFC deposit change minus (same-year ledger net cash + old-arrears cash), max abs, CONTROL 2027-2055               0.050433   INFO
+25                                                           NFC legacy cash burned 2027-2042 (CONTROL)             -304.88959   INFO
+26                                                             NFC unpaid receipts 2027-2042 cumulative             678.557016   INFO
+27                                                                                         of which ROW               554.5197   INFO
+28                                                                NFC accrual margin 2027 / 2043 / 2055  21.16 / 4.76 / -13.29   INFO
+29                                                                            NFC deposits at zero from                   2043   INFO
+30                                   funds implied (STANDARD) vs CONTROL opening deposits where binding               0.609637   INFO
+31                                                                          cum d_nominal_gdp 2027-2055             271.784265   INFO
+32                                    cum NFC OS increment estimate (diagnostic, share held at CONTROL)              16.753949   INFO
+33                                         cum NFC gross OS (incl. CFC) increment estimate (diagnostic)              66.046877   INFO
+34                                                                               cum executed principal             202.754233   INFO
+35                                                                         first year d_nominal_gdp > 0                   2036   INFO
+36                                       D0 proxy replay arrears vs reported (diagnostic tolerance 1.0)               0.902298   PASS
+37                                                     D3 cohort ample: arrears 0 and balance 0 at 2055                    0.0   PASS
+38                              first origination year whose forward service is not covered by deposits                   2038   INFO
+39                                                                          executed = repaid + overdue                   -0.0   PASS
+40                                                                        sum of new arrears == overdue                    0.0   PASS
+                                                                                               diagnostic  repaid  arrears_2055  outstanding_2055  cum_provision  first_arrears_year                                                                                                                                           note
+0                                            D0 pooled rule, funds = CONTROL opening NFC deposits (proxy)   65.90        136.85            136.85          68.43                2042                                                                           replicates delivered pattern; reported: repaid 66.80, arrears 135.95
+1                                      D1 pooled rule, funds unlimited (bound: arrears due to funds only)  195.41          0.00              7.34           0.00                  -1                                                                             no funds are created in any model; upper bound of contract service
+2                              D2 cohort contract (5 equal instalments), funds = CONTROL opening deposits   77.13        125.63            125.63          62.81                2042                                                                                                                       schedule definition only
+3                                                                     D3 cohort contract, funds unlimited  202.75          0.00              0.00           0.00                  -1                                                                                          all principal extinguished by 2047 if funds available
+4  D4 cohort contract, funds = opening deposits + positive CONTROL accrual margin (static capacity probe)  100.55        102.20            102.20          51.10                2043                                          margin is accrual receipts-payments before unpaid; capex displacement and macro feedback NOT computed
+5         D5 attribution probe: cohort contract, funds = deposits + cumulative ROW-unpaid receipts to t-1  202.75          0.00              0.00           0.00                  -1  NOT a candidate: shows the ROW financial-account hole alone exceeds the shortfall; auto BOP funding stays zero; no funds created in any model
+                                                                                                       layer   amount                                     class_                                                                                                                                                                                      basis
+0                                                                      A. Overdue principal 2055 (delivered)  135.951                                       fact                                                                   Credit_Annual STANDARD 2055; = sum of unpaid scheduled instalments in funds-binding years 2042-2047 (re-derived, diff 0)
+1                                                                   B. Executed principal / repaid / overdue  202.754                                       fact                                                                                                                                                     202.75 = repaid 66.80 + overdue 135.95
+2   C. Effect of schedule definition (pooled 1/5-of-balance vs cohort 5 equal instalments), same funds proxy  -11.225                      calculation structure                                                                    D2-D0 arrears (proxy funds); negative = cohort contract leaves less overdue because more is repaid while deposits exist
+3                           D. Pooled rule leaves unextinguished balance even with ample funds (not overdue)    7.340                      calculation structure                                                                                                                    5-year loan retains 32.8% after 5 years; 7.34 still outstanding in 2055
+4  E. Overdue attributable to repayment funds being below contractual service (cohort contract, funds proxy)  125.629            funds shortage (mixed, see F-H)                                                                                                                    all contractual arrears arise only where opening deposits < due (2042-)
+5              F. Of E: still unpaid after also counting the positive accrual margin (static capacity probe)  102.201        economic capacity (CONTROL economy)                                                                                                             accrual margin 4.8 (2043) falling to negative; capex displacement not computed
+6                                                                        G. Of E: closed by the margin probe   23.428     ordering/definition of repayment funds                                                                                                         current-year margin is excluded from the fixed 'opening deposits' funds definition
+7                             H. Attribution probe: unpaid receipts from ROW 2027-2042 vs legacy cash burned  554.520  structural (ROW financial account absent)                                                                       exceeds the 304.9 burn of the opening buffer; with D5 funds the overdue would be 0.00 (probe only, no funds created)
+8                                                                                          I. Not identified      NaN                               unidentified  STANDARD borrower-side ledger/deposits not delivered; use of loan proceeds; 2043 household consumption step (-23.5) in CONTROL; interest on arrears (rates are zero in the native bridge)

@@ -1,0 +1,10 @@
+layer,amount,class_,basis
+A. Overdue principal 2055 (delivered),135.9512262,fact,"Credit_Annual STANDARD 2055; = sum of unpaid scheduled instalments in funds-binding years 2042-2047 (re-derived, diff 0)"
+B. Executed principal / repaid / overdue,202.7542334,fact,202.75 = repaid 66.80 + overdue 135.95
+"C. Effect of schedule definition (pooled 1/5-of-balance vs cohort 5 equal instalments), same funds proxy",-11.22485476,calculation structure,D2-D0 arrears (proxy funds); negative = cohort contract leaves less overdue because more is repaid while deposits exist
+D. Pooled rule leaves unextinguished balance even with ample funds (not overdue),7.339939155,calculation structure,5-year loan retains 32.8% after 5 years; 7.34 still outstanding in 2055
+"E. Overdue attributable to repayment funds being below contractual service (cohort contract, funds proxy)",125.6286695,"funds shortage (mixed, see F-H)",all contractual arrears arise only where opening deposits < due (2042-)
+F. Of E: still unpaid after also counting the positive accrual margin (static capacity probe),102.2007213,economic capacity (CONTROL economy),accrual margin 4.8 (2043) falling to negative; capex displacement not computed
+G. Of E: closed by the margin probe,23.42794813,ordering/definition of repayment funds,current-year margin is excluded from the fixed 'opening deposits' funds definition
+H. Attribution probe: unpaid receipts from ROW 2027-2042 vs legacy cash burned,554.5196998,structural (ROW financial account absent),"exceeds the 304.9 burn of the opening buffer; with D5 funds the overdue would be 0.00 (probe only, no funds created)"
+I. Not identified,,unidentified,STANDARD borrower-side ledger/deposits not delivered; use of loan proceeds; 2043 household consumption step (-23.5) in CONTROL; interest on arrears (rates are zero in the native bridge)

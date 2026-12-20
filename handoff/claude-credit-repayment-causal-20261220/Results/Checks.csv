@@ -1,0 +1,42 @@
+check,value,tolerance,result,note
+headline_approved_vs_delivered_cumulative,0.0,1e-09,PASS,
+headline_executed_vs_delivered_cumulative,0.0,1e-09,PASS,
+headline_repaid_vs_delivered_cumulative,0.0,1e-09,PASS,
+headline_provision_vs_delivered_cumulative,0.0,1e-09,PASS,
+headline_new_arrears_vs_delivered_cumulative,0.0,1e-09,PASS,
+incremental_close = executed - repaid,2.842170943040401e-14,1e-09,PASS,
+arrears_close == incremental_close (2055),0.0,1e-09,PASS,every outstanding incremental dollar is past due
+provision == 0.5 * cumulative new arrears,0.0,1e-09,PASS,loss_given_arrears=0.5 (diagnostic assumption)
+approved but not executed (cumulative),3.855890097134022,,INFO,approval not used after supply allocation (3.86 trn)
+deposits_created == executed,0.0,1e-09,PASS,
+deposits_destroyed == principal_repaid,0.0,1e-09,PASS,
+HH incremental credit zero,0.0,1e-09,PASS,
+CAPITAL == STANDARD (credit columns),0.0,1e-09,PASS,capital tightening non-binding
+Overdue within principal (arrears<=inc) every year,0.0,1e-09,PASS,
+replay scheduled_replay vs delivered,3.552713678800501e-15,1e-06,PASS,
+replay paid_replay vs delivered,3.552713678800501e-15,1e-06,PASS,
+replay arrears_close_replay vs delivered,1.4210854715202004e-14,1e-06,PASS,
+replay new_arrears_replay vs delivered,1.4210854715202004e-14,1e-06,PASS,
+replay provision_replay vs delivered,7.105427357601002e-15,1e-06,PASS,
+replay inc_close_replay vs delivered,2.842170943040401e-14,1e-06,PASS,
+contract total instalments over life,202.75423338351095,,INFO,equals executed principal (5y equal instalments) = 202.7542
+pooled scheduled total (with arrears),202.75423338351098,,INFO,pooled rule schedules 20% of remaining performing balance each year
+"pooled rule, ample funds: balance left of a 100 loan after 5 years",32.768,,INFO,0.8^5*100=32.77 -> the declining-balance rule does not extinguish a 5-year loan in 5 years
+pooled 5y residual == 100*0.8^5,-7.105427357601002e-15,1e-09,PASS,
+"NFC deposit change minus (same-year ledger net cash + old-arrears cash), max abs, CONTROL 2027-2055",0.05043255619205225,,INFO,old-arrears cash (old_net_cash 0.13-0.56 in 2028-2031) explains most; 0.055 left in 2031 stays unexplained (no tolerance asserted)
+NFC legacy cash burned 2027-2042 (CONTROL),-304.88959006254936,,INFO,opening buffer = BOJ NFC deposits 367.97 (observed)
+NFC unpaid receipts 2027-2042 cumulative,678.5570158623439,,INFO,
+  of which ROW,554.5196997974615,,INFO,ROW has no financial account in the settlement engine (FCE report)
+NFC accrual margin 2027 / 2043 / 2055,21.16 / 4.76 / -13.29,,INFO,receipts accrued - payments accrued (before unpaid)
+NFC deposits at zero from,2043,,INFO,CONTROL
+funds implied (STANDARD) vs CONTROL opening deposits where binding,0.6096368277838271,,INFO,STANDARD borrower deposit path ~= CONTROL path (0.3 diff in 2042)
+cum d_nominal_gdp 2027-2055,271.78426454531075,,INFO,STANDARD - CONTROL (fixed delivered aggregate)
+"cum NFC OS increment estimate (diagnostic, share held at CONTROL)",16.753948992187812,,INFO,assumption: NFC keeps its CONTROL OS share of the nominal GDP increment; not a model output
+cum NFC gross OS (incl. CFC) increment estimate (diagnostic),66.04687653705784,,INFO,"same assumption, gross of capital consumption; CFC is cash for replacement, not free surplus"
+cum executed principal,202.75423338351095,,INFO,
+first year d_nominal_gdp > 0,2036,,INFO,
+D0 proxy replay arrears vs reported (diagnostic tolerance 1.0),0.902297997260689,1.0,PASS,proxy funds differ from realised by 0.3 in 2042
+D3 cohort ample: arrears 0 and balance 0 at 2055,1.0658141036401503e-14,1e-09,PASS,
+first origination year whose forward service is not covered by deposits,2038,,INFO,"{2038: 2043, 2039: 2043, 2040: 2042, 2041: 2042, 2042: 2043}"
+executed = repaid + overdue,-2.842170943040401e-14,1e-09,PASS,
+sum of new arrears == overdue,0.0,1e-09,PASS,

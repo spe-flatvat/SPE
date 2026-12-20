@@ -1,0 +1,7 @@
+diagnostic,repaid,arrears_2055,outstanding_2055,cum_provision,first_arrears_year,note
+"D0 pooled rule, funds = CONTROL opening NFC deposits (proxy)",65.90070915,136.8535242,136.8535242,68.42676212,2042,"replicates delivered pattern; reported: repaid 66.80, arrears 135.95"
+"D1 pooled rule, funds unlimited (bound: arrears due to funds only)",195.4142942,0,7.339939155,0,-1,no funds are created in any model; upper bound of contract service
+"D2 cohort contract (5 equal instalments), funds = CONTROL opening deposits",77.12556391,125.6286695,125.6286695,62.81433474,2042,schedule definition only
+"D3 cohort contract, funds unlimited",202.7542334,0,1.065814104e-14,8.881784197e-16,-1,all principal extinguished by 2047 if funds available
+"D4 cohort contract, funds = opening deposits + positive CONTROL accrual margin (static capacity probe)",100.553512,102.2007213,102.2007213,51.10036067,2043,margin is accrual receipts-payments before unpaid; capex displacement and macro feedback NOT computed
+"D5 attribution probe: cohort contract, funds = deposits + cumulative ROW-unpaid receipts to t-1",202.7542334,0,1.065814104e-14,8.881784197e-16,-1,NOT a candidate: shows the ROW financial-account hole alone exceeds the shortfall; auto BOP funding stays zero; no funds created in any model

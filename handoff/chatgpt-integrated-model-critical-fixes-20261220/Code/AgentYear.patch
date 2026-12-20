@@ -1,0 +1,133 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -202,6 +202,15 @@
+                      D_hh_external_and_bond_spend=iv.get("external_hh_spend",0.))
+             fin_repl = min(W_repl * self.sh_bus, fund_n);""")
+ 
++    if os.getenv("SPE_S1_INTERVENTION") == "EXPORTS":
++        src=exact_patch(src, "X = self.x_ratio * gdp",
++                        "X = self.x_ratio * gdp * (0.25 if t == 2027 else 1.0)")
++    if os.getenv("SPE_S1_CASH_DELIVERY") == "DIAGNOSTIC":
++        src=exact_patch(src,"            if Ytot_dem > gdp:",
++                        """            gross_order_ceiling = gdp + iv["cash_delivery_wedge"]
++            if Ytot_dem > gross_order_ceiling:""")
++        src=exact_patch(src,"(gdp - noncash_g - m * domestic_payroll) / (1 - m) - ext",
++                        "(gross_order_ceiling - noncash_g - m * domestic_payroll) / (1 - m) - ext")
+     ns=dict(vars(behavior_run))
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+     return ns["BehRun"](str(anchor),str(opening),p,
+@@ -394,6 +403,9 @@
+     med_anchor=medical.step(2026)["baseline_insurance_and_public_model_trn"]
+     prod=Growth.production_model(float(demo.loc[2026,"L_used"]))
+     annual=[]; fiscal_out=[]; history=[]
++    cash_delivery = os.getenv("SPE_S1_CASH_DELIVERY") == "DIAGNOSTIC"
++    if cash_delivery:
++        from CashDelivery import delivery_losses
+     cash_enabled = os.getenv("SPE_FISCAL_CASH") == "ON"
+     upstream = os.getenv("SPE_GOV_UPSTREAM") == "ON"
+     accounting = os.getenv("SPE_GOV_ACCOUNTING") == "ON"
+@@ -603,6 +615,8 @@
+             pp=deepcopy(price)
+             ps=pp.begin(year,ANCHOR); d=ps["adjusted_deflator"]
+             opening.reprice(caprow,ps)
++            if os.getenv("SPE_S1_INTERVENTION") == "INVESTMENT" and year == 2027:
++                caprow["ordinary_authorized"] *= 0.5
+             medical.deflators[year-2026]=d
+             # The native price is predetermined within the annual fixed point.
+             # Keep this trial state separate until economic convergence.
+@@ -645,6 +659,8 @@
+                 credit_start = 6 + int(bool(diagnosis))
+                 guess[credit_start] = max(0.,guess[credit_start] + abs(seed))
+                 guess[credit_start + 1] = max(0.,guess[credit_start + 1] + abs(seed))
++            if cash_delivery:
++                guess.append(0.)
+             initial_guess = guess[:]
+             for i in range(1,1801 if hh_trial_restart else 401):
+                 if hh_trial_restart and i in (401,751,1101,1451):
+@@ -655,6 +671,8 @@
+                     guess[4] += firm_shift
+                     previous = None
+                     stepper = FixedPointStep()
++                if cash_delivery:
++                    guess, delivery_wedge = guess[:-1], guess[-1]
+                 without_cb = guess[:-1] if cb_mode else guess
+                 base_guess = without_cb[:-1] if pension_mode else without_cb
+                 cb_receipt = 0.
+@@ -729,6 +747,8 @@
+                 n.update({key:sum(v[key] for v in rules.values()) for key in taxes})
+                 iv=dict(capacity=cap,depreciation=dep,capital_open=opening.capital,
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
++                if cash_delivery:
++                    iv["cash_delivery_wedge"] = max(0.,delivery_wedge)
+                 if cash_enabled:
+                     iv.update(household_cash_gap=guess[3], firm_cash_gap=guess[4])
+                 if closure:
+@@ -762,7 +782,15 @@
+                 row=trial.rows[-1]
+                 latent=row["gdp_expenditure_side"]+(1-trial.m_ratio)*sum(row[k] for k in
+                        ("RAT_unrealised_C_hh","RAT_unrealised_I_hh","RAT_unrealised_I_firm"))
+-                target=[min(cap,latent/d),row["HH_consumption"],row["HH_disposable"]]
++                expenditure = row["gdp_expenditure_side"]
++                if cash_delivery:
++                    losses = delivery_losses(trial.cash_result["ledger"])
++                    expenditure -= losses["domestic_orders"]
++                    latent -= losses["domestic_orders"]
++                consumption_target = row["HH_consumption"]
++                if cash_delivery:
++                    consumption_target -= losses["household_orders"]
++                target=[min(cap,latent/d),consumption_target,row["HH_disposable"]]
+                 if cash_enabled:
+                     target.extend([getattr(trial,"hh_cash_target",trial.cash_gap["HH"]), trial.cash_gap["NFC"]])
+                     if finance_mode:
+@@ -816,7 +844,7 @@
+                 previous=finance
+                 price_error=abs(d-deepcopy(price).begin(year,ANCHOR)["adjusted_deflator"])
+                 history.append(dict(year=year,iteration=i,cash_fiscal_delta=cash_change,price_identity_residual=price_error,gdp_residual=errors[0],consumption_residual=errors[1],
+-                     income_residual=errors[2],expenditure_residual=row["gdp_expenditure_side"]-real*d,
++                     income_residual=errors[2],expenditure_residual=expenditure-real*d,
+                      price_index=d,nominal_tax=gg["tax"],public_balance=gg["pb"],nfc_room=row["F_room"]))
+                 if cash_enabled:
+                     history[-1].update(household_cash_residual=errors[3], firm_cash_residual=errors[4])
+@@ -837,12 +865,21 @@
+                 if loss_mode and os.getenv("SPE_LOSS_START") and year == int(os.getenv("SPE_LOSS_START_YEAR","0")):
+                     history[-1].update(loss_trial_guess=repr([float(v) for v in guess]),
+                                        loss_residual_vector=repr([float(v) for v in errors]))
++                if cash_delivery:
++                    guess.append(delivery_wedge)
++                    target.append(losses["domestic_orders"])
++                    errors.append(target[-1]-guess[-1])
++                    history[-1]["cash_delivery_wedge_residual"] = errors[-1]
+                 if max(map(abs,errors))<=TOL and abs(history[-1]["expenditure_residual"])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:
+                     converged=True
+                     break
+                 if not all(math.isfinite(v) for v in target) or target[0]<=0.:
+                     break
+-                if hh_trial_restart and i > 400:
++                if cash_delivery and year == 2049 and os.getenv("SPE_S1_DELIVERY_RETRY") == "DAMPED":
++                    damping = (.08,.04,.16,.025,.12)[sum(i>=j for j in (401,751,1101,1451))]
++                    guess = [value + damping * error for value,error in zip(guess,errors)]
++                    guess[0] = min(cap,guess[0])
++                elif hh_trial_restart and i > 400:
+                     local_iteration = (i-401) % 350
+                     if local_iteration >= 100 and i >= 751:
+                         guess=stepper.update(guess,errors)
+@@ -927,6 +964,19 @@
+             assert abs(sum(row["NL_"+s] for s in SECTORS))<=TOL
+             invest=sum(row[k] for k in ("HH_housing_inv","I_firm","I_gg","I_npish"))/d
+             assert abs(trial.Kc-(opening.capital-dep+invest))<=TOL
++            if cash_delivery:
++                # Recognize the cash-delivery lower bound for current formation.
++                # Invoice obligations and all cash/credit postings stay in the FCE.
++                invest -= losses["capital_orders"] / d
++                trial.Kc -= losses["capital_orders"] / d
++                trial.st["C"] -= losses["household_orders"]
++                trial.st["gap"] = real*d - expenditure
++                trial.st["Yr"] = real
++                trial.st["g"] = real / annual[-1]["real_gdp"] - 1.
++                row.update(cash_delivery_gdp_expenditure=expenditure,
++                           cash_delivery_household_consumption=row["HH_consumption"]-losses["household_orders"],
++                           cash_delivery_formation_real=invest,
++                           **{"cash_delivery_unpaid_"+key:value for key,value in losses.items()})
+             # Allocation is already completed. Close native stock once at the realized order amount.
+             caprow["agent_realized"]=invest
+             native_trace=dict(native_core_deflator=d,wage_bill=comp,

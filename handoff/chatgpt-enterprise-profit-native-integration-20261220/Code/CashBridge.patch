@@ -1,0 +1,29 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -23,7 +23,7 @@
+     return deposits
+ 
+ 
+-def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0.):
++def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode=""):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -85,10 +85,17 @@
+         options = dict(OPTIONS, row_fin=False)
+     else:
+         settlement, options = settle_year, OPTIONS
++    if enterprise_mode:
++        from Enterprise import accrue, close
++        settlement_claims, enterprise_accrual, enterprise_tax = accrue(
++            year, settlement_claims, enterprise_basis, enterprise_mode, noncash)
+     closing, result = settlement(
+         opening, year, settlement_claims, financing, options, SHARES,
+         noncash,
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
++    if enterprise_mode:
++        result["enterprise_profit"] = close(year, enterprise_accrual, result, opening, closing)
++        result["enterprise_tax_target"] = enterprise_tax
+     if asset_mode:
+         result["domestic_coupon_basis"]=[(year,*r) for r in coupon_basis]
+         result["external_asset_income_basis"]=asset_basis

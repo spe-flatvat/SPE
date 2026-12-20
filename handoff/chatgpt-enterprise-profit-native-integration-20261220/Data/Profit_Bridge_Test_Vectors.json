@@ -1,0 +1,137 @@
+[
+ {
+  "name": "V1_profit_existing",
+  "input": {
+   "os_net": 60.0,
+   "prop_rec": 50.0,
+   "prop_paid_nondiv": 40.0,
+   "div_existing": 30.0,
+   "tax_existing": 20.0,
+   "transfers_net": -2.0,
+   "cfc_cash": 70.0,
+   "capex": 90.0
+  },
+  "params": {},
+  "expected": {
+   "entrepreneurial_profit": 70.0,
+   "tax_accrued": 20.0,
+   "after_tax_profit": 50.0,
+   "dividends_declared": 30.0,
+   "dividends_paid": 30.0,
+   "retention_accrual": 18.0,
+   "gross_saving_cash": 88.0,
+   "investable_funds": 88.0
+  },
+  "tolerance": 1e-09
+ },
+ {
+  "name": "V2_loss_existing",
+  "input": {
+   "os_net": -80.0,
+   "prop_rec": 50.0,
+   "prop_paid_nondiv": 40.0,
+   "div_existing": 30.0,
+   "tax_existing": 20.0,
+   "transfers_net": -2.0,
+   "cfc_cash": 70.0,
+   "capex": 90.0
+  },
+  "params": {},
+  "expected": {
+   "entrepreneurial_profit": -70.0,
+   "tax_accrued": 20.0,
+   "after_tax_profit": -90.0,
+   "dividends_declared": 30.0,
+   "dividends_paid": 0.0,
+   "retention_accrual": -122.0,
+   "gross_saving_cash": -52.0,
+   "investable_funds": -22.0
+  },
+  "tolerance": 1e-09
+ },
+ {
+  "name": "V3_profit_linked_binding",
+  "input": {
+   "os_net": -15.0,
+   "prop_rec": 50.0,
+   "prop_paid_nondiv": 40.0,
+   "div_existing": 30.0,
+   "tax_existing": 20.0,
+   "transfers_net": -2.0,
+   "cfc_cash": 70.0,
+   "capex": 90.0
+  },
+  "params": {
+   "dist_mode": "profit_linked",
+   "payout_cap": 1.0
+  },
+  "expected": {
+   "entrepreneurial_profit": -5.0,
+   "tax_accrued": 20.0,
+   "after_tax_profit": -25.0,
+   "dividends_declared": 0.0,
+   "dividends_paid": 0.0,
+   "retention_accrual": -27.0,
+   "gross_saving_cash": 43.0,
+   "investable_funds": 43.0
+  },
+  "tolerance": 1e-09
+ },
+ {
+  "name": "V4_diagnostic_noncash",
+  "input": {
+   "os_net": 60.0,
+   "prop_rec": 50.0,
+   "prop_paid_nondiv": 40.0,
+   "div_existing": 30.0,
+   "tax_existing": 20.0,
+   "transfers_net": -2.0,
+   "cfc_cash": 70.0,
+   "capex": 90.0,
+   "noncash_in": 5.0,
+   "noncash_out": 1.0
+  },
+  "params": {
+   "tax_mode": "diagnostic",
+   "tau": 0.2178
+  },
+  "expected": {
+   "entrepreneurial_profit": 70.0,
+   "tax_accrued": 15.245999999999999,
+   "after_tax_profit": 54.754000000000005,
+   "dividends_declared": 30.0,
+   "dividends_paid": 30.0,
+   "retention_accrual": 22.754000000000005,
+   "gross_saving_cash": 88.754,
+   "investable_funds": 88.754
+  },
+  "tolerance": 1e-09
+ },
+ {
+  "name": "V5_tax_arrears",
+  "input": {
+   "os_net": 60.0,
+   "prop_rec": 50.0,
+   "prop_paid_nondiv": 40.0,
+   "div_existing": 30.0,
+   "tax_existing": 20.0,
+   "transfers_net": -2.0,
+   "cfc_cash": 70.0,
+   "capex": 90.0
+  },
+  "params": {
+   "tax_paid_ratio": 0.8
+  },
+  "expected": {
+   "entrepreneurial_profit": 70.0,
+   "tax_accrued": 20.0,
+   "after_tax_profit": 50.0,
+   "dividends_declared": 30.0,
+   "dividends_paid": 30.0,
+   "retention_accrual": 18.0,
+   "gross_saving_cash": 88.0,
+   "investable_funds": 92.0
+  },
+  "tolerance": 1e-09
+ }
+]

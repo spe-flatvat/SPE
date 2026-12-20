@@ -1,0 +1,90 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -238,10 +238,23 @@
+ 
+     ledger = trial.led
+     row = trial.rows[-1]
++    mode = os.getenv("SPE_ENTERPRISE", "")
++    basis = None
++    if mode:
++        from Enterprise import MODES, SECTORS
++        if mode not in MODES or os.getenv("SPE_CLAUDE_PROPERTY") != "JOINT":
++            raise ValueError("Enterprise trial needs the fixed JOINT routing")
++        basis = {
++            sector: (row["os_" + sector.lower()],
++                     row["cfc_model_nominal"] * trial.P[sector + "_CFC"] / trial.P["gdp_cfc"],
++                     sum(value for y, payer, _, label, value in ledger.flows
++                         if y == year and payer == sector and label.startswith("capex_purchase")))
++            for sector in SECTORS
++        }
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+-        row.get("os_nfc",0.)+row.get("os_fin",0.))
++        row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode)
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -334,6 +347,13 @@
+         cash_tables["external_asset_income_basis"]=[]
+     if os.getenv("SPE_CLAUDE_PROPERTY"):
+         cash_tables["holder_equity"]=[]
++    enterprise_mode = os.getenv("SPE_ENTERPRISE", "")
++    if enterprise_mode:
++        from Enterprise import SCHEMA as ENTERPRISE_SCHEMA, TAX_RATES
++        cash_tables["enterprise_profit"] = []
++    else:
++        TAX_RATES = {}
++    diagnosis = enterprise_mode in TAX_RATES
+     if os.getenv("SPE_PRIMARY"):
+         cash_tables["reinvest_equity"]=[]
+     if external_mode:
+@@ -418,6 +438,8 @@
+                 guess += [state.cash_gap["HH"], state.cash_gap["NFC"]]
+             if finance_mode:
+                 guess.append(state.hh_old_cash)
++            if diagnosis:
++                guess.append(sum(row[8] for row in state.cash_result["enterprise_profit"]))
+             if finance_mode == "FULL":
+                 from Finance import FixedPointStep
+                 stepper = FixedPointStep()
+@@ -438,6 +460,12 @@
+                          population=scale.population,age65=scale.elderly,age75=scale.age75,
+                          medical=med_index)
+                 rules={s:fq["components"](fa.loc[s],idx,"CENTRAL_ESTIMATE") for s in SCOPES}
++                if diagnosis:
++                    old_tax = sum(v["corporate_tax"] for v in rules.values())
++                    if old_tax <= 0.:
++                        raise ValueError("Missing existing fiscal allocation weights")
++                    for v in rules.values():
++                        v["corporate_tax"] *= max(0., guess[-1]) / old_tax
+                 ratio=sum(v["transfer_out"] for v in rules.values())/sum(v["transfer_in"] for v in rules.values())
+                 fiscal={}
+                 taxes=("income_tax","consumption_tax","corporate_tax","other_tax")
+@@ -492,6 +520,8 @@
+                     target.extend([trial.cash_gap["HH"], trial.cash_gap["NFC"]])
+                     if finance_mode:
+                         target.append(trial.hh_old_cash)
++                if diagnosis:
++                    target.append(trial.cash_result["enterprise_tax_target"])
+                 errors=[v-u for u,v in zip(guess,target)]
+                 finance = [r[key] for r in fiscal.values()
+                            for key in ("pb","tax","debt_close","primary_expenditure")]
+@@ -516,6 +546,8 @@
+                     history[-1].update(household_cash_residual=errors[3], firm_cash_residual=errors[4])
+                     if finance_mode:
+                         history[-1]["hh_old_cash_residual"] = errors[5]
++                if diagnosis:
++                    history[-1]["enterprise_tax_residual"] = errors[-1]
+                 if max(map(abs,errors))<=TOL and abs(history[-1]["expenditure_residual"])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:
+                     converged=True
+                     break
+@@ -585,6 +617,8 @@
+                 "trade_offset": "year exporter importer export_invoice import_invoice symmetric_setoff",
+                 "accounting_journal": "year sector accrual_net transformed_net cash_net repayment_net financing_net noncash_removed closure_memo_net",
+             }
++            if enterprise_mode:
++                schemas["enterprise_profit"] = ENTERPRISE_SCHEMA
+             for key, values in cash_tables.items():
+                 pd.DataFrame(values,columns=schemas[key].split()).to_csv(eq/(key+".csv"),index=False)
+         if finance_mode:

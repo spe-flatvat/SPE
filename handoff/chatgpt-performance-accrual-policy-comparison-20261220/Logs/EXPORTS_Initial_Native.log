@@ -1,0 +1,81 @@
+GFS NEGATIVE_M05 COMMON_05 SQ
+GFS NEGATIVE_M05 COMMON_05 F
+GFS NEGATIVE_M05 COMMON_05 N3
+regenerated VAT residual C NEGATIVE_M05
+Entered M21 common execute(job) ('BASE', 'C', 'NEGATIVE_M05', 'BACKGROUND')
+Baseline and demand contracts linked 91
+Traceback (most recent call last):
+  File "/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmplvjk74yr/Run.py", line 266, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.output.resolve(), args.representative)
+  File "/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmplvjk74yr/Run.py", line 215, in run
+    groups.extend(pool.map(execute, pending))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmplvjk74yr/Run.py", line 205, in execute
+    dispatch(model, job)
+  File "/workspace/scratch/9cf79bdb31cc/lab/stages/bank_cb/NativeDispatch.py", line 38, in dispatch
+    main(args)
+  File "/workspace/scratch/9cf79bdb31cc/lab/stages/bank_cb/AgentYear.py", line 911, in main
+    trial_values = evaluate(guess, delivery_wedge if cash_delivery else 0.)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9cf79bdb31cc/lab/stages/bank_cb/AgentYear.py", line 802, in evaluate
+    trial=isolated(state,year,n,iv,fiscal)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9cf79bdb31cc/lab/stages/bank_cb/AgentYear.py", line 261, in isolated
+    apply_cash(trial, getattr(state, "cash_state", None), year)
+  File "/workspace/scratch/9cf79bdb31cc/lab/stages/bank_cb/AgentYear.py", line 345, in apply_cash
+    trade = settle(trial.cash_result["ledger"], trial.cash_result["repayments"],
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9cf79bdb31cc/lab/stages/bank_cb/NativeTrade.py", line 59, in settle
+    allocation = allocate_supply([dict(id=ordinal, amount=order-paid,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9cf79bdb31cc/lab/stages/bank_cb/fulfilment.py", line 25, in allocate_supply
+    _chk(o["amount"], o["backed"])
+  File "/workspace/scratch/9cf79bdb31cc/lab/stages/bank_cb/fulfilment.py", line 16, in _chk
+    if x != x or x < 0: raise ValueError("negative or NaN input")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: negative or NaN input
+Traceback (most recent call last):
+  File "/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpdvssbo9q/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+  File "/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpdvssbo9q/B3.py", line 184, in run
+    subprocess.run(["python","-B",str(entry),"--repo",str(repo),"--scratch",str(scratch),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmplvjk74yr/Run.py', '--repo', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job', '--scratch', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmpk0u1utg8/Run.py", line 225, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.out.resolve(), "C")
+  File "/tmp/tmpk0u1utg8/Run.py", line 211, in run
+    subprocess.run(["python","-B",str(temporary/"B3.py"),"--repo",str(repo),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpdvssbo9q/B3.py', '--repo', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job', '--scratch', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmpdbv54232/Run.py", line 108, in <module>
+    run(parser.parse_args())
+  File "/tmp/tmpdbv54232/Run.py", line 98, in run
+    subprocess.run(["python3", "-B", str(entry), "--repo", str(args.repo.resolve()),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpk0u1utg8/Run.py', '--repo', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job', '--scratch', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 82, in <module>
+    main(parser.parse_args())
+  File "/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 72, in main
+    subprocess.run(command, check=True, env=dict(os.environ, SPE_B105_PATH=path))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpdbv54232/Run.py', '--repo', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job', '--scratch', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/9cf79bdb31cc/lab/runs/EXPORTS/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.

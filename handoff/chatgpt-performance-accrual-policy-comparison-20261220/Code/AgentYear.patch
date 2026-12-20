@@ -1,0 +1,193 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -334,6 +334,24 @@
+                                  trial.fin_sector_book,trial.cash_result["sector_coupon"])
+     if os.getenv("SPE_HOUSEHOLD") in ("H2","H3"):
+         row.update({"HH_choice_"+key:value for key,value in trial.cash_result.get("household_choice",{}).items()})
++    if "native_supply" in trial.I.columns:
++        from NativeTrade import commit_contingent_orders, is_purchase, post_accrual, settle
++        gross_domestic = math.fsum(order for _, _, seller, item, order, _ in trial.cash_result["ledger"]
++                                   if seller == "NFC" and is_purchase(item))
++        # Reserve modeled own-account production and net exports before allocating
++        # the domestic purchase envelope. Import content has its own counterparty.
++        remainder = row["gdp_expenditure_side"] - gross_domestic
++        supply = float(trial.I.loc[year,"native_supply"]) - remainder
++        trade = settle(trial.cash_result["ledger"], trial.cash_result["repayments"],
++                       getattr(trial,"native_trade_credit",{}), getattr(trial,"native_trade_orders",{}),
++                       int(os.environ["SPE_TRADE_DAYS"]), supply)
++        trial.native_trade_trial = trade
++        cuts = commit_contingent_orders(year,trial.cash_state,trial.cash_result,trade[3])
++        post_accrual(ledger, row, cuts)
++        for payer, payee, item, amount in cuts:
++            if not item.startswith(("capex_purchase", "consumption_incl_vat", "patient_charge_within_consumption")):
++                trial.cash_gap[payer] -= amount
++                trial.cash_gap[payee] += amount
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -405,15 +423,14 @@
+     annual=[]; fiscal_out=[]; history=[]
+     cash_delivery = os.getenv("SPE_S1_CASH_DELIVERY") == "DIAGNOSTIC"
+     trade_days = os.getenv("SPE_TRADE_DAYS")
+-    trade_rows, trade_roll = [], []
++    trade_rows, trade_roll, tax_base_rows = [], [], []
+     trade_enabled = trade_days is not None
+     if trade_enabled and not cash_delivery:
+         raise ValueError("trade recognition requires the delivery diagnostic")
+     if cash_delivery:
+         from CashDelivery import delivery_losses
+     if trade_enabled:
+-        from NativeTrade import settle as settle_trade
+-        trade_credit, previous_orders = {}, {}
++        from NativeTrade import tax_sources
+     cash_enabled = os.getenv("SPE_FISCAL_CASH") == "ON"
+     upstream = os.getenv("SPE_GOV_UPSTREAM") == "ON"
+     accounting = os.getenv("SPE_GOV_ACCOUNTING") == "ON"
+@@ -608,6 +625,11 @@
+                     employer_contribution=reference.b5_employer_contribution,wage_bill_before_gap=comp0,effective_labor=labor0))
+         income0=state.rows[-1]["HH_disposable"]
+         cons0=state.rows[-1]["HH_consumption"]
++        if trade_enabled:
++            tax_base_rows.extend(tax_sources(2026, state.cash_result))
++            profit_anchor = sum(entry[8] for entry in state.cash_result["enterprise_profit"])
++            tax_anchor = fa.loc[list(SCOPES),"corporate_tax"].sum()
++            assert profit_anchor > 0 and tax_anchor > 0
+         annual.append(dict(**state.rows[-1],real_gdp=580,capital_open=prod.capital,
+                            capital_close=prod.capital,capacity=580,formation_real=0,depreciation_real=0,
+                            labor=labor0,interpretation="2026_FIXED_ANCHOR"))
+@@ -637,8 +659,9 @@
+                 guess += [getattr(state,"hh_cash_target",state.cash_gap["HH"]), state.cash_gap["NFC"]]
+             if finance_mode:
+                 guess.append(state.hh_old_cash)
+-            if diagnosis:
+-                guess.append(sum(row[8] for row in state.cash_result["enterprise_profit"]))
++            if diagnosis or trade_enabled:
++                prior_profit = sum(entry[8] for entry in state.cash_result["enterprise_profit"])
++                guess.append(max(0.,prior_profit) * tax_anchor / profit_anchor if trade_enabled else prior_profit)
+             if finance_mode == "FULL":
+                 from Finance import FixedPointStep
+                 stepper = FixedPointStep()
+@@ -664,7 +687,7 @@
+                 seed = float(os.getenv("SPE_LOSS_START","0"))
+                 guess[3] += seed
+                 guess[4] -= seed
+-                credit_start = 6 + int(bool(diagnosis))
++                credit_start = 6 + int(bool(diagnosis or trade_enabled))
+                 guess[credit_start] = max(0.,guess[credit_start] + abs(seed))
+                 guess[credit_start + 1] = max(0.,guess[credit_start + 1] + abs(seed))
+             if cash_delivery:
+@@ -691,12 +714,12 @@
+                          population=scale.population,age65=scale.elderly,age75=scale.age75,
+                          medical=med_index)
+                 rules={s:fq["components"](fa.loc[s],idx,"CENTRAL_ESTIMATE") for s in SCOPES}
+-                if diagnosis:
++                if diagnosis or trade_enabled:
+                     old_tax = sum(v["corporate_tax"] for v in rules.values())
+                     if old_tax <= 0.:
+                         raise ValueError("Missing existing fiscal allocation weights")
+                     for v in rules.values():
+-                        v["corporate_tax"] *= max(0., guess[-1]) / old_tax
++                        v["corporate_tax"] *= max(0., guess[6]) / old_tax
+                 ratio=sum(v["transfer_out"] for v in rules.values())/sum(v["transfer_in"] for v in rules.values())
+                 fiscal={}
+                 taxes=("income_tax","consumption_tax","corporate_tax","other_tax")
+@@ -746,6 +769,8 @@
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
+                 if cash_delivery:
+                     iv["cash_delivery_wedge"] = max(0.,delivery_wedge)
++                if trade_enabled:
++                    iv["native_supply"] = cap * d
+                 if cash_enabled:
+                     iv.update(household_cash_gap=guess[3], firm_cash_gap=guess[4])
+                 if closure:
+@@ -782,8 +807,7 @@
+                 expenditure = row["gdp_expenditure_side"]
+                 if cash_delivery:
+                     if trade_enabled:
+-                        trade_trial=settle_trade(trial.cash_result["ledger"],trial.cash_result["repayments"],
+-                                                 trade_credit,previous_orders,int(trade_days))
++                        trade_trial=trial.native_trade_trial
+                         losses=trade_trial[2]
+                     else:
+                         losses = delivery_losses(trial.cash_result["ledger"])
+@@ -797,7 +821,10 @@
+                     target.extend([getattr(trial,"hh_cash_target",trial.cash_gap["HH"]), trial.cash_gap["NFC"]])
+                     if finance_mode:
+                         target.append(trial.hh_old_cash)
+-                if diagnosis:
++                if trade_enabled:
++                    profit = sum(entry[8] for entry in trial.cash_result["enterprise_profit"])
++                    target.append(max(0.,profit) * tax_anchor / profit_anchor)
++                elif diagnosis:
+                     target.append(trial.cash_result["enterprise_tax_target"])
+                 if native_credit:
+                     credit_result, controls = NativeCredit.evaluate(credit_session,trial,year)
+@@ -843,7 +870,9 @@
+                     finance += [cash[k] for k in ("new_unpaid","repaid","payables_close",
+                                                  "bop_ca_financed","ext_claims_close","memo_closure_residual")]
+                 return dict(locals(), d=d, capacity=cap)
+-            if cash_delivery and str(year) in os.getenv("SPE_TRADE_SOLVE_YEARS","2049").split(",") and os.getenv("SPE_TRADE_SOLVE") == "BRACKET":
++            bracket = cash_delivery and os.getenv("SPE_TRADE_SOLVE") == "BRACKET"
++            scheduled = str(year) in os.getenv("SPE_TRADE_SOLVE_YEARS","2049").split(",")
++            if trade_enabled or bracket:
+                 from WedgeSolve import solve
+                 def record(candidate, wedge, phase):
+                     errors = candidate["errors"]
+@@ -854,12 +883,22 @@
+                         firm_cash_residual=errors[4], expenditure_residual=candidate["expenditure"]-candidate["real"]*d,
+                         wedge_residual=candidate["losses"]["domestic_orders"]-wedge,
+                         residual_vector=repr([float(x) for x in errors])))
+-                # The caller supplies the fixed control's gross identified domestic order bound.
++            if bracket and scheduled and not trade_enabled:
+                 solved, wedge = solve(evaluate, guess[:-1], float(os.environ["SPE_TRADE_UPPER"]), TOL, record)
+                 guess = [*solved,wedge]
+             initial_guess = guess[:]
+             for i in range(1,1801 if hh_trial_restart else 401):
+-                if hh_trial_restart and i in (401,751,1101,1451):
++                if trade_enabled and i == 401:
++                    current_orders = math.fsum(entry["order"] for entry in trial_values["trade_trial"][3]
++                                               if entry["payee"] == "NFC")
++                    if current_orders > 0.:
++                        solved, wedge = solve(evaluate, guess[:-1], current_orders, TOL, record,
++                                              trial_seed=initial_guess[:-1],
++                                              initial_wedge=max(0., guess[-1]))
++                        guess = [*solved,wedge]
++                        previous = None
++                        stepper = FixedPointStep()
++                elif hh_trial_restart and i in (401,751,1101,1451):
+                     seed = (i-401)//350
+                     guess = initial_guess[:]
+                     hh_shift, firm_shift = ((5.,-5.),(-5.,5.),(20.,-20.),(-20.,20.))[seed]
+@@ -888,8 +927,8 @@
+                     history[-1].update(household_cash_residual=errors[3], firm_cash_residual=errors[4])
+                     if finance_mode:
+                         history[-1]["hh_old_cash_residual"] = errors[5]
+-                if diagnosis:
+-                    history[-1]["enterprise_tax_residual"] = errors[-1]
++                if diagnosis or trade_enabled:
++                    history[-1]["enterprise_tax_residual"] = errors[6]
+                 if native_credit:
+                     history[-1]["credit_controls_residual"] = max(map(abs,errors[-NativeCredit.CONTROL_COUNT:]))
+                 if ext_native:
+@@ -937,7 +976,13 @@
+                 break
+             if trade_enabled:
+                 trade_credit, previous_orders, _, invoices, roll = trial_values["trade_trial"]
++                trial.native_trade_credit = trade_credit
++                trial.native_trade_orders = previous_orders
++                if losses["domestic_cash_over_capacity"] > TOL:
++                    raise ValueError("cash execution above domestic supply envelope")
++                tax_base_rows.extend(tax_sources(year, trial.cash_result))
+                 trade_rows.extend(invoices)
++                del trial.native_trade_trial
+                 trade_roll.extend(dict(entry,year=year) for entry in roll)
+             if native_credit:
+                 if loss_mode:
+@@ -1065,6 +1110,7 @@
+         if trade_enabled:
+             pd.DataFrame(trade_rows).to_csv(eq/"Trade_Invoices.csv",index=False)
+             pd.DataFrame(trade_roll).to_csv(eq/"Trade_Credit_Roll.csv",index=False)
++            pd.DataFrame(tax_base_rows).to_csv(eq/"Tax_Sources.csv",index=False)
+         if os.getenv("SPE_PUBLIC_SS",""):
+             pd.DataFrame(public_ss_annual).to_csv(eq/"Public_SS_Annual.csv",index=False)
+             pd.DataFrame(public_ss_bilateral).to_csv(eq/"Public_SS_Bilateral.csv",index=False)

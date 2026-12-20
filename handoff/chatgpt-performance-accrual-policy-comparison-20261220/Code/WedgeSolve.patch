@@ -1,0 +1,33 @@
+--- a/WedgeSolve.py
++++ b/WedgeSolve.py
+@@ -5,7 +5,7 @@
+ from scipy.optimize import least_squares
+ 
+ 
+-def solve(evaluate, seed, upper, tol, record):
++def solve(evaluate, seed, upper, tol, record, *, trial_seed=None, initial_wedge=None):
+     """Use only converged inner evaluations as bracket endpoints."""
+     unit = np.maximum(1., np.abs(seed))
+     best = np.asarray(seed, dtype=float)
+@@ -39,7 +39,9 @@
+     left = probe(lo)
+     right = probe(hi)
+     if right is None and left is not None:
+-        for candidate in (min(upper,8.),min(upper,16.),min(upper,32.)):
++        endpoints = ((min(upper,8.),min(upper,16.),min(upper,32.)) if initial_wedge is None else
++                     sorted({upper*f for f in (.01,.05,.15,.5)} | {min(upper,initial_wedge)}))
++        for candidate in endpoints:
+             right=probe(candidate)
+             if right is not None and left*right<=0.:
+                 hi=candidate
+@@ -69,7 +71,9 @@
+                 trial["expenditure"] - trial["real"] * trial["d"]]
+ 
+     closest = None
+-    for start in (np.r_[best, min(upper, 8.)], np.r_[seed, min(upper, 2.)]):
++    starts = ((np.r_[best, min(upper, 8.)], np.r_[seed, min(upper, 2.)]) if initial_wedge is None else
++              (np.r_[seed,min(upper,initial_wedge)],np.r_[trial_seed,0.],np.r_[best,upper*.01]))
++    for start in starts:
+         try:
+             result = least_squares(residual, start, x_scale=np.maximum(1., np.abs(start)),
+                                max_nfev=75, ftol=1e-12, xtol=1e-12, gtol=1e-12,

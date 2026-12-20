@@ -1,0 +1,31 @@
+PASS T1 unpaid carried when capacity is short (V1) 
+PASS T2 ample capacity clears opening unpaid first, no overpayment (V2) 
+PASS T3 set-off only within same counterparty+currency+contract (V3) 
+PASS T4 payment capacity = deposit + receipts - floor (V4) 
+PASS T5 reinvested earnings: non-cash, once, counter asset/liability (V5) 
+PASS T5b reinvested earnings are never household cash 
+PASS T5c reinvested earnings cannot be booked twice 
+PASS T6 IIP roll and discrepancy kept (V6) 
+PASS T7 errors and omissions = -(CA+KA+FA), not forced zero (V7) 
+PASS T8 FX valuation is non-cash (V8) 
+PASS T9 confirmed exchange conserves each currency (V9) 
+PASS T9b exchange refused: no contract 
+PASS T9b exchange refused: no path 
+PASS T9b exchange refused: no counterparty 
+PASS T9b exchange refused: currency unidentified 
+PASS T9c exchange larger than the holder's own balance refused (no fictitious funds) 
+PASS T10 settlement priority changes composition, not total (V10) 
+PASS T11 settlement without authority refused 
+PASS T12 ROW cannot pay more deposit than it holds (no automatic BOP financing) 
+PASS T12b payment within the ROW deposit works 
+PASS T13 trade credit creates a matching asset and liability 
+PASS T14 classification exports 
+PASS T14 classification consumption_import_content 
+PASS T14 classification property_income_from_abroad 
+PASS T14 classification other_current_transfers_to_abroad 
+PASS T14b unclassified item refused 
+PASS T15 trial/commit and duplicate commit rejection 
+PASS T15b discard 
+PASS T15c OFF preserves state 
+PASS T16 500 random chains: deposits conserved, none negative violations 0
+TOTAL 30 PASS 30 FAIL 0

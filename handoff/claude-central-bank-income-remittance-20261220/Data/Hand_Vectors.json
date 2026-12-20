@@ -1,0 +1,86 @@
+{
+ "_note": "Fixed by hand before the first test run (trillion JPY).",
+ "H1_income": {
+  "coupon": 3.0,
+  "other_income": 0.5,
+  "reserve_interest": 2.0,
+  "other_cost": 0.5,
+  "special_realized": 0.0,
+  "carried_loss_open": 0.0,
+  "tax_rate": 0.02,
+  "ordinary": 1.0,
+  "pretax": 1.0,
+  "tax": 0.02,
+  "surplus": 0.98,
+  "carried_loss_new": 0.0
+ },
+ "H2_appropriation": {
+  "surplus": 0.98,
+  "legal_rate": 0.05,
+  "dividend": 0.0,
+  "legal": 0.049,
+  "remit": 0.931
+ },
+ "H3_loss": {
+  "coupon": 1.0,
+  "other_income": 0.5,
+  "reserve_interest": 3.0,
+  "other_cost": 0.0,
+  "ordinary": -1.5,
+  "tax": 0.0,
+  "surplus": 0.0,
+  "carried_loss_new": 1.5,
+  "next_ordinary": 2.0,
+  "next_available": 0.5,
+  "next_tax": 0.01,
+  "next_surplus": 0.49
+ },
+ "H4_schedule": {
+  "declared": 0.931,
+  "cash_t1": 0.6,
+  "paid_t1": 0.6,
+  "unpaid_t1": 0.331,
+  "cash_t2": 1.0,
+  "paid_t2": 0.331,
+  "unpaid_t2": 0.0
+ },
+ "H5_interest_accrual": {
+  "confirmed_balance": 100,
+  "unidentified_balance": 50,
+  "rate": 0.005,
+  "accrual": 0.5
+ },
+ "H6_valuation": {
+  "holding": 100,
+  "valuation": -5,
+  "surplus_change": 0.0,
+  "cash_change": 0.0,
+  "val_reserve_after": -5
+ },
+ "H7_settlement": {
+  "x": 0.5,
+  "reserve_credit_total_reserve_change": 0.5,
+  "setoff_total_reserve_change": 0.0,
+  "setoff_custody_after": 1.5
+ },
+ "H8_remittance_pay": {
+  "x": 0.931,
+  "GOV_DEP": 0.931,
+  "BOJ_CUSTODY_after": 1.069
+ },
+ "H9_observed_rule": {
+  "surplus_oku": 19263,
+  "legal_oku": 963,
+  "dividend_oku": 0.05,
+  "remit_oku": 18300
+ },
+ "H10_accrual_vs_cash_coupon": {
+  "_note": "added after the first analyze run revealed accrued != paid coupons in C2 (disclosed)",
+  "accrued": 1.0,
+  "paid": 0.6,
+  "BOJ_COUPON_RECV": 0.4,
+  "BOJ_EQ_change": 1.0,
+  "BOJ_CUSTODY_change": 0.6,
+  "GOV_COUPON_PAYABLE": 0.4
+ }
+}

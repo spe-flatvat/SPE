@@ -1,0 +1,43 @@
+PASS BOJ FY2025: ordinary profit = ordinary revenue - ordinary expense 0.0 
+PASS BOJ FY2025: pretax surplus = ordinary profit + special net 0.0 
+PASS BOJ FY2025: net surplus = pretax - taxes 1.0 published values rounded to 100M JPY
+PASS BOJ FY2025: total assets = total liabilities + net assets 0.0 
+PASS BOJ FY2024: ordinary profit = ordinary revenue - ordinary expense 0.0 
+PASS BOJ FY2024: pretax surplus = ordinary profit + special net 0.0 
+PASS BOJ FY2024: net surplus = pretax - taxes 1.0 published values rounded to 100M JPY
+PASS BOJ FY2024: total assets = total liabilities + net assets 1.0 
+PASS BOJ FY2025: remittance = net surplus - legal reserve - dividend (statutory order) -0.049999999999272404 
+PASS BOJ bond = reserve liability = 394.859 in the Work book and equal to the Claude K1 swap 394.859000 
+PASS unidentified counter-liabilities: proxy minus booked equals the Work ledger value (365.26) 365.2591 
+PASS FIN OTHER (-236.09) is a separate asset item from the BOND proxy: no overlap with the 365.26 (different instrument, different derivation) -236.092 neither is mapped onto reserves or free funds
+PASS FoF 日銀預け金 equals BOJ current-account deposits (observed cross-source identity) 459.7433 vs 459.7432 
+INFO BOJ JGB holdings: FoF 国債・財投債 vs BOJ own accounts long-term JGB (scope/valuation differ) 485.43 vs 530.87 difference about 45 trillion not reconciled (accounting basis); neither moved into the model
+INFO model reserve proxy (394.859) vs observed current accounts (459.74): only the booked part is treated as confirmed interest-bearing 0.859 the remainder 64.9 and observed other deposits are unidentified and bear no interest here
+INFO model BOJ opening own funds, currency, government deposit, provisions: none in the book (equity 0)  observed own capital 14.62, banknotes 116.32: unidentified, left out; losses therefore carry forward and cannot draw provisions
+PASS C1P2 J0: BOJ cumulative paid coupon equals the Work custody claim (2055), accrued >= paid every year (unpaid part = government arrears receivable); implied rate 0.6924% paid 80.3041; accrued 80.3041; receivable 0.0000 
+PASS C1P2 J0: BOJ bond and reserve liability constant 2027-55 (no operations, no underwriting, no reserve supply)  
+PASS C1P2 J1: no new reserve supply (reserve liability unchanged); cash never negative 2.6693460860113225 
+PASS C1P2 J2: no new reserve supply (reserve liability unchanged); cash never negative 2.7204026928981477 
+PASS C1P2 J2b: no new reserve supply (reserve liability unchanged); cash never negative 0.5587141652649739 
+INFO C1P2 J2c (conditional, breaks the zero-new-reserve condition): reserves created equal interest settled 62.689 reported separately; not a main diagnostic
+PASS C1P2 J1/J2: remittance declared = surplus - legal reserve (appropriation identity) every year  
+INFO C1P2 J1 cumulative remittance paid vs coupon received 71.884 of 80.304 identified-only income (coupon) with no interest cost: the upper bound; the observed interest on current accounts exceeded the JGB interest in FY2025
+INFO C1P2 J2 profit vs J1: reserve interest at observed rate (0.5475%) on the confirmed 394.859 reduces remittance 15.741 vs 71.884 interest accrued is recognised; settlement route unidentified so executed settlement = 0 in the main J2
+PASS C2P2 J0: BOJ cumulative paid coupon equals the Work custody claim (2055), accrued >= paid every year (unpaid part = government arrears receivable); implied rate 0.6924% paid 78.5439; accrued 80.0401; receivable 1.4962 
+PASS C2P2 J0: BOJ bond and reserve liability constant 2027-55 (no operations, no underwriting, no reserve supply)  
+PASS C2P2 J1: no new reserve supply (reserve liability unchanged); cash never negative 2.6693460860113225 
+PASS C2P2 J2: no new reserve supply (reserve liability unchanged); cash never negative 2.7204026928981477 
+PASS C2P2 J2b: no new reserve supply (reserve liability unchanged); cash never negative 0.0 
+INFO C2P2 J2c (conditional, breaks the zero-new-reserve condition): reserves created equal interest settled 62.689 reported separately; not a main diagnostic
+PASS C2P2 J1/J2: remittance declared = surplus - legal reserve (appropriation identity) every year  
+INFO C2P2 J1 cumulative remittance paid vs coupon received 71.663 of 80.040 identified-only income (coupon) with no interest cost: the upper bound; the observed interest on current accounts exceeded the JGB interest in FY2025
+INFO C2P2 J2 profit vs J1: reserve interest at observed rate (0.5475%) on the confirmed 394.859 reduces remittance 15.520 vs 71.663 interest accrued is recognised; settlement route unidentified so executed settlement = 0 in the main J2
+PASS C1P2 J2b replay through the double-entry functions: BOJ cash, payable, own funds equal the scalar path; government deposit change = revenue - coupon; reserves unchanged 4.511946372076636e-13 
+PASS C1P2 J2 replay through the double-entry functions: BOJ cash, payable, own funds equal the scalar path; government deposit change = revenue - coupon; reserves unchanged 4.511946372076636e-13 
+PASS C2P2 J2b replay through the double-entry functions: BOJ cash, payable, own funds equal the scalar path; government deposit change = revenue - coupon; reserves unchanged 1.808331262509455e-12 
+PASS C2P2 J2 replay through the double-entry functions: BOJ cash, payable, own funds equal the scalar path; government deposit change = revenue - coupon; reserves unchanged 1.4104273304837989e-12 
+PASS J3: loss years carry the loss forward; no remittance in a loss year; no government support or reserve supply invented  
+INFO J3: parameter sets with loss years 16 of 32 the model BOJ has no provisions/legal reserve opening balance (unidentified), so losses cannot be drawn against them
+PASS double-count guard: the Work government cash/fiscal tables contain no central-bank remittance line (J1/J2 revenue is a separate diagnostic, not added to Work flows)  Work 'tax' and 'primary_revenue' definitions do not itemise a central-bank line; the diagnostic revenue is therefore reported against the Work's unraised amount only as a first-order offset
+INFO unidentified items kept blank/zero: BOJ other income (ETF distributions etc.), non-interest expense, provisions, banknotes, government deposit, opening equity, actual interest settlement route  
+CHECKS 42 PASS 31 INFO 11 FAIL 0

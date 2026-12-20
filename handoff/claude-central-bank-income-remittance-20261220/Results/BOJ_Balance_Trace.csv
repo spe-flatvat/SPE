@@ -1,0 +1,17 @@
+item,value_trillion_JPY_or_ratio,basis
+BOJ BOND asset in the book (2026),394.859,"MODEL BOOK; = swap amount, equal to the reserve proxy"
+BOJ RESERVES liability in the book (2026),394.859,MODEL BOOK; counter-liability of the swap
+"observed BOJ share of FI long-term JGB holdings (sheet 64, FY2025)",0.588408,OBSERVED ratio
+"share x model FIN bonds (1,291.82) = observed-share proxy for BOJ holdings",760.118112,PROXY (scaling of an observed share onto the model aggregate)
+unidentified counter-liabilities (proxy - booked),365.259112,UNIDENTIFIED (Work ledger 365.26)
+Work ledger value,365.26,Work Unresolved_Scope
+FIN OTHER (balancing item in the model balance sheet),-236.092,"MODEL balancing item; retained, not reclassified"
+FoF 2025FY central bank JGB holdings (国債・財投債),485.428,OBSERVED FoF
+BOJ own accounts: long-term JGB year-end FY2025,530.8695,"OBSERVED BOJ (amortised-cost, different scope from FoF)"
+FoF central bank deposits at BOJ (日銀預け金),459.7433,OBSERVED FoF
+BOJ own accounts: current-account deposits,459.7432,OBSERVED BOJ
+FoF cash (currency),120.9233,OBSERVED FoF
+BOJ own accounts: banknotes,116.3156,OBSERVED BOJ
+BOJ own accounts: government deposits,2.1548,OBSERVED BOJ
+BOJ own accounts: provisions + legal reserve + capital (own capital),14.6212,OBSERVED BOJ
+model reserve proxy / observed current accounts,0.858869,RATIO (model proxy vs observed)

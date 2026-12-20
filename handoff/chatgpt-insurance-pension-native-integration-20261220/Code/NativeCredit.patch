@@ -1,0 +1,14 @@
+--- NativeCredit.py
++++ NativeCredit.py
+@@ -113,6 +113,11 @@
+         govt_purchase = max(0., float(trial.F["CENTRAL"].loc[year,"net_issuance"]))
+         market = getattr(trial,"gov_plan",None)
+         if market is not None:
++            if os.getenv("SPE_INS_PENSION"):
++                from NativePension import BASE_BOND
++                from fin_sector import get
++                insured_open = get(trial.fin_sector_book,"INS_PENSION","BOND","A")-BASE_BOND
++                x["d_bonds_exist"]-=insured_open+market["ins_actual"]
+             govt_purchase=market["fin_actual"]
+             x["gov_purchase_encumbrance"]=session.p["leak"]*govt_purchase
+         choice = dict(choice_mode=choice_mode, external_actual=ext["bank_acquired"],

@@ -1,0 +1,105 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -393,6 +393,12 @@
+     choice_rows, capacity_rows = [], []
+     market_mode = os.getenv("SPE_GOV_MARKET","")
+     sector_mode = os.getenv("SPE_FIN_SECTOR","")
++    pension_mode = os.getenv("SPE_INS_PENSION","")
++    pension_rows, pension_entries = [], []
++    if pension_mode:
++        import NativePension as Pension
++        if pension_mode not in ("P1","P2","P3") or sector_mode!="K3":
++            raise ValueError("Insurance diagnoses require K3")
+     separated = sector_mode in ("K1","K3")
+     buyers = sector_mode in ("K2","K3")
+     sector_rows, coupon_rows = [], []
+@@ -491,6 +497,8 @@
+         capture_financial_movements(state.led)
+         if separated:
+             state.fin_sector_book=opening_book(state.led)
++            if pension_mode:
++                Pension.start(state.fin_sector_book)
+             capture_book(2026,state.fin_sector_book)
+         if native_credit:
+             credit_session = NativeCredit.setup(state, native_credit)
+@@ -550,10 +558,13 @@
+                 guess.extend([previous_market.get("fin_actual",0.),previous_market.get("hh_actual",0.)])
+                 if buyers:
+                     guess.append(previous_market.get("nfc_actual",0.))
++            if pension_mode:
++                guess.append(pension_rows[-1]["ins_actual"] if pension_rows else 0.)
+             converged=False
+             opening_receipt=(len(state.rows),len(state.led.flows),state.Kc)
+             for i in range(1,401):
+-                core_guess = guess[:-(3 if buyers else 2)] if market_mode else guess
++                base_guess = guess[:-1] if pension_mode else guess
++                core_guess = base_guess[:-(3 if buyers else 2)] if market_mode else base_guess
+                 real,c,inc=guess[:3]
+                 # Existing nominal wage contract factor; starting compensation is observed-share based.
+                 income_state=formation(dict(alpha=.5,wage_reset_factor=ps["wage_reset_factor"]),
+@@ -590,10 +601,19 @@
+                              a_floor=float(fa.loc[s,"conditional_opening_assets"]))[0]
+                     if market_mode and s=="CENTRAL":
+                         step["frame_cap_nominal"]=frame
+-                        fin_guess, hh_guess = guess[-3:-1] if buyers else guess[-2:]
++                        fin_guess, hh_guess = base_guess[-3:-1] if buyers else base_guess[-2:]
+                         placement = cap_issue(step,fin_guess,hh_guess if market_mode=="G2" or buyers else 0.,
+-                                              state.cash_state["dep"]["HH"],guess[-1] if buyers else 0.,
++                                              state.cash_state["dep"]["HH"],base_guess[-1] if buyers else 0.,
+                                               state.cash_state["dep"]["NFC"])
++                        if pension_mode:
++                            # Cap the supplemental order before the recognized issue is posted.
++                            budget=Pension.opening_budget(state.fin_sector_book,credit_session.s["reserves"],real*d,
++                                pension_rows[-1]["benefit_unpaid_diag"] if pension_rows else 0.)
++                            order=min(max(0.,guess[-1]),budget["investable"],budget["willing"],placement["unabsorbed"])
++                            for name in ("net_financing","net_issuance","ordinary_issuance","debt_close","net_debt","unallocated_cash"):
++                                step[name]+=order
++                            placement["ins_actual"]=order
++                            placement["unabsorbed"]-=order
+                     fiscal[s]=dict(step,primary_revenue=rec,primary_expenditure=exp,pb=rec-exp,
+                                    tax=tax,interest_paid=ip,interest_received=ir,
+                                    uncovered_need=max(0.,-step["unallocated_cash"]))
+@@ -670,6 +690,8 @@
+                     target.extend([fin_target,hh_target])
+                     if buyers:
+                         target.append(nfc_target)
++                    if pension_mode:
++                        target.append(Pension.quote(placement,(fin_target,hh_target,nfc_target),budget))
+                 errors=[v-u for u,v in zip(guess,target)]
+                 finance = [r[key] for r in fiscal.values()
+                            for key in ("pb","tax","debt_close","primary_expenditure")]
+@@ -702,6 +724,8 @@
+                     history[-1]["external_controls_residual"] = max(map(abs,errors[-3:]))
+                 if market_mode:
+                     history[-1]["government_market_residual"]=max(map(abs,errors[-(3 if buyers else 2):]))
++                if pension_mode:
++                    history[-1]["insurance_market_residual"]=abs(errors[-1])
+                 if max(map(abs,errors))<=TOL and abs(history[-1]["expenditure_residual"])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:
+                     converged=True
+                     break
+@@ -736,7 +760,14 @@
+                             overdue=max(0.,cohort["due_cum"]-cohort["paid"])))
+             if separated:
+                 allocation = trial.cash_result["sector_coupon"]
+-                sector_session.trial(year,close_book(trial.fin_sector_book,trial.led,allocation))
++                closed_book=close_book(trial.fin_sector_book,trial.led,allocation)
++                if pension_mode:
++                    # Remove the prior purchase from the internal custody exactly once; it
++                    # is already inside the government's recognized issue in the native ledger.
++                    closed_book,policy_trace,policy_entries=Pension.finalize(closed_book,placement,budget,allocation,year)
++                    pension_rows.append(policy_trace)
++                    pension_entries.extend((year,*entry) for entry in policy_entries)
++                sector_session.trial(year,closed_book)
+                 sector_session.commit()
+                 trial.fin_sector_book=sector_session.committed[year]
+                 capture_book(year,trial.fin_sector_book)
+@@ -836,6 +867,9 @@
+         pd.DataFrame(fiscal_out).to_csv(eq/"Kernel_ON_Fiscal.csv",index=False)
+         pd.DataFrame(history).to_csv(eq/"Iterations.csv",index=False)
+         pd.DataFrame(state.led.flows,columns=["year","payer","payee","item","amount_nominal_trn"]).to_csv(eq/"Transactions.csv",index=False)
++        if pension_mode:
++            pd.DataFrame(pension_rows).to_csv(eq/"Insurance_Annual.csv",index=False)
++            pd.DataFrame(pension_entries,columns="year sector instrument side delta".split()).to_csv(eq/"Insurance_Entries.csv",index=False)
+         if separated:
+             pd.DataFrame(sector_rows,columns="year sector instrument asset liability".split()).to_csv(eq/"Sector_Book.csv",index=False)
+             pd.DataFrame(coupon_rows,columns="year sector accrued paid".split()).to_csv(eq/"Sector_Coupon.csv",index=False)

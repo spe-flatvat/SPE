@@ -1,0 +1,49 @@
+--- NativeGov.py
++++ NativeGov.py
+@@ -8,7 +8,7 @@
+ TOL = 1e-8
+ 
+ 
+-def cap_issue(step, fin_guess, hh_guess, hh_open, nfc_guess=0., nfc_open=0.):
++def cap_issue(step, fin_guess, hh_guess, hh_open, nfc_guess=0., nfc_open=0., ins_guess=0.):
+     """Keep the fiscal frame and legacy redemption; replace only positive placement."""
+     need = funding_need(-step["balance"], step["net_redemption"], step["asset_drawdown"])
+     plan = issue_plan(need["net_need"], step["frame_cap_nominal"])
+@@ -18,14 +18,15 @@
+     hh = min(offer, max(0.,hh_guess), max(0.,hh_open))
+     nfc = min(offer-hh,max(0.,nfc_guess),max(0.,nfc_open))
+     fin = min(offer-hh-nfc,max(0.,fin_guess))
+-    gap = offer-fin-hh-nfc
++    ins = min(max(0.,offer-fin-hh-nfc),max(0.,ins_guess))
++    gap = max(0.,offer-fin-hh-nfc-ins)
+     if gap:
+         for key in ("net_financing","net_issuance","debt_close","net_debt","unallocated_cash"):
+             step[key] -= gap
+     step["ordinary_issuance"] = step["net_issuance"]
+     return dict(net_need=need["net_need"],gross_refinancing=need["refinancing"],
+                 offer=offer,frame=step["frame_cap_nominal"],above_frame=plan["above_frame"],
+-                fin_actual=fin,hh_actual=hh,nfc_actual=nfc,unabsorbed=gap)
++                fin_actual=fin,hh_actual=hh,nfc_actual=nfc,ins_actual=ins,unabsorbed=gap)
+ 
+ 
+ def household_wish(mode, cash, floor):
+@@ -34,7 +35,7 @@
+ 
+ def clear(plan, fin, hh, cash, nfc=0., nfc_cash=0.):
+     orders = [order("HH", cash, hh), order("NFC",nfc_cash,nfc), order("FIN", 0.,fin,capacity_limit=fin,kind="BANK")]
+-    result = settle_primary(plan["offer"],orders,priority=("HH","NFC","FIN"))
++    result = settle_primary(plan["offer"],orders,priority=("HH","NFC","FIN","INS_PENSION"))
+     if not balanced(result["entries"]):
+         raise AssertionError("Primary bond settlement does not balance")
+     fin_target = result["settled"].get("FIN",0.)
+@@ -42,8 +43,9 @@
+     nfc_target = result["settled"].get("NFC",0.)
+     actual = settle_primary(plan["offer"],[order("HH",plan["hh_actual"],plan["hh_actual"]),
+                   order("NFC",plan["nfc_actual"],plan["nfc_actual"]),
++                  order("INS_PENSION",plan["ins_actual"],plan["ins_actual"]),
+                   order("FIN",0.,plan["fin_actual"],capacity_limit=plan["fin_actual"],kind="BANK")],
+-                  priority=("HH","NFC","FIN"))
++                  priority=("HH","NFC","FIN","INS_PENSION"))
+     trace = dict(plan,fin_order=max(0.,plan["offer"]-hh-nfc),hh_order=hh,nfc_order=nfc,fin_approved=fin_target,hh_approved=hh_target,nfc_approved=nfc_target,
+                  confirmed_hh_cash=cash,settled=actual["raised"],
+                  unraised=shortfall(plan["net_need"],actual["raised"])["unraised"],

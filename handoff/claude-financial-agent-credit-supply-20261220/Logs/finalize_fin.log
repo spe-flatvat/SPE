@@ -1,0 +1,24 @@
+                          2027    2028    2040    2055
+entrepreneurial_profit   41.59   41.83   41.00   37.61
+tax_accrued               5.74    5.76    5.37    4.76
+dividend_declared        12.26   12.40   13.85   15.76
+retention_accrual        21.17   21.23   19.13   14.24
+ledger_accrual_net       11.33   11.39    9.35    2.44
+ledger_cash_net           1.83    1.86   -0.06  -15.17
+accrual_minus_cash        9.49    9.53    9.41   17.61
+closure_memo              9.49    9.53    9.41   12.54
+d_receivable_AR           0.00    0.00    0.00    5.07
+d_payable_AP              0.00    0.00    0.00    0.00
+unexplained              -0.00   -0.00   -0.00    0.00
+equity_proxy_close      221.32  242.54  486.00  739.15
+reserves_close          396.69  398.56  406.22  275.60
+capital_ratio             0.08    0.09    0.16    0.22
+liquidity_ratio           0.26    0.26    0.23    0.11
+cum_ledger_cash_net       1.83    3.70   11.36 -119.26
+cum_retention_accrual    21.17   42.40  285.85  539.01
+                                                                             ratio  model_2026  boj_2026Q1                                                                                                            note
+0                                                                 loans / deposits       0.671       0.600                                                 model loans = HH+NFC only; BOJ bank loans include all borrowers
+1                                                    securities (bonds) / deposits       0.861       0.162                                             model bonds are government debt; BOJ bank debt securities 282.5 trn
+2                                           reserves-type liquid assets / deposits       0.263       0.263                    equal by construction: model opening reserves are scaled from BOJ (not an independent check)
+3                                      equity-type liabilities / assets (FIN-wide)       0.074       0.074  equal by construction: equity proxy uses the BOJ ratio (market value of equity issued, not regulatory capital)
+4  insurance/pension reserves share of FIN liabilities (model FUND vs BOJ INS_PEN)       0.279       0.219                                   model FUND=579.3 trn equals household insurance/pension claims in BOJ (579.3)

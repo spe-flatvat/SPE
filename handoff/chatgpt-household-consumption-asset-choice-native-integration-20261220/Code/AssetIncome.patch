@@ -1,0 +1,15 @@
+--- AssetIncome.py
++++ AssetIncome.py
+@@ -47,7 +47,11 @@
+         if matched>0.:
+             for leg in (gov,intermediary,recipient):
+                 left[leg]-=matched
+-            left["GOV",holder,"gg_interest_direct_holder"]=matched
++            direct = ("GOV",holder,"gg_interest_direct_holder")
++            # With the household module enabled, keep the coupon already traced from
++            # prior primary/secondary holdings when adding the opening legacy-stock leg.
++            carried = left.get(direct, 0.) if os.getenv("SPE_HOUSEHOLD") and holder=="HH" else 0.
++            left[direct] = carried + matched
+         parts.append((holder,bond,gov_debt,target,matched))
+     return [(*key,a) for key,a in left.items() if a>0.],parts
+ 

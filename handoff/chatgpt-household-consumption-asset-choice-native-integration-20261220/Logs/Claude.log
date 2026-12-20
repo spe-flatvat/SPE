@@ -1,0 +1,52 @@
+Code/analyze.py: OK
+Code/bank_credit.py: OK
+Code/check_inputs.py: OK
+Code/common.py: OK
+Code/fin_sector.py: OK
+Code/household.py: OK
+Code/tests.py: OK
+Data/Diagnostic_Assumptions.json: OK
+Data/Hand_Vectors.json: OK
+Data/Input_Sources.csv: OK
+Interface.md: OK
+Logs/Checker_initial_notes.log: OK
+Logs/analyze.log: OK
+Logs/check_inputs.log: OK
+Logs/determinism.log: OK
+Logs/tests.log: OK
+Logs/tests_first_run.log: OK
+Manifest.csv: OK
+Report.md: OK
+Reproduce.md: OK
+Results/Artificial_Tests.csv: OK
+Results/C1_minus_C2_Household.csv: OK
+Results/Checks.csv: OK
+Results/H0_Household_Annual.csv: OK
+Results/H1_Funds_Split.csv: OK
+Results/H1_Smoothing.csv: OK
+Results/H2_Asset_Choice.csv: OK
+Results/H3_Combined.csv: OK
+Results/Statistics_Comparison.csv: OK
+Results/Test_Results.csv: OK
+PASS T1 permanent income (V1) 
+PASS T1b short history renormalised 
+PASS T2 living / precaution / investable split (V2) 
+PASS T2b low deposits: the floor never exceeds deposits (no funds created) 
+PASS T3 finite withdrawal in pool order (V3) 
+PASS T4 no assets: consumption cut, nothing created (V4) 
+PASS T5 sale limited by the confirmed buyer's cash (V5) 
+PASS T5b no buyer: nothing sold 
+PASS T5c holdings limit 
+PASS T6 net expected return (V6) 
+PASS T7 purchase wish / approval / execution separate; issuance room not bypassed (V7) 
+PASS T8 in-kind, imputed rent, unpaid accrual, valuation gain are not cash (V8) 
+PASS T8b unknown income kind refused 
+PASS T9 consumption / purchase / sale entries are paired (V9) 
+PASS T9b spending above the held deposit refused by the ledger 
+PASS T10 contractual debt service first, then consumption (V10) 
+PASS T11 duplicate consumption line (double count) rejected 
+PASS T12 trial/commit and duplicate commit rejection 
+PASS T12b discard 
+PASS T12c OFF preserves state 
+PASS T13 500 random cases: outflows never exceed cash income plus pools; financed + unmet = target violations 0
+TOTAL 21 PASS 21 FAIL 0

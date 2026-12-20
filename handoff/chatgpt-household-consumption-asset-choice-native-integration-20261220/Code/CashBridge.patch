@@ -1,0 +1,19 @@
+--- CashBridge.py
++++ CashBridge.py
+@@ -138,6 +138,16 @@
+             nfc_cash=max(0.,opening["dep"]["NFC"])
+             combined_wish,nfc_wish=opening_budgets(opening,external_config["floor"],external_config["nfc_floor"],nominal)
+             willingness=combined_wish
++        if os.getenv("SPE_HOUSEHOLD") in ("H2","H3"):
++            from NativeHousehold import primary
++            # Add back only the same trial's primary debit. No new lending is used for securities.
++            hh_cash = max(0.,min(opening["dep"]["HH"],
++                                closing["dep"]["HH"] + primary_purchase - external_config["hh_draw"]))
++            choice = primary(hh_cash, external_config["hh_target"], ledger._open[("HH","BOND")][0],
++                             plan["offer"], hh_cash)
++            result["household_choice"] = choice
++            willingness = combined_wish = choice["executed"]
++            external_config["sale_room"] = 0.
+         _, remaining = shared_budget(combined_wish,[("primary",primary_purchase)])
+         external_config["shared_hh_remaining"] = remaining
+         closure_trace = []

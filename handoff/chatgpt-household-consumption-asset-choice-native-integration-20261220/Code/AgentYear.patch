@@ -1,0 +1,110 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -168,6 +168,18 @@
+         src=exact_patch(src,'            hh_c_ok = min(hh_c_des, max(0., fund_h));', '            if active_credit:\n                old_room_h = room_h\n                cash_h = max(0., old[("HH","DEP")][0] - repay)\n                avail_h -= iv["credit_repay_hh"]+max(0.,iv.get("external_hh_spend",0.))\n                room_h += max(0.,iv["credit_approve_hh"])\n                fund_h = avail_h + room_h\n                d.update(credit_request_hh=max(0., hh_c_des+i_hh_des-avail_h-old_room_h),\n                         credit_funds_hh=cash_h)\n            hh_c_ok = min(hh_c_des, max(0., fund_h));')
+         src=exact_patch(src,'            fin_repl = min(W_repl * self.sh_bus, fund_n);', '            if active_credit:\n                old_room_n = room_n\n                avail_n = max(0., avail_n + max(0.,iv.get("external_nfc_cash",0.)) - iv["credit_repay_nfc"] - max(0.,iv.get("gov_primary_nfc",0.)))\n                room_n += max(0.,iv["credit_approve_nfc"])\n                fund_n = avail_n + room_n\n                d.update(credit_request_nfc=max(0., (W_repl+W_exp)*self.sh_bus-avail_n-old_room_n),\n                         credit_funds_nfc=max(0.,old[("NFC","DEP")][0]))\n            fin_repl = min(W_repl * self.sh_bus, fund_n);')
+         src=exact_patch(src,'        from IncomeProduction import payroll_split', '        if active_credit:\n            for sector, legacy_room, draw in (("HH",old_room_h,hh_borrow),("NFC",old_room_n,firm_borrow)):\n                key=sector.lower()\n                new_draw = max(0., draw-legacy_room)\n                principal = max(0.,iv["credit_repay_"+key])\n                d["credit_draw_"+key] = new_draw\n                d["credit_paid_"+key] = principal\n                L.repay_loan(sector,principal)\n        from IncomeProduction import payroll_split')
++    if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
++        src=exact_patch(src, "            hh_c_ok = min(hh_c_des, max(0., fund_h));",
++                        """            from NativeHousehold import consumption
++            hh_cash_current = hh_disp + iv["household_cash_gap"] - iv["hh_old_cash"] - owner_os
++            hh_committed = repay + iv["credit_repay_hh"] + max(0.,iv.get("external_hh_spend",0.))
++            hh_c_des, hh_c_limit, hh_available_cash, hh_trace = consumption(
++                st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, self.apc0, L.A["HH"]["BOND"])
++            # The enlarged withdrawal pool covers consumption only. Housing retains its legacy funding envelope.
++            avail_h = max(hh_c_limit, min(max(0.,avail_h), hh_available_cash))
++            fund_h = avail_h + room_h
++            d.update(hh_trace, credit_request_hh=max(0.,hh_c_limit+i_hh_des-avail_h-old_room_h))
++            hh_c_ok = min(hh_c_limit, max(0., fund_h));""")
+     # 2026 remains the unchanged anchor. No baseline future-year rows enter BehRun.
+     if os.getenv("SPE_GOV_MARKET"):
+         src=exact_patch(src, '        if iss: L.issue_bond("GOV", "FIN", iss)', """        primary_hh = float(iv.get("gov_primary_hh",0.))
+@@ -292,6 +304,7 @@
+             external_config["sale_room"]=trial.asset_sale_room
+         if getattr(trial,"gov_plan",None) is not None:
+             external_config["gov_plan"]=trial.gov_plan
++            external_config["hh_target"]=row["HH_C_desired"]
+             external_config["nfc_floor"]=row["F_floor"]
+             if getattr(trial,"cb_state",None) is not None:
+                 external_config["cb_receipt"]=trial.cb_receipt
+@@ -307,6 +320,8 @@
+         import NativeCB as CB
+         trial.cash_result["cb_plan"]=CB.trial(os.environ["SPE_CB_INCOME"],trial.cb_state,
+                                  trial.fin_sector_book,trial.cash_result["sector_coupon"])
++    if os.getenv("SPE_HOUSEHOLD") in ("H2","H3"):
++        row.update({"HH_choice_"+key:value for key,value in trial.cash_result.get("household_choice",{}).items()})
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -334,6 +349,9 @@
+     row["HH_cash_resource"] = row["HH_disposable"] + trial.cash_gap["HH"] - row.get("owner_os", 0.0)
+     trial.hh_old_cash = sum(amount*((payee=="HH")-(payer=="HH"))
+                             for _,payer,payee,_,_,amount in trial.cash_result["repayments"])
++    if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
++        from NativeHousehold import current_cash
++        trial.hh_cash_target = current_cash(trial.cash_result["ledger"]) - row["HH_disposable"] + row.get("owner_os",0.) + trial.hh_old_cash
+     if os.getenv("SPE_FINANCE") in ("INTEREST", "FULL"):
+         row["HH_old_arrears_net_cash"] = trial.hh_old_cash
+ 
+@@ -574,7 +592,7 @@
+             previous=None
+             guess=[min(cap,annual[-1]["real_gdp"]), cons0, income0]
+             if cash_enabled:
+-                guess += [state.cash_gap["HH"], state.cash_gap["NFC"]]
++                guess += [getattr(state,"hh_cash_target",state.cash_gap["HH"]), state.cash_gap["NFC"]]
+             if finance_mode:
+                 guess.append(state.hh_old_cash)
+             if diagnosis:
+@@ -599,7 +617,17 @@
+                 guess.append(cb_rows[-1]["treasury_receipt"] if cb_rows else 0.)
+             converged=False
+             opening_receipt=(len(state.rows),len(state.led.flows),state.Kc)
+-            for i in range(1,401):
++            hh_trial_restart = os.getenv("SPE_HOUSEHOLD") in ("H1","H3")
++            initial_guess = guess[:]
++            for i in range(1,1801 if hh_trial_restart else 401):
++                if hh_trial_restart and i in (401,751,1101,1451):
++                    seed = (i-401)//350
++                    guess = initial_guess[:]
++                    hh_shift, firm_shift = ((5.,-5.),(-5.,5.),(20.,-20.),(-20.,20.))[seed]
++                    guess[3] += hh_shift
++                    guess[4] += firm_shift
++                    previous = None
++                    stepper = FixedPointStep()
+                 without_cb = guess[:-1] if cb_mode else guess
+                 base_guess = without_cb[:-1] if pension_mode else without_cb
+                 cb_receipt = 0.
+@@ -709,7 +737,7 @@
+                        ("RAT_unrealised_C_hh","RAT_unrealised_I_hh","RAT_unrealised_I_firm"))
+                 target=[min(cap,latent/d),row["HH_consumption"],row["HH_disposable"]]
+                 if cash_enabled:
+-                    target.extend([trial.cash_gap["HH"], trial.cash_gap["NFC"]])
++                    target.extend([getattr(trial,"hh_cash_target",trial.cash_gap["HH"]), trial.cash_gap["NFC"]])
+                     if finance_mode:
+                         target.append(trial.hh_old_cash)
+                 if diagnosis:
+@@ -727,6 +755,8 @@
+                         sale_control=(trial.cash_result["credit_choice"]["meta"]["sale_target"]
+                                       if choice_mode and choice_mode != "C1" else
+                                       sale_need(row["gdp_nominal"],credit_result,credit_session.p,ext,trial.cash_result["bond_sale"]))
++                        if os.getenv("SPE_HOUSEHOLD") in ("H2","H3"):
++                            sale_control = 0.
+                         target.append(sale_control)
+                 if market_mode:
+                     choice = trial.cash_result["credit_choice"]
+@@ -782,7 +812,14 @@
+                     break
+                 if not all(math.isfinite(v) for v in target) or target[0]<=0.:
+                     break
+-                if finance_mode == "FULL" and i>=65:
++                if hh_trial_restart and i > 400:
++                    local_iteration = (i-401) % 350
++                    if local_iteration >= 100 and i >= 751:
++                        guess=stepper.update(guess,errors)
++                    else:
++                        damping = .12 if i < 751 else .22
++                        guess=[u+damping*e for u,e in zip(guess,errors)]
++                elif finance_mode == "FULL" and i>=65:
+                     guess=stepper.update(guess,errors)
+                 else:
+                     guess=[u+0.35*e for u,e in zip(guess,errors)]

@@ -1,0 +1,23 @@
+PASS T1 funding need / frame-limited offer / above-frame (hand vector) 
+PASS T1b refinancing unknown stays None; known adds to gross, not to net 
+PASS T1c drawdown reduces need, floor at 0 
+PASS T2 forced residual control absorbs all, balanced entries 
+PASS T3 voluntary absorption (hand vector) 
+PASS T3b shortfall keeps no automatic funding and lists candidates 
+PASS T4 central-bank auto-underwriting rejected 
+PASS T4b no confirmed funds rejected (no fictitious funds) 
+PASS T4c funds cap willingness 
+PASS T5 HH purchase transfers deposits (no creation); FIN purchase creates deposit 
+PASS T6 existing-bond sale moves stock FIN->HH (80/20) 
+PASS T6b coupon on sold 10 goes to HH (0.0698), FIN keeps 0.6282 
+PASS T6c sale limited by seller stock and buyer funds 
+PASS T7 pro-rata redemption (hand vector) 
+PASS T7b redemption limited by confirmed government cash; unpaid stays outstanding 
+PASS T8 FIN voluntary purchase competes in the same pool: loans first (higher return), gov gets the remainder gov 20.000
+PASS T8b higher evaluation yield flips the rank (gov first), no double use 
+PASS T8c zero capacity: voluntary FIN buys nothing (unabsorbed, not forced) 
+PASS T9 trial/commit and duplicate-commit rejection 
+PASS T9b discard 
+PASS T9c OFF preserves state 
+PASS T10 3000 random order books x2 rules: raised<=offer, funds/willingness/authority limits, double entry balanced violations 0
+TOTAL 22 PASS 22 FAIL 0

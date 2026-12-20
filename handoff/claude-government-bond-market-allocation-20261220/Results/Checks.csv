@@ -1,0 +1,27 @@
+check,status,value,tolerance,note
+C2 FIN residual government-bond purchase cumulative re-derived,PASS,1117.448652,5e-3 (published 2-3 decimals),
+"C2 capacity re-absorbed (mechanical, Work definition) cumulative re-derived",PASS,673.944255,5e-3,
+C1 FIN residual government-bond purchase cumulative re-derived,PASS,1119.288054,5e-3 (published 2-3 decimals),
+"C1 capacity re-absorbed (mechanical, Work definition) cumulative re-derived",PASS,801.859575,5e-3,
+C2 central net issuance equals FIN residual purchase (all buyers = FIN under the existing rule),PASS,1117.448652,1e-9,
+C2 2055 bond holders: FIN share of bond assets (model holders are FIN/HH/NFC only),INFO,0.988052,,"FIN 2409.3, HH 20.0, NFC 9.1; no BOJ/ROW/insurance holders in the model"
+"scope identity: uncovered need = deficit - net issuance (central/local/SS, 29 years)",PASS,0,1e-9,
+GG uncovered equals sum of scope uncovered (local surplus not netted),PASS,0.0,1e-9,
+L3 2055 uncovered need: central / SS / GG,INFO,17.092 / 26.892 / 43.985,,SS has no issuance route in the existing frame; local has a surplus; refinancing and gross redemption are not modelled (net_redemption = 0)
+net redemption and refinancing are zero/absent in the fixed fiscal kernel (sum net_redemption),INFO,0.0,,net issuance and refinancing therefore cannot be separated from fixed data: refinancing is UNIDENTIFIED
+Work-implied conversion ratio in unclipped years (re-absorbed / purchase) = implied liquidity ratio / 0.20,INFO,0.724661,,"implied liquidity ratio 0.14493 (Work uses the actual diagnostic liquidity ratio, not 0.15); constant to 1e-3 in 28 years"
+C2 years with zero free liquidity before discretionary credit (re-absorption clipped to 0),INFO,5 years: [2051]..[2055],,"re-absorption is measured on the review-time pool; once the pool is zero the same purchase adds no 'reabsorbed' amount, so C2 (673.94) < C1 (801.86) although purchases are almost equal"
+C1-C2 difference in re-absorbed capacity vs purchase difference,INFO,127.92 vs 1.84,,"difference is a review-time/binding-side effect, not a larger issuance"
+"G0 reproduces the Work's FIN residual purchase (control, C2)",PASS,1117.448652,1e-9,
+G0 private loan approval replica vs C2 actual (cumulative),PASS,171.578 vs 171.578,0.5 declared,same pool and ranking rule as the Work
+G0 private loan approval replica vs C1 actual (cumulative),INFO,55.727 vs 61.375,0.5 declared,"C1 uses the fixed domestic-first order in the Work; the replica ranks by return, so a difference is expected"
+C2 base G1 FIN voluntary only: absorbed / unabsorbed (cum),INFO,1053.13 / 64.32,,"unabsorbed is NOT forced onto FIN; it becomes additional unraised need (connection: unpaid government payables); C2 has no private loan demand in 2047-55, so no competition arises there"
+C1 base G1 FIN voluntary only: absorbed / unabsorbed / private loans vs forced control,INFO,859.50 / 259.79 / 225.18 vs 55.73,,C1 has private loan demand in 2051-55: competition for the same capacity is visible here
+C2 base G2 HH buys new issuance (5% diag): HH / FIN / unabsorbed,INFO,964.48 / 152.96 / 0.00,,HH deposits fall by the HH purchases; no bank capacity used for HH-bought bonds; headroom reduced by earlier purchases
+C1 base G2: HH / FIN / unabsorbed / private loans,INFO,952.97 / 113.85 / 52.47 / 225.18,,
+all case ledgers double-entry balanced,PASS,,1e-9,
+raised + unabsorbed = offered in every case,PASS,,1e-6,
+evaluation yield needed for FIN to rank government bonds above the central loan (profit per liquidity),INFO,0.95%,,central loan profit 0.95%/yr (rate 1.0% less PD 0.5%x0.5 spread over 5y); coupon on the existing stock stays 0.698% (booking unchanged)
+observed holder stock sum vs general government liability (not reconciled),INFO,1100.2558,,"liability 944.0; overseas row is the broader 国債等 and 財投債/other-issuer items are not separated: unidentified, not tuned"
+model FIN holds >99% of bonds vs observed central bank ~53% and overseas ~16%,INFO,0.988 vs 0.533 / 0.162,,"central bank, overseas and insurance holders are absent from the model; central-bank automatic underwriting stays forbidden"
+"yield/price formation, interbank market, central-bank operations",INFO,UNIDENTIFIED,,no observed price/yield series is used; coupon 0.698% is a Work-implied ratio

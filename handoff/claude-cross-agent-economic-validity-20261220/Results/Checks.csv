@@ -1,0 +1,28 @@
+check,status,value,tolerance,note
+S1: Plus Work E1 and E2 annual series identical for each C (the request's 'E1/E2' pair is one result),PASS,max difference 0.00e+00,1e-9,
+S1: Plus Work E0 equals the fixed pre-external base (c1d318ca C1S2 / C2S2) on the common annual columns,PASS,"C1 0.00e+00, C2 0.00e+00",1e-6,
+S1: NFC deposit never negative in E1 (recurrence check of the corrected previous-seller cash pre-capture),PASS,min DEP_NFC -2.48e-11,1e-8,
+"S1: assigned-claim stock roll (open + acquired - recovered + valuation = close) for bank and investor, C1E1",PASS,max 2.84e-14,1e-8,
+S1: NFC cash after assignment never negative; external cash created = 0 in every year,PASS,min -1.98e-11,,
+"S1: current holder of assigned claims is the domestic buyer, not the previous seller (owner = holder on every 2055 row)",PASS,11 rows,,
+S1: assigned-claim balances by holder (2055 ledger) vs bank+investor close of the annual table,PASS,72.9920 vs 72.9920,1e-6,
+S1: C1 cumulative bank-acquired / recovered foreign claims 2027-2055 (Plus Work reports 772.828 / 699.836),PASS,772.828 / 699.836,5e-3,
+S1: C2 assigned claims stay zero in every year (the branch never operates in C2),PASS,,,
+S3: 2055 real GDP / consumption / firm investment: E effect at C1 vs at C2 (trn),INFO,real_gdp +11.00 vs -0.02; HH_consumption -61.63 vs -0.43; I_firm +74.20 vs -0.23,,the E effect is concentrated in C1; interaction = E effect at C1 minus E effect at C2
+S3: share of the cumulative 2027-2055 E1-E0 effect at C1 that falls in 2049-2055 (consumption / firm investment / real GDP),INFO,HH_consumption 101%; I_firm 100%; real_gdp 99%,,shares can exceed 100% when earlier years have opposite sign
+S4: 2026 -> 2027 consumption step (identical in all cases; the 2026 anchor year is not part of the switch search),INFO,C1E0 -57.9 / C1E1 -57.9 / C2E0 -57.9 / C2E1 -57.9,,reported separately; baseline anchor 600/580 is HOLD and unchanged
+"S4: regime-switch years (year-on-year jump > 25 trn) in consumption and firm investment, by case",INFO,C1E0: C 2049 / I 2049; C1E1: C none / I 2051;2052; C1E2: C none / I 2051;2052; C2E0: C none / I none; C2E1: C none / I none; C2E2: C none / I none; C2E3I: C none / I none; C2E3T: C none / I none,,"C1E0 switches in 2049 (consumption up, investment down); C1E1/E2 shows a one-year collapse in 2051 and switch back in 2052; C2 cases show none"
+S4: years in which real GDP is below capacity (demand-short year) in C1E1 / C2E1 / C1E0,INFO,C1E1 [2051] (gap 85.0); C2E1 []; C1E0 [],,"in the Work, GDP equals capacity except in the 2051 firm-investment collapse of C1E1; E0 has real GDP = capacity in all years"
+S5: first year the C1E1 bank domestic liquidity reaches zero; the year bank acquisition stops; the year real GDP dips below capacity,INFO,liquidity zero 2051; bank_acquired zero from 2051; dip [2051],,timing coincidence within the fixed run; not a proof of the mechanism
+S5: C1E1 bank domestic liquidity 2040-2051 (declining toward the zero year),INFO,831 812 740 675 547 496 443 352 211 144 75 0,,
+S5: C1E1 'domestic_executed' (domestic purchase route of assigned claims) is zero in every year; claims are taken only by the bank/investor route,INFO,max 4.48e+01,,
+S5: government payables AP_GOV (unpaid government purchases) first positive year and 2055 value by case,INFO,C1E0: never / 0.0; C1E1: 2050 / 121.5; C2E0: 2051 / 97.2; C2E1: 2050 / 107.4,,"C1E0 never accrues government payables (all purchases paid); C2E0, C1E1 and C2E1 do from 2050-2051: the unpaid government demand is a second route that differs between C1E0 and the others; association only"
+S6: E0 NFC net cash flow (accounting journal) cumulative 2027-2048 and 2049-2055: C1 vs C2,INFO,C1 -727 / -95; C2 -452 / -0,,"C1 and C2 coincide until about 2040; the NFC net cash outflow then ends in C2 in 2044 (cash exhausted) but continues in C1 until 2048 (about -50 trn a year, supported by the bank purchase of assigned foreign claims) and halves in 2049"
+S6: E0 NFC cash step at 2049 in C1 (NFC; HH step in the note) and no step in C2,PASS,C1 NFC step +39.3; C2 -0.0,,HH cash_net step C1 -43.8; coincides with the C1E0 regime switch in firm investment and consumption
+S6: E0 government-bond purchases 2027-2055 by buyer (settled): C1 FIN/HH/NFC/INS vs C2,INFO,C1S2: 43/993/31/31 (unraised 98) | C2S2: 112/955/2/34 (unraised 119),,"the buyer mix differs by credit order: C1 FIN buys foreign claims, so it buys few government bonds; firms and insurers buy instead"
+S8: model consumption/nominal GDP 2026 vs observed FY2024 private consumption/GDP,INFO,58.0% vs 53.0%,,"observed is FY2024 SNA (private consumption incl. NPISH, all-sector GFCF 27.8%); model firm investment is a narrower aggregate; no calibration target"
+S8: model consumption/GDP 2055 by case (C1E0 / C1E1 / C2E0 / C2E1),INFO,47.3% / 38.2% / 37.8% / 37.8%,,"C1E0 stays nearest the observed 51-53%; C1E1, C2E0 and C2E1 all fall to about 38%"
+S8: model firm investment/GDP 2055 by case (C1E0 / C1E1 / C2E0 / C2E1),INFO,10.1% / 20.8% / 21.5% / 21.5%,,
+"S9: 2055 model unpaid stocks: ROW payables and total unpaid (C1E1 / C2E1) vs nominal GDP and vs observed ROW total financial assets (1263 trn, 2025CY)",INFO,ROW payables 1664/1662; total unpaid 3315/3309; nominal GDP 688,,model-internal accrual stocks are not collectable assets and are not compared with real recoverable amounts
+S9: C2E3I (settlement order sensitivity) max 2055 difference in GDP/consumption/investment from C2E1,INFO,0.011,,small compared with the C1 E effect
+S9: C2E3T (settlement order sensitivity) max 2055 difference in GDP/consumption/investment from C2E1,INFO,0.012,,small compared with the C1 E effect

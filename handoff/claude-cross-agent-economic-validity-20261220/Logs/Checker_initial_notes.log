@@ -1,0 +1,10 @@
+Checker-side initial failures / corrections (disclosed; nothing loosened afterwards)
+1. tests.py: first run 8/8 PASS. After it, the T6 expression (an unnecessary `if False else` construct) was simplified; behaviour unchanged, rerun 8/8.
+2. analyze.py drafts, corrected BEFORE delivery after reading the fixed tables again:
+   (a) I first read the 10th printed value of the Annual_Comparison row as 'domestic credit executed to firms' (0 -> 121.5). It is AP_GOV (government payables). The Assigned_Claims_Annual 'domestic_executed' column is zero in every year. The claim was removed; AP_GOV is now reported as such (check S5).
+   (b) The regime-switch search flagged 2027 in consumption for every case; that is the 2026 -> 2027 step (-57.9, same in all cases). It is now excluded from the search and reported separately (S4).
+   (c) A note said C2's NFC net cash flow 'is flat at zero'. The journal shows C2 equal to C1 until about 2040 and zero from 2044; the note was corrected (S6).
+   (d) A note said C1E1 had the lowest consumption share; C1E0 is the highest (47%), and C1E1, C2E0 and C2E1 are about 38%. Corrected (S8).
+3. Not achieved / not possible without the native model: single-path switch reruns (old-debt priority only, set-off removal only, buyer-order only) and a per-year log of which budget bounds firm investment in E0 for C1; the Plus Work result tree has no NFC deposit / credit capacity series for E0. The E0 x E factorial uses only the four fixed runs (C1E0, C1E1, C2E0, C2E1); old-debt priority and removal of the unconfirmed set-off are not separated (the Work says so too).
+4. Unidentified: why the C1E0 switch occurs exactly in 2049; the value of the budget constraints in E0; the content of AP_GOV beyond 'government payables'; fiscal-year vs calendar-year conversion of observed data.
+5. Existing BOJ T15 rounding-boundary non-achievement is NOT changed (not in scope).

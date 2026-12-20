@@ -1,0 +1,7 @@
+scenario,result,note
+write-off 30 of a claim 50 with provision 20 and a stated basis,"loss 10, provision used 20, claim after 20, debtor liability after 20",double loss avoided
+write-off without basis / counterpart,REFUSED NO_LEGAL_BASIS,debt is never extinguished by assumption
+write-off without basis / counterpart,REFUSED NO_COUNTERPART,debt is never extinguished by assumption
+accrue 10 then provision 4 on the creditor's receivable,"creditor receivable 10.0, debtor payable 10.0, creditor deposit 5.0",provision does not reduce the debtor's liability and creates no cash
+"recovery zero (nothing recoverable, no restructuring)",provision = face - performing part; no cash; no extinction,zero feasible recovery is a valid result
+unidentified class,"{'status': 'UNIDENTIFIED', 'recoverable': None, 'provision': None, 'book_net': 100}",never treated as zero risk

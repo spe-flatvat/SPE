@@ -1,0 +1,11 @@
+{"_note": "Fixed by hand before the first test run (trillion JPY).",
+ "V1_roll": {"open": 100, "accrued": 30, "acquired": 5, "transferred": 10, "repaid": 20, "extinguished": 2, "close": 103},
+ "V2_valuation": {"face": 100, "overdue": 40, "recovery_rate": 0.7, "recoverable": 88, "provision": 12, "book_net": 88, "unidentified_status": "UNIDENTIFIED"},
+ "V3_provision_equity": {"equity": 200, "provision_before": 10, "provision_after": 25, "equity_after": 185, "reversal_provision_after": 5, "equity_after_reversal": 205, "cash_change": 0},
+ "V4_writeoff": {"face": 50, "provision": 20, "writeoff": 30, "loss_realised": 10, "provision_used": 20, "creditor_claim_after": 20, "debtor_liability_after": 20, "no_basis_error": "NO_LEGAL_BASIS"},
+ "V5_credit_capacity": {"capital": 100, "liquidity": 10, "cap_coef": 0.04, "liq_coef": 0.2, "by_capital": 2500, "by_liquidity": 50, "capacity": 50, "binding": "LIQUIDITY", "provision": 90, "capacity_after_provision": 250, "binding_after": "LIQUIDITY"},
+ "V6_age": {"year": 2050, "origins": [2050, 2049, 2047, 2042, 2030, null], "buckets": ["0", "1", "2-3", "4-9", "10+", "UNKNOWN"]},
+ "V7_fifo": {"net_increase": {"2048": 10, "2049": 20, "2050": 30}, "stock_close": 40, "buckets_by_origin": {"2050": 30, "2049": 10, "2048": 0}},
+ "V8_transfer": {"claim": "c1", "seller": "FIN", "buyer": "ROW", "recovery_payee": "ROW"},
+ "V9_entries": {"accrue": 8, "pay": 3, "provision": 1.5},
+ "V10_threshold": {"f": "max(0, 10 - x)", "eps": 0.5, "x": 10, "jump_left": 0.5, "jump_right": 0.0, "continuous": false}}

@@ -1,0 +1,24 @@
+PASS T1 roll: open + accrued + acquired - transferred - repaid - extinguished = close (V1) 
+PASS T1b roll refuses a negative closing balance 
+FAIL T2 valuation: recoverable, provision, book net (V2) 
+PASS T2b unidentified recovery is flagged, not zero-risk and not zero-recovery 
+FAIL T3 provision lowers equity, reversal raises it, cash never moves (V3) 
+PASS T4 write-off uses the provision first: no double loss (V4) 
+PASS T4b extinction refused: NO_LEGAL_BASIS 
+PASS T4b extinction refused: NO_COUNTERPART 
+PASS T4b extinction refused: WRITEOFF_EXCEEDS_FACE 
+PASS T5 credit capacity: the smaller of capital- and liquidity-based capacity binds; provision lowers the capital side only (V5) 
+PASS T6 age buckets (V6) 
+PASS T7 FIFO proxy cohorts (V7) 
+PASS T8 a claim has one current holder; the old seller is not credited with recovery (V8) 
+PASS T9 accrue / pay / provision entries (V9): receivable = payable, cash only on payment, provision touches no cash 
+PASS T9b payment above the debtor's deposit refused (no fictitious funds) 
+PASS T10 threshold jump of a floored map (V10) 
+PASS T11 multi-start: a contraction has one limit (2.0) 
+PASS T11b multi-start: a regime-switch map has two limits 
+PASS T11c multi-start: a 2-cycle is reported as non-convergent 
+PASS T12 trial/commit and duplicate commit rejection 
+PASS T12b discard 
+PASS T12c OFF preserves state 
+PASS T13 500 random cases: roll identity, and loss + provision used = write-off violations 0
+TOTAL 23 PASS 21 FAIL 2

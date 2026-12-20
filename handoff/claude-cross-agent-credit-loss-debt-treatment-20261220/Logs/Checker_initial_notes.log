@@ -1,0 +1,8 @@
+Initial failures / corrections (disclosed; no tolerance loosened)
+1. Unit tests: first run 21/23 (Logs/tests_first_run.log kept).
+   - T2: the hand vector V2 (written before the run) had wrong arithmetic: it gave recoverable 70 for face 100, overdue 40, recovery 0.7, while the documented definition (performing part full + overdue part x rate) gives 60 + 28 = 88 and provision 12. The VECTOR was corrected (recoverable 88, provision 12, book net 88) and the correction is stated here; the function was not changed.
+   - T3: test-code error: the reversal case was called from provision 25 instead of the vector's provision_before 10 (-> 5, equity 205). The test call was corrected; the vector was unchanged.
+   Result after correction: 23/23 (Logs/tests.log).
+2. Analyze: the first complete run had a clumsy note on terminal differences and a speculative statement on the cause of slow convergence in 2041-2042; both reworded (no value changed). A basis-H government-payable valuation row set was added before the final run.
+3. Bond ledger: holder-wise open + flow + revaluation = close does NOT hold for FIN (residual 45.23), and the holders' close assets differ from the government close liability by up to 1.83 in some case-years. Reported as INFO, not repaired here.
+4. Check statuses: 29 checks = 9 PASS / 20 INFO / 0 FAIL; most INFO lines are readings of fixed data, not achievements.

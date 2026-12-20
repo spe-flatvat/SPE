@@ -1,0 +1,11 @@
+--- a/NativeDispatch.py
++++ b/NativeDispatch.py
+@@ -30,7 +30,7 @@
+         raise ValueError(f"Agent integration outside authorized route: {job[:4]}")
+     inputs = json.loads(os.environ["SPE_AGENT_INPUTS"])
+     firm_test = inputs.pop("firm_test")
+-    args = SimpleNamespace(**{k:Path(v) for k,v in inputs.items()}, through=2028 if firm_test or os.getenv("SPE_CLOSURE_CASH_TEST") or os.getenv("SPE_S1_INTERVENTION") else 2055,
++    args = SimpleNamespace(**{k:Path(v) for k,v in inputs.items()}, through=2028 if firm_test or os.getenv("SPE_CLOSURE_CASH_TEST") or os.getenv("SPE_S1_INTERVENTION") else int(os.getenv("SPE_TRADE_THROUGH","2055")),
+                            firm_test=firm_test, native_stage=Path(os.environ["SPE_AGENT_STAGE"]),
+                            native_options=model.options(condition,route,risk,mode),
+                            fiscal_model=model, fiscal_mode=mode)

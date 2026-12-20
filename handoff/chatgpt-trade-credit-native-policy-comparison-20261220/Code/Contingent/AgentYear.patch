@@ -1,0 +1,42 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -334,6 +334,12 @@
+                                  trial.fin_sector_book,trial.cash_result["sector_coupon"])
+     if os.getenv("SPE_HOUSEHOLD") in ("H2","H3"):
+         row.update({"HH_choice_"+key:value for key,value in trial.cash_result.get("household_choice",{}).items()})
++    if os.getenv("SPE_TRADE_CONTINGENT") == "1" and year > 2026:
++        from NativeTrade import settle, commit_contingent_orders
++        trial.native_trade_trial=settle(trial.cash_result["ledger"],trial.cash_result["repayments"],
++            getattr(trial,"native_trade_credit",{}),getattr(trial,"native_trade_orders",{}),
++            int(os.environ["SPE_TRADE_DAYS"]))
++        commit_contingent_orders(year,trial.cash_state,trial.cash_result,trial.native_trade_trial[3])
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -782,7 +788,7 @@
+                 expenditure = row["gdp_expenditure_side"]
+                 if cash_delivery:
+                     if trade_enabled:
+-                        trade_trial=settle_trade(trial.cash_result["ledger"],trial.cash_result["repayments"],
++                        trade_trial=getattr(trial,"native_trade_trial",None) or settle_trade(trial.cash_result["ledger"],trial.cash_result["repayments"],
+                                                  trade_credit,previous_orders,int(trade_days))
+                         losses=trade_trial[2]
+                     else:
+@@ -843,7 +849,7 @@
+                     finance += [cash[k] for k in ("new_unpaid","repaid","payables_close",
+                                                  "bop_ca_financed","ext_claims_close","memo_closure_residual")]
+                 return dict(locals(), d=d, capacity=cap)
+-            if cash_delivery and str(year) in os.getenv("SPE_TRADE_SOLVE_YEARS","2049").split(",") and os.getenv("SPE_TRADE_SOLVE") == "BRACKET":
++            if cash_delivery and year == 2049 and os.getenv("SPE_TRADE_SOLVE") == "BRACKET":
+                 from WedgeSolve import solve
+                 def record(candidate, wedge, phase):
+                     errors = candidate["errors"]
+@@ -937,6 +943,8 @@
+                 break
+             if trade_enabled:
+                 trade_credit, previous_orders, _, invoices, roll = trial_values["trade_trial"]
++                trial.native_trade_credit,trial.native_trade_orders=trade_credit,previous_orders
++                trial.native_trade_trial=None
+                 trade_rows.extend(invoices)
+                 trade_roll.extend(dict(entry,year=year) for entry in roll)
+             if native_credit:

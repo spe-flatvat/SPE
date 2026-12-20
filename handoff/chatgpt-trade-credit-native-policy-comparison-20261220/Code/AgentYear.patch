@@ -1,0 +1,130 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -404,8 +404,16 @@
+     prod=Growth.production_model(float(demo.loc[2026,"L_used"]))
+     annual=[]; fiscal_out=[]; history=[]
+     cash_delivery = os.getenv("SPE_S1_CASH_DELIVERY") == "DIAGNOSTIC"
++    trade_days = os.getenv("SPE_TRADE_DAYS")
++    trade_rows, trade_roll = [], []
++    trade_enabled = trade_days is not None
++    if trade_enabled and not cash_delivery:
++        raise ValueError("trade recognition requires the delivery diagnostic")
+     if cash_delivery:
+         from CashDelivery import delivery_losses
++    if trade_enabled:
++        from NativeTrade import settle as settle_trade
++        trade_credit, previous_orders = {}, {}
+     cash_enabled = os.getenv("SPE_FISCAL_CASH") == "ON"
+     upstream = os.getenv("SPE_GOV_UPSTREAM") == "ON"
+     accounting = os.getenv("SPE_GOV_ACCOUNTING") == "ON"
+@@ -661,18 +669,7 @@
+                 guess[credit_start + 1] = max(0.,guess[credit_start + 1] + abs(seed))
+             if cash_delivery:
+                 guess.append(0.)
+-            initial_guess = guess[:]
+-            for i in range(1,1801 if hh_trial_restart else 401):
+-                if hh_trial_restart and i in (401,751,1101,1451):
+-                    seed = (i-401)//350
+-                    guess = initial_guess[:]
+-                    hh_shift, firm_shift = ((5.,-5.),(-5.,5.),(20.,-20.),(-20.,20.))[seed]
+-                    guess[3] += hh_shift
+-                    guess[4] += firm_shift
+-                    previous = None
+-                    stepper = FixedPointStep()
+-                if cash_delivery:
+-                    guess, delivery_wedge = guess[:-1], guess[-1]
++            def evaluate(guess, delivery_wedge):
+                 without_cb = guess[:-1] if cb_mode else guess
+                 base_guess = without_cb[:-1] if pension_mode else without_cb
+                 cb_receipt = 0.
+@@ -784,7 +781,12 @@
+                        ("RAT_unrealised_C_hh","RAT_unrealised_I_hh","RAT_unrealised_I_firm"))
+                 expenditure = row["gdp_expenditure_side"]
+                 if cash_delivery:
+-                    losses = delivery_losses(trial.cash_result["ledger"])
++                    if trade_enabled:
++                        trade_trial=settle_trade(trial.cash_result["ledger"],trial.cash_result["repayments"],
++                                                 trade_credit,previous_orders,int(trade_days))
++                        losses=trade_trial[2]
++                    else:
++                        losses = delivery_losses(trial.cash_result["ledger"])
+                     expenditure -= losses["domestic_orders"]
+                     latent -= losses["domestic_orders"]
+                 consumption_target = row["HH_consumption"]
+@@ -840,10 +842,46 @@
+                                     ("SS_PEN","SS_MED","SS_LTC","SS_OTH")]
+                     finance += [cash[k] for k in ("new_unpaid","repaid","payables_close",
+                                                  "bop_ca_financed","ext_claims_close","memo_closure_residual")]
++                return dict(locals(), d=d, capacity=cap)
++            if cash_delivery and str(year) in os.getenv("SPE_TRADE_SOLVE_YEARS","2049").split(",") and os.getenv("SPE_TRADE_SOLVE") == "BRACKET":
++                from WedgeSolve import solve
++                def record(candidate, wedge, phase):
++                    errors = candidate["errors"]
++                    history.append(dict(year=year, iteration=len(history)+1, phase=phase,
++                        branch="CAPACITY" if candidate["latent"]/d >= cap else "DEMAND",
++                        wedge=wedge, gdp_residual=errors[0], consumption_residual=errors[1],
++                        income_residual=errors[2], household_cash_residual=errors[3],
++                        firm_cash_residual=errors[4], expenditure_residual=candidate["expenditure"]-candidate["real"]*d,
++                        wedge_residual=candidate["losses"]["domestic_orders"]-wedge,
++                        residual_vector=repr([float(x) for x in errors])))
++                # The caller supplies the fixed control's gross identified domestic order bound.
++                solved, wedge = solve(evaluate, guess[:-1], float(os.environ["SPE_TRADE_UPPER"]), TOL, record)
++                guess = [*solved,wedge]
++            initial_guess = guess[:]
++            for i in range(1,1801 if hh_trial_restart else 401):
++                if hh_trial_restart and i in (401,751,1101,1451):
++                    seed = (i-401)//350
++                    guess = initial_guess[:]
++                    hh_shift, firm_shift = ((5.,-5.),(-5.,5.),(20.,-20.),(-20.,20.))[seed]
++                    guess[3] += hh_shift
++                    guess[4] += firm_shift
++                    previous = None
++                    stepper = FixedPointStep()
++                if cash_delivery:
++                    guess, delivery_wedge = guess[:-1], guess[-1]
++                trial_values = evaluate(guess, delivery_wedge if cash_delivery else 0.)
++                (trial,row,real,n,iv,expenditure,latent,errors,target,finance,fiscal,gg,
++                 contribution,comp,gov,rules,ratio) = (trial_values.get(k) for k in
++                 ("trial","row","real","n","iv","expenditure","latent","errors","target","finance",
++                  "fiscal","gg","contribution","comp","gov","rules","ratio"))
++                credit_result,placement,budget,cb_next,cb_trace,cb_journal,trace,entries,sold,ext,shared_bank_limit,sale_control,losses,cb_receipt,market = (
++                    trial_values.get(k) for k in (
++                    "credit_result","placement","budget","cb_next","cb_trace","cb_journal","trace","entries",
++                    "sold","ext","shared_bank_limit","sale_control","losses","cb_receipt","market"))
+                 cash_change = math.inf if previous is None else max(abs(u-v) for u,v in zip(previous,finance))
+                 previous=finance
+                 price_error=abs(d-deepcopy(price).begin(year,ANCHOR)["adjusted_deflator"])
+-                history.append(dict(year=year,iteration=i,cash_fiscal_delta=cash_change,price_identity_residual=price_error,gdp_residual=errors[0],consumption_residual=errors[1],
++                history.append(dict(year=year,iteration=i,branch="CAPACITY" if latent/d>=cap else "DEMAND",cash_fiscal_delta=cash_change,price_identity_residual=price_error,gdp_residual=errors[0],consumption_residual=errors[1],
+                      income_residual=errors[2],expenditure_residual=expenditure-real*d,
+                      price_index=d,nominal_tax=gg["tax"],public_balance=gg["pb"],nfc_room=row["F_room"]))
+                 if cash_enabled:
+@@ -870,6 +908,7 @@
+                     target.append(losses["domestic_orders"])
+                     errors.append(target[-1]-guess[-1])
+                     history[-1]["cash_delivery_wedge_residual"] = errors[-1]
++                history[-1]["residual_vector"] = repr([float(v) for v in errors])
+                 if max(map(abs,errors))<=TOL and abs(history[-1]["expenditure_residual"])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:
+                     converged=True
+                     break
+@@ -896,6 +935,10 @@
+                     credit_session.discard()
+                 print(f"STOP nonconvergence {year}: {history[-1]}",flush=True)
+                 break
++            if trade_enabled:
++                trade_credit, previous_orders, _, invoices, roll = trial_values["trade_trial"]
++                trade_rows.extend(invoices)
++                trade_roll.extend(dict(entry,year=year) for entry in roll)
+             if native_credit:
+                 if loss_mode:
+                     previous_credit = credit_session.s
+@@ -1019,6 +1062,9 @@
+                     cash_tables[key].extend(trial.cash_result[key])
+             capture_financial_movements(trial.led)
+             state,prod,price,fin,medical=trial,opening,pp,fiscal,next_medical
++        if trade_enabled:
++            pd.DataFrame(trade_rows).to_csv(eq/"Trade_Invoices.csv",index=False)
++            pd.DataFrame(trade_roll).to_csv(eq/"Trade_Credit_Roll.csv",index=False)
+         if os.getenv("SPE_PUBLIC_SS",""):
+             pd.DataFrame(public_ss_annual).to_csv(eq/"Public_SS_Annual.csv",index=False)
+             pd.DataFrame(public_ss_bilateral).to_csv(eq/"Public_SS_Bilateral.csv",index=False)

@@ -1,0 +1,46 @@
+--- a/NativeTrade.py
++++ b/NativeTrade.py
+@@ -80,3 +80,43 @@
+         withheld[key] += 0.
+     assert abs(fsum(issued.values())-recognition.total) <= 1e-8
+     return dict(remaining),dict(orders),dict(withheld),evidence,roll
++
++
++def commit_contingent_orders(year, closing, result, invoices):
++    """Admit only delivered balances for explicitly contingent domestic orders."""
++    exclusions=defaultdict(float)
++    for line in invoices:
++        if line["terms"]=="DIAGNOSTIC":
++            exclusions[line["payer"],line["payee"],line["item"]] += line["undelivered"]
++    total=defaultdict(float)
++    for field in ("arrears","unpaid_lines"):
++        removed=defaultdict(float)
++        rows=closing[field] if field=="arrears" else result[field]
++        revised=[]
++        for row in rows:
++            if field=="arrears":
++                origin,payer,payee,item,amount=(row[k] for k in ("year","payer","payee","item","out"))
++            else:
++                origin,payer,payee,item,accrued,amount=row
++            key=payer,payee,item
++            cut=min(amount,max(0.,exclusions[key]-removed[key])) if origin==year else 0.
++            removed[key]+=cut
++            if field=="unpaid_lines":
++                total[payer]+=cut
++            if not cut or amount-cut>0.:
++                revised.append(dict(row,out=amount-cut) if field=="arrears"
++                               else (origin,payer,payee,item,accrued-cut,amount-cut))
++        assert all(abs(removed[key]-value)<=1e-8 for key,value in exclusions.items())
++        source=closing if field=="arrears" else result
++        source[field]=revised
++    annual=result["annual"]
++    annual["new_unpaid"]-=fsum(total.values())
++    annual["payables_close"]=fsum(row["out"] for row in closing["arrears"])
++    for payer,amount in total.items():
++        annual["unpaid_"+payer]=annual.get("unpaid_"+payer,0.)-amount
++    balances=defaultdict(float)
++    for row in closing["arrears"]:
++        balances["pay_"+row["payer"]]+=row["out"]
++        balances["recv_"+row["payee"]]+=row["out"]
++    for key in set(balances)|{k for k in annual if k.startswith(("pay_","recv_"))}:
++        annual[key]=balances[key]

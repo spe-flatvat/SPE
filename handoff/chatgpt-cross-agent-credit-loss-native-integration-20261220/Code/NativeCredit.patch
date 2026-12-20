@@ -1,0 +1,12 @@
+--- NativeCredit.py
++++ NativeCredit.py
+@@ -138,6 +138,9 @@
+     if bank_mode:
+         assert choice and bank_mode in ("L1", "L2A", "L2B", "L3")
+         choice.update(bank_mode=bank_mode, signed_operating_cash=row["D_nfc_operating_cash_raw"])
++    if os.getenv("SPE_CROSS_LOSS") == "D2":
++        from NativeLoss import finance_provision
++        x["loss_other_target"] = finance_provision(trial.cash_state)
+     screen, _ = step(dict(x, **choice), session.p, base)
+     if choice:
+         trial.cash_result["credit_choice"] = screen["choice"]

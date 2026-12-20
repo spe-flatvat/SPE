@@ -1,0 +1,110 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -267,6 +267,9 @@
+     for _, debtor, creditor, _, _, value in unpaid:
+         ledger.L[debtor]["ARREARS"] += value
+         ledger.A[creditor]["ARREARS"] += value
++    if os.getenv("SPE_CROSS_LOSS"):
++        from NativeLoss import bond_postings
++        bond_postings(ledger)
+     ledger.end_year()
+     for sector in ledger.A:
+         accrued["DEP_"+sector] = ledger.A[sector]["DEP"]
+@@ -334,6 +337,9 @@
+         names = FUN.values() if sector == "SS" else (sector,)
+         return sum(line["out"] for line in trial.cash_state["arrears"] if line[side] in names)
+ 
++    if os.getenv("SPE_CROSS_LOSS"):
++        from NativeLoss import bond_postings
++        bond_postings(ledger)
+     ledger.end_year()
+     for sector in ledger.A:
+         row["AP_" + sector] = outstanding(sector, "payer")
+@@ -420,6 +426,11 @@
+     asset_mode=os.getenv("SPE_ASSET", "")
+     if asset_mode not in ("","OPENING","FULL") or asset_mode and os.getenv("SPE_PRIMARY")!="FULL":
+         raise ValueError("Asset-linked stage needs the primary-income improvement")
++    loss_mode = os.getenv("SPE_CROSS_LOSS", "")
++    if loss_mode not in ("", "D1", "D2"):
++        raise ValueError(loss_mode)
++    if loss_mode:
++        cash_tables["Claim_Roll"]=[]
+     if asset_mode:
+         cash_tables["domestic_coupon_basis"]=[]
+         cash_tables["external_asset_income_basis"]=[]
+@@ -531,6 +542,10 @@
+         financial_movements = []
+         if cash_enabled:
+             apply_cash(state, None, 2026)
++            if loss_mode:
++                from NativeLoss import claims_roll, loan_roll
++                state.cash_result["Claim_Roll"] = claims_roll(2026,{},state.cash_state,state.cash_result,loss_mode)
++                state.cash_result["Claim_Roll"] += loan_roll(2026,state.led,{},{},{},loss_mode)
+             cash_rows.append(state.cash_result["annual"])
+             public_ss_annual.extend(state.cash_result.get("public_ss_annual",[]))
+             public_ss_bilateral.extend(state.cash_result.get("public_ss_bilateral",[]))
+@@ -544,7 +559,7 @@
+                 financial_movements.append((ledger.year, sector,
+                     account.get("fin:loan_draw", 0.), account.get("fin:loan_repay", 0.),
+                     account.get("fin:bond_issue", 0.),
+-                    ledger._flow[(sector, "BOND")]))
++                    ledger._flow[(sector, "BOND")] if not (loss_mode and sector == "GOV") else 0.))
+         capture_financial_movements(state.led)
+         if separated:
+             state.fin_sector_book=opening_book(state.led)
+@@ -618,6 +633,13 @@
+             converged=False
+             opening_receipt=(len(state.rows),len(state.led.flows),state.Kc)
+             hh_trial_restart = os.getenv("SPE_HOUSEHOLD") in ("H1","H3")
++            if loss_mode and year == int(os.getenv("SPE_LOSS_START_YEAR","0")):
++                seed = float(os.getenv("SPE_LOSS_START","0"))
++                guess[3] += seed
++                guess[4] -= seed
++                credit_start = 6 + int(bool(diagnosis))
++                guess[credit_start] = max(0.,guess[credit_start] + abs(seed))
++                guess[credit_start + 1] = max(0.,guess[credit_start + 1] + abs(seed))
+             initial_guess = guess[:]
+             for i in range(1,1801 if hh_trial_restart else 401):
+                 if hh_trial_restart and i in (401,751,1101,1451):
+@@ -807,6 +829,9 @@
+                     history[-1]["insurance_market_residual"]=abs(errors[-2 if cb_mode else -1])
+                 if cb_mode:
+                     history[-1]["boj_receipt_residual"]=abs(errors[-1])
++                if loss_mode and os.getenv("SPE_LOSS_START") and year == int(os.getenv("SPE_LOSS_START_YEAR","0")):
++                    history[-1].update(loss_trial_guess=repr([float(v) for v in guess]),
++                                       loss_residual_vector=repr([float(v) for v in errors]))
+                 if max(map(abs,errors))<=TOL and abs(history[-1]["expenditure_residual"])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:
+                     converged=True
+                     break
+@@ -830,6 +855,8 @@
+                 print(f"STOP nonconvergence {year}: {history[-1]}",flush=True)
+                 break
+             if native_credit:
++                if loss_mode:
++                    previous_credit = credit_session.s
+                 approved = credit_session.commit()
+                 for sector in ("hh","nfc"):
+                     assert abs(approved["approved_"+sector] - row["credit_draw_"+sector]) <= TOL
+@@ -925,6 +952,12 @@
+             if cash_enabled:
+                 assert cash_rows[-1]["year"] + 1 == year
+                 cash_rows.append(trial.cash_result["annual"])
++                if loss_mode:
++                    from NativeLoss import claims_roll
++                    trial.cash_result["Claim_Roll"] = claims_roll(year,state.cash_state,trial.cash_state,trial.cash_result,loss_mode)
++                    if native_credit:
++                        from NativeLoss import loan_roll
++                        trial.cash_result["Claim_Roll"] += loan_roll(year,trial.led,previous_credit,credit_session.s,approved,loss_mode)
+                 public_ss_annual.extend(trial.cash_result.get("public_ss_annual",[]))
+                 public_ss_bilateral.extend(trial.cash_result.get("public_ss_bilateral",[]))
+                 for key in cash_tables:
+@@ -951,6 +984,9 @@
+                 "trade_offset": "year exporter importer export_invoice import_invoice symmetric_setoff",
+                 "accounting_journal": "year sector accrual_net transformed_net cash_net repayment_net financing_net noncash_removed closure_memo_net",
+             }
++            if loss_mode:
++                schemas["Claim_Roll"] = ("year debtor holder item origin maturity type category open accrued acquired "
++                    "transferred repaid extinguished close overdue valuation_status recoverable provision book_net realised_loss residual")
+             if os.getenv("SPE_NATIVE_ROW",""):
+                 schemas["row_servicing"]="year debtor creditor item origin unpaid_open new_unpaid old_repaid unpaid_close residual"
+             if enterprise_mode:

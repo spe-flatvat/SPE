@@ -1,0 +1,54 @@
+--- fin_credit.py
++++ fin_credit.py
+@@ -46,13 +46,23 @@
+     prin_hh = min(paid_hh, s["inc_hh"]); prin_nfc = min(paid_nfc, s["inc_nfc"])    # principal destroyed with deposits
+     s["inc_hh"] -= prin_hh; s["inc_nfc"] -= prin_nfc; s["loans_hh"] -= prin_hh; s["loans_nfc"] -= prin_nfc; s["deposits"] -= prin_hh + prin_nfc
+     new_arrears = max(0.0, arr_hh - s["arrears_hh"]) + max(0.0, arr_nfc - s["arrears_nfc"]); s["arrears_hh"] = arr_hh; s["arrears_nfc"] = arr_nfc
+-    provision = p["loss_given_arrears"] * new_arrears; s["provision"] += provision
++    prior_provision = s["provision"]
++    if "loss_other_target" in x:
++        from NativeLoss import replacement_provision
++        effect, private_provision, s["provision"] = replacement_provision(
++            s["equity"], prior_provision, arr_hh + arr_nfc, x["loss_other_target"])
++        provision = effect["provision_change"]
++        equity_screen = effect["equity_after"]
++    else:
++        provision = p["loss_given_arrears"] * new_arrears
++        s["provision"] += provision
++        equity_screen = s["equity"] - provision
+     # screening
+     s["other_loans"] = x.get("other_loans", s.get("other_loans", 0.))
+     assets_pre = s["loans_hh"] + s["loans_nfc"] + s["bonds"] + s["reserves"] + s["other_loans"]
+     cap_hh = max(0.0, p["lev_hh"] * x["hh_income"] - s["loans_hh"]); cap_nfc = max(0.0, p["lev_nfc"] * max(0.0, x["nfc_base"]) - s["loans_nfc"])
+     a_hh = min(x["demand_hh"], cap_hh); a_nfc = min(x["demand_nfc"], cap_nfc); borrower_limited = (a_hh < x["demand_hh"]) or (a_nfc < x["demand_nfc"])
+-    cap_capital = max(0.0, (s["equity"] - provision) / p["k_min"] - assets_pre) if p["k_min"] > 0 else float("inf")
++    cap_capital = max(0.0, equity_screen / p["k_min"] - assets_pre) if p["k_min"] > 0 else float("inf")
+     encumbered = p["leak"] * x.get("foreign_bank_stock",0.) + x.get("gov_purchase_encumbrance",0.)
+     free_liq = max(0.0, s["reserves"] - encumbered - p["liq_min"] * s["deposits"])
+     # R - leak*q >= liq_min*(D + q) after executing new credit q.
+@@ -69,7 +79,7 @@
+         raw_liquidity = s["reserves"] - encumbered - p["liq_min"] * s["deposits"]
+         x = dict(x, signed_debt_room=p["lev_nfc"] * x["nfc_base"] - s["loans_nfc"],
+                  debt_nfc_at_screen=s["loans_nfc"], debt_nfc_limit=p["lev_nfc"] * x["nfc_base"])
+-        approved, trace, meta = portfolio(x, p, assets_pre, s["equity"]-provision, raw_liquidity,
++        approved, trace, meta = portfolio(x, p, assets_pre, equity_screen, raw_liquidity,
+                                           {"HH":cap_hh,"NFC":cap_nfc})
+         a_hh, a_nfc = approved["HH"], approved["NFC"]
+         total = a_hh + a_nfc
+@@ -109,6 +119,16 @@
+                reserve_leak_memo=leak, net_interest_new=net_int_new, fisim_margin_not_added=0.0, dividends_declared=x["div_declared_fin"], dividends_paid=div_paid, dividend_limit=div_limit, dividends_payable_close=s["div_payable"],
+                equity_close=s["equity"], reserves_close=s["reserves"], deposits_close=s["deposits"], loans_hh_close=s["loans_hh"], loans_nfc_close=s["loans_nfc"], bonds_close=s["bonds"],
+                incremental_loans_close=s["inc_hh"] + s["inc_nfc"], assets_close=assets_post, capital_ratio=s["equity"] / assets_post if assets_post else float("nan"), liquidity_ratio=s["reserves"] / s["deposits"] if s["deposits"] else float("nan"))
++    if "loss_other_target" in x:
++        from credit_loss import credit_capacity
++        capacity = credit_capacity(equity_screen - p["k_min"]*assets_pre, free_liq,
++                                   p["k_min"], liquidity_cost)
++        out.update(loss_provision_open=prior_provision, loss_provision_close=s["provision"],
++                   loss_private_provision=private_provision, loss_other_provision=x["loss_other_target"],
++                   loss_capital_screen=equity_screen, loss_cash_effect=effect["cash_change"],
++                   loss_capacity_joint=capacity["capacity"], loss_capacity_binding=capacity["binding"],
++                   loss_hh_signed_room=p["lev_hh"]*x["hh_income"]-s["loans_hh"]+a_hh,
++                   loss_nfc_signed_room=p["lev_nfc"]*x["nfc_base"]-s["loans_nfc"]+a_nfc)
+     if choice is not None:
+         out["choice"] = choice
+     return out, s

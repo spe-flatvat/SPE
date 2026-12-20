@@ -1,0 +1,22 @@
+--- NativeExternal.py
++++ NativeExternal.py
+@@ -37,6 +37,7 @@
+     servicing_net=defaultdict(float)
+     recovered=defaultdict(float)
+     repayments=[]
++    assigned_recovery=[]
+     for y,payer,payee,item,origin,paid in result["repayments"]:
+         if payer=="ROW" and payee=="NFC":
+             for line in existing:
+@@ -56,9 +57,11 @@
+                         if owner!="FIN":
+                             servicing_net[owner]+=q
+                     repayments.append((y,payer,owner,RECOVERY_LABEL,origin,q))
++                    assigned_recovery.append((payer,owner,item,origin,q))
+         if paid>1e-12:
+             repayments.append((y,payer,payee,item,origin,paid))
+     result["repayments"]=repayments
++    result["loss_assigned_recovery"]=assigned_recovery
+     dep=closing["dep"]
+     for sector,v in servicing_net.items():
+         dep[sector]+=v

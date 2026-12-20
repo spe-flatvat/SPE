@@ -1,0 +1,24 @@
+--- NativeCredit.py
++++ NativeCredit.py
+@@ -92,6 +92,12 @@
+             # Remove all gross same-year draws, including the legacy draw.
+             x[label+"_funds"] = max(0., ledger.A[sector]["DEP"] + row["credit_paid_"+label]
+                                      - account.get("fin:loan_draw",0.))
++    allocation=trial.cash_result.get("sector_coupon")
++    if allocation:
++        # No second cash payment: restrict the identified subsidiaries' actual
++        # proceeds within the consolidated FIN clearing result.
++        x["cash_net_fin"]-=sum(paid for accrued,paid in allocation.values())
++        x["retention_fin"]-=sum(accrued for accrued,paid in allocation.values())
+     ext = trial.cash_result.get("external_positions")
+     if ext is not None:
+         # Own claim recovery retires a deposit liability; it is not reserve funding.
+@@ -115,7 +121,7 @@
+                       sale_limit=(sale["fin_bonds_before"] if choice_mode=="C4" else base["bonds"] * SALE_SHARE),
+                       government_purchase=govt_purchase, bond_coupon=.00698)
+         if market is not None:
+-            choice["government_voluntary"]=max(0.,market["offer"]-trial.cash_result["government_market"]["hh_wish"])
++            choice["government_voluntary"]=max(0.,market["offer"]-trial.cash_result["government_market"]["hh_wish"]-trial.cash_result["government_market"]["nfc_wish"])
+     screen, _ = step(dict(x, **choice), session.p, base)
+     if choice:
+         trial.cash_result["credit_choice"] = screen["choice"]

@@ -1,0 +1,20 @@
+--- NativeAsset.py
++++ NativeAsset.py
+@@ -66,7 +66,7 @@
+     return min(max(0.,need),sales["hh_purchase_willing"],sales["fin_bonds_before"])
+ 
+ 
+-def coupon(claims, transferred, debt):
++def coupon(claims, transferred, debt, holder="HH"):
+     """Reassign the identified government-to-FIN coupon on previously sold stock."""
+     if transferred<=0. or debt<=0.:
+         return claims,0.
+@@ -75,7 +75,7 @@
+     for payer,payee,item,x in claims:
+         if (payer,payee,item)==("GOV","FIN","gg_interest_paid"):
+             q=min(x,x*transferred/debt)
+-            result.extend([(payer,payee,item,x-q),(payer,"HH","gg_interest_direct_holder",q)])
++            result.extend([(payer,payee,item,x-q),(payer,holder,"gg_interest_direct_holder",q)])
+             moved+=q
+         else:
+             result.append((payer,payee,item,x))

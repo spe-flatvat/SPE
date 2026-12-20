@@ -1,0 +1,148 @@
+--- AgentYear.py
++++ AgentYear.py
+@@ -166,13 +166,15 @@
+             'repay = bp["amort_h"] * max(0., loan_h - iv.get("credit_inc_hh",0.));')
+         src=exact_patch(src,'        d = dict(year=t)','        active_credit = "credit_approve_hh" in iv and not pd.isna(iv["credit_approve_hh"])\n        d = dict(year=t)\n        if active_credit:\n            old = L._open\n')
+         src=exact_patch(src,'            hh_c_ok = min(hh_c_des, max(0., fund_h));', '            if active_credit:\n                old_room_h = room_h\n                cash_h = max(0., old[("HH","DEP")][0] - repay)\n                avail_h -= iv["credit_repay_hh"]+max(0.,iv.get("external_hh_spend",0.))\n                room_h += max(0.,iv["credit_approve_hh"])\n                fund_h = avail_h + room_h\n                d.update(credit_request_hh=max(0., hh_c_des+i_hh_des-avail_h-old_room_h),\n                         credit_funds_hh=cash_h)\n            hh_c_ok = min(hh_c_des, max(0., fund_h));')
+-        src=exact_patch(src,'            fin_repl = min(W_repl * self.sh_bus, fund_n);', '            if active_credit:\n                old_room_n = room_n\n                avail_n = max(0., avail_n + max(0.,iv.get("external_nfc_cash",0.)) - iv["credit_repay_nfc"])\n                room_n += max(0.,iv["credit_approve_nfc"])\n                fund_n = avail_n + room_n\n                d.update(credit_request_nfc=max(0., (W_repl+W_exp)*self.sh_bus-avail_n-old_room_n),\n                         credit_funds_nfc=max(0.,old[("NFC","DEP")][0]))\n            fin_repl = min(W_repl * self.sh_bus, fund_n);')
++        src=exact_patch(src,'            fin_repl = min(W_repl * self.sh_bus, fund_n);', '            if active_credit:\n                old_room_n = room_n\n                avail_n = max(0., avail_n + max(0.,iv.get("external_nfc_cash",0.)) - iv["credit_repay_nfc"] - max(0.,iv.get("gov_primary_nfc",0.)))\n                room_n += max(0.,iv["credit_approve_nfc"])\n                fund_n = avail_n + room_n\n                d.update(credit_request_nfc=max(0., (W_repl+W_exp)*self.sh_bus-avail_n-old_room_n),\n                         credit_funds_nfc=max(0.,old[("NFC","DEP")][0]))\n            fin_repl = min(W_repl * self.sh_bus, fund_n);')
+         src=exact_patch(src,'        from IncomeProduction import payroll_split', '        if active_credit:\n            for sector, legacy_room, draw in (("HH",old_room_h,hh_borrow),("NFC",old_room_n,firm_borrow)):\n                key=sector.lower()\n                new_draw = max(0., draw-legacy_room)\n                principal = max(0.,iv["credit_repay_"+key])\n                d["credit_draw_"+key] = new_draw\n                d["credit_paid_"+key] = principal\n                L.repay_loan(sector,principal)\n        from IncomeProduction import payroll_split')
+     # 2026 remains the unchanged anchor. No baseline future-year rows enter BehRun.
+     if os.getenv("SPE_GOV_MARKET"):
+         src=exact_patch(src, '        if iss: L.issue_bond("GOV", "FIN", iss)', """        primary_hh = float(iv.get("gov_primary_hh",0.))
+         if primary_hh: L.issue_bond("GOV", "HH", primary_hh)
+-        if iss-primary_hh: L.issue_bond("GOV", "FIN", iss-primary_hh)""")
++        primary_nfc = float(iv.get("gov_primary_nfc",0.))
++        if primary_nfc: L.issue_bond("GOV", "NFC", primary_nfc)
++        if iss-primary_hh-primary_nfc: L.issue_bond("GOV", "FIN", iss-primary_hh-primary_nfc)""")
+     ns=dict(vars(behavior_run))
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+     return ns["BehRun"](str(anchor),str(opening),p,
+@@ -274,10 +276,15 @@
+             external_config["sale_room"]=trial.asset_sale_room
+         if getattr(trial,"gov_plan",None) is not None:
+             external_config["gov_plan"]=trial.gov_plan
++            external_config["nfc_floor"]=row["F_floor"]
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+         row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None), external_config)
++    if getattr(trial,"fin_sector_book",None) is not None:
++        from NativeSector import coupon_allocation
++        trial.cash_result["sector_coupon"]=coupon_allocation(
++            trial.fin_sector_book, ledger._open[("FIN","BOND")][0], trial.cash_result["ledger"])
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -385,6 +392,20 @@
+     choice_mode = os.getenv("SPE_CREDIT_CHOICE", "")
+     choice_rows, capacity_rows = [], []
+     market_mode = os.getenv("SPE_GOV_MARKET","")
++    sector_mode = os.getenv("SPE_FIN_SECTOR","")
++    separated = sector_mode in ("K1","K3")
++    buyers = sector_mode in ("K2","K3")
++    sector_rows, coupon_rows = [], []
++    if sector_mode and (sector_mode not in ("K1","K2","K3") or market_mode!="G1"):
++        raise ValueError("Financial sector diagnostics require a G1 base")
++    if separated:
++        from NativeSector import close_book, opening_book
++        from fin_sector import Session as SectorSession
++        sector_session = SectorSession()
++        def capture_book(year, book):
++            for sector in ("BANK","BOJ","INS_PENSION","OTHER_FIN","GOV","HH"):
++                sector_rows.extend((year,sector,key,v["A"],v["L"]) for key,v in book.get(sector,{}).items())
++
+     market_rows, market_entries, market_payments = [], [], []
+     if market_mode:
+         from NativeGov import cap_issue, clear
+@@ -468,6 +489,9 @@
+                     account.get("fin:bond_issue", 0.),
+                     ledger._flow[(sector, "BOND")]))
+         capture_financial_movements(state.led)
++        if separated:
++            state.fin_sector_book=opening_book(state.led)
++            capture_book(2026,state.fin_sector_book)
+         if native_credit:
+             credit_session = NativeCredit.setup(state, native_credit)
+             credit_rows.append(dict(year=2026, status="FIXED_ANCHOR"))
+@@ -524,10 +548,12 @@
+             if market_mode:
+                 previous_market = market_rows[-1] if market_rows else {}
+                 guess.extend([previous_market.get("fin_actual",0.),previous_market.get("hh_actual",0.)])
++                if buyers:
++                    guess.append(previous_market.get("nfc_actual",0.))
+             converged=False
+             opening_receipt=(len(state.rows),len(state.led.flows),state.Kc)
+             for i in range(1,401):
+-                core_guess = guess[:-2] if market_mode else guess
++                core_guess = guess[:-(3 if buyers else 2)] if market_mode else guess
+                 real,c,inc=guess[:3]
+                 # Existing nominal wage contract factor; starting compensation is observed-share based.
+                 income_state=formation(dict(alpha=.5,wage_reset_factor=ps["wage_reset_factor"]),
+@@ -564,8 +590,10 @@
+                              a_floor=float(fa.loc[s,"conditional_opening_assets"]))[0]
+                     if market_mode and s=="CENTRAL":
+                         step["frame_cap_nominal"]=frame
+-                        placement = cap_issue(step,guess[-2],guess[-1] if market_mode=="G2" else 0.,
+-                                              state.cash_state["dep"]["HH"])
++                        fin_guess, hh_guess = guess[-3:-1] if buyers else guess[-2:]
++                        placement = cap_issue(step,fin_guess,hh_guess if market_mode=="G2" or buyers else 0.,
++                                              state.cash_state["dep"]["HH"],guess[-1] if buyers else 0.,
++                                              state.cash_state["dep"]["NFC"])
+                     fiscal[s]=dict(step,primary_revenue=rec,primary_expenditure=exp,pb=rec-exp,
+                                    tax=tax,interest_paid=ip,interest_received=ir,
+                                    uncovered_need=max(0.,-step["unallocated_cash"]))
+@@ -607,6 +635,7 @@
+                 if market_mode:
+                     iv["gov_plan"]=placement
+                     iv["gov_primary_hh"]=placement["hh_actual"]
++                    iv["gov_primary_nfc"]=placement["nfc_actual"]
+                 trial=isolated(state,year,n,iv,fiscal)
+                 assert (len(state.rows),len(state.led.flows),state.Kc)==opening_receipt
+                 row=trial.rows[-1]
+@@ -636,8 +665,11 @@
+                 if market_mode:
+                     choice = trial.cash_result["credit_choice"]
+                     market = trial.cash_result["government_market"]
+-                    fin_target,hh_target,trace,entries=clear(placement,choice["gov"],market["hh_wish"],market["hh_cash"])
++                    fin_target,hh_target,nfc_target,trace,entries=clear(
++                        placement,choice["gov"],market["hh_wish"],market["hh_cash"],market["nfc_wish"],market["nfc_cash"])
+                     target.extend([fin_target,hh_target])
++                    if buyers:
++                        target.append(nfc_target)
+                 errors=[v-u for u,v in zip(guess,target)]
+                 finance = [r[key] for r in fiscal.values()
+                            for key in ("pb","tax","debt_close","primary_expenditure")]
+@@ -669,7 +701,7 @@
+                 if ext_native:
+                     history[-1]["external_controls_residual"] = max(map(abs,errors[-3:]))
+                 if market_mode:
+-                    history[-1]["government_market_residual"]=max(map(abs,errors[-2:]))
++                    history[-1]["government_market_residual"]=max(map(abs,errors[-(3 if buyers else 2):]))
+                 if max(map(abs,errors))<=TOL and abs(history[-1]["expenditure_residual"])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:
+                     converged=True
+                     break
+@@ -702,6 +734,13 @@
+                             scheduled_to_date=cohort["due_cum"],
+                             normal=cohort["principal"]-cohort["due_cum"],
+                             overdue=max(0.,cohort["due_cum"]-cohort["paid"])))
++            if separated:
++                allocation = trial.cash_result["sector_coupon"]
++                sector_session.trial(year,close_book(trial.fin_sector_book,trial.led,allocation))
++                sector_session.commit()
++                trial.fin_sector_book=sector_session.committed[year]
++                capture_book(year,trial.fin_sector_book)
++                coupon_rows.extend((year,sector,accrued,paid) for sector,(accrued,paid) in allocation.items())
+             if market_mode:
+                 market_rows.append(dict(trace,year=year,hh_secondary=sold,hh_combined_wish=market["combined_wish"],
+                                         government_cash_open=state.cash_state["dep"]["GOV"],
+@@ -797,6 +836,9 @@
+         pd.DataFrame(fiscal_out).to_csv(eq/"Kernel_ON_Fiscal.csv",index=False)
+         pd.DataFrame(history).to_csv(eq/"Iterations.csv",index=False)
+         pd.DataFrame(state.led.flows,columns=["year","payer","payee","item","amount_nominal_trn"]).to_csv(eq/"Transactions.csv",index=False)
++        if separated:
++            pd.DataFrame(sector_rows,columns="year sector instrument asset liability".split()).to_csv(eq/"Sector_Book.csv",index=False)
++            pd.DataFrame(coupon_rows,columns="year sector accrued paid".split()).to_csv(eq/"Sector_Coupon.csv",index=False)
+         if market_mode:
+             pd.DataFrame(market_rows).to_csv(eq/"Government_Market.csv",index=False)
+             pd.DataFrame(market_entries, columns="year sector instrument side delta".split()).to_csv(eq/"Government_Bond_Entries.csv",index=False)

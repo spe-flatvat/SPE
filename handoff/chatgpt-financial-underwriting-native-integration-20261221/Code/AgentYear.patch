@@ -1,0 +1,41 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -12,6 +12,7 @@
+ from Settlement import settle
+ from NativeAnchorTransfer import ENABLED as ANCHOR_FORMATION, AnchorFormation
+ from NativeOpeningAudit import ENABLED as OPENING_AUDIT, NativeOpeningAudit, snapshot
++from NativeUnderwriting import ENABLED as UNDERWRITING_AUDIT, Audit as UnderwritingAudit
+ from NativeGovernmentFunds import ENABLED as GOV_FUNDS, NativeGovernmentFunds
+ from NativeInvestmentPrice import MODE as INVEST_MODE, InvestmentPrice, realised
+ from CorporateTax import MODE as CORP_MODE, controls as corp_controls, profile as corp_profile
+@@ -710,6 +711,11 @@
+             raise ValueError("unsupported medical input share")
+         if GOV_FUNDS and not (cash_enabled and upstream):
+             raise ValueError("Government funds diagnostics require native treasury and cash settlement")
++        underwriting_audit = None
++        if UNDERWRITING_AUDIT:
++            if not (market_mode and choice_mode and pension_mode):
++                raise ValueError("Underwriting audit requires the scoped FIN and insurer placement")
++            underwriting_audit = UnderwritingAudit(credit_session.p)
+         government_funds = NativeGovernmentFunds(state.cash_state) if GOV_FUNDS else None
+         investment_prices = InvestmentPrice(ANCHOR)
+         investment_rows = []
+@@ -1188,6 +1194,8 @@
+                 capture_book(year,trial.fin_sector_book)
+                 coupon_rows.extend((year,sector,accrued,paid) for sector,(accrued,paid) in allocation.items())
+             if market_mode:
++                if underwriting_audit:
++                    underwriting_audit.accept(year,trial.cash_result["credit_choice"],trace,entries)
+                 market_rows.append(dict(trace,year=year,hh_secondary=sold,hh_combined_wish=market["combined_wish"],
+                                         government_cash_open=state.cash_state["dep"]["GOV"],
+                                         government_cash_close=trial.cash_state["dep"]["GOV"],
+@@ -1402,6 +1410,9 @@
+             pd.DataFrame(market_rows).to_csv(eq/"Government_Market.csv",index=False)
+             pd.DataFrame(market_entries, columns="year sector instrument side delta".split()).to_csv(eq/"Government_Bond_Entries.csv",index=False)
+             pd.DataFrame(market_payments, columns="year payee item actual_paid full_offer_paid direct_paid_difference".split()).to_csv(eq/"Government_Cash_Attribution.csv",index=False)
++        if underwriting_audit:
++            pd.DataFrame(underwriting_audit.candidate_rows).to_csv(eq/"Underwriting_Candidates.csv",index=False)
++            pd.DataFrame(underwriting_audit.market_rows).to_csv(eq/"Underwriting_Accepted.csv",index=False)
+         if choice_mode:
+             pd.DataFrame(choice_rows).to_csv(eq/"Credit_Choice.csv",index=False)
+             pd.DataFrame(capacity_rows).to_csv(eq/"Capacity_Choice.csv",index=False)

@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+root=$(realpath "$1")
+export SPE_INVESTMENT_SNA="$(realpath "$2")/SNA_Investment.csv"
+export SPE_PERSONAL_TAX="$4" SPE_INVESTMENT_PRICE=SNA_TREND SPE_TRANSMISSION_CF=
+export SPE_GOV_FUNDS=ON SPE_OPENING_AUDIT="${6-ON}"
+exec bash "$root/Run.sh" "$3" COMMON "$5"

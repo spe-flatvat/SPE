@@ -1,0 +1,57 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -10,6 +10,7 @@
+ import sys
+ 
+ from Settlement import settle
++from NativeOpeningAudit import ENABLED as OPENING_AUDIT, NativeOpeningAudit, snapshot
+ from NativeGovernmentFunds import ENABLED as GOV_FUNDS, NativeGovernmentFunds
+ from NativeInvestmentPrice import MODE as INVEST_MODE, InvestmentPrice, realised
+ from CorporateTax import MODE as CORP_MODE, controls as corp_controls, profile as corp_profile
+@@ -581,7 +582,14 @@
+         if asset_mode:
+             from AssetIncome import reclassify_bonds, domestic_bonds
+             reclassify_bonds(state,domestic_bonds(a.statistics))
++        opening_audit = NativeOpeningAudit() if OPENING_AUDIT else None
++        if opening_audit:
++            if not (cash_enabled and accounting):
++                raise ValueError("Opening audit requires native settlement and cash accounting")
++            opening_audit.capture("2026_OPEN_POST_EXISTING_MAPPING",snapshot(state.led))
+         state.year(2026)
++        if opening_audit:
++            opening_audit.capture("2026_PRE_CLEAR_ACCRUAL",snapshot(state.led))
+         state.unpaid=[]
+         state.funding=[]
+         closure = os.getenv("SPE_CLOSURE") == "ON"
+@@ -594,6 +602,9 @@
+         financial_movements = []
+         if cash_enabled:
+             apply_cash(state, None, 2026)
++            if opening_audit:
++                opening_audit.initialise(state.led)
++                opening_audit.accept(2026,state.led,state.cash_result)
+             if loss_mode:
+                 from NativeLoss import claims_roll, loan_roll
+                 state.cash_result["Claim_Roll"] = claims_roll(2026,{},state.cash_state,state.cash_result,loss_mode)
+@@ -1294,6 +1305,8 @@
+                     cash_tables[key].extend(trial.cash_result[key])
+             if government_funds:
+                 government_funds.accept(year,state.cash_state,trial,fiscal,rules,ratio)
++            if opening_audit:
++                opening_audit.accept(year,trial.led,trial.cash_result)
+             capture_financial_movements(trial.led)
+             if policy!="OFF":
+                 n3_state=next_n3
+@@ -1397,6 +1410,12 @@
+         if personal_mode:
+             pd.DataFrame(personal_rows).to_csv(eq/"Personal_Tax.csv",index=False)
+             pd.DataFrame(personal_sources).to_csv(eq/"Personal_Income.csv",index=False)
++        if opening_audit:
++            for name, records in (("Opening_BS_Native",opening_audit.snapshots),
++                                  ("Opening_Counterpart_Checks",opening_audit.checks),
++                                  ("UNID_Native_Annual",opening_audit.unid),
++                                  ("UNID_Native_2026_Events",opening_audit.events)):
++                pd.DataFrame(records).to_csv(eq/(name+".csv"),index=False)
+         if government_funds:
+             pd.DataFrame(government_funds.scope_rows).to_csv(eq/"Native_Government_Scopes.csv",index=False)
+             pd.DataFrame(government_funds.cash_rows).to_csv(eq/"Native_Government_Cash.csv",index=False)

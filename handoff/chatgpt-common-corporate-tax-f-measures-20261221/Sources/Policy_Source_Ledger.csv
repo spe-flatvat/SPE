@@ -1,0 +1,13 @@
+id,item,value_or_rule,status,source,locator
+T01,法人税率,23%を基本,FORMAL_TEXT,FreedomPolicies.md (2d168a8b…),4.6 法人税及び投資促進税制 第1項
+T02,防衛費のための特別法人付加税,段階的に引き上げる。税率・対象・引上げ幅・期間は制度の具体化に際して定める,FORMAL_TEXT_UNDEFINED,同上,4.6 第1項・末尾段落
+T03,付加税の課税標準(法人税額か所得か),本文に定めなし → 'TAX'基準と'INCOME'基準を区分して実装,FORMAL_TEXT_UNDEFINED,同上,4.6
+T04,ハイパー償却,設備投資を促進するハイパー償却税制を導入。償却率・対象は具体化時に定める,FORMAL_TEXT_UNDEFINED,同上,4.6 第2項・末尾段落
+T05,実施経路: 2027年にハイパー償却,開始年のみ記載。細目なし,FORMAL_TEXT_PATH_TABLE,同上,実施経路表 2026〜2028年
+T06,税制本文で未定義の数値を入力値から政策条件として逆算しない,禁止事項,FORMAL_TEXT,同上,4.6 末尾
+T07,優先適用: 内部留保使途の説明責任を果たした企業にハイパー償却等の優先適用・加点を検討,検討事項(適用条件は未確定),FORMAL_TEXT_UNDEFINED,同上,5.1 後段
+T08,SQ: 法人税率等は既存の税制改正プロセスで微調整。共通モデルの税収=所得課税・法人課税・消費課税・その他,SQ本文,FORMAL_TEXT,StatusQuo.md,39行・88行
+T09,モデルの既存法人税: 名目GDP×0.06198175に比例(営業余剰・利益を参照しない)。置換しない,既存実装,OBSERVED_IN_MODEL,"Claude企業利益 ba794b10 Report §1, Interface",3差し替え点
+T10,SNA FY2024 NFC+FIN: 所得に課される税26.33兆円、企業所得相当120.88、CFC 119.41,観測,OBSERVED,ba794b10 Data/SNA_FY2024_Corporate.csv(内閣府SNA),NFC+FIN合算
+T11,会計上の減価償却(CFC)と税務償却: モデルは前者のみ、税務償却系列なし,構造,OBSERVED_IN_MODEL,ba794b10 Report §1(CFC=減価率×資本×デフレーター),—
+T12,適格資産・税務償却の全国統計(法人企業統計の固定資産償却実績等),未取得,UNOBTAINED,—,本納品では取得せず、感度とした

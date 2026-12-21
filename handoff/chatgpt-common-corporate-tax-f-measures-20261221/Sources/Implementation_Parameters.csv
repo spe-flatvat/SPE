@@ -1,0 +1,14 @@
+name,value,classification,application
+common_income_tax_proxy_rate,0.218,observational proxy,FY2024 SNA income tax 26.33 over entrepreneurial income proxy 120.88
+common_fiscal_scope_share,fixed 2026 central/local corporate tax weights,model allocation,no revenue target or annual macro tax-rate backsolve
+formal_F_rate,0.23,formal rate with diagnostic coverage,central corporate tax on positive NFC or FIN profit proxy
+taxable_income_before_adjustments,annual entrepreneurial profit,proxy,sector accounting signed income with no company microdata
+surcharge_max_TAX,0.10,illustrative,increment on national corporate tax after deductions
+surcharge_max_INCOME,0.01,illustrative,increment on positive income proxy after deductions
+surcharge_ramp,2027-2035 linear,illustrative,one ninth through full rate
+asset_eligibility,0.50 times delivered corporate capex invoices,illustrative,import and domestic recorded deliveries with company and asset classes unknown
+normal_tax_asset_life,10 years,illustrative,straight-line tax schedule for incremental timing comparison
+acceleration,0.50,illustrative,first-year acceleration fraction plus residual straight-line
+carry,qualified unused acceleration deduction carries,illustrative,positive taxable income ceiling and no refunds
+corporate_loss_Carryforward,unidentified,limitation,sector losses floored for annual tax and no assumed ordinary LCF
+F_medical_input_share,0.46,fixed diagnostic,all new F and OFF runs use this reference

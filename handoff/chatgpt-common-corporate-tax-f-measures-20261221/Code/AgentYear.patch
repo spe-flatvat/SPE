@@ -1,0 +1,124 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -10,6 +10,7 @@
+ import sys
+ 
+ from Settlement import settle
++from CorporateTax import MODE as CORP_MODE, controls as corp_controls, profile as corp_profile
+ from MedicalLink import initialize as initialize_medical
+ from tempfile import TemporaryDirectory
+ 
+@@ -47,6 +48,9 @@
+     sys.path.insert(0,str(claude/"Code"))
+     import behavior_run
+     src=(claude/"Code/behavior_run.py").read_text()
++    if CORP_MODE:
++        src=exact_patch(src, 'ctx_n = ctx * P["NFC_tax"] / (P["NFC_tax"] + P["FIN_tax"])',
++                        'ctx_n = iv.get("native_nfc_corporate_tax", ctx * P["NFC_tax"] / (P["NFC_tax"] + P["FIN_tax"]))')
+     # Approved orders enter the supply allocator before delivery. Finance is drawn for deliveries only.
+     src=exact_patch(src,"firm_ok = firm_fin * dr; firm_borrow = max(0.0, (fin_repl + fin_exp) * dr - avail_n)",
+                     "firm_ok = firm_fin; firm_borrow = 0.0")
+@@ -633,6 +637,10 @@
+             profit_anchor = sum(entry[8] for entry in state.cash_result["enterprise_profit"])
+             tax_anchor = fa.loc[list(SCOPES),"corporate_tax"].sum()
+             assert profit_anchor > 0 and tax_anchor > 0
++            central_share = fa.loc["CENTRAL","corporate_tax"] / tax_anchor
++        corp_rows = []
++        if CORP_MODE and (not trade_enabled or (CORP_MODE != "COMMON" and os.getenv("SPE_NATIVE_TAX_POLICY") != "F")):
++            raise ValueError("Corporate diagnostic requires native trade and F-specific cases require F")
+         annual.append(dict(**state.rows[-1],real_gdp=580,capital_open=prod.capital,
+                            capital_close=prod.capital,capacity=580,formation_real=0,depreciation_real=0,
+                            labor=labor0,interpretation="2026_FIXED_ANCHOR"))
+@@ -692,7 +700,15 @@
+                 guess += [getattr(state,"hh_cash_target",state.cash_gap["HH"]), state.cash_gap["NFC"]]
+             if finance_mode:
+                 guess.append(state.hh_old_cash)
+-            if diagnosis or trade_enabled:
++            if CORP_MODE:
++                last = getattr(state,"corporate_profile",None)
++                if last:
++                    guess.extend(corp_controls(last))
++                else:
++                    for entry in state.cash_result["enterprise_profit"]:
++                        seed_tax = entry[ENTERPRISE_SCHEMA.split().index("tax_accrued")]
++                        guess.extend((seed_tax*central_share, seed_tax*(1-central_share)))
++            elif diagnosis or trade_enabled:
+                 prior_profit = sum(entry[8] for entry in state.cash_result["enterprise_profit"])
+                 guess.append(max(0.,prior_profit) * tax_anchor / profit_anchor if trade_enabled else prior_profit)
+             if finance_mode == "FULL":
+@@ -720,7 +736,7 @@
+                 seed = float(os.getenv("SPE_LOSS_START","0"))
+                 guess[3] += seed
+                 guess[4] -= seed
+-                credit_start = 6 + int(bool(diagnosis or trade_enabled))
++                credit_start = 6 + (4 if CORP_MODE else int(bool(diagnosis or trade_enabled)))
+                 guess[credit_start] = max(0.,guess[credit_start] + abs(seed))
+                 guess[credit_start + 1] = max(0.,guess[credit_start + 1] + abs(seed))
+             if med_overlay:
+@@ -759,7 +775,12 @@
+                     before=sum(v["consumption_tax"] for v in rules.values())
+                     for v in rules.values():
+                         v["consumption_tax"] *= vat_total/before
+-                if diagnosis or trade_enabled:
++                if CORP_MODE:
++                    nfc_central,nfc_local,fin_central,fin_local = (max(0., x) for x in guess[6:10])
++                    rules["CENTRAL"]["corporate_tax"] = nfc_central + fin_central
++                    rules["LOCAL"]["corporate_tax"] = nfc_local + fin_local
++                    rules["SOCIAL_SECURITY"]["corporate_tax"] = 0.
++                elif diagnosis or trade_enabled:
+                     old_tax = sum(v["corporate_tax"] for v in rules.values())
+                     if old_tax <= 0.:
+                         raise ValueError("Missing existing fiscal allocation weights")
+@@ -812,6 +833,8 @@
+                 n.update({key:sum(v[key] for v in rules.values()) for key in taxes})
+                 iv=dict(capacity=cap,depreciation=dep,capital_open=opening.capital,
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
++                if CORP_MODE:
++                    iv["native_nfc_corporate_tax"] = nfc_central + nfc_local
+                 iv["policy_merchant_price_factor"]=price_factor
+                 if cash_delivery:
+                     iv["cash_delivery_wedge"] = max(0.,delivery_wedge)
+@@ -867,7 +890,13 @@
+                     target.extend([getattr(trial,"hh_cash_target",trial.cash_gap["HH"]), trial.cash_gap["NFC"]])
+                     if finance_mode:
+                         target.append(trial.hh_old_cash)
+-                if trade_enabled:
++                if CORP_MODE:
++                    profit_column = ENTERPRISE_SCHEMA.split().index("entrepreneurial_profit")
++                    profits = {entry[1]: entry[profit_column] for entry in trial.cash_result["enterprise_profit"]}
++                    trial.corporate_profile = corp_profile(
++                        year, profits, trade_trial[3], getattr(state,"corporate_profile",{}), central_share)
++                    target.extend(corp_controls(trial.corporate_profile))
++                elif trade_enabled:
+                     profit = sum(entry[8] for entry in trial.cash_result["enterprise_profit"])
+                     target.append(max(0.,profit) * tax_anchor / profit_anchor)
+                 elif diagnosis:
+@@ -982,7 +1011,7 @@
+                     if finance_mode:
+                         history[-1]["hh_old_cash_residual"] = errors[5]
+                 if diagnosis or trade_enabled:
+-                    history[-1]["enterprise_tax_residual"] = errors[6]
++                    history[-1]["enterprise_tax_residual"] = max(map(abs,errors[6:10])) if CORP_MODE else errors[6]
+                 if native_credit:
+                     history[-1]["credit_controls_residual"] = max(map(abs,errors[-NativeCredit.CONTROL_COUNT:]))
+                 if ext_native:
+@@ -1038,6 +1067,10 @@
+                 trade_rows.extend(invoices)
+                 del trial.native_trade_trial
+                 trade_roll.extend(dict(entry,year=year) for entry in roll)
++            if CORP_MODE:
++                for sector, profile in trial.corporate_profile.items():
++                    corp_rows.append(dict(year=year,sector=sector,**{key: value for key,value in profile.items()
++                                          if key != "cohorts"}))
+             if native_credit:
+                 if loss_mode:
+                     previous_credit = credit_session.s
+@@ -1257,6 +1290,8 @@
+             eq/"Financial_Movements.csv", index=False)
+         pd.DataFrame(state.led.snapshots,columns=["year","sector","instrument","open_asset","open_liability",
+                      "close_asset","close_liability","flow","revaluation"]).to_csv(eq/"Balance_Sheets.csv",index=False)
++        if CORP_MODE:
++            pd.DataFrame(corp_rows).to_csv(eq/"Corporate_Tax_Diagnostic.csv",index=False)
+         pd.DataFrame(state.unpaid,columns=["year","debtor","creditor","item","accrued","unpaid"]).to_csv(eq/"Bilateral_Arrears.csv",index=False)
+         pd.DataFrame(state.funding,columns=["year","sector","pre_operating_deficit"]).to_csv(eq/"Finance_Gaps.csv",index=False)
+         if state.led.shortfalls:

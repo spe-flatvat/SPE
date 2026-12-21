@@ -1,0 +1,13 @@
+name,value,status,basis
+corporate_rate,0.23,FORMAL_TEXT,FreedomPolicies 4.6: 法人税率23%を基本
+surcharge rate/scope/steps/base,UNDEFINED,FORMAL_TEXT_UNDEFINED,4.6: 制度の具体化に際して定める。入力値から逆算しない
+hyper depreciation rate/scope,UNDEFINED,FORMAL_TEXT_UNDEFINED,同上
+surcharge s_max (TAX 0.10 / INCOME 0.01),0.10 / 0.01,ILLUSTRATIVE_NOT_POLICY,感度。政策条件ではない
+surcharge ramp,2027-2035 linear,ILLUSTRATIVE_NOT_POLICY,段階的の語のみ本文
+normal tax life,10,ILLUSTRATIVE_NOT_POLICY,モデルに税務償却系列なし
+acceleration a,0.5 / 1.0,ILLUSTRATIVE_NOT_POLICY,1.0=全額即時
+eligible share q,1.0 / 0.5,ILLUSTRATIVE_NOT_POLICY,適格資産の範囲は本文なし
+start year of hyper depreciation,2027,FORMAL_TEXT_PATH_TABLE,実施経路表: 2027年にハイパー償却（細目未定）
+carry-forward of unused deduction,allowed,ASSUMPTION,本文なし。lost列で不許可時の失効額を別掲可能
+taxable income,entrepreneurial_profit (Work),PROXY,税務調整後所得は未識別。会計利益プロキシ
+eligible cost,q x enterprise_investment_gross_order x delivered ratio,PROXY,納品比=(現金+信用)/(現金+信用+未納品)の集計比

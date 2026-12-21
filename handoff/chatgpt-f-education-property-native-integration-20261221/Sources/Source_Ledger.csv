@@ -1,0 +1,16 @@
+id,item,value_or_rule,period,scope,tax_basis,status,source,url,locator
+S01,家計の目的別最終消費支出 教育サービス,7.0073兆円,FY2024(2024年度),国内家計最終消費、名目,SNAの市場価格評価。非課税/課税の内訳なし,OBSERVED,内閣府 2024年度国民経済計算 付表(12) 2024s12n_jp.xlsx(最新Workが回収、SHA-256 f5bb483e…),https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/2024/tables/2024s12n_jp.xlsx,年度!AF17
+S02,同 住宅・電気・ガス・水道,89.1527兆円,FY2024,同上,帰属家賃を含む,OBSERVED,同上,同上,年度!AF11
+S03,同 (再掲)持ち家の帰属家賃,58.4627兆円,FY2024,同上,非取引(SNA帰属計算),OBSERVED,同上,同上,年度!AF24
+S04,同 保健・医療,12.1564兆円,FY2024,同上,医療は別納品で扱う,OBSERVED,同上,同上,年度!AF13
+S05,同 保険・金融サービス,19.9173兆円,FY2024,同上,正式Fで除外,OBSERVED,同上,同上,年度!AF19
+S06,同 国内家計最終消費支出,335.2523兆円,FY2024,同上,行8-20の和と一致,OBSERVED,同上,同上,年度!AF22
+S07,2023年度の同表の各行,Data/../Results/SNA_Extract.csv参照,FY2023,同上,,OBSERVED,同上,同上,年度!AE*
+S08,持ち家の帰属家賃は約58兆円(2024暦年)でGDPの1割弱、市場取引でなくSNAが帰属計算,約58兆円,2024暦年,SNA,非取引,OBSERVED_TEXT,内閣府ESRI 国民経済計算関連論文No.24 (松山・平岡 2026年7月) 脚注2,https://www.esri.cao.go.jp/jp/sna/data/sna_ronbun/pdf/sna_ronbun024.pdf,1頁 脚注2
+S09,学校教育の非課税範囲: 授業料・入学金・施設設備費・検定料・証明手数料等を対価とする学校教育法第1条校等の役務,規則,令和7年4月現在,法令通達,現行: 非課税,OBSERVED_TEXT,国税庁 消費税法基本通達 6-11-1,https://www.nta.go.jp/law/tsutatsu/kihon/shohi/06/11.htm,6-11-1
+S10,土地の譲渡・貸付けは非課税(貸付期間1か月未満・駐車場等施設利用は課税)。事務所等建物の家賃は課税,規則,令和7年4月現在,法令,土地=非課税、事業用建物貸付=課税,OBSERVED_TEXT,国税庁 タックスアンサー No.6225 地代家賃,https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6225.htm,本文
+S11,土地の一時的貸付け・駐車場等は課税,規則,令和7年4月現在,法令,課税,OBSERVED_TEXT,国税庁 タックスアンサー No.6213,https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6213.htm,本文
+S12,住宅の貸付け(居住用)は非課税,規則,現行,法令,非課税,OBSERVED_TEXT,国税庁 消費税のあらまし(住宅の貸付け),https://www.nta.go.jp/publication/pamph/shohi/aramashi/pdf/006.pdf,［13］住宅の貸付け
+S13,地方教育費(公立学校・教育委員会の支出)16.2498兆円,16.2498兆円,R5会計年度,公共の費用,課税標準でない(非市場),OBSERVED,文部科学省(前回納品O25),https://www.mext.go.jp/content/20200130-mxt_chousa01-000047028_1.pdf,地方教育費総額
+S14,正式F本文 4.1: 医療・教育・土地・不動産等を含め金融取引を除く全品目・全商取引を課税対象とする原則。土地・建物・既存契約・控除・調整の細目は具体化時に定める,本文,policies,正式F,-,FORMAL_TEXT,FreedomPolicies.md (2d168a8b…),,"4.1, 4.2"
+S15,私学授業料等・塾等の売上総額、実際家賃総額、土地・建物の取引額,UNOBTAINED,-,-,-,UNOBTAINED,学校基本調査/私立学校財務、SNA資本勘定、住宅・土地統計 等,,官庁ホストへシェルから到達不可・取得できたSNA表に内訳なし

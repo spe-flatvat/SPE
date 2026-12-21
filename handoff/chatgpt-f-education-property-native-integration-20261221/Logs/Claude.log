@@ -1,0 +1,123 @@
+Code/analyze.py: OK
+Code/check_inputs.py: OK
+Code/common.py: OK
+Code/edu_re_base.py: OK
+Code/f_base.py: OK
+Code/fulfilment.py: OK
+Code/tax_policy.py: OK
+Code/tests.py: OK
+Data/Input_Sources.csv: OK
+Data/Source_Ledger.csv: OK
+Data/Unidentified.csv: OK
+Interface.md: OK
+Logs/Checker_initial_notes.log: OK
+Logs/analyze.log: OK
+Logs/check_inputs.log: OK
+Logs/tests.log: OK
+Manifest.csv: OK
+Report.md: OK
+Reproduce.md: OK
+Results/Checks.csv: OK
+Results/Education_Bounds.csv: OK
+Results/SNA_Extract.csv: OK
+Results/Static_FY2024_Reference.csv: OK
+Results/Tax_Base_Identification.csv: OK
+Results/Test_Results.csv: OK
+PASS W1a tuition exempt now -> new base candidate
+PASS W1b juku taxable now -> already in base
+PASS W1c public school = nonmarket; subsidy not consideration
+PASS W1d residential rent exempt->new; business rent taxable->already; imputed rent non-transaction
+PASS W1e land transfer asset transfer; new building taxable now (already); financial excluded
+PASS W1f unknown rejected
+PASS W2a new_base(100,30,20,10)=40
+PASS W2b any unidentified component -> None (not zero)
+PASS W2c components above total rejected
+PASS W3a not in existing: tax 5, duplicate 0
+PASS W3b already in existing aggregate: increment 0, duplicate removed 5
+PASS W3c unknown: interval [0,5], flagged unidentified
+PASS W3d base None -> None
+PASS W4a 2033 share 1/3: 35*.05/1.05
+PASS W4b 2032 zero, 2035 full 5.0, 2040 full 5.0
+PASS W4c in-existing 2040 -> 0, duplicate 5
+PASS W5a tuition cash 105@5%: accrued 5 remit 5
+PASS W5b finite credit fulfilment 63/42: remit 3 unpaid 2
+PASS W5c undelivered accrues 0
+PASS W5d old-debt collection accrues 0
+PASS W5e duplicate invoice rejected
+PASS W5f juku: no NEW tax (already in base)
+PASS W5g EDU_PUBLIC_NONMARKET: no new tax
+PASS W5g EDU_SUBSIDY: no new tax
+PASS W5g IMPUTED_RENT: no new tax
+PASS W5g FIN: no new tax
+PASS W5g BLDG_NEW: no new tax
+PASS W5g BIZ_RENT: no new tax
+PASS W5h land transfer, policy undecided: no accrual, unidentified
+PASS W5i land transfer, policy includes: tax 5 but consumption addition 0
+PASS W5j land transfer, policy excludes: 0
+PASS W5k residential rent accrues (service, new base)
+PASS W6a T5 credit2.5 net2.5 elimination 2.5
+PASS W6b theta unidentified: sales tax 5, credit/net None (not zero)
+PASS W6c credit 15 > tax 5: refund liability 10
+PASS W6d in existing aggregate: all zero, duplicate removed 5
+PASS W6e overlap unknown: sales tax interval [0,5]
+PASS W6f base unidentified -> all None
+PASS W6g OFF -> zero
+PASS W6h price pass-through phi=1: T=5.25 (buyers pay), closure gov+inst+buyer=0
+PASS W7a refund limited by cash cap, liability remains
+PASS W7b discard restores
+PASS W7c commit keeps; double commit token rejected
+PASS W7d pool zero when identified delta negative
+PASS W7e unidentified new-base contributions are not added to the pool
+45/45 PASS
+PASS W1a tuition exempt now -> new base candidate
+PASS W1b juku taxable now -> already in base
+PASS W1c public school = nonmarket; subsidy not consideration
+PASS W1d residential rent exempt->new; business rent taxable->already; imputed rent non-transaction
+PASS W1e land transfer asset transfer; new building taxable now (already); financial excluded
+PASS W1f unknown rejected
+PASS W2a new_base(100,30,20,10)=40
+PASS W2b any unidentified component -> None (not zero)
+PASS W2c components above total rejected
+PASS W3a not in existing: tax 5, duplicate 0
+PASS W3b already in existing aggregate: increment 0, duplicate removed 5
+PASS W3c unknown: interval [0,5], flagged unidentified
+PASS W3d base None -> None
+PASS W4a 2033 share 1/3: 35*.05/1.05
+PASS W4b 2032 zero, 2035 full 5.0, 2040 full 5.0
+PASS W4c in-existing 2040 -> 0, duplicate 5
+PASS W5a tuition cash 105@5%: accrued 5 remit 5
+PASS W5b finite credit fulfilment 63/42: remit 3 unpaid 2
+PASS W5c undelivered accrues 0
+PASS W5d old-debt collection accrues 0
+PASS W5e duplicate invoice rejected
+PASS W5f juku: no NEW tax (already in base)
+PASS W5g EDU_PUBLIC_NONMARKET: no new tax
+PASS W5g EDU_SUBSIDY: no new tax
+PASS W5g IMPUTED_RENT: no new tax
+PASS W5g FIN: no new tax
+PASS W5g BLDG_NEW: no new tax
+PASS W5g BIZ_RENT: no new tax
+PASS W5h land transfer, policy undecided: no accrual, unidentified
+PASS W5i land transfer, policy includes: tax 5 but consumption addition 0
+PASS W5j land transfer, policy excludes: 0
+PASS W5k residential rent accrues (service, new base)
+PASS W6a T5 credit2.5 net2.5 elimination 2.5
+PASS W6b theta unidentified: sales tax 5, credit/net None (not zero)
+PASS W6c credit 15 > tax 5: refund liability 10
+PASS W6d in existing aggregate: all zero, duplicate removed 5
+PASS W6e overlap unknown: sales tax interval [0,5]
+PASS W6f base unidentified -> all None
+PASS W6g OFF -> zero
+PASS W6h price pass-through phi=1: T=5.25 (buyers pay), closure gov+inst+buyer=0
+PASS W7a refund limited by cash cap, liability remains
+PASS W7b discard restores
+PASS W7c commit keeps; double commit token rejected
+PASS W7d pool zero when identified delta negative
+PASS W7e unidentified new-base contributions are not added to the pool
+PASS W8a AF17 education services 2024 = 7.0073
+PASS W8b AF11 housing/utilities = 89.1527
+PASS W8c AF24 owner-occupied imputed rent = 58.4627
+PASS W8d AF13 health = 12.1564; AF19 insurance/finance = 19.9173
+PASS W8e rows 8..20 sum to AF22 335.2523 (hand sum 335252.3)
+PASS W8f labels: A17 education services, A24 imputed rent
+51/51 PASS

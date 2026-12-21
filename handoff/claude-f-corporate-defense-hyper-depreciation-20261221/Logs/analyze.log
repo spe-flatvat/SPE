@@ -1,0 +1,40 @@
+('C_OFF_floor', 'total tax never negative (no refund)', 'PASS', '')
+('C_OFF_funds', 'Δinvestable funds + Δgovernment cash = 0 every year', 'PASS', '')
+('C_SUR_TAX_floor', 'total tax never negative (no refund)', 'PASS', '')
+('C_SUR_TAX_funds', 'Δinvestable funds + Δgovernment cash = 0 every year', 'PASS', '')
+('C_SUR_INC_floor', 'total tax never negative (no refund)', 'PASS', '')
+('C_SUR_INC_funds', 'Δinvestable funds + Δgovernment cash = 0 every year', 'PASS', '')
+('C_HYP_a50_timing', 'Σ extra deduction = SL balance − ACC balance at 2055 (timing identity)', 'PASS', '228.114078 vs 228.114078')
+('C_HYP_a50_usage', 'Σ used + carry_end + lost = Σ extra deduction', 'PASS', 'used 228.114 carry 0.000 lost 0.000')
+('C_HYP_a50_floor', 'total tax never negative (no refund)', 'PASS', '')
+('C_HYP_a50_funds', 'Δinvestable funds + Δgovernment cash = 0 every year', 'PASS', '')
+('C_HYP_full_timing', 'Σ extra deduction = SL balance − ACC balance at 2055 (timing identity)', 'PASS', '456.228156 vs 456.228156')
+('C_HYP_full_usage', 'Σ used + carry_end + lost = Σ extra deduction', 'PASS', 'used 456.228 carry 0.000 lost 0.000')
+('C_HYP_full_floor', 'total tax never negative (no refund)', 'PASS', '')
+('C_HYP_full_funds', 'Δinvestable funds + Δgovernment cash = 0 every year', 'PASS', '')
+('C_HYP_q50_full_timing', 'Σ extra deduction = SL balance − ACC balance at 2055 (timing identity)', 'PASS', '228.114078 vs 228.114078')
+('C_HYP_q50_full_usage', 'Σ used + carry_end + lost = Σ extra deduction', 'PASS', 'used 228.114 carry 0.000 lost 0.000')
+('C_HYP_q50_full_floor', 'total tax never negative (no refund)', 'PASS', '')
+('C_HYP_q50_full_funds', 'Δinvestable funds + Δgovernment cash = 0 every year', 'PASS', '')
+('C_BOTH_TAX_timing', 'Σ extra deduction = SL balance − ACC balance at 2055 (timing identity)', 'PASS', '456.228156 vs 456.228156')
+('C_BOTH_TAX_usage', 'Σ used + carry_end + lost = Σ extra deduction', 'PASS', 'used 456.228 carry 0.000 lost 0.000')
+('C_BOTH_TAX_floor', 'total tax never negative (no refund)', 'PASS', '')
+('C_BOTH_TAX_funds', 'Δinvestable funds + Δgovernment cash = 0 every year', 'PASS', '')
+('C_BOTH_INC_timing', 'Σ extra deduction = SL balance − ACC balance at 2055 (timing identity)', 'PASS', '456.228156 vs 456.228156')
+('C_BOTH_INC_usage', 'Σ used + carry_end + lost = Σ extra deduction', 'PASS', 'used 456.228 carry 0.000 lost 0.000')
+('C_BOTH_INC_floor', 'total tax never negative (no refund)', 'PASS', '')
+('C_BOTH_INC_funds', 'Δinvestable funds + Δgovernment cash = 0 every year', 'PASS', '')
+('C_OFF', 'OFF case: zero change every year and existing tax = Work corporate_tax_accrued', 'PASS', '')
+('C_bridge', 'profit_bridge.step: investable funds change = −Δtax paid (2035 BOTH_TAX)', 'PASS', 'Δtax 1.1027')
+('C_HYP_a50_deferral', 'cumulative tax saving = −rate × (SL balance − ACC balance): the saving is a deferral, not a permanent cut', 'PASS', '-52.4662 vs -52.4662')
+('C_HYP_full_deferral', 'cumulative tax saving = −rate × (SL balance − ACC balance): the saving is a deferral, not a permanent cut', 'PASS', '-104.9325 vs -104.9325')
+('C_HYP_q50_full_deferral', 'cumulative tax saving = −rate × (SL balance − ACC balance): the saving is a deferral, not a permanent cut', 'PASS', '-52.4662 vs -52.4662')
+{'PASS': 31, 'INFO': 0, 'FAIL': 0}
+{'case': 'OFF', 'delta_accrued_2030': 0.0, 'delta_accrued_2035': 0.0, 'delta_accrued_2055': 0.0, 'cum_delta_accrued': 0.0, 'cum_paid_delta': 0.0, 'arrears_close_2055': 0.0, 'carry_out_2055': 0.0, 'tax_balance_diff_2055': 0.0, 'investable_funds_delta_2035': -0.0, 'cum_investable_funds_delta': -0.0}
+{'case': 'SUR_TAX', 'delta_accrued_2030': 1.653, 'delta_accrued_2035': 3.719, 'delta_accrued_2055': 3.719, 'cum_delta_accrued': 92.973, 'cum_paid_delta': 92.32, 'arrears_close_2055': 0.653, 'carry_out_2055': 0.0, 'tax_balance_diff_2055': 0.0, 'investable_funds_delta_2035': -3.719, 'cum_investable_funds_delta': -92.32}
+{'case': 'SUR_INC', 'delta_accrued_2030': 0.701, 'delta_accrued_2035': 1.625, 'delta_accrued_2055': 1.387, 'cum_delta_accrued': 38.402, 'cum_paid_delta': 38.159, 'arrears_close_2055': 0.243, 'carry_out_2055': 0.0, 'tax_balance_diff_2055': 0.0, 'investable_funds_delta_2035': -1.625, 'cum_investable_funds_delta': -38.159}
+{'case': 'HYP_a50', 'delta_accrued_2030': -5.346, 'delta_accrued_2035': -1.189, 'delta_accrued_2055': 0.08, 'cum_delta_accrued': -52.466, 'cum_paid_delta': -52.48, 'arrears_close_2055': 0.014, 'carry_out_2055': 0.0, 'tax_balance_diff_2055': 228.114, 'investable_funds_delta_2035': 1.189, 'cum_investable_funds_delta': 52.48}
+{'case': 'HYP_full', 'delta_accrued_2030': -10.692, 'delta_accrued_2035': -2.378, 'delta_accrued_2055': 0.161, 'cum_delta_accrued': -104.932, 'cum_paid_delta': -104.961, 'arrears_close_2055': 0.028, 'carry_out_2055': 0.0, 'tax_balance_diff_2055': 456.228, 'investable_funds_delta_2035': 2.378, 'cum_investable_funds_delta': 104.961}
+{'case': 'HYP_q50_full', 'delta_accrued_2030': -5.346, 'delta_accrued_2035': -1.189, 'delta_accrued_2055': 0.08, 'cum_delta_accrued': -52.466, 'cum_paid_delta': -52.48, 'arrears_close_2055': 0.014, 'carry_out_2055': 0.0, 'tax_balance_diff_2055': 228.114, 'investable_funds_delta_2035': 1.189, 'cum_investable_funds_delta': 52.48}
+{'case': 'BOTH_TAX', 'delta_accrued_2030': -9.514, 'delta_accrued_2035': 1.103, 'delta_accrued_2055': 3.896, 'cum_delta_accrued': -17.188, 'cum_paid_delta': -17.872, 'arrears_close_2055': 0.684, 'carry_out_2055': 0.0, 'tax_balance_diff_2055': 456.228, 'investable_funds_delta_2035': -1.103, 'cum_investable_funds_delta': 17.872}
+{'case': 'BOTH_INC', 'delta_accrued_2030': -10.198, 'delta_accrued_2035': -0.857, 'delta_accrued_2055': 1.555, 'cum_delta_accrued': -68.804, 'cum_paid_delta': -69.077, 'arrears_close_2055': 0.273, 'carry_out_2055': 0.0, 'tax_balance_diff_2055': 456.228, 'investable_funds_delta_2035': 0.857, 'cum_investable_funds_delta': 69.077}

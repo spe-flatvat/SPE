@@ -1,0 +1,44 @@
+PASS V1a TAX base: 0.1 x 37 = 3.7
+PASS V1b INCOME base: 0.01 x 150 = 1.5
+PASS V1c INCOME base with loss -> 0 (no negative surcharge)
+PASS V1d undecided base kind -> None (not zero)
+PASS V1e negative rate rejected
+PASS V1f increment over existing surcharge rate: (0.08-0.04)x100 = 4; existing unidentified -> None
+PASS V1g applying a surcharge on a tax that already includes it is rejected
+PASS V2a SL life 4 = .25 x4
+PASS V2b ACC life 2 a=.5: [.75,.25]
+PASS V2c ACC life 4 a=1: [1,0,0,0] (full expensing)
+PASS V2d bad inputs rejected
+PASS V3a delta +25, -25, 0
+PASS V3b two cohorts (L2,a.5): 2028 delta = -25 + 60*.25 = -10
+PASS V3c remaining balances: SL after 2027 = 50, ACC = 25
+PASS V4a ded 30 on 100 -> taxable 70 used 30 carry 0
+PASS V4b ded 150 on 100 -> taxable 0 used 100 carry 50
+PASS V4c cap 50% -> used 50 carry 100
+PASS V4d no carry: lost 100 flagged
+PASS V4e loss year: taxable 0, used 0, carry 30, no refund
+PASS V4f add-back (later-year acceleration reversal): taxable 120
+PASS V4g carry-in 25 + new 10 -> used 35, taxable 65
+PASS V5a hyper tax change = -0.23 x used deduction 30 = -6.9
+PASS V5b TAX-base surcharge on tax after hyper: 0.1*(100-10)=9 (single 10)
+PASS V5c INCOME-base surcharge on income after deduction: 0.1*(400-30)=37 (single 40)
+PASS V6a OFF: zero change, tax 100
+PASS V6b surcharge only: +10
+PASS V6c hyper only: extra ded 200-100=100, used 100, tax change -23
+PASS V6d both (TAX base): surcharge 0.1*(100-23)=7.7, net -15.3
+PASS V6e both (INCOME base): 0.1*(400-100)=30, net 30-23=7
+PASS V6f small income 50: used 50, carry 50, tax change -11.5, carry shown
+PASS V6g loss year (INCOME base -30): surcharge INCOME 0, no hyper saving, carry 100
+PASS V6h tax floor: saving 23 cannot exceed tax 10 -> total 0, no refund
+PASS V6i undecided base: surcharge None, delta None (not zero)
+PASS V7a accrued +10 paid 80%: new paid 8, arrears new 2, repay old 5 -> paid 13, arrears close 2
+PASS V7b cash room 6: old arrears repaid 0 first? new paid limited -> paid 6, arrears close 9
+PASS V7c saving -4 reduces tax paid by 4, no refund beyond tax
+PASS V7d old-arrears repayment is not new income or accrual
+PASS V8a investable funds change = -tax paid change; GOV +7; investment response not computed
+PASS V8b VAT rebate pool excludes corporate tax
+PASS V9a discard restores state
+PASS V9b commit keeps state
+PASS V9c duplicate commit of year 2030 rejected
+PASS V10 +7 tax -> investable funds -7 in profit_bridge
+43/43 PASS

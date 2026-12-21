@@ -1,0 +1,32 @@
+id,check,status,detail
+C_OFF_floor,total tax never negative (no refund),PASS,
+C_OFF_funds,Δinvestable funds + Δgovernment cash = 0 every year,PASS,
+C_SUR_TAX_floor,total tax never negative (no refund),PASS,
+C_SUR_TAX_funds,Δinvestable funds + Δgovernment cash = 0 every year,PASS,
+C_SUR_INC_floor,total tax never negative (no refund),PASS,
+C_SUR_INC_funds,Δinvestable funds + Δgovernment cash = 0 every year,PASS,
+C_HYP_a50_timing,Σ extra deduction = SL balance − ACC balance at 2055 (timing identity),PASS,228.114078 vs 228.114078
+C_HYP_a50_usage,Σ used + carry_end + lost = Σ extra deduction,PASS,used 228.114 carry 0.000 lost 0.000
+C_HYP_a50_floor,total tax never negative (no refund),PASS,
+C_HYP_a50_funds,Δinvestable funds + Δgovernment cash = 0 every year,PASS,
+C_HYP_full_timing,Σ extra deduction = SL balance − ACC balance at 2055 (timing identity),PASS,456.228156 vs 456.228156
+C_HYP_full_usage,Σ used + carry_end + lost = Σ extra deduction,PASS,used 456.228 carry 0.000 lost 0.000
+C_HYP_full_floor,total tax never negative (no refund),PASS,
+C_HYP_full_funds,Δinvestable funds + Δgovernment cash = 0 every year,PASS,
+C_HYP_q50_full_timing,Σ extra deduction = SL balance − ACC balance at 2055 (timing identity),PASS,228.114078 vs 228.114078
+C_HYP_q50_full_usage,Σ used + carry_end + lost = Σ extra deduction,PASS,used 228.114 carry 0.000 lost 0.000
+C_HYP_q50_full_floor,total tax never negative (no refund),PASS,
+C_HYP_q50_full_funds,Δinvestable funds + Δgovernment cash = 0 every year,PASS,
+C_BOTH_TAX_timing,Σ extra deduction = SL balance − ACC balance at 2055 (timing identity),PASS,456.228156 vs 456.228156
+C_BOTH_TAX_usage,Σ used + carry_end + lost = Σ extra deduction,PASS,used 456.228 carry 0.000 lost 0.000
+C_BOTH_TAX_floor,total tax never negative (no refund),PASS,
+C_BOTH_TAX_funds,Δinvestable funds + Δgovernment cash = 0 every year,PASS,
+C_BOTH_INC_timing,Σ extra deduction = SL balance − ACC balance at 2055 (timing identity),PASS,456.228156 vs 456.228156
+C_BOTH_INC_usage,Σ used + carry_end + lost = Σ extra deduction,PASS,used 456.228 carry 0.000 lost 0.000
+C_BOTH_INC_floor,total tax never negative (no refund),PASS,
+C_BOTH_INC_funds,Δinvestable funds + Δgovernment cash = 0 every year,PASS,
+C_OFF,OFF case: zero change every year and existing tax = Work corporate_tax_accrued,PASS,
+C_bridge,profit_bridge.step: investable funds change = −Δtax paid (2035 BOTH_TAX),PASS,Δtax 1.1027
+C_HYP_a50_deferral,"cumulative tax saving = −rate × (SL balance − ACC balance): the saving is a deferral, not a permanent cut",PASS,-52.4662 vs -52.4662
+C_HYP_full_deferral,"cumulative tax saving = −rate × (SL balance − ACC balance): the saving is a deferral, not a permanent cut",PASS,-104.9325 vs -104.9325
+C_HYP_q50_full_deferral,"cumulative tax saving = −rate × (SL balance − ACC balance): the saving is a deferral, not a permanent cut",PASS,-52.4662 vs -52.4662

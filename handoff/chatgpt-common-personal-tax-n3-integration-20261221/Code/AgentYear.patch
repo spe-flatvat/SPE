@@ -1,0 +1,93 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -657,6 +657,19 @@
+             reference_tax=pd.read_csv(os.environ["SPE_TAX_FIXED_DIAGNOSTIC"])
+             held=reference_tax.loc[(reference_tax.policy=="SQ") &
+                 (reference_tax.food_share_diag==food_share)].set_index("year").vat_remainder_unidentified_held
++        from PersonalTax import MODES as personal_modes, income_sources, profile, settlement, total_base
++        personal_mode = os.getenv("SPE_PERSONAL_TAX", "")
++        personal_rows, personal_sources = [], []
++        if personal_mode:
++            if (personal_mode not in personal_modes or not CORP_MODE or
++                    (personal_mode != "COMMON" and policy != "N3")):
++                raise ValueError("Personal tax requires corporate common and N3 for policy diagnostics")
++            anchor_items = income_sources(state.cash_result, state.rows[-1])
++            anchor_tax = settlement(state.cash_result)
++            effective = anchor_tax["accrued"] / total_base(anchor_items)
++            personal_seed = anchor_tax["accrued"]
++            personal_rows.append(dict(year=2026, **anchor_tax))
++            personal_sources.append(dict(year=2026, **anchor_items))
+         n3_state={"rate":.10,"queue":[]}
+         income_history={2026:state.rows[-1].get("HH_cash_resource",income0)/ANCHOR}
+         policy_rows=[]
+@@ -741,9 +754,14 @@
+                 guess[credit_start + 1] = max(0.,guess[credit_start + 1] + abs(seed))
+             if med_overlay:
+                 guess.append(0.)
++            if personal_mode:
++                guess.append(personal_seed)
+             if cash_delivery:
+                 guess.append(0.)
+             def evaluate(guess, delivery_wedge):
++                personal_guess = guess[-1] if personal_mode else None
++                if personal_mode:
++                    guess = guess[:-1]
+                 medical_vat_guess=guess[-1] if med_overlay else 0.
+                 if med_overlay:
+                     guess=guess[:-1]
+@@ -786,6 +804,12 @@
+                         raise ValueError("Missing existing fiscal allocation weights")
+                     for v in rules.values():
+                         v["corporate_tax"] *= max(0., guess[6]) / old_tax
++                if personal_mode:
++                    old_income = sum(v["income_tax"] for v in rules.values())
++                    if old_income <= 0.:
++                        raise ValueError("missing fixed personal tax fiscal shares")
++                    for v in rules.values():
++                        v["income_tax"] *= max(0., personal_guess) / old_income
+                 ratio=sum(v["transfer_out"] for v in rules.values())/sum(v["transfer_in"] for v in rules.values())
+                 fiscal={}
+                 taxes=("income_tax","consumption_tax","corporate_tax","other_tax")
+@@ -938,7 +962,12 @@
+                 if med_overlay:
+                     guess=[*guess,medical_vat_guess]
+                     target.append(medical_vat)
+-                errors=[v-u for u,v in zip(guess,target)]
++                if personal_mode:
++                    items = income_sources(trial.cash_result, row)
++                    personal = profile(year, items, effective, personal_mode)
++                    target.append(personal["target"])
++                    guess = [*guess, personal_guess]
++                errors=[v-u for u,v in zip(guess,target,strict=True)]
+                 finance = [r[key] for r in fiscal.values()
+                            for key in ("pb","tax","debt_close","primary_expenditure")]
+                 finance += [row["DEP_"+k] for k in trial.led.A]
+@@ -1067,9 +1096,16 @@
+                 trade_rows.extend(invoices)
+                 del trial.native_trade_trial
+                 trade_roll.extend(dict(entry,year=year) for entry in roll)
++            if personal_mode:
++                personal = trial_values["personal"]
++                settled = settlement(trial.cash_result)
++                assert abs(settled["accrued"]-personal["target"]) <= TOL
++                personal_rows.append(dict(year=year, **personal, **settled))
++                personal_sources.append(dict(year=year, **trial_values["items"]))
++                personal_seed = personal["target"]
+             if CORP_MODE:
+-                for sector, profile in trial.corporate_profile.items():
+-                    corp_rows.append(dict(year=year,sector=sector,**{key: value for key,value in profile.items()
++                for sector, corporate_details in trial.corporate_profile.items():
++                    corp_rows.append(dict(year=year,sector=sector,**{key: value for key,value in corporate_details.items()
+                                           if key != "cohorts"}))
+             if native_credit:
+                 if loss_mode:
+@@ -1290,6 +1326,9 @@
+             eq/"Financial_Movements.csv", index=False)
+         pd.DataFrame(state.led.snapshots,columns=["year","sector","instrument","open_asset","open_liability",
+                      "close_asset","close_liability","flow","revaluation"]).to_csv(eq/"Balance_Sheets.csv",index=False)
++        if personal_mode:
++            pd.DataFrame(personal_rows).to_csv(eq/"Personal_Tax.csv",index=False)
++            pd.DataFrame(personal_sources).to_csv(eq/"Personal_Income.csv",index=False)
+         if CORP_MODE:
+             pd.DataFrame(corp_rows).to_csv(eq/"Corporate_Tax_Diagnostic.csv",index=False)
+         pd.DataFrame(state.unpaid,columns=["year","debtor","creditor","item","accrued","unpaid"]).to_csv(eq/"Bilateral_Arrears.csv",index=False)

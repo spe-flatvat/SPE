@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/9cf79bdb31cc/spe/handoff/chatgpt-common-personal-tax-n3-integration-20261221/Code/Test_HTML.py", line 27, in <module>
+    p=subprocess.run(["chromium","--headless","--no-sandbox","--disable-gpu","--disable-dev-shm-usage",
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['chromium', '--headless', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--window-size=390,844', '--dump-dom', 'file:///tmp/tmpioyoinsd/test.html']' returned non-zero exit status 127.

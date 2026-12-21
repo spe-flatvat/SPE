@@ -1,0 +1,11 @@
+PASS native source exclusion, tax phase, coverage, coexistence and earned-income transmission
+Traceback (most recent call last):
+  File "/workspace/scratch/9cf79bdb31cc/spe/handoff/chatgpt-common-personal-tax-n3-integration-20261221/Code/Test.py", line 25, in <module>
+    engine_step("PROPORTIONAL") # Compile the hooks against fixed FCE.
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9cf79bdb31cc/lab/stages/bank_cb/NativeROW.py", line 160, in engine_step
+    replace('                    avail = self.dep[d] - o.floor_frac',
+  File "/workspace/scratch/9cf79bdb31cc/lab/stages/bank_cb/NativeROW.py", line 128, in replace
+    if source.count(a)!=1:raise ValueError("FCE anchor changed: "+a)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: FCE anchor changed:                     avail = self.dep[d] - o.floor_frac

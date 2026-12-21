@@ -1,0 +1,45 @@
+--- a/NativeROW.py
++++ b/NativeROW.py
+@@ -56,6 +56,14 @@
+                 continue
+             cap=payment_capacity(funding.get(p,0.),inc[p])
+             if p!="ROW":
++                if p == "HH" and old_map:
++                    # Only the separately identified old personal income tax is
++                    # added to this waterfall. Other HH uses retain proportional clearing.
++                    for i in idx:
++                        if claims[i][2] in old_map:
++                            new[i] = min(cap, claims[i][3])
++                            cap -= new[i]
++                    idx = [i for i in idx if claims[i][2] not in old_map]
+                 total=sum(claims[i][3] for i in idx)
+                 frac=min(1.,cap/total) if total else 0.
+                 for i in idx:new[i]=frac*claims[i][3]
+@@ -124,6 +132,14 @@
+     old_map,old_legs=old_destinations(row_old,o.get("row_assignments",()))
+     current_total=sum(a for _,_,_,a in claims)
+     claims.extend(old_legs)
++    if PERSONAL_PRIORITY and y > 2026:
++        hh_tax_old = sorted((x for x in self.arrears
++            if (x["payer"],x["payee"],x["item"]) == ("HH","GOV","income_tax")
++            and x["year"] < y and x["out"] > 1e-12), key=lambda x:x["year"])
++        for line in hh_tax_old:
++            token = OLD+str(len(old_map))
++            old_map[token] = line
++            claims.append(("HH","GOV",token,line["out"]))
+     row_recovered=0.
+     sectors = set(self.dep)''')
+     replace('    frac, nit = clear(claims, funding, sorted(sectors), fixed_full=full)',
+@@ -141,7 +157,11 @@
+     replace('    rep_y = 0.0','    rep_y = row_recovered')
+     replace('if d in CLOSURE and (d != "UNID"):', 'if d == "ROW" or (d in CLOSURE and d != "UNID"):')
+     replace('claims_total=sum(a for _, _, _, a in claims)', 'claims_total=current_total')
+-    ns=dict(fce.Engine.step.__globals__,CLOSURE=("CLR","UNID"),clear_rows=clear_rows,ORDER=order,OLD=OLD,old_destinations=old_destinations)
++    replace('                avail = self.dep[d] - o.floor_frac',
++            '                if PERSONAL_PRIORITY and y > 2026 and (d,ln["payee"],ln["item"]) == ("HH","GOV","income_tax"): continue\n                avail = self.dep[d] - o.floor_frac')
++    import os
++    ns=dict(fce.Engine.step.__globals__,CLOSURE=("CLR","UNID"),clear_rows=clear_rows,ORDER=order,OLD=OLD,old_destinations=old_destinations,
++            PERSONAL_PRIORITY=bool(os.getenv("SPE_PERSONAL_TAX")))
+     exec(compile(source,"<fixed FCE ROW hooks>","exec"),ns)
+     return ns["step"]
+ 

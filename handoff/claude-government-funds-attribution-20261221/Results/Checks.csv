@@ -1,0 +1,25 @@
+id,check,result,detail
+C01,debt identity per scope-year (Work) over 348 rows,PASS,max abs 5.400e-13
+C02,balance = pb - net_interest over 348 rows,PASS,max abs 1.421e-14
+C03,unallocated = balance + net_financing over 348 rows,PASS,max abs 1.421e-14
+C04,surplus - uncovered = unallocated over 348 rows,PASS,max abs 0.000e+00
+C05,assets roll = acquisition - drawdown over 348 rows,PASS,max abs 0.000e+00
+C06,memo roll = surplus over 348 rows,PASS,max abs 4.263e-14
+C07,reproduce local_memo_fixed_496.639,PASS,496.639488 vs 496.639 (rounding to 3 decimals in request)
+C08,reproduce gov_deposit_change_fixed_265.877,PASS,265.876929 vs 265.877 (rounding to 3 decimals in request)
+C09,reproduce gap_fixed_230.763,PASS,230.762559 vs 230.763 (rounding to 3 decimals in request)
+C10,reproduce ss_fixed_0.358,PASS,0.358208 vs 0.358 (rounding to 3 decimals in request)
+C11,reproduce allscope_gap_fixed_231.121,PASS,231.120767 vs 231.121 (rounding to 3 decimals in request)
+C12,reproduce local_memo_new_492.443,PASS,492.442611 vs 492.443 (rounding to 3 decimals in request)
+C13,reproduce gov_deposit_new_224.473,PASS,224.473152 vs 224.473 (rounding to 3 decimals in request)
+C14,reproduce gap_new_267.969,PASS,267.969460 vs 267.969 (rounding to 3 decimals in request)
+C15,reproduce ss_new_0.350,PASS,0.349751 vs 0.35 (rounding to 3 decimals in request)
+C16,reproduce allscope_gap_new_268.319,PASS,268.319211 vs 268.319 (rounding to 3 decimals in request)
+C17,GOV deposit change = cash A+B+C,PASS,224.473151526 vs 224.473151526
+C18,gap = G - J - I - C closes,PASS,267.969459535 vs 267.969459535
+C19,SNA central+local+SS deposits = total,PASS,0 difference in the acquired cells
+C20,model GOV account deposit vs SNA observed 109.594,INFO,model opening 2.632 = 2.4% of observed; boundary differs; no reclassification made
+C21,cumulative local memo vs observed local deposit 49.974,INFO,ratio 9.85 (N3_BOTH-N3 difference alone); memo is not an observed deposit
+C22,asset_acquisition / drawdown all zero in the 4 series,PASS,Work books no asset holding
+C23,asset_form unidentified for all rows,PASS,kept as memo; not turned into an asset
+C24,artificial tests,PASS,22/22

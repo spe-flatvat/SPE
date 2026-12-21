@@ -1,0 +1,33 @@
+max_res_balance 1.4210854715202004e-14
+max_res_unalloc 1.4210854715202004e-14
+max_res_split 0.0
+max_res_assets 0.0
+max_res_memo 4.263256414560601e-14
+max_work_identity 5.400124791776761e-13
+n_scope_rows 348
+tot_check 0.0
+local_memo_fixed_496.639 496.639488 0.000488
+gov_deposit_change_fixed_265.877 265.876929 7.1e-05
+gap_fixed_230.763 230.762559 0.000441
+ss_fixed_0.358 0.358208 0.000208
+allscope_gap_fixed_231.121 231.120767 0.000233
+local_memo_new_492.443 492.442611 0.000389
+gov_deposit_new_224.473 224.473152 0.000152
+gap_new_267.969 267.96946 0.00046
+ss_new_0.350 0.349751 0.000249
+allscope_gap_new_268.319 268.319211 0.000211
+['A', 'GOV cash current in minus out (difference)', 549.7561320541872]
+['B', 'GOV cash financing net (difference)', -325.2829805277795]
+['C', 'GOV old-debt cash net (difference)', 0.0]
+['D', 'GOV deposit change = A+B+C', 224.47315152640772]
+['D_check', 'GOV deposit change from stock', 224.47315152640556]
+['E', 'central balance (accrual, difference)', 786.1029744608364]
+['F', 'local balance (accrual, difference) = local memo', 492.44261106093245]
+['G', 'accrual minus cash on central+local current flows = E+F-A', 728.7894534675816]
+['H', 'central net issuance (scope ledger, difference)', -325.1232893389431]
+['I', 'GOV financing minus central net issuance = B-H (period/scope boundary)', -0.15969118883640476]
+['J', 'central uncovered-need reduction in scope ledger = E+H (central unallocated, difference)', 460.97968512189345]
+['K', 'gap = local memo - GOV deposit change', 267.9694595345269]
+['K_check', 'G - J - (I) - C', 267.9694595345245]
+['SS', 'social-security memo (not in GOV account boundary)', 0.34975121969037515]
+['SS_cash', 'SS cash receipts minus disbursements (difference, SS rows only)', 19.73806406336925]

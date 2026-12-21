@@ -1,0 +1,2 @@
+41:FAIL V12c zero positive source -> pool 0, no flows
+[1] 初回実行 43/44: V12c FAIL。原因=テスト期待値の誤り（前回納品のRebateLedger.planはプール0でも金額0のflowsを返す仕様で、期待値を「flowsが空」と書いたのが誤り）。実装は変更せず、期待値を「プール0かつ全flow金額0」に修正して再実行（閾値・実装の緩和ではなく仕様の誤記訂正）。

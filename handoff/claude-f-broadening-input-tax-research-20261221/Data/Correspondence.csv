@@ -1,0 +1,8 @@
+formal_F_target,formal_text_basis,observation_or_model_base,pure_function,status
+医療(社会保険診療),FreedomPolicies 4.1/4.2/7.2/8.2: 原則全品目課税(金融除く)・5%・2033-35段階・損税解消・既存補てんとの関係は制度設計時に定める,売上: SS_MED国内市場購入の現金払い分(Work 989a56b7)。仕入控除: 標本由来の感度,f_base.medical_year / sales_tax / input_credit_split / compensation_overlap / payer_split,診断(感度付き)。全国観測の課税仕入割合は未識別
+医療(患者負担部分),同上,HH患者負担(4.606兆円/2027)はWork範囲外,(未実装),未識別: 患者負担への課税は保険者負担と分離して別設計が必要
+教育(授業料・入学金),同上。特定収入の控除調整も考慮(損税解消の節),売上総額が未取得(O28),f_base.education_base,未識別(None)
+土地(譲渡),同上。土地・建物の細目は制度設計時に定める,資産譲渡であり消費・GDPへ加算しない,f_base.classify_real_estate / consumption_addition / taxable_base,未識別(None)・資産譲渡はGDP非加算
+土地(賃貸)・住宅賃貸・事業用賃貸,同上,賃貸はサービス取引,f_base.classify_real_estate -> SERVICE,未識別(None)
+建物(譲渡・取得・用途変更),同上。取得・用途変更に伴う控除調整を考慮,資産譲渡/調整,f_base.classify_real_estate -> ASSET_TRANSFER,未識別(None)・調整は未実装
+金融取引,原則として課税対象から除外,範囲外,-,対象外

@@ -1,0 +1,14 @@
+columns: ['year', 'policy', 'rate_standard', 'rate_food', 'n3_planned', 'n3_reason', 'n3_prior_growth', 'n3_queue', 'price_factor', 'identified_vat', 'remainder_held', 'medical_domestic_cash_base', 'medical_output_vat', 'cash', 'unpaid', 'old_cash']
+('C01', 'Work medical output VAT reproduced (phi=0) 2033-2055 max abs diff', 'PASS', '4.441e-16')
+('C02', 'Work cumulative accrual reproduced 41.208', 'PASS', '41.208053')
+('C03', 'all scenario rows close: gov+inst+payer = 0', 'PASS', 'rows=552')
+('C04', 'elimination <= embedded tax and remaining nondeductible >= 0', 'PASS', '')
+('C05', 'elimination + remaining nondeductible = embedded (損税解消額 distinct from remaining non-deductible tax)', 'PASS', 'rho0=0')
+('C06', 'medical base is cash-paid receipts (Work); non-medical unpaid VAT exists in some years and is NOT attributed to medical', 'INFO', 'Work Medical_Tax.unpaid>0 in 13 years refers to total consumption VAT; medical collectable amount = tax on cash-paid base only (identified)')
+('C07', 'KEEP rows with compensation>0 are flagged duplicate benefit', 'PASS', '276/276')
+('C08', 'refund liability in real scenarios (theta<1)', 'INFO', 'max=0.000e+00')
+('C09', 'F allocation pool candidate on identified bases (real scenarios)', 'INFO', 'max pool=0.000000 (zero = no positive source confirmed; no rebate/repayment executed)')
+('C10', 'unidentified bases (EDU/LAND/RENT) never filled: output has no EDU/LAND/RENT numbers', 'PASS', 'by construction: education_base/taxable_base return None')
+('C11', 'NHE static cross-check vs model base ratio', 'INFO', 'NHE@5%=2.2901; Work 2055 full-share tax=1.7208')
+{'PASS': 7, 'INFO': 4, 'FAIL': 0}
+{'lo': 0.46199999999999997, 'sample': 0.519153454356078, 'hi': 0.588} {'k_sample': 0.6188921547262326, 'k_full': 1.0} {'insurer': 0.8051713920339354, 'public': 0.0719337096992192, 'patient_other': 0.12289489826684548}

@@ -22,6 +22,7 @@ bash "$delivery/Code/Run.sh" "$root" "$prices" N3 BOTH N3_BOTH_REPEAT C123
 bash "$delivery/Code/Run.sh" "$root" "$prices" SQ COMMON SQ_OFF_FIXED ''
 bash "$fixed/Code/Run.sh" "$root" "$prices" SQ COMMON SQ_BS_OFF ''
 python -B "$delivery/Code/Collect.py" "$root/runs" "$fixed/Results" "$out"
+python -B "$delivery/Code/Prior_Cap.py" "$out"
 python -B "$delivery/Code/Test_HTML.py" "$out/Comparison_Standalone.html"
 python -B "$delivery/Code/Test_Browser.py" "$out/Comparison_Standalone.html"
 ```

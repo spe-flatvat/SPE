@@ -1,0 +1,11 @@
+id,check,status,detail
+C01,SNA rows 8..20 sum = AF22 (observed total identity),PASS,335.2523
+C02,Work acquisition hash of 2024s12n_jp.xlsx recorded,PASS,
+C03,xlsx bytes hash equals the Work ledger,PASS,
+C04,"new qualifying base of EDU / rent / land / building stays None (no zero, no residual)",PASS,
+C05,asset transfer never adds to consumption/GDP,PASS,
+C06,F allocation pool best case (all upper bounds + Work 46% medical net) is zero in every year,PASS,max=0.000000
+C07,overlap exposure if EDU already inside identified SQ VAT 2027 (share transfer),INFO,edu 0.440-0.533 trn of identified 21.050; remainder held 5.852
+C08,overlap exposure if imputed rent were inside identified VAT 2027 (share transfer),INFO,3.671 trn; model composition of HH consumption not observed -> unidentified
+C09,education upper-bound staged tax 2035 (share_of_total) vs medical Work 2035,INFO,edu 0.299 ; medical_output_vat 1.636
+C10,medical 46/59% not applied to other sectors (theta=None for EDU),PASS,

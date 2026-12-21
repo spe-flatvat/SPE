@@ -1,0 +1,1 @@
+[1] 初回実行: tests.py が TypeError（accrue_sale() got multiple values for argument 'kind'）で中断。原因=テスト側の引数名誤り（取引種別 kind と請求の流れ区分 kind_flow を同名で渡した）。実装の変更なし、テスト側の呼出し名を kind_flow に訂正して再実行（期待値は不変）。再実行後 51/51 PASS。

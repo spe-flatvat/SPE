@@ -1,0 +1,12 @@
+kind,item,sna_2024_total_trn,role,new_qualifying_base_trn,note,status
+EDU_TUITION,教育サービス(家計負担),7.0073,上限(総額),,授業料等(非課税)と塾等(既に課税)の内訳が原表に無い。総額を新規課税標準としない,UNIDENTIFIED_SPLIT
+EDU_PUBLIC_NONMARKET,公立学校の教育(地方教育費16.25兆円),,売上でない(公共の生産費用),,対価なし=非市場産出。課税標準でない,NONMARKET
+EDU_SUBSIDY,教育への補助金・公費,,対価でない,,補助金は売上でなく、特定収入の控除調整として別扱い(未識別),SUBSIDY
+IMPUTED_RENT,持ち家の帰属家賃,58.4627,取引でない,0.0,SNA帰属計算。課税対象にしない。GDP・消費はSNA上は計上済みだが税は発生しない,NON_TRANSACTION
+RES_RENT,実際家賃(住宅賃貸),,原表に無い,,住宅・電気・ガス・水道から帰属家賃を除いた 30.6900兆円は家賃・光熱水・修繕等の混在で、家賃だけを分離できない(上限にもならない),UNIDENTIFIED
+BIZ_RENT,事業用賃貸,,原表に無い,,既に課税。新規課税標準ではない,ALREADY_IN_BASE
+LAND_TRANSFER,土地譲渡,,取引額が原表に無い,,資産譲渡。GDP・消費へ加算しない。課税含めるかは政策文が未決(U09),ASSET_TRANSFER
+LAND_LEASE,土地貸付,,原表に無い,,サービス取引。新規課税標準候補,UNIDENTIFIED
+BLDG,建物譲渡・新築,,原表に無い,,新築は既に課税、中古は資産譲渡。取得・用途変更の控除調整は未実装,UNIDENTIFIED
+FIN,金融・保険サービス,19.9173,除外,0.0,正式F本文で金融取引を除く,EXCLUDED_FINANCIAL
+HEALTH,保健・医療,12.1564,別納品(医療),,医療は2366f6f3/最新Workの診断(46/59%)を維持。他部門へ流用しない,SEPARATE_DELIVERY

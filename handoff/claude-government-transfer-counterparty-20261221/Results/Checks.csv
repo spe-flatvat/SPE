@@ -1,0 +1,23 @@
+id,check,result,detail
+C01,reproduce GOV->UNID cash net (request rounding 1e-6),PASS,104.772368646 vs 104.772369
+C02,reproduce SS_OTH->UNID cash net (request rounding 1e-6),PASS,14.918024726 vs 14.918025
+C03,reproduce UNID->GOV cash net (request rounding 1e-6),PASS,-13.930018416 vs -13.930018
+C04,reproduce SUM cash net (request rounding 1e-6),PASS,105.760374956 vs 105.760375
+C05,three settlements identical across the 4 series,PASS,SQ_BS/F_BS/N3_BS/N3_BOTH_BS
+C06,waterfall final running value = UNID 2026 deposit close,PASS,105.76037495580344
+C07,GFS identity: property income = interest + dividends + quasi + investment + rent,PASS,11.7388
+C08,GFS identity: other revenue = property + sales + fines + other transfers + insurance,PASS,21.9488
+C09,GFS identity: other transfers = current + capital,PASS,3.9869
+C10,model SS non-market share equals the GG-wide observed share,PASS,0.276879 vs 0.276880
+C11,SS-specific observed share differs materially,INFO,0.0427 vs 0.2769
+C12,2026 anchor excess vs observed GG gross fixed capital,INFO,excess 24.378 vs 24.023 (ratio 1.015)
+C13,2026 non-tax receipt vs observed other revenue excluding interest,INFO,13.930 vs 13.293
+C14,scenario S0_existing: deposit effects sum to 0,PASS,established(existing)
+C15,scenario S1_nontax_by_nature: deposit effects sum to 0,PASS,NOT_ADOPTED(diagnostic bound)
+C16,scenario S2_SS_OTH_by_local_cost_nature: deposit effects sum to 0,PASS,NOT_ADOPTED(diagnostic bound)
+C17,scenario S3a_GOV_payroll_supplies_regular_rule: deposit effects sum to 0,PASS,NOT_ADOPTED(diagnostic bound)
+C18,scenario S3b_excess_as_gross_capital_to_NFC: deposit effects sum to 0,PASS,NOT_ADOPTED(diagnostic bound)
+C19,scenario S3c_excess_as_CFC_noncash_removed: deposit effects sum to 0,PASS,NOT_ADOPTED(diagnostic bound)
+C20,every executed scenario beyond S0 is labelled NOT_ADOPTED,PASS,no candidate is adopted
+C21,S2 delta effects conserve (HH+NFC+SS+UNID delta = 0),PASS,tolerance 5e-9 = 9-decimal output rounding of five terms
+C22,artificial tests,PASS,21/21

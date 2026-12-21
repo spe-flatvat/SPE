@@ -1,0 +1,40 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -654,6 +654,10 @@
+         policy_rows=[]
+         med_overlay=policy=="F" and os.getenv("SPE_F_MED_DIAGNOSTIC")=="ON"
+         from FBroadening import medical_tax
++        from f_base import medical_year
++        theta=float(os.getenv("SPE_MED_INPUT_SHARE","0"))
++        if theta not in (0.,.46,.59):
++            raise ValueError("unsupported medical input share")
+         for year in range(2027,a.through+1):
+             executed, reason, growth, next_n3 = n3_state["rate"],"NOT_N3",None,n3_state
+             if policy=="N3":
+@@ -898,6 +902,10 @@
+                     cb_next, cb_trace, cb_journal=trial.cash_result["cb_plan"]
+                     target.append(cb_trace["treasury_receipt"])
+                 medical_gross, medical_vat = medical_tax(year,trial.cash_result["ledger"]) if med_overlay else (0.,0.)
++                medical_detail = medical_year(medical_gross,.05,tp.broaden_share_f(year,tp.MED),
++                    theta,0.,0.,0.,"KEEP",on=med_overlay)
++                if theta:
++                    medical_vat = medical_detail["payable"]
+                 if med_overlay:
+                     guess=[*guess,medical_vat_guess]
+                     target.append(medical_vat)
+@@ -1162,7 +1170,14 @@
+                     n3_reason=reason,n3_prior_growth=growth,n3_queue=repr(n3_state["queue"]),
+                     price_factor=price_factor,identified_vat=vat["total"],remainder_held=float(held.loc[year]),
+                     medical_domestic_cash_base=trial_values["medical_gross"],
+-                    medical_output_vat=trial_values["medical_vat"],
++                    medical_output_vat=trial_values["medical_detail"]["sales_tax"],
++                    medical_input_credit=trial_values["medical_detail"]["credit"],
++                    medical_credit_net_payable=trial_values["medical_vat"],
++                    medical_embedded_tax=trial_values["medical_detail"]["embedded"],
++                    medical_nondeductible=trial_values["medical_detail"]["nondeductible"],
++                    medical_elimination=trial_values["medical_detail"]["elimination"],
++                    medical_refund_liability_diagnostic=trial_values["medical_detail"]["refund_liability"],
++                    medical_compensation_adjustment=0.,medical_pass_through=0.,
+                     cash=sum(r["cash"] for r in cash_tax),unpaid=sum(r["unpaid"] for r in cash_tax),
+                     old_cash=sum(r["old_cash"] for r in cash_tax)))
+             state,prod,price,fin,medical=trial,opening,pp,fiscal,next_medical

@@ -1,0 +1,33 @@
+id,item,value,unit,period,scope,tax_basis,status,source,url,locator
+O01,国民医療費 総額,48.0915,兆円,FY2023,保険診療の対象となり得る傷病の治療費（医科・歯科・調剤・訪問看護等、予防接種・健診・正常分娩は含まず）,保険診療=消費税非課税,OBSERVED,厚労省 令和5年度国民医療費の概況,https://www.mhlw.go.jp/toukei/saikin/hw/k-iryohi/23/dl/R05kekka.pdf,"結果の概要 表1（480,915億円）"
+O02,国民医療費 医療保険等給付分,21.5147,兆円,FY2023,制度区分別,非課税,OBSERVED,同上 参考1 国民医療費の構造,https://www.mhlw.go.jp/toukei/saikin/hw/k-iryohi/23/dl/R05sankou.pdf,"215,147億円"
+O03,国民医療費 後期高齢者医療給付分,17.2072,兆円,FY2023,制度区分別,非課税,OBSERVED,同上,https://www.mhlw.go.jp/toukei/saikin/hw/k-iryohi/23/dl/R05sankou.pdf,"172,072億円"
+O04,国民医療費 公費負担医療給付分,3.4594,兆円,FY2023,制度区分別,非課税,OBSERVED,同上,https://www.mhlw.go.jp/toukei/saikin/hw/k-iryohi/23/dl/R05sankou.pdf,"34,594億円"
+O05,国民医療費 非給付分（患者負担等）= O01-O02-O03-O04,5.9102,兆円,FY2023,患者負担・その他を分離できない差額,非課税,DERIVED_FROM_OBSERVED,算出,,"480,915-215,147-172,072-34,594=59,102億円。内訳の患者負担は未分離（恒等式で得た差額であり内訳の観測値ではない）"
+O06,国民医療費 医科診療医療費 構成割合,71.8,%,FY2023,診療種類別,非課税,OBSERVED,同上,https://www.mhlw.go.jp/toukei/saikin/hw/k-iryohi/23/dl/R05kekka.pdf,"345,498億円"
+O07,国民医療費 薬局調剤医療費 構成割合,17.6,%,FY2023,診療種類別（薬価・特定保険医療材料は税抜市場価格に消費税を上乗せして設定）,非課税の診療報酬内,OBSERVED,同上,https://www.mhlw.go.jp/toukei/saikin/hw/k-iryohi/23/dl/R05kekka.pdf,結果の概要 図表
+O08,診療報酬への消費税補てん率 医科全体,1.034,比(A/B),FY2023,令和元年の5%→10%引上げ分（5pp相当）の上乗せ。医療経済実態調査対象施設,A=診療報酬本体への上乗せ消費税分、B=課税経費の消費税相当額(5%相当),OBSERVED_VIA_WEB_EXTRACT,厚労省 医療機関等における消費税負担に関する分科会(第26回) 令和7年11月28日,https://www.mhlw.go.jp/content/10808000/001600999.pdf,補てん状況把握結果（WebFetch抽出。表位置は目安。原PDF再確認が望ましい）
+O09,補てん率 病院,1.063,比,FY2023,同上,同上,OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,同上
+O10,補てん率 一般診療所,0.968,比,FY2023,同上,同上,OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,同上
+O11,補てん率 歯科診療所,0.966,比,FY2023,同上,同上,OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,同上
+O12,補てん率 保険薬局,1.075,比,FY2023,同上,同上,OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,同上
+O13,補てん率 医科全体,1.015,比,FY2024,同上,同上,OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,同上
+O14,補てん率 病院,1.049,比,FY2024,同上,同上,OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,同上
+O15,補てん率 一般診療所,0.935,比,FY2024,同上,同上,OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,同上
+O16,補てん率 歯科診療所,0.901,比,FY2024,同上,同上,OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,同上
+O17,補てん率 保険薬局,1.037,比,FY2024,同上,同上,OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,同上
+O18,5%相当負担額B 1施設あたり 医科全体,4497,千円/施設/年,FY2024,施設あたり。全国総額ではない,課税経費の消費税相当額(5%相当),OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,施設あたり値。全国総額は同資料に記載なし（控除対象外消費税の全国総額=UNIDENTIFIED）
+O19,5%相当負担額B 1施設あたり 病院,44233,千円/施設/年,FY2024,施設あたり,同上,OBSERVED_VIA_WEB_EXTRACT,同上,https://www.mhlw.go.jp/content/10808000/001600999.pdf,同上
+O20,私立医科大学病院 社会保険診療報酬総額,1.336443,兆円,H22年度(2010),私立医科大学29大学78病院（標本）,5%税率時代,OBSERVED_SAMPLE,日本私立医科大学協会 病院部門消費税負担額について(概要) 平成24年7月13日,https://www.mhlw.go.jp/stf/shingi/2r9852000002gaxb-att/2r9852000002gb3e.pdf,"1兆3,364億4,300万円"
+O21,私立医科大学病院 控除対象外消費税額総額,0.033039,兆円,H22年度(2010),同上,5%,OBSERVED_SAMPLE,同上,同上,"330億3,900万円。対社保報酬 2.5%（算術2.472%）"
+O22,同 診療報酬上乗せによる補てん率(上乗せ/控除対象外),0.6190,比,H22年度(2010),同上。国主張の上乗せ1.53%を前提とした補てん,5%,DERIVED_FROM_OBSERVED_SAMPLE,同上（1.53%/2.472%）,同上,"補てん額201億3,900万円/330億3,900万円=0.609。1.53/2.472=0.619。小数の差は丸めによる。標本は特殊で全国値ではない"
+O23,病院の控除対象外消費税/社会保険診療報酬 (私大病院・自治体・第3セクター・医師会病院の4標本),2.2;2.7;2.8;2.7,%,H21前後(2009),5%税率。標本施設群,5%,OBSERVED_SAMPLE,日本医師会 竹嶋委員提出資料 平成21年12月3日,https://www.mhlw.go.jp/shingi/2009/12/dl/s1203-4c.pdf,図「控除対象外消費税・・負担の現状」
+O24,制度上の取扱い: 社会保険診療は非課税、仕入税額控除不可、診療報酬・薬価等へ上乗せで対応(平成元・9・26・令和元年),-,-,現行法,制度,-,OBSERVED_TEXT,厚労省 保険局,https://www.mhlw.go.jp/bunya/iryouhoken/iryouhoken13/dl/140401.pdf,"仕入2,000円+税200円、診療報酬3,200円(うち補てん200円)の例示"
+O25,地方教育費総額(公立学校+教育委員会),16.2498,兆円,R5会計年度(2023.4-2024.3),大学・短大を除く公立学校・教育委員会の支出。授業料等の売上ではない（公共の生産費用）,課税標準ではない,OBSERVED,文部科学省 令和6年度地方教育費調査(令和5会計年度)確定値 令和8年1月30日,https://www.mext.go.jp/content/20200130-mxt_chousa01-000047028_1.pdf,"地方教育費総額16兆2,498億円"
+O26,学校教育費(中間報告),13.5429,兆円,R5会計年度,同上,課税標準ではない,OBSERVED,文部科学省 令和6年度地方教育費調査 中間報告 令和7年6月25日,https://www.mext.go.jp/content/20250625-mxt_chousa01-000043292_1.pdf,"学校教育費135,429億円"
+O27,家計最終消費支出(名目),326.9,兆円,2024暦年,国内家計最終消費支出,総額。目的別内訳はExcel表(付表12)で、環境では取得不可,OBSERVED,厚労省 令和7年版労働経済白書(内閣府SNA),https://www.mhlw.go.jp/wp/hakusyo/roudou/25/dl/25-1-1-1_03.pdf,第1-(1)-8図
+O28,SNA 家計の目的別最終消費支出(名目) 付表(12) 教育・住居・保健,UNOBTAINED,-,2024年度,内閣府 2024年度国民経済計算,-,UNOBTAINED,内閣府経済社会総合研究所,https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/2024/tables/2024s12n_jp.xlsx,ExcelのURLはページに存在するが、本環境のWebFetchの許可リスト外でシェルも官庁ホストに到達できず取得不能。教育・住居・保健の消費額は未識別として扱う
+O29,全国家計構造調査 消費支出,251242,円/世帯/月,2024年10-11月,総世帯1か月平均,費目別割合は図のみで本調査では未取得,OBSERVED,総務省統計局 令和6年全国家計構造調査 家計収支に関する結果,https://www.stat.go.jp/data/zenkokukakei/2024/pdf/youyaku1219.pdf,結果の要約。費目別割合（教育・住居等）は図からの機械読取が確実でないため未採用
+O30,一般病院の医業収益対委託費比率(平均),6.5,%,2023年8月-2024年3月決算,WAM NET登録病院,委託費は課税仕入を含み得る(内訳不明),OBSERVED,WAM 経営情報等2023(R5)年度版,https://www.wam.go.jp/content/files/pcpub/top/iryojigyo/r5_2.pdf,医業収益対委託費比率 平均値(一般病院)
+O31,一般病院の医業収益対減価償却費比率(平均),4.7,%,同上,同上,設備投資の課税仕入の代理に過ぎず税額ではない,OBSERVED,同上,同上,医業収益対減価償却費比率 平均値(一般病院)
+O32,SNA FY2024 生産・輸入品に課される税,40.3826,兆円,FY2024,先行納品が参照した一般政府勘定(固定入力 2024i4),VAT 31.9355+関税0.9312+その他7.5159,OBSERVED,内閣府SNA(固定入力 6d68061c),,先行納品759be749で整理済み。再掲のみ

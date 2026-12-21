@@ -1,0 +1,12 @@
+name,value,status,derivation
+theta_lo,0.46199999999999997,DIAGNOSTIC_FROM_SAMPLE,"x*(1+0.05)/0.05, x = 控除対象外/社保診療報酬 at 5% (O23 2.2%/2.8% ; O21/O20 2.472%) — hospital samples 2009-2010, not national"
+theta_sample,0.519153454356078,DIAGNOSTIC_FROM_SAMPLE,"x*(1+0.05)/0.05, x = 控除対象外/社保診療報酬 at 5% (O23 2.2%/2.8% ; O21/O20 2.472%) — hospital samples 2009-2010, not national"
+theta_hi,0.588,DIAGNOSTIC_FROM_SAMPLE,"x*(1+0.05)/0.05, x = 控除対象外/社保診療報酬 at 5% (O23 2.2%/2.8% ; O21/O20 2.472%) — hospital samples 2009-2010, not national"
+kappa_k_sample,0.6188921547262326,DIAGNOSTIC,"k_sample = 1.53%/2.472% (O22, private medical univ hospitals H22); k_full = 1.0 (incremental 5pp compensation rate 0.90-1.07 by type, O08-O17)"
+kappa_k_full,1.0,DIAGNOSTIC,"k_sample = 1.53%/2.472% (O22, private medical univ hospitals H22); k_full = 1.0 (incremental 5pp compensation rate 0.90-1.07 by type, O08-O17)"
+payer_share_insurer,0.8051713920339354,OBSERVED_PAYMENT_SHARE_ASSUMED_FOR_PASS_THROUGH,O02-O05/O01; pass-through follows payment shares (assumption)
+payer_share_public,0.0719337096992192,OBSERVED_PAYMENT_SHARE_ASSUMED_FOR_PASS_THROUGH,O02-O05/O01; pass-through follows payment shares (assumption)
+payer_share_patient_other,0.12289489826684548,OBSERVED_PAYMENT_SHARE_ASSUMED_FOR_PASS_THROUGH,O02-O05/O01; pass-through follows payment shares (assumption)
+rho0,0.0,DIAGNOSTIC,taxable-sales share under current law; social-insurance sales non-taxable; self-pay share unidentified (U02)
+broaden_share,"1/3,2/3,1 (2033-35)",WORK_ASSUMPTION,tax_policy.broaden_share_f; formal text fixes staging only
+NHE_static_cross_check_5pct,2.2900714285714288,ARITHMETIC_NOT_FORECAST,O01 48.0915 trn x 0.05/1.05: if the whole FY2023 national medical expense were a tax-inclusive base at 5% (upper reference; includes 公費/患者負担 and non-cash)

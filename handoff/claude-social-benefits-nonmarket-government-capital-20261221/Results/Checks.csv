@@ -1,0 +1,50 @@
+id,description,status,detail
+C01,all fixed inputs byte-identical to git blobs,PASS,20/20
+C02,waterfall: GOV residual + SS_OTH cash - non-tax = UNID deposit,PASS,value=1.421e-14 tol=1e-09
+C03,three settlements identical across the four series,PASS,"{'GOV_TO_UNID': [53.369331826], 'SS_OTH_TO_UNID': [14.918024726], 'UNID_TO_GOV_NON_TAX': [13.930018416]}"
+C04,UNID deposit 2026 identical across series (diagnostic) and fixed,PASS,diag=54.357338136 fixed=105.760374956
+C05,UNID reduction fixed->diagnostic = identified demand (51.403037),PASS,value=2.842e-14 tol=1e-09
+C06,2026 outlay = assistance + abroad + wage + employer + domestic supplies + residual-to-UNID,PASS,value=1.421e-14 tol=1e-09
+C07E1,2027 identity: external_budget = payroll+supplies+gross_capital+subsid,PASS,value=-1.421e-14 tol=1e-09
+C07E2,2027 gross capital = capex purchase NFC + import content ROW (cash pur,PASS,value=0.000e+00 tol=1e-09
+C07E3,2027 supplies = domestic NFC + import ROW,PASS,value=0.000e+00 tol=1e-09
+C07E4,2027 payroll = cash wage + employer contribution + imputed,PASS,value=0.000e+00 tol=1e-09
+C08,2026/2027 total ratio lies between payroll and supplies ratios,PASS,"0.992449 in [0.990893,0.994018]"
+C09,import share identical across 2026 Work input and four 2027 rules,PASS,value=5.551e-17 tol=1e-06
+C10,block closure: (R - unmapped - imputed) vs (capex est + not-purchase est),PASS,value=-1.861e-03 tol=5e-03
+C11S0,deposit effects net to 0 across holders (S0_booked_anchor),PASS,value=0.000e+00 tol=1e-09
+C11SA,deposit effects net to 0 across holders (SA_identified_only),PASS,value=-3.886e-16 tol=1e-09
+C11SB,deposit effects net to 0 across holders (SB_SA_plus_capital_estimate),PASS,value=1.388e-15 tol=1e-09
+C11SC,deposit effects net to 0 across holders (SC_SB_plus_SS_nonmarket_rule),PASS,value=6.717e-15 tol=1e-09
+C12,demand remainder stays non-negative in every scenario,PASS,min=153.978797
+C13a,C3a+C3b accrued = gross capital estimate,PASS,value=0.000e+00 tol=1e-09
+C13b,C4a+C4b accrued = SS_OTH non-market accrued,PASS,value=0.000e+00 tol=1e-09
+C13c,C4a+C4b cash = SS_OTH non-market cash,PASS,value=0.000e+00 tol=1e-09
+C13d,residual after C1-C3 equals not-purchase estimate,PASS,value=0.000e+00 tol=1e-09
+C14,"debt-gap yearly identity residual (all anchors, all years)",PASS,value=2.274e-13 tol=1e-09
+C15SQ_ANC,2055 debt gap reproduces request value -41.377,PASS,value=2.724e-04 tol=6e-04
+C16SQ_ANC,SQ_ANCHOR: PB + interest/other + unfunded = gap,PASS,value=-2.274e-13 tol=1e-09
+C15F_ANCH,2055 debt gap reproduces request value -2.725,PASS,value=3.772e-04 tol=6e-04
+C16F_ANCH,F_ANCHOR: PB + interest/other + unfunded = gap,PASS,value=0.000e+00 tol=1e-09
+C15N3_ANC,2055 debt gap reproduces request value -8.573,PASS,value=4.393e-04 tol=6e-04
+C16N3_ANC,N3_ANCHOR: PB + interest/other + unfunded = gap,PASS,value=-2.274e-13 tol=1e-09
+C15N3_BOT,2055 debt gap reproduces request value -3.57,PASS,value=-9.800e-05 tol=6e-04
+C16N3_BOT,N3_BOTH_ANCHOR: PB + interest/other + unfunded = gap,PASS,value=0.000e+00 tol=1e-09
+C17SQ_2045,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=1.332e-13 tol=1e-09
+C17SQ_2050,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=1.945e-13 tol=1e-09
+C17SQ_2055,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=3.544e-13 tol=1e-09
+C17F_A2045,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=0.000e+00 tol=1e-09
+C17F_A2050,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=3.766e-13 tol=1e-09
+C17F_A2055,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=3.058e-13 tol=1e-09
+C17N3_2045,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=1.457e-13 tol=1e-09
+C17N3_2050,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=4.885e-15 tol=1e-09
+C17N3_2055,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=5.329e-14 tol=1e-09
+C17N3_2045,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=1.101e-13 tol=1e-09
+C17N3_2050,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=5.329e-15 tol=1e-09
+C17N3_2055,sum of scope funding_uncovered = annual uncovered_need; scope issuance = debt change,PASS,value=1.132e-13 tol=1e-09
+C18,duplication of SS non-market provision: bounds do not decide,INFO,with: +11.345; without: -6.668 (observed FY2024 vs model 2027)
+C19,implied interest+other (need+PB) vs scope net interest differs (definition offset of Annual gg_pb),INFO,see Scope_Ledger_Consistency.csv; comparator series lack scope ledgers (None kept)
+C20,FY2024 central non-market in-kind is blank in source; derived = total - local - SS,INFO,Observed_InKind_By_Supplier.csv
+C21,ROW deposit would rise by candidate import payments (BOP closure not funded automatically),INFO,scenario SC ROW +12.454076
+C22,artificial tests (hand vectors fixed beforehand),PASS,53/53
+C23,NOT ACHIEVED: dynamic causality / native recomputation / acceptance of any candidate,INFO,static arithmetic only; no 43-series recompute; no adoption

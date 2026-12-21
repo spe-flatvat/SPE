@@ -1,0 +1,54 @@
+test,expected,got,result
+T01 NFC accrued,8.0,8.0,PASS
+T01 NFC cash,6.4,6.4,PASS
+T01 ROW accrued,2.0,2.0,PASS
+T01 ROW cash,1.6,1.6,PASS
+T02 share None -> None (stays UNID),,,PASS
+T02 share 1.2,FormationError,FormationError,PASS
+T02 negative amount,FormationError,FormationError,PASS
+T02 cash > accrued,FormationError,FormationError,PASS
+T02 NaN,FormationError,FormationError,PASS
+T03 cash after,0.0,0.0,PASS
+T03 removed,0.5,0.5,PASS
+T03 accrued kept,0.5,0.5,PASS
+T04 residual accrued,20.0,20.0,PASS
+T04 residual cash,5.0,5.0,PASS
+T04 residual nature,UNIDENTIFIED,UNIDENTIFIED,PASS
+T04 accrued conserved,60.0,60.0,PASS
+T04 dep NFC,30.0,30.0,PASS
+T04 dep ROW,10.0,10.0,PASS
+T04 dep UNID,-45.0,-45.0,PASS
+T04 dep GOV,5.0,5.0,PASS
+T04 sum of deposits,0.0,0.0,PASS
+T04b no removal: sum 0,0.0,0.0,PASS
+T04b UNID,-40.0,-40.0,PASS
+T04c payer-side NFC,-6.0,-6.0,PASS
+T04c payer-side UNID,6.0,6.0,PASS
+T05 remainder after,210.0,210.0,PASS
+T05 connected > remainder,FormationError,FormationError,PASS
+T06 accrued exceeds,FormationError,FormationError,PASS
+T06 cash exceeds incl. removal,FormationError,FormationError,PASS
+T07 duplicate key in parts,FormationError,FormationError,PASS
+T07 existing key,FormationError,FormationError,PASS
+T07 empty key,FormationError,FormationError,PASS
+T08 noncash with cash,FormationError,FormationError,PASS
+T08 part cash > accrued,FormationError,FormationError,PASS
+T08 party UNID,FormationError,FormationError,PASS
+T08 no UNID side,FormationError,FormationError,PASS
+T09 OFF commit returns nothing,[],[],PASS
+T09 OFF nothing committed,{},{},PASS
+T09 ON committed years,[2026],[2026],PASS
+T09 year twice,FormationError,FormationError,PASS
+T09 key reuse across years,FormationError,FormationError,PASS
+T09 discard leaves no 2027,False,False,PASS
+T09 discarded key reusable,True,True,PASS
+T10 payable GOV-UNID,3.0,3.0,PASS
+T10 no payable SS-HH,False,False,PASS
+T10 unpaid,2.0,2.0,PASS
+T11 GOV cash,0.234,0.234,PASS
+T11 financing need,-0.234,-0.234,PASS
+T12 gap t1,-2.0,-2,PASS
+T12 gap t2,-7.0,-7,PASS
+T12 d_need t2,-6.0,-6,PASS
+T12 d_unc t2,-1.0,-1,PASS
+T12 d_pb t1,-1.0,-1,PASS

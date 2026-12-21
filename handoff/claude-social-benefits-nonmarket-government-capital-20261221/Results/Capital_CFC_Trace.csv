@@ -1,0 +1,16 @@
+item,value_trn,note
+excess_over_2027_rule_previous,24.378317220758547,previous Claude: 2026 old residual 114.959 minus 2027 payroll+supplies+unknown (24.378)
+2027_gross_capital_paid_as_purchase,25.288188308507337,capex NFC 20.411899 + ROW 4.876290; CFC (depreciation memo 23.000245) is NOT removed from cash in the regular rule
+2027_depreciation_memo,23.000244597422082,memo cost item; not a cash removal in the regular rule
+2027_net_fixed_capital,2.287943711085256,gross - depreciation
+2026_gross_capital_estimate_payroll_ratio,25.05789863055417,"2027 gross capital x (2026/2027 payroll ratio); estimate, not observed"
+2026_gross_capital_estimate_low,25.05789863055417,"x min(payroll,supplies ratio)"
+2026_gross_capital_estimate_high,25.13692091168027,"x max(payroll,supplies ratio)"
+2026_not_purchase_unidentified_estimate,23.33396713454857,2027 paid not-purchase unidentified-payee x payroll ratio
+2026_residual_cash_block_after_unmapped_imputed,48.39000438188545,R_cash - unmapped supplies - imputed held
+block_minus_(capex_est+not_purchase_est),-0.0018613832172889033,closure of the rule-consistent reading (small => consistent)
+ratio_block_to_2027_block,0.9908552751159252,vs payroll ratio (E6)
+observed_GG_gross_fixed_capital_FY2024,24.0226,EZ147+EZ94 (net fixed assets + CFC); model estimate / observed
+estimate_over_observed,1.0430968600631976,ratio
+previous_S3c_CFC_noncash_removal,22.218154867,WITHDRAWN: inconsistent with the model's own regular rule (gross capital is a cash purchase)
+previous_S3b_excess_as_capital_to_NFC,22.218154867,SUPERSEDED: by domestic/import split below (NFC share 1-import share)

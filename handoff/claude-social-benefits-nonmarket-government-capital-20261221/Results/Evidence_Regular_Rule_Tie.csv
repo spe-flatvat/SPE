@@ -1,0 +1,15 @@
+id,statement,value_a,value_b,difference,basis
+E1,2027 identity: external_budget = payroll+supplies+gross_capital+subsidies+unknown,122.48389235912822,122.48389235912823,-1.4210854715202004e-14,model identity (inc)
+E2,"2027 gross capital = capex purchase NFC + import content ROW (cash purchase, CFC not removed)",25.288188308507337,25.288188308507337,0.0,regular-year Transactions
+E3,2027 supplies = domestic NFC + import ROW,24.758376475579823,24.758376475579823,0.0,regular-year Transactions
+E4,2027 payroll = cash wage + employer contribution + imputed,32.06408108136171,32.06408108136171,0.0,regular-year Transactions
+E5,2026 external-budget level (old residual + subsidies) vs 2027 external_budget: ratio,0.9924488813319519,,,ratio of totals
+E6,2026/2027 payroll ratio (fixed budgets),0.9908933896274533,,,fixed budgets
+E7,2026/2027 supplies ratio (domestic+unmapped),0.9940182588415724,,,fixed budgets
+E8,E5 lies between E6 and E7 (consistent with old residual still containing gross capital),True,,,test
+E9,If gross capital were NOT in the 2026 residual: old residual / 2027 (payroll+supplies+unknown) = excess ratio,1.2691341101756783,,,contrast (1.27 vs ~0.99)
+E10,import share: Work 2026 unmapped/(unmapped+domestic),0.19282874924083795,,,fixed input
+E11,import share 2027 capex,0.1928287492408379,,,regular rule
+E12,import share 2027 supplies,0.1928287492408379,,,regular rule
+E13,import share 2027 SS non-market in-kind via producer aggregate,0.1928287492408379,,,regular rule
+E14,import share 2027 SS market purchases,0.1928287492408379,,,regular rule

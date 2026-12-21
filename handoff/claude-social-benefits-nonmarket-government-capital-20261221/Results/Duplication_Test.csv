@@ -1,0 +1,10 @@
+item,model_trn,observed_trn,ratio,note
+model 2027: payroll,32.06408108136171,30.8778,1.0384185752016564,GG compensation (observed FY2024)
+model 2027: supplies,24.758376475579823,25.14,0.9848200666499531,use of goods and services
+model 2027: gross capital (purchase),25.288188308507337,24.0226,1.0526832361404401,gross fixed capital (net fixed assets + CFC)
+model 2027: SS market in-kind purchases,47.046534980498436,55.785199999999996,0.8433515516749682,market-purchased in-kind social transfers
+model 2027: SS non-market in-kind via producer aggregate,18.01382047346698,21.359900000000003,0.8433476033814286,"observed non-market in-kind = a redistribution of own output costs (comp+goods+CFC), NOT an additional expense in GFS"
+"TOTAL purchases/payments, model WITH non-market",147.1710013194143,135.8256,1.0835291824178528,observed excludes non-market in-kind (already inside comp+goods+CFC)
+"TOTAL purchases/payments, model WITHOUT non-market",129.15718084594732,135.8256,0.9509045485236017,bound if the non-market provision duplicates payroll+supplies
+difference WITH - observed,11.345401319414293,,,duplication not excluded (+) / removal overshoots (-): see next row
+difference WITHOUT - observed,-6.668419154052685,,,evidence does not decide between the two readings (years differ: 2027 vs FY2024)

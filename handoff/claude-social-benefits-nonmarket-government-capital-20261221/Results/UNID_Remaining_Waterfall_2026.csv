@@ -1,0 +1,10 @@
+item,value_trn,note,status
+unid_deposit_2026_work_anchor_diagnostic,54.357338135644525,Work anchor diagnostic (all 4 series identical),OBSERVED_IN_WORK
+GOV->UNID residual cash,53.36933182572656,gov_expenditure_unclassified_payee (accrued 53.369332; identified assistance 9.489945 + abroad 0.696559 already split),FIXED_INPUT
+  of which imputed compensation held,0.23375826541106864,C1 non-cash item,IDENTIFIED_ITEM
+  of which import content of supplies (unmapped),4.7455691784300456,C2 -> ROW,IDENTIFIED_BY_RULE
+  of which gross capital (estimate),25.05789863055417,C3 -> NFC 20.226015 / ROW 4.831883,ESTIMATED_RULE_CONSISTENT
+  of which not-purchase payee unidentified (estimate),23.332105751331277,benefits/other expense etc.; payee None,UNIDENTIFIED(None)
+SS_OTH->UNID non-market provision cash,14.918024725918006,C4 rule-consistent but duplication unresolved,RULE_CONSISTENT_BUT_DUPLICATION_UNRESOLVED
+UNID->GOV non-tax (payer unidentified),-13.930018416000024,Work S1 classified by nature (payer UNID kept); residual 0.007012,NATURE_CLASSIFIED_PAYER_NONE
+check: components - deposit,1.4210854715202004e-14,should be ~0,IDENTITY

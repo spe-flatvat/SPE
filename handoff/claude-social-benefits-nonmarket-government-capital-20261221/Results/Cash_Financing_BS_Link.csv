@@ -1,0 +1,5 @@
+item,value_trn,condition
+GOV financing_net 2026 (Work),18.403336557,"C1 changes the GOV cash outlay by +0.233758 -> financing need -0.233758 (gov_cash_effect), must be re-derived by the fiscal financing step, not patched"
+ROW deposit 2026 (Work),-9.467981954003335e-12,C2/C3b/C4b raise ROW inflows (import payments): BOP closure must remain free of automatic funding
+SS_OTH unpaid 2026 (Work),2.9123311285115214,stays a payable of SS_OTH; payee class (NFC/ROW) only if C4 adopted
+opening BS 2027 link,,end-2026 deposits by holder feed the 2027 opening BS once; FIN deposit liability = sum of holders (internal pair): all candidate effects net to 0 across holders

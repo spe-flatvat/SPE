@@ -1,0 +1,7 @@
+id,description,evidence_status,party,accrued,cash,nature,cash_removed_two_sided
+C1,imputed compensation held in the cash residual -> non-cash,IDENTIFIED_ITEM (same item is a non-cash item in regular years),HH,0.23375826541106864,0.0,NONCASH_IMPUTED,0.23375826541106864
+C2,import content of supplies (unmapped) -> ROW,IDENTIFIED_BY_RULE (same import coefficient as the domestic split),ROW,4.7455691784300456,4.7455691784300456,CASH_PAYMENT,0.0
+C3a,"gross capital, domestic part -> NFC (purchase)",ESTIMATED_RULE_CONSISTENT (amount = 2027 gross capital x payroll ratio),NFC,20.226015379020705,20.226015379020705,CASH_PAYMENT,0.0
+C3b,"gross capital, import content -> ROW",ESTIMATED_RULE_CONSISTENT,ROW,4.831883251533467,4.831883251533467,CASH_PAYMENT,0.0
+C4a,"SS_OTH non-market provision, domestic part -> NFC (producer aggregate)",RULE_CONSISTENT_BUT_DUPLICATION_UNRESOLVED,NFC,14.39215063650083,12.041400676875343,CASH_PAYMENT,0.0
+C4b,"SS_OTH non-market provision, import content -> ROW",RULE_CONSISTENT_BUT_DUPLICATION_UNRESOLVED,ROW,3.438205217928698,2.8766240490426633,CASH_PAYMENT,0.0

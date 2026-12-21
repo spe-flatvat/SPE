@@ -1,0 +1,39 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -10,6 +10,7 @@
+ import sys
+ 
+ from Settlement import settle
++from NativeGovernmentFunds import ENABLED as GOV_FUNDS, NativeGovernmentFunds
+ from NativeInvestmentPrice import MODE as INVEST_MODE, InvestmentPrice, realised
+ from CorporateTax import MODE as CORP_MODE, controls as corp_controls, profile as corp_profile
+ from MedicalLink import initialize as initialize_medical
+@@ -684,6 +685,9 @@
+         theta=float(os.getenv("SPE_MED_INPUT_SHARE","0"))
+         if theta not in (0.,.46,.59):
+             raise ValueError("unsupported medical input share")
++        if GOV_FUNDS and not (cash_enabled and upstream):
++            raise ValueError("Government funds diagnostics require native treasury and cash settlement")
++        government_funds = NativeGovernmentFunds(state.cash_state) if GOV_FUNDS else None
+         investment_prices = InvestmentPrice(ANCHOR)
+         investment_rows = []
+         if INVEST_MODE and (diagnostic.mode or not trade_enabled):
+@@ -1288,6 +1292,8 @@
+                 public_ss_bilateral.extend(trial.cash_result.get("public_ss_bilateral",[]))
+                 for key in cash_tables:
+                     cash_tables[key].extend(trial.cash_result[key])
++            if government_funds:
++                government_funds.accept(year,state.cash_state,trial,fiscal,rules,ratio)
+             capture_financial_movements(trial.led)
+             if policy!="OFF":
+                 n3_state=next_n3
+@@ -1391,6 +1397,9 @@
+         if personal_mode:
+             pd.DataFrame(personal_rows).to_csv(eq/"Personal_Tax.csv",index=False)
+             pd.DataFrame(personal_sources).to_csv(eq/"Personal_Income.csv",index=False)
++        if government_funds:
++            pd.DataFrame(government_funds.scope_rows).to_csv(eq/"Native_Government_Scopes.csv",index=False)
++            pd.DataFrame(government_funds.cash_rows).to_csv(eq/"Native_Government_Cash.csv",index=False)
+         if INVEST_MODE:
+             pd.DataFrame(investment_rows).to_csv(eq/"Investment_Price_Annual.csv",index=False)
+         if CORP_MODE:

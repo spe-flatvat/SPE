@@ -1,0 +1,16 @@
+id,item,value_trn_jpy_cum_2027_2055
+A,GOV cash current in minus out (difference),549.7561320541872
+B,GOV cash financing net (difference),-325.2829805277795
+C,GOV old-debt cash net (difference),0.0
+D,GOV deposit change = A+B+C,224.47315152640772
+D_check,GOV deposit change from stock,224.47315152640556
+E,"central balance (accrual, difference)",786.1029744608364
+F,"local balance (accrual, difference) = local memo",492.44261106093245
+G,accrual minus cash on central+local current flows = E+F-A,728.7894534675816
+H,"central net issuance (scope ledger, difference)",-325.1232893389431
+I,GOV financing minus central net issuance = B-H (period/scope boundary),-0.15969118883640476
+J,"central uncovered-need reduction in scope ledger = E+H (central unallocated, difference)",460.97968512189345
+K,gap = local memo - GOV deposit change,267.9694595345269
+K_check,G - J - (I) - C,267.9694595345245
+SS,social-security memo (not in GOV account boundary),0.34975121969037515
+SS_cash,"SS cash receipts minus disbursements (difference, SS rows only)",19.73806406336925

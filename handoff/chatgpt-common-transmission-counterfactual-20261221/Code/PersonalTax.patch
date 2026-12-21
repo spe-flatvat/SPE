@@ -1,0 +1,21 @@
+--- a/PersonalTax.py
++++ b/PersonalTax.py
+@@ -30,7 +30,7 @@
+     return fsum(max(0., v) for v in personal_base(items)["base"].values())
+ 
+ 
+-def profile(year, items, effective, mode):
++def profile(year, items, effective, mode, *, addback=0.):
+     if mode not in MODES:
+         raise ValueError(mode)
+     basis = personal_base(items)
+@@ -40,6 +40,9 @@
+     transition = phase(year, 2027, 2032)
+     applied = n3_income_tax(items, transition, coverage, selected)["tax"]
+     displaced = fsum(common[line] for line in selected) * transition * coverage if mode != "COEXIST" else 0.
++    if not 0. <= addback <= 1. or (addback and mode != "BOTH"):
++        raise ValueError("addback requires BOTH and a unit fraction")
++    displaced *= 1. - addback
+     return dict(**{f"base_{line}":value for line,value in basis["base"].items()},
+                 **{f"n3_{line}":applied.get(line,0.) for line in INCOME_LINES},
+                 common=fsum(common.values()), displaced=displaced,

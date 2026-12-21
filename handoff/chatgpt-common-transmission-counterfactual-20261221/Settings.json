@@ -1,0 +1,15 @@
+{
+  "fixed_work": "86202aa525d10a58f7897aa39e213b4dd762fae4",
+  "fixed_claude": "cd0f4288053599768539baf806717a33039c33c8",
+  "condition": "C_NEGATIVE_M05 / BACKGROUND / C1",
+  "years": [2026, 2055],
+  "reference": "N3_PERSONAL",
+  "counterfactual_base": "N3_BOTH",
+  "CF1": "N3_PERSONAL GDP deflator for capital formation conversion only",
+  "CF2": {
+    "retained_existing_selected_tax_share": [0.25, 0.50, 0.75],
+    "endpoints": ["N3_BOTH", "N3_COEXIST"]
+  },
+  "CF3": "N3_PERSONAL annual VAT executed rates, decision and queue",
+  "CF4": "HOLD"
+}

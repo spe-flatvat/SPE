@@ -1,0 +1,62 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -670,6 +670,9 @@
+             personal_seed = anchor_tax["accrued"]
+             personal_rows.append(dict(year=2026, **anchor_tax))
+             personal_sources.append(dict(year=2026, **anchor_items))
++        from NativeTransmissionDiagnostic import Diagnostic
++        diagnostic = Diagnostic(policy, personal_mode)
++        diagnostic_rows = []
+         n3_state={"rate":.10,"queue":[]}
+         income_history={2026:state.rows[-1].get("HH_cash_resource",income0)/ANCHOR}
+         policy_rows=[]
+@@ -683,6 +686,9 @@
+             executed, reason, growth, next_n3 = n3_state["rate"],"NOT_N3",None,n3_state
+             if policy=="N3":
+                 executed,reason,growth,next_n3=tp.n3_review(n3_state,year,income_history,False)
++            local_review_growth = growth
++            local_review_reason = reason
++            executed,reason,growth,next_n3 = diagnostic.review(year,executed,reason,growth,next_n3)
+             def bases(gross):
+                 return {tp.STD:gross*(1-food_share),tp.FOOD:gross*food_share,
+                         tp.EDU:None,tp.LAND:None,tp.RENT:None}
+@@ -964,7 +970,7 @@
+                     target.append(medical_vat)
+                 if personal_mode:
+                     items = income_sources(trial.cash_result, row)
+-                    personal = profile(year, items, effective, personal_mode)
++                    personal = profile(year, items, effective, personal_mode, addback=diagnostic.addback)
+                     target.append(personal["target"])
+                     guess = [*guess, personal_guess]
+                 errors=[v-u for u,v in zip(guess,target,strict=True)]
+@@ -1188,6 +1194,21 @@
+                            cash_delivery_household_consumption=row["HH_consumption"]-losses["household_orders"],
+                            cash_delivery_formation_real=invest,
+                            **{"cash_delivery_unpaid_"+key:value for key,value in losses.items()})
++            if diagnostic.mode:
++                nominal_formation = invest * d
++                formed, capital_price = diagnostic.formation(year,nominal_formation,d)
++                if diagnostic.investment_prices:
++                    # Settlement and expenditure GDP retain the native nominal invoice and price.
++                    # Only the physical capital obtained per nominal unit is overridden.
++                    invest = formed
++                    trial.Kc = opening.capital-dep+invest
++                    row["cash_delivery_formation_real"] = invest
++                diagnostic_rows.append(dict(year=year,mode=diagnostic.mode,
++                    investment_nominal=nominal_formation, investment_price=capital_price,
++                    native_price=d, investment_real=invest,
++                    capital_valuation_difference=invest-nominal_formation/d,
++                    local_review_growth=local_review_growth,local_review_reason=local_review_reason,
++                    addback=diagnostic.addback))
+             # Allocation is already completed. Close native stock once at the realized order amount.
+             caprow["agent_realized"]=invest
+             native_trace=dict(native_core_deflator=d,wage_bill=comp,
+@@ -1250,6 +1271,8 @@
+                     cash=sum(r["cash"] for r in cash_tax),unpaid=sum(r["unpaid"] for r in cash_tax),
+                     old_cash=sum(r["old_cash"] for r in cash_tax)))
+             state,prod,price,fin,medical=trial,opening,pp,fiscal,next_medical
++        if diagnostic.mode:
++            pd.DataFrame(diagnostic_rows).to_csv(eq/"Transmission_Diagnostic.csv",index=False)
+         if policy!="OFF":
+             pd.DataFrame(policy_rows).to_csv(eq/"Policy_Tax.csv",index=False)
+         if trade_enabled:

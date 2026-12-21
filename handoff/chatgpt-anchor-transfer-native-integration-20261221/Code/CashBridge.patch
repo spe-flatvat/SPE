@@ -1,0 +1,49 @@
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -23,7 +23,7 @@
+     return deposits
+ 
+ 
+-def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None):
++def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None, anchor_formation=None):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -38,12 +38,16 @@
+     if opening is None:
+         opening = dict(dep=split({s: ledger._open[(s, "DEP")][0] for s in ledger.A
+                                   if s != "FIN"}), arrears=[], ext=0.0, reserve={})
++    if anchor_formation is not None:
++        scheduled, anchor_tx, anchor_trace = anchor_formation.prepare(claims)
++    else:
++        scheduled = claims
+     closure = os.getenv("SPE_CLOSURE") == "ON"
+     if closure:
+         from Closure import carve_patient
+-        settlement_claims = carve_patient(claims, patient_claim)
++        settlement_claims = carve_patient(scheduled, patient_claim)
+     else:
+-        settlement_claims = claims
++        settlement_claims = scheduled
+     external_mode = os.getenv("SPE_EXTERNAL", "")
+     offset = 0.
+     if external_mode == "FULL" and os.getenv("SPE_NATIVE_ROW","") and os.getenv("SPE_DISCONTINUITY") != "OFFSET":
+@@ -213,7 +217,10 @@
+     gap = defaultdict(float)
+     if closure:
+         from Closure import operating_gap
+-        return closing, result, operating_gap(claims, result)
++        accepted_gap = operating_gap(claims, result)
++        if anchor_formation is not None:
++            anchor_formation.accept(anchor_tx,anchor_trace)
++        return closing, result, accepted_gap
+     for _, payer, payee, item, accrued, paid in result["ledger"]:
+         if item.startswith(("capex_purchase", "consumption_incl_vat")):
+             continue
+@@ -222,4 +229,6 @@
+     for _, payer, payee, _, _, amount in result["repayments"]:
+         gap[payer] -= amount
+         gap[payee] += amount
++    if anchor_formation is not None:
++        anchor_formation.accept(anchor_tx,anchor_trace)
+     return closing, result, gap

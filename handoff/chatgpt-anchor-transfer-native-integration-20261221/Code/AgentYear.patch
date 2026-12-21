@@ -1,0 +1,49 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -10,6 +10,7 @@
+ import sys
+ 
+ from Settlement import settle
++from NativeAnchorTransfer import ENABLED as ANCHOR_FORMATION, AnchorFormation
+ from NativeOpeningAudit import ENABLED as OPENING_AUDIT, NativeOpeningAudit, snapshot
+ from NativeGovernmentFunds import ENABLED as GOV_FUNDS, NativeGovernmentFunds
+ from NativeInvestmentPrice import MODE as INVEST_MODE, InvestmentPrice, realised
+@@ -334,7 +335,7 @@
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+-        row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None), external_config)
++        row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None), external_config, getattr(trial,"anchor_formation",None) if year==2026 else None)
+     if getattr(trial,"fin_sector_book",None) is not None:
+         from NativeSector import coupon_allocation
+         trial.cash_result["sector_coupon"]=coupon_allocation(
+@@ -599,9 +600,20 @@
+             raise ValueError("cash test requires closure and a single target sector")
+         if closure:
+             state.patient_claim = medical.rows[-1]["baseline_patient_model_trn"]
++        anchor_formation = None
++        if ANCHOR_FORMATION:
++            if not (cash_enabled and accounting and opening_audit):
++                raise ValueError("Anchor formation requires native cash settlement and opening-BS validation")
++            central_local=fa.loc[["CENTRAL","LOCAL"]]
++            anchor_formation=AnchorFormation(float(central_local.payroll.sum()),
++                float(central_local.supplies.sum()),state.m_ratio,
++                float(fa.loc[list(SCOPES),"other_revenue"].sum()),state.P["other_revenue_shares"])
++            state.anchor_formation=anchor_formation
+         financial_movements = []
+         if cash_enabled:
+             apply_cash(state, None, 2026)
++            if anchor_formation:
++                del state.anchor_formation
+             if opening_audit:
+                 opening_audit.initialise(state.led)
+                 opening_audit.accept(2026,state.led,state.cash_result)
+@@ -1410,6 +1422,8 @@
+         if personal_mode:
+             pd.DataFrame(personal_rows).to_csv(eq/"Personal_Tax.csv",index=False)
+             pd.DataFrame(personal_sources).to_csv(eq/"Personal_Income.csv",index=False)
++        if anchor_formation:
++            pd.DataFrame(anchor_formation.rows).to_csv(eq/"Anchor_Formation.csv",index=False)
+         if opening_audit:
+             for name, records in (("Opening_BS_Native",opening_audit.snapshots),
+                                   ("Opening_Counterpart_Checks",opening_audit.checks),

@@ -1,0 +1,108 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -10,6 +10,7 @@
+ import sys
+ 
+ from Settlement import settle
++from NativeInvestmentPrice import MODE as INVEST_MODE, InvestmentPrice, realised
+ from CorporateTax import MODE as CORP_MODE, controls as corp_controls, profile as corp_profile
+ from MedicalLink import initialize as initialize_medical
+ from tempfile import TemporaryDirectory
+@@ -68,7 +69,7 @@
+         if par["firm_beh"]:
+             from Growth import allocate
+             firm_replacement = min(firm_fin, d["F_fin_repl"])
+-            transfer, _, _ = allocate(gdp, s, firm_fin, firm_replacement, dep_real*defl,
++            transfer, _, _ = allocate(gdp, s, firm_fin, firm_replacement, dep_real*iv.get("native_investment_quote",defl),
+                                        max(0.,hh_c_ok),0.)
+             firm_r += transfer
+             hh_c_r -= transfer
+@@ -82,9 +83,10 @@
+     src=exact_patch(src,'L.settle_year(borrow_sectors=("NFC", "HH", "NPISH"), loan_limit=lim or None)',
+                     'L.settle_year(borrow_sectors=(), loan_limit=lim)')
+     src=exact_patch(src,'W_repl, W_exp = repl_w * defl, exp_w * defl',
+-                    """W_repl, W_exp = repl_w * defl, exp_w * defl
++                    """investment_quote = iv.get("native_investment_quote",defl)
++            W_repl, W_exp = repl_w * investment_quote, exp_w * investment_quote
+             if "native_authorized" in iv:
+-                ceiling = float(iv["native_authorized"]) * defl * bp.get("firm_cash_limit",1.)
++                ceiling = float(iv["native_authorized"]) * iv.get("native_investment_quote", defl) * bp.get("firm_cash_limit",1.)
+                 W_repl = min(W_repl, ceiling)
+                 W_exp = min(W_exp, max(0.,ceiling-W_repl))""")
+     if os.getenv("SPE_FISCAL_CASH") == "ON":
+@@ -682,6 +684,10 @@
+         theta=float(os.getenv("SPE_MED_INPUT_SHARE","0"))
+         if theta not in (0.,.46,.59):
+             raise ValueError("unsupported medical input share")
++        investment_prices = InvestmentPrice(ANCHOR)
++        investment_rows = []
++        if INVEST_MODE and (diagnostic.mode or not trade_enabled):
++            raise ValueError("Investment price route requires native deliveries and has its own scenario")
+         for year in range(2027,a.through+1):
+             executed, reason, growth, next_n3 = n3_state["rate"],"NOT_N3",None,n3_state
+             if policy=="N3":
+@@ -704,7 +710,8 @@
+             cap=caprow["capacity"]; dep=Growth.DEPRECIATION*opening.capital
+             pp=deepcopy(price)
+             ps=pp.begin(year,ANCHOR); d=ps["adjusted_deflator"]
+-            opening.reprice(caprow,ps)
++            investment_quote = investment_prices.quote(year,d)
++            opening.reprice(caprow,investment_prices.contract(year,ps))
+             if os.getenv("SPE_S1_INTERVENTION") == "INVESTMENT" and year == 2027:
+                 caprow["ordinary_authorized"] *= 0.5
+             medical.deflators[year-2026]=d
+@@ -865,6 +872,8 @@
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
+                 if CORP_MODE:
+                     iv["native_nfc_corporate_tax"] = nfc_central + nfc_local
++                if INVEST_MODE:
++                    iv["native_investment_quote"] = investment_quote
+                 iv["policy_merchant_price_factor"]=price_factor
+                 if cash_delivery:
+                     iv["cash_delivery_wedge"] = max(0.,delivery_wedge)
+@@ -1194,6 +1203,36 @@
+                            cash_delivery_household_consumption=row["HH_consumption"]-losses["household_orders"],
+                            cash_delivery_formation_real=invest,
+                            **{"cash_delivery_unpaid_"+key:value for key,value in losses.items()})
++            if INVEST_MODE:
++                # Invoice amounts are nominal. The existing output-price ledger
++                # remains the nominal reference; price conversion closes physical capital.
++                nominal_formation = sum(row[k] for k in ("HH_housing_inv","I_firm","I_gg","I_npish")) - losses["capital_orders"]
++                invest, trial.Kc, split = realised(nominal_formation, opening.capital, dep, investment_quote)
++                row["cash_delivery_formation_real"] = invest
++                firm_capex = [v for v in invoices if v["payer"] in ("NFC","FIN") and v["item"].startswith("capex_purchase")]
++                firm_cash = math.fsum(v["cash"] for v in firm_capex)
++                firm_credit = math.fsum(v["credit"] for v in firm_capex)
++                firm_cut = math.fsum(v["identified_unfulfilled"]+v["supply_short"] for v in firm_capex)
++                firm_order = row["F_fin_repl"]+row["F_fin_exp"]
++                firm_delivery = row["I_firm"] - firm_cut
++                firm_real = firm_delivery/investment_quote
++                if firm_real > firm_order/investment_quote+TOL:
++                    raise ValueError(("firm delivery exceeds cash-constrained order", year, firm_real, firm_order/investment_quote))
++                investment_rows.append(dict(year=year, investment_price=investment_quote,
++                    price_status="SNA_GFCF_TREND_PROXY", gdp_deflator=d, price_trend=investment_prices.growth,
++                    nominal_formation=nominal_formation, realised_formation=invest,
++                    gdp_price_conversion=nominal_formation/d, capital_open=opening.capital,
++                    capital_close=trial.Kc, depreciation=dep,
++                    b12_real_authorized=caprow["ordinary_authorized"],
++                    firm_real_wanted_replacement=row["F_repl_wanted"]/investment_quote,
++                    firm_real_wanted_expansion=row["F_exp_wanted"]/investment_quote,
++                    firm_expected_output=row["F_Yexp_real"], firm_funds_nfc=row["F_fund"],
++                    firm_nfc_share=row["D_business_share"], firm_nominal_replacement_order=row["F_fin_repl"],
++                    firm_nominal_expansion_order=row["F_fin_exp"], firm_real_financed=firm_order/investment_quote,
++                    firm_nominal_after_supply=row["I_firm"], firm_nominal_recognised=firm_delivery,
++                    firm_invoices_cash=firm_cash, firm_invoices_credit=firm_credit,
++                    firm_nominal_identified_undelivered=firm_cut, firm_real_formation=firm_real,
++                    **split))
+             if diagnostic.mode:
+                 nominal_formation = invest * d
+                 formed, capital_price = diagnostic.formation(year,nominal_formation,d)
+@@ -1352,6 +1391,8 @@
+         if personal_mode:
+             pd.DataFrame(personal_rows).to_csv(eq/"Personal_Tax.csv",index=False)
+             pd.DataFrame(personal_sources).to_csv(eq/"Personal_Income.csv",index=False)
++        if INVEST_MODE:
++            pd.DataFrame(investment_rows).to_csv(eq/"Investment_Price_Annual.csv",index=False)
+         if CORP_MODE:
+             pd.DataFrame(corp_rows).to_csv(eq/"Corporate_Tax_Diagnostic.csv",index=False)
+         pd.DataFrame(state.unpaid,columns=["year","debtor","creditor","item","accrued","unpaid"]).to_csv(eq/"Bilateral_Arrears.csv",index=False)

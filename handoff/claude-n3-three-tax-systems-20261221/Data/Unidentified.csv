@@ -1,0 +1,11 @@
+id,item,reason,handling
+U1,realised capital gains (securities/land),SNA has no realised-gain series; NTA return-based gains cover only filers,None carried; artificial vector only in Artificial_Structure_Check.csv
+U2,rent received (賃貸料 3.455),class not stated by N3 text (business? financial? separate),UNCLASSIFIED: reported, not taxed
+U3,gift tax base,national gift statistics not obtained,None
+U4,inheritance basic deduction and all-estate base,deduction undefined; only tax-bearing returns known,base = NTA tax-bearing taxable value (deduction-before); all-estate base None
+U5,income distribution / exemption threshold / loss-offset frequency,no distribution table obtained,coverage kappa 1.0/0.5 ILLUSTRATIVE_NOT_POLICY
+U6,split of existing 所得に課される税 into national and resident tax and by line,SNA aggregate only,REPLACE removes the whole item; line split by base share ASSUMPTION
+U7,pension and other non-wage income of households,not a line in the N3 text,excluded from base; reported nowhere as zero
+U8,estate/death dynamics 2027-2055,no projection series,scaled by Work nominal GDP ASSUMPTION
+U9,corporate retained profit / imputed rent / non-cash reinvestment as personal base,must not be mechanically personal base,EXCLUDED classes
+U10,timing of inheritance tax payment (10 months) and instalment,not modelled,same-year accrual and cash

@@ -1,0 +1,10 @@
+id,check,result,detail
+C01,COMMON scenario changes nothing,PASS,
+C02,2027 first-step phase is 1/6 of full and year 2032+ phase is 1,PASS,
+C03,GDP effect is exactly zero in every row,PASS,
+C04,ALL = WAGE_BUS + FIN + INHERIT (additivity of static lines),PASS,
+C05,household disposable delta = -income tax change; transfer = -inheritance change,PASS,
+C06,unpaid and arrears are zero (cash room not binding); mechanism is tested by hand vectors only,PASS,INFO: not evidence that arrears cannot arise
+C07,COEXIST gov change >= REPLACE gov change in every cell (replacement removes existing tax),PASS,
+C08,gift line and realised gains stay None in real run (not in results),PASS,Base_Formation.csv rows UNIDENTIFIED(None)
+C09,identified FY2024 income+resident tax equals SNA 33.237,PASS,

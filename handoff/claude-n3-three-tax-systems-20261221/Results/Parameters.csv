@@ -1,0 +1,11 @@
+name,value,status,note
+rates 30/30/20/40,WAGE .30 BUSINESS .30 FIN .20 INHERIT/GIFT .40,FORMAL_TEXT,N3 4.1
+deductions,none,FORMAL_TEXT(構想),所得控除はすべて廃止する構想; inheritance basic deduction undefined
+phase-in,linear 2027-2032,WORK_ASSUMPTION,text: 2026-2032 移行緩衝期に開始; steps undefined
+coverage kappa,1.0 / 0.5,ILLUSTRATIVE_NOT_POLICY,taxable share; exemptions undefined
+mode,REPLACE / COEXIST,DIAGNOSTIC_BOUNDS,replacement/coexistence with existing income and resident tax undefined
+E0 effective rate,0.113655,DERIVED,observed income+resident tax / identified gross base FY2024
+existing tax allocation to lines,by base share,ASSUMPTION,line-level existing yield unidentified
+base growth,IMPLIED: Work tax/E0; GDP_SCALED: x Work nominal GDP/2026,ASSUMPTION,two alternatives
+inheritance base growth,x Work nominal GDP/2026,ASSUMPTION,death/estate dynamics unidentified
+cash room,Work HH_cash_resource,WORK_STATE,weak bound; not binding in real run

@@ -1,0 +1,19 @@
+item,class,FY2024_trn,source_cell,status
+wages,WAGE,266.092900,2024i5_jp.xlsx!年度（１）!AF30,OBSERVED
+mixed_income,BUSINESS,9.568000,2024i5_jp.xlsx!年度（１）!AF24,OBSERVED
+interest_received,FIN,6.543700,2024i5_jp.xlsx!年度（１）!AF35,OBSERVED
+dividends,FIN,10.234300,2024i5_jp.xlsx!年度（１）!AF36,OBSERVED
+rent_received,UNCLASSIFIED,3.455400,2024i5_jp.xlsx!年度（１）!AF41,OBSERVED
+owner_occupied_surplus,EXCLUDED_IMPUTED,24.913400,2024i5_jp.xlsx!年度（１）!AF23,OBSERVED
+insurance_policyholder_income,EXCLUDED_NONCASH,9.377400,2024i5_jp.xlsx!年度（１）!AF38,OBSERVED
+pension_entitlement_income,EXCLUDED_NONCASH,2.434900,2024i5_jp.xlsx!年度（１）!AF39,OBSERVED
+fund_holder_income,EXCLUDED_NONCASH,0.675700,2024i5_jp.xlsx!年度（１）!AF40,OBSERVED
+employer_contributions,EXCLUDED_NOT_PERSONAL_INCOME,48.080300,2024i5_jp.xlsx!年度（１）!AF31,OBSERVED
+realised_gains,FIN,,,UNIDENTIFIED(None)
+income_taxes_existing(所得に課される税),EXISTING_TAX,33.237000,2024i5_jp.xlsx!年度（２）!AF9,OBSERVED (income + resident tax together; split not identified)
+other_current_taxes(その他の経常税),NOT_REPLACED,1.911800,2024i5_jp.xlsx!年度（２）!AF10,"OBSERVED, not touched"
+identified_gross_base(WAGE+BUSINESS+FIN),SUM,292.438900,,DERIVED
+average_effective_rate E0,RATIO,0.113655,,"DERIVED, assumption: constant over time"
+inheritance_taxable_value,INHERIT_BASE,21.6335,"NTA 令和5年分 相続税の申告事績 ⑤課税価格 216,335億円","OBSERVED(PDF text, tax-bearing returns; deduction-before value)"
+inheritance_tax_existing,INHERIT_EXISTING,3.0053,"NTA 令和5年分 相続税の申告事績 ⑥税額 30,053億円",OBSERVED(PDF text)
+gift_taxable_value,GIFT_BASE,,,UNIDENTIFIED(None): national gift tax statistics not obtained

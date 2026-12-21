@@ -1,0 +1,5 @@
+1. tests.py first run: 40/40 PASS (hand vectors fixed before the first execution of n3_tax.py). Test name V12 was loosely worded (OFF regression is share=0); wording retained, content verified.
+2. analyze.py first run failed: ValueError NaN. Cause: Work Annual.csv has empty tax ledger columns for 2026 (anchor year, diagnostics start 2027). Fix: years 2027-2055. No model or tolerance change.
+3. analyze.py second run: Checks PASS 7 / FAIL 2 (saved as Logs/analyze_first_run_checks.csv). C02 and C04 failed because the check tolerances (1e-9, 1e-6) were tighter than the 6-decimal rounding of the CSV output. The check tolerances were set to the output rounding (1e-6, 5e-6). This is a check precision correction, not a model tolerance change; the diagnostic values did not change.
+4. C07 initially contained a vacuous "or True"; replaced by a real cellwise comparison before the final run.
+5. Final: tests 40/40; Checks PASS 9 FAIL 0; rerun byte identical.

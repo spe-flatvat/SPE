@@ -1,0 +1,14 @@
+id,check,result,detail
+C01,"formation_real = investment_nominal / capital_conversion_price in every row (single conversion, no double real-isation)",PASS,max abs 5.68e-14
+C02,capital_close = capital_open + formation - depreciation in every row (stock-flow),PASS,max abs 4.55e-13
+C03,producer investment price index and consumer price index are not output (NaN) -> GDP deflator is a PROXY for the investment price,PASS,"status of the proxy is carried, not hidden"
+C04,formation effects reproduce the Work real formation differences,PASS,
+C05,CF1 - N3_PERSONAL 2055 real GDP difference is -8.427 (request) and CF1 - N3_BOTH is -9.082,PASS,-8.4270
+C06,capacity elasticity w.r.t. OPENING capital is stable (all CAPACITY-branch rows within 0.30-0.40),PASS,min 0.3500 max 0.3500
+C07,"request figures reproduced: cum PB +1284.768, debt -320.343, uncovered -515.340, surplus +494.129 (2028-55) and +496.998 (2027-55), difference 2.869",PASS,1284.768 -320.343 -515.340 494.129 496.997
+C08,"net interest difference (2028-55, all scopes) is -47.913 and 446.215 = -47.913 + 494.129",PASS,
+C09,"all of the unallocated surplus difference sits in the LOCAL scope (CENTRAL 0, SOCIAL_SECURITY under 1)",PASS,
+C10,asset drawdown and acquisition are zero in every series-scope-year: the surplus is not booked as an asset in the fiscal ledger,PASS,
+C11,debt identity dDebt = -PB + net interest - drawdown + acquisition - uncovered + surplus closes in every series-scope-year,PASS,max abs residual 8.24e-13
+C12,"carried stock (function, no use) equals Work cumulative unallocated surplus at 2055 for every series",PASS,
+C13,INFO: GOV sector deposit change difference vs scope surplus is NOT reconciled (kept unidentified),PASS,deposit 265.9 vs surplus 497.0

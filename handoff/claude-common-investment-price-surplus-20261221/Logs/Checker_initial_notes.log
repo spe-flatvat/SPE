@@ -1,0 +1,4 @@
+1. tests.py first run: 20/20 PASS (hand vectors fixed before the first execution of invest_surplus.py).
+2. analyze.py first run stopped: the branch column of the Work ledger was read through a numeric converter (NaN) in the GDP chain table, so the CAPACITY filter was empty and min() failed. Fixed by reading the string value (code defect of the checker, not a data or model issue). Same fix applied to Investment_Chain branch column.
+3. After the fix: Checks PASS 13 / FAIL 0; rerun byte identical; inputs 13/13 identical to git blobs.
+4. C13 is an INFO item (not a pass of reconciliation): GOV sector deposit change 265.9 vs scope surplus 497.0 stays unreconciled.

@@ -1,0 +1,13 @@
+id,finding,evidence,status
+E1,real formation = nominal investment / capital_conversion_price in every row; no double real-isation,Investment_Chain.csv; Checks C01,DERIVED
+E2,investment price index and consumer price index are not output: the GDP deflator is a PROXY for the investment goods price,Demand_Supply.csv NaN columns; Checks C03,UNIDENTIFIED (proxy labelled)
+E3,2055 BOTH-PERSONAL formation +0.412 = nominal volume -7.66 + price +8.07 (two large offsetting terms),Formation_Effects.csv,DERIVED
+E4,breakeven: nominal investment falls 5.97% (208.177 vs 221.390) while the GDP deflator falls 6.27%; if the investment price fell less than 5.97% the formation difference would be negative,Investment_Chain.csv,DERIVED
+E5,CF1 (baseline price for conversion) and BOTH (own GDP deflator) are the two extremes of investment-price pass-through; truth lies between and needs the investment price index,Settings.json; Formation_Effects.csv,DERIVED
+E6,CF1-BOTH real GDP -9.082 (2055) = 0.35 x ln change of opening capital (-98.8; cum formation -180.3 minus cum depreciation -76.6 = -103.7),GDP_Capital_Chain.csv; Checks C05 C06,DERIVED
+E7,replacement coverage in 2055: PERSONAL 96.5% / BOTH 96.4% / CF1 92.2%; expansion is 0 in 2055 and positive in 2035 (+5.0 / +6.2 / +4.2); desired_real exceeds capacity by 6-8% (capacity-bound: demand does not limit investment),Investment_Chain.csv,DERIVED
+E8,static one-year conversion differences (price-neutral -0.4 vs baseline-price -8.1 in 2055) are much smaller than the dynamic CF1 effect because capital compounds,Conversion_Candidates_Static.csv,DERIVED (static; not endogenous)
+E9,all unallocated surplus (+496.6 of 497.0) is LOCAL scope PB surplus; central issuance and uncovered need absorb the central PB gain (758.4 PB + 47.9 interest = 320.3 debt + 486.0 uncovered),Surplus_Attribution.csv; Checks C07-C11,DERIVED
+E10,no asset is booked for the surplus (drawdown and acquisition zero everywhere; local debt unchanged); only a memo cumulative stock exists,Fiscal_Scopes.csv; Checks C10 C12,DERIVED
+E11,GOV sector deposit change +265.9 vs surplus 497.0: gap 231.1 not reconciled,Surplus_Booking_Evidence.csv,UNIDENTIFIED
+E12,the earlier 'unexplained 446.215' = -47.913 central net interest + 494.129 local surplus: an artefact of consolidating scopes whose debt does not interact,Checks C08 C09,DERIVED

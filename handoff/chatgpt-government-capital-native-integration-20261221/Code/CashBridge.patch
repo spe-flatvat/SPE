@@ -1,0 +1,39 @@
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -42,6 +42,12 @@
+         scheduled, anchor_tx, anchor_trace = anchor_formation.prepare(claims)
+     else:
+         scheduled = claims
++    from NativeGovernmentCapital import MODE as capital_mode, prepare as prepare_capital
++    capital_book = None
++    if capital_mode and year == 2026:
++        if anchor_formation is None:
++            raise ValueError("Government capital requires S3a anchor formation")
++        scheduled, capital_book, capital_trace = prepare_capital(scheduled, anchor_trace)
+     closure = os.getenv("SPE_CLOSURE") == "ON"
+     if closure:
+         from Closure import carve_patient
+@@ -91,7 +97,7 @@
+         raise ValueError("Claude integration requires the full asset route")
+     accounting = os.getenv("SPE_GOV_ACCOUNTING") == "ON"
+     noncash = ("imputed_contribution_unclassified_payer",)
+-    if os.getenv("SPE_GOV_INCOME") in ("PAYROLL", "FULL"):
++    if capital_book is not None or os.getenv("SPE_GOV_INCOME") in ("PAYROLL", "FULL"):
+         noncash += ("government_imputed_compensation",)
+     if primary == "FULL":
+         noncash += (REINVEST,)
+@@ -215,6 +221,14 @@
+     # Orders and financing transactions are excluded from the operating-income
+     # correction. Repayments move cash without creating new income or output.
+     gap = defaultdict(float)
++    if capital_book is not None:
++        from NativeGovernmentCapital import accept as accept_capital
++        try:
++            accept_capital(capital_book, capital_trace, opening, closing, result, financing)
++        except Exception:
++            capital_book.discard()
++            raise
++        anchor_trace.update(capital_trace)
+     if closure:
+         from Closure import operating_gap
+         accepted_gap = operating_gap(claims, result)

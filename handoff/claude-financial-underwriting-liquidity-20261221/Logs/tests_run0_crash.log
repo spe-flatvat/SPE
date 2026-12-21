@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/claude/spe/handoff/claude-financial-underwriting-liquidity-20261221/Code/tests.py", line 58, in <module>
+    L = U.UnderwritingLedger(enabled=True); L.trial(2045, U.underwrite_year(46.0, 2.0, 0.0, 8.0, 10.0, 10.0)); t("T15 ON commit", True, L.commit()); raises("T15 year twice", lambda: L.trial(2045))
+                                                                                                                                                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/spe/handoff/claude-financial-underwriting-liquidity-20261221/Code/tests.py", line 10, in raises
+    try: f(); R.append([name, "UnderwritingError", "no error", "FAIL"])
+         ~^^
+  File "/home/claude/spe/handoff/claude-financial-underwriting-liquidity-20261221/Code/tests.py", line 58, in <lambda>
+    L = U.UnderwritingLedger(enabled=True); L.trial(2045, U.underwrite_year(46.0, 2.0, 0.0, 8.0, 10.0, 10.0)); t("T15 ON commit", True, L.commit()); raises("T15 year twice", lambda: L.trial(2045))
+                                                                                                                                                                                      ~~~~~~~^^^^^^
+TypeError: UnderwritingLedger.trial() missing 1 required positional argument: 'result'

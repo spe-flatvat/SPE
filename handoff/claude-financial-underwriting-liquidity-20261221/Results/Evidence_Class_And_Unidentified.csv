@@ -1,0 +1,10 @@
+item,class,treatment,note
+"pool size (reserves, encumbered, deposits) per year",NOT_IN_FIXED_OUTPUT,None,only approved x 0.20 is exact in binding years
+"competing candidates (domestic loans, external claims) liquidity use per year",NOT_IN_FIXED_OUTPUT,None,decides the order effect on the government-bond residual
+"liq_min 0.15, leak 0.05, k_min 0.0371","ASSUMPTION (diagnostic, model constants)",kept,not calibrated here
+"insurer pool size and funds source per year (custody liability, benefits, reserves)",NOT_IN_FIXED_OUTPUT,None,ins_actual = capacity only in binding years
+capital constraint (k_min) binding,NOT OBSERVED IN LEDGER,None,0 CAPITAL reasons
+F and N3 anchor/control underwriting columns,ABSENT (only C12/C123 pairs have them),None,debt-gap pairs for F/N3 limited to C123 vs C12
+observed holders by sector 2025CY,OBSERVED (BOJ FoF),used,Observed_Government_Bond_Holders_2025CY.csv
+"observed insurance + private pension debt securities 236.9, flow -2.1 (2025)",OBSERVED,used,Observed_Insurance_Pension_Scope.csv
+pool total of insurer purchases about 34.2 over 2027-2055,MODEL,reported,Insurance_And_Bank_Window_Totals.csv

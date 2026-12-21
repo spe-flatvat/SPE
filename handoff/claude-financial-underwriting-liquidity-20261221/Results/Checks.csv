@@ -1,0 +1,26 @@
+id,description,status,detail
+C01,fixed inputs identical to git blobs,PASS,14/14
+C02,ledger identity settled = bank+hh+nfc+ins (290 series-years),PASS,value=1.051e-09 tol=1e-08
+C03,ledger identity unabsorbed = offer - settled,PASS,value=7.105e-15 tol=1e-08
+C04,ledger identity unraised = above_frame + unabsorbed,PASS,value=1.421e-14 tol=1e-08
+C05,ledger size,PASS,"290 rows, 10 series"
+C06,BOJ underwriting and reserves added are zero in every row (prohibitions kept),PASS,
+C07,"frame regime REF_FY19, ratio 0.06569993, previous backlog 0 in every row",PASS,
+C08,bank reasons observed,INFO,"['APPROVED', 'PARTIAL_LIQUIDITY', 'REJECT_LIQUIDITY'] (capital never binds in the ledger)"
+C09,current rule reproduced: settled,PASS,value=6.594e-10 tol=1e-08
+C10,current rule reproduced: unabsorbed,PASS,value=6.594e-10 tol=1e-08
+C11,bank reasons reproduced,PASS,290/290
+C12,bank request = offer - hh - nfc,PASS,value=1.295e-09 tol=1e-08
+C13,model constants equal the fixed credit_choice.py,PASS,"('0.0371', '0.15', '0.05')"
+C14,debt-gap yearly identity residual,PASS,value=3.553e-15 tol=1e-08
+C15,SQ 2055 debt gap reproduces -41.377,PASS,value=2.724e-04 tol=6e-04
+C16,opening gap + PB + interest/other + unfunded = gap (all pairs),PASS,value=8.882e-16 tol=1e-08
+C17,SQ material years and share (request: 96.4% in 2045-47),PASS,"2045,2046,2047 0.9639"
+C19,SQ 2044-2048: d_bank + d_ins + d_hh... : cum d_unabsorbed = -(d_bank + d_ins + d_hh_nfc) (offer equal),PASS,value=-6.254e-10 tol=1e-08
+C20,insurer cumulative purchases equal across SQ series (finite pool),PASS,34.174-34.325
+C21,artificial tests,PASS,82/82
+C22,every counterfactual row is labelled not actual funds,PASS,102 rows
+C23,non-additivity present (both-bank-ins != 0 in binding years),INFO,102/102 rows non-additive; relaxing either constraint alone closes the whole gap when the other is binding
+C24,diagnostic re-run is byte-identical,PASS,"14 identical, differing: []"
+C25,F and N3 anchor/control underwriting columns are absent from the fixed ledger,INFO,debt-gap pairs for F/N3 limited to C123 vs C12 (None kept for the rest)
+C26,"NOT ACHIEVED: 51-series recompute, native integration, dynamic 30-year causality, adoption of any change",INFO,static ledger decomposition and counterfactual arithmetic only

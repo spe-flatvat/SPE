@@ -1,0 +1,83 @@
+test,expected,got,result
+T01 raw,30.0,30.0,PASS
+T01 free,30.0,30.0,PASS
+T01 capacity,150.0,150.0,PASS
+T01b raw negative,-15.0,-15.0,PASS
+T01b free,0.0,0.0,PASS
+T01b capacity,0.0,0.0,PASS
+T01c negative reserves,UnderwritingError,UnderwritingError,PASS
+T02 approved,0.0,0.0,PASS
+T02 reason,REJECT_LIQUIDITY,REJECT_LIQUIDITY,PASS
+T02 required,8.6374,8.6374,PASS
+T02 margin,-8.6374,-8.6374,PASS
+T02 shortfall,43.187,43.187,PASS
+T03 approved,40.0,40.0,PASS
+T03 reason,PARTIAL_LIQUIDITY,PARTIAL_LIQUIDITY,PASS
+T03 liq_used,8.0,8.0,PASS
+T03 shortfall,4.0,4.0,PASS
+T03 margin,-0.8,-0.8000000000000007,PASS
+T04 approved,5.390835579514825,5.390835579514825,PASS
+T04 reason,PARTIAL_CAPITAL,PARTIAL_CAPITAL,PASS
+T04 liq_used,1.0781671159029649,1.0781671159029649,PASS
+T05 approved,5.0,5.0,PASS
+T05 reason,APPROVED,APPROVED,PASS
+T05 liq,1.0,1.0,PASS
+T05 cap,0.1855,0.1855,PASS
+T06 use,4.0,4,PASS
+T06 left,6.0,6,PASS
+T06b use,10.0,10,PASS
+T06b left,0.0,0,PASS
+T07 cum A,25.0,25.0,PASS
+T07 cum B,25.0,25.0,PASS
+T07 A third year,1.06,1.0600000000000005,PASS
+T07 B third year,12.253,12.253,PASS
+T08 bank,0.0,0.0,PASS
+T08 ins,11.679,11.679,PASS
+T08 settled,15.215,15.215,PASS
+T08 unabsorbed,31.508,31.508,PASS
+T08 bank reason,REJECT_LIQUIDITY,REJECT_LIQUIDITY,PASS
+T08 ins binding,True,True,PASS
+T08 entries balanced,True,True,PASS
+T08 GOV bond liability = settled,15.215,15.215,PASS
+T09 bank,40.0,40.0,PASS
+T09 ins,4.0,4.0,PASS
+T09 unabsorbed,0.0,0.0,PASS
+T09 bank reason,PARTIAL_LIQUIDITY,PARTIAL_LIQUIDITY,PASS
+T09 ins pool left,6.0,6.0,PASS
+T09 FIN deposit created = bank purchase,40.0,40.0,PASS
+T10 unabsorbed,3.0,3.0,PASS
+T10 ins binding,True,True,PASS
+T11 BOJ authority,UnderwritingError,UnderwritingError,PASS
+T12 bank relax 10: unabsorbed,21.508,21.508,PASS
+T12 ins relax 50: unabsorbed,0.0,0.0,PASS
+T12 both: unabsorbed,0.0,0.0,PASS
+T12 counterfactual flag,True,True,PASS
+T12 no entries,[],[],PASS
+T12 effect bank,-10.0,-10.0,PASS
+T12 effect ins,-31.508,-31.508,PASS
+T12 effect both,-31.508,-31.508,PASS
+T12 non-additivity,10.0,10.0,PASS
+T12b non-additivity example,31.508,31.508,PASS
+T13 approved None,,,PASS
+T13 reason,UNIDENTIFIED,UNIDENTIFIED,PASS
+T13b placement not computable,UnderwritingError,UnderwritingError,PASS
+T14 total,44.417,44.417,PASS
+T14 automatic funding,0.0,0.0,PASS
+T15 OFF commit False,False,False,PASS
+T15 OFF nothing committed,{},{},PASS
+T15 ON commit,True,True,PASS
+T15 year twice,UnderwritingError,UnderwritingError,PASS
+T15 counterfactual commit,UnderwritingError,UnderwritingError,PASS
+T15 commit without trial,UnderwritingError,UnderwritingError,PASS
+T15 2046 commit,True,True,PASS
+T15 committed years,"[2045, 2046]","[2045, 2046]",PASS
+T16 FIN entries balanced,True,True,PASS
+T16 HH entries balanced,True,True,PASS
+T16 negative,UnderwritingError,UnderwritingError,PASS
+T17 gap t1,-2.0,-2,PASS
+T17 gap t2,-7.0,-7,PASS
+T17 d_need t2,-6.0,-6,PASS
+T18 hh,3.0,3.0,PASS
+T18 nfc,2.0,2.0,PASS
+T18 bank,15.0,15.0,PASS
+T18 ins,0.0,0.0,PASS

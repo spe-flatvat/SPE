@@ -1,0 +1,6 @@
+output,content,file,purpose
+bank pool trace per year,"free liquidity before government-bond candidate, after domestic loans, after external claims, after government bonds; free capital likewise",Fiscal_Cap_Annual.csv,"allows exact margins in every year, not only binding years"
+bank balance sheet items,"reserves, encumbered, customer deposits, loans, bond holdings (banks only, excluding central bank and insurers)",Annual.csv,separates deposit liabilities from free funds
+insurer/pension pool trace,"opening custody funds, benefits/reserve deduction, purchase intent cap, purchase, closing pool",Fiscal_Cap_Annual.csv,currently only the purchase is visible
+decision margin flags,margin_liq and flag when |margin| < 5% of requirement,Fiscal_Cap_Annual.csv,marks knife-edge years
+"comparator underwriting columns for F, N3, N3 replacement",same columns as SQ for the BS-control and anchor series,Fiscal_Cap_Annual.csv,debt-gap decomposition for all four bases

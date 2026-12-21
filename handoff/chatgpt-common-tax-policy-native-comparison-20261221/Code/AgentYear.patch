@@ -1,0 +1,87 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -175,6 +175,9 @@
+             hh_committed = repay + iv["credit_repay_hh"] + max(0.,iv.get("external_hh_spend",0.))
+             hh_c_des, hh_c_limit, hh_available_cash, hh_trace = consumption(
+                 st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, self.apc0, L.A["HH"]["BOND"])
++            price_factor = iv.get("policy_merchant_price_factor",1.)
++            hh_c_des *= price_factor
++            hh_c_limit = min(hh_available_cash, hh_c_limit * price_factor)
+             # The enlarged withdrawal pool covers consumption only. Housing retains its legacy funding envelope.
+             avail_h = max(hh_c_limit, min(max(0.,avail_h), hh_available_cash))
+             fund_h = avail_h + room_h
+@@ -637,7 +640,31 @@
+         fiscal_out.extend(dict(row,year=2026,scope=s) for s,row in fin.items())
+         eq=a.out
+         eq.mkdir(parents=True,exist_ok=True)
++        import tax_policy as tp
++        policy=os.getenv("SPE_NATIVE_TAX_POLICY","OFF")
++        if policy not in ("OFF","SQ","F","N3"):
++            raise ValueError(policy)
++        food_share=.25
++        if policy!="OFF":
++            reference_tax=pd.read_csv(os.environ["SPE_TAX_FIXED_DIAGNOSTIC"])
++            held=reference_tax.loc[(reference_tax.policy=="SQ") &
++                (reference_tax.food_share_diag==food_share)].set_index("year").vat_remainder_unidentified_held
++        n3_state={"rate":.10,"queue":[]}
++        income_history={2026:state.rows[-1].get("HH_cash_resource",income0)/ANCHOR}
++        policy_rows=[]
+         for year in range(2027,a.through+1):
++            executed, reason, growth, next_n3 = n3_state["rate"],"NOT_N3",None,n3_state
++            if policy=="N3":
++                executed,reason,growth,next_n3=tp.n3_review(n3_state,year,income_history,False)
++            def bases(gross):
++                return {tp.STD:gross*(1-food_share),tp.FOOD:gross*food_share,
++                        tp.EDU:None,tp.LAND:None,tp.RENT:None}
++            if policy!="OFF":
++                rates=[tp.rate_policy(policy,year,k,executed) for k in (tp.STD,tp.FOOD)]
++                price_factor=(1+(1-food_share)*rates[0]+food_share*rates[1])/(1.1-.02*food_share)
++            else:
++                price_factor=1.
++
+             opening=deepcopy(prod)
+             labor=float(demo.loc[year,"L_used"])
+             caprow=opening.open(year,labor,math.nan)
+@@ -714,6 +741,13 @@
+                          population=scale.population,age65=scale.elderly,age75=scale.age75,
+                          medical=med_index)
+                 rules={s:fq["components"](fa.loc[s],idx,"CENTRAL_ESTIMATE") for s in SCOPES}
++                if policy!="OFF":
++                    gross=max(0.,c-p["owner_service_ratio"]*real*d)
++                    vat=tp.vat_year(policy,year,bases(gross),executed)
++                    vat_total=vat["total"]+float(held.loc[year])
++                    before=sum(v["consumption_tax"] for v in rules.values())
++                    for v in rules.values():
++                        v["consumption_tax"] *= vat_total/before
+                 if diagnosis or trade_enabled:
+                     old_tax = sum(v["corporate_tax"] for v in rules.values())
+                     if old_tax <= 0.:
+@@ -767,6 +801,7 @@
+                 n.update({key:sum(v[key] for v in rules.values()) for key in taxes})
+                 iv=dict(capacity=cap,depreciation=dep,capital_open=opening.capital,
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
++                iv["policy_merchant_price_factor"]=price_factor
+                 if cash_delivery:
+                     iv["cash_delivery_wedge"] = max(0.,delivery_wedge)
+                 if trade_enabled:
+@@ -1106,7 +1141,20 @@
+                 for key in cash_tables:
+                     cash_tables[key].extend(trial.cash_result[key])
+             capture_financial_movements(trial.led)
++            if policy!="OFF":
++                n3_state=next_n3
++                income_history[year]=row["HH_cash_resource"]/d
++                vat=trial_values["vat"]
++                cash_tax=[r for r in tax_sources(year,trial.cash_result) if r["source"]=="consumption_tax"]
++                policy_rows.append(dict(year=year,policy=policy,rate_standard=rates[0],rate_food=rates[1],
++                    n3_planned=tp.rate_n3_planned(year) if policy=="N3" else None,
++                    n3_reason=reason,n3_prior_growth=growth,n3_queue=repr(n3_state["queue"]),
++                    price_factor=price_factor,identified_vat=vat["total"],remainder_held=float(held.loc[year]),
++                    cash=sum(r["cash"] for r in cash_tax),unpaid=sum(r["unpaid"] for r in cash_tax),
++                    old_cash=sum(r["old_cash"] for r in cash_tax)))
+             state,prod,price,fin,medical=trial,opening,pp,fiscal,next_medical
++        if policy!="OFF":
++            pd.DataFrame(policy_rows).to_csv(eq/"Policy_Tax.csv",index=False)
+         if trade_enabled:
+             pd.DataFrame(trade_rows).to_csv(eq/"Trade_Invoices.csv",index=False)
+             pd.DataFrame(trade_roll).to_csv(eq/"Trade_Credit_Roll.csv",index=False)

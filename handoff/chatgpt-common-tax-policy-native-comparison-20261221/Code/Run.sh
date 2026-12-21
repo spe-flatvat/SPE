@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd)
+export OPENBLAS_NUM_THREADS=1 SPE_BANK_CB=M1 SPE_S1_CASH_DELIVERY=DIAGNOSTIC SPE_TRADE_DAYS=2
+export SPE_TAX_FIXED_DIAGNOSTIC="$root/result/Code/Fixed_Tax_Diagnostic.csv"
+export SPE_NATIVE_TAX_POLICY="$1"
+exec bash "$root/handoff/chatgpt-bank-central-bank-liquidity-native-integration-20261220/Code/Cases.sh" "$root" C1E1D2 "$root/runs/${2:-$1}"

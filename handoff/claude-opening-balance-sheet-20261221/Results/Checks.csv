@@ -1,0 +1,23 @@
+id,check,result,detail
+C01,opening values with an observed/derived cell basis match,PASS,13/13 within 6e-5 trn
+C02,model-fixed / unidentified rows are not given an observed value,PASS,6 rows kept as model-fixed or unidentified
+C03,counterpart gap DEP open2026 = 0,PASS,2.27e-13
+C04,counterpart gap LOAN open2026 = 0,PASS,0.00e+00
+C05,counterpart gap BOND open2026 = 0,PASS,0.00e+00
+C06,counterpart gap FUND open2026 = 0,PASS,0.00e+00
+C07,OTHER open2026 has no counter-liability (gap = sum of assets),INFO,2684.7123
+C08,sum of sector financial net open2026 excluding OTHER distortion,INFO,sum 2684.7123 (OTHER assets are one-sided so the sum is non-zero)
+C09,counterpart gap DEP open2027 = 0,PASS,0.00e+00
+C10,counterpart gap LOAN open2027 = 0,PASS,0.00e+00
+C11,counterpart gap BOND open2027 = 0,PASS,0.00e+00
+C12,counterpart gap FUND open2027 = 0,PASS,0.00e+00
+C13,OTHER open2027 has no counter-liability (gap = sum of assets),INFO,2684.7123
+C14,sum of sector financial net open2027 excluding OTHER distortion,INFO,sum 2684.7123 (OTHER assets are one-sided so the sum is non-zero)
+C15,asset-linked and E1 balance sheets identical for 2026 rows,PASS,
+C16,4 target series share one opening tuple,PASS,
+C17,GOV pool / SS 2027 opening identical across 4 series,PASS,
+C18,35 series share one 2026 tuple,INFO,3 distinct tuples across 35 series (non-target diagnostic series differ)
+C19,2026 deposit transition: asset change = FIN liability change,PASS,-5.429699
+C20,D2 candidate keeps DEP counterpart gap 0 and is not marked established,PASS,GOV net +97.0657; FIN net -97.0657
+C21,model GOV+SS deposits vs observed GG deposits,INFO,8.167 vs 105.233 trn: not reconciled; UNID 105.760 overlap unresolved
+C22,artificial tests,PASS,17/17

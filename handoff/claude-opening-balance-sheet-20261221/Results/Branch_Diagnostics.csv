@@ -1,0 +1,6 @@
+branch,status,description,amount_or_difference,dep_counterpart_gap_after,opening_net_effect,blocking_issue,note
+D0_OFF_existing,established,existing 2027 opening kept,0.0,0.0,,,no change
+D1_observed_pair_replacement_HH_NFC,established(no-op),"HH/NFC DEP, LOAN, BOND, FUND equal the 2025FY observed cells at 2026 opening",0.0,0.0,,,difference 0 within rounding: replacement changes nothing
+D2_candidate_GG_deposit_to_observed,NOT_ESTABLISHED(candidate arithmetic only),GOV+SS deposits 8.1670 -> observed 105.2327; FIN liability +97.0657,97.06571384421306,0.0,GOV net +97.0657; FIN net -97.0657,overlap with model UNID deposit 105.7604 (2026 base-year residual) unresolved; split central/local/SS only 2024CY; no free funds,hold for native use
+D3_candidate_UNID_to_GG_reclassification,NOT_ESTABLISHED(no evidence of origin),UNID deposit 105.7604 vs observed GG deposit gap 97.0657,8.694661111590378,0.0,,proximity of amounts is not evidence; UNID is a 2026 base-year flow residual,hold
+D4_candidate_GOV_SS_split_by_SNA_share,NOT_ESTABLISHED(different date/boundary),model GOV 2.6319/SS 5.5351; SNA 2024CY SS share 0.1488 would give SS 1.2156,-4.3194950542878665,0.0,,"model SS share 0.678 vs SNA 0.149; the model SS account is a settlement deposit, not the SNA cash and deposits",hold

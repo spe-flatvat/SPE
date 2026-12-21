@@ -1,0 +1,55 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -652,6 +652,8 @@
+         n3_state={"rate":.10,"queue":[]}
+         income_history={2026:state.rows[-1].get("HH_cash_resource",income0)/ANCHOR}
+         policy_rows=[]
++        med_overlay=policy=="F" and os.getenv("SPE_F_MED_DIAGNOSTIC")=="ON"
++        from FBroadening import medical_tax
+         for year in range(2027,a.through+1):
+             executed, reason, growth, next_n3 = n3_state["rate"],"NOT_N3",None,n3_state
+             if policy=="N3":
+@@ -717,9 +719,14 @@
+                 credit_start = 6 + int(bool(diagnosis or trade_enabled))
+                 guess[credit_start] = max(0.,guess[credit_start] + abs(seed))
+                 guess[credit_start + 1] = max(0.,guess[credit_start + 1] + abs(seed))
++            if med_overlay:
++                guess.append(0.)
+             if cash_delivery:
+                 guess.append(0.)
+             def evaluate(guess, delivery_wedge):
++                medical_vat_guess=guess[-1] if med_overlay else 0.
++                if med_overlay:
++                    guess=guess[:-1]
+                 without_cb = guess[:-1] if cb_mode else guess
+                 base_guess = without_cb[:-1] if pension_mode else without_cb
+                 cb_receipt = 0.
+@@ -744,7 +751,7 @@
+                 if policy!="OFF":
+                     gross=max(0.,c-p["owner_service_ratio"]*real*d)
+                     vat=tp.vat_year(policy,year,bases(gross),executed)
+-                    vat_total=vat["total"]+float(held.loc[year])
++                    vat_total=vat["total"]+float(held.loc[year])+max(0.,medical_vat_guess)
+                     before=sum(v["consumption_tax"] for v in rules.values())
+                     for v in rules.values():
+                         v["consumption_tax"] *= vat_total/before
+@@ -890,6 +897,10 @@
+                 if cb_mode:
+                     cb_next, cb_trace, cb_journal=trial.cash_result["cb_plan"]
+                     target.append(cb_trace["treasury_receipt"])
++                medical_gross, medical_vat = medical_tax(year,trial.cash_result["ledger"]) if med_overlay else (0.,0.)
++                if med_overlay:
++                    guess=[*guess,medical_vat_guess]
++                    target.append(medical_vat)
+                 errors=[v-u for u,v in zip(guess,target)]
+                 finance = [r[key] for r in fiscal.values()
+                            for key in ("pb","tax","debt_close","primary_expenditure")]
+@@ -1150,6 +1161,8 @@
+                     n3_planned=tp.rate_n3_planned(year) if policy=="N3" else None,
+                     n3_reason=reason,n3_prior_growth=growth,n3_queue=repr(n3_state["queue"]),
+                     price_factor=price_factor,identified_vat=vat["total"],remainder_held=float(held.loc[year]),
++                    medical_domestic_cash_base=trial_values["medical_gross"],
++                    medical_output_vat=trial_values["medical_vat"],
+                     cash=sum(r["cash"] for r in cash_tax),unpaid=sum(r["unpaid"] for r in cash_tax),
+                     old_cash=sum(r["old_cash"] for r in cash_tax)))
+             state,prod,price,fin,medical=trial,opening,pp,fiscal,next_medical

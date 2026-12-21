@@ -1,0 +1,14 @@
+id,finding,evidence (fixed output),status
+E1,real GDP equals capacity in all N3 replacement/50% scenarios (CAPACITY branch every year); COEXIST switches to DEMAND branch from 2031 (21 of 29 years),Convergence.csv branch; Branch_Summary.csv,DERIVED_FROM_FIXED_OUTPUT
+E2,capacity = A x K(t-1)^0.35: implied elasticity is 0.3500 in every CAPACITY-branch year (other factors identical across series),Bridge_Annual.csv implied_elasticity_lagK; Checks C09,DERIVED (functional form not read from code; identified by the data)
+E3,BOTH 2055 real GDP +0.655 is capital-driven: dK(2054..)=+7.10 (+0.42%) x 0.35 = +0.14% of capacity,Bridge_Annual.csv,DERIVED
+E4,capital gain comes from lower prices: nominal firm investment falls (-9.3 in 2055) but deflated investment rises (+0.35 real proxy; Work real formation +0.41),Bridge_Annual.csv d_firm_investment_real_proxy; Checks C10,PROXY (GDP deflator used; investment deflator not in outputs)
+E5,household consumption -18.305 nominal in 2055 is price level: real proxy +0.049,Bridge_Annual.csv d_cons_real_proxy,PROXY (GDP deflator; the consumption deflator and the nominal/real unit of cash_delivery_household_consumption are not stated in Annual.csv; read as nominal because formation columns carry _real)
+E6,nominal GDP -46.66 (2055) = volume +1.13 + price -47.72 + cross,Bridge_Annual.csv price_volume,DERIVED (exact identity)
+E7,price level fall: 2032-2040 partly the N3 consumption-tax pause (BOTH 10% vs 13% in 2034-35); from 2045 mostly non-VAT (ex-VAT dln P -3.6% in 2045; -6.5% in 2055),Bridge_Annual.csv d_ln_*; Policy_Decisions.csv,DERIVED
+E8,household cash resource falls 29.7 (2030), 50.5 (2035), 36.6 (2045) and is +0.4 in 2055; cumulative household deposit change is -781 by 2055; consumption volume proxy is not reduced,Bridge_Annual.csv d_hh_cash_resource cum_d_hh_deposit,DERIVED (aggregate only; distribution unknown)
+E9,realised income-tax gain 48.54 (2055) is 6.42 below the static yield 54.96 on unchanged bases (wage base -20.6 or -6.2%),Tax_Base_Feedback.csv,DERIVED
+E10,PB +58.27 (2055) = tax +41.98 (income +48.54 corporate -0.93 consumption -2.34 other -3.28) + non-tax remainder +16.29 (spending/interest/social security: composition not in outputs),Bridge_Annual.csv,DERIVED + UNIDENTIFIED remainder
+E11,cumulative PB +1284.8 gives debt -320.3 only: -4.19 (2027) + (-1277.7 PB) + 515.3 (lower uncovered need) + 446.2 (unidentified remainder X),Checks C12,DERIVED (X is not interest by assumption)
+E12,dose response 2055: HALF/BOTH = real GDP 0.33, consumption 0.34, income tax 0.53, PB 0.50; LABOR/BOTH ~ 0.99-1.00 (financial line is small),Dose_Response_2055.csv,DERIVED
+E13,request-reported 2055 differences are N3_BOTH minus N3_PERSONAL (replacement 100%),Checks C01 C02,DERIVED

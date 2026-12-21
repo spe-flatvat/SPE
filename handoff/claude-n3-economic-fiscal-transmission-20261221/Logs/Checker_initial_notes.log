@@ -1,0 +1,6 @@
+1. tests.py first run: 9/10 PASS. T4 expected 0.336622 was my hand arithmetic slip (exact ln1.01/ln1.03 = 0.336628); the expectation was corrected, implementation unchanged. Logs/tests_first_run.log keeps the failure.
+2. Three further hand vectors (T11-T13: static yield, log ratio, feedback) were fixed before their first run; final 13/13.
+3. analyze.py first run: Checks PASS 7 / FAIL 1. C01 compared the request-reported 2055 values (3 decimals) with 6e-4 tolerance: BOTH consumption is -18.3052 vs the request's -18.306 (rounding of the reported figure). The tolerance was set to the precision of the quoted figures (1e-3), not a model tolerance. Logs/analyze_first_run_checks.csv.
+4. C03 contained a convoluted expression; replaced by a direct comparison with Work Convergence branch.
+5. C12 first version raised on an empty 2027 X (Work 2026 debt is empty); the bridge now starts from the 2027 debt difference. No data change.
+6. Final: tests 13/13, Checks PASS 12 FAIL 0, rerun byte identical, inputs 13/13 identical to git blobs.

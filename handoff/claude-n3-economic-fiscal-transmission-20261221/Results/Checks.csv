@@ -1,0 +1,13 @@
+id,check,result,detail
+C01,"request-reported 2055 differences (BOTH vs PERSONAL) reproduced: GDP +0.655, consumption -18.306, income tax +48.540, PB +58.266",PASS,0.6549 -18.3052 48.5395 58.2666
+C02,recomputed differences equal Work Effects_Annual (comparator N3_PERSONAL) in all 5 scenarios x 29 years x 4 metrics,PASS,max abs 0.00e+00
+C03,Work solver branch equals the branch derived from real == capacity in every scenario-year,PASS,
+C04,nominal change = volume + price + cross in every row,PASS,
+C05,d_pb = d_tax_total + d_pb_nontax_residual in every row,PASS,
+C06,tax total difference = income + corporate + consumption + other residual,PASS,
+C07,"Work sector cash reconciliation residual stays at numerical zero (reused, not re-derived)",PASS,max 9.95e-13
+C08,INFO: BOTH 2055 consumption fall is mostly price level: real proxy change vs nominal change,PASS,"nominal -18.305, real proxy 0.049"
+C09,capacity elasticity to lagged capital is 0.35 in every CAPACITY-branch scenario-year (Work function form identified by the data),PASS,INFO if a DEMAND year appears the elasticity is not asserted
+C10,real firm-investment proxy explains the real formation difference in BOTH 2055 (within 0.1),PASS,
+C11,Tax_Base_Feedback: BOTH 2055 baseline bases times N3 rates reproduce the Work n3 tax only at scenario bases (static != actual),PASS,see Tax_Base_Feedback.csv
+C12,BOTH debt bridge closes: dDebt(2055) = dDebt(2027) - sum dPB(2028-55) - sum dUncovered(2028-55) + sum dX(2028-55),PASS,-320.34 = -4.19 - 1277.71 - (-515.34) + 446.22

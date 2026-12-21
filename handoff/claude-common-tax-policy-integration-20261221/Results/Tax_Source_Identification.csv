@@ -1,0 +1,8 @@
+source,observed_FY2024_trn,modelled_2027_trn,base_in_fixed_ledger,status,note
+consumption_tax(VAT),31.9355,26.90233733,"HH market consumption (delivered), import content, patient charge",IDENTIFIED_FOR_HH_BASE; REMAINDER_UNIDENTIFIED,"HH-consumption part is rate x base; the rest (non-household purchases, non-deductible input VAT, reduced-rate mix) is not itemised in the fixed ledger"
+import_duty(customs),0.9312,,import content invoices exist; tariff schedule absent,OBSERVED_AGGREGATE_ONLY,inside other_production_tax of the fixed SQ; no separate modelled source
+other_product_taxes,7.5159,,none,OBSERVED_AGGREGATE_ONLY,"alcohol, tobacco, fuel etc.: product bases not separable"
+other_production_tax,15.6993,31.74879935,fixed SQ total indexed to prices (basis SQ_OTHER_TAX_PRICE_INDEX),MIXED_NATIONAL_LOCAL_PRODUCT_AND_PRODUCTION,mix of product (customs/other) and production taxes; not split by delivery base
+corporate_tax,,37.18905037,NFC+FIN entrepreneurial profit x 2026 effective rate,PROFIT_BASED_NOT_FULFILMENT_INVOICE_BASED,profit path exists; sales/intermediate/value-added not closed independently (Work Report)
+income_tax / social contributions,,,household resource fixed point / wage bill,WAGE_BASED_INDEPENDENT_OF_DELIVERY,independent of fulfilment; not changed by this work
+subsidies (negative),7.0667,,nominal GDP ratio,MODELLED_RATIO,

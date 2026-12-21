@@ -1,0 +1,7 @@
+Initial errors and corrections (disclosed; tolerances unchanged)
+1. tax_policy.py was drafted before tests.py but not executed; the 63 hand-vector expectations were written (derived by hand) before the first execution. First run: 63/63 PASS, no vector changed.
+2. analyze.py first version used the delivery-cash share only; the fixed SQ ledger shows household invoices 100% cash-delivered but consumption-tax cash/accrued = 0.731 (remittance-side constraint). Corrected to carry the fixed SQ remittance ratio statically.
+3. analyze.py first version printed corporate tax / (NFC+FIN operating surplus) as an effective rate (0.43 to 1.06). Values above any statutory rate show the fixed SQ taxes a different profit definition, so no statutory-rate substitution is made; the table is reference only.
+4. First launch used a wrong relative path to analyze.py (cwd error); rerun from the delivery directory.
+5. A first note described a 3x rate sensitivity differently from the final 'remainder scaled by the standard-rate ratio' column; replaced by the explicit sensitivity columns.
+Not done: native 30-year integration, comparison HTML, crisis-path tests of N3 deferral on real data, EDU/LAND/RENT base.

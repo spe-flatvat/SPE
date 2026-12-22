@@ -1,0 +1,13 @@
+...F...
+======================================================================
+FAIL: test_financial_transactions_and_trial_discard (__main__.FundingTests.test_financial_transactions_and_trial_discard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a6a63db4d82c/SPE/handoff/chatgpt-row-funding-native-continuation-20261223/Code/Test_NativeROWFunding.py", line 62, in test_financial_transactions_and_trial_discard
+    self.assertEqual(service_legs(2040,closing["row_funding_bonds"])["__ROW_OLD:BOND:coupon:0"][3],.45)
+AssertionError: 0.44999999999999996 != 0.45
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.060s
+
+FAILED (failures=1)

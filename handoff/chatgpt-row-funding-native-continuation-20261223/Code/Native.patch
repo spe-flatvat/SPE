@@ -1,0 +1,223 @@
+--- a/NativeROW.py
++++ b/NativeROW.py
+@@ -131,6 +131,9 @@
+                      key=lambda x:(x["year"],x["payee"],x["item"]))
+     old_map,old_legs=old_destinations(row_old,o.get("row_assignments",()))
+     current_total=sum(a for _,_,_,a in claims)
++    bond_legs = o.get("row_funding_service", {})
++    self.row_bond_service = {}
++    claims.extend(("ROW", holder, token, due) for token, (_,holder,kind,due) in bond_legs.items())
+     claims.extend(old_legs)
+     if PERSONAL_PRIORITY and y > 2026:
+         hh_tax_old = sorted((x for x in self.arrears
+@@ -145,6 +148,10 @@
+     replace('    frac, nit = clear(claims, funding, sorted(sectors), fixed_full=full)',
+             '    assert not full\n    settled, nit = clear_rows(claims,funding,sorted(sectors),ORDER,old_map=old_map)')
+     replace('    for p, q, i, a in claims:\n        paid = frac[p] * a;', '''    for (p,q,i,a),paid in zip(claims,settled):
++        if i in bond_legs:
++            self._dep_move(p,q,paid)
++            self.row_bond_service[i] = paid
++            continue
+         if i in old_map:
+             if paid>1e-12:
+                 line=old_map[i]
+--- a/RowCashTrace.py
++++ b/RowCashTrace.py
+@@ -7,16 +7,20 @@
+ def observed_settler(settle_year, engine):
+     def observe(state, year, claims, financing, *args, **kwargs):
+         recovery = []
++        bond_service = {}
+ 
+         class ObservedEngine(engine):
+             def step(self, settlement_year):
+                 super().step(settlement_year)
+                 recovery.extend(self.row_recovery_cash)
++                bond_service.update(self.row_bond_service)
+ 
+         scope = dict(settle_year.__globals__, Engine=ObservedEngine)
+         settle = FunctionType(settle_year.__code__, scope, "settle_year", settle_year.__defaults__)
+         closing, result = settle(state, year, claims, financing, *args, **kwargs)
+         result["row_recovery_cash"] = recovery
++        if bond_service:
++            result["row_bond_service"] = bond_service
+         return closing, result
+ 
+     return observe
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -118,6 +118,15 @@
+         options["row_assignments"]=opening.get("external_assignments",())
+         if external_config is not None:
+             external_config["already_routed_recovery"]=True
++    funding_order = None
++    if os.getenv("SPE_ROW_FUNDING"):
++        from NativeROWFunding import prepare, service_legs, finish
++        if not full_external or not os.getenv("SPE_NATIVE_ROW") or os.getenv("SPE_ROW_CASH_TRACE") != "1":
++            raise ValueError("ROW funding requires the finite observed FCE route")
++        funding_floor = 0. if external_config is None else external_config["floor"]
++        opening_for_settlement, funding_order = prepare(
++            year, opening, opening_for_settlement, financing, funding_floor)
++        options["row_funding_service"] = service_legs(year, opening.get("row_funding_bonds", ()))
+     closing, result = settlement(
+         opening_for_settlement, year, claims_for_settlement, financing, options, SHARES,
+         noncash,
+@@ -177,6 +186,8 @@
+             sold=sale(ledger,opening,closing,result,external_config,year)
+             financing["HH"]-=sold
+             result["bond_sale"]["coupon_transferred"]=sold_coupon
++    if funding_order is not None:
++        finish(year, funding_order, opening, closing, result, financing)
+     if enterprise_mode:
+         result["enterprise_profit"] = close(year, enterprise_accrual, result, opening, closing)
+         result["enterprise_tax_target"] = enterprise_tax
+@@ -218,6 +229,9 @@
+     if closure:
+         from Closure import operating_gap
+         accepted_gap = operating_gap(claims, result)
++        if funding_order is not None:
++            accepted_gap["NFC"] += result["row_funding"]["nfc_coupon"]
++            accepted_gap["ROW"] -= result["row_funding"]["hh_coupon"] + result["row_funding"]["nfc_coupon"]
+         if anchor_formation is not None:
+             anchor_formation.accept(anchor_tx,anchor_trace)
+         return closing, result, accepted_gap
+--- a/NativeLoss.py
++++ b/NativeLoss.py
+@@ -67,6 +67,8 @@
+         origin, debtor, seller, item = row["claim"].split(":",3)
+         acquired[debtor,row["owner"],item,int(origin),"assigned"] += row["acquired"]
+         transferred[debtor,seller,item,int(origin),"invoice"] += row["acquired"]
++    for vintage, amount in result.get("row_funding_extinguished", ()):
++        transferred["ROW","NFC","exports",vintage,"invoice"] += amount
+     routed = defaultdict(float)
+     for debtor,holder,item,origin,amount in result.get("loss_assigned_recovery", []):
+         paid[debtor,holder,item,origin,"assigned"] += amount
+--- a/ExternalFinance.py
++++ b/ExternalFinance.py
+@@ -43,13 +43,18 @@
+         if v["claim"] == f"{year}:ROW:NFC:exports":
+             transferred[year, v["owner"]] += v["acquired"]
+             transferred[year, "NFC"] -= v["acquired"]
++    extinguished = dict()
++    for vintage, amount in result.get("row_funding_extinguished", ()):
++        key = vintage, "NFC"
++        extinguished[key] = extinguished.get(key,0.) + amount
+     new_claim = fsum(v[-2] - v[-1] for v in exports)
+-    keys = start.keys() | end.keys() | recovered.keys() | transferred.keys() | {(year, "NFC")}
++    keys = start.keys() | end.keys() | recovered.keys() | transferred.keys() | extinguished.keys() | {(year, "NFC")}
+     lines = []
+     for vintage, holder in sorted(keys):
+         key = vintage, holder
+         accrual = new_claim if key == (year, "NFC") else 0.
+-        delta = accrual - recovered[key] + transferred[key]
++        conversion = extinguished.get(key,0.)
++        delta = accrual - recovered[key] + transferred[key] - conversion
+         residual = end[key] - start[key] - delta
+         if not isclose(residual, 0., abs_tol=TOL):
+             raise ValueError((year, key, "export receivable roll", residual))
+@@ -58,7 +63,8 @@
+                               currency_unit="JPY_MODEL", opening=start[key], new_unpaid=accrual,
+                               old_cash=recovered[key], holder_transfer=transferred[key],
+                               net_transaction=delta, fx_valuation=None, other_change=None,
+-                              closing=end[key], residual=residual))
++                              closing=end[key], residual=residual,
++                              **({"converted_to_bond_or_settled": conversion} if "row_funding" in result else {})))
+     if not isclose(fsum(transferred.values()), 0., abs_tol=TOL):
+         raise ValueError("holder changes cannot create ROW liabilities")
+     annual = dict(
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -415,6 +415,13 @@
+     if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
+         from NativeHousehold import current_cash
+         trial.hh_cash_target = current_cash(trial.cash_result["ledger"]) - row["HH_disposable"] + row.get("owner_os",0.) + trial.hh_old_cash
++    if "row_funding" in trial.cash_result:
++        funding = trial.cash_result["row_funding"]
++        trial.hh_cash_target += funding["hh_coupon"]
++        row["HH_cash_resource"] += funding["hh_coupon"]
++        for holder,prefix in (("HH","hh"),("NFC","nfc")):
++            row["AR_"+holder] += funding[prefix+"_bond_face"]
++        row["AP_ROW"] += funding["row_bond_face"] + funding["coupon_overdue"]
+     if os.getenv("SPE_FINANCE") in ("INTEREST", "FULL"):
+         row["HH_old_arrears_net_cash"] = trial.hh_old_cash
+ 
+@@ -745,6 +752,9 @@
+         from Intraperiod import ENABLED as TIMING_TRACE, Timing, WINDOW as TIMING_WINDOW
+         timing_audit = Timing() if TIMING_TRACE else None
+         external_finance_observe = os.getenv("SPE_EXTERNAL_FINANCE_OBSERVE") == "1"
++        row_funding_active = bool(os.getenv("SPE_ROW_FUNDING"))
++        if row_funding_active:
++            funding_rows, funding_cohorts, funding_claims = [], [], []
+         if external_finance_observe:
+             from ExternalFinance import accepted as capture_external_finance
+             external_finance_annual, external_finance_journal = [], []
+@@ -1283,6 +1293,8 @@
+                 if timing_audit and year in TIMING_WINDOW:
+                     r2_bridge = (trial.led.A["NFC"]["DEP"], row["credit_paid_nfc"],
+                                  trial.led.sector_acct[(year,"NFC")].get("fin:loan_draw",0.))
++                    if "row_funding" in trial.cash_result:
++                        r2_bridge += (trial.cash_result["row_funding"]["nfc_cash_credit"],)
+                     timing_audit.accept(year,credit_result,row,trial.cash_result,state.cash_state,trial.cash_state,r2_bridge)
+                 if external_finance_observe:
+                     ext_year, ext_lines = capture_external_finance(
+@@ -1299,6 +1311,12 @@
+                             scheduled_to_date=cohort["due_cum"],
+                             normal=cohort["principal"]-cohort["due_cum"],
+                             overdue=max(0.,cohort["due_cum"]-cohort["paid"])))
++            if row_funding_active and "row_funding" in trial.cash_result:
++                funding_rows.append(trial.cash_result["row_funding"])
++                funding_cohorts.extend(trial.cash_result["row_funding_cohorts"])
++                for vintage, amount in trial.cash_result["row_funding_extinguished"]:
++                    funding_claims.append(dict(year=year,vintage=vintage,debtor="ROW",seller="NFC",
++                                               amount=amount,mode=trial.cash_result["row_funding"]["mode"]))
+             if separated:
+                 allocation = trial.cash_result["sector_coupon"]
+                 closed_book=close_book(trial.fin_sector_book,trial.led,allocation)
+@@ -1551,6 +1569,13 @@
+             pd.DataFrame(market_payments, columns="year payee item actual_paid full_offer_paid direct_paid_difference".split()).to_csv(eq/"Government_Cash_Attribution.csv",index=False)
+         if debt_trace:
+             pd.DataFrame(debt_trace).to_csv(eq/"Debt_Solver_2041.csv",index=False)
++        if row_funding_active:
++            pd.DataFrame(funding_rows).to_csv(eq/"ROW_Funding.csv",index=False)
++            pd.DataFrame(funding_cohorts,columns=("year","origin","holder","currency","maturity",
++                "opening","issue","coupon_accrued","coupon_arrears_open","coupon_paid","coupon_arrears_close",
++                "principal_due","principal_paid","principal_overdue","closing","valuation")).to_csv(eq/"ROW_Bonds.csv",index=False)
++            pd.DataFrame(funding_claims,columns=("year","vintage","debtor","seller","amount","mode")).to_csv(
++                eq/"ROW_Export_Conversions.csv",index=False)
+         if external_finance_observe:
+             pd.DataFrame(external_finance_annual).to_csv(eq/"External_Finance_Annual.csv", index=False)
+             pd.DataFrame(external_finance_journal).to_csv(eq/"External_Finance_Journal.csv", index=False)
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -90,8 +90,10 @@
+             account = ledger.sector_acct[(year,sector)]
+             # Reconstruct payables-era cash before the trial principal transfer.
+             # Remove all gross same-year draws, including the legacy draw.
++            funding = trial.cash_result.get("row_funding", {})
++            excluded_close = funding.get("nfc_cash_credit" if label == "nfc" else "refund", 0.)
+             x[label+"_funds"] = max(0., ledger.A[sector]["DEP"] + row["credit_paid_"+label]
+-                                     - account.get("fin:loan_draw",0.))
++                                     - account.get("fin:loan_draw",0.) - excluded_close)
+     allocation=trial.cash_result.get("sector_coupon")
+     if allocation:
+         # No second cash payment: restrict the identified subsidiaries' actual
+--- a/Intraperiod.py
++++ b/Intraperiod.py
+@@ -57,12 +57,15 @@
+         if r["principal_nfc"]>due+TOL or r["principal_nfc"]>r["repayment_funds_nfc"]+TOL:
+             raise ValueError("principal exceeded due or funds")
+         if repayment_bridge is not None:
+-            closing_book, principal_guess, new_and_legacy_draw = repayment_bridge
+-            reconstructed = max(0., closing_book + principal_guess - new_and_legacy_draw)
++            closing_book, principal_guess, new_and_legacy_draw, *year_end = repayment_bridge
++            excluded_close = year_end[0] if year_end else 0.
++            reconstructed = max(0., closing_book + principal_guess - new_and_legacy_draw - excluded_close)
+             if not isclose(reconstructed,r["repayment_funds_nfc"],rel_tol=0.,abs_tol=TOL):
+                 raise ValueError(("R2 funds reconstruction",year,reconstructed,r["repayment_funds_nfc"]))
+             repayment = dict(r2_deposit_at_evaluation=closing_book,r2_add_back_principal=principal_guess,
+                              r2_excluded_gross_loan_draw=new_and_legacy_draw,r2_reconstructed_funds=reconstructed)
++            if year_end:
++                repayment["r2_excluded_year_end_row_settlement"] = excluded_close
+         else:
+             repayment = {}
+         self.rows.append(dict(year=year,status="ACCEPTED_AT_YEAR_CLOSE",

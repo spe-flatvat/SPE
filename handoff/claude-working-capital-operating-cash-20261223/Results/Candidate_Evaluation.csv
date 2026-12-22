@@ -1,0 +1,7 @@
+candidate,evidence,reading,status
+W1 legacy floor = level coefficient x observed NFC deposits x prior GDP growth,Floor_Formula_Trace.csv (coefficient constant),"equals about 27 days of observed-scale operating outflows; a holdings-based scale, not a working-capital requirement",INTERPRETATION ONLY; coefficient unchanged
+W2 coverage-days floor from operating outflows,"Observed_Corporate_Ratios.csv, Floor_Coverage_Equivalence.csv","form is identified (days/365 x outflows, contract payments excluded); the number of days is unidentified",LIMITED STOP: days only as artificial sensitivity (14/30/45)
+W3 net trade credit need (receivables+inventory-payables),workingcap.net_trade_credit_need,"needs receivable, payable and inventory cycles by industry and size",UNIDENTIFIED: balance-sheet tables not acquired
+W4 expected operating cash from opening information,Expectation_Error.csv,"LAST/MEAN3/LAST_GROWTH are mechanical candidates; errors reported, no coefficient adopted",ARTIFICIAL candidate set; plan revision reported
+"W5 operating cash volatility is dominated by pre-tax income IF, not only by receivables","OpCash_Decomposition.csv (IF over GDP, cash gap residual)","a GDP fall lowers IF, which lowers operating cash and then investment (loop), which a floor/expectation rule cannot break alone",DIAGNOSTIC
+W6 contract payments and floor must not overlap,workingcap.operating_floor,overlap rejected by construction,IMPLEMENTED (default OFF)

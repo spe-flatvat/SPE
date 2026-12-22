@@ -1,0 +1,18 @@
+id,check,result,detail
+C01,all fixed inputs identical to git blobs,PASS,29 rows
+C02,hand tests all pass (53/47/69/48/141/117/106 = 581),PASS,"{'tests_wc': (53, 53), 'tests_contract': (47, 47), 'tests_row': (69, 69), 'tests_ext': (48, 48), 'tests_intl': (141, 141), 'tests_plan': (117, 117), 'tests_prev': (106, 106)}"
+C03,reused code byte-identical to fixed Claude delivery,PASS,[]
+C04,"analyze rerun byte-identical, exactly 14 outputs",PASS,14 files
+C05,workingcap.fund_chain reproduces the Work ledger (377 run-years) and lagged expectation equals prior-year cash,PASS,0.000000e+00
+C06,legacy floor = 0.3 x BOJ NFC deposit/600 x prior nominal GDP in all ledger rows (<=1e-9),PASS,5.551115e-17 (377 rows)
+C07,operating cash = pre-tax income IF + cash gap (<=1e-9),PASS,0.000000e+00 (85 rows)
+C08,observed cash-over-outflow days recomputed independently from raw MOF cells,PASS,68.351019 days
+C09,legacy floor expressed as coverage days of observed-scale outflows,INFO,26.8354815280111 days (interpretation only)
+C10,future-information blocking: perturbing 2050+ cash leaves expectations for years <=2050 equal and changes later ones,PASS,x1.37
+C11,no unfounded credit: budget - own funds - legacy room <= approval in every candidate row,PASS,2587 rows
+C12,own funds and budget non-negative in every candidate row,PASS,2587 rows
+C13,"cash-gap residual retained, not plugged (rows with |residual|>1 trn)",INFO,85/85 rows; max 1.028589e+02
+C14,window 2039-43 ROW current export cash numerically zero (maintained correction 1.93 -> 1.93e-14),INFO,max 1.927136e-14
+C15,correction 1.93 -> 1.93e-14 maintained,PASS,3 rows
+C16,"2041 branches labelled static, none preferred",INFO,4 rows
+C17,no extra primary fetch recorded,INFO,Sources.csv

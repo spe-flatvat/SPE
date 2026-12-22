@@ -1,0 +1,21 @@
+/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py:15: DtypeWarning: Columns (62,350,372,451,452) have mixed types. Specify dtype option on import or set low_memory=False.
+  prior = pd.read_csv(fixed/"Annual.csv",float_precision="round_trip")
+/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py:25: DtypeWarning: Columns (62,350,372,451,452) have mixed types. Specify dtype option on import or set low_memory=False.
+  return pd.read_csv(folder/(name+".csv"),float_precision="round_trip")
+/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py:152: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  pd.testing.assert_frame_equal(pd.DataFrame(json.loads(payload),columns=columns).fillna(float("nan")),back[columns],
+passed
+True    131
+Empty DataFrame
+Columns: [case, check, max_abs, limit, passed]
+Index: []
+        sum  count
+check             
+OFF       0     73
+REPEAT    0     75
+HTML rows 3000 series 100
+Traceback (most recent call last):
+  File "/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py", line 161, in <module>
+    assert result.passed.all() and ids.passed.all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

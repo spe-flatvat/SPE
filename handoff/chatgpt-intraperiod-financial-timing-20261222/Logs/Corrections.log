@@ -1,0 +1,3 @@
+The first reconstructed stage applied the optional C2 replay-only patch against the standard native path. The fixed standard stage was reconstructed without it; all applicable patches then applied with zero fuzz.
+The first raw code transfer omitted one JSON parameters file. The missing fixed JSON and accompanying code configuration files were obtained and checked against the fixed Git tree before execution.
+Preview collections started before the two controls had finished. Those previews reported zero matches against missing files despite all 131 economic/settlement checks passing. The final collection used completed controls.

@@ -1,0 +1,32 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -742,6 +742,8 @@
+         government_funds = NativeGovernmentFunds(state.cash_state) if GOV_FUNDS else None
+         investment_prices = InvestmentPrice(ANCHOR)
+         investment_rows = []
++        from Intraperiod import ENABLED as TIMING_TRACE, Timing, WINDOW as TIMING_WINDOW
++        timing_audit = Timing() if TIMING_TRACE else None
+         debt_trace = []
+         eq_probe = []
+         from EquilibriumAudit import project, regime
+@@ -1274,6 +1276,10 @@
+                 assert approved["dividends_paid"] <= approved["dividend_limit"] + TOL
+                 assert abs(approved["deposits_close"] - trial.led.L["FIN"]["DEP"]) <= TOL
+                 credit_rows.append(dict(credit_result,status="COMMITTED"))
++                if timing_audit and year in TIMING_WINDOW:
++                    r2_bridge = (trial.led.A["NFC"]["DEP"], row["credit_paid_nfc"],
++                                 trial.led.sector_acct[(year,"NFC")].get("fin:loan_draw",0.))
++                    timing_audit.accept(year,credit_result,row,trial.cash_result,state.cash_state,trial.cash_state,r2_bridge)
+                 if bank_income_audit:
+                     bank_income_audit.accept(year,trial,credit_result,credit_session.p)
+                 for sector in ("hh","nfc"):
+@@ -1536,6 +1542,9 @@
+             pd.DataFrame(market_payments, columns="year payee item actual_paid full_offer_paid direct_paid_difference".split()).to_csv(eq/"Government_Cash_Attribution.csv",index=False)
+         if debt_trace:
+             pd.DataFrame(debt_trace).to_csv(eq/"Debt_Solver_2041.csv",index=False)
++        if timing_audit:
++            pd.DataFrame(timing_audit.rows).to_csv(eq/"Intraperiod_Accepted.csv",index=False)
++            pd.DataFrame(timing_audit.sources).to_csv(eq/"Intraperiod_NFC_Cash.csv",index=False)
+         if eq_probe:
+             pd.DataFrame(eq_probe).to_csv(eq/"Equilibrium_Probe_2041.csv",index=False)
+         if reproduction_audit:

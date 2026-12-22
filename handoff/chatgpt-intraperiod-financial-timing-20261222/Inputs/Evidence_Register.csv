@@ -1,0 +1,12 @@
+id,classification,source,value_or_formula,limit
+BOJ_BALANCES,OBSERVED_INPUT,BOJ_Heterogeneity_2026Q1.csv P29 / P40,459.7433 / 1746.8209,兆円残高の比率。日銀預け金の分子はBOJ側全体。個別銀行実残高ではない。
+RESERVE_OPEN,MODEL_PROXY,NativeCredit.setup; NativeCredit.evaluate; fin_credit.step,459.7433 × initial FIN model deposits / 1746.8209; then prior close,初期スケール。年次繰越は清算由来代理フロー・漏出控除を含む。
+LIQ_MIN,MODEL_ASSUMPTION,NativeCredit.setup STANDARD and fixed BoJ balance cells,0.5 × 459.7433 / 1746.8209 = 0.13159428651214328,0.5の外部較正・法定準備率としての根拠なし。
+LIQ_COST,MODEL_ASSUMPTION,fin_credit.P0 leak and fin_credit.step,0.13159428651214328 + 0.05 = 0.18159428651214327,新規貸出預金増加に対する必要残高とモデル漏出を足した限界費用。
+BOJ_STATUTE,INSTITUTIONAL_PRIMARY,https://www.boj.or.jp/statistics/boj/other/reservereq/junbi.htm,0.05–1.3% on displayed bank deposit categories; below threshold exempt,預金種類・規模別。モデル係数と別の制度概念。
+BOJ_MAINTENANCE,INSTITUTIONAL_PRIMARY,https://www.boj.or.jp/statistics/outline/note/notest1.htm,16th to next 15th averaging window,制度の積み期間は年次の瞬間審査と異なる。
+SCHEDULE,MODEL_ASSUMPTION,C1E1D2 uses SPE_REPAYMENT=R2; fin_credit.P0 and credit_engine.cohort_step,"5 annual equal-principal instalments; prior overdue first then current, oldest first",SPEコホート仮定。企業個別の契約観測は未同定。
+R2_FUNDS,MODEL_IDENTITY,NativeCredit.evaluate R2 pre-screen input,"max(0, native trial NFC deposit + trial principal - gross legacy and incremental loan draws)",当年借入は元本原資から除去。営業現金・支払は確定点の同年フロー。
+PORTFOLIO,MODEL_RULE,NativeCredit.evaluate; NativeChoice.portfolio; NativeBank.portfolio,"shared free liquidity and capital, score/ordering and borrower screen",当年売上と投資の結果が資金・銀行審査に戻る。
+EXPECTATIONS,UNIDENTIFIED,AgentYear.evaluate; NativeCredit.evaluate,None,期首の売上、投資発注計画、同一投資に紐づく請求時点を識別する期待・契約モデルなし。
+S3,MEASUREMENT_CONTROL,Intraperiod.accept,"label opening, due, screen, delivery, settlement and close",受諾点の時点別計測。別の現金利用順序を付ける証拠は未同定。

@@ -1,0 +1,29 @@
+/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py:166: FutureWarning: Mismatched null-like values None and nan found. In a future version, pandas equality-testing functions (e.g. assert_frame_equal) will consider these not-matching and raise.
+  pd.testing.assert_frame_equal(pd.DataFrame(json.loads(payload),columns=columns).infer_objects(copy=False),back[columns],
+/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py:166: FutureWarning: Mismatched null-like values None and nan found. In a future version, pandas equality-testing functions (e.g. assert_frame_equal) will consider these not-matching and raise.
+  pd.testing.assert_frame_equal(pd.DataFrame(json.loads(payload),columns=columns).infer_objects(copy=False),back[columns],
+/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py:166: FutureWarning: Mismatched null-like values None and nan found. In a future version, pandas equality-testing functions (e.g. assert_frame_equal) will consider these not-matching and raise.
+  pd.testing.assert_frame_equal(pd.DataFrame(json.loads(payload),columns=columns).infer_objects(copy=False),back[columns],
+/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py:166: FutureWarning: Mismatched null-like values None and nan found. In a future version, pandas equality-testing functions (e.g. assert_frame_equal) will consider these not-matching and raise.
+  pd.testing.assert_frame_equal(pd.DataFrame(json.loads(payload),columns=columns).infer_objects(copy=False),back[columns],
+/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py:166: FutureWarning: Mismatched null-like values None and nan found. In a future version, pandas equality-testing functions (e.g. assert_frame_equal) will consider these not-matching and raise.
+  pd.testing.assert_frame_equal(pd.DataFrame(json.loads(payload),columns=columns).infer_objects(copy=False),back[columns],
+/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py:166: FutureWarning: Mismatched null-like values None and nan found. In a future version, pandas equality-testing functions (e.g. assert_frame_equal) will consider these not-matching and raise.
+  pd.testing.assert_frame_equal(pd.DataFrame(json.loads(payload),columns=columns).infer_objects(copy=False),back[columns],
+/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py:166: FutureWarning: Mismatched null-like values None and nan found. In a future version, pandas equality-testing functions (e.g. assert_frame_equal) will consider these not-matching and raise.
+  pd.testing.assert_frame_equal(pd.DataFrame(json.loads(payload),columns=columns).infer_objects(copy=False),back[columns],
+passed
+True    131
+Empty DataFrame
+Columns: [case, check, max_abs, limit, passed]
+Index: []
+        sum  count
+check             
+OFF       0     73
+REPEAT    0     75
+HTML rows 3000 series 100
+Traceback (most recent call last):
+  File "/workspace/scratch/9cf79bdb31cc/draft/Code/Collect.py", line 175, in <module>
+    assert result.passed.all() and ids.passed.all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

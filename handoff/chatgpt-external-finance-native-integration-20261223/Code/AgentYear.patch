@@ -1,0 +1,35 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -744,6 +744,10 @@
+         investment_rows = []
+         from Intraperiod import ENABLED as TIMING_TRACE, Timing, WINDOW as TIMING_WINDOW
+         timing_audit = Timing() if TIMING_TRACE else None
++        external_finance_observe = os.getenv("SPE_EXTERNAL_FINANCE_OBSERVE") == "1"
++        if external_finance_observe:
++            from ExternalFinance import accepted as capture_external_finance
++            external_finance_annual, external_finance_journal = [], []
+         debt_trace = []
+         eq_probe = []
+         from EquilibriumAudit import project, regime
+@@ -1280,6 +1284,11 @@
+                     r2_bridge = (trial.led.A["NFC"]["DEP"], row["credit_paid_nfc"],
+                                  trial.led.sector_acct[(year,"NFC")].get("fin:loan_draw",0.))
+                     timing_audit.accept(year,credit_result,row,trial.cash_result,state.cash_state,trial.cash_state,r2_bridge)
++                if external_finance_observe:
++                    ext_year, ext_lines = capture_external_finance(
++                        year, credit_result, row, trial.cash_result, state.cash_state, trial.cash_state)
++                    external_finance_annual.append(dict(year=year, **ext_year))
++                    external_finance_journal.extend(ext_lines)
+                 if bank_income_audit:
+                     bank_income_audit.accept(year,trial,credit_result,credit_session.p)
+                 for sector in ("hh","nfc"):
+@@ -1542,6 +1551,9 @@
+             pd.DataFrame(market_payments, columns="year payee item actual_paid full_offer_paid direct_paid_difference".split()).to_csv(eq/"Government_Cash_Attribution.csv",index=False)
+         if debt_trace:
+             pd.DataFrame(debt_trace).to_csv(eq/"Debt_Solver_2041.csv",index=False)
++        if external_finance_observe:
++            pd.DataFrame(external_finance_annual).to_csv(eq/"External_Finance_Annual.csv", index=False)
++            pd.DataFrame(external_finance_journal).to_csv(eq/"External_Finance_Journal.csv", index=False)
+         if timing_audit:
+             pd.DataFrame(timing_audit.rows).to_csv(eq/"Intraperiod_Accepted.csv",index=False)
+             pd.DataFrame(timing_audit.sources).to_csv(eq/"Intraperiod_NFC_Cash.csv",index=False)

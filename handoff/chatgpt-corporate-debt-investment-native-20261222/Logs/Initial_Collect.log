@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/1723fe88fabf/spe/handoff/chatgpt-corporate-debt-investment-native-20261222/Code/Collect.py", line 253, in <module>
+    assert verify.passed.all(),verify[~verify.passed].to_string(index=False)
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError:                   case             check  n   maximum    tolerance  passed
+     CAP_ON1_SQ_ANCHOR loan roll forward 29 55.357967 1.000000e-08   False
+      CAP_ON1_F_ANCHOR loan roll forward 29 46.133043 1.000000e-08   False
+     CAP_ON1_N3_ANCHOR loan roll forward 29 61.606052 1.000000e-08   False
+CAP_ON1_N3_BOTH_ANCHOR loan roll forward 29 61.997540 1.000000e-08   False

@@ -1,0 +1,9 @@
+id,type,fixed_location,use,limit
+OPENING,OBSERVED_AGGREGATE,chatgpt-external-financing-settlement-20261220/Data/BOJ_Residency_Cells.csv 41!H21,120506 in JPY 100 million,Not a verified payment account or reserve balance
+DEP,MODEL_POSTING,ExternalSettlement.apply_opening and AgentYear external opening,ROW deposit asset and matching FIN liability,JPY valuation does not establish currency
+FUNDING,MODEL_CLEARING,NativeROW.clear_rows and fce.Engine.step,Finite deposit plus existing financing and actual receipts,Claims and foreign securities supply no cash by themselves
+PRIORITY,MODEL_RULE,NativeROW PROPORTIONAL,Opening unpaid serviced before current proportional clearing,No new contractual priority inferred
+CREDIT,MODEL_CLASSIFICATION,NativeTrade.settle and trade_credit.settle_order,Cash already supplied by settlement; unknown terms prevent new seller credit,Cap is not current cash
+FX,OBSERVED_AGGREGATE,https://www.customs.go.jp/toukei/shinbun/tuuka.html,Trade invoicing currency shares,Aggregate distribution cannot identify a transaction currency or terms
+OFFSET,UNIDENTIFIED,ExternalSettlement.setoff and ext_sector.authorized_setoff,Linked upper bound only,Same currency and contractual consent not identified
+REPAYMENT,MODEL_LEDGER,CashBridge accounting_journal and NativeROW.old_destinations,Original claim and current holder tracked separately,Do not treat holder recovery as loan principal or current operating income

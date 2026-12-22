@@ -1,0 +1,11 @@
+--- a/Intraperiod.py
++++ b/Intraperiod.py
+@@ -86,5 +86,8 @@
+             credit_approved=r["approved_nfc"],credit_executed=r["executed_nfc"],
+             nfc_invoice_receipts=fsum(x["paid"] for x in incoming if x["payee"]=="NFC"),
+             nfc_invoice_disbursements=fsum(x["paid"] for x in incoming if x["payer"]=="NFC"),**repayment,**receipts))
++        if "row_recovery_cash" in result:
++            from RowCashTrace import summary
++            self.rows[-1].update(summary(result, opening, closing))
+         self.sources.extend(incoming)
+         self.years.add(year)

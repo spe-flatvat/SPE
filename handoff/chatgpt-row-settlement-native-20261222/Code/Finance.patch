@@ -1,0 +1,19 @@
+--- a/Finance.py
++++ b/Finance.py
+@@ -55,11 +55,15 @@
+     step = FunctionType(fce.Engine.step.__code__, scope, "step", fce.Engine.step.__defaults__)
+     import os
+     mode=os.getenv("SPE_NATIVE_ROW","")
++    observe = bool(mode) and os.getenv("SPE_ROW_CASH_TRACE") == "1"
+     if mode:
+         from NativeROW import engine_step
+         order={"E1":"PROPORTIONAL","E2":"PROPORTIONAL","E3T":"TRADE","E3I":"INCOME"}[mode]
+-        step=engine_step("NO_OLD_PRIORITY" if os.getenv("SPE_DISCONTINUITY")=="NO_OLD_PRIORITY" else order)
++        step=engine_step("NO_OLD_PRIORITY" if os.getenv("SPE_DISCONTINUITY")=="NO_OLD_PRIORITY" else order, observe=observe)
+     engine = type("OwnCashEngine", (fce.Engine,), {"step": step})
++    if observe:
++        from RowCashTrace import observed_settler
++        return observed_settler(settle_year, engine)
+     api = dict(settle_year.__globals__, Engine=engine)
+     return FunctionType(settle_year.__code__, api, "settle_year", settle_year.__defaults__)
+ 

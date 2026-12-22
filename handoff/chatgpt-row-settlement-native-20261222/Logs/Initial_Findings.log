@@ -1,1 +1,3 @@
 Initial check assumed linked import invoices were always paid in full, following the Claude report. Fixed Work accepted rows reject that premise (maximum unmatched 6.939649). The revised check verifies the invoice ceiling, preserves 1e-8 and reports the unpaid component.
+Native collector dry run aligned anchors with unevaluated 2026 rows and treated structural blanks as numeric failures. Restricted deposit checks to accepted years, and compared uncovered funding only at populated common years. Numeric residual thresholds unchanged.
+The SELECTED stage included personal-tax old priority; the experimental checkpoint patch did not. Final NativeROW patch is rebased to the actually composed stage and explicitly captures only ROW payer postings.

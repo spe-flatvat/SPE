@@ -1,6 +1,6 @@
 --- a/NativeROW.py
 +++ b/NativeROW.py
-@@ -111,7 +111,7 @@
+@@ -119,7 +119,7 @@
  
  
  @lru_cache(maxsize=3)
@@ -9,17 +9,18 @@
      """Insert two scoped hooks while preserving all other FCE postings."""
      import fce
      source=dedent(getsource(fce.Engine.step))
-@@ -141,6 +141,13 @@
-     replace('    rep_y = 0.0','    rep_y = row_recovered')
-     replace('if d in CLOSURE and (d != "UNID"):', 'if d == "ROW" or (d in CLOSURE and d != "UNID"):')
+@@ -159,6 +159,14 @@
      replace('claims_total=sum(a for _, _, _, a in claims)', 'claims_total=current_total')
+     replace('                avail = self.dep[d] - o.floor_frac',
+             '                if PERSONAL_PRIORITY and y > 2026 and (d,ln["payee"],ln["item"]) == ("HH","GOV","income_tax"): continue\n                avail = self.dep[d] - o.floor_frac')
 +    if observe:
 +        replace("    row_recovered=0.", "    row_recovered=0.\n    self.row_recovery_cash=[]")
 +        replace(
 +            '                row_recovered+=paid',
-+            '                self.row_recovery_cash.append((y,p,q,line["item"],line["year"],paid))\n'
++            '                if p == "ROW":\n'
++            '                    self.row_recovery_cash.append((y,p,q,line["item"],line["year"],paid))\n'
 +            '                row_recovered+=paid',
 +        )
-     ns=dict(fce.Engine.step.__globals__,CLOSURE=("CLR","UNID"),clear_rows=clear_rows,ORDER=order,OLD=OLD,old_destinations=old_destinations)
-     exec(compile(source,"<fixed FCE ROW hooks>","exec"),ns)
-     return ns["step"]
+     import os
+     ns=dict(fce.Engine.step.__globals__,CLOSURE=("CLR","UNID"),clear_rows=clear_rows,ORDER=order,OLD=OLD,old_destinations=old_destinations,
+             PERSONAL_PRIORITY=bool(os.getenv("SPE_PERSONAL_TAX")))

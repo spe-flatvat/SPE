@@ -1,5 +1,14 @@
 --- a/Intraperiod.py
 +++ b/Intraperiod.py
+@@ -6,7 +6,7 @@
+ from timing import screen_dependence
+ 
+ TOL = 1e-8
+-WINDOW = range(2039, 2044)
++WINDOW = range(2027, 2056) if os.getenv("SPE_ROW_CASH_TRACE") == "1" else range(2039, 2044)
+ ENABLED = os.getenv("SPE_TIMING_TRACE", "") == "1"
+ 
+ 
 @@ -86,5 +86,8 @@
              credit_approved=r["approved_nfc"],credit_executed=r["executed_nfc"],
              nfc_invoice_receipts=fsum(x["paid"] for x in incoming if x["payee"]=="NFC"),

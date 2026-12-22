@@ -1,0 +1,18 @@
+--- a/Intraperiod.py
++++ b/Intraperiod.py
+@@ -59,11 +59,14 @@
+         if repayment_bridge is not None:
+             closing_book, principal_guess, new_and_legacy_draw, *year_end = repayment_bridge
+             excluded_close = year_end[0] if year_end else 0.
+-            reconstructed = max(0., closing_book + principal_guess - new_and_legacy_draw - excluded_close)
++            add_back_capital = year_end[1] if len(year_end) > 1 else 0.
++            reconstructed = max(0., closing_book + principal_guess - new_and_legacy_draw - excluded_close + add_back_capital)
+             if not isclose(reconstructed,r["repayment_funds_nfc"],rel_tol=0.,abs_tol=TOL):
+                 raise ValueError(("R2 funds reconstruction",year,reconstructed,r["repayment_funds_nfc"]))
+             repayment = dict(r2_deposit_at_evaluation=closing_book,r2_add_back_principal=principal_guess,
+                              r2_excluded_gross_loan_draw=new_and_legacy_draw,r2_reconstructed_funds=reconstructed)
++            if len(year_end) > 1:
++                repayment["r2_candidate_a_paid_capital_addback"] = add_back_capital
+             if year_end:
+                 repayment["r2_excluded_year_end_row_settlement"] = excluded_close
+         else:

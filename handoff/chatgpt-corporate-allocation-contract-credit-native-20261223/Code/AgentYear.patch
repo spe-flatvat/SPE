@@ -1,0 +1,13 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -1358,6 +1358,10 @@
+                                  trial.led.sector_acct[(year,"NFC")].get("fin:loan_draw",0.))
+                     if "row_funding" in trial.cash_result:
+                         r2_bridge += (trial.cash_result["row_funding"]["nfc_cash_credit"],)
++                    if "A_paid_nfc_capital_cash" in row:
++                        if len(r2_bridge) == 3:
++                            r2_bridge += (0.,)
++                        r2_bridge += (row["A_paid_nfc_capital_cash"],)
+                     timing_audit.accept(year,credit_result,row,trial.cash_result,state.cash_state,trial.cash_state,r2_bridge)
+                 if external_finance_observe:
+                     ext_year, ext_lines = capture_external_finance(

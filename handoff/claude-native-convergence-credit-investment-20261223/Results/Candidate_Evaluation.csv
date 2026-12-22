@@ -1,0 +1,8 @@
+id,type,candidate,evidence_basis,impact,falsification,status
+N1,NUMERICAL,classify the iteration history (CONVERGED/STALLED/CYCLE/SLOW/DIVERGING) before spending the iteration ceiling,convdiag.classify_history on 2042 log,no change to equations or tolerance,history classified CONVERGED where Work later accepts,IMPLEMENTED default OFF (diagnostic)
+N2,NUMERICAL,Jacobian rank / null direction / kink gap at the stall point,"synthetic split system: singular on family interior, cond 1 at a unique point",tells whether the residual is flat (family) or inconsistent,Jacobian of the 2042 system at iteration 1800 is full rank,IMPLEMENTED diagnostic; needs native evaluate()
+N3,NUMERICAL,enumerate the family interval of the principal/investment split and report it with the accepted point,split_solutions,reports multiplicity; selection stays with the existing rule,native accepted point lies outside the interval,IMPLEMENTED diagnostic
+N4,NUMERICAL,same-residual local solve accepted only under original tolerance and branch,convdiag.accept_candidate; the Work polish at 161/321/641 failed,no loosening,polish finds root with same gates,ALREADY TRIED by Work; failed at 2042
+E1,ECONOMIC,explicit contract-versus-investment priority for the cash split,family identity,would pick the point; changes economics,contract schedule observation shows another order,NOT ADOPTED (forbidden to adopt here)
+E2,ECONOMIC,lower bound or smoothing on investment in contract-heavy years,I=0 corners,would remove corners,bank/market data show investment persistence,NOT ADOPTED
+X1,REJECTED,more iterations / looser tolerance / credit easing / choose the higher-GDP branch / fill funds,-,-,-,FORBIDDEN

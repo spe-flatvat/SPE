@@ -1,0 +1,7 @@
+classification,item,evidence,status
+NUMERICAL,stationary nonzero residual in the principal variable at the 1800 ceiling,Stall_Classification.csv,diagnosed; fix candidate below
+NUMERICAL,constant-size sign-switching steps of tax and balance,Stall_Components.csv / Stall_Classification.csv,diagnosed
+NUMERICAL,initial-multiplier dependence of the accepted 2041 point,Branch_Family_2041.csv,one-dimensional family
+ECONOMIC,"contract principal plus unfunded prior uses leave no cash for investment (2042, 2044 in-kind)",Regime_Summary.csv: 21/24 unfunded-prior-use years have zero investment,"economic funding shortage, not a solver artefact"
+ECONOMIC,approval zero while demand positive in many years,Regime_Table_2039_2046.csv,bank screen outcome; not changed
+UNDECIDED,which split is economically right in 2041,no contract priority is identified in fixed data,needs an explicit contract rule; not adopted

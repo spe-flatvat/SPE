@@ -1,0 +1,15 @@
+item,value,note
+label,STALLED_AT_NONZERO,classification of the 40 logged residual vectors against TOL=1e-8
+largest component index,13,index 13 is the principal variable (principal_index=13 in Iterations_2041.csv)
+largest component value,0.00011311009541969952,
+largest component stationary (rel change <=1e-6),True,
+components above tolerance,7,"1,3,4,6,13,17,22"
+tolerance (predeclared),1e-08,w6 AgentYear.py TOL=1e-8; CASH_TOL=1e-8; PRICE_TOL=1e-12
+max residual over tolerance,11311.009541969952,factor
+nominal_tax mean |step| per iteration,5.080619886053356e-06,relative spread of |step| 1.913e-04; sign changes 10 of 38; net change -1.524e-05
+public_balance mean |step| per iteration,5.080619886782118e-06,relative spread 1.913e-04; sign changes 10; net -1.524e-05
+tax and balance move one-for-one,True,"same constant-size sign-switching step in the fiscal block (chattering at a discontinuity, not contraction)"
+cash_fiscal_delta min,0.008167316313802,finance-vector change per iteration; must be <=1e-8 (CASH_TOL) for acceptance
+cash_fiscal_delta max,0.0081673219528966,non-decaying: 816732 times CASH_TOL at the minimum
+iterations logged,40,of ceiling 1800 (1761..1800)
+branch,CAPACITY,GDP capacity branch throughout the logged window

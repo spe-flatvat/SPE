@@ -1,0 +1,6 @@
+priority,output needed from native run,where,purpose
+1,"residual vector names and index map (28 entries), plus finance vector (names, previous and current values) for 2042 iterations 1..1800 of SQ ROWなし",AgentYear.py history,separate period-2 flip from linear creep; identify the 0.0081673 component
+2,"Jacobian (finite difference with the same evaluate, same branch) of the residual at iteration 1800, its singular values, null direction",Polish.py evaluate(),decide flat-direction versus inconsistent equation
+3,"active set and bound flags for principal (13), room, liquidity, capacity at each iteration; projection column of the 2041 file for 2042",stepper / credit engine,test clipped-variable hypothesis
+4,"SQ ROWなし 2041-2042 with SPE_WORKINGCAP=OFF and EXPECT only, same code, to locate which opening-application change precedes the stall",Run_Cases.sh,test X-hypothesis UNTESTED row
+5,2041 seeds 1.0/0.8/0.9: residual of the original equations at the three accepted points and the Jacobian null direction at each,Iterations_2041,confirm family versus separate roots

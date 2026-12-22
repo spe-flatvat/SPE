@@ -1,0 +1,16 @@
+id,check,result,detail
+C01,all fixed inputs identical to git blobs,PASS,45 rows
+C02,hand tests all pass (68 new + 646 reused = 714),PASS,"{'tests_cd': (68, 68), 'tests_oc': (65, 65), 'tests_wc': (53, 53), 'tests_contract': (47, 47), 'tests_row': (69, 69), 'tests_ext': (48, 48), 'tests_intl': (141, 141), 'tests_plan': (117, 117), 'tests_prev': (106, 106)}"
+C03,reused code byte-identical to fixed Claude deliveries,PASS,[]
+C04,"analyze rerun byte-identical, exactly 17 outputs",PASS,17 files
+C05,"stall recomputed independently from raw rows: largest residual component index 13, value, relative change over 40 iterations",PASS,1.1311009542e-04 at 13; rel change 6.28e-10; 40 iterations 1761..1800
+C06,tolerance used by the diagnostics equals the predeclared native TOL and CASH_TOL (no loosening),PASS,"[1e-08, 1e-08]"
+C07,"2041 branch family recomputed from raw Annual: principal+investment spread, cumulative principal constant, approval identical",PASS,sum spread 0.1216; cumulative spread 1.66e-11
+C08,every zero-investment year (after 2027) in the 17 completed runs is an unfunded-prior-use year,PASS,"21 zero-investment run-years, all unfunded"
+C09,converse: unfunded-prior-use run-years with positive investment (not a corner),INFO,3 of 24
+C10,family endpoints and midpoint satisfy the original split equations (independent evaluation),PASS,3 systems x 3 points
+C11,"Work execution table: 17 complete, 1 incomplete (SQ without ROW); diagnostics cover the incomplete one only through the logged window",INFO,"{'INCOMPLETE_OR_NONCONVERGED': 1, 'COMPLETE': 17}"
+C12,no economic-rule candidate adopted and the forbidden remedies are recorded as forbidden,PASS,7 candidates
+C13,correction 1.93 -> 1.93e-14 maintained,PASS,3 rows
+C14,no extra primary fetch recorded,INFO,Sources.csv
+C15,Work polish gate reproduced by convdiag.accept_candidate (original tolerance and branch),PASS,3 probes

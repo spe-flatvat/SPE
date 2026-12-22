@@ -1,0 +1,17 @@
+id,check,result,detail
+C01,all fixed inputs identical to git blobs,PASS,32 rows
+C02,hand tests all pass (47/69/48/141/117/106 = 528),PASS,"{'tests_contract': (47, 47), 'tests_row': (69, 69), 'tests_ext': (48, 48), 'tests_intl': (141, 141), 'tests_plan': (117, 117), 'tests_prev': (106, 106)}"
+C03,reused code byte-identical to fixed Claude delivery,PASS,[]
+C04,"analyze rerun byte-identical, exactly 16 outputs",PASS,16 files
+C05,"reference levels derived from Work differences equal the earlier Work reference runs (<=1e-12, 11 runs x 234 cells)",PASS,2.842171e-14
+C06,Work funding/cohort/journal identities <=1e-9 (136/136/783/2316 rows),PASS,1.421085e-14
+C07,contract.settle_priority (coupon-first) reproduces the Work's coupon and principal payments (153 case-years),PASS,0.000000e+00
+C08,ROW pool change vs reference not explained by reallocation (count of case-years),INFO,142/153 case-years; max |change| 7.554676e+01
+C09,idle year-end corporate cash with credit demand: cases vs reference years (2039-55),INFO,BOTH case 17 / ref 3; KIND case 10 / ref 3; BOTH_30 case 17 / ref 3
+C10,"in-kind run: first-divergence years reported (claims 2039, GDP 2043, corporate deposit later)",INFO,"KIND closing_nfc_deposit first 2049, real_gdp first 2043, closing_export_claim first 2039"
+C11,"saturation: shortfall ratio at 15 and 30 within 0.02 of each other, 5 below 0.3",PASS,0.17924228643239387 / 0.7976263705691181 / 0.804747142723661
+C12,window 2039-43 ROW current export cash numerically zero (maintained correction 1.93 -> 1.93e-14),INFO,max 1.927136e-14
+C13,time locality: perturbing 2050+ outputs leaves 2039-2049 trace rows equal and changes later rows,PASS,x1.37
+C14,"three initial multipliers each against its own reference, labelled static, none preferred",INFO,3 rows
+C15,correction 1.93 -> 1.93e-14 maintained,PASS,3 rows
+C16,no extra primary fetch recorded,INFO,Sources.csv

@@ -1,0 +1,23 @@
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -94,6 +94,20 @@
+             excluded_close = funding.get("nfc_cash_credit" if label == "nfc" else "refund", 0.)
+             x[label+"_funds"] = max(0., ledger.A[sector]["DEP"] + row["credit_paid_"+label]
+                                      - account.get("fin:loan_draw",0.) - excluded_close)
++    if os.getenv("SPE_CONTRACT_PRIORITY") == "A":
++        if mode != "R2" or session.p["maturity"] != 5:
++            raise ValueError("Candidate A requires the fixed five-year R2 cohorts")
++        from ContractPriority import reserve
++        account = ledger.sector_acct[(year, "NFC")]
++        cohort = base.get("cohorts_nfc", {}).get("cohorts", [])
++        priority = reserve(year=year, cohorts=[(c["year"],c["principal"],c["paid"]) for c in cohort],
++            term=5, pre_principal=ledger.A["NFC"]["DEP"] + row["credit_paid_nfc"]
++            - account.get("fin:loan_draw",0.) - trial.cash_result.get("row_funding", {}).get("nfc_cash_credit",0.),
++            ledger=trial.cash_result["ledger"],
++            planned=row["CFP_maintenance_demand"]+row["CFP_expansion_demand"])
++        x["nfc_funds"] = priority["pre_investment_own_cash"]
++        for key,value in priority.items():
++            row["A_"+key] = value
+     allocation=trial.cash_result.get("sector_coupon")
+     if allocation:
+         # No second cash payment: restrict the identified subsidiaries' actual

@@ -1,0 +1,20 @@
+id,check,result,detail
+C01,all fixed inputs identical to git blobs,PASS,23 rows
+C02,hand tests all pass (48/141/117/106),PASS,"{'tests_ext': (48, 48), 'tests_intl': (141, 141), 'tests_plan': (117, 117), 'tests_prev': (106, 106)}"
+C03,reused code byte-identical to fixed Claude delivery,PASS,[]
+C04,"analyze rerun byte-identical, exactly 13 outputs",PASS,13 files
+C05,native stock roll residual <=1e-9 (120 rows),PASS,2.273737e-13
+C06,scenario conservation residual vs native close <=1e-9 (120 rows),PASS,6.821210e-13
+C07,BOP/NEA/ROW cash effects exactly 0 in scenario; native BOP auto funding exactly 0,PASS,120 rows
+C08,"OFF regression: before 2039 scenario equals native (no purchase, delta 0, no buyer holdings)",PASS,52 rows
+C09,window 2039-43 ROW current export cash numerically zero (maintained correction 1.93 -> 1.93e-14),INFO,max 1.934339e-14
+C10,purchase <= observed-scale cap 29.684 per year; non-negative holdings,PASS,68 rows
+C11,policy mapping verified by value (Trade_Finance export stock open == Native export_unpaid_open),PASS,20 case-years
+C12,bank-credit purchase within existing liquidity capacity (window),PASS,20 case-years
+C13,bank-credit purchase after window not executed (capacity UNID),PASS,48 rows
+C14,future-information blocking: perturbing 2045+ inputs leaves <=2044 rows unchanged and changes later rows,PASS,perturbation x1.37
+C15,"FX valuation = claim x share x shock, separate from cash",PASS,24 rows
+C16,2041 branch relation labelled diagnostic only,INFO,3 rows
+C17,observed 2025 roll residuals within published rounding (<=0.0011),PASS,3 rows
+C18,correction 1.93 -> 1.93e-14 maintained in notice,PASS,3 rows
+C19,no extra primary fetch; fixed inputs only (recorded),INFO,Sources.csv

@@ -1,0 +1,47 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -10,6 +10,7 @@
+ import sys
+ 
+ from Settlement import settle
++from CapitalScope import MODE as CAPITAL_SCOPE, initialise as initialise_scope, account as capital_account
+ from NativeBankIncome import MODE as BANK_INCOME, Audit as BankIncomeAudit
+ from NativeReproduction import ENABLED as FIN_REPRODUCTION, Audit as ReproductionAudit
+ from NativeAnchorTransfer import ENABLED as ANCHOR_FORMATION, AnchorFormation
+@@ -432,6 +433,8 @@
+     Growth=importlib.util.module_from_spec(spec)
+     sys.modules["Growth"]=Growth
+     spec.loader.exec_module(Growth)
++    if CAPITAL_SCOPE:
++        initialise_scope(Growth)
+     from Price import DomesticPricePath
+     from Income import formation
+     fs=fixed(a.cache,"f6861604ce1107a42247b6407b877f704798c744","handoff/*/Run.py")
+@@ -585,6 +588,8 @@
+             df=pd.read_csv(a.base/name)
+             df.loc[df.year==2026].to_csv(anchor/name,index=False)
+         state=build_agent(a.claude,a.claude/"Data/Opening_Balance_Sheet_BOJ2026Q1.csv",anchor,p)
++        if CAPITAL_SCOPE:
++            state.Kc = prod.capital
+         if a.firm_test:
+             class Artificial:
+                 def extra_transfers(self, year, ctx):
+@@ -1305,6 +1310,18 @@
+                     capital_valuation_difference=invest-nominal_formation/d,
+                     local_review_growth=local_review_growth,local_review_reason=local_review_reason,
+                     addback=diagnostic.addback))
++            if CAPITAL_SCOPE:
++                if not INVEST_MODE or diagnostic.mode:
++                    raise ValueError("Capital scope requires the native investment-price route")
++                invest, scope_row = capital_account(row, invoices, investment_quote,
++                    losses["capital_orders"], dep, invest)
++                trial.Kc = opening.capital - dep + invest - caprow["damage"] + caprow["repair"]
++                row.update(scope_row, capital_scope_opening_reference=Growth.INITIAL_CAPITAL,
++                    capital_scope_depreciation_rate=Growth.DEPRECIATION, capital_price=investment_quote,
++                    capital_import_share=trial.m_ratio,
++                    capital_unrealised_hh_consumption=row["RAT_unrealised_C_hh"],
++                    capital_unrealised_hh_investment=row["RAT_unrealised_I_hh"],
++                    capital_unrealised_firm_investment=row["RAT_unrealised_I_firm"])
+             # Allocation is already completed. Close native stock once at the realized order amount.
+             caprow["agent_realized"]=invest
+             native_trace=dict(native_core_deflator=d,wage_bill=comp,

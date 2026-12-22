@@ -1,0 +1,4 @@
+item,previous_statement,corrected_value,where_to_check
+previous delivery b9510a66 Report/Interface/Checks: ROW export cash in 3 case-years,'about 1.93',1.93e-14 (numerically zero); export cash is 0 in 30/30 case-years (display truncation in an exploratory print),pc Results/Export_Settlement_Trace.csv export_cash_paid column; w5 Report.md
+"previous delivery: 'ROW pays exports only from own cash, terms unidentified' as cause of zero",terms and cash after priorities,Current invoice cash is zero because the opening unpaid stock exceeds the cash ROW allocates to exports (old claims first); cap 0 is not a cash cap. Old claims are recovered by NFC every year (550.164-565.147 in 2039-43),"Results/ROW_Funding_Identity.csv, w5 Report.md"
+maintained in this delivery,,"ROW export cash is 1.93e-14 (numerically zero), not 1.93; recomputed here: max current export cash over 120 rows is reported in Checks C09",Model_ROW_NFC_Trace.csv current_export_cash

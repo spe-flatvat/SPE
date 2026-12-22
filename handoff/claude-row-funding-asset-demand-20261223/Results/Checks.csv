@@ -1,0 +1,20 @@
+id,check,result,detail
+C01,all fixed inputs identical to git blobs,PASS,25 rows
+C02,hand tests all pass (69/48/141/117/106 = 481),PASS,"{'tests_row': (69, 69), 'tests_ext': (48, 48), 'tests_intl': (141, 141), 'tests_plan': (117, 117), 'tests_prev': (106, 106)}"
+C03,reused code byte-identical to fixed Claude deliveries,PASS,[]
+C04,"analyze rerun byte-identical, exactly 13 outputs",PASS,13 files
+C05,claims identity: resident total claims - native close = cumulative accrued coupon (<=1e-9),PASS,4.547474e-13 (408 rows)
+C06,"double-entry Books replay (SQ, nb15, 2039-43) equals analytic loop; ROW deposit returns to 0",PASS,1.136868e-13
+C07,ROW pool conservation: coupon + redemption + export claims + unused = native recovery pool; no ROW cash created (effect exactly 0),PASS,1.421085e-14
+C08,pool_unused reported (0 means no ROW cash left idle),INFO,0.000000e+00
+C09,"bank credit purchase within existing liquidity capacity in 2039-43, none after (UNID), none outside S3; liquidity use = LIQ_COST x quantity",PASS,408 rows
+C10,"unmatched offer (rate < required yield): nothing executed, unmet request kept, claims equal native, reason recorded",PASS,68 rows
+C11,in-kind exchange is not NFC cash: delta vs native <=1e-9 while exchanged quantity > 0,PASS,0.000000e+00
+C12,window 2039-43 ROW current export cash numerically zero (maintained correction 1.93 -> 1.93e-14),INFO,max 1.934339e-14
+C13,future-information blocking: perturbing 2045+ inputs leaves <=2044 rows byte-equal and changes later rows,PASS,x1.37
+C14,OFF/regression: scenario table has no row before 2039; unmatched case equals native,PASS,min year 2039
+C15,policy mapping verified by value (capacity table export stock == native unpaid open),PASS,20 case-years
+C16,93% financial-sector share restricted to table scope (coverage of published assets < 40%),PASS,coverage 0.3670
+C17,"2041 relation labelled static diagnostic, timing note present",INFO,3 rows
+C18,correction 1.93 -> 1.93e-14 maintained,PASS,3 rows
+C19,no extra primary fetch recorded,INFO,Sources.csv

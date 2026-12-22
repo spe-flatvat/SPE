@@ -1,0 +1,6 @@
+candidate,evidence,reading,status
+X1 split operating cash into accrual income and cash gap,Bridge_Rows.csv (identity residual 0),"the gap, not only IF, carries the 2044 break; gap = unpaid payables - uncollected receivables + old collections - old payments",IMPLEMENTED (diagnostic)
+X2 identify export claims inside the gap,Decomposition.csv,export unpaid and old collection are identifiable; a larger residual remains and is not plugged,PARTIAL; residual UNID
+X3 opening expectation from IF + claim stocks,Expected_Cash_Summary.csv rules B/C,uses opening stocks and history rates; rates are history-derived artificial values,ARTIFICIAL candidate; not adopted
+"X4 plan with expectation, execute with realised cash","Staged_Funding.csv, Staged_Summary.csv",overcommit = plan above realised; expectation never spent,IMPLEMENTED (default OFF)
+X5 cash-limited settlement,opcash.settle_year,"conservation of cash and arrears; PRO_RATA is the native style, ORDER is diagnostic only",NO NEW PRIORITY ADOPTED

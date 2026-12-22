@@ -1,0 +1,9 @@
+variable,definition,source,anchor_text,anchor_found_in_fixed_source,reading
+cash gap of a sector,"sum over claims of (accrued - paid): payer +, payee -",w6 CashBridge.py cash_trial,gap[payer] += accrued - paid,True,NFC gap = unpaid own payables - uncollected receivables of the year
+excluded from the gap,"items capex_purchase*, consumption_incl_vat*",w6 CashBridge.py cash_trial,"item.startswith((""capex_purchase"", ""consumption_incl_vat""))",True,orders and financing are not operating income
+old-claim repayment in the gap,"payer -amount, payee +amount (collection of earlier unpaid claims enters the operating cash)",w6 CashBridge.py cash_trial,gap[payer] -= amount,True,old collections are inside the gap
+unpaid claims clearing,"annual proportional payment per payer: fraction = (funding + incoming)/outgoing, clipped to [0,1]",w6 Settlement.py settle,(funding[s] + incoming[s])/outgoing[s],True,"cash-limited payment, arrears carried"
+operating cash used for funding plan,operating_cash = IF + firm_cash_gap (trial value of the same year),w7 AgentYear.patch,"operating_cash=IF+iv[""firm_cash_gap""]",True,"same-year value, converged guess"
+firm cash gap is an iteration variable,"iv.update(..., firm_cash_gap=guess[4]); target.extend([... trial.cash_gap['NFC']])",w6 AgentYear.py,firm_cash_gap=guess[4],True,trial is replaced each iteration; confirmed value = converged one
+gap enters available cash of NFC,"avail_n = max(0.0, IF + iv[""firm_cash_gap""])",w6 AgentYear.py,"avail_n = max(0.0, IF + iv[""firm_cash_gap""])",True,IF itself is an accrual-income measure of the native model; its internal formula is not in the fixed repository files (UNID)
+opening deposit link,financing = deposit change - net claims; opening deposit comes from the prior closing state,w6 CashBridge.py cash_trial,"ledger.A[s][""DEP""] - ledger._open[(s, ""DEP"")][0] - net[s]",True,no re-addition of collections already in deposits is visible here; see opening_minus_prior_close column

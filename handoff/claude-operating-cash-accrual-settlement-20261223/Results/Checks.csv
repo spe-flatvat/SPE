@@ -1,0 +1,18 @@
+id,check,result,detail
+C01,all fixed inputs identical to git blobs,PASS,33 rows
+C02,hand tests all pass (65/53/47/69/48/141/117/106 = 646),PASS,"{'tests_oc': (65, 65), 'tests_wc': (53, 53), 'tests_contract': (47, 47), 'tests_row': (69, 69), 'tests_ext': (48, 48), 'tests_intl': (141, 141), 'tests_plan': (117, 117), 'tests_prev': (106, 106)}"
+C03,reused code byte-identical to fixed Claude deliveries,PASS,[]
+C04,"analyze rerun byte-identical, exactly 16 outputs",PASS,16 files
+C05,operating cash = IF + cash gap in all 150 trace rows (<=1e-9),PASS,0.000000e+00
+C06,every formula statement anchored in the fixed source text,PASS,8 statements
+C07,"decomposition recomputed from raw trace cells and closes (total, IF, gap, components)",PASS,164.495 = 73.918 + 90.577
+C08,"request figures 177.5->13.0, 140.5->66.6, 37.0->-53.6, 164.5 reproduced at one decimal",INFO,RF_KIND
+C09,"staged execution reproduces the Work ledger budget and request (1092 rows), lagged expectation = prior-year cash",PASS,"0.000000e+00, 0.000000e+00"
+C10,future-information blocking: perturbing 2050+ inputs leaves every expectation for years <=2050 equal and changes later ones,PASS,x1.37 on trace and ledger
+C11,"staged funding: budgets >=0, overcommit in [0, planned budget], zero when realised >= expected",PASS,1092 rows
+C12,settlement conserves cash and arrears on a 72-case grid (both modes),PASS,0 violations
+C13,"unidentified gap residual retained, not plugged",INFO,145/150 rows with |residual|>1 trn; max 1.028589e+02
+C14,2039-43 ROW current export cash numerically zero (maintained correction 1.93 -> 1.93e-14; full values read),INFO,max 1.927136e-14
+C15,correction 1.93 -> 1.93e-14 maintained,PASS,3 rows
+C16,export receivable roll closes and stays non-negative (opening stock 0: first old collection 2028 equals 2027 closing),INFO,1.136868e-13 min 0.000000e+00
+C17,no extra primary fetch recorded,INFO,Sources.csv

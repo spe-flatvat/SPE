@@ -1,0 +1,7 @@
+item,why_unidentified,resolution_condition
+"IF internal formula (depreciation, tax accrual, interest)",formula lives in the native model code that is not part of the repository files,Work exports IF components by item
+"item-level NFC claims (accrued, paid, old repayments) behind cash_gap",only the aggregate gap is exported,Work exports result['ledger'] and result['repayments'] rows for NFC
+domestic residual of the cash gap,gap minus export claims; swing 2043->44 is the largest component,same item export
+"receivable, payable, inventory days and non-cash items by industry",balance-sheet tables not acquired,MOF annual balance sheet tables (cell-level)
+collection and payment rates for expectation,no observation,history-derived artificial values only
+causal direction between GDP fall and cash gap,fixed-input comparison only,native run with funding plan toggled

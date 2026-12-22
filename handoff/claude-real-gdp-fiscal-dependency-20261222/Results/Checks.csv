@@ -1,0 +1,21 @@
+id,check,result,detail
+C01,fixed inputs byte-identical to git blobs,PASS,10/10
+C02,hand-vector tests,PASS,tests 41/41
+C03,real_gdp == capacity in all 24 comparable series (max abs gap),PASS,max=2.433e-11 tol 1e-09
+C04,branch column blank in all comparable series (branch not recorded),INFO,BLANK
+C05,capital roll K_close = K_open*(1-dep)+formation,PASS,max=0.000e+00
+C06,K_close[t] = K_open[t+1],PASS,max=0.000e+00
+C07,depreciation_real = 0.0779... x K_open,PASS,max=0.000e+00
+C08,implied labor x skill identical across 24 series (N3/F labor path has no GDP effect),PASS,max dev=3.331e-16
+C09,log decomposition leaves no other/demand term,PASS,max=1.141e-15
+C10,dK_open reconstructed from formation differences,PASS,max=9.415e-13
+C11,level identity dY = supply+demand+interaction; demand/interaction = 0,PASS,max demand=5.485e-13
+C12,Work Effects_2055 reproduced from Annual.csv differences,PASS,96 cells max=0.000e+00
+C13,no fiscal token in Growth.py (capacity function module),PASS,38-40:0; 1-end:0
+C14,"patched constants in Native_Entry.py equal constants used (K0 2.8387741187228124, dep 0.07790225103535901)",PASS,found
+C15,latent demand not recorded for FR series (margin unidentified = None),INFO,8/8 series
+C16,debt bridge candidate relation residual (not plugged),INFO,FR_F_ANCHOR:2.66; FR_F_BS:2.66; FR_N3_ANCHOR:4.43; FR_N3_BOTH_ANCHOR:25.08; FR_N3_BOTH_BS:25.01; FR_N3_BS:4.42; FR_SQ_ANCHOR:3.24; FR_SQ_BS:3.24
+C17,F hypothesis verdict recorded,INFO,ANCHOR:FALSIFIED; BS:FALSIFIED
+C18,capacity formula at Growth.py l.38-40,PASS,l.38-40 matched
+C19,analyze.py rerun is byte-identical,PASS,20 files
+C20,"no native re-run, no recomputation of the 83 series",INFO,analysis reads fixed Annual/Fiscal_Annual/Effects only

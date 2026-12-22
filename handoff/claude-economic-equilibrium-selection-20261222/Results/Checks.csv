@@ -1,0 +1,16 @@
+id,check,result,detail
+C01,fixed inputs byte-identical to git blobs (incl. copied fundalloc.py/fixedpoint.py),PASS,16/16
+C02,hand-vector tests (fixed before first run),PASS,tests 87/87
+C03,free liquidity = reserves - 0.13159 x deposits reproduces reported liquidity in all 23 cases,PASS,max=4.519e-12
+C04,"approval = max(0,free)/0.18159 in all liquidity-labelled cases",PASS,n=23 max=3.023e-11
+C05,SQ and F pairs: identical real GDP (capacity-bound) while principal and investment differ,PASS,dGDP=-1.7e-12/-1.7e-12; dP=5.494/20.911
+C06,slope dI/dP along the SQ/F pairs,INFO,"-0.988/-0.979 (two points per pair; near -1 is consistent with a one-for-one trade between principal paid and investment, not proof of a continuum)"
+C07,"opening-information free liquidity: SQ/F ~0, N3 <0, N3_BOTH >0",INFO,F=2.42e-10; N3=-3.34; N3_BOTH=3.31; SQ=3.15e-10
+C08,SQ/F opening free liquidity zero within 1e-8 while screen-time approvals are 6.5/11.6 (credit supply arises from same-year flows),PASS,free_open max 3.15e-10
+C09,2055 N3_BOTH branch spread reproduces Work (6.479) and N3_BOTH-N3 sign flips between current and seed0.9,PASS,spread 6.47944; +2.179 -> -4.300
+C10,candidate evaluation conserves funds: principal + internal spend + closing = realised funds (exported repayment funds incl. opening deposit),PASS,max=0.00e+00
+C11,no firm-expectation variable exists among exported columns (search 'expect'/'plan'/'forecast'),PASS,496 columns scanned
+C12,seed -> branch map for N3 replacement 100% (finite probes only),INFO,BOTH_BASE:DUE|LIQUIDITY|DEMAND; BOTH_SEED08:FUNDS|LIQUIDITY|DEMAND; BOTH_SEED09:FUNDS|LIQUIDITY|CAPACITY; BOTH_SEED11:DUE|LIQUIDITY|DEMAND; BOTH_SEED12:DUE|LIQUIDITY|DEMAND; BOTH_SEED09_FULL:FUNDS|LIQUIDITY|CAPACITY; BOTH_SEED09_FULL_REPEAT:FUNDS|LIQUIDITY|CAPACITY
+C13,candidate expectation error (funds) of the 2040-extrapolation assumption,INFO,-47.1/-66.0/-95.6 (A/B/C): the assumption is not a validated expectation rule
+C14,analyze.py rerun is byte-identical,PASS,9 files
+C15,"no native re-run, no 100-series recompute, no GDP-equation/coefficient/credit-limit change; candidates default OFF and not adopted",INFO,fixed outputs only

@@ -1,0 +1,17 @@
+id,check,result,detail
+C01,fixed inputs byte-identical to git blobs,PASS,24/24
+C02,hand-vector tests (fixed before first run),PASS,tests 26/26
+C03,"real_gdp == capacity (R0 + FR, 8 series)",PASS,232 rows max=5.684e-13
+C04,implied skill factor == 1 (labor = demography L_ratio) in all rows,PASS,max dev=6.661e-16
+C05,capital path re-derived from formation flows equals reported K_open,PASS,max=1.137e-12
+C06,demand_excess recomputed = reported; all R0 years supply bound; real=capacity,PASS,116 rows; excess range 10.11-76.02
+C07,formation = replacement+expansion ; depreciation = replacement+shortfall,PASS,116 rows
+C08,policy dlnY equals capital term (labor/skill/tech common),PASS,max=4.040e-16
+C09,no pension/public/housing/fiscal variable in Growth.py; none in labor construction,PASS,0; 0; 0; 0
+C10,Native_Entry patch constants equal non-housing case constants,PASS,found
+C11,SNA FY2024 GFCF/CFC rows for 6 sectors present,PASS,6 ratios
+C12,capital-scope sensitivity 2055 (SQ): all-assets / flow-only proxy dlnC,INFO,-0.0603 / -0.0427
+C13,"labor upper-bound (65-74 rate -> 60-64 rate), 2055 dlnL / dlnCapacity (NOT a policy effect)",INFO,0.0717 / 0.0466
+C14,demand-excess components unidentified (None),INFO,RAT_unrealised_* not exported
+C15,analyze.py rerun is byte-identical,PASS,12 files
+C16,"no native re-run, no 87-series recomputation, no coefficient change",INFO,fixed outputs only

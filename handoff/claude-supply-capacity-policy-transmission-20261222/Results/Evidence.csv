@@ -1,0 +1,28 @@
+id,topic,source,locator,kind,value,note
+E-SNA-全部門-GFCF,capital formation (observed),内閣府SNA 2024年度 2024a3_jp.csv,年度（１）資本!AF8,OBSERVED,178767.8,名目・10億円・年度
+E-SNA-全部門-CFC,capital formation (observed),内閣府SNA 2024年度 2024a3_jp.csv,年度（１）資本!AF9,OBSERVED,174674.2,名目・10億円・年度
+E-SNA-非金融法人-GFCF,capital formation (observed),内閣府SNA 2024年度 2024c1_jp.csv,年度（１）資本!AF8,OBSERVED,121543.7,名目・10億円・年度
+E-SNA-非金融法人-CFC,capital formation (observed),内閣府SNA 2024年度 2024c1_jp.csv,年度（１）資本!AF9,OBSERVED,114439.0,名目・10億円・年度
+E-SNA-金融-GFCF,capital formation (observed),内閣府SNA 2024年度 2024c2_jp.csv,年度（１）資本!AF8,OBSERVED,5616.8,名目・10億円・年度
+E-SNA-金融-CFC,capital formation (observed),内閣府SNA 2024年度 2024c2_jp.csv,年度（１）資本!AF9,OBSERVED,4974.5,名目・10億円・年度
+E-SNA-一般政府-GFCF,capital formation (observed),内閣府SNA 2024年度 2024c3_jp.csv,年度（１）資本!AF8,OBSERVED,24542.6,名目・10億円・年度
+E-SNA-一般政府-CFC,capital formation (observed),内閣府SNA 2024年度 2024c3_jp.csv,年度（１）資本!AF9,OBSERVED,22306.4,名目・10億円・年度
+E-SNA-家計(個人企業含む)-GFCF,capital formation (observed),内閣府SNA 2024年度 2024c4_jp.csv,年度（１）資本!AF8,OBSERVED,24339.4,名目・10億円・年度
+E-SNA-家計(個人企業含む)-CFC,capital formation (observed),内閣府SNA 2024年度 2024c4_jp.csv,年度（１）資本!AF9,OBSERVED,30036.7,名目・10億円・年度
+E-SNA-NPISH-GFCF,capital formation (observed),内閣府SNA 2024年度 2024c5_jp.csv,年度（１）資本!AF8,OBSERVED,2725.4,名目・10億円・年度
+E-SNA-NPISH-CFC,capital formation (observed),内閣府SNA 2024年度 2024c5_jp.csv,年度（１）資本!AF9,OBSERVED,2917.6,名目・10億円・年度
+E-SNA-全部門-ratio,"GFCF / CFC (observed, nominal)",derived from E-SNA rows,GFCF/CFC,OBSERVED_DERIVED,1.0234356304479997,1超=純増、1未満=純減(名目)
+E-SNA-非金融法人-ratio,"GFCF / CFC (observed, nominal)",derived from E-SNA rows,GFCF/CFC,OBSERVED_DERIVED,1.062082856368895,1超=純増、1未満=純減(名目)
+E-SNA-金融-ratio,"GFCF / CFC (observed, nominal)",derived from E-SNA rows,GFCF/CFC,OBSERVED_DERIVED,1.1291185043722987,1超=純増、1未満=純減(名目)
+E-SNA-一般政府-ratio,"GFCF / CFC (observed, nominal)",derived from E-SNA rows,GFCF/CFC,OBSERVED_DERIVED,1.1002492558189576,1超=純増、1未満=純減(名目)
+E-SNA-家計(個人企業含む)-ratio,"GFCF / CFC (observed, nominal)",derived from E-SNA rows,GFCF/CFC,OBSERVED_DERIVED,0.8103220393718351,1超=純増、1未満=純減(名目)
+E-SNA-NPISH-ratio,"GFCF / CFC (observed, nominal)",derived from E-SNA rows,GFCF/CFC,OBSERVED_DERIVED,0.9341239374828627,1超=純増、1未満=純減(名目)
+E-K0,initial capital scope,B11-2 Cases.json,nonhousing_2020_2024_envelope90,ASSUMPTION(fixed case),"k=2.8387741187228124, delta=0.07790225103535901","非住宅資産に基づく。全資産案は k=3.6605, delta=0.07348"
+E-FLOW,realised formation scope,AgentYear.py l.380 / AgentYear.patch,"invest=sum(HH_housing_inv,I_firm,I_gg,I_npish)/d",CODE,housing+firm+gg+NPISH,ストックは非住宅、フローは住宅を含む(範囲不一致の候補)
+E-TECH,technology,AgentYear.py l.216,b10_technology_growth,ASSUMPTION(exogenous),-0.005,全政策共通。観測から識別不能(TFP NOT_IDENTIFIABLE)
+E-HOURS,hours,demography file,hours column,UNIDENTIFIED,,NOT_CONNECTED
+E-RATE,employment rates,Inputs.json,employment_rates_2025 / constant_rates_future,OBSERVED(2025) + ASSUMED(constant),True,LFS 2025年平均の9区分率を将来一定
+E-SKILL,skill factor,Capacity_Reconciliation.csv,implied/demography,DERIVED,1.0,全年1.0(弱需要の持続が生じないため)
+E-N3-AGE,N3 pension start,New3linesPolicies.md,l.88,POLICY_TEXT,2033-2038に原則75歳へ段階移行,移行の経路形状は未規定
+E-N3-INV,N3 investment promotion,New3linesPolicies.md,l.152,POLICY_TEXT,旧投資促進係数(年+0.3〜0.5%)は政策効果・強制条件ではない,係数をGDPへ入れない
+E-N3-TAX,N3 capex-conditional tax,New3linesPolicies.md,l.64-66,POLICY_TEXT,配当性向60%以上かつ設備投資20%以上で実効税率16%,対象企業割合・投資効果は未固定(None)

@@ -1,0 +1,10 @@
+policy_input,agent_behaviour,realised_quantity,status,evidence,note
+年金受給開始年齢(N3: 75歳へ2033-38),就業率・労働時間,労働指数,ABSENT,"E-N3-AGE,E-RATE",Growth.py/労働構成に受給年齢変数なし(Absence_Evidence)。受給年齢変更を就業増と同一視しない。上限診断のみ(Labor_Supply_Bound)
+就労期間延長(参加率・就業率),年齢別就業率,労働指数,ABSENT(定数),E-RATE,2025年LFS率を将来一定。政策・景気・健康への応答なし
+労働時間・健康・技能,時間当たり労働・技能,労働×技能,UNIDENTIFIED,"E-HOURS,E-SKILL",hours未接続、技能係数は常に1.0(弱需要持続なし)
+資本: 維持更新と能力拡張,企業・政府・家計の投資,資本ストック,IMPLEMENTED(総額のみ),E-FLOW,実現形成−減耗で更新/拡張/不足を事後分離は可能(Capital_Formation_Split)。2055年は形成<減耗の純減
+資本: ストック・フロー範囲,住宅・NPISH投資,資本ストック,SCOPE_MISMATCH_CANDIDATE,"E-K0,E-FLOW,E-SNA",K0/減耗は非住宅、フローは住宅等を含む。範囲整合の再導出で2055年の供給能力が−4.3〜−6.0%動く(Capital_Scope_Rederivation)。採否はWork/Owner判断
+公共資本の民間生産能力への波及,公共投資,資本ストック,UNIDENTIFIED,E-SNA-一般政府,公共投資は同じ0.35乗の総資本に入る。公共資本固有の弾力性・供用開始は固定入力から識別不能(None)。同一資産二重加算防止はAssetLedgerで担保
+技術・生産性,外生年率-0.5%,技術係数,ASSUMPTION(共通),E-TECH,設備更新・資本深化と外生技術の分離は観測から識別不能。政策固有ボーナスは設けない
+N3設備投資条件付き法人税,企業投資行動,実現形成,UNIDENTIFIED,E-N3-TAX,対象企業割合・投資効果が未固定のためNone
+恒常的供給拘束(潜在需要超過),未実現注文,GDP拘束,OBSERVED_IN_RUN,Demand_Excess_Diagnostic,全116年次で需要超過。構成(家計C/住宅I/企業I)は未出力でNone。超過は実現GDPに加算しない

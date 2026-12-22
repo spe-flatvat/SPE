@@ -1,0 +1,18 @@
+id,check,result,detail
+C01,fixed inputs byte-identical to git blobs,PASS,13/13
+C02,hand-vector tests (fixed before first run),PASS,tests 87/87
+C03,all three cases stop at residual <= 1e-8 (self-reported stop condition re-read),PASS,max=5.492e-09
+C04,2041 outcomes reproduce Work report (GDP 433.763381/458.921893/433.770208),PASS,|diff|<5e-7
+C05,iteration counts 95/73/111,PASS,95/73/111
+C06,EXISTING rule reproduces observed investment budget in all 3 cases,PASS,max=4.748e-09 (low_damping uses funds=due lower bound)
+C07,closing NFC deposit = funds_r2 - paid + credit_draw (current solution),PASS,residual=-1.139e-09
+C08,"credit approval = min(demand, liquidity cap) at converged tail iterations (residual<=1e-3)",PASS,max tail=1.697e-09
+C09,same relation over ALL iterations fails (credit controls are lagged trial values),INFO,max all-iteration diff=17.920
+C10,"branch labels: current/low_damping = (principal paid=due, liquidity clipped); low_seed = (principal funds-binding, liquidity not clipped)",PASS,False/True/True/True/False/False/False/True/True
+C11,"principal control left feasible set [0,due] during search",INFO,infeasible-control iterations: 5/0/24; max guess 108.584 vs due 91.538
+C12,current vs low-damping differ by 0.0068 while residuals <=1e-8 (flat / ill-conditioned direction),INFO,amplification=1.24e+06
+C13,solver gap 2055 reproduces Work -4.929; ratios to policy range reported,PASS,solver -4.92895; range 6.701; ratio 0.736
+C14,N3_BOTH minus N3 sign in 2055 flips between branches,INFO,+2.179 -> -2.750
+C15,"Work Checks.csv rows (columns: case,check,n,maximum,tolerance,passed)",INFO,116 rows read
+C16,analyze.py rerun is byte-identical,PASS,12 files
+C17,"no native re-run, no 97-series recompute, no GDP-equation/coefficient change; diagnostic rules default OFF and not adopted",INFO,fixed outputs only

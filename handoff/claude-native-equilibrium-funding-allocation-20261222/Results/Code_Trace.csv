@@ -1,0 +1,11 @@
+file,commit,line,role,text
+handoff/chatgpt-corporate-debt-investment-native-20261222/Code/AgentYear.patch,be1b539786b075e2eafbebdeadab81e23266fa09,18,initial real-GDP guess x0.8 (2041 only),"+            if sensitivity == ""LOW_SEED"" and year == 2041:"
+handoff/chatgpt-corporate-debt-investment-native-20261222/Code/AgentYear.patch,be1b539786b075e2eafbebdeadab81e23266fa09,19,seed scaling,+                guess[0] *= 0.8
+handoff/chatgpt-corporate-debt-investment-native-20261222/Code/AgentYear.patch,be1b539786b075e2eafbebdeadab81e23266fa09,22,iteration cap 400 (1800 with household restart),"for i in range(1,1801 if hh_trial_restart else 401):"
+handoff/chatgpt-corporate-debt-investment-native-20261222/Code/AgentYear.patch,be1b539786b075e2eafbebdeadab81e23266fa09,30,trial non-mutation audit,+                    assert credit_session.s == audit_open_credit
+handoff/chatgpt-corporate-debt-investment-native-20261222/Code/AgentYear.patch,be1b539786b075e2eafbebdeadab81e23266fa09,39,stop: residual<=TOL and expenditure/cash/price tolerances,"if max(map(abs,errors))<=TOL and abs(history[-1][""expenditure_residual""])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:"
+handoff/chatgpt-corporate-debt-investment-native-20261222/Code/AgentYear.patch,be1b539786b075e2eafbebdeadab81e23266fa09,41,commit marker at converged iteration,"+                        debt_trace[-1][""committed""]=True"
+handoff/chatgpt-corporate-debt-investment-native-20261222/Code/AgentYear.patch,be1b539786b075e2eafbebdeadab81e23266fa09,46,stepper from iteration 65 (context line),"elif finance_mode == ""FULL"" and i>=65:"
+handoff/chatgpt-corporate-debt-investment-native-20261222/Code/AgentYear.patch,be1b539786b075e2eafbebdeadab81e23266fa09,50,damping .22 for first 64 iters of 2041 only,"+                    damping = .22 if sensitivity == ""LOW_DAMPING"" and year == 2041 else .35"
+handoff/chatgpt-corporate-debt-investment-native-20261222/Code/AgentYear.patch,be1b539786b075e2eafbebdeadab81e23266fa09,51,Picard damped update,"+                    guess=[u+damping*e for u,e in zip(guess,errors)]"
+handoff/chatgpt-corporate-debt-investment-native-20261222/Code/AgentYear.patch,be1b539786b075e2eafbebdeadab81e23266fa09,57,non-converged: session discarded,credit_session.discard()

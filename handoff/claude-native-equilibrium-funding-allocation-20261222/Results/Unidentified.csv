@@ -1,0 +1,10 @@
+item,reason
+repayment funds concept for LOW_SEED/LOW_DAMPING (inc_funds_r2),not exported for the two sensitivity series (Debt_Key_Window covers 4 CAP series only)
+bank reserves / deposits / signed free liquidity at screen for sensitivity cases,not exported; cap_liquidity only
+"guess-vector component names 1-10,12,14-27",vector order not documented in fixed outputs; only value-matched components named
+stepper algorithm used for i>=65 (finance_mode FULL),implementation outside the fixed patch hunk
+TOL / CASH_TOL / PRICE_TOL constants,defined outside the fixed patch hunk; stop residuals only observed
+existence and number of other fixed points / basin geometry,finite trials (3 cases) cannot establish uniqueness or basin
+refinancing contract and use of new credit for repayment,unidentified (Work inc_refinance_identified empty)
+why bank free liquidity differs between branches (cap_liquidity 0.001 vs 22.1),needs reserve/deposit state per iteration
+native re-evaluation of annual map at fixed opening state,not executable here (staged inputs/runtime absent); fixed iteration log only

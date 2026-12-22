@@ -1,0 +1,9 @@
+subject,holder,currency,time,liquidity,observed_or_model,use_in_this_delivery,limit
+ROW deposits at Japanese banks,ROW,JPY-valued aggregate,2025 end (BOJ flow of funds 41!H21 = 12.0506),"demand-type assumed, not verified",OBSERVED_AGGREGATE; model posting with FIN counterpart,opening ROW pool only (already posted),"currency, account type and reserve not identified; do not add again"
+ROW receipts from domestic payers,ROW,unidentified,annual model flow,cash,MODEL_FLOW,the only funding of ROW payments (finite pool),no BOP or automatic funding (0 in all 120 rows)
+Export claims on ROW held by NFC,NFC,invoice currency UNIDENTIFIED,"model stock, 2026-2055","claim, not cash",MODEL_STOCK,claim book / recovery / purchase functions,stock far above observed trade credit (Scale_Versus_Observed)
+IIP total assets/liabilities 2025,national,mixed,2025 end 1805.634 / 1243.884,"mixed, mostly securities/direct investment",OBSERVED_AGGREGATE (prior Claude report),scale reference only,Not payment funds; not currency-split by holder
+IIP trade credit and prepayment,national,mixed,2025 end asset 14.687 / liability 4.507,claim,OBSERVED_AGGREGATE (prior Claude report),scale comparison of model export receivables,single point; definition by IIP; not exporter-specific
+Trade invoicing currency shares,exporters/importers,USD/JPY/EUR etc.,half-year 2025H2,n/a,OBSERVED_AGGREGATE (customs.go.jp),informs that FX invoicing exists,cannot identify a transaction currency or terms
+Interbank / foreign-bank credit lines,banks,unidentified,none in fixed inputs,-,UNIDENTIFIED,functions with artificial inputs only,"no limits, maturities, rates or fees in fixed inputs"
+Foreign securities held by residents,FIN/other,unidentified,model asset classes exist,securities,MODEL_ASSET,not used as payment funds,"sale needs buyer cash, route and contract (Work: claims and securities supply no cash by themselves)"

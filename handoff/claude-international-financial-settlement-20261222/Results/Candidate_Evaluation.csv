@@ -1,0 +1,8 @@
+candidate,function,fixed_input_evidence,evidence_kind,status,limited_ON_condition_or_resolution
+currency-tagged position book and FX exchange,"intl.FXBook, fx_exchange, revaluation",123 hand-vector tests; no fixed observation of holder x currency,artificial inputs only,IMPLEMENTED_OFF_ARTIFICIAL,Needs holder-level currency balances and confirmed routes; revaluation stays non-cash.
+"existing waterfall (old first, current pro rata) replay",intl.waterfall WORK_E1,Waterfall_Replay: 120/120 rows reproduce recorded old and current cash,identity,OFF_REGRESSION_REPRODUCED,Native connection must reproduce recorded values.
+alternative orderings,"intl.waterfall CURRENT_FIRST, PRORATA_ALL","Ordering_Comparison: with all claims held by NFC, total recovery and closing stock are identical",static,NO_EFFECT_ON_NFC_TOTAL,Ordering matters only when holders differ or ROW funds allocated to exports change; no ordering adopted.
+claim purchase / transfer,"intl.ClaimBook.purchase, recover","tests: single transfer, single payment, duplicate recovery rejected",artificial,IMPLEMENTED_OFF,"Needs buyer cash and price evidence; recoveries then go to the buyer, so NFC future recovery falls."
+trade-finance advance,intl.bank_advance,Trade_Finance_Window: capacity from fixed opening free liquidity is tiny vs the claim stock,artificial advance rate 0.5,STATIC_ARTIFICIAL,Bank liquidity capacity (model parameter 0.1816) limits advances; no credit loosening.
+setoff,intl.setoff,executed 0 under unidentified flags; upper bound only,diagnostic,NOT_EXECUTED,"Needs same counterparty, currency, consent, contract; reduces ROW receipts and thus other payees."
+automatic BOP funding guard,intl.bop_guard,bop_auto_funding 0 in 120/120 rows,identity,ENFORCED,-

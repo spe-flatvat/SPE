@@ -1,0 +1,19 @@
+id,result,check,value
+C01,PASS,fixed inputs identical to git blobs,19/19
+C02,PASS,hand-vector tests (intl / plan / prev),141/141 & 117/117 & 106/106
+C03,PASS,reused code copied byte-identical from b9510a66,
+C04,PASS,export claim roll: close = open + new - old recovered (120 rows),2.27e-13
+C05,PASS,automatic BOP funding exactly 0 (120 rows),
+C05b,INFO,"max ROW model closing deposit across 120 rows (a state, not funding)",1.095
+C06,INFO,rows where opening unpaid stock exceeds cash ROW allocates to exports (current cash then 0),"{'OLD_STOCK_EXCEEDS_EXPORT_CASH': 100, 'OLD_STOCK_CLEARED_OR_ZERO': 20}"
+C07,PASS,current-year export cash is numerically zero in every row from 2031 (max),1.98e-14
+C08,PASS,"existing waterfall (old first, current pro rata) replayed by intl.waterfall (120 rows)",2.84e-14
+C09,PASS,alternative orderings leave total recovery and closing stock unchanged when all claims are held by NFC (120 x 3),
+C10,PASS,setoff executed 0 with unidentified flags; upper bound reported,
+C11,PASS,purchase scenario conserves total claim stock (120 rows),
+C12,PASS,scenario purchase never above its artificial cap,
+C13,INFO,"trade-finance advance over claim stock in 2041 (SQ,F,N3,N3rep)",0.0000 / 0.0000 / 0.0000 / 0.0402
+C14,INFO,"model export-stock increase / observed 2025 net external-asset acquisition, 2031-2055 (min/max)",0.06/3.10
+C15,INFO,model export unpaid / observed IIP trade credit asset in 2041 (4 policies),35.3 / 35.2 / 35.1 / 34.6
+C16,INFO,Work native checks rows read (input fact),124
+C17,PASS,analyze.py rerun byte-identical,14

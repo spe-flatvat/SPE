@@ -1,0 +1,46 @@
+id,description,result,detail
+T01a,100 x 1.24% = 1.24,PASS,got=1.24 exp=1.24
+T01b,None stock -> None,PASS,got=None exp=None
+T01c,zero stock -> 0,PASS,got=0.0 exp=0.0
+T01d,negative rate rejected,PASS,negative stock or rate
+T02a,lower margin 0.00953,PASS,got=0.00953 exp=0.00953
+T02b,upper margin 0.0124,PASS,got=0.0124 exp=0.0124
+T02c,deposit cost unidentified -> lower None,PASS,got=None exp=None
+T02d,upper kept,PASS,got=0.0124 exp=0.0124
+T02e,loan rate None -> both None,PASS,got=None exp=None
+T03a,entries balanced,PASS,
+T03b,no reserve line,PASS,
+T04a,receivable +0.4,PASS,got=0.4 exp=0.4
+T04b,PARTIAL,PASS,
+T04c,PAID,PASS,
+T04d,cash above accrual rejected,PASS,cash cannot exceed accrual or be negative
+T04e,None -> UNIDENTIFIED,PASS,
+T05a,release 1.24 x 0.1 = 0.124,PASS,got=0.124 exp=0.124
+T05b,profit raises reserves by 0,PASS,got=0.0 exp=0.0
+T05c,None -> None,PASS,got=None exp=None
+T06a,close without extra 106,PASS,got=106 exp=106.0
+T06b,with extra 107.5,PASS,got=107.5 exp=107.5
+T06c,extra after tax 1.5,PASS,got=1.5 exp=1.5
+T06d,tax unidentified -> with_extra None,PASS,got=None exp=None
+T06e,base kept 106,PASS,got=106 exp=106.0
+T06f,None retention -> None,PASS,got=None exp=None
+T07a,ratio 0.05,PASS,got=0.05 exp=0.05
+T07b,free capital 25.8,PASS,got=25.799999999999997 exp=25.8
+T07c,non binding for 10,PASS,
+T07d,binding for 1000,PASS,
+T07e,None -> UNIDENTIFIED,PASS,
+T08a,2026 stock excluded,PASS,
+T08b,2027 cohort included,PASS,
+T09a,profit chain 10+50-30 = 30,PASS,got=30 exp=30.0
+T09b,None -> None,PASS,got=None exp=None
+T10a,remainder 100-(40+30) = 30,PASS,got=30 exp=30.0
+T10b,None part -> None,PASS,got=None exp=None
+T10c,observed gross profit identity,PASS,got=137480 exp=137480.0
+T11a,OFF commits nothing,PASS,
+T11b,ON commits,PASS,
+T11c,same year twice rejected,PASS,year already committed
+T11d,opening != prior close rejected,PASS,opening e != prior close
+T11e,unbalanced rejected,PASS,entries not balanced
+T11f,BOJ authority refused,PASS,AUTO_UNDERWRITING_FORBIDDEN
+T11g,counterfactual cannot commit,PASS,counterfactual cannot be committed
+T11h,discard clears,PASS,

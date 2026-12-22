@@ -1,0 +1,58 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -10,6 +10,7 @@
+ import sys
+ 
+ from Settlement import settle
++from NativeBankIncome import MODE as BANK_INCOME, Audit as BankIncomeAudit
+ from NativeReproduction import ENABLED as FIN_REPRODUCTION, Audit as ReproductionAudit
+ from NativeAnchorTransfer import ENABLED as ANCHOR_FORMATION, AnchorFormation
+ from NativeOpeningAudit import ENABLED as OPENING_AUDIT, NativeOpeningAudit, snapshot
+@@ -170,6 +171,20 @@
+                         """from Finance import match_property
+         self.interest_claims = match_property(L, prop, gdp, self.gdpO, P["interest_limits"],
+                                               par["r_dep"], par["r_loan"])""")
++        if BANK_INCOME:
++            src=exact_patch(src, '        ben = float(ss["primary_expenditure"]);', """        from NativeBankIncome import replacement, post
++        envelope = {"HH": (ph_rec + di, ph_pay + dlh),
++                    "NFC": (pr("NFC_prop_rec") + dn, pr("NFC_prop_pay") + dl),
++                    "FIN": (pr("FIN_prop_rec") + dl + dlh, pr("FIN_prop_pay") + di + dn),
++                    "NPISH": (pr("NPISH_prop_rec"), pr("NPISH_prop_pay"))}
++        plan = replacement(L, envelope, k, P["interest_limits"], par["r_dep"], par["r_loan"])
++        interest_delta = plan[2]
++        ben = float(ss["primary_expenditure"]);""")
++            src=exact_patch(src, '(ph_rec + di - ph_pay - dlh) - itx',
++                            '(ph_rec + di - ph_pay - dlh + interest_delta["HH"]) - itx')
++            src=exact_patch(src, ' + dn - dl) - ctx_n', ' + dn - dl + interest_delta["NFC"]) - ctx_n')
++            src=exact_patch(src, 'self.interest_claims = match_property(L, prop, gdp, self.gdpO, P["interest_limits"],\n                                              par["r_dep"], par["r_loan"])',
++                            'self.interest_claims = post(L, plan)')
+         src=exact_patch(src, 'hh_disp + iv["household_cash_gap"]) * (1 + bp["income_shock"])',
+                         'hh_disp + iv["household_cash_gap"] - iv["hh_old_cash"]) * (1 + bp["income_shock"])')
+     if os.getenv("SPE_NATIVE_FIN"):
+@@ -712,6 +727,7 @@
+             raise ValueError("unsupported medical input share")
+         if GOV_FUNDS and not (cash_enabled and upstream):
+             raise ValueError("Government funds diagnostics require native treasury and cash settlement")
++        bank_income_audit = BankIncomeAudit() if BANK_INCOME else None
+         reproduction_audit = ReproductionAudit() if FIN_REPRODUCTION else None
+         underwriting_audit = None
+         if UNDERWRITING_AUDIT:
+@@ -1168,6 +1184,8 @@
+                 assert approved["dividends_paid"] <= approved["dividend_limit"] + TOL
+                 assert abs(approved["deposits_close"] - trial.led.L["FIN"]["DEP"]) <= TOL
+                 credit_rows.append(dict(credit_result,status="COMMITTED"))
++                if bank_income_audit:
++                    bank_income_audit.accept(year,trial,credit_result,credit_session.p)
+                 for sector in ("hh","nfc"):
+                     for cohort in credit_session.s.get("cohorts_"+sector,{}).get("cohorts",[]):
+                         cohort_rows.append(dict(year=year, borrower=sector.upper(),
+@@ -1415,6 +1433,9 @@
+             pd.DataFrame(market_entries, columns="year sector instrument side delta".split()).to_csv(eq/"Government_Bond_Entries.csv",index=False)
+             pd.DataFrame(market_payments, columns="year payee item actual_paid full_offer_paid direct_paid_difference".split()).to_csv(eq/"Government_Cash_Attribution.csv",index=False)
+         if reproduction_audit:
++            if bank_income_audit:
++                pd.DataFrame(bank_income_audit.claims).to_csv(eq/"Bank_Interest_Invoices.csv",index=False)
++                pd.DataFrame(bank_income_audit.years).to_csv(eq/"Bank_Income_Annual.csv",index=False)
+             pd.DataFrame(reproduction_audit.rows).to_csv(eq/"Financial_Reproduction.csv",index=False)
+         if underwriting_audit:
+             pd.DataFrame(underwriting_audit.candidate_rows).to_csv(eq/"Underwriting_Candidates.csv",index=False)

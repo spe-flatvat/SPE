@@ -1,0 +1,20 @@
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -143,10 +143,17 @@
+         x["loss_other_target"] = finance_provision(trial.cash_state)
+     liquidity_mode = os.getenv("SPE_BANK_CB", "")
+     if liquidity_mode:
++        from NativeBankIncome import MODE as income_mode, ITEMS, signed_cash
+         from NativeLiquidity import cash_components, facility
+         flows = cash_components(trial.cash_result, ext["bank_recovered"] if ext else 0.,
+                                 allocation or {}, cb_plan[1]["interest_setoff"] if cb_plan else 0.)
+         from math import fsum
++        if income_mode:
++            # Domestic on-us interest settles in deposit liabilities. Keep the
++            # accepted FCE cash and profit; remove it only from the reserve proxy.
++            direct_cash = sum(signed_cash(trial.cash_result[key]) for key in ("ledger", "repayments"))
++            x["cash_net_fin"] -= direct_cash
++            flows = {key: value for key, value in flows.items() if key[2] not in ITEMS}
+         if abs(fsum(flows.values()) - x["cash_net_fin"]) > 1e-8:
+             raise ValueError(("Unidentified difference in reserve proxy bridge", year))
+         x["bank_cb_mode"] = liquidity_mode

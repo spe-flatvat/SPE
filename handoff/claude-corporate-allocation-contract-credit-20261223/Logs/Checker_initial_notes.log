@@ -1,0 +1,6 @@
+Initial notes (disclosed, not hidden)
+1. Pre-run: 4 hand vectors in tests_al.py (d8,d9,p4,p5, r4-r6) were corrected BEFORE the first run because cohort (2037,20,0) at year 2041 has age 4 -> due 16 (not 12) and INVEST_FIRST two-year roll was mis-derived by hand (year-2 plan 6 funds 10 gives principal 4, investment 6, arrears 5). Expected values changed in the file before any execution of tests_al.py; first run: 78/78.
+2. First checks.py run: C04 and C10 FAILED because the expected counts were miscounted by me (outputs 12 -> actual 11 files; incompatible rows 12 -> actual 10 = SQ_DIAG/EXPECT/FACE 2042 stalled x2 h each =6, SQ_SAME_OPEN early_stall x2 + stalled x2 =4). Derived counts corrected in checks.py only; no output or tolerance changed.
+3. Analysis first draft: TwoYear_Roll used year-2 plan = observed pool remainder (~0), which hid the senior-rule investment in 2042; changed to the Work 2042 investment ceiling as plan. INVEST_FIRST with that plan exhausts year-2 funds on investment (arrears 61.5): reported as an upper-bound diagnostic, NOT an equal-total comparison.
+4. Recurring pitfall kept in view: scientific-notation truncation (e.g. 1.0117e-4 read as 1.0117). All values read in full.
+5. Classification FULL_RANK_28 first used 'no left-null vector'; vectors are always exported, so rule changed to smallest singular value > 1e-3.

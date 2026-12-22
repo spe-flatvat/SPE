@@ -1,0 +1,21 @@
+id,check,status,detail
+C01,inputs identical to git blobs,PASS,58 rows
+C02,reused code byte-identical,PASS,20 files differing=[]
+C03,all hand-vector suites pass (714 kept + new 78),PASS,total 792; tests_prev=tests 106/106 tests_plan=tests 117/117 tests_intl=tests 141/141 tests_ext=tests 48/48 tests_row=tests 69/69 tests_contract=tests 47/47 tests_wc=tests 53/53 tests_oc=tests 65/65 tests_cd=tests 68/68 tests_al=tests 78/78
+C04,rerun byte identity and exact output count,PASS,11 outputs; mismatch=[]
+C05,contract due reconstructed from cohorts for 14 openings,PASS,max|diff|=1.4210854715202004e-14
+C06,"independent recomputation of N3_1 2041 due (raw cells, separate code)",PASS,59.850949844824044
+C07,oldest-first waterfall reproduces per-cohort payments,PASS,28 cohort rows; max|diff|=3.552713678800501e-15
+C08,allocation funds identity for every rule,PASS,max err 0.0; 60 rows
+C09,two-year totals: contract-senior vs observed (timing shift only),PASS,principal 107.305561902011 / investment 92.21725126721608
+C10,incompatibility confined to SQ 2042 stalls; all other redundancies consistent,PASS,10 incompatible rows
+C11,smallest singular value of rank-27 points scales ~1/h (noise floor of a true zero),INFO,exponent range 0.9778052447693696..1.0333511816094663; N3_REPEAT 2042 smallest sv stays 0.2277 (genuinely non-singular)
+C12,bank approval independent of firm allocation (3 branches),PASS,approval range 8.318323807543493e-11; principal range 2.941542087836197
+C13,fixed paths: due = principal + unpaid for all 7 cases x 30 years,PASS,max gap 7.105427357601002e-15
+C14,future information blocked (later cohorts / realised cash do not enter plan or due),PASS,due 59.850949844824044
+C15,no candidate adopted; every row limited/diagnostic/STOP,PASS,4 candidates
+C16,SQ 2042 rows carry stalled/unconfirmed phase only,PASS,18 rows
+C17,earlier correction 1.93 -> 1.93e-14 maintained,PASS,1.93 -> 1.93e-14 maintained (truncation misreading of scientific notation)
+C18,tolerance 1e-8 unchanged; alloc/analyze introduce no tolerance relaxation,PASS,TOL=1e-08
+C19,native not executed in this delivery (static diagnosis from fixed Work outputs),INFO,"no native launch, no new sensitivity run, no recompute of 140 series"
+C20,unidentified items kept as UNIDENTIFIED,PASS,6 items

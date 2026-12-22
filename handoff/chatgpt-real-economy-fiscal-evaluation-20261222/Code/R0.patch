@@ -1,0 +1,24 @@
+--- a/NativeBankIncome.py
++++ b/NativeBankIncome.py
+@@ -8,7 +8,7 @@
+                          settle_interest)
+ 
+ MODE = os.environ.get("SPE_BANK_INCOME", "")
+-if MODE not in ("", "R1", "R2"):
++if MODE not in ("", "R0", "R0G", "R1", "R2"):
+     raise ValueError(f"Unsupported financial sensitivity {MODE!r}")
+ 
+ ITEMS = {"direct_loan_interest", "direct_deposit_interest"}
+@@ -33,8 +33,12 @@
+             remainder[payee][0] -= old
+             fin_capacity[cap_index] -= old
+             new_rate = 0.0124 if kind == "loan" else min(rate, 0.00287) if MODE == "R2" else rate
++            if MODE in ("R0", "R0G"):
++                new_rate = rate
+             potential = incremental_interest(stock, new_rate)
+             new = potential if kind == "loan" else min(old, potential)
++            if MODE == "R0":
++                new = old
+             claims.append((payer, payee, kind, stock, new_rate, potential, new))
+             borrower_delta[sector] = borrower_delta.get(sector, 0.) + (new - old) * (1 if payee == sector else -1)
+     return remainder, claims, borrower_delta

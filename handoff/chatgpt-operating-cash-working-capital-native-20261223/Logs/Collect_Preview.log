@@ -1,0 +1,25 @@
+/workspace/scratch/8675d048cb51/wc-delivery/Code/Collect.py:171: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  pd.concat(frames,ignore_index=True).to_csv(output/(name+".csv"),index=False)
+                count  sum
+case                      
+WC_BOTH            16   16
+WC_BRIDGE          17   17
+WC_EXPECT          14   14
+WC_F               16   16
+WC_KIND            16   16
+WC_KIND_BRIDGE     17   17
+WC_N3              16   16
+WC_OFF             16   16
+WC_REPEAT          16   16
+WC_ROW_08          16   16
+WC_ROW_09          16   16
+WC_ROW_30          16   16
+WC_ROW_5           16   16
+WC_ROW_BOTH        16   16
+WC_ROW_F           16   16
+WC_ROW_N3          16   16
+WC_ROW_SQ          16   16
+Empty DataFrame
+Columns: [case, check, observations, max_error, tolerance, pass]
+Index: []
+byte checks 245 245

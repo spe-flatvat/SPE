@@ -13,6 +13,15 @@ python -B Code/Collect.py "$root/runs" "$prior/Results" Code/Cases.csv "$out"
 python -B Code/Build_HTML.py "$prior/Comparison_Standalone.html" "$out/Annual.csv" "$out/Comparison_Standalone.html"
 ```
 
+SQの初回2042年未収束に対する局所再試行では Code/Local_Polish.patch と Polish.py を追加し、空の実行先で SPE_WC_LOCAL_POLISH=1 を指定して WC_SQ のみ起動する。同一の方程式、GDP拘束の側、許容値、確定判定を使う。
 Case名をランナー末尾に列挙すると該当ケースだけを起動する。既存の実行出力は別ディレクトリに避ける。固定Claude営業現金納品の tests_prev、tests_plan、tests_intl、tests_ext、tests_row、tests_contract、tests_wc、tests_oc を各1回実行する。比較HTMLは先行期中納品の Test_HTML.py で検証する。
 
 保全は空bareへ対象コミットを取得し `python -B Code/Verify_Custody.py BARE COMMIT PREFIX DELIVERY` で集合、サイズ、実バイトSHA-256を照合する。
+
+元の現物交換 RF_KIND を比較する場合、共通企業資金計画をOFFに戻し、橋渡し観測だけを起動する。投資財価格は固定 Sources、銀行利息は固定 Code/Run.sh の依存を使用する。
+
+```bash
+SPE_CORPORATE_FUNDING_PLAN= SPE_WORKINGCAP=BRIDGE SPE_ROW_FUNDING=IN_KIND SPE_ROW_FUNDING_WISH=15 \
+  bash "$prior/Code/Run.sh" "$root" "$prices" "$income" N3 BOTH WC_RF_KIND_BRIDGE 1 1
+python -B Code/Collect_RF_Kind.py "$root/runs/WC_RF_KIND_BRIDGE" "$fixed_row/Results/Annual.csv" "$out"
+```

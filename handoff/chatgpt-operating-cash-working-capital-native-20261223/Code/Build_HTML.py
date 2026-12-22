@@ -16,7 +16,7 @@ def payload(name):
 
 old = [*payload("packed"),*payload("rowContractsPacked"),*payload("corporatePacked"),
        *json.loads(re.search(r"data.push\(\.\.\.(\[.*?\])\);",page)[1])]
-assert len(old) == 3840 and len({r["series"] for r in old}) == 128
+assert len(old) == 3840 and len({r["series"] if isinstance(r,dict) else r[0] for r in old}) == 128
 controls = {"WC_OFF", "WC_REPEAT", "WC_BRIDGE", "WC_EXPECT", "WC_KIND_BRIDGE"}
 policy = {"SQ":"SQ","F":"F","N3":"N3 共通個人税","BOTH":"N3 置換100% 1.0"}
 cf = {"KIND":"現物15 N3 置換100%", "ROW_08":"現金15 N3 置換100% 0.8",
@@ -45,6 +45,15 @@ script=(f"const workingCapPacked='{packed}';\n"
 anchor="const sel=document"
 assert page.count(anchor)==1
 page=page.replace(anchor,script+anchor)
+page=page.replace(".origin==='CAPITAL_SCOPE_NATIVE'?",".origin==='NATIVE_OPENING_APPLICATION_LAST'?'新規｜':data.find(r=>r.series===p).origin==='CAPITAL_SCOPE_NATIVE'?")
+metric_anchor="for(const k of [...new Set"
+names={"opening_application_effective":"企業の信用申請（期首）",
+       "expected_operating_cash":"期首期待営業現金","realised_operating_cash":"確定営業現金",
+       "operating_cash_forecast_error":"営業現金の期待誤差",
+       "accrual_profit_after_current_tax":"当期法人税後の発生利益","internal_funds":"モデル内部資金 IF",
+       "accepted_cash_gap":"確定営業現金ギャップ","opening_planned_investment":"期首計画投資",
+       "unidentified_after_known_coupon":"取引分解後の未同定残余"}
+page=page.replace(metric_anchor,"Object.assign(names,"+json.dumps(names,ensure_ascii=False)+");\n"+metric_anchor)
 caption="<p>運転資金の追加系列は、前年確定営業現金による期首申請の人工診断です。既存の認可・履行条件で比較します。</p>"
 page=page.replace("</header>",caption+"</header>")
 assert payload("workingCapPacked")==data

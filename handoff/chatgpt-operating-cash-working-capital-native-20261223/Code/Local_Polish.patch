@@ -1,0 +1,12 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -1191,6 +1191,9 @@
+                     guess[4] += firm_shift
+                     previous = None
+                     stepper = FixedPointStep()
++                if wc_expect and year == 2042 and os.getenv("SPE_WC_LOCAL_POLISH") == "1" and i in (161, 321, 641):
++                    from Polish import polish
++                    guess = polish(evaluate, guess, TOL, cash_delivery)
+                 if inspect_year:
+                     raw_principal=guess[principal_index]
+                     if eq_project:

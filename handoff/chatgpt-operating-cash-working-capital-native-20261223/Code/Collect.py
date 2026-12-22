@@ -57,6 +57,7 @@ with cases_file.open(newline="") as handle:
             reference = "CP_ROW_BOTH"
         elif case == "WC_KIND_BRIDGE":
             reference = "CP_KIND"
+        check(case, "fixed 2026 GDP anchor", a.loc[2026,["real_gdp","gdp_nominal"]]-[580.,600.],0.)
         annual = a[metrics].copy()
         f = read(p, "Corporate_Funding_Plan").set_index("year")
         c = read(p, "Credit_Annual").set_index("year")
@@ -91,6 +92,21 @@ with cases_file.open(newline="") as handle:
         rt = s[s.sector.eq("ROW")].pivot(index="year",columns="instrument", values=["close_asset","close_liability"])
         rt.columns = ["ROW_"+k+"_"+side for side,k in rt.columns]
         annual = annual.join(c[credit]).join(period).join(rt).join(row[["bop_ca_financed"]])
+        firm = read(p, "enterprise_profit").query("sector=='NFC'").set_index("year")
+        annual["accrual_entrepreneurial_profit"] = firm.entrepreneurial_profit
+        annual["accrual_profit_after_current_tax"] = firm.entrepreneurial_profit-firm.tax_accrued
+        annual["fixed_capital_consumption"] = firm.cfc
+        annual["corporate_tax_accrued_nfc"] = firm.tax_accrued
+        annual["corporate_tax_cash_current_nfc"] = firm.tax_current_paid
+        annual["corporate_tax_cash_old_nfc"] = firm.tax_old_paid
+        annual["total_contract_due"] = t.contract_total_due_nfc
+        annual["contract_unpaid"] = (t.contract_total_due_nfc-t.principal_paid_nfc).clip(lower=0)
+        annual["opening_contract_shortfall"] = f.get("opening_contract_shortfall")
+        annual["unfunded_prior_uses"] = f.unfunded_prior_uses
+        annual["maintenance_demand"] = f.maintenance_demand
+        annual["expansion_demand"] = f.expansion_demand
+        annual["bank_liquidity_capacity"] = f.bank_liquidity_capacity
+        annual["bank_borrower_capacity"] = f.bank_borrower_capacity
         annual = annual.join(pd.DataFrame({"opening_application_effective":request,
                               "opening_application_override": f.get("opening_application"),
                               "opening_planned_investment":f.get("opening_planned_investment"),
@@ -103,12 +119,25 @@ with cases_file.open(newline="") as handle:
                               "contract_commitments":f.contract_commitments,
                               "row_coupon":f.row_coupon, "row_redemption":f.row_redemption,
                               "row_receipt_end":f.row_receipt_end}))
+        annual["operating_cash_forecast_error"] = annual.observed_operating_cash-annual.expected_operating_cash
         if mode in ("BOTH","BRIDGE"):
             b = read(p,"WorkingCap_Bridge").set_index("year")
             check(case,"solver to accepted operating-cash residual", b.solver_cash_gap-b.accepted_cash_gap)
-            annual = annual.join(b[["internal_funds","accepted_cash_gap","residual_outside_raw_bridge"]])
+            b["row_nfc_coupon_outside_ledger"] = 0.
+            if (p/"ROW_Funding.csv").is_file():
+                row_ledger = read(p,"ROW_Funding").set_index("year")
+                b["row_nfc_coupon_outside_ledger"] = row_ledger.nfc_coupon.reindex(b.index,fill_value=0.)
+            b["unidentified_after_known_coupon"] = b.residual_outside_raw_bridge - b.row_nfc_coupon_outside_ledger
+            annual = annual.join(b[["internal_funds","accepted_cash_gap","realised_operating_cash",
+                                    "residual_outside_raw_bridge","unidentified_after_known_coupon"]])
+            annual["forecast_error"] = annual.realised_operating_cash-annual.expected_operating_cash
+            b["accrual_profit_after_current_tax"] = annual.accrual_profit_after_current_tax
+            b["fixed_capital_consumption"] = firm.cfc
+            b["if_minus_profit_after_tax"] = b.internal_funds-b.accrual_profit_after_current_tax
             gaps.append(b.assign(case=case).reset_index())
             x = read(p,"WorkingCap_Transactions")
+            group = x.groupby("year")[["current_gap","old_gap"]].sum().sum(axis=1)
+            check(case,"full transaction bridge summation",group-b.gap_by_original_accrual)
             invoices.append(x[x.year.isin([2041,2043,2044])].assign(case=case))
         g = read(p,"Debt_Solver_2041")
         assert sum(g.committed.eq(True)) == 1
@@ -117,6 +146,8 @@ with cases_file.open(newline="") as handle:
         ref = baseline[baseline.case.eq(reference)].set_index("year")
         assert len(ref)==30,reference
         delta = (annual[metrics+credit]-ref[metrics+credit]).assign(case=case,reference=reference)
+        if mode == "BRIDGE":
+            check(case,"bridge-only fixed Work economics exact",delta[metrics].stack(),0.)
         diffs.append(delta.reset_index())
         paths.append(annual.assign(case=case,reference=reference).reset_index())
 

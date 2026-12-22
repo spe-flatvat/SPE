@@ -33,7 +33,7 @@
          corporate_funding_active = os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON"
 +        wc_expect = os.getenv("SPE_WORKINGCAP") in ("EXPECT", "BOTH")
 +        wc_bridge = os.getenv("SPE_WORKINGCAP") in ("BRIDGE", "BOTH")
-+        if (wc_expect or wc_bridge) and not corporate_funding_active:
++        if wc_expect and not corporate_funding_active:
 +            raise ValueError("working capital requires the fixed corporate funding route")
          if corporate_funding_active:
              corporate_funding_rows = []
@@ -83,7 +83,7 @@
 +                gap, lines = bridge(trial.cash_result["wc_original_claims"], trial.cash_result, target)
 +                workingcap_gaps.append(dict(year=year, internal_funds=basis, accepted_cash_gap=target,
 +                    solver_cash_gap=row.get("D_nfc_cash_gap"), realised_operating_cash=basis+target,
-+                    expected_operating_cash=corporate_funding_rows[-1]["expected_operating_cash_lagged"],
++                    expected_operating_cash=state.rows[-1].get("D_nfc_operating_cash_raw",float("nan")),
 +                    **gap))
 +                workingcap_transactions.extend(dict(year=year, **entry) for entry in lines)
              if row_funding_active and "row_funding" in trial.cash_result:

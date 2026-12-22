@@ -1,0 +1,26 @@
+--- a/NativeBank.py
++++ b/NativeBank.py
+@@ -1,5 +1,7 @@
+ """Optional bank diagnostics within the existing annual portfolio trial."""
+ import bank_credit
++from NativeReproduction import ENABLED
++from fin_reproduction import sequential_candidates
+ 
+ 
+ def portfolio(demand, limits, decisions, kinds, mode, branch, liquid, capital, cost, capital_cost):
+@@ -15,6 +17,15 @@
+     requested = {k: min(v, limits.get(k, v)) for k, v in demand.items()}
+     volume = max(0., capital) / capital_cost
+     allocation = bank_credit.allocate(requested, ordered, max(0., liquid), cost, volume)
++    if ENABLED:
++        new, left = sequential_candidates(max(0.,liquid),max(0.,capital),
++                                          [(k,requested[k]) for k in ordered],cost,capital_cost,native=True)
++        for result in new:
++            k=result["id"]
++            if allocation["approved"][k] != result["approved"]:
++                raise ValueError(("portfolio constraint changed",k))
++            allocation["approved"][k]=result["approved"]
++        allocation["liquidity_left"]=left[0]
+     rows = []
+     used = 0.
+     for k in ordered + list(exclusions):

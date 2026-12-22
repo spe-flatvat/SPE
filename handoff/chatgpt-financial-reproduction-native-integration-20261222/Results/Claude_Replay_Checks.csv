@@ -1,0 +1,26 @@
+id,description,status,detail
+C01,fixed inputs identical to git blobs,PASS,14/14
+C02,free liquidity formula reproduces booked signed_liquidity_at_screen (240 series-years),PASS,value=0.000e+00 tol=1e-08
+C03,sequential candidate rule reproduces booked approvals (928 candidates),PASS,value=0.000e+00 tol=1e-08
+C04,reasons reproduced (BELOW_HURDLE rows are the Work's profitability screen taken as booked),PASS,696 matched; 232 screened out
+C05,free-before-candidates bridge: R_open + cash flow - enc - L x (D_open + legacy - repayment collected),PASS,value=0.000e+00 tol=1e-08
+C06,reserve roll identity,PASS,value=0.000e+00 tol=1e-08
+C07,deposit roll identity,PASS,value=2.274e-13 tol=1e-08
+C08,equity roll: dE = retention - provision,PASS,value=9.592e-14 tol=1e-08
+C09,"opening = prior close for reserves, deposits, equity, bonds",PASS,224 transitions
+C10,custody roll: close = open + coupon - purchase,PASS,value=0.000e+00 tol=1e-08
+C11,investable = custody - floor - benefit_diag,PASS,value=3.553e-15 tol=1e-08
+C12,"purchase never exceeds min(investable, willing)",PASS,
+C13,custody continuity (open = prior close),PASS,value=0.000e+00 tol=1e-08
+C14,BOJ automatic underwriting and new reserves are zero in every row,PASS,"[('automatic_underwriting', '232'), ('new_reserves', '232')]"
+C15,artificial tests,PASS,50/50
+C16,order permutations conserve liquidity used and carry the no-funds label,PASS,4 rows
+C17,"SQ 2045 anchor: NFC loan 14.674, free liquidity at GOV 0, GOV 0 vs BS GOV 43.472 (Work report)",PASS,
+C18,SQ 2047 insurer purchase 1.185 vs 12.317 (Work report),PASS,
+C19,diagnostic re-run is byte-identical,PASS,"14 identical, differing []"
+C20,bank net_interest_new is zero in every populated bank-year (profit formation from loan/bond interest is not connected),INFO,"232 rows, max abs 0"
+C21,bank_reserve_close_residual is numerically zero (no reserve plug in the fixed output),PASS,value=3.680e-14 tol=1e-10
+C22,premium/benefit/redemption cash columns are empty; diagnostic proxies stay out of the pool,INFO,240/240 rows without identified premium cash
+C23,observed vs model: bank securities and insurer liabilities differ in boundary/scope,INFO,Observed_vs_Model.csv
+C24,binding years with two or more competing positive candidates (order effect) are few,INFO,2 series-years
+C25,"NOT ACHIEVED: 59-series recompute, native integration, dynamic causal effect, adoption, replenishment candidate for insurers (no identified cash)",INFO,

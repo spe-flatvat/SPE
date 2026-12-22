@@ -1,0 +1,40 @@
+--- a/fin_credit.py
++++ b/fin_credit.py
+@@ -3,6 +3,8 @@
+ -> repayment / arrears / provision, plus capital-constrained dividends. No unlimited lending, no central-bank top-up, no forced debt cancellation.
+ All regulatory-type parameters are diagnostic assumptions (not observed)."""
+ from copy import deepcopy
++from NativeReproduction import ENABLED
++from fin_reproduction import free_liquidity_screen, loan_creation, loan_repayment, reserve_roll
+ P0 = dict(existing_credit_frame_on=False,   # True keeps the existing path: no new credit is created here
+           lev_hh=2.0, lev_nfc=6.0,           # borrower limit: loans <= lev * income base (assumption)
+           k_min=0.0371, liq_min=0.15,        # capital/assets and reserves/deposits minima (assumptions)
+@@ -15,6 +17,7 @@
+     """x: d_loans_hh_exist, d_loans_nfc_exist, d_bonds_exist, d_deposits_exist, cash_net_fin, retention_fin, div_declared_fin,
+     demand_hh, demand_nfc, hh_income, nfc_base, hh_funds, nfc_funds. Returns (out, new_state); inputs not mutated."""
+     p = {**P0, **p}; s = deepcopy(s)
++    reserve_open = s["reserves"]
+     for k in ("d_loans_hh_exist", "d_loans_nfc_exist", "d_bonds_exist", "d_deposits_exist", "cash_net_fin", "retention_fin", "div_declared_fin", "demand_hh", "demand_nfc", "hh_income", "nfc_base", "hh_funds", "nfc_funds"):
+         if k not in x: raise KeyError(k)
+     if min(x["demand_hh"], x["demand_nfc"], x["div_declared_fin"], x["hh_funds"], x["nfc_funds"]) < 0: raise ValueError("negative amount where non-negative required")
+@@ -65,6 +68,8 @@
+     cap_capital = max(0.0, equity_screen / p["k_min"] - assets_pre) if p["k_min"] > 0 else float("inf")
+     encumbered = p["leak"] * x.get("foreign_bank_stock",0.) + x.get("gov_purchase_encumbrance",0.)
+     signed_liq = s["reserves"] - encumbered - p["liq_min"] * s["deposits"]
++    if ENABLED:
++        signed_liq = free_liquidity_screen(s["reserves"],encumbered,p["liq_min"],s["deposits"])
+     free_liq = max(0.0, signed_liq)
+     if x.get("bank_cb_mode"):
+         from NativeLiquidity import liquidity
+@@ -100,6 +105,11 @@
+             if abs(cohort_balance - s["inc_" + sector]) > 1e-8:
+                 raise ValueError("cohort and borrower principal differ")
+     leak = p["leak"] * total; s["reserves"] -= leak                                                                        # settlement outside modelled sectors (memo)
++    if ENABLED:
++        creation=loan_creation(total,p["liq_min"],p["leak"])
++        recovery=loan_repayment(prin_hh+prin_nfc,p["liq_min"])
++        s["reserves"]=reserve_roll(reserve_open,
++                                   x["cash_net_fin"],-creation["d_reserves"]-recovery["d_reserves"])
+     interest_new = (p["rate_hh"] * (s["inc_hh"]) + p["rate_nfc"] * (s["inc_nfc"])); dep_int_new = p["rate_dep"] * (s["inc_hh"] + s["inc_nfc"])
+     net_int_new = interest_new - dep_int_new
+     # capital-constrained dividends; unpaid dividends are payable (never cancelled)

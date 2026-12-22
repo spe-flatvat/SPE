@@ -1,0 +1,36 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -10,6 +10,7 @@
+ import sys
+ 
+ from Settlement import settle
++from NativeReproduction import ENABLED as FIN_REPRODUCTION, Audit as ReproductionAudit
+ from NativeAnchorTransfer import ENABLED as ANCHOR_FORMATION, AnchorFormation
+ from NativeOpeningAudit import ENABLED as OPENING_AUDIT, NativeOpeningAudit, snapshot
+ from NativeUnderwriting import ENABLED as UNDERWRITING_AUDIT, Audit as UnderwritingAudit
+@@ -711,6 +712,7 @@
+             raise ValueError("unsupported medical input share")
+         if GOV_FUNDS and not (cash_enabled and upstream):
+             raise ValueError("Government funds diagnostics require native treasury and cash settlement")
++        reproduction_audit = ReproductionAudit() if FIN_REPRODUCTION else None
+         underwriting_audit = None
+         if UNDERWRITING_AUDIT:
+             if not (market_mode and choice_mode and pension_mode):
+@@ -1182,6 +1184,8 @@
+                     # is already inside the government's recognized issue in the native ledger.
+                     closed_book,policy_trace,policy_entries=Pension.finalize(closed_book,placement,budget,allocation,year)
+                     pension_rows.append(policy_trace)
++                    if reproduction_audit:
++                        reproduction_audit.accept(year,credit_result,policy_trace,trial.cash_result,credit_session.p)
+                     pension_entries.extend((year,*entry) for entry in policy_entries)
+                 if cb_mode:
+                     trial.cb_state=cb_next
+@@ -1410,6 +1414,8 @@
+             pd.DataFrame(market_rows).to_csv(eq/"Government_Market.csv",index=False)
+             pd.DataFrame(market_entries, columns="year sector instrument side delta".split()).to_csv(eq/"Government_Bond_Entries.csv",index=False)
+             pd.DataFrame(market_payments, columns="year payee item actual_paid full_offer_paid direct_paid_difference".split()).to_csv(eq/"Government_Cash_Attribution.csv",index=False)
++        if reproduction_audit:
++            pd.DataFrame(reproduction_audit.rows).to_csv(eq/"Financial_Reproduction.csv",index=False)
+         if underwriting_audit:
+             pd.DataFrame(underwriting_audit.candidate_rows).to_csv(eq/"Underwriting_Candidates.csv",index=False)
+             pd.DataFrame(underwriting_audit.market_rows).to_csv(eq/"Underwriting_Accepted.csv",index=False)

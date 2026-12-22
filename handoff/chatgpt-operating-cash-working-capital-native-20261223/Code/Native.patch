@@ -1,0 +1,112 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -203,14 +203,24 @@
+         b = src.index('            fin_repl = ', a)
+         src = src[:a] + """                from CorporateFunding import plan as corporate_plan
+                 floor_open = bp["floor_n"] * (P["NFC_dep_obs"] if "NFC_dep_obs" in P else 367.9669) / 600.0 * iv["funding_prior_nominal"]
+-                funds = corporate_plan(opening=max(0.,old[("NFC","DEP")][0]), restricted=0.,
++                funding_inputs = dict(opening=max(0.,old[("NFC","DEP")][0]), restricted=0.,
+                     floor=floor_open, commitments=max(0.,iv["credit_repay_nfc"])+max(0.,iv.get("gov_primary_nfc",0.)),
+                     operating_cash=IF+iv["firm_cash_gap"], maintenance=W_repl*self.sh_bus,
+                     expansion=W_exp*self.sh_bus, legacy_room=old_room_n, approval=max(0.,iv["credit_approve_nfc"]))
++                funds = corporate_plan(**funding_inputs)
++                application = iv.get("workingcap_opening")
++                request = funds["credit_request"]
++                if application is not None:
++                    from StagedNFC import execute
++                    funds, request = execute(funding_inputs, funds, application)
++                    d["CFP_opening_application"] = request
++                    d["CFP_opening_planned_own"] = application["investment_self_funds"]
++                    d["CFP_opening_planned_investment"] = application["planned"]
++                    d["CFP_opening_contract_shortfall"] = application["unfunded_prior_uses"]
+                 avail_n = funds["investment_self_funds"]
+                 room_n = funds["investment_budget"] - avail_n
+                 fund_n = funds["investment_budget"]
+-                d.update(credit_request_nfc=funds["credit_request"],
++                d.update(credit_request_nfc=request,
+                          credit_funds_nfc=max(0.,old[("NFC","DEP")][0]))
+                 d.update({"CFP_"+key:value for key,value in funds.items()})
+                 d["CFP_expected_operating_cash_lagged"] = iv["funding_prior_cash"]
+@@ -774,8 +784,14 @@
+         timing_audit = Timing() if TIMING_TRACE else None
+         external_finance_observe = os.getenv("SPE_EXTERNAL_FINANCE_OBSERVE") == "1"
+         corporate_funding_active = os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON"
++        wc_expect = os.getenv("SPE_WORKINGCAP") in ("EXPECT", "BOTH")
++        wc_bridge = os.getenv("SPE_WORKINGCAP") in ("BRIDGE", "BOTH")
++        if (wc_expect or wc_bridge) and not corporate_funding_active:
++            raise ValueError("working capital requires the fixed corporate funding route")
+         if corporate_funding_active:
+             corporate_funding_rows = []
++        if wc_bridge:
++            workingcap_gaps, workingcap_transactions = [], []
+         row_funding_active = bool(os.getenv("SPE_ROW_FUNDING"))
+         if row_funding_active:
+             funding_rows, funding_cohorts, funding_claims = [], [], []
+@@ -879,6 +895,21 @@
+                 guess.append(personal_seed)
+             if cash_delivery:
+                 guess.append(0.)
++            workingcap_opening = None
++            if wc_expect and corporate_funding_rows:
++                from credit_engine import cohort_step, cohort_new
++                from fin_credit import P0
++                from StagedNFC import opening_application
++                pars = {**P0, **credit_session.p}
++                due, _ = cohort_step(credit_session.s.get("cohorts_nfc", cohort_new()), year, 0., 0.,
++                                     int(pars["maturity"]), pars["loss_given_arrears"])
++                prior_funds = corporate_funding_rows[-1]
++                workingcap_opening = opening_application(
++                    prior=([prior_funds["operating_cash"]], prior_funds["maintenance_demand"],
++                           prior_funds["expansion_demand"], prior_funds["legacy_room"]),
++                    opening=max(0., state.led.A["NFC"]["DEP"]), floor=prior_funds["operating_floor"]
++                    * state.rows[-1]["gdp_nominal"] / state.rows[-2]["gdp_nominal"],
++                    scheduled=due["due_total"])
+             def evaluate(guess, delivery_wedge):
+                 personal_guess = guess[-1] if personal_mode else None
+                 if personal_mode:
+@@ -981,6 +1012,7 @@
+                 if os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON":
+                     prior = state.rows[-1]
+                     iv["funding_prior_nominal"] = prior["gdp_nominal"]
++                    iv["workingcap_opening"] = workingcap_opening
+                     iv["funding_prior_cash"] = prior.get("D_nfc_operating_cash_raw", float("nan"))
+                 if CORP_MODE:
+                     iv["native_nfc_corporate_tax"] = nfc_central + nfc_local
+@@ -1355,6 +1387,16 @@
+                     row_receipt_end=external.get("nfc_cash_credit",0.),
+                     deposit_close=trial.cash_state["dep"]["NFC"],
+                     investment=row["I_firm"], expected_real_gdp=row.get("F_Yexp_real")))
++            if wc_bridge:
++                from StagedNFC import bridge
++                basis = row.get("F_IF")
++                target = trial.cash_gap["NFC"]
++                gap, lines = bridge(trial.cash_result["wc_original_claims"], trial.cash_result, target)
++                workingcap_gaps.append(dict(year=year, internal_funds=basis, accepted_cash_gap=target,
++                    solver_cash_gap=row.get("D_nfc_cash_gap"), realised_operating_cash=basis+target,
++                    expected_operating_cash=corporate_funding_rows[-1]["expected_operating_cash_lagged"],
++                    **gap))
++                workingcap_transactions.extend(dict(year=year, **entry) for entry in lines)
+             if row_funding_active and "row_funding" in trial.cash_result:
+                 funding_rows.append(trial.cash_result["row_funding"])
+                 funding_cohorts.extend(trial.cash_result["row_funding_cohorts"])
+@@ -1615,6 +1657,9 @@
+             pd.DataFrame(debt_trace).to_csv(eq/"Debt_Solver_2041.csv",index=False)
+         if corporate_funding_active:
+             pd.DataFrame(corporate_funding_rows).to_csv(eq/"Corporate_Funding_Plan.csv", index=False)
++        if wc_bridge:
++            pd.DataFrame(workingcap_gaps).to_csv(eq/"WorkingCap_Bridge.csv", index=False)
++            pd.DataFrame(workingcap_transactions).to_csv(eq/"WorkingCap_Transactions.csv", index=False)
+         if row_funding_active:
+             pd.DataFrame(funding_rows).to_csv(eq/"ROW_Funding.csv",index=False)
+             pd.DataFrame(funding_cohorts,columns=("year","origin","holder","currency","maturity",
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -243,6 +243,8 @@
+     if closure:
+         from Closure import operating_gap
+         accepted_gap = operating_gap(claims, result)
++        if os.getenv("SPE_WORKINGCAP") in ("BRIDGE", "BOTH"):
++            result["wc_original_claims"] = tuple(claims)
+         if funding_order is not None:
+             accepted_gap["NFC"] += result["row_funding"]["nfc_coupon"]
+             accepted_gap["ROW"] -= result["row_funding"]["hh_coupon"] + result["row_funding"]["nfc_coupon"]

@@ -1,0 +1,6 @@
+Initial failures / misreads disclosed:
+1. plan.py tests: 117/117 and prior 106/106 passed on first run (hand vectors fixed before first run).
+2. analyze.py first run produced all tables without error. An unused variable (`o = bycase = None`) and a no-op conditional (`if False`) in checks.py C09 were left in the first version; the conditional was removed (value unchanged). No data discrepancy.
+3. Exploratory prints truncated strings to 7-9 characters; values near 1e-9..1e-13 (e.g. deposit_eval_minus_draw 1.5e-09) were read from the CSV in full before being classified as zero-floor (tolerance 1e-6).
+4. The first operating-cash rule SCALE_BOTH applied to invoice receipts/disbursements returned -100 to -170 in 24/24 rows; recorded as REJECTED_DEFINITION rather than tuned.
+5. A wildcard removal command was blocked earlier in the session (prior task); nothing was removed in this task.

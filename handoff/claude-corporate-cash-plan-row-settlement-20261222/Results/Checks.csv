@@ -1,0 +1,18 @@
+id,result,check,value
+C01,PASS,fixed inputs identical to git blobs,18/18
+C02,PASS,hand-vector tests (new plan.py / previous 106),117/117 & 106/106
+C03,PASS,"reused code copied byte-identical (expect.py, fundalloc.py, check_inputs.py, tests_prev.py)",
+C04,PASS,NFC deposit bridge: closing = opening + cash_net + repayment_net + financing_net (30),1.35e-13
+C05,PASS,R2 funds = deposit_eval + add-back - draw reproduced (30),
+C06,INFO,R2 funds classes (floor: funds == principal by construction),"{'FLOOR_FUNDS_EQ_PRINCIPAL': 22, 'DUE_MET_SLACK': 8, 'OTHER': 0}"
+C07,INFO,case-years with ROW export cash exactly 0 / total; invoice terms all UNIDENTIFIED,27/30; {'UNIDENTIFIED'}
+C08,PASS,"export cash paid within [0, accrued] (no automatic ROW funding)",
+C09,PASS,"linked offset upper bound <= min(unpaid export, NFC payment to ROW for import content)",
+C10,PASS,ex-ante plan: wanted = internal + credit + unfunded; repay <= due; credit <= opening cap (48 rows),
+C11,PASS,contract unpaid total independent of payment order and equal to table closing overdue (30 x 3),
+C12,INFO,PERSIST plan repays full due / native realised principal equals due (24 case-years),24 / 7
+C13,INFO,SCALE_BOTH on invoice receipts/disbursements gives negative expected operating cash (definition rejected),24/24
+C14,INFO,"2041 linked offset upper bound / contract shortfall for SQ,F,BOTH08,BOTH09",0.83 / 2.75 / 1.44 / 0.60
+C15,PASS,Work fixed-evidence checks passed (input fact),5
+C16,PASS,unidentified items listed with resolution conditions,
+C17,PASS,analyze.py rerun byte-identical,11

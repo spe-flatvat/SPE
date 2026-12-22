@@ -1,0 +1,51 @@
+id,description,result,detail
+T01a,free = 100 - 5 - 0.1*800 = 15,PASS,got=15.0 exp=15.0
+T01b,None reserve proxy -> None,PASS,got=None exp=None
+T02a,NFC approved 20 (needs 4),PASS,got=20 exp=20.0
+T02b,GOV approved 30 (6/0.2),PASS,got=30.0 exp=30.0
+T02c,GOV shortfall 10,PASS,got=10.0 exp=10.0
+T02d,GOV reason PARTIAL_LIQUIDITY,PASS,
+T02e,closing free liquidity 0,PASS,got=0.0 exp=0.0
+T03a,GOV first approved 40,PASS,got=40 exp=40.0
+T03b,NFC then 10 (2/0.2),PASS,got=10.0 exp=10.0
+T03c,liquidity used equal in both orders,PASS,got=10.0 exp=10.0
+T04a,zero pool rejects,PASS,
+T04b,shortfall explicit 5,PASS,got=5.0 exp=5.0
+T04c,capital-limited approval 10,PASS,got=10.0 exp=10.0
+T04d,reason PARTIAL_CAPITAL,PASS,
+T04e,None pool raises,PASS,UNIDENTIFIED pool or cost
+T05a,creation reserves -0.5,PASS,got=-0.5 exp=-0.5
+T05b,creation free liquidity -1.5,PASS,got=-1.5 exp=-1.5
+T05c,creation deposits +10,PASS,got=10 exp=10.0
+T05d,repayment reserves unchanged,PASS,got=0.0 exp=0.0
+T05e,repayment free liquidity +1.0,PASS,got=1.0 exp=1.0
+T05f,repayment deposits -10,PASS,got=-10 exp=-10.0
+T05g,create then repay: free liquidity net -0.5 (leak only),PASS,got=-0.5 exp=-0.5
+T06a,reserve roll 288.5 + (-16.9) - 0.7 = 270.9,PASS,got=270.90000000000003 exp=270.9
+T06b,deposit roll 100+10-4+3 = 109,PASS,got=109 exp=109.0
+T06c,None other_net -> None,PASS,got=None exp=None
+T06d,continuity ok,PASS,
+T06e,continuity break,PASS,
+T06f,continuity None,PASS,
+T07a,investable 20-2-4 = 14,PASS,got=14 exp=14.0
+T07b,"purchase min(14,5,100)=5",PASS,got=5 exp=5.0
+T07c,purchase willing 20 -> 14,PASS,got=14 exp=14.0
+T07d,remaining offer 3 -> 3,PASS,got=3 exp=3.0
+T07e,investable floor at 0,PASS,got=0.0 exp=0.0
+T07f,custody close 20+1-5 = 16,PASS,got=16 exp=16.0
+T07g,policy cash unidentified flagged,PASS,
+T07h,identified net -1 -> 15,PASS,got=15 exp=15.0
+T07i,status identified,PASS,
+T07j,None opening -> None,PASS,got=None exp=None
+T07k,public SS scope refused,PASS,public social-security reserves are not part of the private insurer pool
+T08a,OFF commits nothing,PASS,
+T08b,ON commits,PASS,
+T08c,same year twice rejected,PASS,year already committed
+T08d,opening != prior close rejected,PASS,opening dep != prior close
+T08e,continuous year accepted,PASS,
+T08f,unbalanced entries rejected,PASS,entries not balanced
+T08g,BOJ authority refused,PASS,AUTO_UNDERWRITING_FORBIDDEN
+T08h,counterfactual cannot commit,PASS,counterfactual cannot be committed
+T08i,discard clears trial,PASS,
+T09a,nonadditivity both - a - b,PASS,got=-3 exp=-3.0
+T09b,approved + shortfall = requested,PASS,got=40.0 exp=40.0

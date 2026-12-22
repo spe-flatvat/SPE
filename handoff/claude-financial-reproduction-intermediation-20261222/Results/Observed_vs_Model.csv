@@ -1,0 +1,12 @@
+item,observed_trn,cell,source,model_trn,note,class
+bank deposit liabilities (BANK 現金・預金 liability),1746.8209,P40,BOJ FoF 2026Q1 stock,1484.7595958795223,model deposits_close SQ_ANCHOR 2027 (first populated year; observed is 2026Q1); model is a consolidated sector (boundary differs),OBSERVED_vs_MODEL
+bank loans (BANK 貸出 asset),1048.3889,P35,BOJ FoF 2026Q1 stock,989.91614,model loans_nfc+loans_hh close 2027,OBSERVED_vs_MODEL
+bank debt securities (BANK 債務証券 asset),282.4921,P36,BOJ FoF 2026Q1 stock,1296.5275480130279,model bonds_close = consolidated FIN bond residual incl. BOJ/ROW/insurer holdings (boundary mismatch),BOUNDARY_MISMATCH
+bank cash & deposits asset (BANK 現金・預金 asset; includes BOJ current accounts),605.7503,P34,BOJ FoF 2026Q1 stock,394.16964642294965,model reserves_close is a PROXY (not observed settlement-account balance),OBSERVED_vs_MODEL
+central bank deposits at BOJ (BOJ 日銀預け金 liability),459.7433,P29,BOJ FoF 2026Q1 stock,394.16964642294965,order of magnitude comparison only: sector split of BOJ deposits not identified,OBSERVED_vs_MODEL
+insurance+pension debt securities,236.8783,P55,BOJ FoF 2026Q1 stock,233.585033,model insurer_bond_close 2027,OBSERVED_vs_MODEL
+insurance+pension total liabilities,696.6337,P58,BOJ FoF 2026Q1 stock,235.20232512096183,model fund_liab; claims on life/annuity/pension reserves (Fb+Fc+Fd) include public/occupational pension rights (scope differs),SCOPE_DIFFERS
+insurance+pension financial assets,681.2416,P53,BOJ FoF 2026Q1 stock,0.0,model custody (cash-like pool only) is not total assets,SCOPE_DIFFERS
+"FIN interest received FY2024 (SNA flow, accrual)",36.148,AF29,2024i3_jp FIN FY2024,,"model coupon_paid is government-bond coupon cash only; policyholder income is accrual and attributed, not cash",ACCRUAL_vs_CASH
+"investment income attributed to policyholders FY2024 (SNA flow, accrual)",9.5154,AF15,2024i3_jp FIN FY2024,1.617292120961819,"model coupon_paid is government-bond coupon cash only; policyholder income is accrual and attributed, not cash",ACCRUAL_vs_CASH
+"investment income attributed to pension FY2024 (SNA flow, accrual)",2.4349000000000003,AF16,2024i3_jp FIN FY2024,1.617292120961819,"model coupon_paid is government-bond coupon cash only; policyholder income is accrual and attributed, not cash",ACCRUAL_vs_CASH

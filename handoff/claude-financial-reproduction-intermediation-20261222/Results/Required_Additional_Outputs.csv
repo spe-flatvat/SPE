@@ -1,0 +1,6 @@
+output,content,purpose
+bank cash-flow ledger by counterparty,"decomposition of bank_cash_flow into government, external, BOJ, non-bank settlements (signed, entry-level)",reserve proxy origin; removes the linear-fit gap
+bank interest ledger,"loan interest received, deposit interest paid, bond coupon received by bank (agent-level)",profit formation instead of exogenous retention
+insurer premium/benefit/redemption cash ledger,identified cash by agent and year; maturity ladder of held bonds,enables a replenishment candidate
+per-candidate liquidity trace with margin flags,already present (Candidate_Liquidity); add margin flag when |margin| < 5% of requirement,knife-edge years
+non-bank financial pool,reserves/deposits/securities of OTHER_INT and FUND as separate agents,bank vs non-bank distinction

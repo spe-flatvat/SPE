@@ -1,0 +1,9 @@
+item,class,treatment,note
+bank reserve proxy vs observed BOJ settlement balances,PROXY (model) / OBSERVED stock exists only for sector totals,None,split of BOJ deposits to banks vs other holders not identified
+"bank loan interest income, funding cost, FISIM",UNIDENTIFIED in the fixed trace (net_interest_new = 0),None,SNA FY2024 FIN interest received 36.148 / paid 35.952 are observed accruals but not mapped to the bank agent
+bank capital requirement beyond k_min,ASSUMPTION,kept,capital never binds in the fixed output
+bank cash-flow composition (bank_cash_flow),NOT RECONSTRUCTED,None,linear fit over bank columns left residual up to 10.5; only roll identities are asserted
+"insurer premium, benefit, maturity redemption cash",UNIDENTIFIED (columns empty),None,diagnostic proxies kept out of the pool
+insurer reinvestment of redemptions,UNIDENTIFIED,None,no maturity ladder in fixed inputs
+public pension / social-security funds,OUT OF SCOPE (separate scope),excluded,no free use
+"non-bank financial corporations (other intermediaries, funds)","OBSERVED stocks only (BOJ 2026Q1 OTHER_INT, FUND)",not modelled as separate agents here,boundary item for the next Work

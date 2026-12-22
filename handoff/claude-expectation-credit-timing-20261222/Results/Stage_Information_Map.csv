@@ -1,0 +1,10 @@
+stage,variable,known_at_or_after,treatment,status
+OPENING,"previous output, previous growth, opening deposits/loans/overdue, instalment schedule, opening reserve proxy",opening,readable at every stage,IDENTIFIED
+EXPECT,expected output = previous output x (1 + previous growth),opening,existing proxy; function-level only,IDENTIFIED_PROXY
+EXPECT,seller-specific expected receipts,opening,A1 proportional persistence of prior-year composition (assumption),ASSUMPTION
+EXPECT,"expected operating cash, ex-ante committed investment",opening,blank; no rule in fixed inputs,UNIDENTIFIED
+SCREEN,credit cap from opening free liquidity,opening,not the same-year screen value,IDENTIFIED_INPUT
+SCREEN,same-year reserve/deposit change and same-year approval,after delivery and sales,blocked before SETTLE by InfoSet,LOOKAHEAD_IN_NATIVE_PATH
+DELIVERY,firm investment executed,delivery,only what credit and cash allowed,IDENTIFIED_AS_OUTPUT
+SETTLE,"sales receipts, R2 repayment funds, principal paid, overdue",settlement,order of principal vs orders unidentified,ORDER_UNIDENTIFIED
+CLOSE,"realised output, expectation update for next year",close,feeds next year's OPENING only,IDENTIFIED

@@ -1,0 +1,6 @@
+Initial failures / misreads disclosed (none reached the delivered tables):
+1. First exploratory print of Expectation_Error.csv truncated strings to 8 characters; values such as -1.02252e-05 appeared as -1.02252 (scientific-notation misread, same pitfall as before). Re-read from the CSV: the 2039 errors are about -1e-5, not -102%. Delivered tables are unaffected; Lookahead_Audit opening_free values of 1e-13/3e-10 were likewise re-read from CSV.
+2. checks.py first run: C19 FAIL because the expected file count threshold (>=10) was written before the static tables were added to analyze.py (9 files at that time). After adding Sources/Stage_Information_Map/Candidate_Evaluation/Unidentified the threshold was set to exactly 13. No data discrepancy.
+3. checks.py first run: C09 was INFO (screen identity differed by up to 2.03 in 3 rows) because encumbrance was not subtracted; with encumbrance the identity holds to 2e-14 (now PASS).
+4. A command containing a wildcard removal (rm -rf Results/*) was blocked by the environment; nothing was removed; analyze.py simply overwrites the same file names.
+tests.py: 106/106 on first run (hand vectors fixed before the first run).

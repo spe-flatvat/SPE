@@ -1,0 +1,20 @@
+id,result,check,value
+C01,PASS,fixed inputs identical to git blobs,15/15
+C02,PASS,hand-vector tests (fixed before first run),106/106
+C03,PASS,existing proxy prev x (1+g) equals native expected output (30 case-years),max diff 0
+C04,PASS,realised 2041 output taken from next-year previous_output equals Cases_2041 real_gdp (3 branches),max diff 0
+C05,PASS,OPENING/EXPECT information identical across 2041 three branches (only realised stages differ),
+C06,PASS,unidentified expected operating cash / committed investment kept blank (not zero-filled),
+C07,PASS,liq_min and LIQ_COST reproduced from cells P29/P40,0.13159428651214328
+C08,PASS,opening free liquidity = R_open - m*D_open (20 rows),max diff 0
+C09,PASS,screen free liquidity table = R_screen - m*D_screen - encumbrance (20 rows),max diff 2.04e-14
+C10,INFO,rows whose opening free liquidity is ~0 (|free|<=1e-8) / negative,8 / 5 of 20
+C11,INFO,rows where same-year screen approval exceeds the opening-information cap (look-ahead dependence),4: SQ_ANCHOR-2040;SQ_ANCHOR-2041;F_ANCHOR-2041;N3_ANCHOR-2041
+C12,PASS,ordered settlement never pays more than funds or due,
+C13,INFO,(principal paid + investment cash part)/R2 funds for BASE/SEED08/SEED09,0.990 / 1.014 / 1.974
+C14,INFO,local-map slope asymmetry (max |J+ - J-|) on 3 probed coordinates; damped-block spectral radius +/- for BOTH_BASE,2.044; 1.112/0.7973
+C15,PASS,seller-specific expected receipts computed for every row (A1 flagged ASSUMPTION),264
+C16,INFO,A1 household-consumption expected receipts: median / max abs error,0.09307 / 0.4099
+C17,INFO,existing-proxy error over 24 case-years with realised (min/max),-0.2396/0.1588
+C18,PASS,Work fixed-evidence checks all passed (input fact),5
+C19,PASS,analyze.py rerun is byte-identical,13

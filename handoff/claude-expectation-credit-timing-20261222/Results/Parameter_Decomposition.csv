@@ -1,0 +1,11 @@
+item,value,classification,basis_and_limit
+P29_BOJ_deposits_at_BOJ,459.7433,OBSERVED_INPUT,"sjlong 2026/1Q cell P29 (BOJ side, aggregate of all holders)"
+P40_deposit_institutions_cash_deposits,1746.8209,OBSERVED_INPUT,"sjlong 2026/1Q cell P40 (A/L label; aggregate of the sector, not an individual bank)"
+observed_ratio_P29_over_P40,0.26318857302428655,DERIVED_FROM_OBSERVED,numerator and denominator belong to different sector balance sheets; coverage consistency not identified
+factor_0.5,0.5,MODEL_ASSUMPTION,no external calibration found (Work Evidence_Register LIQ_MIN)
+liq_min,0.13159428651214328,MODEL_ASSUMPTION_APPLIED_TO_OBSERVED,"=0.5 x observed ratio; model coefficient, not a statutory ratio"
+leak_0.05,0.05,MODEL_ASSUMPTION,marginal cost / leakage addition (Work Evidence_Register LIQ_COST)
+LIQ_COST,0.18159428651214327,MODEL_ASSUMPTION,=liq_min+0.05
+statutory_max_ratio,0.013,INSTITUTIONAL_PRIMARY,BOJ published statutory ratios 0.05%-1.3% (prior Claude Sources S5); averaging over 16th-15th maintenance month (S4)
+liq_min_over_statutory_max,10.122637424011021,DERIVED,ratio only; no replacement by statutory ratio is proposed or performed
+settlement_reserve_component,,UNIDENTIFIED,share of liq_min that represents settlement-balance need vs liquidity-management buffer is not separable from fixed inputs

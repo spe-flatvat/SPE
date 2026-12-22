@@ -1,0 +1,111 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -910,7 +910,7 @@
+                     opening=max(0., state.led.A["NFC"]["DEP"]), floor=prior_funds["operating_floor"]
+                     * state.rows[-1]["gdp_nominal"] / state.rows[-2]["gdp_nominal"],
+                     scheduled=due["due_total"])
+-            def evaluate(guess, delivery_wedge):
++            def evaluate(guess, delivery_wedge, use_opening_application=True):
+                 personal_guess = guess[-1] if personal_mode else None
+                 if personal_mode:
+                     guess = guess[:-1]
+@@ -1012,7 +1012,7 @@
+                 if os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON":
+                     prior = state.rows[-1]
+                     iv["funding_prior_nominal"] = prior["gdp_nominal"]
+-                    iv["workingcap_opening"] = workingcap_opening
++                    iv["workingcap_opening"] = workingcap_opening if use_opening_application else None
+                     iv["funding_prior_cash"] = prior.get("D_nfc_operating_cash_raw", float("nan"))
+                 if CORP_MODE:
+                     iv["native_nfc_corporate_tax"] = nfc_central + nfc_local
+@@ -1171,9 +1171,25 @@
+                 guess[0] *= eq_seed
+                 last_update = "SEED"
+             initial_guess = guess[:]
++            native_trace = None
++            if os.getenv("SPE_CONVDIAG") == "1" and year in (2041,2042,2044):
++                from ConvergenceTrace import Trace, names
++                native_trace = Trace(eq, year, names(med_overlay), dict(
++                    nominal_prior=state.rows[-1]["gdp_nominal"], capital=state.Kc,
++                    nfc_deposit=state.led.A["NFC"]["DEP"], nfc_loan=state.led.L["NFC"]["LOAN"],
++                    finance_credit=credit_session.s, prior_application=workingcap_opening), TOL)
++            trace_step = "SEED"
+             audit_open_credit = deepcopy(credit_session.s) if native_credit and year == 2041 else None
+             for i in range(1,1801 if hh_trial_restart else 401):
++                if (native_trace and year == 2042 and os.getenv("SPE_CONV_ZERO_FACE") == "1"
++                        and i in (121, 361, 761)):
++                    from ConvergenceTrace import zero_face
++                    candidate = zero_face(evaluate, guess, credit_session, TOL, native_trace)
++                    if candidate is not guess:
++                        guess = candidate
++                        trace_step = "ZERO_FACE"
+                 if trade_enabled and i == 401:
++                    trace_step = "WEDGE_BRACKET"
+                     current_orders = math.fsum(entry["order"] for entry in trial_values["trade_trial"][3]
+                                                if entry["payee"] == "NFC")
+                     if current_orders > 0.:
+@@ -1209,6 +1225,7 @@
+                     trial_values.get(k) for k in (
+                     "credit_result","placement","budget","cb_next","cb_trace","cb_journal","trace","entries",
+                     "sold","ext","shared_bank_limit","sale_control","losses","cb_receipt","market"))
++                trace_previous = previous if native_trace else None
+                 cash_change = math.inf if previous is None else max(abs(u-v) for u,v in zip(previous,finance))
+                 previous=finance
+                 price_error=abs(d-deepcopy(price).begin(year,ANCHOR)["adjusted_deflator"])
+@@ -1240,6 +1257,28 @@
+                     errors.append(target[-1]-guess[-1])
+                     history[-1]["cash_delivery_wedge_residual"] = errors[-1]
+                 history[-1]["residual_vector"] = repr([float(v) for v in errors])
++                if native_trace:
++                    assert len(errors) == len(native_trace.labels)
++                    native_trace_point = list(guess)
++                    if year == 2042 and i == 120 and os.getenv("SPE_CONV_SAME_OPEN") == "1":
++                        from ConvergenceTrace import evaluate_same, probe
++                        before, active_before = evaluate_same(evaluate, guess, credit_session)
++                        after, active_after = evaluate_same(
++                            lambda values, wedge: evaluate(values,wedge,False), guess, credit_session)
++                        native_trace.write(kind="same_open", control="APPLICATION_OVERRIDE_TOGGLED",
++                            before_residual=before.tolist(),after_residual=after.tolist(),
++                            before=active_before,after=active_after)
++                        probe(native_trace, evaluate, guess, credit_session, "early_stall")
++                        print("STOP after isolated same-opening probes",flush=True)
++                        break
++                    native_trace.iteration(i,guess,errors,finance,trace_previous,trace_step,
++                        dict(branch="CAPACITY" if latent/d>=cap else "DEMAND",
++                             binding=credit_result["binding"], principal=credit_result["principal_nfc"],
++                             demand=credit_result["demand_nfc"], approved=credit_result["approved_nfc"],
++                             funds=credit_result["repayment_funds_nfc"], due=credit_result["scheduled_nfc"]+
++                             credit_result["opening_due_nfc"], liquidity=credit_result["cap_liquidity"],
++                             investment=row["I_firm"], projection=bool(inspect_year and eq_project)),
++                        dict(tax=gg["tax"],pb=gg["pb"]))
+                 if audit_open_credit is not None:
+                     assert credit_session.s == audit_open_credit
+                     debt_trace.append(dict(year=year, iteration=i, solver=sensitivity or "EXISTING",
+@@ -1289,6 +1328,10 @@
+                                 finally:
+                                     credit_session._t=accepted_trial
+                                     assert credit_session.s == audit_open_credit
++                    if native_trace:
++                        from ConvergenceTrace import probe
++                        probe(native_trace,evaluate,guess,credit_session,"accepted")
++                        native_trace.finish(True)
+                     converged=True
+                     break
+                 if not all(math.isfinite(v) for v in target) or target[0]<=0.:
+@@ -1313,7 +1356,16 @@
+                     guess=[u+damping*e for u,e in zip(guess,errors)]
+                     if inspect_year:
+                         last_update=f"PICARD_{damping:g}"
++                if native_trace:
++                    trace_step = ("STEPPER" if (hh_trial_restart and i>400 and
++                                 (i-401)%350>=100 and i>=751) or
++                                 (i<=400 and finance_mode=="FULL" and i>=65 and not(inspect_year and eq_disable))
++                                 else "PICARD")
+             if not converged:
++                if native_trace:
++                    from ConvergenceTrace import probe
++                    probe(native_trace,evaluate,native_trace_point,credit_session,"stalled")
++                    native_trace.finish(False)
+                 pd.DataFrame(history).to_csv(eq/"Iterations.csv",index=False)
+                 if debt_trace:
+                     pd.DataFrame(debt_trace).to_csv(eq/"Debt_Solver_2041.csv",index=False)

@@ -1,0 +1,83 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -195,6 +195,27 @@
+         src=exact_patch(src,'            hh_c_ok = min(hh_c_des, max(0., fund_h));', '            if active_credit:\n                old_room_h = room_h\n                cash_h = max(0., old[("HH","DEP")][0] - repay)\n                avail_h -= iv["credit_repay_hh"]+max(0.,iv.get("external_hh_spend",0.))\n                room_h += max(0.,iv["credit_approve_hh"])\n                fund_h = avail_h + room_h\n                d.update(credit_request_hh=max(0., hh_c_des+i_hh_des-avail_h-old_room_h),\n                         credit_funds_hh=cash_h)\n            hh_c_ok = min(hh_c_des, max(0., fund_h));')
+         src=exact_patch(src,'            fin_repl = min(W_repl * self.sh_bus, fund_n);', '            if active_credit:\n                old_room_n = room_n\n                avail_n = max(0., avail_n + max(0.,iv.get("external_nfc_cash",0.)) - iv["credit_repay_nfc"] - max(0.,iv.get("gov_primary_nfc",0.)))\n                room_n += max(0.,iv["credit_approve_nfc"])\n                fund_n = avail_n + room_n\n                d.update(credit_request_nfc=max(0., (W_repl+W_exp)*self.sh_bus-avail_n-old_room_n),\n                         credit_funds_nfc=max(0.,old[("NFC","DEP")][0]))\n            fin_repl = min(W_repl * self.sh_bus, fund_n);')
+         src=exact_patch(src,'        from IncomeProduction import payroll_split', '        if active_credit:\n            for sector, legacy_room, draw in (("HH",old_room_h,hh_borrow),("NFC",old_room_n,firm_borrow)):\n                key=sector.lower()\n                new_draw = max(0., draw-legacy_room)\n                principal = max(0.,iv["credit_repay_"+key])\n                d["credit_draw_"+key] = new_draw\n                d["credit_paid_"+key] = principal\n                L.repay_loan(sector,principal)\n        from IncomeProduction import payroll_split')
++    if os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON":
++        if not os.getenv("SPE_NATIVE_FIN") or not os.getenv("SPE_DISCONTINUITY"):
++            raise ValueError("firm plan requires the native credit and cash route")
++        start = '                avail_n = max(0., avail_n + max(0.,iv.get("external_nfc_cash",0.))'
++        a = src.index(start)
++        b = src.index('            fin_repl = ', a)
++        src = src[:a] + """                from CorporateFunding import plan as corporate_plan
++                floor_open = bp["floor_n"] * (P["NFC_dep_obs"] if "NFC_dep_obs" in P else 367.9669) / 600.0 * iv["funding_prior_nominal"]
++                funds = corporate_plan(opening=max(0.,old[("NFC","DEP")][0]), restricted=0.,
++                    floor=floor_open, commitments=max(0.,iv["credit_repay_nfc"])+max(0.,iv.get("gov_primary_nfc",0.)),
++                    operating_cash=IF+iv["firm_cash_gap"], maintenance=W_repl*self.sh_bus,
++                    expansion=W_exp*self.sh_bus, legacy_room=old_room_n, approval=max(0.,iv["credit_approve_nfc"]))
++                avail_n = funds["investment_self_funds"]
++                room_n = funds["investment_budget"] - avail_n
++                fund_n = funds["investment_budget"]
++                d.update(credit_request_nfc=funds["credit_request"],
++                         credit_funds_nfc=max(0.,old[("NFC","DEP")][0]))
++                d.update({"CFP_"+key:value for key,value in funds.items()})
++                d["CFP_expected_operating_cash_lagged"] = iv["funding_prior_cash"]
++                d["CFP_legacy_floor_at_trial_gdp"] = floor_n
++""" + src[b:]
+     if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
+         src=exact_patch(src, "            hh_c_ok = min(hh_c_des, max(0., fund_h));",
+                         """            from NativeHousehold import consumption
+@@ -752,6 +773,9 @@
+         from Intraperiod import ENABLED as TIMING_TRACE, Timing, WINDOW as TIMING_WINDOW
+         timing_audit = Timing() if TIMING_TRACE else None
+         external_finance_observe = os.getenv("SPE_EXTERNAL_FINANCE_OBSERVE") == "1"
++        corporate_funding_active = os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON"
++        if corporate_funding_active:
++            corporate_funding_rows = []
+         row_funding_active = bool(os.getenv("SPE_ROW_FUNDING"))
+         if row_funding_active:
+             funding_rows, funding_cohorts, funding_claims = [], [], []
+@@ -954,6 +978,10 @@
+                 n.update({key:sum(v[key] for v in rules.values()) for key in taxes})
+                 iv=dict(capacity=cap,depreciation=dep,capital_open=opening.capital,
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
++                if os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON":
++                    prior = state.rows[-1]
++                    iv["funding_prior_nominal"] = prior["gdp_nominal"]
++                    iv["funding_prior_cash"] = prior.get("D_nfc_operating_cash_raw", float("nan"))
+                 if CORP_MODE:
+                     iv["native_nfc_corporate_tax"] = nfc_central + nfc_local
+                 if INVEST_MODE:
+@@ -1311,6 +1339,22 @@
+                             scheduled_to_date=cohort["due_cum"],
+                             normal=cohort["principal"]-cohort["due_cum"],
+                             overdue=max(0.,cohort["due_cum"]-cohort["paid"])))
++            if corporate_funding_active:
++                inputs = {key.removeprefix("CFP_"): value for key,value in row.items() if key.startswith("CFP_")}
++                external = trial.cash_result.get("row_funding", {})
++                corporate_funding_rows.append(dict(year=year, **inputs,
++                    credit_executed=credit_result["executed_nfc"],
++                    credit_binding=credit_result["binding"],
++                    borrower_base=credit_result["screening_base_nfc"],
++                    bank_liquidity_capacity=credit_result["cap_liquidity"],
++                    bank_borrower_capacity=credit_result["cap_borrower_nfc"],
++                    old_export_cash=sum(line[-1] for line in trial.cash_result["row_recovery_cash"]
++                                        if line[2:4] == ("NFC","exports")),
++                    row_coupon=external.get("coupon_paid",0.),
++                    row_redemption=external.get("principal_paid",0.),
++                    row_receipt_end=external.get("nfc_cash_credit",0.),
++                    deposit_close=trial.cash_state["dep"]["NFC"],
++                    investment=row["I_firm"], expected_real_gdp=row.get("F_Yexp_real")))
+             if row_funding_active and "row_funding" in trial.cash_result:
+                 funding_rows.append(trial.cash_result["row_funding"])
+                 funding_cohorts.extend(trial.cash_result["row_funding_cohorts"])
+@@ -1569,6 +1613,8 @@
+             pd.DataFrame(market_payments, columns="year payee item actual_paid full_offer_paid direct_paid_difference".split()).to_csv(eq/"Government_Cash_Attribution.csv",index=False)
+         if debt_trace:
+             pd.DataFrame(debt_trace).to_csv(eq/"Debt_Solver_2041.csv",index=False)
++        if corporate_funding_active:
++            pd.DataFrame(corporate_funding_rows).to_csv(eq/"Corporate_Funding_Plan.csv", index=False)
+         if row_funding_active:
+             pd.DataFrame(funding_rows).to_csv(eq/"ROW_Funding.csv",index=False)
+             pd.DataFrame(funding_cohorts,columns=("year","origin","holder","currency","maturity",

@@ -1,0 +1,15 @@
+id,check,result,detail
+C01,fixed inputs byte-identical to git blobs,PASS,17/17
+C02,hand-vector tests (fixed before first run),PASS,tests 50/50
+C03,"cash_before_credit = max(0, operating cash - principal) in all 5 traced years",PASS,max=2.757e-09 (tol 1e-8)
+C04,investment budget = cash_before_credit + legacy room + approved credit,PASS,max=9.753e-09
+C05,existing-rule waterfall reproduces the Work budget (OFF regression),PASS,max=2.757e-09
+C06,"credit screen: approved = min(demand, cap_liquidity, cap_capital); 2041 binding = liquidity",PASS,max=0.000e+00
+C07,"no observed operating-cash level (2039-2043, 2041 reported) covers principal + request base without credit",PASS,need=225.10; max op=178.37
+C08,y/y < 0.7 events: capital-scope ON-1 series vs others,INFO,"ON-1: CAP_ON1_F_ANCHOR@2040, CAP_ON1_N3_ANCHOR@2039, CAP_ON1_N3_ANCHOR@2040, CAP_ON1_N3_BOTH_ANCHOR@2041, CAP_ON1_SQ_ANCHOR@2040; ON-2: 0; legacy/other: N3_C123@2045"
+C09,2040->2041 change in (operating cash - principal): principal share,INFO,"principal 0.666, operating cash 0.334"
+C10,"ON-1 / R0 depreciation ratio (N3 replacement 100%, 2035-2041)",INFO,1.136-1.163
+C11,implied bank free liquidity at screen (2039/2040/2041),INFO,34.38/9.37/0.0001892
+C12,Work Checks.csv: all printed checks passed,PASS,264/264
+C13,analyze.py rerun is byte-identical,PASS,10 files
+C14,"no native re-run, no 95-series recomputation, no rule/coefficient change; counterfactual rows are diagnostic arithmetic",INFO,fixed outputs only

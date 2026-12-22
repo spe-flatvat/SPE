@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/1723fe88fabf/spe/handoff/chatgpt-native-equilibrium-branch-20261222/Code/Collect.py", line 103, in <module>
+    pd.testing.assert_frame_equal(annual.loc[:2040],base.loc[:2040],check_exact=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pandas/_testing/asserters.py", line 1279, in assert_frame_equal
+    assert_series_equal(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pandas/_testing/asserters.py", line 975, in assert_series_equal
+    assert_attr_equal("dtype", left, right, obj=f"Attributes of {obj}")
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pandas/_testing/asserters.py", line 421, in assert_attr_equal
+    raise_assert_detail(obj, msg, left_attr, right_attr)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pandas/_testing/asserters.py", line 614, in raise_assert_detail
+    raise AssertionError(msg)
+AssertionError: Attributes of DataFrame.iloc[:, 92] (column name="AP_NFC") are different
+
+Attribute "dtype" are different
+[left]:  int64
+[right]: float64

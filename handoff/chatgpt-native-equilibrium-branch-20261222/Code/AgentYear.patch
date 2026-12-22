@@ -1,0 +1,126 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -743,6 +743,13 @@
+         investment_prices = InvestmentPrice(ANCHOR)
+         investment_rows = []
+         debt_trace = []
++        eq_probe = []
++        from EquilibriumAudit import project, regime
++        eq_seed = float(os.getenv("SPE_EQ_SEED","1"))
++        eq_damping = float(os.getenv("SPE_EQ_DAMPING",".35"))
++        eq_disable = os.getenv("SPE_EQ_NO_STEPPER") == "1"
++        eq_project = os.getenv("SPE_EQ_PROJECT") == "1"
++        eq_active = os.getenv("SPE_EQ_AUDIT") == "1"
+         sensitivity = os.getenv("SPE_DEBT_SOLVE", "")
+         if sensitivity not in ("", "LOW_SEED", "LOW_DAMPING"):
+             raise ValueError(sensitivity)
+@@ -801,6 +808,7 @@
+                 from Finance import FixedPointStep
+                 stepper = FixedPointStep()
+             if native_credit:
++                credit_offset=len(guess)
+                 guess.extend(NativeCredit.before(credit_session))
+             if ext_native:
+                 guess.extend([0.,0.,envelope(annual[-1]["gdp_nominal"]) if ext_native!="E1" and choice_mode not in ("C2","C3","C4") else 0.])
+@@ -1075,6 +1083,17 @@
+                 guess = [*solved,wedge]
+             if sensitivity == "LOW_SEED" and year == 2041:
+                 guess[0] *= 0.8
++            inspect_year = eq_active and year == 2041
++            if inspect_year:
++                from credit_engine import cohort_step, cohort_new
++                from fin_credit import P0
++                credit_parameters={**P0,**credit_session.p}
++                due, _ = cohort_step(credit_session.s.get("cohorts_nfc",cohort_new()),year,0.,0.,
++                    int(credit_parameters["maturity"]),credit_parameters["loss_given_arrears"])
++                nfc_due = due["due_total"]
++                principal_index=credit_offset+3
++                guess[0] *= eq_seed
++                last_update = "SEED"
+             initial_guess = guess[:]
+             audit_open_credit = deepcopy(credit_session.s) if native_credit and year == 2041 else None
+             for i in range(1,1801 if hh_trial_restart else 401):
+@@ -1096,6 +1115,10 @@
+                     guess[4] += firm_shift
+                     previous = None
+                     stepper = FixedPointStep()
++                if inspect_year:
++                    raw_principal=guess[principal_index]
++                    if eq_project:
++                        guess[principal_index]=project(raw_principal,nfc_due)
+                 if cash_delivery:
+                     guess, delivery_wedge = guess[:-1], guess[-1]
+                 trial_values = evaluate(guess, delivery_wedge if cash_delivery else 0.)
+@@ -1148,9 +1171,45 @@
+                         credit_approval=credit_result["approved_nfc"], cap_liquidity=credit_result["cap_liquidity"],
+                         firm_investment=row["I_firm"], real_gdp=real, desired_real=latent/d,
+                         residual=max(map(abs,errors)), cash_residual=cash_change, committed=False))
++                    if inspect_year:
++                        assert abs(nfc_due-debt_trace[-1]["principal_request"])<=TOL
++                        debt_trace[-1].update(raw_principal=raw_principal,step_used=last_update,
++                            principal_index=principal_index,projection=eq_project,
++                            repayment_funds=credit_result["repayment_funds_nfc"],
++                            operating_cash=row["D_nfc_operating_cash_raw"],
++                            reserves_screen=credit_result["proxy_at_screen"],
++                            deposits_screen=credit_result["deposits_at_screen"],
++                            signed_liquidity=credit_result["signed_liquidity_at_screen"],
++                            capacity=cap, expenditure_residual=history[-1]["expenditure_residual"],
++                            price_residual=price_error,
++                            active=regime(nfc_due,credit_result["principal_nfc"],credit_result["repayment_funds_nfc"],
++                                credit_result["demand_nfc"],credit_result["approved_nfc"],
++                                credit_result["cap_liquidity"],row["I_firm"],real,cap))
+                 if max(map(abs,errors))<=TOL and abs(history[-1]["expenditure_residual"])<=TOL and cash_change<=CASH_TOL and price_error<=PRICE_TOL:
+                     if audit_open_credit is not None:
+                         debt_trace[-1]["committed"]=True
++                    if inspect_year:
++                        # Local probes use the same opening state and never commit.
++                        accepted_trial=credit_session._t
++                        for component in (0,credit_offset+1,principal_index):
++                            for shift in (-.01,.01):
++                                point=guess[:]
++                                point[component]+=shift
++                                try:
++                                    trial_probe=evaluate(point[:-1],point[-1])
++                                    mapped=[*trial_probe["target"],trial_probe["losses"]["domestic_orders"]]
++                                    delta=[float(x-y) for x,y in zip(mapped,target)]
++                                    cp=trial_probe["credit_result"]
++                                    eq_probe.append(dict(component=component,shift=shift,
++                                        residual=max(abs(x-y) for x,y in zip(mapped,point)),
++                                        directional_gap=max(abs(v-(shift if j==component else 0.)) for j,v in enumerate(delta)),
++                                        map_delta=repr(delta),output=float(mapped[0]),principal=cp["principal_nfc"],
++                                        funds=cp["repayment_funds_nfc"],liquidity=cp["cap_liquidity"],error=""))
++                                except (ValueError,AssertionError) as error:
++                                    eq_probe.append(dict(component=component,shift=shift,error=repr(error)))
++                                finally:
++                                    credit_session._t=accepted_trial
++                                    assert credit_session.s == audit_open_credit
+                     converged=True
+                     break
+                 if not all(math.isfinite(v) for v in target) or target[0]<=0.:
+@@ -1166,11 +1225,15 @@
+                     else:
+                         damping = .12 if i < 751 else .22
+                         guess=[u+damping*e for u,e in zip(guess,errors)]
+-                elif finance_mode == "FULL" and i>=65:
++                elif finance_mode == "FULL" and i>=65 and not (inspect_year and eq_disable):
+                     guess=stepper.update(guess,errors)
++                    if inspect_year:
++                        last_update="STEPPER"
+                 else:
+-                    damping = .22 if sensitivity == "LOW_DAMPING" and year == 2041 else .35
++                    damping = eq_damping if inspect_year else (.22 if sensitivity == "LOW_DAMPING" and year == 2041 else .35)
+                     guess=[u+damping*e for u,e in zip(guess,errors)]
++                    if inspect_year:
++                        last_update=f"PICARD_{damping:g}"
+             if not converged:
+                 pd.DataFrame(history).to_csv(eq/"Iterations.csv",index=False)
+                 if debt_trace:
+@@ -1473,6 +1536,8 @@
+             pd.DataFrame(market_payments, columns="year payee item actual_paid full_offer_paid direct_paid_difference".split()).to_csv(eq/"Government_Cash_Attribution.csv",index=False)
+         if debt_trace:
+             pd.DataFrame(debt_trace).to_csv(eq/"Debt_Solver_2041.csv",index=False)
++        if eq_probe:
++            pd.DataFrame(eq_probe).to_csv(eq/"Equilibrium_Probe_2041.csv",index=False)
+         if reproduction_audit:
+             if bank_income_audit:
+                 pd.DataFrame(bank_income_audit.claims).to_csv(eq/"Bank_Interest_Invoices.csv",index=False)

@@ -1,0 +1,7 @@
+item,observed_trn(2026Q1),cell,model_value,note
+bank deposit liabilities,1746.8209,P40,1484.7595958795223,model deposits_close 2027 (bank agent); observed is sector total incl. all deposit-taking institutions: BOUNDARY
+bank loans,1048.3889,P35,989.91614,model loans_hh+loans_nfc close 2027
+bank debt securities,282.4921,P36,1296.5275480130279,model bonds_close is the consolidated FIN bond residual (incl. BOJ-side/insurer/ROW): NOT bank-only
+insurance+pension debt securities,236.8783,P55,233.585033,model insurer_bond_close (first row)
+central bank (BOJ) debt securities,487.6082,P23,,model BOJ is a separate agent (BOJ_Annual); not part of bank FIN
+other financial intermediaries (loans),582.4786,N17,,not a modelled agent: NONE

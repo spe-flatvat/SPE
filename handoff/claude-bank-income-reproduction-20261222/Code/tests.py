@@ -1,0 +1,41 @@
+"""Artificial tests; hand-computed expectations were fixed before the first run."""
+import sys, os, csv
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bank_income as B
+out = sys.argv[1] if len(sys.argv) > 1 else "Results"; T = []
+def eq(i, d, got, exp, tol=1e-9):
+    ok = (got is None and exp is None) or (got is not None and exp is not None and abs(got - exp) <= tol); T.append([i, d, "PASS" if ok else "FAIL", f"got={got} exp={exp}"])
+def tr(i, d, v): T.append([i, d, "PASS" if v else "FAIL", ""])
+def raises(i, d, fn, frag=""):
+    try: fn(); T.append([i, d, "FAIL", "no exception"])
+    except B.IncomeError as e: T.append([i, d, "PASS" if frag in str(e) else "FAIL", str(e)])
+eq("T01a", "100 x 1.24% = 1.24", B.incremental_interest(100, 0.0124), 1.24); eq("T01b", "None stock -> None", B.incremental_interest(None, 0.0124), None); eq("T01c", "zero stock -> 0", B.incremental_interest(0.0, 0.0124), 0.0)
+raises("T01d", "negative rate rejected", lambda: B.incremental_interest(1, -0.1), "negative")
+lo, hi = B.margin_bounds(0.0124, 0.00287); eq("T02a", "lower margin 0.00953", lo, 0.00953); eq("T02b", "upper margin 0.0124", hi, 0.0124)
+lo, hi = B.margin_bounds(0.0124, None); eq("T02c", "deposit cost unidentified -> lower None", lo, None); eq("T02d", "upper kept", hi, 0.0124)
+eq("T02e", "loan rate None -> both None", B.margin_bounds(None, 0.003)[1], None)
+e = B.interest_entries(2.0); tr("T03a", "entries balanced", sum(x[1] for x in e if x[2] == "DR") == sum(x[1] for x in e if x[2] == "CR")); tr("T03b", "no reserve line", all("RESERVE" not in x[0] for x in e))
+r, st = B.settle_interest(1.0, 0.6); eq("T04a", "receivable +0.4", r, 0.4); tr("T04b", "PARTIAL", st == "PARTIAL"); r, st = B.settle_interest(1.0, 1.0); tr("T04c", "PAID", st == "PAID")
+raises("T04d", "cash above accrual rejected", lambda: B.settle_interest(1.0, 1.5), "cannot exceed"); tr("T04e", "None -> UNIDENTIFIED", B.settle_interest(None, 1.0)[1] == "UNIDENTIFIED")
+eq("T05a", "release 1.24 x 0.1 = 0.124", B.required_reserve_release(1.24, 0.1), 0.124); eq("T05b", "profit raises reserves by 0", B.reserve_effect_of_profit(5.0), 0.0); eq("T05c", "None -> None", B.required_reserve_release(None, 0.1), None)
+u = B.equity_update(100, 10, 4, 2, 0.25); eq("T06a", "close without extra 106", u["without_extra"], 106.0); eq("T06b", "with extra 107.5", u["with_extra"], 107.5); eq("T06c", "extra after tax 1.5", u["extra_after_tax"], 1.5)
+u = B.equity_update(100, 10, 4, 2, None); eq("T06d", "tax unidentified -> with_extra None", u["with_extra"], None); eq("T06e", "base kept 106", u["without_extra"], 106.0)
+eq("T06f", "None retention -> None", B.equity_update(100, None, 4)["without_extra"], None)
+c = B.capital_status(100, 2000, 0.0371, 10); eq("T07a", "ratio 0.05", c["ratio"], 0.05); eq("T07b", "free capital 25.8", c["free_capital"], 25.8); tr("T07c", "non binding for 10", c["status"] == "NON_BINDING")
+tr("T07d", "binding for 1000", B.capital_status(100, 2000, 0.0371, 1000)["status"] == "BINDING"); tr("T07e", "None -> UNIDENTIFIED", B.capital_status(None, 2000, 0.0371)["status"] == "UNIDENTIFIED")
+tr("T08a", "2026 stock excluded", B.eligible_cohort(2026, 2027) is False); tr("T08b", "2027 cohort included", B.eligible_cohort(2027, 2027) is True)
+eq("T09a", "profit chain 10+50-30 = 30", B.profit_chain(10, 50, 30), 30.0); eq("T09b", "None -> None", B.profit_chain(10, None, 30), None)
+eq("T10a", "remainder 100-(40+30) = 30", B.sector_remainder(100, [40, 30]), 30.0); eq("T10b", "None part -> None", B.sector_remainder(100, [40, None]), None)
+eq("T10c", "observed gross profit identity", 107539 + 35123 + 3288 - 8470, 137480.0)
+def ent(): return B.interest_entries(1.0)
+L = B.BankIncomeLedger(False); L.trial(("A", 2030), {"e": 1.0}, ent(), {"e": 2.0}); tr("T11a", "OFF commits nothing", L.commit() is False and not L.committed)
+L = B.BankIncomeLedger(True); L.trial(("A", 2030), {"e": 1.0}, ent(), {"e": 2.0}); tr("T11b", "ON commits", L.commit() is True)
+raises("T11c", "same year twice rejected", lambda: L.trial(("A", 2030), {"e": 2.0}, ent(), {"e": 3.0}), "already committed")
+raises("T11d", "opening != prior close rejected", lambda: L.trial(("A", 2031), {"e": 9.0}, ent(), {"e": 3.0}), "prior close")
+raises("T11e", "unbalanced rejected", lambda: L.trial(("A", 2031), {"e": 2.0}, [("x", 1.0, "DR")], {"e": 3.0}), "not balanced")
+raises("T11f", "BOJ authority refused", lambda: L.trial(("A", 2031), {"e": 2.0}, ent(), {"e": 3.0}, boj_authority=True), "AUTO_UNDERWRITING")
+L.trial(("B", 2030), {"e": 1.0}, ent(), {"e": 2.0}, counterfactual=True); raises("T11g", "counterfactual cannot commit", L.commit, "counterfactual"); L.discard(); tr("T11h", "discard clears", L._t is None)
+os.makedirs(out, exist_ok=True)
+with open(os.path.join(out, "Test_Results.csv"), "w", newline="", encoding="utf-8") as fh:
+    w = csv.writer(fh, lineterminator="\n"); w.writerow(["id", "description", "result", "detail"]); w.writerows(T)
+n = sum(r[2] == "PASS" for r in T); print(f"{n}/{len(T)} PASS"); sys.exit(0 if n == len(T) else 1)

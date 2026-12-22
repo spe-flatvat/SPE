@@ -1,0 +1,20 @@
+id,description,status,detail
+C01,fixed inputs identical to git blobs,PASS,15/15
+C02,FIN profit chain os_net + property received - paid = entrepreneurial profit (232 series-years),PASS,value=0.000e+00 tol=1e-08
+C03,bank equity roll dE = retention - provision,PASS,value=9.592e-14 tol=1e-08
+C04,SQ S3a 2043-2045: NFC loan interest = 0.0061 x opening NFC book that includes incremental cohorts (incremental stock > 0),PASS,
+C05,booked net_interest_new is zero in every row (double-count guard),PASS,232 rows
+C06,"NativeCredit incremental rates are (0,0,0) and P0 rates are (0.0048,0.0061,0.003)",PASS,
+C07,"observed gross profit identity (107539+35123+3288-8470 = 137480, trn)",PASS,value=0.000e+00 tol=1e-09
+C08,observed interest income - funding cost vs net interest income (difference = trust adjustment),PASS,diff=-0.0053 trn
+C09,capital constraint never binds (approval room > 0 and ratio >= 7.9% in all 8 series),PASS,min ratio 0.0795
+C10,"knife-edge years match the Work report (SQ BS 2045 GOV 43.472; SQ S3a 2045 NFC 14.674, GOV 0; N3 S3a 2044 NFC 20.308, BS GOV 11.655)",PASS,
+C11,rate-level diagnostics carry the counterfactual label and never change the reserve proxy,PASS,232 rows
+C12,sub-sector closure: FIN_ALL assets - identified sub-sectors = positive remainder (kept unallocated),PASS,Z/A 275.4; C/A 134.0; D/A 11.5; E/A 223.7
+C13,artificial tests,PASS,45/45
+C14,diagnostic re-run is byte-identical,PASS,"13 identical, differing []"
+C15,model deposit interest exceeds loan interest in FIN net interest (net accrued interest negative in 2027) while observed bank net interest income is +10.75,INFO,SQ 2027 model net -0.659
+C16,"observed bank statistics are single-year FY2025, 全国銀行 単体; some table cells have MEDIUM mapping confidence; scope differs from model FIN and from BOJ sub-sector",INFO,Data/Observed_Bank_Income_Notes.md
+C17,net income observed 6.03 vs model retention+dividends 25.5 (scope differs: model is consolidated FIN incl. insurers and others),INFO,
+C18,"private insurance/pension premium, benefit, redemption cash not identified separately from all financial corporations",INFO,Insurance_Evidence.csv
+C19,"NOT ACHIEVED: 67-series recompute, native integration, dynamic GDP/consumption/investment effect, adoption of any rate change, bank-only income statement, borrower-side cash cost of a rate change",INFO,

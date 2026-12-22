@@ -1,0 +1,11 @@
+item,observed,observed_basis,model_a,model_b,model_note
+loan yield (domestic),0.0124,FY2025 全国銀行 第6表 (probable mapping),0.004802396886630741,0.0061,model implied on opening book: HH / NFC (2027)
+deposit cost upper bound (derived),0.0028742330228752823,"(国内運用収益-国内資金利益)/預金平均 : upper bound, includes non-deposit funding",0.004404212851814649,,model implied deposit interest / opening deposits
+net interest margin lower bound (loan yield - deposit cost ub),0.009525766977124718,derived,,,model: see FIN net interest
+資金利益 (net interest income) 全国銀行 trn,10.7539,OBSERVED FY2025,-0.6594714720460644,,"model FIN net interest accrued 2027 (consolidated FIN, scope differs)"
+資金運用収益 trn,26.1755,OBSERVED FY2025,14.558209660778994,,model FIN interest in accrued 2027
+資金調達費用 trn,15.4269,OBSERVED FY2025,15.217681132825058,,model FIN interest out accrued 2027
+当期純利益 trn,6.0295,OBSERVED FY2025,25.455789685880266,,model bank retention + dividends cash 2027 (after-tax profit proxy)
+実効税率 (derived),0.26312422337323604,(税+調整)/経常利益 derived,,,model corporate tax is on the consolidated FIN profit; not split
+経費 trn,7.8905,OBSERVED FY2025,,,model: operating expense not separated (included in os_net netting) -> UNIDENTIFIED
+役務取引等利益 trn,3.5123,OBSERVED FY2025,,,model: fees not separated -> UNIDENTIFIED

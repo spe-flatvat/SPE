@@ -1,0 +1,40 @@
+GFS NEGATIVE_M05 COMMON_05 SQ
+GFS NEGATIVE_M05 COMMON_05 F
+GFS NEGATIVE_M05 COMMON_05 N3
+regenerated VAT residual C NEGATIVE_M05
+Entered M21 common execute(job) ('BASE', 'C', 'NEGATIVE_M05', 'BACKGROUND')
+Baseline and demand contracts linked 91
+STOP unaccepted year 2051: {'year': 2051, 'iteration': 1800, 'branch': 'DEMAND', 'cash_fiscal_delta': np.float64(9.17552944333886), 'price_identity_residual': 0.0, 'gdp_residual': np.float64(-0.08789113477462251), 'consumption_residual': np.float64(0.13019130035888793), 'income_residual': np.float64(-0.0010519886747033524), 'expenditure_residual': np.float64(-0.12744547312661325), 'price_index': 1.4500378616497853, 'nominal_tax': np.float64(104.5001208301421), 'public_balance': np.float64(-120.72051856082638), 'nfc_room': np.float64(0.0), 'household_cash_residual': np.float64(0.32704108811932997), 'firm_cash_residual': np.float64(-0.18272428601616753), 'hh_old_cash_residual': np.float64(0.0), 'enterprise_tax_residual': np.float64(0.05373930473732269), 'credit_controls_residual': 0.0015175310892292515, 'external_controls_residual': 0.0007237714371726156, 'government_market_residual': 0.0007237714371726156, 'insurance_market_residual': 0.0004456862264108352, 'boj_receipt_residual': 0.0007237714371726156, 'cash_delivery_wedge_residual': np.float64(0.0), 'residual_vector': '[-0.08789113477462251, 0.13019130035888793, -0.0010519886747033524, 0.32704108811932997, -0.18272428601616753, 0.0, -0.05373930473732269, -0.01641229767195651, 0.004406280570376175, 0.0013457038326167847, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.453117607652104e-05, -1.0129265741045516e-10, -3.032748971882152e-12, 0.0, 0.0, 0.0015175310892292515, 0.0, -0.00021053853254016097, 0.0, 0.0004456862264108352, 0.0007237714371726156, 0.0]'}
+Committed 25 years; trial rows 8225 elapsed=1077.703s
+Traceback (most recent call last):
+  File "/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpwd484le_/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+  File "/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpwd484le_/B3.py", line 184, in run
+    subprocess.run(["python","-B",str(entry),"--repo",str(repo),"--scratch",str(scratch),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmp4c23f6aa/Run.py', '--repo', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job', '--scratch', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 2.
+Traceback (most recent call last):
+  File "/tmp/tmpdseo8x1e/Run.py", line 225, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.out.resolve(), "C")
+  File "/tmp/tmpdseo8x1e/Run.py", line 211, in run
+    subprocess.run(["python","-B",str(temporary/"B3.py"),"--repo",str(repo),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpwd484le_/B3.py', '--repo', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job', '--scratch', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmp9ddzofug/Run.py", line 108, in <module>
+    run(parser.parse_args())
+  File "/tmp/tmp9ddzofug/Run.py", line 98, in run
+    subprocess.run(["python3", "-B", str(entry), "--repo", str(args.repo.resolve()),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpdseo8x1e/Run.py', '--repo', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job', '--scratch', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 82, in <module>
+    main(parser.parse_args())
+  File "/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 72, in main
+    subprocess.run(command, check=True, env=dict(os.environ, SPE_B105_PATH=path))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmp9ddzofug/Run.py', '--repo', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job', '--scratch', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/a6a63db4d82c/corp_runtime/market/runs/CM_F/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.

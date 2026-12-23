@@ -1,0 +1,5 @@
+Initial notes (disclosed)
+1. tests_rc.py (61 hand vectors) was fixed before the first run; first run 61/61, no vector corrected.
+2. analyze.py first run failed with a TypeError: some years have blank 'row_current_export_cash' (None). Handling changed (blank excluded from zero-count; counted as 0.0 in window sums). No output value changed by the fix beyond making the run complete.
+3. checks.py first run: C04 FAILED because I expected 14 output files; the correct count is 13 (Checks.csv is written by checks.py). Expected count corrected in checks.py only. A second slip: C19 crashed on blank closing_nfc_deposit cells (blank rows excluded; count reported).
+4. Truncation pitfall recurred in my own reading: ROW closing deposit '-4.5474e-13' (and '1.93e-14' current cash) were first read as -4.5 / 1.93 when printed with [:9]. Re-read in full: all 120 ROW deposit rows lie within +-1.7e-11 and current-year export cash is 0 (<=1.93e-14) in every 2039-43 row. The Unidentified.csv entry that first claimed 'negative ROW deposit' was rewritten before any output was delivered.

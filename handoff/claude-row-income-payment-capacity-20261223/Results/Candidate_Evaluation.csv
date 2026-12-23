@@ -1,0 +1,7 @@
+candidate,basis,effect,status
+R1_RECEIPT_LIMITED_CONTRACT_FIRST,existing diagnostic condition maintained: ROW pays only from opening deposit + confirmed receipts; coupon -> redemption -> export claims oldest-first,keeps unpaid as claims; no fictitious cash,LIMITED_OFF_DEFAULT_NOT_ADOPTED
+R2_CLAIMS_FIRST,separate change candidate (not baseline): would starve coupon/redemption under haircut,see Capacity_Sensitivity,DIAGNOSTIC_ONLY_NOT_ADOPTED
+R3_PRO_RATA,separate change candidate,equal fraction of all dues,DIAGNOSTIC_ONLY_NOT_ADOPTED
+R4_CURRENCY_CONVERSION,needs contract basis for FX leg,none in fixed inputs,LIMITED_STOP_NO_CONTRACT
+R5_THIRD_COUNTRY_OR_FOREIGN_BANK_FUNDING,no observed liquidity,none,LIMITED_STOP_UNIDENTIFIED
+R6_CANDIDATE_A_COMPANY_CONTRACT,kept as undeveloped control from previous Work; not changed,-,MAINTAINED_NOT_ADOPTED

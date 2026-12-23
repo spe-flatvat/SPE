@@ -1,0 +1,22 @@
+id,check,status,detail
+C01,inputs identical to git blobs,PASS,38 rows
+C02,reused code byte-identical,PASS,22 files differing=[]
+C03,all hand-vector suites pass (792 kept + new 61),PASS,total 853; tests_prev=tests 106/106 tests_plan=tests 117/117 tests_intl=tests 141/141 tests_ext=tests 48/48 tests_row=tests 69/69 tests_contract=tests 47/47 tests_wc=tests 53/53 tests_oc=tests 65/65 tests_cd=tests 68/68 tests_al=tests 78/78 tests_rc=tests 61/61
+C04,rerun byte identity and exact output count,PASS,13 outputs; mismatch=[]
+C05,13 cases x 30 years,PASS,390 rows
+C06,coupon = 3% of prior face; redemption = issue 5 years earlier (all cases),PASS,max dev 0.0
+C07,"in-kind: issue 255, NFC cash credit 0",PASS,ROW_ISSUE_NO_CASH_CREDIT(IN_KIND_CLAIM_EXCHANGE)
+C08,current-year export cash zero in 2039-43 for all cases; recovery <= 31% of opening unpaid stock,PASS,max recovery/stock 0.30601246773084784; 20 rows
+C09,independent recomputation of unidentified share of ROW disbursement,PASS,share 0.8175902810702861..0.8472464383545066; diff 0.0
+C10,sensitivity: payments within pool; no haircut -> contract fully paid,PASS,1632 rows
+C11,contract-first never pays less contract than claims-first,PASS,paired rows
+C12,unpaid export claims kept (shortfall >= 0),PASS,
+C13,future information blocked: plan unchanged when expected/confirmed receipts differ,PASS,
+C14,BOP automatic funding zero in all 390 rows,PASS,
+C15,"2041 branches retained, none selected",PASS,"approvals [44.45829815043379, 63.65101007742553, 64.35384547742512, 64.41145645060844]"
+C16,no candidate adopted,PASS,6 candidates
+C17,earlier correction 1.93 -> 1.93e-14 maintained,PASS,1.93 -> 1.93e-14 maintained (truncation misreading of scientific notation)
+C18,tolerance 1e-8 unchanged,PASS,TOL=1e-08
+C19,NFC closing deposit >= -TOL in all non-blank rows,PASS,min -2.053091030518317e-11; 13 blank rows
+C20,native not executed (fixed-input diagnosis); ROW unidentified items kept None,INFO,7 unidentified items
+C21,candidate A OFF run differs from candidate A ON run (Work's own comparison),INFO,"AOFF vs ARBOTH: min NFC deposit and arrears differ; OFF regression is the Work's check, not re-run here"

@@ -1,0 +1,17 @@
+--- a/Finance.py
++++ b/Finance.py
+@@ -56,10 +56,13 @@
+     import os
+     mode=os.getenv("SPE_NATIVE_ROW","")
+     observe = bool(mode) and os.getenv("SPE_ROW_CASH_TRACE") == "1"
++    capacity=os.getenv("SPE_ROW_CAPACITY","")
++    if capacity and (capacity not in ("AUDIT","ON") or not observe):
++        raise ValueError("ROW capacity requires the observed finite route")
+     if mode:
+         from NativeROW import engine_step
+         order={"E1":"PROPORTIONAL","E2":"PROPORTIONAL","E3T":"TRADE","E3I":"INCOME"}[mode]
+-        step=engine_step("NO_OLD_PRIORITY" if os.getenv("SPE_DISCONTINUITY")=="NO_OLD_PRIORITY" else order, observe=observe)
++        step=engine_step("NO_OLD_PRIORITY" if os.getenv("SPE_DISCONTINUITY")=="NO_OLD_PRIORITY" else order, observe=observe, capacity=capacity)
+     engine = type("OwnCashEngine", (fce.Engine,), {"step": step})
+     if observe:
+         from RowCashTrace import observed_settler

@@ -1,0 +1,26 @@
+--- a/RowCashTrace.py
++++ b/RowCashTrace.py
+@@ -8,12 +8,14 @@
+     def observe(state, year, claims, financing, *args, **kwargs):
+         recovery = []
+         bond_service = {}
++        capacity = {}
+ 
+         class ObservedEngine(engine):
+             def step(self, settlement_year):
+                 super().step(settlement_year)
+                 recovery.extend(self.row_recovery_cash)
+                 bond_service.update(self.row_bond_service)
++                capacity.update(getattr(self,"rowcap_clearing",{}))
+ 
+         scope = dict(settle_year.__globals__, Engine=ObservedEngine)
+         settle = FunctionType(settle_year.__code__, scope, "settle_year", settle_year.__defaults__)
+@@ -21,6 +23,8 @@
+         result["row_recovery_cash"] = recovery
+         if bond_service:
+             result["row_bond_service"] = bond_service
++        if capacity:
++            result["rowcap_clearing"] = capacity
+         return closing, result
+ 
+     return observe

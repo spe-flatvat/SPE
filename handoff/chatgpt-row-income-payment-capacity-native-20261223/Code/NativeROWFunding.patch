@@ -1,0 +1,12 @@
+--- a/NativeROWFunding.py
++++ b/NativeROWFunding.py
+@@ -79,6 +79,9 @@
+     bid = None if mode == "BANK_UNIDENTIFIED" else form_bid(
+         holder_resource, limit, .04 if mode == "NO_AGREEMENT" else .02, CURRENCY, MATURITY)
+     agreement, reason = match(request, bid)
++    if os.getenv("SPE_ROW_CAPACITY") == "ON":
++        from rowcap import issue
++        agreement = issue(agreement,request["qty"],holder_resource)
+     reserve = agreement if mode == "CASH" else 0.
+     if reserve:
+         deposits = dict(settlement_open["dep"])

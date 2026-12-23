@@ -1,0 +1,32 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -792,6 +792,7 @@
+             corporate_funding_rows = []
+         if wc_bridge:
+             workingcap_gaps, workingcap_transactions = [], []
++        row_capacity_rows, row_capacity_lines = [], []
+         row_funding_active = bool(os.getenv("SPE_ROW_FUNDING"))
+         if row_funding_active:
+             funding_rows, funding_cohorts, funding_claims = [], [], []
+@@ -1401,6 +1402,11 @@
+                     expected_operating_cash=state.rows[-1].get("D_nfc_operating_cash_raw",float("nan")),
+                     **gap))
+                 workingcap_transactions.extend(dict(year=year, **entry) for entry in lines)
++            if "rowcap_clearing" in trial.cash_result:
++                from NativeROWCapacity import accepted as capture_row_capacity
++                cap_row, cap_lines = capture_row_capacity(year,trial)
++                row_capacity_rows.append(cap_row)
++                row_capacity_lines.extend(cap_lines)
+             if row_funding_active and "row_funding" in trial.cash_result:
+                 funding_rows.append(trial.cash_result["row_funding"])
+                 funding_cohorts.extend(trial.cash_result["row_funding_cohorts"])
+@@ -1664,6 +1670,9 @@
+         if wc_bridge:
+             pd.DataFrame(workingcap_gaps).to_csv(eq/"WorkingCap_Bridge.csv", index=False)
+             pd.DataFrame(workingcap_transactions).to_csv(eq/"WorkingCap_Transactions.csv", index=False)
++        if row_capacity_rows:
++            pd.DataFrame(row_capacity_rows).to_csv(eq/"ROW_Capacity.csv", index=False)
++            pd.DataFrame(row_capacity_lines).to_csv(eq/"ROW_Capacity_Transactions.csv", index=False)
+         if row_funding_active:
+             pd.DataFrame(funding_rows).to_csv(eq/"ROW_Funding.csv",index=False)
+             pd.DataFrame(funding_cohorts,columns=("year","origin","holder","currency","maturity",

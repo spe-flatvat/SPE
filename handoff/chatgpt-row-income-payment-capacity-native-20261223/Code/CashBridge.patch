@@ -1,0 +1,21 @@
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -133,6 +133,8 @@
+         opening_for_settlement, funding_order = prepare(
+             year, opening, opening_for_settlement, financing, funding_floor)
+         options["row_funding_service"] = service_legs(year, opening.get("row_funding_bonds", ()))
++    if os.getenv("SPE_ROW_CAPACITY"):
++        options["rowcap_restricted"] = opening.get("rowcap_restricted",0.)
+     closing, result = settlement(
+         opening_for_settlement, year, claims_for_settlement, financing, options, SHARES,
+         noncash,
+@@ -194,6 +196,9 @@
+             result["bond_sale"]["coupon_transferred"]=sold_coupon
+     if funding_order is not None:
+         finish(year, funding_order, opening, closing, result, financing)
++    if "rowcap_clearing" in result:
++        from NativeROWCapacity import finalize
++        finalize(opening,closing,result)
+     if enterprise_mode:
+         result["enterprise_profit"] = close(year, enterprise_accrual, result, opening, closing)
+         result["enterprise_tax_target"] = enterprise_tax

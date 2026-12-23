@@ -1,0 +1,94 @@
+--- a/NativeROW.py
++++ b/NativeROW.py
+@@ -19,7 +19,7 @@
+         return "UNIDENTIFIED"
+ 
+ 
+-def clear_rows(claims,funding,sectors,order,tol=TOL,maxit=20000,old_map=None):
++def clear_rows(claims,funding,sectors,order,tol=TOL,maxit=20000,old_map=None,rowcap=None):
+     by_payer=defaultdict(list)
+     for idx,(p,q,item,amount) in enumerate(claims):
+         by_payer[p].append(idx)
+@@ -44,6 +44,20 @@
+             if token in old_map:
+                 line=old_map[token]
+                 servicing_groups[line["year"],line["payee"],line["item"]].append(idx)
++    if rowcap is not None:
++        from NativeROWCapacity import check_capacity, opening_plan, receipt_class, reserve_waterfall
++        eligible = [i for i,(p,q,item,_) in enumerate(claims)
++                    if receipt_class(p,q,category(item,p,q)) != "unidentified"]
++        excluded = [i for i,(_,q,_,_) in enumerate(claims) if q == "ROW" and i not in eligible]
++        opening = max(0., rowcap["opening_actual"] - rowcap["restriction_open"]
++                      + min(0.,rowcap["opening_financing"]))
++        coupons = [k for k in old if k.startswith(OLD+"BOND:coupon:")]
++        principals = [k for k in old if k.startswith(OLD+"BOND:principal:")]
++        old_invoices = [k for k in old if k not in coupons and k not in principals]
++        old_dues = [(i,totals[k]) for i,k in enumerate(old_invoices)]
++        coupon = sum(totals[k] for k in coupons)
++        principal = sum(totals[k] for k in principals)
++        plan = opening_plan(opening,coupon,principal,old_dues)
+     paid=[a for _,_,_,a in claims]
+     for it in range(maxit):
+         inc=defaultdict(float)
+@@ -68,7 +82,16 @@
+                 frac=min(1.,cap/total) if total else 0.
+                 for i in idx:new[i]=frac*claims[i][3]
+                 continue
+-            if order=="NO_OLD_PRIORITY":
++            if rowcap is not None and rowcap["mode"] == "ON":
++                cash = sum(paid[i] for i in eligible)
++                result = reserve_waterfall(opening,cash,coupon,principal,old_dues)
++                allot = {old_invoices[i]: value for i,value in result["claims_paid_by_year"]}
++                for keys, amount in ((coupons,result["coupon_paid"]),(principals,result["redemption_paid"])):
++                    allot.update(settle_by_priority(amount, {k:totals[k] for k in keys}, keys))
++                allot.update(settle_by_priority(result["closing_deposit"],
++                             {k:v for k,v in totals.items() if k in current},
++                             "proportional" if order=="PROPORTIONAL" else [k for k in ordered if k in current]))
++            elif order=="NO_OLD_PRIORITY":
+                 allot=settle_by_priority(cap,totals,"proportional")
+             elif order=="PROPORTIONAL":
+                 allot=settle_by_priority(cap,{k:totals[k] for k in old},old)
+@@ -88,7 +111,17 @@
+                 left-=new[idx]
+         change=sum(abs(a-b) for a,b in zip(paid,new))
+         paid=new
+-        if change<=tol:return paid,it
++        if change<=tol:
++            if rowcap is not None:
++                incoming = sum(paid[i] for i in eligible)
++                disbursed = sum(paid[i] for i in by_payer["ROW"])
++                if rowcap["mode"] == "ON":
++                    check_capacity(opening,incoming,disbursed)
++                rowcap.update(eligible_opening=opening,eligible_cash=incoming,
++                    excluded_cash=sum(paid[i] for i in excluded)+max(0.,rowcap["opening_financing"]),
++                    clearing_payment=disbursed,opening_plan_payment=plan["coupon"]+plan["redemption"]+plan["claims_paid"],
++                    coupon_due=coupon,redemption_due=principal,clearing_iterations=it+1)
++            return paid,it
+     raise RuntimeError("ROW gross clearing did not converge")
+ 
+ 
+@@ -119,7 +152,7 @@
+ 
+ 
+ @lru_cache(maxsize=3)
+-def engine_step(order, observe=False):
++def engine_step(order, observe=False, capacity=""):
+     """Insert two scoped hooks while preserving all other FCE postings."""
+     import fce
+     source=dedent(getsource(fce.Engine.step))
+@@ -174,9 +207,14 @@
+             '                    self.row_recovery_cash.append((y,p,q,line["item"],line["year"],paid))\n'
+             '                row_recovered+=paid',
+         )
++    if capacity:
++        replace("    funding = {s:", '    self.rowcap_clearing = dict(mode=CAPACITY, opening_actual=self.dep["ROW"],'
++                ' opening_financing=self.fin[y].get("ROW",0.), restriction_open=o.get("rowcap_restricted",0.))\n'
++                '    funding = {s:')
++        replace("ORDER,old_map=old_map)", "ORDER,old_map=old_map,rowcap=self.rowcap_clearing)")
+     import os
+     ns=dict(fce.Engine.step.__globals__,CLOSURE=("CLR","UNID"),clear_rows=clear_rows,ORDER=order,OLD=OLD,old_destinations=old_destinations,
+-            PERSONAL_PRIORITY=bool(os.getenv("SPE_PERSONAL_TAX")))
++            PERSONAL_PRIORITY=bool(os.getenv("SPE_PERSONAL_TAX")),CAPACITY=capacity)
+     exec(compile(source,"<fixed FCE ROW hooks>","exec"),ns)
+     return ns["step"]
+ 

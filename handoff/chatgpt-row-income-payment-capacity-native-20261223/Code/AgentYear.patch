@@ -8,7 +8,38 @@
          row_funding_active = bool(os.getenv("SPE_ROW_FUNDING"))
          if row_funding_active:
              funding_rows, funding_cohorts, funding_claims = [], [], []
-@@ -1401,6 +1402,11 @@
+@@ -1197,7 +1198,14 @@
+                         guess[principal_index]=project(raw_principal,nfc_due)
+                 if cash_delivery:
+                     guess, delivery_wedge = guess[:-1], guess[-1]
+-                trial_values = evaluate(guess, delivery_wedge if cash_delivery else 0.)
++                try:
++                    trial_values = evaluate(guess, delivery_wedge if cash_delivery else 0.)
++                except KeyError as error:
++                    if (os.getenv("SPE_ROW_CAPACITY") != "ON"
++                            or not str(error.args[0]).startswith("SS item without scheme rule:")):
++                        raise
++                    print(f"STOP unidentified SS scheme at {year} iteration {i}: {error}",flush=True)
++                    break
+                 (trial,row,real,n,iv,expenditure,latent,errors,target,finance,fiscal,gg,
+                  contribution,comp,gov,rules,ratio) = (trial_values.get(k) for k in
+                  ("trial","row","real","n","iv","expenditure","latent","errors","target","finance",
+@@ -1316,8 +1324,13 @@
+                     pd.DataFrame(debt_trace).to_csv(eq/"Debt_Solver_2041.csv",index=False)
+                 if native_credit:
+                     credit_session.discard()
+-                print(f"STOP nonconvergence {year}: {history[-1]}",flush=True)
++                if i and history and history[-1]["year"] == year:
++                    print(f"STOP unaccepted year {year}: {history[-1]}",flush=True)
++                else:
++                    print(f"STOP unaccepted year {year}",flush=True)
+                 break
++            if os.getenv("SPE_ROW_PROGRESS") == "1":
++                print(f"ROW converged on trial {year} iteration {i}",flush=True)
+             if trade_enabled:
+                 trade_credit, previous_orders, _, invoices, roll = trial_values["trade_trial"]
+                 trial.native_trade_credit = trade_credit
+@@ -1401,6 +1414,11 @@
                      expected_operating_cash=state.rows[-1].get("D_nfc_operating_cash_raw",float("nan")),
                      **gap))
                  workingcap_transactions.extend(dict(year=year, **entry) for entry in lines)
@@ -20,7 +51,7 @@
              if row_funding_active and "row_funding" in trial.cash_result:
                  funding_rows.append(trial.cash_result["row_funding"])
                  funding_cohorts.extend(trial.cash_result["row_funding_cohorts"])
-@@ -1664,6 +1670,9 @@
+@@ -1664,6 +1682,9 @@
          if wc_bridge:
              pd.DataFrame(workingcap_gaps).to_csv(eq/"WorkingCap_Bridge.csv", index=False)
              pd.DataFrame(workingcap_transactions).to_csv(eq/"WorkingCap_Transactions.csv", index=False)

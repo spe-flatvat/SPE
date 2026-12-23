@@ -9,12 +9,12 @@ from ssalloc import ImportRegistry
 
 runs, prior_runs, fixed, out = map(Path,sys.argv[1:])
 out.mkdir(parents=True,exist_ok=True)
-cases = "SSQ SF SN3 SBOTH SRSQ SRF SRN3 SRBOTH SR08 SR09 SKIND SREPEAT SOFF PSQ PKIND".split()
+cases = "SSQ SF SN3 SBOTH SRSQ SRF SRN3 SRBOTH SR08 SR09 SKIND SREPEAT SOFF SOFFSQ PSQ PKIND".split()
 ref = {case:"R"+case[1:] for case in cases}
-ref.update(SOFF="RRBOTH",PSQ="RRSQ",PKIND="RKIND",SREPEAT="RRBOTH")
+ref.update(SOFF="RRBOTH",SOFFSQ="RSQ",PSQ="RRSQ",PKIND="RKIND",SREPEAT="RRBOTH")
 base = pd.read_csv(fixed/"Annual.csv",float_precision="round_trip")
 checks, annual, execution, schemes, bilateral, transactions, memos, probes, diagnostics, deltas = ([] for _ in range(10))
-metrics = ["real_gdp","gdp_nominal","I_firm","capital_close","HH_disposable","gg_pb","gg_debt","gdp_expenditure_side","G_unid_outlay","G_cash","G_np","G_total_expenditure","DEP_SS","DEP_NFC","CFP_operating_cash","A_principal"]
+metrics = ["real_gdp","gdp_nominal","I_firm","capital_close","HH_disposable","gg_pb","gg_debt","gdp_expenditure_side","cash_delivery_gdp_expenditure","G_unid_outlay","G_cash","G_np","G_total_expenditure","DEP_SS","DEP_NFC","CFP_operating_cash","A_principal"]
 known = {"SS_PEN","SS_MED","SS_LTC","SS_OTH"}
 
 
@@ -54,8 +54,15 @@ for case in cases:
     check(case,"scheme_unpaid_annual",ss.unpaid_open+ss.new_unpaid-ss.old_repaid-ss.unpaid_close)
     check(case,"unfunded_reserve_draw",ss.reserve_draw,0)
     check(case,"scheme_deposit_carry",ss.sort_values("year").groupby("scheme").deposit_close.shift()-ss.sort_values("year").deposit_open)
+    check(case,"accepted_gdp_expenditure",a.gdp_nominal-a.cash_delivery_gdp_expenditure)
+    fiscal=read(p,"Native_Government_Scopes")
+    check(case,"fiscal_primary_balance",fiscal.primary_revenue-fiscal.primary_expenditure-fiscal.pb)
+    check(case,"identified_cash_G",a.G_cash-a.G_np-a.ss_inkind_market)
     check(case,"bop_auto_funding",read(p,"Cash_Annual").bop_ca_financed,0)
     b=read(p,"Balance_Sheets")
+    scheme_deposit=ss.groupby("year").deposit_close.sum()
+    ss_dep=b.loc[b.sector.eq("SS")&b.instrument.eq("DEP")].set_index("year").close_asset
+    check(case,"scheme_to_aggregate_deposit",scheme_deposit-ss_dep)
     b=b[b.instrument.isin(["DEP","LOAN","BOND","FUND"])].groupby(["year","instrument"])[["close_asset","close_liability"]].sum()
     check(case,"balance_sheet_assets_liabilities",b.close_asset-b.close_liability)
     trade=read(p,"ledger")
@@ -67,17 +74,24 @@ for case in cases:
     for r in imported.itertuples():
         registry.add(r.id,r.paid)
     check(case,"import_registry",pd.Series([registry.total()-imported.paid.sum()]))
+    check(case,"government_transfer_counterparty",
+          trade[trade.item.eq("gov_to_ss_transfer") & trade.payee.isin(known)].groupby("year").paid.sum()
+          - ss.groupby("year").government_transfers_paid.sum())
+    check(case,"inkind_not_household_cash",
+          pd.Series([trade.loc[trade.payer.isin(known)&trade.payee.eq("HH")&trade.item.str.startswith("ss_inkind"),"paid"].sum()]),0)
     check(case,"imports_above_accrual",(imported.paid-imported.accrued).clip(lower=0))
     transactions.append(trade.assign(case=case))
     check(case,"cash_journal_scheme_current",
           (trade.groupby(["year","payee"]).paid.sum().rename("received").reset_index().rename(columns={"payee":"sector"})
            .merge(trade.groupby(["year","payer"]).paid.sum().rename("paid").reset_index().rename(columns={"payer":"sector"}),
                   on=["year","sector"],how="outer").fillna(0)
-           .merge(read(p,"accounting_journal"),on=["year","sector"]).eval("received-paid-cash_net")))
+           .merge(read(p,"accounting_journal").loc[lambda df: df.sector.isin(known)],on=["year","sector"]).eval("received-paid-cash_net")))
     check(case,"nonmarket_imports_covered",pd.Series([0. if imported.item.str.startswith("ss_inkind_").all() else 1.]),0)
     m=m.merge(ss.groupby("year",as_index=False)[["deposit_close","unpaid_close","cash_received","cash_paid"]].sum(),on="year",how="left")
     if (p/"SS_Unallocated.csv").exists():
         g=read(p,"SS_Unallocated")
+        check(case,"aggregate_ss_accrual_preserved",
+              g.set_index("year").original_outlay-a.set_index("year").ss_inkind_nonmarket)
         check(case,"unallocated_accrual",g.original_outlay-g.identified-g.unallocated)
         check(case,"memo_cash_debt_demand",g.cash+g.institution_debt+g.added_gdp_demand,0)
         m=m.merge(g[["year","unallocated","identified","original_outlay"]],on="year",how="left")
@@ -94,16 +108,26 @@ for case in cases:
         deltas.append(diffs.assign(year=comparison.year,case=case,fixed=ref[case]))
 
 for n,v in (("Annual",annual),("Institution_Annual",schemes),("Institution_Payables",bilateral),
-            ("Institution_Transactions",transactions),("Unallocated_Memo",memos),
-            ("Trial_2040_2054",probes),("Unaccepted",diagnostics),("Differences",deltas)):
+            ("Unallocated_Memo",memos),
+            ("Unaccepted",diagnostics),("Differences",deltas)):
     if v:
         pd.concat(v,ignore_index=True).to_csv(out/(n+".csv"),index=False)
+if probes:
+    directory=out/"Trials"
+    directory.mkdir(exist_ok=True)
+    for frame in probes:
+        frame.to_csv(directory/(frame.case.iloc[0]+".csv"),index=False)
+if transactions:
+    tx=out/"Transactions"
+    tx.mkdir(exist_ok=True)
+    for frame in transactions:
+        frame.to_csv(tx/(frame.case.iloc[0]+".csv"),index=False)
 pd.DataFrame(checks).to_csv(out/"Checks.csv",index=False)
 pd.DataFrame(execution).to_csv(out/"Execution.csv",index=False)
 
 def hashes(p):
     return {f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in p.glob("*.csv")}
-pairs=[("OFF","SOFF",prior_runs/"RRBOTH"),("ON_REPEAT","SREPEAT",runs/"SRBOTH")]
+pairs=[("OFF_PREFIX","SOFF",prior_runs/"RRBOTH"),("OFF_FIXED","SOFFSQ",prior_runs/"RSQ"),("ON_REPEAT","SREPEAT",runs/"SRBOTH")]
 pairs.extend(("ZERO_EXCESS",n,prior_runs/ref[n]) for n in cases[:8])
 identity=[]
 for name,left,right in pairs:
@@ -119,5 +143,30 @@ for name,left,right in pairs:
     for file in sorted(a.keys()|b.keys()):
         identity.append(dict(check=name,case=left,file=file,actual=a.get(file),fixed=b.get(file),match=a.get(file)==b.get(file)))
 pd.DataFrame(identity).to_csv(out/"Byte_Identity.csv",index=False)
+prefix=[]
+pairs_prefix=[("PSQ","RRSQ",prior_runs),("PKIND","RKIND",prior_runs),
+              ("SOFF","RRBOTH",prior_runs),("PSQ","SRSQ",runs),("PKIND","SKIND",runs)]
+for left,right,reference_root in pairs_prefix:
+    p,q=runs/left,reference_root/right
+    for f in ("Kernel_ON_Annual","Public_SS_Annual","Public_SS_Bilateral","ledger","Cash_Annual","Transactions"):
+        if not (p/(f+".csv")).exists() or not (q/(f+".csv")).exists():
+            continue
+        a,b=read(p,f),read(q,f)
+        end=min(a.year.max(),b.year.max())
+        a=a[a.year.le(end)].reset_index(drop=True)
+        b=b[b.year.le(end)].reset_index(drop=True)
+        extras=[col for col in a.columns.difference(b.columns) if a[col].isna().all()]
+        missing=[col for col in b.columns.difference(a.columns) if b[col].isna().all()]
+        a,b=a.drop(columns=extras),b.drop(columns=missing)
+        try:
+            pd.testing.assert_frame_equal(a,b,check_dtype=False,check_exact=True)
+        except AssertionError:
+            equal=False
+        else:
+            equal=True
+        prefix.append(dict(case=left,fixed=right,file=f,through=end,rows=len(a),
+                           extra_empty_columns=";".join(extras+missing),equal=equal))
+if prefix:
+    pd.DataFrame(prefix).to_csv(out/"Prefix_Identity.csv",index=False)
 print(pd.DataFrame(execution).to_string(index=False))
 print(pd.DataFrame(checks).groupby("check").passed.agg(["sum","count"]).to_string())

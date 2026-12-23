@@ -1,0 +1,9 @@
+item,finding
+repository_stage_bank_cb,absent: no stages/ or bank_cb path in the fixed commit tree
+root_Run.sh_required_by_native_runner,absent from the repository root (only handoff Run.sh wrappers exist)
+reproduce_chain_depth,64 Reproduce.md files under handoff/chatgpt-*; each defers to earlier fixed Work recipes
+engine_files_in_repository,16
+dependency_blobs_listed_by_Work,437 (verified by Work; not materialised here)
+fixed_Work_run_times_seconds,180.84-933.23 per case on the Work's own environment
+this_environment,"2 CPU cores, 7 GB RAM, no prebuilt stage"
+result,NATIVE_NOT_RUN: representative SQ OFF regression and ON 2026-2055 not executed; not counted as PASS

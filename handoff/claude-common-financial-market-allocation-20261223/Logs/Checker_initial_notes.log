@@ -1,0 +1,8 @@
+Initial failures and corrections (disclosed)
+1. tests_fm (62 hand vectors fixed before the first run) passed 62/62 on the first run; no vector was changed.
+2. First analysis draft read Results/Stop_Comparison.csv as the stop-status table; that file holds the ON/FIXED_WORK trial rows and the status table is Results/Execution.csv. Crash (ValueError) corrected before any output was kept.
+3. First draft treated the unattributed part of total_issue_placed (placed minus household executed) as "other buyers unidentified". The entries file identifies FIN (bank), INS_PENSION and NFC buyers; the identity was redone against all buyers and the wrong "unidentified" label removed.
+4. First draft of the ON/OFF divergence included deposit_close; the two Works define that column differently (difference ~1000 trn), so it was removed from the comparison.
+5. First divergence-year rule (|d gg_debt| > 1e-8) returned 2028 for a 0.0018 trn difference; a second material threshold (1 trn, year 2037) was added and both are reported.
+6. Pitfall noted: scientific-notation values must be read in full; the prior correction 1.93 -> 1.93e-14 is maintained.
+7. Native build was not attempted beyond the feasibility probe in Results/Native_Attempt.csv (see Report.md).

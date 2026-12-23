@@ -1,0 +1,23 @@
+id,check,result,note
+C01,all fixed inputs present,PASS,47 inputs
+C02,28 reused code files byte-identical to Claude household delivery 3b4834bf,PASS,[]
+C03,analyze rerun byte-identical,PASS,15 outputs
+C04,exact output count (15 analysis outputs; Checks.csv extra),PASS,15/16
+C05,"government bond liability = sum of all buyers' bond assets each year (independent recomputation, 1e-8)",PASS,max 0.0
+C06,HH entries equal annual executed bond in all 8 cases,PASS,
+C07,HH_SQ cumulative household bond purchases 199.9886 and foreign demand 882.3029 reproduced,PASS,199.98864659280204 / 882.3028526154362
+C08,foreign execution zero in all cases,PASS,
+C09,placed = HH + bank + insurance/pension + NFC each year (1e-8),PASS,max 0.0
+C10,"sensitivity: entries balanced, executed <= supply and <= approval, labelled artificial",PASS,42 rows
+C11,unraised after extra bank purchase never negative and never filled beyond the purchase,PASS,
+C12,diagnosis rows: every evidence check true; hypotheses not marked causal,PASS,11 rows
+C13,largest named residual is household_cash_residual = max map residual 0.327041088,PASS,0.32704108811932997
+C14,native run not performed and recorded as NATIVE_NOT_RUN (not PASS),PASS,
+C15,finmarket ENABLED default False; hhasset unchanged; forbidden remedies zero,PASS,
+C16,tests_fm all pass,PASS,tests 62/62
+C17,reused suites all pass (991); total with tests_fm = 1053,PASS,991+62=1053
+C18,tolerance 1e-8 / iteration ceiling 1800 not changed (nothing executed),PASS,
+C19,Candidate_Evaluation: none adopted; native integration not executed,PASS,
+C20,Correction 1.93 -> 1.93e-14 maintained,PASS,
+C21,native OFF regression and ON 2026-2055 representative run,INFO,not executed: environment lacks build stage
+C22,F cash15 limited execution,INFO,not executed (no representative run)

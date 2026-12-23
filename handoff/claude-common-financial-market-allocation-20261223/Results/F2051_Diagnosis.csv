@@ -1,0 +1,12 @@
+id,statement,status,evidence,evidence_check
+D1,max map residual equals the household cash residual,CONFIRMED_BY_FIXED_ROW,max_map_residual 0.32704108811932997 == household_cash_residual 0.32704108811932997,True
+D2,stop is a non-convergence at the iteration ceiling (1800) on the DEMAND branch,CONFIRMED_BY_FIXED_ROW,iteration 1800 branch DEMAND,True
+D3,the cash and fiscal side residual (cash_fiscal_delta 9.1755) is large while only the household cash residual (0.327) is the max map residual: two different norms,CONFIRMED_BY_FIXED_ROW,finance_residual 9.17552944333886 vs max_map_residual 0.32704108811932997,True
+D4,"OFF (previous Work, same F cash15 condition) completes to 2055; ON stops at 2051; ON and OFF first differ above 1e-8 at year 2028 and above 1 trn at year 2037",CONFIRMED_BY_FIXED_ROWS,ON_OFF_Divergence.csv; ON iterations 2027-2050 max 83,True
+D5,ON raises government debt relative to OFF from the divergence year in all four ON policies (see table); the F cash15 stop therefore follows a different fiscal/deposit path than the OFF run,CONFIRMED_BY_FIXED_ROWS,max d_gg_debt HH_RF 99.41 trn,True
+D6,last committed year credit binding was portfolio (fixed row),CONFIRMED_BY_FIXED_ROW,portfolio,True
+D8,bank (FIN) government-bond placement last occurs in year 2036 for HH_RF and 2036 for HH_SQ; after that every year is demand bound with FIN = 0 and unraised funding grows,CONFIRMED_BY_FIXED_ROWS,Bond_Placement_By_Buyer.csv,True
+D7,"household order, bank screening, government issuance, firm funding and ROW settlement competition cannot be separated for the 2051 trial",UNIDENTIFIED,fixed outputs hold only the final trial row and a 29-element unlabelled vector; no per-iteration trace,True
+H1,"household government-bond demand (about 6.5 trn a year) is small against unraised government funding (about 68.5 trn in 2050); years since the first unraised year are demand bound, not supply bound (Bond_Placement_By_Buyer.csv)",HYPOTHESIS_NOT_CAUSAL,Government_Funding_Gap.csv,True
+H2,"oscillation between the household cash map and the firm cash map (household +0.327, firm -0.183 in the final trial) near the portfolio credit constraint",HYPOTHESIS_NOT_CAUSAL,signs opposite in final trial; no iteration trace,True
+H3,cash15 raises the competing claim on cash (NFC 15/yr) while household deposits fall (1281 -> 1085 trn 2040-2050),HYPOTHESIS_NOT_CAUSAL,F_Cash15_Trajectory.csv,True

@@ -1,0 +1,7 @@
+candidate,basis,effect,status
+S1_UNALLOCATED_MEMO,"keep excess non-market outlay beyond identified G as explicit unallocated memo: no payee, no cash, no scheme debt",removes missing-rule STOP without inventing a payee; leaves accounting identity of identified part intact,LIMITED_OFF_DEFAULT_NOT_ADOPTED
+S2_OBSERVED_SHARE,"allocate by observed/derived scheme share (predecessor Data: in-kind non-market share OTH=1.0); paid only from OTH finite funds, rest unpaid kept","uses an existing rule, not population ratio",LIMITED_OFF_DEFAULT_NOT_ADOPTED
+S3_POPULATION_RATIO,automatic allocation by population ratio,forbidden by request,FORBIDDEN
+S4_TRIAL_REJECTION_AS_BOUNDARY,treat trial with missing rule as outside feasible region (trade-credit Work approach),diagnostic boundary only; not a structural fix,DIAGNOSTIC_ONLY_NOT_ADOPTED
+S5_ARBITRARY_GOVERNMENT_OR_CLR_FUNDING,fund unallocated excess from CLR residual or government补填,fictitious funds,FORBIDDEN
+S6_CROSS_SCHEME_NETTING,use MED/LTC idle deposits for PEN/OTH unpaid,no legal transaction basis,FORBIDDEN_NO_BASIS

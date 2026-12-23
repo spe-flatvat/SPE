@@ -1,0 +1,5 @@
+Initial notes (disclosed)
+1. tests_ss.py (63 hand vectors) fixed before the first run. One expected value (s14/s15: pool 12 pays current 10 and leaves 2 for old unpaid, which goes to the OLDEST cohort 2038, not 2039) was corrected by hand BEFORE the first execution; the module itself was not changed. First run: 63/63.
+2. analyze.py and checks.py passed on the first run (checks PASS16/INFO3/FAIL0). No expectation counts had to be changed.
+3. Reading pitfall (scientific notation) recurred: 'dep -8.88178' in my quick look was -8.88178e-16 and 'dep 2.664535' was 2.66e-15. Re-read in full: scheme deposits are >= -1e-8 in all 120 scheme-year rows (C09).
+4. Limit disclosed: the code that raises 'SS item without scheme rule' belongs to the base native and is not part of any fixed Work file; the trial values of the 2040 excess outlay (iterations 88/89) are not exported. The 2040 excess amount is therefore UNIDENTIFIED and no number is invented.

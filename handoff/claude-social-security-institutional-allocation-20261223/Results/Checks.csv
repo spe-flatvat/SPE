@@ -1,0 +1,20 @@
+id,check,status,detail
+C01,inputs identical to git blobs,PASS,62 rows
+C02,reused code byte-identical,PASS,24 files differing=[]
+C03,all hand-vector suites pass (853 kept + new 63),PASS,total 916; tests_prev=tests 106/106 tests_plan=tests 117/117 tests_intl=tests 141/141 tests_ext=tests 48/48 tests_row=tests 69/69 tests_contract=tests 47/47 tests_wc=tests 53/53 tests_oc=tests 65/65 tests_cd=tests 68/68 tests_al=tests 78/78 tests_rc=tests 61/61 tests_ss=tests 63/63
+C04,rerun byte identity and exact output count,PASS,13 outputs; mismatch=[]
+C05,"stop trace: 2 SS-rule STOPs (RRSQ, RKIND) at 2040 with 14 committed years; 4 nonconvergence at 2054 with 28",PASS,22 cases
+C06,independent recomputation: RRSQ SS import settlement equals RSQ in all years through 2039,PASS,max diff 2.5757174171303632e-14
+C07,SS import cash never exceeds accrual (no cash created),PASS,1620 rows
+C08,scheme cash identity (raw columns) and payment <= finite upper,PASS,cash identity max 2.1316282072803006e-14; paid-upper max 7.105427357601002e-15; 120 rows
+C09,scheme deposits never negative beyond tolerance,PASS,min -1.199040866595169e-14
+C10,cross-scheme netting forbidden in all years (MED/LTC idle vs PEN/OTH unpaid),PASS,30 years
+C11,excess rules: no cash created; population ratio refused; shares conserve amount,PASS,
+C12,trial discard leaves no entry; accepted trial committed once,PASS,
+C13,module default OFF,PASS,
+C14,no candidate adopted; forbidden ones marked,PASS,6 candidates
+C15,earlier correction 1.93 -> 1.93e-14 maintained,PASS,1.93 -> 1.93e-14 maintained (truncation misreading of scientific notation)
+C16,tolerance 1e-8 unchanged,PASS,TOL=1e-08
+C17,native not executed; no STOP release or endogenous GDP effect claimed,INFO,fixed-input diagnosis and pure functions only
+C18,unidentified items kept None,INFO,6 items
+C19,N3 replacement 100% cash-15 2054 nonconvergence kept as separate issue (not re-run),INFO,4 cases stop at 2054 after 28 committed years

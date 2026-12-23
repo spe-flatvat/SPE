@@ -1,0 +1,46 @@
+--- a/NativeGov.py
++++ b/NativeGov.py
+@@ -1,5 +1,6 @@
+ """Government market settlement on the common trial. Amounts in nominal JPY trillion."""
+ from collections import defaultdict
++import os
+ 
+ from credit_choice import hh_securities_purchase
+ from gov_bond_market import balanced, funding_need, issue_plan, order, settle_primary, shortfall
+@@ -34,13 +35,18 @@
+ 
+ 
+ def clear(plan, fin, hh, cash, nfc=0., nfc_cash=0.):
+-    orders = [order("HH", cash, hh), order("NFC",nfc_cash,nfc), order("FIN", 0.,fin,capacity_limit=fin,kind="BANK")]
+-    result = settle_primary(plan["offer"],orders,priority=("HH","NFC","FIN","INS_PENSION"))
+-    if not balanced(result["entries"]):
+-        raise AssertionError("Primary bond settlement does not balance")
+-    fin_target = result["settled"].get("FIN",0.)
+-    hh_target = result["settled"].get("HH",0.)
+-    nfc_target = result["settled"].get("NFC",0.)
++    common = os.getenv("SPE_COMMON_FINANCIAL_MARKET") == "ON"
++    if common:
++        from NativeCommonMarket import settlement_check, targets
++        fin_target, hh_target, nfc_target = targets(plan, fin, hh, cash, nfc, nfc_cash)
++    else:
++        orders = [order("HH", cash, hh), order("NFC",nfc_cash,nfc), order("FIN", 0.,fin,capacity_limit=fin,kind="BANK")]
++        result = settle_primary(plan["offer"],orders,priority=("HH","NFC","FIN","INS_PENSION"))
++        if not balanced(result["entries"]):
++            raise AssertionError("Primary bond settlement does not balance")
++        fin_target = result["settled"].get("FIN",0.)
++        hh_target = result["settled"].get("HH",0.)
++        nfc_target = result["settled"].get("NFC",0.)
+     actual = settle_primary(plan["offer"],[order("HH",plan["hh_actual"],plan["hh_actual"]),
+                   order("NFC",plan["nfc_actual"],plan["nfc_actual"]),
+                   order("INS_PENSION",plan["ins_actual"],plan["ins_actual"]),
+@@ -51,6 +57,10 @@
+                  unraised=shortfall(plan["net_need"],actual["raised"])["unraised"],
+                  bank_deposit_creation=plan["fin_actual"],hh_deposit_transfer=plan["hh_actual"],nfc_deposit_transfer=plan["nfc_actual"],
+                  reserves_added=0.,boj_underwriting=0.)
++    if common:
++        trace["common_issue_unplaced"] = settlement_check(plan, actual["raised"], actual["entries"])
++        trace["common_preapproved_bank"] = fin
++        trace["common_nfc_cash"] = nfc_cash
+     return fin_target, hh_target, nfc_target, trace, actual["entries"]
+ 
+ 

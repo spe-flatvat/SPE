@@ -1,0 +1,90 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -356,6 +356,8 @@
+ 
+     ledger = trial.led
+     row = trial.rows[-1]
++    if os.getenv("SPE_HH_ASSET") == "ON" and "hh_asset_scheduled_principal" in trial.I.columns:
++        row["HH_asset_scheduled_principal"] = float(trial.I.loc[year, "hh_asset_scheduled_principal"])
+     mode = os.getenv("SPE_ENTERPRISE", "")
+     basis = None
+     if mode:
+@@ -413,6 +415,16 @@
+             if not item.startswith(("capex_purchase", "consumption_incl_vat", "patient_charge_within_consumption")):
+                 trial.cash_gap[payer] -= amount
+                 trial.cash_gap[payee] += amount
++    if os.getenv("SPE_HH_ASSET") == "ON":
++        from NativeHHAsset import quote
++        plan = getattr(trial, "gov_plan", None)
++        detail = quote(ledger, opening, trial.cash_state, trial.cash_result, row, plan)
++        trial.cash_result["hh_asset"] = detail
++        if plan is not None:
++            market = trial.cash_result["government_market"]
++            market["hh_wish"] = detail["bond_approval"]
++            market["combined_wish"] = detail["bond_demand"]
++            market["hh_cash"] = detail["investable"]
+     deposits = trial.cash_state["dep"]
+     ledger.snapshots = [entry for entry in ledger.snapshots if entry[0] != year]
+     for sector in ledger.A:
+@@ -583,6 +595,8 @@
+                 sector_rows.extend((year,sector,key,v["A"],v["L"]) for key,v in book.get(sector,{}).items())
+ 
+     market_rows, market_entries, market_payments = [], [], []
++    hh_asset_rows = []
++    hh_asset_mode = os.getenv("SPE_HH_ASSET") == "ON"
+     if market_mode:
+         from NativeGov import cap_issue, clear
+         if market_mode not in ("G1","G2") or choice_mode not in ("C1","C2"):
+@@ -672,6 +686,10 @@
+         financial_movements = []
+         if cash_enabled:
+             apply_cash(state, None, 2026)
++            if hh_asset_mode:
++                from NativeHHAsset import accept as accept_household_asset
++                hh_asset_rows.append(accept_household_asset(state.cash_result["hh_asset"],
++                                                            None, None, state, 2026))
+             if anchor_formation:
+                 del state.anchor_formation
+             if opening_audit:
+@@ -917,6 +935,13 @@
+                     opening=max(0., state.led.A["NFC"]["DEP"]), floor=prior_funds["operating_floor"]
+                     * state.rows[-1]["gdp_nominal"] / state.rows[-2]["gdp_nominal"],
+                     scheduled=due["due_total"])
++            if hh_asset_mode:
++                from credit_engine import cohort_new, cohort_step
++                from fin_credit import P0 as credit_defaults
++                scheduled, _ = cohort_step(
++                    credit_session.s.get("cohorts_hh", cohort_new()), year, 0., 0.,
++                    term=credit_session.p.get("maturity", credit_defaults["maturity"]))
++                hh_scheduled_principal = scheduled["due_total"]
+             def evaluate(guess, delivery_wedge):
+                 personal_guess = guess[-1] if personal_mode else None
+                 if personal_mode:
+@@ -1058,6 +1083,8 @@
+                     iv["gov_primary_nfc"]=placement["nfc_actual"]
+                     if cb_mode:
+                         iv["cb_receipt"]=cb_receipt
++                if hh_asset_mode:
++                    iv["hh_asset_scheduled_principal"] = hh_scheduled_principal
+                 trial=isolated(state,year,n,iv,fiscal)
+                 assert (len(state.rows),len(state.led.flows),state.Kc)==opening_receipt
+                 row=trial.rows[-1]
+@@ -1460,6 +1487,9 @@
+                 trial.fin_sector_book=sector_session.committed[year]
+                 capture_book(year,trial.fin_sector_book)
+                 coupon_rows.extend((year,sector,accrued,paid) for sector,(accrued,paid) in allocation.items())
++            if hh_asset_mode:
++                hh_asset_rows.append(accept_household_asset(trial.cash_result["hh_asset"],
++                    trace if market_mode else None, hh_asset_rows[-1], trial, year))
+             if market_mode:
+                 if underwriting_audit:
+                     underwriting_audit.accept(year,trial.cash_result["credit_choice"],trace,entries)
+@@ -1685,6 +1715,8 @@
+         if separated:
+             pd.DataFrame(sector_rows,columns="year sector instrument asset liability".split()).to_csv(eq/"Sector_Book.csv",index=False)
+             pd.DataFrame(coupon_rows,columns="year sector accrued paid".split()).to_csv(eq/"Sector_Coupon.csv",index=False)
++        if hh_asset_mode:
++            pd.DataFrame(hh_asset_rows).to_csv(eq/"HH_Asset_Annual.csv", index=False)
+         if market_mode:
+             pd.DataFrame(market_rows).to_csv(eq/"Government_Market.csv",index=False)
+             pd.DataFrame(market_entries, columns="year sector instrument side delta".split()).to_csv(eq/"Government_Bond_Entries.csv",index=False)

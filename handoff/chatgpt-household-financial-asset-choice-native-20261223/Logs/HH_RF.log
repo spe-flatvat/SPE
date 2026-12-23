@@ -1,0 +1,35 @@
+B113_reallocation__C_NEGATIVE_M05 exit=1 elapsed_sec=933.23
+ROW converged on trial 2027 iteration 60
+ROW converged on trial 2028 iteration 60
+ROW converged on trial 2029 iteration 60
+ROW converged on trial 2030 iteration 60
+ROW converged on trial 2031 iteration 60
+ROW converged on trial 2032 iteration 61
+ROW converged on trial 2033 iteration 60
+ROW converged on trial 2034 iteration 60
+ROW converged on trial 2035 iteration 70
+ROW converged on trial 2036 iteration 61
+ROW converged on trial 2037 iteration 71
+ROW converged on trial 2038 iteration 77
+ROW converged on trial 2039 iteration 71
+ROW converged on trial 2040 iteration 82
+ROW converged on trial 2041 iteration 71
+ROW converged on trial 2042 iteration 71
+ROW converged on trial 2043 iteration 72
+ROW converged on trial 2044 iteration 78
+ROW converged on trial 2045 iteration 83
+ROW converged on trial 2046 iteration 75
+ROW converged on trial 2047 iteration 60
+ROW converged on trial 2048 iteration 60
+ROW converged on trial 2049 iteration 75
+ROW converged on trial 2050 iteration 71
+STOP unaccepted year 2051: {'year': 2051, 'iteration': 1800, 'branch': 'DEMAND', 'cash_fiscal_delta': np.float64(9.17552944333886), 'price_identity_residual': 0.0, 'gdp_residual': np.float64(-0.08789113477462251), 'consumption_residual': np.float64(0.13019130035888793), 'income_residual': np.float64(-0.0010519886747033524), 'expenditure_residual': np.float64(-0.12744547312661325), 'price_index': 1.4500378616497853, 'nominal_tax': np.float64(104.5001208301421), 'public_balance': np.float64(-120.72051856082638), 'nfc_room': np.float64(0.0), 'household_cash_residual': np.float64(0.32704108811932997), 'firm_cash_residual': np.float64(-0.18272428601616753), 'hh_old_cash_residual': np.float64(0.0), 'enterprise_tax_residual': np.float64(0.05373930473732269), 'credit_controls_residual': 0.0015175310892292515, 'external_controls_residual': 0.0007237714371726156, 'government_market_residual': 0.0007237714371726156, 'insurance_market_residual': 0.0004456862264108352, 'boj_receipt_residual': 0.0007237714371726156, 'cash_delivery_wedge_residual': np.float64(0.0), 'residual_vector': '[-0.08789113477462251, 0.13019130035888793, -0.0010519886747033524, 0.32704108811932997, -0.18272428601616753, 0.0, -0.05373930473732269, -0.01641229767195651, 0.004406280570376175, 0.0013457038326167847, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.453117607652104e-05, -1.0129265741045516e-10, -3.032748971882152e-12, 0.0, 0.0, 0.0015175310892292515, 0.0, -0.00021053853254016097, 0.0, 0.0004456862264108352, 0.0007237714371726156, 0.0]'}
+Committed 25 years; trial rows 8225 elapsed=892.848s
+Traceback (most recent call last):
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmp7crqycco/Run.py', '--repo', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job', '--scratch', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 2.
+Traceback (most recent call last):
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpm5r69rgg/B3.py', '--repo', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job', '--scratch', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+Traceback (most recent call last):
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmp704bo7_8/Run.py', '--repo', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job', '--scratch', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+Traceback (most recent call last):
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmp99o94izw/Run.py', '--repo', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job', '--scratch', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_RF/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.

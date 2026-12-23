@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/db1f65fbe0e8/run/runs/HH_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmphwcj3_lw/Run.py", line 266, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.output.resolve(), args.representative)
+  File "/workspace/scratch/db1f65fbe0e8/run/runs/HH_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmphwcj3_lw/Run.py", line 215, in run
+    groups.extend(pool.map(execute, pending))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/db1f65fbe0e8/run/runs/HH_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmphwcj3_lw/Run.py", line 205, in execute
+    dispatch(model, job)
+  File "/workspace/scratch/db1f65fbe0e8/run/stages/bank_cb/NativeDispatch.py", line 38, in dispatch
+    main(args)
+  File "/workspace/scratch/db1f65fbe0e8/run/stages/bank_cb/AgentYear.py", line 688, in main
+    apply_cash(state, None, 2026)
+  File "/workspace/scratch/db1f65fbe0e8/run/stages/bank_cb/AgentYear.py", line 421, in apply_cash
+    detail = quote(ledger, opening, trial.cash_state, trial.cash_result, row, plan)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/db1f65fbe0e8/run/stages/bank_cb/NativeHHAsset.py", line 33, in quote
+    floor = max(0., row["HH_floor"])
+                    ~~~^^^^^^^^^^^^
+KeyError: 'HH_floor'
+Traceback (most recent call last):
+  File "/workspace/scratch/db1f65fbe0e8/run/runs/HH_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpljg601l9/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+  File "/workspace/scratch/db1f65fbe0e8/run/runs/HH_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpljg601l9/B3.py", line 184, in run
+    subprocess.run(["python","-B",str(entry),"--repo",str(repo),"--scratch",str(scratch),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmphwcj3_lw/Run.py', '--repo', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_SQ/job', '--scratch', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/workspace/scratch/db1f65fbe0e8/run/runs/HH_SQ/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 1.

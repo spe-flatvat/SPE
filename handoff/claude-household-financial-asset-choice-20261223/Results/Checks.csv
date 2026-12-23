@@ -1,0 +1,26 @@
+id,check,result,note
+C01,all fixed inputs present,PASS,40 inputs
+C02,26 reused code files byte-identical to cdf8d447,PASS,[]
+C03,analyze rerun byte-identical,PASS,13 outputs
+C04,exact output count (13 analysis outputs; Checks.csv extra),PASS,13/14
+C05,FoF household total assets = total liabilities+net? (A/L columns identical in source),PASS,A=24063427.0 L=24063427.0
+C06,"named deposit components vs total: residual (other deposits) kept as UNIDENTIFIED, not plugged",PASS,residual=-0.003799999999728243 trn
+C07,"named equity/fund components vs total: residual (other equity) kept as UNIDENTIFIED, not plugged",PASS,residual=-10.641800000000103 trn
+C08,valuation adjustments positive for equities (separate from flows),PASS,
+C09,stock/flow/valuation kept in separate columns; valuation cash-neutral,PASS,
+C10,"saving = disposable - cash consumption, recomputed from raw",PASS,max diff 0.0
+C11,rows 13 cases x 30 years,PASS,390
+C12,"investable = executed + deposit residual (1e-8), residual never negative",PASS,max 0.0
+C13,foreign execution zero without currency/supply/settlement basis (all rows LIMITED_STOP_DEMAND_ONLY),PASS,182 rows
+C14,all sensitivity rows labelled ARTIFICIAL_SENSITIVITY_NOT_OBSERVED,PASS,
+C15,zero equity supply -> executed EQ 0 and rest unchanged; unmet shown as deposit,PASS,
+C16,firm fixed acquisition never exceeds ROW issue; remaining household supply = 0,PASS,153 rows
+C17,hhasset ENABLED default False and not imported by native/Work code,PASS,
+C18,tests_hh all pass,PASS,tests 75/75
+C19,reused suites all pass (916) ; total with tests_hh = 991,PASS,916+75=991
+C20,tolerance 1e-8 / iteration ceiling 1800 not changed (not touched; no solver run),PASS,
+C21,"forbidden remedies (BOP residual, fictitious cash, arbitrary credit, inter-scheme diversion, insurance as cash) absent from API",PASS,
+C22,Candidate_Evaluation: none adopted,PASS,
+C23,Correction 1.93 -> 1.93e-14 maintained,PASS,
+C24,"SQ cash15 2048 / N3置換100% cash15 2054 STOPs retained (existing, not resolved)",INFO,see Report; case AR* series stop earlier by Work
+C25,native model not run in this delivery (analysis on fixed outputs only),INFO,

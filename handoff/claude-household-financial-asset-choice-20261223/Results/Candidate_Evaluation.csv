@@ -1,0 +1,7 @@
+candidate,basis,effect,status
+H1_FUNDS_THEN_ALLOCATION,debt service(contract) -> living -> floor -> investable; allocation only from investable,separates living/contract from investable funds,LIMITED_OFF_DEFAULT_NOT_ADOPTED
+H2_SCORE_WEIGHTS,"weights from excess return minus risk penalty (artificial lambda, share); observed composition reference only",demand candidate; coefficients artificial,LIMITED_OFF_DEFAULT_NOT_ADOPTED
+H3_FORCE_OBSERVED_COMPOSITION,force FoF shares,forbidden: observed composition is reference,FORBIDDEN
+H4_FOREIGN_EXECUTION,execute foreign asset purchases,"no currency, supply or settlement basis",LIMITED_STOP_DEMAND_ONLY
+H5_INSURANCE_PENSION_AS_CASH,use insurance/pension claims as free cash,forbidden,FORBIDDEN
+H6_RESIDUAL_DEPOSIT_PLUG,fill residual with deposits/credit,fictitious funds,FORBIDDEN

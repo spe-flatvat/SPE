@@ -1,0 +1,6 @@
+Initial failures and corrections (disclosed; all before delivery)
+1. tests_hh.py hand vectors a1/a3 (asset_scores): the first draft expected un-floored scores (e.g. EQ -0.02), contradicting vector a4 (negative excess score floored to 0). Corrected BEFORE the first run to the floored values; the function was never altered.
+2. First run of tests_hh: 72/75. FAIL a1/a2/a3 because the corrected vectors passed sigma where the formula uses sigma^2 (test input mistake: I typed variances as sigma). Test inputs fixed to sigma=0.1/0.05/0.1 (expected values 0.04/0.005/0.03 unchanged); module unchanged. Final 75/75.
+3. First analysis draft: parameters (EQ mu 0.06, FOR mu 0.05) gave zero scores so equity/foreign demand were empty in BASE; sensitivity parameters changed (artificial, common to all policies) so that all three assets have positive demand. Not calibrated to observation.
+4. First checks draft: C07/C08 asserted exact equality of named FoF components and totals; real data show residuals (deposits -0.0038 trn, equity & funds -10.6418 trn: other categories not itemised). Rewritten to keep residuals UNIDENTIFIED (not plugged). Output-count expectation allowed 13/14 (Checks.csv is written last).
+5. Pitfall noted: scientific-notation values (e.g. 2.3e-14 deposit residuals) must be read in full; prior correction 1.93 -> 1.93e-14 maintained.

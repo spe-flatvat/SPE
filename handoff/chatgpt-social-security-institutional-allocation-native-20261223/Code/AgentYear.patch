@@ -1,0 +1,47 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -792,6 +792,12 @@
+             corporate_funding_rows = []
+         if wc_bridge:
+             workingcap_gaps, workingcap_transactions = [], []
++        if os.getenv("SPE_SS_INSTITUTION") == "S1":
++            from ssalloc import TrialLedger
++            from SSInstitution import accept as accept_ss
++            ss_memo_ledger, ss_probes = TrialLedger(), []
++        else:
++            ss_memo_ledger = None
+         row_capacity_rows, row_capacity_lines = [], []
+         row_funding_active = bool(os.getenv("SPE_ROW_FUNDING"))
+         if row_funding_active:
+@@ -1210,6 +1216,12 @@
+                  contribution,comp,gov,rules,ratio) = (trial_values.get(k) for k in
+                  ("trial","row","real","n","iv","expenditure","latent","errors","target","finance",
+                   "fiscal","gg","contribution","comp","gov","rules","ratio"))
++                if ss_memo_ledger is not None and (year == 2040 or year == 2054):
++                    memo = trial.cash_result["ss_unallocated"]
++                    ss_probes.append(dict(**memo, iteration=i,
++                        real_gdp=real, gdp_nominal=n, gdp_demand=expenditure,
++                        nominal_tax=gg["tax"], primary_balance=gg["pb"],
++                        max_residual=max(map(abs,errors))))
+                 credit_result,placement,budget,cb_next,cb_trace,cb_journal,trace,entries,sold,ext,shared_bank_limit,sale_control,losses,cb_receipt,market = (
+                     trial_values.get(k) for k in (
+                     "credit_result","placement","budget","cb_next","cb_trace","cb_journal","trace","entries",
+@@ -1414,6 +1426,8 @@
+                     expected_operating_cash=state.rows[-1].get("D_nfc_operating_cash_raw",float("nan")),
+                     **gap))
+                 workingcap_transactions.extend(dict(year=year, **entry) for entry in lines)
++            if ss_memo_ledger is not None:
++                accept_ss(ss_memo_ledger,year,trial.cash_result["ss_unallocated"])
+             if "rowcap_clearing" in trial.cash_result:
+                 from NativeROWCapacity import accepted as capture_row_capacity
+                 cap_row, cap_lines = capture_row_capacity(year,trial)
+@@ -1682,6 +1696,9 @@
+         if wc_bridge:
+             pd.DataFrame(workingcap_gaps).to_csv(eq/"WorkingCap_Bridge.csv", index=False)
+             pd.DataFrame(workingcap_transactions).to_csv(eq/"WorkingCap_Transactions.csv", index=False)
++        if ss_memo_ledger is not None:
++            pd.DataFrame(ss_memo_ledger.committed()).to_csv(eq/"SS_Unallocated.csv",index=False)
++            pd.DataFrame(ss_probes).to_csv(eq/"SS_Trial_2040_2054.csv",index=False)
+         if row_capacity_rows:
+             pd.DataFrame(row_capacity_rows).to_csv(eq/"ROW_Capacity.csv", index=False)
+             pd.DataFrame(row_capacity_lines).to_csv(eq/"ROW_Capacity_Transactions.csv", index=False)

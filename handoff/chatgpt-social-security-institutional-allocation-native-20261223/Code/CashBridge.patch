@@ -1,0 +1,22 @@
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -103,6 +103,10 @@
+         noncash += (REINVEST,)
+     if accounting and year == 2026:
+         noncash += ("demand_remainder_unidentified",)
++    ss_institution = os.getenv("SPE_SS_INSTITUTION") == "S1"
++    if ss_institution:
++        from SSInstitution import ITEM, trace as ss_trace
++        noncash += (ITEM,)
+     full_external = os.getenv("SPE_FINANCE") == "FULL"
+     if full_external:
+         from Finance import own_cash_settler
+@@ -141,6 +145,8 @@
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
+     if fin_dividend_limit is not None:
+         restore(closing, result, controls, year)
++    if ss_institution:
++        result["ss_unallocated"] = ss_trace(year, claims, result, financing)
+     if os.getenv("SPE_NATIVE_ROW",""):
+         from NativeROW import servicing
+         result["row_servicing"]=servicing(year,opening,closing,result)

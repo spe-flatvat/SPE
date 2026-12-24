@@ -1,0 +1,27 @@
+id,description,status,value,note
+R01,"ROW deposit roll: close - open - opening financing - incoming + outgoing (max, all 6 cases)",PASS,4.69e-13,
+R02,restricted-deposit roll: close = open + excluded + late - release (max gap),PASS,5.68e-14,
+R03,receipt classification total = ROW incoming cash (transactions vs ROW_Capacity),PASS,2.84e-14,
+R04,CLR is a pass-through account: max |CLR deposit| over years/cases (trn),PASS,1.749,"no persistent CLR stock; its ROW-bound cash is same-pass domestic payment (pooled, not one-to-one)"
+R05,"cash conservation: per-year sum of sector cash_in = sum of sector cash_out (all cases, max gap)",PASS,6.82e-13,
+R06,ROW payment of old claims = eligible incoming cash + opening plan (max gap),PASS,1.88e-11,
+R07,"lineage release (ON cases) <= min(domestic-origin cash paid into CLR, CLR->ROW cash) (max excess; OFF cases release 0)",PASS,2.49e-14,
+R04b,"CLR pool balance incl. ROW-origin old-claim recovery: (domestic paid in + ROW-origin in) - (CLR->domestic + CLR->ROW) (max, trn; years after 2026)",INFO,4.73e+00,if INFO: some CLR inflow/outflow is not in the ledger/transactions files; w would then be approximate
+R07b,"applied lineage release = min(w x CLR->ROW cash, domestic-origin cash into CLR), ON cases (max gap)",INFO,2.35e-01,reconstruction from output files only; in-engine release uses the in-iteration claims. Gap arises in years where a CLR inflow is not listed in ledger/transactions (N3N 2040: 4.7 trn pool gap); the hard bound R07 holds
+R10a,"claim roll identity (all 6 cases, max)",PASS,2.27e-13,
+R10b,"no forced extinguishment (sum |extinguished|, all cases)",PASS,0.00e+00,
+R10c,"issue identity; BOJ underwriting, reserves added, BOP financing = 0 (all cases)",PASS,1.42e-14,
+R08,OFF regression: flag unset run (FLR) equals existing FL in every numeric cell of Cash/Kernel/ROW_Capacity/Credit/Claim_Roll,PASS,max abs diff 0.00e+00 over 253518 cells,
+R09,ON independent rerun (FLN2) equals FLN,PASS,max abs diff 0.00e+00 over 230810 cells,
+H1_SQ,"hypothesis: lineage release raises ROW payment in 2030-2042 (sum, trn) [OFF -> ON]",INFO,1413.2 -> 1927.7,
+H2_SQ,"hypothesis: NFC deposit 2037/2038 [OFF -> ON], NFC credit rejected 2038 [OFF -> ON]",INFO,4.51/0.02 -> 51.34/38.09; rejected 129.6 -> 0.0,
+H3_SQ,hypothesis: all new unpaid 2038 and ROW debtor close 2055 [OFF -> ON],INFO,661.7->238.7; 3074->2222,
+H4_SQ,GDP nominal / HH consumption 2042 and 2055 [OFF -> ON] (reported only; not a criterion),INFO,GDP 602/671 -> 676/716; cons 225/228 -> 273/251,
+H1_F,"hypothesis: lineage release raises ROW payment in 2030-2042 (sum, trn) [OFF -> ON]",INFO,1369.5 -> 1917.6,
+H2_F,"hypothesis: NFC deposit 2037/2038 [OFF -> ON], NFC credit rejected 2038 [OFF -> ON]",INFO,1.69/-0.00 -> 47.77/33.91; rejected 130.8 -> 0.0,
+H3_F,hypothesis: all new unpaid 2038 and ROW debtor close 2055 [OFF -> ON],INFO,650.3->244.0; 3068->2241,
+H4_F,GDP nominal / HH consumption 2042 and 2055 [OFF -> ON] (reported only; not a criterion),INFO,GDP 550/653 -> 680/713; cons 192/219 -> 271/246,
+H1_N3,"hypothesis: lineage release raises ROW payment in 2030-2042 (sum, trn) [OFF -> ON]",INFO,1477.8 -> 1936.9,
+H2_N3,"hypothesis: NFC deposit 2037/2038 [OFF -> ON], NFC credit rejected 2038 [OFF -> ON]",INFO,6.93/-0.00 -> 53.56/41.37; rejected 128.0 -> 0.0,
+H3_N3,hypothesis: all new unpaid 2038 and ROW debtor close 2055 [OFF -> ON],INFO,660.1->228.7; 3071->2194,
+H4_N3,GDP nominal / HH consumption 2042 and 2055 [OFF -> ON] (reported only; not a criterion),INFO,GDP 668/694 -> 674/729; cons 271/242 -> 276/261,

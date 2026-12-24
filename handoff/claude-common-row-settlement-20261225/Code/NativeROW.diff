@@ -1,0 +1,46 @@
+--- /home/claude/m22w/NativeROW_prev.py	2026-12-25 04:45:41.808896083 +0900
++++ NativeROW.py	2026-12-25 04:45:41.844215470 +0900
+@@ -49,6 +49,18 @@
+         eligible = [i for i,(p,q,item,_) in enumerate(claims)
+                     if receipt_class(p,q,category(item,p,q)) != "unidentified"]
+         excluded = [i for i,(_,q,_,_) in enumerate(claims) if q == "ROW" and i not in eligible]
++        # DIAGNOSTIC (default OFF, not adopted): pooled-lineage test for CLR pass-through.
++        import os
++        lineage = os.environ.get("SPE_ROW_CLR_LINEAGE_DIAG") == "ON"
++        clr_row = [i for i in excluded if claims[i][0] == "CLR"] if lineage else []
++        clr_dom = [i for i,(p,q,_,_) in enumerate(claims) if q == "CLR" and p in ("FIN","NFC","HH","NPISH")] if lineage else []
++        clr_rin = [i for i,(p,q,_,_) in enumerate(claims) if q == "CLR" and p == "ROW"] if lineage else []
++        def lin(paid):
++            if not clr_row:
++                return 0.
++            dom = sum(paid[i] for i in clr_dom); rin = sum(paid[i] for i in clr_rin)
++            w = dom/(dom+rin) if dom+rin > 0 else 0.
++            return min(w*sum(paid[i] for i in clr_row), dom)
+         opening = max(0., rowcap["opening_actual"] - rowcap["restriction_open"]
+                       + min(0.,rowcap["opening_financing"]))
+         coupons = [k for k in old if k.startswith(OLD+"BOND:coupon:")]
+@@ -83,7 +95,7 @@
+                 for i in idx:new[i]=frac*claims[i][3]
+                 continue
+             if rowcap is not None and rowcap["mode"] == "ON":
+-                cash = sum(paid[i] for i in eligible)
++                cash = sum(paid[i] for i in eligible) + (lin(paid) if lineage else 0.)
+                 result = reserve_waterfall(opening,cash,coupon,principal,old_dues)
+                 allot = {old_invoices[i]: value for i,value in result["claims_paid_by_year"]}
+                 for keys, amount in ((coupons,result["coupon_paid"]),(principals,result["redemption_paid"])):
+@@ -113,12 +125,13 @@
+         paid=new
+         if change<=tol:
+             if rowcap is not None:
+-                incoming = sum(paid[i] for i in eligible)
++                lin_cash = lin(paid) if lineage else 0.
++                incoming = sum(paid[i] for i in eligible) + lin_cash
+                 disbursed = sum(paid[i] for i in by_payer["ROW"])
+                 if rowcap["mode"] == "ON":
+                     check_capacity(opening,incoming,disbursed)
+                 rowcap.update(eligible_opening=opening,eligible_cash=incoming,
+-                    excluded_cash=sum(paid[i] for i in excluded)+max(0.,rowcap["opening_financing"]),
++                    excluded_cash=sum(paid[i] for i in excluded)-lin_cash+max(0.,rowcap["opening_financing"]),
+                     clearing_payment=disbursed,opening_plan_payment=plan["coupon"]+plan["redemption"]+plan["claims_paid"],
+                     coupon_due=coupon,redemption_due=principal,clearing_iterations=it+1)
+             return paid,it

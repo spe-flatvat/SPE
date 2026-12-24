@@ -1,0 +1,14 @@
+id,description,status,value,note
+C01,"export order / nominal GDP is constant within each case (max-min, all years)",PASS,1.11e-16,ratio 0.220498
+C02,"same export/GDP ratio in all 9 cases (OFF, CLR, waiver): exports do not respond to ROW unpaid stock, ROW payment capacity or credit status",PASS,0.220498..0.220498,export order is an external ratio to GDP; not an endogenous order
+C03,import content of exports / exports constant (max-min),PASS,1.11e-16,
+C04,"ROW export invoices: all TERMS_UNIDENTIFIED and credit 0 (violations, all cases)",PASS,0,"no identified credit terms for a ROW buyer: gross legacy claim, not an approved trade credit"
+C05,"current-year cash on export invoices from 2029 (max trn, all cases)",INFO,16.447,ROW identified cash goes to old claims first (existing priority)
+C06,export new unpaid (External_Finance_Annual) = order - cash (ledger) (max gap),PASS,1.42e-14,
+C07,export claim stock: close = open + new unpaid - old recovery (max gap; assigned face moves the holder only),PASS,6.82e-13,
+C08,ROW deposit roll (ROW_Capacity: close - open - financing - incoming + outgoing) (max gap),PASS,4.69e-13,
+C09,claim roll identity and no forced extinguishment (max),PASS,2.27e-13,
+C10,"issue identity; BOJ underwriting, reserves added, BOP financing = 0 (max)",PASS,1.42e-14,
+D1,F 2030-2042 average: export order / new unpaid / old recovery / domestic->ROW cash / ROW total payment (trn per year),INFO,134.5 / 134.5 / 73.0 / 131.3 / 105.3,
+D2_FL,mean cumulative recovered share of export vintages 2028-2036 by age 1..5 years,INFO,0.07 / 0.27 / 0.45 / 0.62 / 0.70,
+D2_FLN,mean cumulative recovered share of export vintages 2028-2036 by age 1..5 years,INFO,0.29 / 0.63 / 0.94 / 1.00 / 1.00,

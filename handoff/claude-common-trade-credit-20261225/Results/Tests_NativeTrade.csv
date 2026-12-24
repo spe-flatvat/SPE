@@ -1,0 +1,8 @@
+id,description,status,got,expected
+T1,"normal fully paid: credit 0, undelivered 0",PASS,"[0.0, 0.0]","[0.0, 0.0]"
+T2,"partial payment, credit limit 30: credit 30, undelivered 10",PASS,"[30.0, 10.0]","[30.0, 10.0]"
+T3,"ROW buyer: credit 0, unidentified deferral 80, terms UNIDENTIFIED",PASS,"[0.0, 80.0, 1.0]","[0.0, 80.0, 1.0]"
+T4,"old claim 50, recovery 20 -> remaining 30 (roll identity open+new-paid=close)",PASS,"[30.0, 30.0]","[30.0, 30.0]"
+T5,"supply exhaustion: room 10 -> credit 10, supply_short 20 (30-10)",PASS,"[10.0, 20.0]","[10.0, 20.0]"
+T6,no double use of the credit limit: credits 20 then 10,PASS,"[20.0, 10.0]","[20.0, 10.0]"
+T7,"days 0: credit 0, undelivered 40",PASS,"[0.0, 40.0]","[0.0, 40.0]"

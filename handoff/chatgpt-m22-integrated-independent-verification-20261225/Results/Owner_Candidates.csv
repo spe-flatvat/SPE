@@ -1,0 +1,29 @@
+case,reference,profile,status,note,data_scope,independent_case_available,nominal_GDP_2042_delta,nominal_GDP_2055_delta,ROW_debt_2055_delta
+SQL,M0,P1_M23_FOOD1_LAW,time-limited candidate (not adopted),食料品1%（SQ）,Claude固定集計を再計算した差分,False,-7.193335400000024,-0.33342210000000705,0.2835320000003776
+FL,F0,P1_M23_FOOD1_LAW,time-limited candidate (not adopted),食料品1%（F）,Claude固定集計を再計算した差分,False,0.0,0.0,0.0
+N3L,N30,P1_M23_FOOD1_LAW,time-limited candidate (not adopted),食料品1%（N3）,Claude固定集計を再計算した差分,False,0.9960307000000057,0.006772200000000339,1.27299099999982
+SQLG,SQLB,P2_M23_LTG,candidate default OFF (not adopted),LTG（SQ）,Claude固定集計を再計算した差分,False,0.6857989999999745,0.2653357000000369,0.23407899999983783
+FRS,FL,P3_F_REBATE_SQ_CONS,candidate default OFF (basis not ruled),F還元。現金ゲートで支払0のため差0が期待,Claude固定集計を再計算した差分,False,0.0,0.0,0.0
+E,R0,P4_E,candidate default OFF,先行段階のスタックでの実行,Claude固定集計を再計算した差分,False,4.296437200000014,-3.0985414000000446,-3.229848999999831
+A,R0,P5_A,candidate default OFF,先行段階のスタックでの実行,Claude固定集計を再計算した差分,False,13.369112900000005,2.9287766999999576,1.73528000000033
+EA,R0,P6_EA,candidate default OFF,先行段階のスタックでの実行,Claude固定集計を再計算した差分,False,21.32984190000002,1.0846731000000318,-2.313923999999588
+B,B0,P7_B,candidate default OFF,先行段階のスタックでの実行,Claude固定集計を再計算した差分,False,47.480155800000034,7.556400100000019,-25.41224199999988
+BF,B0,P7_B,candidate default OFF,PDフロア。先行段階のスタックでの実行,Claude固定集計を再計算した差分,False,35.91719879999994,7.1264830000000075,-4.414264999999887
+CRR,CR0,P8_CRR,candidate default OFF,先行段階のスタックでの実行,Claude固定集計を再計算した差分,False,47.480155800000034,7.556400100000019,-25.41224199999988
+CRP,CR0,P9_CRP,candidate default OFF,先行段階のスタックでの実行,Claude固定集計を再計算した差分,False,33.62546969999994,6.099551099999985,-5.471824999999626
+CR,CR0,P10_CR,candidate default OFF,先行段階のスタックでの実行,Claude固定集計を再計算した差分,False,35.31855399999995,1.0009454999999434,-70.08386399999972
+SQN,SQL,D1_CLR_LINEAGE,diagnostic only,機構感度,Claude固定集計を再計算した差分,False,74.16070279999997,45.018686600000024,-852.574885
+FLN,FL,D1_CLR_LINEAGE,diagnostic only,機構感度,Claude固定集計を再計算した差分,True,129.82606269999997,59.706323399999974,-827.0047409999997
+N3N,N3L,D1_CLR_LINEAGE,diagnostic only,機構感度,Claude固定集計を再計算した差分,False,6.471885400000019,34.49024009999994,-877.3291859999999
+SQW,SQL,D2_HURDLE_WAIVER,diagnostic only,機構感度,Claude固定集計を再計算した差分,False,28.05029109999998,-15.836803400000008,-120.41826900000024
+FLW,FL,D2_HURDLE_WAIVER,diagnostic only,機構感度,Claude固定集計を再計算した差分,False,78.31099789999996,-12.085239000000001,-114.24129799999992
+N3W,N3L,D2_HURDLE_WAIVER,diagnostic only,機構感度,Claude固定集計を再計算した差分,False,-46.93025510000007,-15.711720300000025,-93.4900889999999
+DSQ,SQL,D3_CLR_AND_WAIVER,diagnostic only,機構感度（組合せ）,Claude固定集計を再計算した差分,False,56.931273199999964,16.669940300000007,-963.3367120000003
+DF,FL,D3_CLR_AND_WAIVER,diagnostic only,機構感度（組合せ）,Claude固定集計を再計算した差分,True,112.00080679999996,25.459329700000012,-959.787198
+DN3,N3L,D3_CLR_AND_WAIVER,diagnostic only,機構感度（組合せ）,Claude固定集計を再計算した差分,False,-10.250869899999998,-0.25985420000006343,-1009.4687859999999
+XSQb,SQL,X1b_BANK_CANDIDATES_COMPAT,compatibility stress (not a public candidate),LTG+E+A+CR,Claude固定集計を再計算した差分,False,53.96451560000003,10.348900399999934,-22.245924000000286
+XSQc,SQL,X1c_CR_AND_DIAG_COMPAT,compatibility stress (not a public candidate),LTG+CR+両診断,Claude固定集計を再計算した差分,False,56.958241199999975,18.31674529999998,-1001.4920940000002
+FL,SQL,policy F vs SQ (LAW basis),policy comparison (not an effect of a candidate),政策比較（食料品1%条件）,Claude固定集計を再計算した差分,False,-52.01553279999996,-18.022370799999976,-6.228013000000374
+N3L,SQL,policy N3 vs SQ (LAW basis),policy comparison (not an effect of a candidate),政策比較（食料品1%条件）,Claude固定集計を再計算した差分,False,65.81020920000003,23.04069400000003,-2.948834000000261
+IF0,IQ0,policy F vs SQ (all OFF),policy comparison,政策比較（全OFF）,Claude固定集計を再計算した差分,True,-59.20886819999998,-18.355792899999983,-5.944480999999996
+IN0,IQ0,policy N3 vs SQ (all OFF),policy comparison,政策比較（全OFF）,Claude固定集計を再計算した差分,True,57.6208431,22.700499700000023,-3.938292999999703

@@ -1,0 +1,50 @@
+id,description,status,value,note
+I01,"all candidates OFF (SQ, integrated overlay) vs original M22 stage CM_ON run in the same environment: raw CSV byte identity",PASS,85/85 identical,same compensation environment; the original-stage run is the like-for-like reference
+I02,independent re-run of all-OFF SQ (IQ02) vs IQ0: raw CSV byte identity,PASS,85/85 identical,
+I03_IF0,all-OFF IF0 vs earlier all-OFF run F0: raw CSV bytes / numeric cells,PASS,85/85 bytes identical; max cell diff 0.00e+00; non-numeric diffs 0,earlier run used the stage state before the diagnostic switches
+I03_IN0,all-OFF IN0 vs earlier all-OFF run N30: raw CSV bytes / numeric cells,PASS,85/85 bytes identical; max cell diff 0.00e+00; non-numeric diffs 0,earlier run used the stage state before the diagnostic switches
+I05_SQ_2038,SQ GDP nominal 2038: base / CLR alone / waiver alone / combination (trn),INFO,637.6 / 666.6 / 649.9 / 665.0; additive prediction 678.9 vs actual 665.0,"mechanism sensitivity, not a policy effect"
+I05_SQ_2042,SQ GDP nominal 2042: base / CLR alone / waiver alone / combination (trn),INFO,602.0 / 676.1 / 630.0 / 658.9; additive prediction 704.2 vs actual 658.9,"mechanism sensitivity, not a policy effect"
+I05_SQ_2055,SQ GDP nominal 2055: base / CLR alone / waiver alone / combination (trn),INFO,671.2 / 716.2 / 655.3 / 687.8; additive prediction 700.3 vs actual 687.8,"mechanism sensitivity, not a policy effect"
+I05_F_2038,F GDP nominal 2038: base / CLR alone / waiver alone / combination (trn),INFO,626.2 / 663.1 / 647.3 / 662.1; additive prediction 684.3 vs actual 662.1,"mechanism sensitivity, not a policy effect"
+I05_F_2042,F GDP nominal 2042: base / CLR alone / waiver alone / combination (trn),INFO,550.0 / 679.8 / 628.3 / 662.0; additive prediction 758.1 vs actual 662.0,"mechanism sensitivity, not a policy effect"
+I05_F_2055,F GDP nominal 2055: base / CLR alone / waiver alone / combination (trn),INFO,653.1 / 712.9 / 641.1 / 678.6; additive prediction 700.8 vs actual 678.6,"mechanism sensitivity, not a policy effect"
+I05_N3_2038,N3 GDP nominal 2038: base / CLR alone / waiver alone / combination (trn),INFO,654.3 / 668.5 / 651.1 / 666.0; additive prediction 665.3 vs actual 666.0,"mechanism sensitivity, not a policy effect"
+I05_N3_2042,N3 GDP nominal 2042: base / CLR alone / waiver alone / combination (trn),INFO,667.8 / 674.3 / 620.9 / 657.5; additive prediction 627.3 vs actual 657.5,"mechanism sensitivity, not a policy effect"
+I05_N3_2055,N3 GDP nominal 2055: base / CLR alone / waiver alone / combination (trn),INFO,694.2 / 728.7 / 678.5 / 693.9; additive prediction 713.0 vs actual 693.9,"mechanism sensitivity, not a policy effect"
+I06a_FLN3,"CLR lineage release rebuilt from outputs = min(w x CLR->ROW, domestic-origin in) (max gap, trn)",PASS,3.55e-15,
+I06b_FLN3,"CLR pool: domestic + ROW-origin + other-origin in - (CLR->domestic + CLR->ROW) (max |gap|, trn)",INFO,0.015,nonzero = other CLR inflow/outflow not in these components
+I06d_FLN3,"CLR pool residual = - (CLR deposit carried in from the previous year's after-pass receipts) (max gap, trn)",PASS,2.69e-11,closes the pool: domestic + ROW-origin + other-origin in + carried-in deposit = CLR->domestic + CLR->ROW
+I06c_FLN3,"other-origin (non-domestic, non-ROW) CLR inflow, max (trn)",INFO,0.000,excluded from the domestic-origin share by construction
+I06a_N3N3,"CLR lineage release rebuilt from outputs = min(w x CLR->ROW, domestic-origin in) (max gap, trn)",PASS,7.11e-15,
+I06b_N3N3,"CLR pool: domestic + ROW-origin + other-origin in - (CLR->domestic + CLR->ROW) (max |gap|, trn)",INFO,0.404,nonzero = other CLR inflow/outflow not in these components
+I06d_N3N3,"CLR pool residual = - (CLR deposit carried in from the previous year's after-pass receipts) (max gap, trn)",PASS,2.61e-11,closes the pool: domestic + ROW-origin + other-origin in + carried-in deposit = CLR->domestic + CLR->ROW
+I06c_N3N3,"other-origin (non-domestic, non-ROW) CLR inflow, max (trn)",INFO,0.000,excluded from the domestic-origin share by construction
+I06a_DSQ,"CLR lineage release rebuilt from outputs = min(w x CLR->ROW, domestic-origin in) (max gap, trn)",PASS,3.55e-15,
+I06b_DSQ,"CLR pool: domestic + ROW-origin + other-origin in - (CLR->domestic + CLR->ROW) (max |gap|, trn)",INFO,0.102,nonzero = other CLR inflow/outflow not in these components
+I06d_DSQ,"CLR pool residual = - (CLR deposit carried in from the previous year's after-pass receipts) (max gap, trn)",PASS,2.26e-11,closes the pool: domestic + ROW-origin + other-origin in + carried-in deposit = CLR->domestic + CLR->ROW
+I06c_DSQ,"other-origin (non-domestic, non-ROW) CLR inflow, max (trn)",INFO,0.000,excluded from the domestic-origin share by construction
+I06a_DF,"CLR lineage release rebuilt from outputs = min(w x CLR->ROW, domestic-origin in) (max gap, trn)",PASS,3.55e-15,
+I06b_DF,"CLR pool: domestic + ROW-origin + other-origin in - (CLR->domestic + CLR->ROW) (max |gap|, trn)",INFO,0.015,nonzero = other CLR inflow/outflow not in these components
+I06d_DF,"CLR pool residual = - (CLR deposit carried in from the previous year's after-pass receipts) (max gap, trn)",PASS,2.79e-11,closes the pool: domestic + ROW-origin + other-origin in + carried-in deposit = CLR->domestic + CLR->ROW
+I06c_DF,"other-origin (non-domestic, non-ROW) CLR inflow, max (trn)",INFO,0.000,excluded from the domestic-origin share by construction
+I06a_DN3,"CLR lineage release rebuilt from outputs = min(w x CLR->ROW, domestic-origin in) (max gap, trn)",PASS,7.11e-15,
+I06b_DN3,"CLR pool: domestic + ROW-origin + other-origin in - (CLR->domestic + CLR->ROW) (max |gap|, trn)",INFO,0.689,nonzero = other CLR inflow/outflow not in these components
+I06d_DN3,"CLR pool residual = - (CLR deposit carried in from the previous year's after-pass receipts) (max gap, trn)",PASS,1.86e-11,closes the pool: domestic + ROW-origin + other-origin in + carried-in deposit = CLR->domestic + CLR->ROW
+I06c_DN3,"other-origin (non-domestic, non-ROW) CLR inflow, max (trn)",INFO,0.000,excluded from the domestic-origin share by construction
+I07a,claim roll identity + no forced extinguishment (max over new runs),PASS,4.30e-13,"IQ0,IQ02,IF0,IN0,FLN3,N3N3,DSQ,DF,DN3,XSQb,XSQc"
+I07b,cash conservation sum cash_in = sum cash_out (max),PASS,6.82e-13,
+I07c,issue identity (max),PASS,1.42e-14,
+I07d,"BOJ underwriting, reserves added, BOP financing = 0 (max abs)",PASS,0.00e+00,
+I07e,ROW deposit roll residual (max),PASS,4.69e-13,
+I08_IQ0,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,9.24e-09,max iterations 104 (ceiling 1800)
+I08_IQ02,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,9.24e-09,max iterations 104 (ceiling 1800)
+I08_IF0,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,8.13e-09,max iterations 78 (ceiling 1800)
+I08_IN0,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,9.94e-09,max iterations 107 (ceiling 1800)
+I08_FLN3,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,9.76e-09,max iterations 72 (ceiling 1800)
+I08_N3N3,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,8.65e-09,max iterations 93 (ceiling 1800)
+I08_DSQ,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,9.54e-09,max iterations 98 (ceiling 1800)
+I08_DF,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,9.94e-09,max iterations 71 (ceiling 1800)
+I08_DN3,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,9.73e-09,max iterations 68 (ceiling 1800)
+I08_XSQb,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,9.14e-09,max iterations 72 (ceiling 1800)
+I08_XSQc,"max residual at the last iteration of each year (tolerance 1e-8, unchanged)",PASS,9.29e-09,max iterations 72 (ceiling 1800)

@@ -1,0 +1,13 @@
+component,fixed_commit,overlay_files,default_state,flags,status
+M22 direct-run base (setup, pins, 85-CSV reference),9a96881749a195dc739e938c9da17b8ba026c015,(stage a04c73f5… + pins),ON (base),SPE_COMMON_FINANCIAL_MARKET=ON SPE_SS_INSTITUTION=S1 SPE_ROW_CAPACITY=ON SPE_HH_ASSET=ON,base
+E/A bank expectation and allocation,745d7885 (delivery),"NativeBank.py NativeBankIncome.py expbank.py",OFF,SPE_EXPECT_FORM=MEAN3 SPE_BANK_ALLOC=PRORATA,candidate not adopted
+B bank risk-return,7bc8604a (delivery),"NativeBank.py NativeBankIncome.py expbank.py NativeChoice.py",OFF,SPE_BANK_RISK=BOOKED [SPE_BANK_RISK_PD=FLOOR],candidate not adopted
+CRR/CRP/CR corporate credit risk price hurdle,e6e0b3592 (delivery e6e0b359),"NativeCredit.py expbank.py NativeChoice.py",OFF,SPE_CR_RISK/SPE_CR_PRICE/SPE_CR_HURDLE (exclusive with SPE_BANK_RISK),candidate not adopted
+M23 food 1% (LAW) and tax candidates,54ac96cf0a12cff7c5798c239fac3436180ae6eb,"tax_policy.py StagedNFC.py AgentYear.py",OFF,SPE_M23_FOOD_VAT=LAW|LAW_YEAR SPE_M23_F_START=APR,time-limited adjudication candidate (not adopted)
+M23 support / local special grant,0e3b4ec4431a2a117a3d71990bd6a82088cdafa6,AgentYear.py,OFF,SPE_M23_LTG=ON SPE_M23_LTG_COST,candidate default OFF
+F rebate native integration,d26200dcbb18853e4ea68a86dccd1ede4166e012,"NativeRebate.py AgentYear.py",OFF,SPE_F_REBATE=ON SPE_F_REBATE_BASIS=... SPE_F_REBATE_CASH_GATE,candidate default OFF (basis/50:50/gate not ruled)
+Household cash income verification flag,2d14a183ce2115c08ed0ccf4e36a67ef50d2d08c,"NativeRebate.py AgentYear.py",OFF,SPE_F_REBATE_TEST_ANY_POLICY=ON,verification only
+Arrears recovery diagnosis,86e1a65896b52affd7ace12d794d7b860b7b00e3,(no code),n/a,,diagnosis
+CLR lineage diagnostic switch,c7f4b62de0b17fb593ef0b27d26c22a3e0814c7a (+ diagnostic output supplement in this delivery),NativeROW.py,OFF,SPE_ROW_CLR_LINEAGE_DIAG=ON,diagnostic only not adopted
+External-claim hurdle waiver diagnostic,69710893ee39fd9a0c25a96ed88a370f68c06f6d,NativeChoice.py,OFF,SPE_EXT_HURDLE_WAIVER_DIAG=ON,diagnostic only not adopted
+Trade-credit diagnosis,17b966bae31c73a0a54c7841057de2ec163d7dd9,(no code),n/a,,diagnosis

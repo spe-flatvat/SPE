@@ -1,0 +1,21 @@
+profile,status,env,description
+P0_ALL_OFF,base (no additional candidate),,全追加候補OFF。M22代表条件に一致することを85 CSVで確認する基準
+P1_M23_FOOD1_LAW,time-limited candidate (not adopted),SPE_M23_FOOD_VAT=LAW,食料品消費税1%（法定）候補。SQL/FL/N3L
+P1b_M23_FOOD1_LAW_F_APR,time-limited candidate (not adopted),SPE_M23_FOOD_VAT=LAW SPE_M23_F_START=APR,F開始月の候補
+P1c_M23_FOOD1_LAW_YEAR,time-limited candidate (not adopted),SPE_M23_FOOD_VAT=LAW_YEAR,年単位候補
+P2_M23_LTG,candidate default OFF (not adopted),SPE_M23_FOOD_VAT=LAW SPE_M23_LTG=ON,地方特例補助（中央→地方の対称移転）
+P3_F_REBATE_SQ_CONS,candidate default OFF (comparison basis not ruled),SPE_M23_FOOD_VAT=LAW SPE_F_REBATE=ON SPE_F_REBATE_BASIS=SQ_CONS,F還元（現金ゲートON）。比較基準・50:50・ゲートは未裁定
+P4_E,candidate default OFF,SPE_EXPECT_FORM=MEAN3,期待形成E
+P5_A,candidate default OFF,SPE_BANK_ALLOC=PRORATA,銀行配分A
+P6_EA,candidate default OFF,SPE_EXPECT_FORM=MEAN3 SPE_BANK_ALLOC=PRORATA,E+A
+P7_B,candidate default OFF,SPE_BANK_RISK=BOOKED,銀行リスクB
+P8_CRR,candidate default OFF,SPE_CR_RISK=ON,信用リスクCRR
+P9_CRP,candidate default OFF,SPE_CR_RISK=ON SPE_CR_PRICE=ON,貸出金利CRP
+P10_CR,candidate default OFF,SPE_CR_RISK=ON SPE_CR_PRICE=ON SPE_CR_HURDLE=ON,企業借入ハードルCR
+D1_CLR_LINEAGE,diagnostic only default OFF,SPE_M23_FOOD_VAT=LAW SPE_ROW_CLR_LINEAGE_DIAG=ON,CLR按分診断
+D2_HURDLE_WAIVER,diagnostic only default OFF,SPE_M23_FOOD_VAT=LAW SPE_EXT_HURDLE_WAIVER_DIAG=ON,対外債権ハードル免除診断
+D3_CLR_AND_WAIVER,diagnostic only default OFF,SPE_M23_FOOD_VAT=LAW SPE_ROW_CLR_LINEAGE_DIAG=ON SPE_EXT_HURDLE_WAIVER_DIAG=ON,両診断の組合せ感度
+X1_ALL_CANDIDATES_COMPAT,compatibility stress only (NOT a public candidate; run STOPPED by an existing guard),SPE_M23_FOOD_VAT=LAW SPE_M23_LTG=ON SPE_EXPECT_FORM=MEAN3 SPE_BANK_ALLOC=PRORATA SPE_CR_RISK=ON SPE_CR_PRICE=ON SPE_CR_HURDLE=ON SPE_ROW_CLR_LINEAGE_DIAG=ON SPE_EXT_HURDLE_WAIVER_DIAG=ON,B系を除く全候補ON。既存の引受照合ガード(underwriting reconciliation)で停止。強制収束せず限定STOP
+X1b_BANK_CANDIDATES_COMPAT,compatibility stress only (NOT a public candidate),SPE_M23_FOOD_VAT=LAW SPE_M23_LTG=ON SPE_EXPECT_FORM=MEAN3 SPE_BANK_ALLOC=PRORATA SPE_CR_RISK=ON SPE_CR_PRICE=ON SPE_CR_HURDLE=ON,診断スイッチなしの全採用前候補（B系を除く）：完走
+X1c_CR_AND_DIAG_COMPAT,compatibility stress only (NOT a public candidate),SPE_M23_FOOD_VAT=LAW SPE_M23_LTG=ON SPE_CR_RISK=ON SPE_CR_PRICE=ON SPE_CR_HURDLE=ON SPE_ROW_CLR_LINEAGE_DIAG=ON SPE_EXT_HURDLE_WAIVER_DIAG=ON,CR系と両診断（E/Aなし）：完走
+X0_B_AND_CR_EXCLUSIVE,existing guard (exclusive),SPE_CR_RISK=ON SPE_BANK_RISK=BOOKED,B系とCR系は既存ガードで排他（26秒で停止）

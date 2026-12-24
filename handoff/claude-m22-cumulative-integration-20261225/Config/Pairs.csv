@@ -1,0 +1,29 @@
+candidate_case,baseline_case,candidate_profile,status,note
+SQL,M0,P1_M23_FOOD1_LAW,time-limited candidate (not adopted),食料品1%（SQ）
+FL,F0,P1_M23_FOOD1_LAW,time-limited candidate (not adopted),食料品1%（F）
+N3L,N30,P1_M23_FOOD1_LAW,time-limited candidate (not adopted),食料品1%（N3）
+SQLG,SQLB,P2_M23_LTG,candidate default OFF (not adopted),LTG（SQ）
+FRS,FL,P3_F_REBATE_SQ_CONS,candidate default OFF (basis not ruled),F還元。現金ゲートで支払0のため差0が期待
+E,R0,P4_E,candidate default OFF,先行段階のスタックでの実行
+A,R0,P5_A,candidate default OFF,先行段階のスタックでの実行
+EA,R0,P6_EA,candidate default OFF,先行段階のスタックでの実行
+B,B0,P7_B,candidate default OFF,先行段階のスタックでの実行
+BF,B0,P7_B,candidate default OFF,PDフロア。先行段階のスタックでの実行
+CRR,CR0,P8_CRR,candidate default OFF,先行段階のスタックでの実行
+CRP,CR0,P9_CRP,candidate default OFF,先行段階のスタックでの実行
+CR,CR0,P10_CR,candidate default OFF,先行段階のスタックでの実行
+SQN,SQL,D1_CLR_LINEAGE,diagnostic only,機構感度
+FLN,FL,D1_CLR_LINEAGE,diagnostic only,機構感度
+N3N,N3L,D1_CLR_LINEAGE,diagnostic only,機構感度
+SQW,SQL,D2_HURDLE_WAIVER,diagnostic only,機構感度
+FLW,FL,D2_HURDLE_WAIVER,diagnostic only,機構感度
+N3W,N3L,D2_HURDLE_WAIVER,diagnostic only,機構感度
+DSQ,SQL,D3_CLR_AND_WAIVER,diagnostic only,機構感度（組合せ）
+DF,FL,D3_CLR_AND_WAIVER,diagnostic only,機構感度（組合せ）
+DN3,N3L,D3_CLR_AND_WAIVER,diagnostic only,機構感度（組合せ）
+XSQb,SQL,X1b_BANK_CANDIDATES_COMPAT,compatibility stress (not a public candidate),LTG+E+A+CR
+XSQc,SQL,X1c_CR_AND_DIAG_COMPAT,compatibility stress (not a public candidate),LTG+CR+両診断
+FL,SQL,policy F vs SQ (LAW basis),policy comparison (not an effect of a candidate),政策比較（食料品1%条件）
+N3L,SQL,policy N3 vs SQ (LAW basis),policy comparison (not an effect of a candidate),政策比較（食料品1%条件）
+IF0,IQ0,policy F vs SQ (all OFF),policy comparison,政策比較（全OFF）
+IN0,IQ0,policy N3 vs SQ (all OFF),policy comparison,政策比較（全OFF）

@@ -1,0 +1,11 @@
+id,description,status,value,note
+E01,"claim roll identity (open+accrued+acquired-transferred-repaid-extinguished-close), max over cases",PASS,1.14e-13,
+E02,no forced extinguishment: sum of 'extinguished' in the claim roll = 0 (all cases),PASS,"{'SQL': 0.0, 'FL': 0.0, 'N3L': 0.0}",
+E03,"Kernel AP_x = Claim_Roll debtor close (invoices; GOV, NFC, ROW, FIN, HH)",PASS,max gap 3.68e-09,"{'SQL': [('GOV', 0.0), ('NFC', 0.0), ('ROW', 0.0), ('FIN', 0.0)], 'FL': [('GOV', 0.0), ('NFC', 0.0), ('ROW', 0.0), ('FIN', 0.0)], 'N3L': [('GOV', 0.0), ('NFC', 0.0), ('ROW', 0.0), ('FIN', 0.0)]}"
+E04,"Kernel AR_x = Claim_Roll holder close (invoices; GOV, NFC, ROW, FIN, HH)",PASS,max gap 3.68e-09,"{'SQL': [('GOV', 0.0), ('NFC', 0.0), ('ROW', 0.0), ('FIN', 0.0), ('HH', 0.0)], 'FL': [('GOV', 0.0), ('NFC', 0.0), ('ROW', 0.0), ('FIN', 0.0), ('HH', 0.0)], 'N3L': [('GOV', 0.0), ('NFC', 0.0), ('ROW', 0.0), ('FIN', 0.0), ('HH', 0.0)]}"
+E05,"repayments file total = claim-roll repaid (per year, max gap)",PASS,1.42e-14,
+E06,"ROW payment of old claims = identified eligible cash (+ opening plan), max gap",PASS,1.88e-11,ROW pays all identified cash it receives; unidentified-source cash stays restricted
+E07,"'liquid but unpaid' debtor-years: unrestricted deposit > 0 while overdue claims remain (all debtors, all cases)",INFO,"{'SQL': 5, 'FL': 5, 'N3L': 7}",flagged years are explained in E07b (NFC operating-cash floor) and E07c (ROW late-year receipts); see Liquidity_vs_Overdue.csv
+E07b,flagged NFC debtor-years: deposit <= the corporate operating-cash floor (existing priority rule: floor before old debt) in every flagged year,PASS,"10 flagged years, max deposit/floor 0.30","overdue loan principal while deposits exist is explained by the floor, not a missing connection"
+E07c,"flagged ROW debtor-years: free (unrestricted) deposit, max in trn",INFO,1.105,late-year eligible receipts can only pay in the next clearing pass (documented rule); < 0.3% of the ROW deposit
+E08,"issue identity; BOJ underwriting, reserves added, BOP financing zero (all cases)",PASS,1.42e-14,

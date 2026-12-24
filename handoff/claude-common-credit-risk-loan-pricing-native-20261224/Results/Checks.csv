@@ -1,0 +1,19 @@
+id,description,status,detail
+C01,"OFF regression: all CR switches OFF vs previous delivery baseline B0, 85 CSV byte hashes",PASS,85/85 byte-identical
+C02,ON repeat (whole CR twice) in the same environment,PASS,85/85 byte-identical
+C03,All five cases accepted 2026-2055 (30 years),PASS,CR0:30y/135s;CRR:30y/124s;CRP:30y/137s;CR:30y/129s;CR2:30y/131s
+C04,Bond issue identity fin+hh+nfc+ins+unabsorbed=offer (<=1e-8),PASS,max 1.42e-14
+C05,BOJ underwriting and new reserves are zero,PASS,0 / 0
+C06,"Approvals never exceed liquidity, capital or request; executed bank bond equals approval (<=1e-8)",PASS,"liq 0.0e+00, cap 0.0e+00, appr-req 0.0e+00, exec-appr 1.2e-09"
+C07,Quote reaches the contract interest only with PRICE ON: invoiced loan rate stays 0.0061 in CR0/CRR; above 0.0061 only after a quoted-rate cohort in CRP,PASS,CRP invoiced rate max 0.0102; first above-booked year 2037
+C08,"Quote = max(booked 0.0061, deposit 0.0056 + expected loss + margin 0.0004) in every traced year",PASS,10 years
+C09,"No look-ahead: the risk status changes the year AFTER the first arrears appear, never in the same year",PASS,first arrears 2035; first non-trivial risk status 2036
+C10,History is kept while lending stops: p_cum stays >0.1% in 2039-2041 (no mechanical reset) and status is CURE_OBSERVED,PASS,"p_cum 0.478,0.447,0.432"
+C11,"Firm hurdle: every decline has return on capital < quote, demand to the bank is then zero; no decline without basis",PASS,"declined years 2036,2037,2038"
+C12,"Interest ledger: cash paid never exceeds accrued interest (no double booking, unpaid stays in arrears)",PASS,max cash-accrued 0.0e+00
+C13,"CRR vs previous B: real-economy and fund-flow files identical (<=1e-9); only the bank's evaluation columns (score, profit_annual, exp_loss) differ",PASS,83 files compared; evaluation-file max diff 0.153
+C14,"Overlay does not touch tolerances (1e-8, 1e-12) or the 1800 iteration ceiling",PASS,0 matching changed lines
+C15,"Real GDP differences against CR0 (2036 / 2037 / 2055): CRR, CRP, CR",INFO,CRR -51.38/-9.46/-0.93; CRP 0.00/0.00/0.50; CR -51.38/-54.68/-5.79
+C16,"Risk-only (CRR) equals previous B in decisions; the whole CR differs from CRR through the quote and the firm's hurdle (2037-2038 declined although the 2037 quote returned to 0.0061, because the opening return on capital was negative)",INFO,see Report
+C17,"Uncalibrated assumptions: arrears treated as default proxy; cure observed net; LGD 0.5; horizon 5; margin 0.0004; firm return = os_nfc/capital (scope not identified, ARTIFICIAL)",INFO,not adopted
+C18,F cash 15 2051 limited STOP: native F run not executed,INFO,not run

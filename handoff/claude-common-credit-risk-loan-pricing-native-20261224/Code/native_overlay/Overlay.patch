@@ -1,0 +1,157 @@
+--- a/AgentYear.py	2026-12-24 22:50:53.291831763 +0900
++++ b/AgentYear.py	2026-12-24 22:50:53.293915817 +0900
+@@ -930,8 +930,12 @@
+                                      int(pars["maturity"]), pars["loss_given_arrears"])
+                 prior_funds = corporate_funding_rows[-1]
+                 workingcap_opening = opening_application(
+-                    prior=([prior_funds["operating_cash"]], prior_funds["maintenance_demand"],
++                    prior=(__import__("expbank").prior_history(
++                               [r["operating_cash"] for r in corporate_funding_rows],
++                               __import__("expbank").expect_form()),
++                           prior_funds["maintenance_demand"],
+                            prior_funds["expansion_demand"], prior_funds["legacy_room"]),
++                    rule=__import__("expbank").expect_form(),
+                     opening=max(0., state.led.A["NFC"]["DEP"]), floor=prior_funds["operating_floor"]
+                     * state.rows[-1]["gdp_nominal"] / state.rows[-2]["gdp_nominal"],
+                     scheduled=due["due_total"])
+@@ -1395,6 +1399,11 @@
+                 if loss_mode:
+                     previous_credit = credit_session.s
+                 approved = credit_session.commit()
++                if os.getenv("SPE_CR_RISK") == "ON":
++                    import expbank
++                    expbank.record_accepted(year, credit_session.s["arrears_nfc"], credit_session.s["inc_nfc"],
++                                            credit_session.s.get("cohorts_nfc", {}).get("cohorts", []))
++                    expbank.record_quote(year, expbank.NOW, approved["approved_nfc"])
+                 for sector in ("hh","nfc"):
+                     assert abs(approved["approved_"+sector] - row["credit_draw_"+sector]) <= TOL
+                     assert abs(approved["principal_"+sector] - row["credit_paid_"+sector]) <= TOL
+@@ -1601,6 +1610,9 @@
+             assert abs(opening.capital-trial.Kc)<=TOL, (year,opening.capital,trial.Kc,caprow)
+             pp.close(ps,real,latent/d,cap,real,dict(wage_bill=comp-n["b5_employer_contribution"],
+                      employer_contribution=n["b5_employer_contribution"],wage_bill_before_gap=comp,effective_labor=labor))
++            if os.getenv("SPE_CR_RISK") == "ON":
++                import expbank
++                expbank.record_return(year, row.get("os_nfc"), opening.capital)
+             annual.append(dict(**row,real_gdp=real,capital_open=prod.capital,capital_close=opening.capital,
+                                capacity=cap,formation_real=invest,depreciation_real=dep,labor=labor,
+                                desired_real=latent/d,nominal_tax=gg["tax"],contributions=contribution,
+--- a/NativeBank.py	2026-12-24 22:50:53.304862770 +0900
++++ b/NativeBank.py	2026-12-24 22:50:53.306372118 +0900
+@@ -16,8 +16,13 @@
+         ordered.remove("ROW")
+     requested = {k: min(v, limits.get(k, v)) for k, v in demand.items()}
+     volume = max(0., capital) / capital_cost
+-    allocation = bank_credit.allocate(requested, ordered, max(0., liquid), cost, volume)
+-    if ENABLED:
++    import expbank
++    prorata_mode = expbank.alloc_mode() == "PRORATA"
++    if prorata_mode:
++        allocation = expbank.prorata(requested, ordered, max(0., liquid), cost, volume)
++    else:
++        allocation = bank_credit.allocate(requested, ordered, max(0., liquid), cost, volume)
++    if ENABLED and not prorata_mode:
+         new, left = sequential_candidates(max(0.,liquid),max(0.,capital),
+                                           [(k,requested[k]) for k in ordered],cost,capital_cost,native=True)
+         for result in new:
+--- a/StagedNFC.py	2026-12-24 22:50:53.315635279 +0900
++++ b/StagedNFC.py	2026-12-24 22:50:53.317260889 +0900
+@@ -8,12 +8,12 @@
+ EXCLUDED = ("capex_purchase", "consumption_incl_vat", "patient_charge_within_consumption")
+ 
+ 
+-def opening_application(*, prior, opening, floor, scheduled):
++def opening_application(*, prior, opening, floor, scheduled, rule="LAST"):
+     """No current trial data. No application override before the first observed cash close."""
+     history, maintenance, expansion, legacy = prior
+     if not all(isfinite(x) for x in (*history, maintenance, expansion, legacy)):
+         return None
+-    expected = expected_cash(history, None, "LAST")
++    expected = expected_cash(history, None, rule)
+     return fund_chain(opening=opening, restricted=0., floor=floor, commitments=scheduled,
+                       operating_cash=expected, maintenance=maintenance, expansion=expansion,
+                       legacy_room=legacy, approval=0.)
+--- a/NativeChoice.py	2026-12-24 22:50:53.328038451 +0900
++++ b/NativeChoice.py	2026-12-24 22:50:53.329965228 +0900
+@@ -31,10 +31,25 @@
+     for name in dict.fromkeys((*demand, "GOV")):
+         tests = {}
+         for grade, (rate, funding, pd) in LOAN.items():
++            import expbank
++            wo_loss = .5
++            cr = x.get("cr")
++            if cr is not None and name in ("NFC", "GOV"):
++                funding = expbank.RATE_DEP
++                if name == "NFC":
++                    rate = cr["quote"]
++                    pd = {"lo": max(expbank.PD_LO, cr["p_cum"]), "mid": cr["p_cum"], "hi": expbank.PD_FLOOR}[grade]
++                    wo_loss = {"lo": expbank.LGD, "mid": cr["loss_given"], "hi": expbank.LGD}[grade]
++            elif expbank.risk_mode() == "BOOKED" and name in ("NFC", "GOV"):
++                funding = expbank.RATE_DEP
++                if name == "NFC":
++                    rate = expbank.RATE_NFC
++                    pd_mid = expbank.nfc_pd(x.get("nfc_arrears_open"), x.get("nfc_incremental_open"))
++                    pd = {"lo": max(expbank.PD_LO, pd_mid), "mid": pd_mid, "hi": expbank.PD_FLOOR}[grade]
+             local = name in limits
+             scenarios = (
+                 [dict(p=1.-pd,recovered=1.,written_off=0.),
+-                 dict(p=pd,recovered=0.,written_off=.5)] if local else None
++                 dict(p=pd,recovered=0.,written_off=wo_loss)] if local else None
+             )
+             args=dict(coupon_rate=rate if local else coupon if name=="GOV" else None,
+                       coupon_basis=local or name=="GOV",maturity_years=p["maturity"] if local else None,
+--- a/NativeCredit.py	2026-12-24 22:50:53.340904654 +0900
++++ b/NativeCredit.py	2026-12-24 22:50:53.342425968 +0900
+@@ -148,9 +148,28 @@
+                       external_demand=min(ext["due_eligible"], envelope(row["gdp_nominal"])),
+                       sold_actual=sale["sold"], hh_headroom=max(0.,sale["hh_available"]-sale["hh_floor"]),
+                       sale_limit=(sale["fin_bonds_before"] if choice_mode=="C4" else base["bonds"] * SALE_SHARE),
+-                      government_purchase=govt_purchase, bond_coupon=.00698)
++                      government_purchase=govt_purchase, bond_coupon=.00698,
++                      nfc_arrears_open=float(session.s.get("arrears_nfc", 0.)),
++                      nfc_incremental_open=float(session.s.get("inc_nfc", 0.)))
+         if market is not None:
+             choice["government_voluntary"]=max(0.,market["offer"]-trial.cash_result["government_market"]["hh_wish"]-trial.cash_result["government_market"]["nfc_wish"])
++    import expbank
++    cr_on, cr_price, cr_hurdle = expbank.cr_flags()
++    cr_info = {}
++    if cr_on:
++        assert choice, "credit-risk candidate needs the credit choice"
++        est = expbank.cr_estimate(year)
++        quote = expbank.cr_quote(est, cr_price)
++        choice["cr"] = dict(est, quote=quote)
++        cr_info = dict(cr_quote=quote, cr_el=est["el_annual"], cr_pcum=est["p_cum"], cr_loss_given=est["loss_given"],
++                       cr_status=est["status"], cr_demand_plan=x["demand_nfc"], cr_hurdle_rho="", cr_hurdle_declined=0)
++        if cr_hurdle:
++            rho = expbank.opening_return(year)
++            cr_info["cr_hurdle_rho"] = rho
++            if rho is not None and not expbank.firm_accepts(quote, rho):   # no accepted year yet: no basis, no decline
++                x["demand_nfc"] = 0.
++                cr_info["cr_hurdle_declined"] = 1
++        expbank.NOW = quote
+     bank_mode = os.getenv("SPE_BANK_STRUCT", "")
+     if bank_mode:
+         assert choice and bank_mode in ("L1", "L2A", "L2B", "L3")
+@@ -204,6 +223,7 @@
+                   screening_base_nfc=x["nfc_base"], screening_base_hh=x["hh_income"],
+                   legacy_open_nfc=base["loans_nfc"]-base["inc_nfc"],
+                   legacy_open_hh=base["loans_hh"]-base["inc_hh"])
++    result.update(cr_info)
+     if bank_mode:
+         result.update(screen["choice"]["meta"]["bank_screen"])
+         result.update(bank_cash_flow=x["cash_net_fin"],
+--- a/NativeBankIncome.py	2026-12-24 22:50:53.353313077 +0900
++++ b/NativeBankIncome.py	2026-12-24 22:50:53.357090205 +0900
+@@ -39,6 +39,12 @@
+             new = potential if kind == "loan" else min(old, potential)
+             if MODE == "R0":
+                 new = old
++            if kind == "loan" and sector == "NFC":
++                import expbank
++                if expbank.cr_flags()[1]:
++                    prem = expbank.premium_interest()
++                    if prem > 0. and stock > 0.:
++                        new, potential, new_rate = new + prem, potential + prem, new_rate + prem / stock
+             claims.append((payer, payee, kind, stock, new_rate, potential, new))
+             borrower_delta[sector] = borrower_delta.get(sector, 0.) + (new - old) * (1 if payee == sector else -1)
+     return remainder, claims, borrower_delta

@@ -1,0 +1,8 @@
+Checker initial notes (disclosure of every failure / correction during this delivery)
+1. Parallel launches fail (shared fiscal-source.git worktree) -> all cases run strictly sequentially (known from previous deliveries).
+2. Float jitter (cured_cum 8.9e-16) turned status into CURE_OBSERVED; estimator now uses NOISE=1e-9 threshold. First attempt subtracted NOISE incorrectly (15 unit-test failures), fixed; one test input (borderline) corrected to +-4e-10 (test-input error, not logic).
+3. Firm hurdle v1 read trial.rows[-2]['os_nfc'/'capital_close'] = None -> run exit=1. Switched to the opening return recorded at acceptance; v2 raised in the first year (no basis) -> "no basis -> no decline" guard.
+4. Later cleanup: the return-on-capital inputs are recorded by a separate record_return() after the credit record of the same accepted year (once only). All five reported cases were re-run from scratch AFTER this last code change (tests_cr 72/72).
+5. CR2 and CRP2 (repeat runs) failed at ~17 s with OSError 28 "No space left on device" (disk full), not a model fault. Earlier outputs of this delivery were deleted, the unneeded local M22 source clone was removed (M22 package copied from verified SHA256SUMS), all five cases re-run sequentially. CRP2 was dropped (not required); times.txt lines of the failed runs were removed from Run_Times_raw.txt.
+6. analyze.py first run: boolean column subtraction TypeError -> bool columns excluded from numeric comparison. checks.py: pandas attribute access for column 'numeric_columns_over_1e-9' failed -> bracket access.
+7. Raw run CSVs stay local (not stored). F cash 15 2051 native run not executed (limited STOP kept).

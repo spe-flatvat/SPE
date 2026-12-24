@@ -1,0 +1,80 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -930,8 +930,12 @@
+                                      int(pars["maturity"]), pars["loss_given_arrears"])
+                 prior_funds = corporate_funding_rows[-1]
+                 workingcap_opening = opening_application(
+-                    prior=([prior_funds["operating_cash"]], prior_funds["maintenance_demand"],
++                    prior=(__import__("expbank").prior_history(
++                               [r["operating_cash"] for r in corporate_funding_rows],
++                               __import__("expbank").expect_form()),
++                           prior_funds["maintenance_demand"],
+                            prior_funds["expansion_demand"], prior_funds["legacy_room"]),
++                    rule=__import__("expbank").expect_form(),
+                     opening=max(0., state.led.A["NFC"]["DEP"]), floor=prior_funds["operating_floor"]
+                     * state.rows[-1]["gdp_nominal"] / state.rows[-2]["gdp_nominal"],
+                     scheduled=due["due_total"])
+--- a/NativeBank.py
++++ b/NativeBank.py
+@@ -16,8 +16,13 @@
+         ordered.remove("ROW")
+     requested = {k: min(v, limits.get(k, v)) for k, v in demand.items()}
+     volume = max(0., capital) / capital_cost
+-    allocation = bank_credit.allocate(requested, ordered, max(0., liquid), cost, volume)
+-    if ENABLED:
++    import expbank
++    prorata_mode = expbank.alloc_mode() == "PRORATA"
++    if prorata_mode:
++        allocation = expbank.prorata(requested, ordered, max(0., liquid), cost, volume)
++    else:
++        allocation = bank_credit.allocate(requested, ordered, max(0., liquid), cost, volume)
++    if ENABLED and not prorata_mode:
+         new, left = sequential_candidates(max(0.,liquid),max(0.,capital),
+                                           [(k,requested[k]) for k in ordered],cost,capital_cost,native=True)
+         for result in new:
+--- a/StagedNFC.py
++++ b/StagedNFC.py
+@@ -8,12 +8,12 @@
+ EXCLUDED = ("capex_purchase", "consumption_incl_vat", "patient_charge_within_consumption")
+ 
+ 
+-def opening_application(*, prior, opening, floor, scheduled):
++def opening_application(*, prior, opening, floor, scheduled, rule="LAST"):
+     """No current trial data. No application override before the first observed cash close."""
+     history, maintenance, expansion, legacy = prior
+     if not all(isfinite(x) for x in (*history, maintenance, expansion, legacy)):
+         return None
+-    expected = expected_cash(history, None, "LAST")
++    expected = expected_cash(history, None, rule)
+     return fund_chain(opening=opening, restricted=0., floor=floor, commitments=scheduled,
+                       operating_cash=expected, maintenance=maintenance, expansion=expansion,
+                       legacy_room=legacy, approval=0.)
+--- a/NativeChoice.py
++++ b/NativeChoice.py
+@@ -31,6 +31,13 @@
+     for name in dict.fromkeys((*demand, "GOV")):
+         tests = {}
+         for grade, (rate, funding, pd) in LOAN.items():
++            import expbank
++            if expbank.risk_mode() == "BOOKED" and name in ("NFC", "GOV"):
++                funding = expbank.RATE_DEP
++                if name == "NFC":
++                    rate = expbank.RATE_NFC
++                    pd_mid = expbank.nfc_pd(x.get("nfc_arrears_open"), x.get("nfc_incremental_open"))
++                    pd = {"lo": max(expbank.PD_LO, pd_mid), "mid": pd_mid, "hi": expbank.PD_FLOOR}[grade]
+             local = name in limits
+             scenarios = (
+                 [dict(p=1.-pd,recovered=1.,written_off=0.),
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -148,7 +148,9 @@
+                       external_demand=min(ext["due_eligible"], envelope(row["gdp_nominal"])),
+                       sold_actual=sale["sold"], hh_headroom=max(0.,sale["hh_available"]-sale["hh_floor"]),
+                       sale_limit=(sale["fin_bonds_before"] if choice_mode=="C4" else base["bonds"] * SALE_SHARE),
+-                      government_purchase=govt_purchase, bond_coupon=.00698)
++                      government_purchase=govt_purchase, bond_coupon=.00698,
++                      nfc_arrears_open=float(session.s.get("arrears_nfc", 0.)),
++                      nfc_incremental_open=float(session.s.get("inc_nfc", 0.)))
+         if market is not None:
+             choice["government_voluntary"]=max(0.,market["offer"]-trial.cash_result["government_market"]["hh_wish"]-trial.cash_result["government_market"]["nfc_wish"])
+     bank_mode = os.getenv("SPE_BANK_STRUCT", "")

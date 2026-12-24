@@ -1,0 +1,15 @@
+id,description,status,detail
+C01,"OFF regression: overlay (E/A/B all OFF) vs previous delivery baseline, same environment",PASS,85/85 byte-identical
+C02,ON repeat (candidate B twice) in the same environment,PASS,85/85 byte-identical
+C03,All four cases accepted 2026-2055 (30 years),PASS,B0:30y/109s;B:30y/113s;B2:30y/106s;BF:30y/108s
+C04,Bond issue identity fin+hh+nfc+ins+unabsorbed=offer (<=1e-8),PASS,max 7.11e-15
+C05,BOJ underwriting and new reserves are zero,PASS,0 / 0
+C06,"Approvals never exceed liquidity, capital or request; executed bank bond equals approval (<=1e-8)",PASS,"liq 0.0e+00, cap 0.0e+00, appr-req 0.0e+00, exec-appr 1.2e-09"
+C07,"Rates used by candidate B (loan 0.0061, deposit 0.0056) equal the rates booked in the model's interest invoices in every year",PASS,"loan 0.0061, deposit 0.0056, 29 years"
+C08,Differences start no earlier than the first decision with an arrears share >0 (B) or the first liquidity-binding year (BF); nothing before,PASS,B first differing loan year 2036; BF 2037
+C09,In B a loan is declined exactly when its expected net return is negative (2034-2040 trace; requests of zero excluded),PASS,7 years checked
+C10,Same judgement for both assets: expected net return of the bond exceeds that of the least risky loan (0.00138 > 0.0004),PASS,bond 0.00138; loan at floor 0.0004; break-even default probability 0.005
+C11,"Overlay does not touch tolerances (1e-8, 1e-12) or the 1800 iteration ceiling",PASS,0 matching changed lines
+C12,Return effect (BF) and arrears-learning increment (B-BF) are reported separately; 2036 real GDP B-B0,INFO,2036 -51.38; BF 2037 unraised 5.58 vs B0 31.16
+C13,"Candidate B is uncalibrated: default probability = opening arrears share (delinquency, not loss), LGD 0.5 and horizon 5 are existing assumptions; knife-edge at default probability 0.005",INFO,not adopted
+C14,F cash 15 2051 limited STOP: native F run not executed,INFO,not run

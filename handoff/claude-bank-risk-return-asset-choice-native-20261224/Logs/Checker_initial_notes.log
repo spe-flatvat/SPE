@@ -1,0 +1,6 @@
+Checker initial notes (changes and issues during the work)
+1. Design change before any run: the first idea (borrower-specific default probability from limit utilisation, loan rate from the old LOAN table) was dropped when the model's booked rates were found (loan 0.0061, deposit 0.0056 in Bank_Interest_Invoices; P0 rate_* are zero in the native session and not booked). Candidate B uses the booked rates and the opening arrears share instead.
+2. tests_br: a one-line edit of the test file accidentally removed the four constant checks (24/28); restored before the delivery run, final 28/28. Expected values were not changed after seeing any model result.
+3. analyze/checks: Case_Summary year column mixes ints and 'sum_...' so the check lookup compares strings (first checks.py run raised IndexError; fixed, no result edited).
+4. Runs were sequential (parallel runs fail on the shared fiscal-source.git, noted in the previous delivery).
+5. F cash 15 2051 native run not executed (limited STOP). Raw CSVs stay local only.

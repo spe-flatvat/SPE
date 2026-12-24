@@ -1,0 +1,15 @@
+item,fixed_requirement,actual_in_this_session,status
+python,CPython 3.12 (Work used 3.12.16),CPython 3.13.18 (venv with system site-packages),DEVIATION
+numpy,2.3.5,2.5.3,DEVIATION
+pandas,2.2.3,3.0.5,DEVIATION
+scipy,1.17.0,1.18.1,DEVIATION
+openpyxl,3.1.5,3.1.5,MATCH
+et_xmlfile,2.0.0,2.0.0,MATCH
+python-dateutil,4.0.0,2.9.0.post0,DEVIATION
+pytz,2026.6,not installed,DEVIATION (not needed by the run)
+tzdata,2026.6,not installed,DEVIATION (not needed by the run)
+os,Linux x86-64,Linux 6.18 x86-64 glibc 2.39,COMPATIBLE
+git / coreutils,Git and GNU coreutils,git 2.43.0 / coreutils 9.4,COMPATIBLE
+cpu_memory,not specified,2 cores / 7 GB / about 1.2 GB free disk,INFO
+package_index,pypi reachable,pypi.org refused by this session's network policy (HTTP 403); not bypassed,CONSTRAINT
+python3.12_available_here,python3.12 interpreter present (3.12.3) but without the pinned packages,INFO

@@ -1,0 +1,10 @@
+step,command_or_action,result,duration_seconds,note
+1 fetch package,git init + fetch --depth=1 of 9a968817...,OK,22,empty workspace; HEAD = 9a96881749a195dc739e938c9da17b8ba026c015
+2 verify package,sha256sum -c SHA256SUMS.txt,11/11 OK,1,
+3 venv + pinned requirements,python3.12 -m venv; pip install -r requirements.txt --only-binary,FAILED,8,pypi.org 403 (network policy); not bypassed
+4 supplementary environment,python3.13 venv --system-site-packages,OK,2,dependency versions differ from the fixed ones (Environment.csv)
+5 Setup.sh run-m22,71 pinned commits fetched; Overlay_SHA256SUMS OK; Stage_SHA256SUMS OK; M21 worktree 2d168a8; Verified 437 fixed sources,exit 0,21,no past-diff reapplication
+6 Run.sh run-m22 (Representative.txt: CM_ON SQ COMMON NONE 1 BOTH 0 0 2055 A),30 years 2026-2055 computed; 85 CSV + Shim.log,exit 0,not separately timed,run A (the repeat run B took 105)
+7 Run.sh run-m22 rep2.txt (CM_ON2 same condition),85 CSV + 0 Shim.log,exit 0,105,run B (repeat)
+8 Compare.py (unchanged),13/85 raw CSV hashes match fixed expected,exit 1 (as designed on mismatch),1,numeric agreement table in Numeric_Agreement.csv
+9 summarize.py,A vs B 85/85 byte-identical; 8 fixed originals numerically compared,OK,1,

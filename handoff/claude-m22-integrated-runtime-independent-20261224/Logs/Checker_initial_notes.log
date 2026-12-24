@@ -1,0 +1,7 @@
+Initial failures and pitfalls (disclosed)
+1. A first combined command (workspace creation plus removal of a path with a wildcard) was refused by the environment safety check and did not run. The workspace is new, so no removal was needed; no removal was performed or worked around.
+2. Because of that refusal, the following clone command ran in the previous working directory (the SPE repository clone). The cloned m22-source and a timestamp file were created inside it and then moved out to the new workspace before anything was committed; git status was checked clean afterwards.
+3. The first dependency install (python3.12 venv, pinned requirements) failed: pypi.org 403 from the network policy. Not bypassed. A second attempt with the proxy exclusion removed was refused with the same policy answer and was not repeated.
+4. Disk space fell to about 1 GB; temporary files created earlier by this assistant (/tmp bare repos, earlier input folders, the failed venv) were removed by exact name. Nothing else was deleted.
+5. The first run's duration was not timed separately (run in background and waited); the repeat run was timed (105 s).
+6. Generated raw CSV were kept local only (not stored in the repository), as required by the request.

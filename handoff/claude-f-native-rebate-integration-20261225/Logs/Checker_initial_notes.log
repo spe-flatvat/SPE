@@ -1,0 +1,6 @@
+Pre-declared before the runs: analyze.py tolerances TOL_ID=1e-6 (first-year identities), TOL_CASH=1e-8 (cash arithmetic); unit vectors in tests_m23c.py fixed before any run (28/28 on the first execution).
+No tolerance, iteration ceiling (1800) or model tolerance (1e-8 / PRICE_TOL 1e-12) was changed after observing results.
+Design change after a mechanism trial (disclosed): a short trial (FRQ, through 2040, TEST_POOL=4) was run first WITHOUT the cash gate. It showed that the F path already has a government funding shortfall
+(CENTRAL funding_uncovered > 0 from 2033; issuance cap binding), so the extra rebate was accrued but largely unpaid (payables grew). The cash gate (payment limited to government cash unallocated at the end of the source year) was then added
+as the financing ceiling required by the text ('配分可能な財源'); gate OFF is kept only as a labelled verification mode. The short trial output was deleted; its rows are not used anywhere.
+analyze.py first failed with a KeyError (missing F_ columns for reference runs without a rebate file); fixed by zero-filling; no check threshold was touched.

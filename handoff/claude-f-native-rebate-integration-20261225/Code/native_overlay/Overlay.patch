@@ -1,0 +1,75 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -110,6 +110,10 @@
+                         'avail_h = max(0., avail_h - iv["cash_hold_hh"]); fund_h = avail_h + room_h')
+         src=exact_patch(src, 'fund_n = avail_n + room_n',
+                         'avail_n = max(0., avail_n - iv["cash_hold_nfc"]); fund_n = avail_n + room_n')
++    if os.getenv("SPE_F_REBATE") == "ON" and os.getenv("SPE_NATIVE_TAX_POLICY") == "F":
++        # the rebate is a GOV->HH cash benefit booked through the engine's adapter hook; it is not part of the identified/unidentified outlay plug
++        src=exact_patch(src, 'gov_ext = float(gg["primary_expenditure"]) - ben',
++                        'gov_ext = float(gg["primary_expenditure"]) - ben - (self.adapter.rebate_total(t) if self.adapter is not None and hasattr(self.adapter, "rebate_total") else 0.0)')
+     if os.getenv("SPE_GOV_UPSTREAM") == "ON":
+         src=exact_patch(src, "i_gg = self.gg_gfcf_ratio * gdp;",
+                         'i_gg = float(iv["fiscal_gross_capital"]);')
+@@ -756,6 +760,16 @@
+         policy=os.getenv("SPE_NATIVE_TAX_POLICY","OFF")
+         if policy not in ("OFF","SQ","F","N3"):
+             raise ValueError(policy)
++        REB=None
++        if os.getenv("SPE_F_REBATE")=="ON":
++            import NativeRebate
++            if policy=="OFF":
++                raise ValueError("F rebate requires a native tax policy run")
++            REB=NativeRebate.Rebate(policy)
++            if REB.active:
++                if state.adapter is not None:
++                    raise ValueError("adapter already in use")
++                state.adapter=NativeRebate.Adapter()
+         food_share=.25
+         if policy!="OFF":
+             reference_tax=pd.read_csv(os.environ["SPE_TAX_FIXED_DIAGNOSTIC"])
+@@ -837,6 +851,9 @@
+         if INVEST_MODE and (diagnostic.mode or not trade_enabled):
+             raise ValueError("Investment price route requires native deliveries and has its own scenario")
+         for year in range(2027,a.through+1):
++            reb_amt=REB.amount(year,sum(fin[k].get("unallocated_cash",0.) for k in ("CENTRAL","LOCAL"))) if REB is not None else 0.0
++            if REB is not None and REB.active:
++                state.adapter.amt[year]=reb_amt
+             executed, reason, growth, next_n3 = n3_state["rate"],"NOT_N3",None,n3_state
+             if policy=="N3":
+                 executed,reason,growth,next_n3=tp.n3_review(n3_state,year,income_history,False)
+@@ -985,6 +1002,8 @@
+                         grant=tp.local_special_grant(year,bases(gross)[tp.FOOD])
+                         rules["CENTRAL"]["transfer_out"]+=grant   # symmetric bilateral transfer CENTRAL -> LOCAL, eliminated on consolidation
+                         rules["LOCAL"]["transfer_in"]+=grant
++                    if reb_amt:
++                        rules["CENTRAL"]["other_benefits"]+=reb_amt   # cash benefit to households (GOV->HH leg is booked through the engine adapter)
+                 if CORP_MODE:
+                     nfc_central,nfc_local,fin_central,fin_local = (max(0., x) for x in guess[6:10])
+                     rules["CENTRAL"]["corporate_tax"] = nfc_central + fin_central
+@@ -1673,11 +1692,25 @@
+                     medical_compensation_adjustment=0.,medical_pass_through=0.,
+                     cash=sum(r["cash"] for r in cash_tax),unpaid=sum(r["unpaid"] for r in cash_tax),
+                     old_cash=sum(r["old_cash"] for r in cash_tax)))
++                if REB is not None and REB.active:
++                    f_cash=policy_rows[-1]["cash"]
++                    if REB.basis=="SQ_CONS":
++                        f_acc=vat["total"]+float(held.loc[year])+max(0.,trial_values["medical_vat"])
++                        sq_acc=tp.vat_year("SQ",year,bases(trial_values["gross"]))["total"]+float(held.loc[year])
++                        ratio_cash=f_cash/f_acc if f_acc>0 else 0.
++                        REB.record(year,f_cash,sq_acc*ratio_cash)
++                    elif REB.basis=="TAX4_REF":
++                        t4=sum(r["cash"] for r in tax_sources(year,trial.cash_result) if r["source"] in NativeRebate.TAX4)
++                        REB.record(year,t4,REB.ref[year])
++                    else:
++                        REB.record(year,0.,0.)
+             state,prod,price,fin,medical=trial,opening,pp,fiscal,next_medical
+         if diagnostic.mode:
+             pd.DataFrame(diagnostic_rows).to_csv(eq/"Transmission_Diagnostic.csv",index=False)
+         if policy!="OFF":
+             pd.DataFrame(policy_rows).to_csv(eq/"Policy_Tax.csv",index=False)
++        if REB is not None:
++            pd.DataFrame(REB.rows if REB.active else [dict(year=0,basis=REB.basis,status="INERT_NOT_F")]).to_csv(eq/"F_Rebate_Annual.csv",index=False)
+         if trade_enabled:
+             pd.DataFrame(trade_rows).to_csv(eq/"Trade_Invoices.csv",index=False)
+             pd.DataFrame(trade_roll).to_csv(eq/"Trade_Credit_Roll.csv",index=False)

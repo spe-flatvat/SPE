@@ -1,0 +1,12 @@
+case,policy,label,csv_files,first_year,last_year,years,seconds
+FLB,F,"F+LAW, rebate OFF (after code change)",85,2026,2055,30,131
+FRS,F,"F+LAW, rebate ON, basis SQ_CONS, cash gate ON",86,2026,2055,30,123
+FRT,F,"F+LAW, rebate ON, basis TAX4_REF(SQL), cash gate ON",86,2026,2055,30,118
+FRT0,F,"same as FRT, cash gate OFF (verification only)",86,2026,2055,30,103
+FRX,F,"F+LAW, rebate ON, TEST_POOL=4 trn, cash gate OFF (mechanism verification, not a policy value)",86,2026,2055,30,131
+FRX2,F,FRX repeat,86,2026,2055,30,127
+SQRI,SQ,"SQ+LAW, rebate flag ON (inert)",86,2026,2055,30,105
+N3RI,N3,"N3+LAW, rebate flag ON (inert)",86,2026,2055,30,107
+FL,F,reference: previous delivery F+LAW,85,2026,2055,30,109
+SQL,SQ,reference: SQ+LAW,85,2026,2055,30,108
+N3L,N3,reference: N3+LAW,85,2026,2055,30,124

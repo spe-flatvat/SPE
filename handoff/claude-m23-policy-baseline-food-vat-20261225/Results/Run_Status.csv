@@ -1,0 +1,12 @@
+case,policy,label,csv_files,first_year,last_year,years,seconds
+M0,SQ,all OFF (previous fixed premise),85,2026,2055,30,136
+SQL,SQ,SPE_M23_FOOD_VAT=LAW,85,2026,2055,30,108
+SQL2,SQ,SQL repeat,85,2026,2055,30,137
+SQY,SQ,SPE_M23_FOOD_VAT=LAW_YEAR (sensitivity),85,2026,2055,30,126
+F0,F,"F, all OFF",85,2026,2055,30,118
+FL,F,F + LAW,85,2026,2055,30,109
+FA,F,"F, F start April only (SPE_M23_F_START=APR)",85,2026,2055,30,139
+FLA,F,F + LAW + F start April,85,2026,2055,30,127
+N30,N3,"N3, all OFF",85,2026,2055,30,126
+N3L,N3,N3 + LAW,85,2026,2055,30,124
+N3L2,N3,N3L repeat,85,2026,2055,30,137

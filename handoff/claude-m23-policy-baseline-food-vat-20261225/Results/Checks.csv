@@ -1,0 +1,17 @@
+id,description,status,detail
+C01,OFF regression: all M23 switches OFF vs latest fixed baseline CR0 (85 CSV byte hashes),PASS,85/85
+C02,"Repeat runs identical (SQ+law, N3+law)",PASS,SQL2/SQL 85/85; N3L2/N3L 85/85
+C03,"F + law == F alone, 85 CSV byte-identical: the statute adds nothing below F's own food rate (no double reduction)",PASS,85/85
+C04,"All 11 cases accepted 2026-2055 (30 years), 85 CSV files each",PASS,M0:136s;SQL:108s;SQL2:137s;SQY:126s;F0:118s;FL:109s;FA:139s;FLA:127s;N30:126s;N3L:124s;N3L2:137s
+C05,Bond issue identity <=1e-8; BOJ underwriting 0; new reserves 0,PASS,gap 1.4e-14
+C06,Food rate actually used by the model equals the hand-derived path for 2027-2030 in all cases (months 9/12/3 weighting; 2.75/1/6.25%),PASS,"36 points, mismatches []"
+C07,Price factor equals (1+0.75 r_std+0.25 r_food)/(1.1-0.005) independently re-derived,PASS,"max 2.2e-16, 319 rows"
+C08,"Identified VAT = household market consumption x (0.75 r/(1+r) std + 0.25 r/(1+r) food) (same base, one accrual)",PASS,"max 1.0e-09, 319 rows"
+C09,"Statute effect starts in its first period: SQ+law vs SQ 2027 food rate -5.25pp, real GDP unchanged in 2027 (annual timing), cash VAT lower",PASS,cash -2.520; 2028 -3.471; 2029 -0.816
+C10,"Statute effect on the rate ends: no rate difference from 2030 (SQ+law, N3+law)",PASS,2030/31/35/55
+C11,N3 and SQ receive the same common statute effect in 2027-2029 (identical state until N3's own 2030 start),PASS,"cash, price factor 2027-2029"
+C12,Overlay does not touch tolerances or the 1800 iteration ceiling,PASS,0 matching changed lines
+C13,Long-horizon differences (2031+) are NOT attributable to the 2027-2029 statute alone: they include the model's existing credit/loan knife-edge dynamics (previous deliveries: 2036 loan stop). Tax-rate effects are reported for 2026-2030,INFO,see Report
+C14,"Month weighting assumes a uniform monthly taxable base; the 2.75/1/6.25% values are model approximations, not statutory rates. Transitional measures (advance contracts, interim-return special) are not modelled",INFO,Owner decision on annual approximation
+C15,"Support payment (就業者負担軽減支援金), local special grant, other 2027 tax measures, long-term-care changes are not implemented (reported as follow-up)",INFO,Policy_Assumptions section 4
+C16,F cash 15 2051 limited STOP: native F run of that case not executed,INFO,not run

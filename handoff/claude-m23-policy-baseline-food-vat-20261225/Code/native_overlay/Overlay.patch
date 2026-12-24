@@ -1,0 +1,70 @@
+--- a/tax_policy.py	2026-12-25 01:01:13.447916298 +0900
++++ b/tax_policy.py	2026-12-25 01:01:13.452167425 +0900
+@@ -15,11 +15,41 @@
+     for x in v:
+         if x != x or x < 0: raise ValueError("negative or NaN input")
+ 
++
++# ---- M23 candidate (default OFF): enacted temporary food VAT cut (2026 law no. 102, Reiwa 8) ------------------------------------
++# SPE_M23_FOOD_VAT: "" (OFF, the previous fixed premise) | "LAW" (statutory period weighted by months within the calendar year,
++# uniform monthly taxable base assumed) | "LAW_YEAR" (sensitivity: a calendar year counts as fully reduced when it contains the start month and
++# fully reduced until the end year, i.e. 2027 and 2028 at 1 %, 2029 back at 8 %).
++# SPE_M23_F_START: "JAN" (default, unchanged F text path: 1 % for all of 2027-2029) | "APR" (F's own 1 % starts in April 2027 like the statute).
++import os
++LAW_START, LAW_END = (2027, 4), (2029, 3)          # first and last month of the statutory 1 % period (inclusive)
++LAW_RATE, LAW_BASE_FOOD = 0.01, 0.08               # statutory rate in the period and the reduced rate that applies outside it
++def law_months(year):
++    """Months of the calendar year inside the statutory period (0..12)."""
++    a = max(year * 12 + 1, LAW_START[0] * 12 + LAW_START[1])
++    b = min(year * 12 + 12, LAW_END[0] * 12 + LAW_END[1])
++    return max(0, b - a + 1)
++def law_food_rate(year, mode):
++    if mode == "LAW":
++        m = law_months(year)
++        return (m * LAW_RATE + (12 - m) * LAW_BASE_FOOD) / 12
++    if mode == "LAW_YEAR":
++        return LAW_RATE if LAW_START[0] <= year < LAW_END[0] else LAW_BASE_FOOD
++    raise ValueError("unknown SPE_M23_FOOD_VAT " + mode)
++def _m23():
++    mode = os.environ.get("SPE_M23_FOOD_VAT", "")
++    if mode not in ("", "LAW", "LAW_YEAR"): raise ValueError("unknown SPE_M23_FOOD_VAT " + mode)
++    fs = os.environ.get("SPE_M23_F_START", "JAN")
++    if fs not in ("JAN", "APR"): raise ValueError("unknown SPE_M23_F_START " + fs)
++    return mode, fs
++
+ # ---- rate schedules (formal text; FormalPolicies 4.1 / New3lines 4.2) -----------------------------------------------------------
+ def rate_sq(year, cat):
+     """SQ: standard 10 %, reduced 8 % on food; broadening sectors outside the base."""
+     if cat == STD: return 0.10
+-    if cat == FOOD: return 0.08
++    if cat == FOOD:
++        mode, _ = _m23()
++        return law_food_rate(year, mode) if mode else 0.08
+     return None
+ 
+ def rate_f(year, cat):
+@@ -28,7 +58,12 @@
+     if cat in BROADENING: return 0.05 if year >= 2033 else None
+     if year >= 2033: return 0.05
+     if year >= 2030: return 0.08
+-    if cat == FOOD: return 0.01 if year >= 2027 else 0.08
++    if cat == FOOD:
++        mode, fs = _m23()
++        own = 0.01 if year >= 2027 else 0.08
++        if fs == "APR" and year == 2027: own = (law_months(2027) * 0.01 + (12 - law_months(2027)) * 0.08) / 12
++        # F's own path and the statute overlap: the lower rate applies, never both (no double reduction); the statute adds nothing below F's own rate.
++        return min(own, law_food_rate(year, mode)) if mode else own
+     return 0.10
+ 
+ def broaden_share_f(year, cat, path="LINEAR_THIRDS"):
+@@ -46,7 +81,9 @@
+ def rate_n3(year, cat, executed_rate):
+     """N3 rate for a category given the EXECUTED standard rate.  Food keeps 8 % before the 2030 abolition of the reduced rate; broadening sectors stay outside."""
+     if cat in BROADENING: return None
+-    if cat == FOOD and year < 2030: return 0.08
++    if cat == FOOD and year < 2030:
++        mode, _ = _m23()
++        return law_food_rate(year, mode) if mode else 0.08
+     return executed_rate
+ 
+ def rate_policy(policy, year, cat, n3_executed=None):

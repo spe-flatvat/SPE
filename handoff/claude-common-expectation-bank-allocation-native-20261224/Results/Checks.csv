@@ -1,0 +1,16 @@
+id,description,status,detail
+C01,"OFF regression: overlay with all flags off vs original stage, same environment",PASS,85.0/85.0 CSV byte-identical
+C02,OFF regression vs earlier M22 CM_ON run of this session,PASS,85.0/85.0 byte-identical
+C03,Same-environment repeat of the ON case (EA twice),PASS,85.0/85.0 byte-identical
+C04,Every case completed 2026-2055 (30 accepted years),PASS,T0:30y;R0:30y;E:30y;A:30y;EA:30y;EA2:30y
+C05,"Issue identity fin+hh+nfc+ins+unabsorbed=offer, max gap <=1e-8",PASS,max 1.421e-14
+C06,BOJ underwriting and new reserves are zero in all cases,PASS,0 / 0
+C07,"Approved loans+securities never exceed liquidity/capital before, nor any request (<=1e-8)",PASS,"max liq 1.78e-15, cap 0.00e+00, approved-requested 0.00e+00"
+C08,A (allocation only) is identical to OFF before the first liquidity-binding year,PASS,"first differing year: bank bond 2037, GDP 2038"
+C09,E (expectation only) cannot differ before the history has 2 finite years (earliest 2029 application),PASS,first differing year 2030
+C10,A 2037: loan and bond are cut by the same fraction (neither favoured),PASS,"loan 0.312470, bond 0.312470"
+C11,"OFF 2037 reproduces the Work's reported pattern (bond order ~35.0, liquidity after 0, loan 47.149, unraised 31.158)",PASS,"order 35.008, loan 47.149, unraised 31.158"
+C12,"Overlay does not touch tolerance (1e-8, 1e-12) or the 1800 iteration ceiling",PASS,0 matching changed lines
+C13,"Effects are not additive (reported, not hidden): 2040 real GDP E, A, both, interaction",INFO,"-23.512, 8.439, -5.099, 9.974"
+C14,"Differences are fixed-input comparisons of two model runs, not calibration or adoption evidence",INFO,"no candidate adopted; GDP/unraised are outputs, not criteria"
+C15,F cash 15 2051 stop: native F run not executed in this delivery (limited STOP kept; earlier fixed-log diagnosis stands),INFO,not run

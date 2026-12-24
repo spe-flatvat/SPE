@@ -1,0 +1,7 @@
+Checker initial notes (disclosure of what went wrong or changed during the work)
+1. First launch of R0 and E in parallel failed after 18 s (git worktree add on the shared fiscal-source.git; Execution.log). Cause: two cases sharing one fiscal-source.git. Fixed by running cases one after another; the 18 s failures are in Run_Times_raw.txt and did not produce results.
+2. As a check of the new run root (a separate ROOT that links everything except stages/), the original stage was run once (T0); it is byte-identical to the M22 CM_ON run of this session.
+3. tests_eb: the first draft imported bank_credit for a sequential-vs-prorata total comparison; that module needs fin_sector, so the comparison was dropped (the 200-case grid already checks total = min(request sum, liquidity/coef, capital volume)). Expected values were not changed after a run. Final 38/38 on the first full run.
+4. analyze.py was extended once after the first run (real GDP column, totals); no result file was edited by hand.
+5. F cash 15 2051 native run not executed (limited STOP, see Report section 7).
+6. Raw CSVs of each case (85 files each) stay local only.

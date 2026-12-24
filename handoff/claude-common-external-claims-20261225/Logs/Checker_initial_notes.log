@@ -1,0 +1,9 @@
+# 事前固定（感度実行の結果を見る前に記録）2026-12-25 05:1x JST
+原因仮説（既存実行から）: E2の銀行購入は全年0。Credit_Choice の ROW/EXTERNAL_CLAIM は requested≈30 screened≈30 approved=0 reason=BELOW_HURDLE, recovery_status=UNKNOWN_RECOVERY。
+  credit_choice.evaluate: 利札basis無し・回復シナリオ無し・額面価格 → profit_annual = 0 (元本回収は利益でない) → decide: profit>0 を要求 → BELOW_HURDLE。
+  資金面: 銀行流動性上限(cap_liquidity) 2030 943 / 2037 107 / 2038+ 0。資本上限は常に非拘束。
+診断スイッチ: SPE_EXT_HURDLE_WAIVER_DIAG=ON（既定OFF・未採用）。NativeChoice.portfolio のROW候補の decide のみ ok=True にする。価格・資本/流動性上限・共通枠・記帳は不変。額面取引（評価減なし）。
+手計算期待値(F): 2030 取得 = min(due_eligible 150.9, common_cap 30.6, 銀行room) = 30.6、預金創出30.6、流動性消費 0.2×30.6=6.1、ROW債務の保有者がNFC→FINへ移動。2038年以降は流動性0のため取得0。
+  NFC現金は取得年に +取得額（輸出代金の資金化）。ROW決済・BOP・日銀は不変（0）。
+許容値: TOL_ID 1e-8、OFF回帰/ON再実行 1e-9。
+検査: X01 譲渡の対称記帳(NFC債権減=FIN債権増=取得額)、X02 取得≤min(共通枠,due_eligible,銀行room)、X03 回収の保有者別ロール(bank_recovered≦bank_open+acquired)、X04 現金保存、X05 債権債務ロール、X06 発行・日銀・準備・BOP=0、X07 OFF回帰、X08 ON再実行、X09 二重譲渡なし(各年の取得が当年due内)。

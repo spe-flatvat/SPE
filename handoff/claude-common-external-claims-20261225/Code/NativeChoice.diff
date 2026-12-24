@@ -1,0 +1,15 @@
+--- /home/claude/m22w/NativeChoice_prev.py	2026-12-25 05:01:17.664778558 +0900
++++ NativeChoice.py	2026-12-25 05:01:17.699721276 +0900
+@@ -60,6 +60,12 @@
+             tests[grade] = candidate(name,KINDS[name],demand.get(name,x["government_purchase"]),**args)
+         candidates[name] = tests["mid"]
+         decisions[name] = decide(tests["mid"], tests, mode=standard)
++        import os
++        if name == "ROW" and os.environ.get("SPE_EXT_HURDLE_WAIVER_DIAG") == "ON":
++            # DIAGNOSTIC (default OFF, not adopted): upper-bound probe. The export claim has no coupon basis and no recovery scenario,
++            # so its expected profit is 0 and the existing hurdle rejects it. This probe only waives that test at face price;
++            # capital/liquidity limits, the common envelope and all booking rules stay unchanged.
++            decisions[name] = dict(decisions[name], ok=True, reason="OK")
+     gov = decisions["GOV"]["ev"]["lo" if standard=="ROBUST" else "mid"]
+     fixed = [KINDS[k] for k in ("NFC","HH","ROW","GOV")]
+ 

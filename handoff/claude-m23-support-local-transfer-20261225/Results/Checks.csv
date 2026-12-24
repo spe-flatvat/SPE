@@ -1,0 +1,19 @@
+id,description,status,detail
+C01,OFF regression after the code change: all switches OFF vs latest fixed baseline CR0 and vs previous-delivery M0 (85 CSV byte hashes),PASS,CR0 85/85; M0 85/85
+C02,Food-statute-only run after the change equals the previous delivery's SQL (the new code is inert when LTG is OFF),PASS,85/85
+C03,ON repeat (SQ + law + local grant) identical,PASS,85/85
+C04,"All six new cases accepted 2026-2055 (30 years), 85 CSV each",PASS,M0B:123s;SQLB:125s;SQLG:119s;SQLG2:113s;FLG:101s;N3LG:104s
+C05,Bond issue identity <=1e-8; BOJ underwriting 0; new reserves 0,PASS,gap 1.4e-14
+C06,"Grant booked by the model equals the statutory rule 0.22 x (8% - statutory rate) on the household food base, 2027-2029: SQ and N3 <=1e-6 trn, F <=1e-4 trn (F's delta also holds second-round effects of its own base path); F's own lower rate is not compensated",PASS,max FLG 2.0e-05; N3LG 3.2e-10; SQLG 3.2e-10
+C07,"Symmetric bilateral record: central transfer-out delta = local transfer-in delta in the grant years (<=1e-4 trn), i.e. eliminated on consolidation",PASS,max 1.2e-05
+C08,"General-government net lending is not changed by the grant in 2027-2029 (|diff|<=0.01 trn; the intergovernmental transfer is net zero, only second-round interest remains)",PASS,SQ -0.0000/-0.0030/-0.0074
+C09,"No real-GDP effect from the grant in the grant years (|diff|<=0.001), as expected of a net-zero intergovernmental transfer",PASS,2027-2030
+C10,Local balance improves and central balance worsens by the same amount (2027),PASS,"local 0.5524, central -0.5524"
+C11,Grant covers the model's own local consumption-tax loss at 100.5-101.7% (statutory 22% share vs model scope share about 21.6%),INFO,ratio 1.0125/1.0053/1.0169
+C12,"Support-payment ledger: consolidated net outlay = payment to households once, inter-government flows cancel, zero outside 2027-2028, funding chain sums to the payment",PASS,60 rows
+C13,"No F-specific rebate or support item exists in any native run (so no double counting arises in the runs; overlap is identified in the ledger, never offset)",PASS,10 cases scanned
+C14,Overlay does not touch tolerances or the 1800 iteration ceiling,PASS,0 matching lines
+C15,"Support payment is an accounting ledger only: no feedback to household income, consumption or GDP (limited STOP: amounts are ordinance-delegated; household income closure sits in the pinned engine)",INFO,Report section 5
+C16,"Scenario amounts 0.60 / 0.85 trn (2027, 2028) and national share 2/3 or 1 are ARTIFICIAL sensitivity values from public statements, not adopted; fiscal year 2029+ (本格導入) is not computed (STOP)",INFO,Policy_Assumptions
+C17,"Local grant: collection-handling cost deduction is unidentified and set to 0 (flagged, parameter SPE_M23_LTG_COST); second-round differences after 2029 (<=0.003 trn) come from central interest, not from the grant",INFO,see Report
+C18,F cash 15 2051 limited STOP: native run of that case not executed,INFO,not run

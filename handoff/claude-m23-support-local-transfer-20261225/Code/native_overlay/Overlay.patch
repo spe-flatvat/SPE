@@ -1,0 +1,41 @@
+--- a/AgentYear.py	2026-12-25 03:43:11.994001659 +0900
++++ b/AgentYear.py	2026-12-25 03:43:11.995273581 +0900
+@@ -981,6 +981,10 @@
+                     before=sum(v["consumption_tax"] for v in rules.values())
+                     for v in rules.values():
+                         v["consumption_tax"] *= vat_total/before
++                    if os.getenv("SPE_M23_LTG") or os.getenv("SPE_M23_LTG_COST"):
++                        grant=tp.local_special_grant(year,bases(gross)[tp.FOOD])
++                        rules["CENTRAL"]["transfer_out"]+=grant   # symmetric bilateral transfer CENTRAL -> LOCAL, eliminated on consolidation
++                        rules["LOCAL"]["transfer_in"]+=grant
+                 if CORP_MODE:
+                     nfc_central,nfc_local,fin_central,fin_local = (max(0., x) for x in guess[6:10])
+                     rules["CENTRAL"]["corporate_tax"] = nfc_central + fin_central
+--- a/tax_policy.py	2026-12-25 03:43:11.999041017 +0900
++++ b/tax_policy.py	2026-12-25 03:43:12.000367788 +0900
+@@ -43,6 +43,25 @@
+     if fs not in ("JAN", "APR"): raise ValueError("unknown SPE_M23_F_START " + fs)
+     return mode, fs
+ 
++# ---- M23 candidate 2 (default OFF): local consumption tax compensation grant (地方消費税減収補塡特例交付金) -------------------------------
++# SPE_M23_LTG=ON requires SPE_M23_FOOD_VAT=LAW or LAW_YEAR.  Grant = local consumption tax share (statutory 22 % of the consumption tax, both at 8 % and at 1 %)
++# of the STATUTORY reduction (8 % -> statutory rate) on the household food base, less an unidentified collection-cost deduction (SPE_M23_LTG_COST, a fraction of the
++# grant; the statute names a provisional collection-handling cost but no value was found, default 0 and flagged, not a calibrated value).
++LOCAL_TAX_SHARE = 0.22
++def ltg_flags():
++    on = os.environ.get("SPE_M23_LTG", "")
++    if on not in ("", "ON"): raise ValueError("unknown SPE_M23_LTG " + on)
++    cost = float(os.environ.get("SPE_M23_LTG_COST", "0"))
++    if on == "ON" and _m23()[0] == "": raise ValueError("SPE_M23_LTG=ON requires SPE_M23_FOOD_VAT")
++    if not (0.0 <= cost < 1.0): raise ValueError("SPE_M23_LTG_COST out of range")
++    return on == "ON", cost
++def local_special_grant(year, food_gross):
++    """Grant of one accepted year; 0 outside the statutory period, never negative."""
++    on, cost = ltg_flags()
++    if not on or food_gross is None: return 0.0
++    cut = vat_in_gross(food_gross, LAW_BASE_FOOD) - vat_in_gross(food_gross, law_food_rate(year, _m23()[0]))
++    return max(0.0, LOCAL_TAX_SHARE * cut * (1.0 - cost))
++
+ # ---- rate schedules (formal text; FormalPolicies 4.1 / New3lines 4.2) -----------------------------------------------------------
+ def rate_sq(year, cat):
+     """SQ: standard 10 %, reduced 8 % on food; broadening sectors outside the base."""

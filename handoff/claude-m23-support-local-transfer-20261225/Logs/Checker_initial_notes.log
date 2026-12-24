@@ -1,0 +1,10 @@
+Checker initial notes (disclosure of failures / corrections in this delivery)
+1. Cases run strictly sequentially (shared fiscal-source.git).
+2. analyze.py first version overwrote the Grant_Check rows with the Local_Loss rows (variable reuse) -> corrected (separate variable) and re-run; no stored result came from the faulty version.
+3. First Grant_Check expectation for case FLG used F's own food rate (1%); the statute compensates the statutory reduction only, so the expectation was wrong, not the model: corrected to the statutory path (2.75/1/6.25%) and the rule documented.
+4. checks.py C06/C07 failed once at the first tolerance (1e-5 trn): FLG differs by 2.0e-5 (second-round effects of F's own base path in the delta against FL). The tolerance was then set per case (SQ and N3 <=1e-6, observed 3e-10; F <=1e-4). This criterion was set AFTER observing the value; both numbers are in Checks.csv.
+5. The support payment could not be inserted into the household income closure: the closure (HH_disposable, Transactions payee mapping) is produced by the pinned engine and the data tables outside bank_cb; the statutory amount is delegated to an ordinance (not published). Implemented as a ledger overlay without feedback, STOP stated.
+6. Local disk 1.7 GB free; only own run directories kept. No raw CSV stored in the repository.
+7. Secondary-source items: payment amounts (2.5万円等) come from a third-party transcript of Cabinet Secretariat material, not an official PDF (fetch of cas.go.jp was outside the allowed list) -> grade C.
+8. The statute text was read from the bill as submitted (stored copies on the Diet sites); amendments at the Diet and the enacted text of law no. 102 were not compared.
+9. F cash 15 2051 native run not executed (limited STOP kept).

@@ -1,0 +1,22 @@
+id,description,status,value,note
+C01,OFF regression after the code change (SQ),PASS,85/85 byte-identical,
+C02,F verification transfer unchanged by the code change,PASS,85/85 byte-identical,
+C03,SQ verification transfer: independent ON repeat,PASS,85/85 byte-identical,
+D01,"household claim identity: change in HH receivables = new unpaid HH income lines - recoveries (max over cases, 2027-2055)",PASS,1.17e-12,
+D02,"economy-wide receivables = payables (sum AR_* - sum AP_*), max over cases and years",PASS,5.46e-12,
+D03,"cash conservation: sum cash_in = sum cash_out, max over cases and years",PASS,6.82e-13,
+D04,household credit draws in any case (credit used to cover unpaid income) = 0,PASS,max draw 0.0,
+D05,total household credit approved in any case,INFO,0.0,"household credit demand is 0 in every case: the accrual-income screening base is latent, not binding"
+D06,"household claims recovered over 30 years (trn), max over cases",INFO,0.200,recovery needs a debtor with cash; almost none in the reference paths
+D07,household deposits never negative (no consumption beyond existing deposits plus cash),PASS,"SQL:0,FL:0,N3L:0,SQB:0,FRX:0,FRX3:0,SQX:0,SQX2:0,N3X:0",
+D08-FRX,2036 decomposition: accrued income +2.0 = cash lines + unpaid claim (d_unpaid_new vs d_HH_disposable - d_cash_receipts),INFO,"d_disp 2.0000, d_cash_resource 1.2922, d_unpaid_HH_lines 0.6785, d_AR_HH 0.6785","partial payment: the unpaid part is a claim, not spendable cash"
+D09-FRX,first-year household disposable income delta = prescribed transfer (2.0),PASS,2.000000000,
+D10-FRX,"first-year consumption driver (cash-based Yd) responds to cash received, not to accrued income",PASS,d_Yd 1.292193 vs d_cash_resource 1.292193,
+D08-SQX,2036 decomposition: accrued income +2.0 = cash lines + unpaid claim (d_unpaid_new vs d_HH_disposable - d_cash_receipts),INFO,"d_disp 2.0000, d_cash_resource 1.3337, d_unpaid_HH_lines 0.6361, d_AR_HH 0.6361","partial payment: the unpaid part is a claim, not spendable cash"
+D09-SQX,first-year household disposable income delta = prescribed transfer (2.0),PASS,2.000000000,
+D10-SQX,"first-year consumption driver (cash-based Yd) responds to cash received, not to accrued income",PASS,d_Yd 1.333673 vs d_cash_resource 1.333673,
+D08-N3X,2036 decomposition: accrued income +2.0 = cash lines + unpaid claim (d_unpaid_new vs d_HH_disposable - d_cash_receipts),INFO,"d_disp 2.0000, d_cash_resource 1.3677, d_unpaid_HH_lines 0.6012, d_AR_HH 0.6012","partial payment: the unpaid part is a claim, not spendable cash"
+D09-N3X,first-year household disposable income delta = prescribed transfer (2.0),PASS,2.000000000,
+D10-N3X,"first-year consumption driver (cash-based Yd) responds to cash received, not to accrued income",PASS,d_Yd 1.367729 vs d_cash_resource 1.367729,
+D11,issue identity max gap (all cases),PASS,1.42e-14,
+D12,"BOJ automatic underwriting, reserves added and BOP financing all zero (all cases)",PASS,0,

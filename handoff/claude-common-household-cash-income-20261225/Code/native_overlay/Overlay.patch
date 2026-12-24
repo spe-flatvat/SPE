@@ -1,0 +1,26 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -110,7 +110,7 @@
+                         'avail_h = max(0., avail_h - iv["cash_hold_hh"]); fund_h = avail_h + room_h')
+         src=exact_patch(src, 'fund_n = avail_n + room_n',
+                         'avail_n = max(0., avail_n - iv["cash_hold_nfc"]); fund_n = avail_n + room_n')
+-    if os.getenv("SPE_F_REBATE") == "ON" and os.getenv("SPE_NATIVE_TAX_POLICY") == "F":
++    if os.getenv("SPE_F_REBATE") == "ON" and (os.getenv("SPE_NATIVE_TAX_POLICY") == "F" or os.getenv("SPE_F_REBATE_TEST_ANY_POLICY") == "ON"):
+         # the rebate is a GOV->HH cash benefit booked through the engine's adapter hook; it is not part of the identified/unidentified outlay plug
+         src=exact_patch(src, 'gov_ext = float(gg["primary_expenditure"]) - ben',
+                         'gov_ext = float(gg["primary_expenditure"]) - ben - (self.adapter.rebate_total(t) if self.adapter is not None and hasattr(self.adapter, "rebate_total") else 0.0)')
+--- a/NativeRebate.py
++++ b/NativeRebate.py
+@@ -33,8 +33,11 @@
+     def __init__(self, policy):
+         if os.getenv("SPE_F_REBATE") not in (None, "", "ON"): raise ValueError("SPE_F_REBATE must be ON or unset")
+         self.policy = policy
+-        self.active = policy == "F"
+         self.basis = os.getenv("SPE_F_REBATE_BASIS", "")
++        # SPE_F_REBATE_TEST_ANY_POLICY=ON (verification only, TEST_POOL only): the same prescribed GOV->HH transfer for SQ/N3 to test the COMMON income/cash/claim path
++        self.any_policy = os.getenv("SPE_F_REBATE_TEST_ANY_POLICY") == "ON"
++        if self.any_policy and self.basis != "TEST_POOL": raise ValueError("TEST_ANY_POLICY requires basis TEST_POOL")
++        self.active = policy == "F" or self.any_policy
+         if self.basis not in BASES: raise ValueError("SPE_F_REBATE_BASIS must be one of " + ",".join(BASES))
+         self.start = int(os.getenv("SPE_F_REBATE_START", "2036"))
+         if self.start != 2036: raise ValueError("start year is a formal parameter (2036); other values are not authorised here")

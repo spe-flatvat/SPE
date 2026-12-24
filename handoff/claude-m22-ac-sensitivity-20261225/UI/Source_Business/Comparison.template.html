@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPE 政策シミュレーション比較</title>
+<style>
+#version{overflow-wrap:anywhere}
+:root{font:16px/1.55 system-ui,sans-serif;color:#17302d;background:#f6f3ec;--border:#d2ddd4}*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(14px,4vw,52px)}header{border-bottom:2px solid #365750;padding-bottom:1rem}h1{font-size:clamp(1.7rem,5vw,3.2rem);line-height:1.1;margin:.4em 0}h2{font-size:1.15rem;margin:0 0 .7rem}p{margin:.5rem 0}section{padding:1rem;background:#fff;border:1px solid var(--border);border-radius:10px;margin:1rem 0}.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:.4rem}.choice{display:block;border:1px solid var(--border);padding:.55rem;border-radius:6px}select{max-width:100%;padding:.55rem;font:inherit}input{margin-right:.5rem}canvas{display:block;width:100%;height:320px}table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.4rem .65rem;border-bottom:1px solid var(--border);white-space:nowrap}th{background:#e6eee7}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}a{color:#1b5b55}small{display:block}summary{cursor:pointer;font-weight:700}#legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem}.swatch{display:inline-block;width:.9rem;height:.38rem;margin-right:.35rem;vertical-align:middle}@media(max-width:540px){canvas{height:245px}.cases{grid-template-columns:1fr}th,td{padding:.4rem}}
+</style>
+<main>
+<header><p>SUZUME PolicyCraft Engine</p><h1>政策シミュレーション比較</h1><p id="version"></p><p>SPE v1 公開候補・Owner裁定前</p></header>
+<section><h2>比較条件</h2><div class="cases" id="cases"></div><details><summary>機構感度を選択</summary><p>食料品1%候補を含む診断条件です。LAW単独と機構感度を選んで比較できます。全OFFとは前提が異なります。</p><div class="cases" id="diagnostics"></div></details><label>指標 <select id="metric"></select></label><p id="unit"></p><p id="legend"></p><canvas id="chart" aria-label="確定年次の推移。数値は年次表でも確認できます。" role="img"></canvas><p id="status" aria-live="polite"></p></section>
+<section><h2>年次表</h2><div class="scroll" tabindex="0" aria-label="年別の比較表"><table id="annual"></table></div></section>
+<section><details><summary>計算条件と表示の定義</summary><p>欠測は「—」。確定できた年だけを表示し、途中の欠測では線を分けます。先行版のF・現金15は2051年限定STOPです。</p><p>グラフの淡色帯は2037–2042年。2038年前後に企業預金と銀行の流動性枠が縮み、未払の増加が家計の現金所得・消費に波及する経路があります。輸出注文は名目GDPに固定比率を掛けた外生入力で、ROWの支払能力は注文には反映されません。CLR按分や引受条件の変更で枯渇が遅れる場合も、未払が解消したことを示すものではありません。数値は固定仮定でのシミュレーションです。</p><p>独立計算は2026年の基準年を含みます。Claude参照の年次集計は2027年からです。実質GDPはモデルの2026年価格。家計の発生可処分所得と現金所得Ydは異なる系列です。政府債務・未払は期末残高、資金未調達は年間の資金不足額です。</p><p><a href="https://github.com/spe-flatvat/SPE/blob/6cada730676eb836230154df43d7993c0eb99cbc/handoff/chatgpt-m22-integrated-independent-verification-request-20261225/Request.md">計算条件・候補定義</a> ／ <a href="https://github.com/spe-flatvat/SPE/blob/bfc9627b8fe49f89a543fb3389574cc44f3864aa/handoff/chatgpt-common-agent-integration-validation-ui-20261224/UI/Comparison_Standalone.html">先行版の診断比較（累積差分適用前）</a></p></details></section>
+</main>
+<script>
+const DATA = /*PAYLOAD*/;
+const byId = id => document.getElementById(id);
+const colors=["#18705c","#a34626","#3457a0","#8b4092","#475d25","#8a5410","#007582","#493d33"];
+const fmt = new Intl.NumberFormat("ja-JP",{maximumFractionDigits:6});
+const inputs = DATA.cases.map((c,i) => {
+  const l=document.createElement("label");l.className="choice";
+  const box=document.createElement("input");box.type="checkbox";box.checked=!c.diagnostic;box.dataset.i=i;
+  l.append(box,document.createTextNode(c.label));
+  const info=document.createElement("small"); info.textContent=[c.policy,c.scenario,c.status,c.assumption].join(" / ");info.title=[c.model??DATA.model,c.date??DATA.date,c.commit??DATA.commit].join(" / ");l.append(info);byId(c.diagnostic?"diagnostics":"cases").append(l);box.addEventListener("change",draw);return box;
+});
+for(const [id,m] of Object.entries(DATA.metrics)){const o=document.createElement("option");o.value=id;o.textContent=m.label;byId("metric").append(o);}
+byId("version").textContent=DATA.model+" / "+DATA.date+" / 固定差分 "+DATA.commit;
+byId("metric").addEventListener("change",draw);
+window.addEventListener("resize",draw);
+function draw(){
+  const key=byId("metric").value;
+  const selected=inputs.flatMap((b,i)=>b.checked?[{...DATA.cases[i],color:colors[i%colors.length],dash:i%2?[7,4]:[]}]:[]);
+  const years=[...new Set(selected.flatMap(c=>c.annual.map(r=>r.year)))].sort((a,b)=>a-b);
+  byId("unit").textContent=DATA.metrics[key].unit;
+  const status=byId("status");status.textContent=selected.length?selected.map(c=>c.label+"："+c.last+"年まで確定"+(c.stop?"、"+c.stop+"年限定STOP":"")).join(" ／ "):"比較条件を選んでください。";
+  const legend=byId("legend");legend.replaceChildren();
+  for(const c of selected){const item=document.createElement("span"),line=document.createElement("i");line.className="swatch";line.style.backgroundColor=c.color;item.append(line,document.createTextNode(c.label));legend.append(item);}
+  const canvas=byId("chart"), w=canvas.clientWidth,h=canvas.clientHeight, scale=window.devicePixelRatio||1;
+  canvas.width=w*scale;canvas.height=h*scale;
+  const ctx=canvas.getContext("2d");ctx.scale(scale,scale);
+  const numbers=selected.flatMap(c=>c.annual.map(r=>r[key]).filter(Number.isFinite));
+  if(numbers.length){
+    const min=Math.min(...numbers),max=Math.max(...numbers),lo=min-(max-min)*.06,span=(max-min)*1.12||1;
+    const x=y=>60+(w-78)*(y-years[0])/(years.at(-1)-years[0]||1), Y=v=>h-28-(h-45)*(v-lo)/span;
+    if(years[0]<=2037&&years.at(-1)>=2042){ctx.fillStyle="#f5edda";ctx.fillRect(x(2037),12,x(2042)-x(2037),h-40);}
+    ctx.font="11px system-ui";ctx.fillStyle="#344e48";ctx.strokeStyle="#d9e2db";
+    for(let j=0;j<=4;j++){const v=lo+span*j/4, yy=Y(v);ctx.beginPath();ctx.moveTo(60,yy);ctx.lineTo(w-18,yy);ctx.stroke();ctx.fillText(fmt.format(v),0,yy+4,55);}
+    for(const year of years.filter((y,i)=>i===0||i===years.length-1||y%10===0))ctx.fillText(year,x(year)-13,h-8);
+    for(const c of selected){
+      const index=new Map(c.annual.map(r=>[r.year,r[key]]));
+      ctx.beginPath();ctx.strokeStyle=c.color;ctx.lineWidth=2;ctx.setLineDash(c.dash);
+      let prior=false;
+      for(let year=years[0];year<=years.at(-1);year++){const v=index.get(year);if(!Number.isFinite(v)){prior=false;continue;}if(prior)ctx.lineTo(x(year),Y(v));else ctx.moveTo(x(year),Y(v));prior=true;}
+      ctx.stroke();
+    }
+  } else if(selected.length)status.append(" 選択した指標に確定値はありません。");
+  const table=byId("annual");table.replaceChildren();
+  let header=table.createTHead().insertRow();
+  for(const label of ["年",...selected.map(c=>c.label)]){const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th);}
+  const body=table.createTBody(),indexes=selected.map(c=>new Map(c.annual.map(r=>[r.year,r[key]])));
+  for(const year of years){const row=body.insertRow();row.insertCell().textContent=year;for(const values of indexes){const v=values.get(year);row.insertCell().textContent=Number.isFinite(v)?fmt.format(v):"—";}}
+}
+draw();
+</script>
+</html>

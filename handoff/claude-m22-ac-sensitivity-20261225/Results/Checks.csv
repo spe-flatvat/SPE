@@ -1,0 +1,28 @@
+id,description,status,value,note
+A01,default route (C_NEGATIVE_M05) after route override: SQ raw CSV byte identity with the pre-override run,PASS,85/85 identical,
+A02,default route after the diagnostic options-dump hook was added: SQ raw CSV byte identity,PASS,85/85 identical,
+A03_SQ,"A_NEGATIVE_M05 vs C_NEGATIVE_M05, SQ: raw CSV byte identity (observation, not an expected pass)",INFO,85/85 identical,
+A03_F,"A_NEGATIVE_M05 vs C_NEGATIVE_M05, F: raw CSV byte identity (observation)",INFO,85/85 identical,
+A03_N3,"A_NEGATIVE_M05 vs C_NEGATIVE_M05, N3: raw CSV byte identity (observation)",INFO,85/85 identical,
+A04,effective options: technology growth (A_NEG / C_NEG / C_BASE),INFO,-0.005 / -0.005 / 0.01,
+A05,effective options: b6.legacy_core_state (A_NEG / C_NEG / C_BASE),INFO,True / False / False,
+A06,effective options: capital schedule identical across the three routes (max abs gap),INFO,0,0 = identical JSON
+A07,"effective options: b6 renewal schedule differs A_NEG vs C_NEG (max abs gap, trn)",INFO,26.752,"present in options, but outputs identical (A03)"
+A08,2026 opening anchor files: numeric gap between C_NEGATIVE_M05 and A_NEGATIVE_M05 / C_BASE_1PCT (max abs),PASS,0.00e+00,
+A09a,claim roll identity + no forced extinguishment (max over the six new runs),PASS,1.14e-13,"AQ0,AF0,AN0,BQ0,BF0,BN0"
+A09b,cash conservation (max),PASS,9.09e-13,
+A09c,issue identity (max),PASS,1.42e-14,
+A09d,"BOJ underwriting, reserves added, BOP financing = 0 (max abs)",PASS,0.00e+00,
+A09e,ROW deposit roll residual (max),PASS,5.40e-13,
+A10_AQ0,max residual at the last iteration of each year (1e-8 unchanged) / max iterations (ceiling 1800),PASS,9.24e-09 / 104,
+A11_AQ0,confirmed years 2026-2055 (30 years) with no gap,PASS,2026-2055 n=30,
+A10_AF0,max residual at the last iteration of each year (1e-8 unchanged) / max iterations (ceiling 1800),PASS,8.13e-09 / 78,
+A11_AF0,confirmed years 2026-2055 (30 years) with no gap,PASS,2026-2055 n=30,
+A10_AN0,max residual at the last iteration of each year (1e-8 unchanged) / max iterations (ceiling 1800),PASS,9.94e-09 / 107,
+A11_AN0,confirmed years 2026-2055 (30 years) with no gap,PASS,2026-2055 n=30,
+A10_BQ0,max residual at the last iteration of each year (1e-8 unchanged) / max iterations (ceiling 1800),PASS,6.27e-09 / 72,
+A11_BQ0,confirmed years 2026-2055 (30 years) with no gap,PASS,2026-2055 n=30,
+A10_BF0,max residual at the last iteration of each year (1e-8 unchanged) / max iterations (ceiling 1800),PASS,5.10e-09 / 72,
+A11_BF0,confirmed years 2026-2055 (30 years) with no gap,PASS,2026-2055 n=30,
+A10_BN0,max residual at the last iteration of each year (1e-8 unchanged) / max iterations (ceiling 1800),PASS,8.65e-09 / 76,
+A11_BN0,confirmed years 2026-2055 (30 years) with no gap,PASS,2026-2055 n=30,

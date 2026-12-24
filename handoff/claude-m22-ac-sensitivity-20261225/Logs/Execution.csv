@@ -1,0 +1,13 @@
+case,route,policy,exit,seconds,kind
+AQ0,A_NEGATIVE_M05,SQ,0,88,新規実計算（初回は経路固定名の読込失敗で19秒停止→起点ファイル読込を修正して再実行）
+AF0,A_NEGATIVE_M05,F,0,96,新規実計算
+AN0,A_NEGATIVE_M05,N3,0,85,新規実計算
+BQ0,C_BASE_1PCT,SQ,0,77,新規実計算
+BF0,C_BASE_1PCT,F,0,69,新規実計算
+BN0,C_BASE_1PCT,N3,0,80,新規実計算
+IQ03,C_NEGATIVE_M05,SQ,0,103,回帰（経路指定の上書き後の既定）
+IQ04,C_NEGATIVE_M05,SQ,0,92,回帰（実効入力ダンプ追加後の既定）
+AD1,A_NEGATIVE_M05,SQ,0,97,実効入力ダンプ用（SPE_TRADE_THROUGH=2027を指定。所要時間は全期間実行と同程度で、打切りの有無は未確認。出力は実効入力ダンプのみ使用）
+CD1,C_NEGATIVE_M05,SQ,0,97,実効入力ダンプ用（同上）
+BD1,C_BASE_1PCT,SQ,0,90,実効入力ダンプ用（同上）
+IQ0/IF0/IN0,C_NEGATIVE_M05,SQ/F/N3,-,-,再利用（先行納品 c64723b3 の全OFF基準。Claude補完環境の同一スタック）

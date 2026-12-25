@@ -1,0 +1,11 @@
+PASS S1 switches default OFF 
+PASS S2 bad switch values refused 
+PASS T1 within the credit line the order is delivered in full 
+PASS T2 delivery = k*order - opening claims 
+PASS T3 claims beyond the line -> no delivery, never negative, claims kept 
+PASS T4 with constant collections deliveries settle at the collections (no cycle) last 60.0
+PASS T5 opening information only 
+PASS T6 exposure = NFC-held export claims (sold claims excluded) 
+PASS A1 current first: coupon, redemption, current in full, then oldest claim; no more than the pool paid 150.0
+PASS A2 pool short of current items: proportional, old claims get nothing 
+TOTAL 10 / 10

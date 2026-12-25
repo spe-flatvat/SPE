@@ -1,0 +1,11 @@
+--- /home/claude/m24l/before/NativeROWFunding.py	2026-12-26 04:23:19.614555054 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/NativeROWFunding.py	2026-12-26 04:23:39.597621520 +0900
+@@ -7,7 +7,7 @@
+ from extacct import Books
+ from rowfund import coupon_due, exchange_in_kind, form_bid, form_request, issue_bond, match, settle_claim
+ 
+-START = 2039
++START = int(os.getenv("SPE_ROW_FUNDING_START", "2039"))   # M24l: start year switch; default unchanged
+ RATE = .03
+ MATURITY = 5
+ TOL = 1e-8

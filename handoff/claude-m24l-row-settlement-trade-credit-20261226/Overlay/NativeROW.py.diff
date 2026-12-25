@@ -1,0 +1,23 @@
+--- /home/claude/m24l/before/NativeROW.py	2026-12-26 04:23:19.614540128 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/NativeROW.py	2026-12-26 04:23:30.915741978 +0900
+@@ -96,6 +96,20 @@
+                 continue
+             if rowcap is not None and rowcap["mode"] == "ON":
+                 cash = sum(paid[i] for i in eligible) + (lin(paid) if lineage else 0.)
++                import RowSettlement
++                if RowSettlement.alloc():   # M24l diagnostic (default OFF): current items before old claims
++                    cpn, red, cur, old_paid = RowSettlement.current_first(
++                        opening + cash, coupon, principal, {k:v for k,v in totals.items() if k in current},
++                        "proportional" if order=="PROPORTIONAL" else [k for k in ordered if k in current],
++                        old_dues, settle_by_priority)
++                    allot = {old_invoices[i]: value for i,value in old_paid}
++                    for keys, amount in ((coupons,cpn),(principals,red)):
++                        allot.update(settle_by_priority(amount, {k:totals[k] for k in keys}, keys))
++                    allot.update(cur)
++                    for key,idxs in row_groups.items():
++                        frac=allot.get(key,0.)/totals[key] if totals[key] else 0.
++                        for i in idxs:new[i]=frac*claims[i][3]
++                    continue
+                 result = reserve_waterfall(opening,cash,coupon,principal,old_dues)
+                 allot = {old_invoices[i]: value for i,value in result["claims_paid_by_year"]}
+                 for keys, amount in ((coupons,result["coupon_paid"]),(principals,result["redemption_paid"])):

@@ -1,0 +1,5 @@
+id,check,status,value
+RC1,M24k delivery 56545818: SHA256SUMS of the local originals,PASS,"45 files, 0 bad"
+RC2,M24k folder identical to the fixed commit (HEAD and work tree),PASS,git diff exit 0
+RC3,request file read at fixed commit 314870ce,PASS,5334 bytes sha256 0801f53c21b98c3db1431535fa7a4368925e818340dad1a0501cac5b13740170
+RC4,reused raw results (9 runs) = recorded M24j/M24k hashes,PASS,"819 files, 0 differ, 0 unmatched"

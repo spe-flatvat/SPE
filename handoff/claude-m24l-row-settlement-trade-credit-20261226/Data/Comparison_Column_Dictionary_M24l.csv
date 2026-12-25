@@ -1,0 +1,55 @@
+column,unit,aggregation,definition
+gdp_nominal,"trn yen, nominal",sum_2027_2055,nominal GDP
+owner_service,"trn yen, nominal",sum_2027_2055,imputed rent (owner-occupied housing service)
+market_consumption_nominal,"trn yen, nominal",sum_2027_2055,household market consumption
+npish_consumption_nominal,"trn yen, nominal",sum_2027_2055,NPISH consumption incl. CFC
+HH_housing_inv,"trn yen, nominal",sum_2027_2055,housing investment
+I_firm,"trn yen, nominal",sum_2027_2055,business investment
+I_gg,"trn yen, nominal",sum_2027_2055,government investment
+I_npish,"trn yen, nominal",sum_2027_2055,NPISH investment
+government_consumption,"trn yen, nominal",sum_2027_2055,government consumption incl. CFC
+X,"trn yen, nominal",sum_2027_2055,exports
+M,"trn yen, nominal",sum_2027_2055,imports
+net_exports,"trn yen, nominal",sum_2027_2055,X - M
+undelivered_adjustment,"trn yen, nominal",sum_2027_2055,unpaid domestic orders removed from GDP
+real_gdp_constant_price,"trn yen, 2026 prices",sum_2027_2055,"real GDP, constant base prices"
+real_gdp_current,"trn yen, 2026 prices",sum_2027_2055,"real GDP, nominal / deflator"
+capacity,"trn yen, 2026 prices",sum_2027_2055,production capacity
+capital_close,"trn yen, model units",value_2055,capital stock at year end
+fill_ratio,ratio,mean_2027_2055,capacity fill ratio (1 = no rationing)
+export_demand_order,"trn yen, nominal",sum_2027_2055,export orders before credit and capacity
+export_unfilled_credit,"trn yen, nominal",sum_2027_2055,orders not accepted: assumed credit limit
+export_unfilled_supply,"trn yen, nominal",sum_2027_2055,orders not filled: capacity
+export_delivered,"trn yen, nominal",sum_2027_2055,export sales accrued
+export_cash_current,"trn yen, nominal",sum_2027_2055,export cash received in the year of sale
+export_cash_old,"trn yen, nominal",sum_2027_2055,cash collected on earlier years' export claims
+export_cash_total,"trn yen, nominal",sum_2027_2055,all export cash (NFC and financial holders)
+nfc_claims_close,"trn yen, nominal",value_2055,NFC claims on ROW for exports
+bank_claims_close,"trn yen, nominal",value_2055,export claims held by financial institutions
+row_deposit,"trn yen, nominal",value_2055,ROW deposit
+row_restricted_deposit,"trn yen, nominal",value_2055,ROW restricted deposit
+row_claims_all,"trn yen, nominal",value_2055,all claims on ROW
+row_current_unpaid,"trn yen, nominal",sum_2027_2055,ROW current-year items left unpaid
+clr_lineage_release,"trn yen, nominal",sum_2027_2055,restricted cash released by CLR lineage (diagnostic)
+row_payments_total,"trn yen, nominal",sum_2027_2055,all ROW payments
+nfc_deposit,"trn yen, nominal",value_2055,NFC deposits
+nfc_unpaid_new,"trn yen, nominal",sum_2027_2055,NFC bills unpaid in the year
+nfc_unpaid_wages,"trn yen, nominal",sum_2027_2055,of which wages and employer contributions
+nfc_paid_wages,"trn yen, nominal",sum_2027_2055,wages and contributions paid
+nfc_paid_taxes,"trn yen, nominal",sum_2027_2055,taxes paid
+nfc_paid_dividends,"trn yen, nominal",sum_2027_2055,profit-linked dividends paid
+nfc_loans_close,"trn yen, nominal",value_2055,NFC loans
+nfc_credit_demand,"trn yen, nominal",sum_2027_2055,NFC new credit demand
+nfc_credit_approved,"trn yen, nominal",sum_2027_2055,NFC new credit approved
+nfc_principal_repaid,"trn yen, nominal",sum_2027_2055,NFC principal repaid
+bank_liquidity_cap,"trn yen, nominal",value_2055,bank lending room from liquidity
+fin_deposit,"trn yen, nominal",value_2055,financial sector settlement deposit (negative = pre-existing overdraw)
+firm_investment_unfunded,"trn yen, nominal",sum_2027_2055,investment not funded
+nominal_tax,"trn yen, nominal",sum_2027_2055,tax accrued
+gov_debt_gg,"trn yen, nominal",value_2055,general government debt
+gov_payable_close,"trn yen, nominal",value_2055,government unpaid payables (read together with debt)
+gov_unfunded_central_local,"trn yen, nominal",sum_2027_2055,central + local uncovered funding
+export_collect_share_year0,ratio,cumulative,share of 2027-2055 export sales paid in the year of sale
+export_collect_share_by_2055,ratio,cumulative,"share collected by end-2055; recent years had little time, not a final rate"
+first_year_nfc_deposit_below_1,year,first_year,first year NFC year-end deposit < 1 trn
+first_year_bank_liquidity_below_1,year,first_year,first year bank lending room from liquidity < 1 trn

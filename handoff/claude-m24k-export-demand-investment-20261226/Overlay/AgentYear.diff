@@ -1,0 +1,40 @@
+--- M24j/AgentYear.py
++++ M24k/AgentYear.py
+@@ -313,7 +313,27 @@
+         src=exact_patch(src, 'pay("NFC", "GOV", "consumption_tax", vat);',
+                         'it_, cr_, dom_, ref_ = IMPORT_SPLIT(vat, m*hh_c_r/'+f_+', IMPORT_RATE('+f_+', float(iv.get("import_tax_food_share",0.0))), '+extra_+'); '
+                         'pay("NFC", "GOV", "consumption_tax", dom_); pay("NFC", "GOV", "import_consumption_tax", it_); pay("GOV", "NFC", "consumption_tax_refund", ref_) if ref_ > 0 else None;')
+-    ns=dict(vars(behavior_run),IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate,ROUTE_TAX=ImportTax.route_tax,ROUTE_SHARES=ImportTax.route_shares())
++    import ExportDemand as XD
++    if XD.demand():   # M24k: export orders from a policy-common real path instead of the same-year nominal GDP ratio
++        src=exact_patch(src, "X = self.x_ratio * gdp", "X = EXPORT_REAL(t, self.x_ratio)*defl")
++        src=exact_patch(src, "            hh_c_r, i_hh_r, firm_r = hh_c_ok * s, i_hh_ok * s, firm_ok * s\n",
++                        "            d.update(EX_real_orders=X/defl, EX_order_nominal=X)\n"
++                        "            hh_c_r, i_hh_r, firm_r = hh_c_ok * s, i_hh_ok * s, firm_ok * s\n")
++    if XD.supply():   # M24k: capacity shortage falls on exports and private domestic demand in the same proportion
++        de_ = "Dpriv"
++        if ImportTax.mode():
++            de_ = '(Dpriv + m*hh_c_ok*(1.0-1.0/float(iv.get("import_tax_factor",1.)))/(1-m))'
++        src=exact_patch(src, "            hh_c_r, i_hh_r, firm_r = hh_c_ok * s, i_hh_ok * s, firm_ok * s\n",
++                        "            s2_ = EXPORT_SHARE(s, "+de_+", X); lost_ = X*(1.0-s2_) if s2_ != s else 0.0\n"
++                        "            d.update(RAT_unrealised_X=lost_, EX_private_only_scale=s, EX_supply_clamp=int(s <= 0.0))\n"
++                        "            X -= lost_; ext -= lost_; s = s2_\n"
++                        "            hh_c_r, i_hh_r, firm_r = hh_c_ok * s, i_hh_ok * s, firm_ok * s\n")
++    if XD.shift():    # M24k control: no consumption-to-replacement-investment shift
++        src=exact_patch(src, "            from Growth import allocate\n", "            from ExportDemand import shift_none as allocate\n")
++    if XD.npish_investment():   # M24k: NPISH investment = base-year real volume x investment price
++        src=exact_patch(src, "i_np = self.npish_i_ratio * gdp",
++                        'i_np = NPISH_VOLUME(self.npish_i_ratio)*float(iv.get("native_investment_quote",defl))')
++    ns=dict(vars(behavior_run),EXPORT_REAL=XD.real_orders,EXPORT_SHARE=XD.share,NPISH_VOLUME=XD.npish_volume,IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate,ROUTE_TAX=ImportTax.route_tax,ROUTE_SHARES=ImportTax.route_shares())
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+     return ns["BehRun"](str(anchor),str(opening),p,
+         {"hh_beh":True,"firm_beh":True,"gov_id":True}, label="M21_AGENT_ON")
+@@ -1209,6 +1229,8 @@
+                        ("RAT_unrealised_C_hh","RAT_unrealised_I_hh","RAT_unrealised_I_firm"))
+                 if IMPORT:
+                     latent+=trial.m_ratio*row["RAT_unrealised_C_hh"]*(1.-1./price_factor)
++                if "RAT_unrealised_X" in row:   # M24k shared export supply: unfilled export orders are part of latent demand
++                    latent+=(1-trial.m_ratio)*row["RAT_unrealised_X"]
+                 expenditure = row["gdp_expenditure_side"]
+                 if cash_delivery:
+                     if trade_enabled:

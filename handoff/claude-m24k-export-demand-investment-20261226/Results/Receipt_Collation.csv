@@ -1,0 +1,6 @@
+id,check,status,value
+RC1,M24j delivery 26acd490: SHA256SUMS of the local originals,PASS,"64 files, 0 bad"
+RC2,M24j folder identical to the fixed commit,PASS,git diff exit 0
+RC3,raw outputs of the 12 reused M24j runs match the hashes fixed in M24j,PASS,"1094 files, 0 bad, 0 cases without hashes"
+RC4,"M24j recorded results retained as delivered (not recomputed, FAIL not removed)",PASS,checks 33 PASS / 1 FAIL: M9_pre
+RC5,request original read at the fixed commit,PASS,6044 bytes sha256 e89c5424e76b33482b3bd30a970cf359a94ec0cfb052c51b4ed8453d0159c5f5

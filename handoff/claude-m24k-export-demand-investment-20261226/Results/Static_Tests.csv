@@ -1,0 +1,13 @@
+id,check,status,value
+T1,fixed engine statement present: X = self.x_ratio * gdp,PASS,
+T2,fixed engine statement present: i_np = self.npish_i_ratio * gdp,PASS,
+T3,"fixed engine statement present: hh_c_r, i_hh_r, firm_r = hh_c_ok * s, i_hh_ok * s, firm_ok * s",PASS,
+S1,current rule: export orders and NPISH investment move with the domestic rate alone,PASS,export range 4.772
+S2,candidates do not move,PASS,
+S3,"volume orders use only the year and the base ratio (no model outcome, no future input)",PASS,
+S4,diagnostic growth compounds from 2026,PASS,
+S5,"shared fill: same ratio for both, total filled orders unchanged",PASS,private-only 0.85 -> common 0.887500
+S6,no capacity shortage -> ratio 1 and no export shortfall,PASS,
+S7,no-shift control returns zero,PASS,
+S8,switches default OFF,PASS,
+S9,inconsistent or unknown switch values are refused,PASS,

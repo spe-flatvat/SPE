@@ -1,0 +1,54 @@
+column,unit,aggregation,definition
+gdp_nominal,"trn yen, nominal",sum_2027_2055,nominal GDP
+market_consumption_nominal,"trn yen, nominal",sum_2027_2055,household market consumption
+npish_consumption_nominal,"trn yen, nominal",sum_2027_2055,NPISH consumption incl. CFC
+HH_housing_inv,"trn yen, nominal",sum_2027_2055,housing investment
+I_firm,"trn yen, nominal",sum_2027_2055,business investment
+I_gg,"trn yen, nominal",sum_2027_2055,government investment
+I_npish,"trn yen, nominal",sum_2027_2055,NPISH investment
+X,"trn yen, nominal",sum_2027_2055,exports
+M,"trn yen, nominal",sum_2027_2055,imports
+net_exports,"trn yen, nominal",sum_2027_2055,X - M
+real_gdp_constant_price,"trn yen, 2026 prices",sum_2027_2055,"real GDP, constant base prices (household wedge removed)"
+real_gdp_constant_price_incl_npish,"trn yen, 2026 prices",sum_2027_2055,"same, also removing the NPISH wedge"
+real_gdp_current,"trn yen, 2026 prices",sum_2027_2055,"real GDP, nominal / deflator"
+capacity,"trn yen, 2026 prices",sum_2027_2055,production capacity
+capital_close,"trn yen, model units",value_2055,capital stock at year end
+fill_ratio,ratio,mean_2027_2055,capacity fill ratio (1 = no rationing)
+export_order_nominal,"trn yen, nominal",sum_2027_2055,export orders
+export_unfilled_supply,"trn yen, nominal",sum_2027_2055,export orders not filled for lack of capacity
+export_delivered_accrued,"trn yen, nominal",sum_2027_2055,export sales accrued
+export_cash_current,"trn yen, nominal",sum_2027_2055,export cash received in the year of sale
+export_unpaid_current,"trn yen, nominal",sum_2027_2055,export sales unpaid in the year
+export_order_real,"trn yen, 2026 prices",sum_2027_2055,export orders
+export_delivered_real,"trn yen, 2026 prices",sum_2027_2055,export sales
+nfc_claims_on_row,"trn yen, nominal",value_2055,NFC claims on the rest of the world
+row_deposit,"trn yen, nominal",value_2055,ROW deposit
+row_restricted_deposit,"trn yen, nominal",value_2055,ROW restricted deposit
+consumption_desired,"trn yen, nominal",sum_2027_2055,household desired consumption
+consumption_financed,"trn yen, nominal",sum_2027_2055,household financed consumption
+consumption_unrealised,"trn yen, nominal",sum_2027_2055,consumption not delivered (capacity)
+firm_replacement_wanted,"trn yen, nominal",sum_2027_2055,replacement investment wanted
+firm_expansion_wanted,"trn yen, nominal",sum_2027_2055,expansion investment wanted
+firm_orders_financed_replacement,"trn yen, nominal",sum_2027_2055,financed replacement orders
+firm_orders_financed_expansion,"trn yen, nominal",sum_2027_2055,financed expansion orders
+firm_unfunded,"trn yen, nominal",sum_2027_2055,investment not funded
+shift_to_replacement,"trn yen, nominal",sum_2027_2055,consumption capacity shifted to replacement investment
+firm_undelivered,"trn yen, nominal",sum_2027_2055,investment orders not delivered
+firm_borrow_plan,"trn yen, nominal",sum_2027_2055,planned investment borrowing
+nominal_capital_formation,"trn yen, nominal",sum_2027_2055,recorded capital formation
+npish_investment_volume,"trn yen, base prices",sum_2027_2055,NPISH investment volume
+real_capital_formation,"trn yen, base prices",sum_2027_2055,capital formation / investment price
+nominal_tax,"trn yen, nominal",sum_2027_2055,tax accrued
+nfc_credit_demand,"trn yen, nominal",sum_2027_2055,NFC new credit demand
+nfc_credit_approved,"trn yen, nominal",sum_2027_2055,NFC new credit approved
+gov_unfunded_central_local,"trn yen, nominal",sum_2027_2055,central + local uncovered funding
+gov_debt_gg,"trn yen, nominal",value_2055,general government debt
+gov_payable_close,"trn yen, nominal",value_2055,government unpaid payables
+nfc_deposit,"trn yen, nominal",value_2055,NFC deposits
+nfc_loans_close,"trn yen, nominal",value_2055,NFC loans
+case_id,-,-,"run id (Config/Cases.csv, Reused_Cases.csv)"
+price_response_eps,-,-,"0 quantity fixed, 0.5 half, 1 nominal fixed; diagnostic, not estimated"
+export_demand,-,-,"NOMINAL_GDP (current), VOLUME or PATH (diagnostic)"
+export_growth,-,-,assumed real external growth with VOLUME; diagnostic
+status,-,-,BASELINE_CURRENT_RULE or DIAGNOSTIC_CANDIDATE_NOT_ADOPTED; MISSING = not produced by the run

@@ -1,0 +1,22 @@
+case,policy,profile,label,base,broaden,growth,eps,imports,npish,routes,feedback,recovery,reference,m_consistent
+G24SQ,SQ,REUSE,SQ 現行｜数量固定,NONE,,0.0,0.0,0,0,,,,,0
+H24PQ,SQ,REUSE,SQ 現行｜中間0.5,NONE,,0.0,0.5,0,0,,,,,0
+G24BQ,SQ,REUSE,SQ 現行｜名目固定,NONE,,0.0,1.0,0,0,,,,,0
+H24AQ,SQ,REUSE,SQ 現行・比例回収,NONE,,0.0,0.0,0,0,,,PRO_RATA,,0
+H24GHQ,SQ,REUSE,SQ 現行・共通分離,HOLD,,0.0,0.0,0,0,,,,,0
+I24BQ,SQ,REUSE,SQ M24i接続のみ,NONE,,0.0,0.0,0,0,,"N3_INCOME,FIRM_DEMAND",,,0
+G24SF,F,REUSE,F 現行｜数量固定,NONE,,0.0,0.0,0,0,,,,,0
+H24PF,F,REUSE,F 現行｜中間0.5,NONE,,0.0,0.5,0,0,,,,,0
+G24BF,F,REUSE,F 現行｜名目固定,NONE,,0.0,1.0,0,0,,,,,0
+H24AF,F,REUSE,F 現行・比例回収,NONE,,0.0,0.0,0,0,,,PRO_RATA,,0
+H24GHF,F,REUSE,F 現行・共通分離,HOLD,,0.0,0.0,0,0,,,,,0
+I24BF,F,REUSE,F M24i接続のみ,NONE,,0.0,0.0,0,0,,"N3_INCOME,FIRM_DEMAND",,,0
+G24SN,N3,REUSE,N3 現行｜数量固定,NONE,,0.0,0.0,0,0,,,,,0
+H24PN,N3,REUSE,N3 現行｜中間0.5,NONE,,0.0,0.5,0,0,,,,,0
+G24BN,N3,REUSE,N3 現行｜名目固定,NONE,,0.0,1.0,0,0,,,,,0
+H24AN,N3,REUSE,N3 現行・比例回収,NONE,,0.0,0.0,0,0,,,PRO_RATA,,0
+H24GHN,N3,REUSE,N3 現行・共通分離,HOLD,,0.0,0.0,0,0,,,,,0
+I24BN,N3,REUSE,N3 M24i接続のみ,NONE,,0.0,0.0,0,0,,"N3_INCOME,FIRM_DEMAND",,,0
+I24N0Q,SQ,REUSE,SQ −0.5% 現行,NONE,,-0.005,0.0,0,0,,,,,0
+I24N0F,F,REUSE,F −0.5% 現行,NONE,,-0.005,0.0,0,0,,,,,0
+H24GRB,F,REUSE,F 現行・広基化＋還元,HOLD,"EDU,RENT",0.0,0.0,0,0,,,,,0

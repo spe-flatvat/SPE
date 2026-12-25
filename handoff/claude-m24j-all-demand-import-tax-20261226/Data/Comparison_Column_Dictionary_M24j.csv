@@ -1,0 +1,34 @@
+column,unit,aggregation,definition
+gdp_nominal,"trn yen, nominal",sum,nominal GDP
+market_consumption_nominal,"trn yen, nominal",sum,household market consumption
+npish_consumption_nominal,"trn yen, nominal",sum,NPISH consumption incl. CFC
+M,"trn yen, nominal",sum,imports in GDP
+X,"trn yen, nominal",sum,exports
+net_exports,"trn yen, nominal",sum,X - M
+price_wedge_in_gdp,"trn yen, nominal",sum,consumption-tax price wedge removed by the constant-price measure (household basis)
+npish_wedge_in_gdp,"trn yen, nominal",sum,NPISH price wedge inside GDP (not removed by the M24i measure)
+I_firm,"trn yen, nominal",sum,business investment
+HH_housing_inv,"trn yen, nominal",sum,housing investment
+I_gg,"trn yen, nominal",sum,government investment
+real_gdp_constant_price,"trn yen, 2026 prices",sum,"real GDP, constant base prices (M24i household definition)"
+real_gdp_constant_price_incl_npish,"trn yen, 2026 prices",sum,"same, also removing the NPISH wedge"
+real_gdp_current,"trn yen, 2026 prices",sum,"real GDP, current engine measure (nominal/deflator)"
+market_volume_constant_price,"trn yen, 2026 prices",sum,household market consumption volume
+import_tax_accrued,"trn yen, nominal",sum,import consumption tax posted
+import_tax_unpaid,"trn yen, nominal",sum,of which unpaid in the year
+input_credit,"trn yen, nominal",sum,"input credit (offset of liability, not cash)"
+domestic_tax_accrued,"trn yen, nominal",sum,domestic consumption tax after credit
+consumption_tax_total,"trn yen, nominal",sum,domestic + import - refund
+consumption_tax_cash,"trn yen, nominal",sum,current-year cash received
+gov_debt_gg,"trn yen, nominal",2055 value,general government debt
+gov_payable_close,"trn yen, nominal",2055 value,government unpaid payables
+nfc_deposit,"trn yen, nominal",2055 value,NFC deposits
+gov_deposit,"trn yen, nominal",2055 value,government deposits
+row_claims_on_domestic,"trn yen, nominal",2055 value,ROW claims on domestic sectors
+tax_receivable_close,"trn yen, nominal",2055 value,unpaid tax receivable
+gov_unfunded_central_local,"trn yen, nominal",sum,central + local uncovered funding
+tax_rate_standard,ratio,2055 value,standard consumption-tax rate
+case_id,-,-,"run id (Config/Cases.csv, Reused_Cases.csv)"
+price_response_eps,-,-,"0 quantity fixed, 0.5 half, 1 nominal fixed; diagnostic, not estimated"
+route_tax_posting,-,-,"OFF, STOP (share unidentified) or TEST_UPPER_BOUND"
+status,-,-,data-quality / STOP label

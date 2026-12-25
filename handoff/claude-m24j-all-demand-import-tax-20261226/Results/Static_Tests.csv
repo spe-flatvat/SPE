@@ -1,0 +1,20 @@
+id,check,status,value
+T1,fixed engine statement present: npish_c = hh_c_ok * self.npish_c_ratio,PASS,
+T2,fixed engine statement present: X = self.x_ratio * gdp,PASS,
+T3,fixed engine statement present: i_np = self.npish_i_ratio * gdp,PASS,
+T4,"fixed engine statement present: buy(""HH"", ""capex_purchase"", i_hh_r)",PASS,
+T5,"fixed engine statement present: buy(""GOV"", ""capex_purchase"", i_gg)",PASS,
+T6,"fixed engine statement present: pay(""NFC"", ""ROW"", ""import_content_of_exports"", X * m)",PASS,
+S1,current booking: HH and NPISH consumption foreign payments move with the domestic rate,PASS,"HH 7.923, NPISH 0.174"
+S2,M24i fixes HH only; NPISH consumption still moves,PASS,
+S3,M24j candidate: HH and NPISH consumption do not move,PASS,
+S4,"investment, government supplies and in-kind benefit routes carry no domestic-rate wedge",PASS,7 routes
+S5,"nominal-GDP-scaled routes (export content, NPISH investment) do move indirectly; NOT changed by the candidate",PASS,"export 1.539, NPISH capex 0.0648"
+S6,shipped route table has no shares: nothing is posted,PASS,
+S7,test shares are refused without the explicit test switch,PASS,
+S8,unidentified routes (in-kind benefits) are never posted,PASS,
+S9,gross route tax raises import tax and lowers the domestic line by the same amount; total unchanged,PASS,extra 5.934
+S10,if route tax exceeds total tax the excess is refunded once,PASS,
+S11,extra = 0 gives the M24i result bit for bit,PASS,
+S12,shift from consumption to investment: domestic orders and GDP expenditure unchanged (correction formula),PASS,max 3.6e-15
+S13,factor 1 gives the current engine shift,PASS,

@@ -1,0 +1,33 @@
+K24IQ exit=1 sec=106
+K24IF exit=1 sec=110
+K24IN exit=1 sec=80
+K24CQ exit=1 sec=105
+K24CF exit=1 sec=99
+K24CN exit=1 sec=98
+V24IQ exit=1 sec=101
+V24IF exit=1 sec=97
+V24IN exit=1 sec=97
+V24CQ exit=1 sec=96
+V24CF exit=1 sec=110
+V24CN exit=1 sec=107
+K24DQ exit=1 sec=105
+K24DF exit=1 sec=105
+K24DN exit=1 sec=103
+K24EQ exit=1 sec=103
+K24EF exit=1 sec=106
+K24EN exit=1 sec=103
+V24JQ exit=1 sec=108
+V24JF exit=1 sec=109
+V24JN exit=1 sec=108
+V24KQ exit=1 sec=102
+V24KF exit=1 sec=100
+V24KN exit=1 sec=98
+V24DQ exit=1 sec=96
+V24DF exit=1 sec=104
+V24DN exit=1 sec=100
+V24EQ exit=1 sec=78
+V24EF exit=1 sec=99
+V24EN exit=1 sec=95
+原因（K24IFを作業フォルダ保持で再実行して確認）：STOP unaccepted year 2027: iteration 1800, expenditure_residual 0.0564。
+Mだけを振替後に直すと、能力制約下で国内受注が m×振替額×(1−1/係数) だけ能力を下回り、GDPの固定点が存在しない。
+対応：振替で国内受注を保つ（消費の減少＝投資の増加÷k、k=(1−m/係数)/(1−m)）。許容差・反復上限は変更していない。30本は失敗のまま記録。

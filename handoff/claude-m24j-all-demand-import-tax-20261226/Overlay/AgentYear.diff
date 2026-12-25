@@ -1,0 +1,49 @@
+--- M24i/AgentYear.py
++++ M24j/AgentYear.py
+@@ -285,10 +285,35 @@
+                         "M_imp = m * (hh_c_r/"+f_+" + i_hh_r + firm_r + ext - domestic_payroll)")
+         src=exact_patch(src, "+ noncash_g + m * domestic_payroll", "+ noncash_g + m * domestic_payroll + m*hh_c_ok*(1.0-1.0/"+f_+")")
+         src=exact_patch(src, "/ Dpriv) if Dpriv > 0", "/ (Dpriv + m*hh_c_ok*(1.0-1.0/"+f_+")/(1-m))) if Dpriv > 0")
++        if ImportTax.m_consistent():
++            # The engine moves consumption orders to replacement investment "preserving total domestic orders". With the
++            # ex-tax household import a yen of consumption carries (1-m/f) of domestic orders and a yen of investment (1-m),
++            # so the consumption cut is gain/k, k=(1-m/f)/(1-m), and GDP imports are restated at the post-shift quantities.
++            src=exact_patch(src, "            transfer, _, _ = allocate(", "            transfer, donor_, _ = allocate(")
++            src=exact_patch(src, "            firm_r += transfer\n            hh_c_r -= transfer\n",
++                            "            k_ = (1.0-m/"+f_+")/(1.0-m) if par['gov_id'] else 1.0\n"
++                            "            transfer = min(transfer, donor_*k_); cut_ = transfer/k_\n"
++                            "            firm_r += transfer\n            hh_c_r -= cut_\n"
++                            "            if par['gov_id']:\n                M_imp += m*(transfer - cut_/"+f_+"); d['M'] = M_imp\n")
++        extra_=[]
++        if ImportTax.npish():
++            # NPISH consumption = ratio x household consumption (tax inclusive), so its foreign payment moved with the domestic rate.
++            src=exact_patch(src, 'buy("NPISH", "consumption", npish_c - (cfc["NPISH"] if par["gov_id"] else 0.0))',
++                            'n_imp = m*(npish_c/'+f_+' - cfc["NPISH"]); pay("NPISH","NFC","consumption",(npish_c - cfc["NPISH"])-n_imp); pay("NPISH","ROW","consumption_import_content",n_imp)')
++            src=exact_patch(src, "M_imp = m * (hh_c_r/"+f_+" + i_hh_r + firm_r + ext - domestic_payroll)",
++                            "M_imp = m * (hh_c_r/"+f_+" + i_hh_r + firm_r + ext - domestic_payroll) - m*npish_c*(1.0-1.0/"+f_+")")
++            src=exact_patch(src, "+ noncash_g + m * domestic_payroll + m*hh_c_ok*(1.0-1.0/"+f_+")",
++                            "+ noncash_g + m * domestic_payroll + m*hh_c_ok*(1.0-1.0/"+f_+") + m*npish_c*(1.0-1.0/"+f_+")")
++            src=exact_patch(src, "(1 - m) - ext) / (Dpriv", "(1 - m) - ext - m*npish_c*(1.0-1.0/"+f_+")/(1-m)) / (Dpriv")
++            extra_.append('IMPORT_RATE('+f_+', float(iv.get("import_tax_food_share",0.0)))*m*(npish_c/'+f_+' - cfc["NPISH"])')
++        if ImportTax.route_shares():
++            extra_.append('ROUTE_TAX(float(iv["import_tax_standard_rate"]), ROUTE_SHARES, {"HH_CAPEX":m*i_hh_r,"NFC_CAPEX":m*biz_nfc,"FIN_CAPEX":m*biz_fin,"GOV_CAPEX":m*i_gg,"NPISH_CAPEX":m*i_np,'
++                          '"GOV_SUPPLIES":m*float(iv["fiscal_supplies"]),"EXPORT_CONTENT":m*X})')
++        extra_=' + '.join(extra_) or '0.0'
+         src=exact_patch(src, 'pay("NFC", "GOV", "consumption_tax", vat);',
+-                        'it_, cr_, dom_, ref_ = IMPORT_SPLIT(vat, m*hh_c_r/'+f_+', IMPORT_RATE('+f_+', float(iv.get("import_tax_food_share",0.0)))); '
++                        'it_, cr_, dom_, ref_ = IMPORT_SPLIT(vat, m*hh_c_r/'+f_+', IMPORT_RATE('+f_+', float(iv.get("import_tax_food_share",0.0))), '+extra_+'); '
+                         'pay("NFC", "GOV", "consumption_tax", dom_); pay("NFC", "GOV", "import_consumption_tax", it_); pay("GOV", "NFC", "consumption_tax_refund", ref_) if ref_ > 0 else None;')
+-    ns=dict(vars(behavior_run),IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate)
++    ns=dict(vars(behavior_run),IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate,ROUTE_TAX=ImportTax.route_tax,ROUTE_SHARES=ImportTax.route_shares())
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+     return ns["BehRun"](str(anchor),str(opening),p,
+         {"hh_beh":True,"firm_beh":True,"gov_id":True}, label="M21_AGENT_ON")
+@@ -1142,7 +1167,7 @@
+                     iv["native_investment_quote"] = investment_quote
+                 iv["policy_merchant_price_factor"]=HouseholdPrice.budget_factor(price_factor)
+                 if IMPORT:
+-                    iv["import_tax_factor"]=price_factor; iv["import_tax_food_share"]=food_share
++                    iv["import_tax_factor"]=price_factor; iv["import_tax_food_share"]=food_share; iv["import_tax_standard_rate"]=rates[0]
+                 if cash_delivery:
+                     iv["cash_delivery_wedge"] = max(0.,delivery_wedge)
+                 if trade_enabled:

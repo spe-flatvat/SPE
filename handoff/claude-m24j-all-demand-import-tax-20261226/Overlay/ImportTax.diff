@@ -1,0 +1,77 @@
+--- M24i/ImportTax.py
++++ M24j/ImportTax.py
+@@ -10,9 +10,62 @@
+ Not identified (not modelled): goods/services split, exempt imports, customs duty and freight in the tax base, import content of
+ government / investment / NPISH / export orders as separately taxed imports, payment timing inside the year.
+ """
++import csv
+ import math
+ import os
+ 
++# M24j route registry: every import-content payment in the engine other than household market consumption (M24i).
++# class SUPPLIER_CREDITABLE: the importer is a domestic taxable supplier whose sale of the good is taxable (or zero-rated export),
++#   so import tax is creditable at the importer; it says nothing about the final buyer's own burden on the domestic purchase.
++# class UNIDENTIFIED: importer and use not identified (medical / long-term care in kind); never posted.
++ROUTES = {"HH_CAPEX": "SUPPLIER_CREDITABLE", "NFC_CAPEX": "SUPPLIER_CREDITABLE", "FIN_CAPEX": "SUPPLIER_CREDITABLE",
++          "GOV_CAPEX": "SUPPLIER_CREDITABLE", "NPISH_CAPEX": "SUPPLIER_CREDITABLE", "GOV_SUPPLIES": "SUPPLIER_CREDITABLE",
++          "EXPORT_CONTENT": "SUPPLIER_CREDITABLE", "SS_INKIND_MARKET": "UNIDENTIFIED", "SS_INKIND_NONMARKET": "UNIDENTIFIED"}
++
++
++def npish():
++    """SPE_IMPORT_NPISH=ON: NPISH consumption (a fixed multiple of household consumption, so it carries the same tax wedge) is separated too."""
++    v = os.getenv("SPE_IMPORT_NPISH", "")
++    if v not in ("", "ON"): raise ValueError("SPE_IMPORT_NPISH must be ON or unset")
++    if v and mode() != "SEPARATE": raise ValueError("SPE_IMPORT_NPISH needs SPE_IMPORT_TAX=SEPARATE")
++    return v == "ON"
++
++
++def m_consistent():
++    """SPE_IMPORT_M_CONSISTENT=ON: when consumption orders are shifted to replacement investment, preserve domestic orders with the
++    ex-tax household import and restate GDP imports at the post-shift quantities.  OFF keeps the M24i definition."""
++    v = os.getenv("SPE_IMPORT_M_CONSISTENT", "")
++    if v not in ("", "ON"): raise ValueError("SPE_IMPORT_M_CONSISTENT must be ON or unset")
++    if v and mode() != "SEPARATE": raise ValueError("SPE_IMPORT_M_CONSISTENT needs SPE_IMPORT_TAX=SEPARATE")
++    return v == "ON"
++
++
++def route_shares():
++    """Taxable-goods share of each route's import content from SPE_IMPORT_ROUTE_CSV (route,taxable_goods_share,status).
++    No share -> the route is a limited STOP and nothing is posted.  No share is built in."""
++    path = os.getenv("SPE_IMPORT_ROUTE_CSV", "")
++    if not path: return {}
++    if mode() != "SEPARATE": raise ValueError("SPE_IMPORT_ROUTE_CSV needs SPE_IMPORT_TAX=SEPARATE")
++    out = {}; seen = set()
++    for r in csv.DictReader(open(path, encoding="utf-8")):
++        k, v, st = r["route"], r["taxable_goods_share"].strip(), r["status"].strip()
++        if k not in ROUTES or k in seen: raise ValueError("unknown or repeated route " + k)
++        seen.add(k)
++        if not v: continue
++        x = float(v)
++        if ROUTES[k] != "SUPPLIER_CREDITABLE": raise ValueError("no credit rule for route " + k)
++        if not 0.0 <= x <= 1.0: raise ValueError("share out of range " + k)
++        if st == "TEST_UPPER_BOUND" and os.getenv("SPE_IMPORT_ROUTE_ALLOW_TEST") != "ON": raise ValueError("test shares need SPE_IMPORT_ROUTE_ALLOW_TEST=ON")
++        if st not in ("TEST_UPPER_BOUND", "IDENTIFIED"): raise ValueError("share without status " + k)
++        out[k] = x
++    return out
++
++
++def route_tax(rate, shares, values):
++    """Import tax on the non-price-linked routes: standard rate x taxable share x the route's import value."""
++    return math.fsum(rate * shares[k] * values[k] for k in sorted(shares))
++
++
+ COLUMNS = ("year", "policy", "separated", "price_factor", "basket_rate", "household_purchases", "import_share", "foreign_payment_household",
+            "ex_tax_import_value", "tax_wedge_in_foreign_payment", "import_tax_assessed", "import_tax_paid", "input_credit", "refund",
+            "domestic_tax_assessed", "domestic_tax_paid", "consumption_tax_total", "foreign_payment_all_imports")
+@@ -41,9 +94,10 @@
+     return (1.0 + (1.0 - food_share) * 0.10 + food_share * 0.08) * factor - 1.0
+ 
+ 
+-def split(total_tax, import_value, rate):
++def split(total_tax, import_value, rate, extra=0.0):
+     """(import tax, input credit, domestic net tax, refund).  Credit offsets liability; it never creates cash."""
+     it = rate * import_value
++    if extra: it += extra
+     if it < 0: raise ValueError("negative import tax")
+     credit = min(it, max(total_tax, 0.0))
+     return it, credit, total_tax - credit, it - credit

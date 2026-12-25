@@ -1,0 +1,6 @@
+id,check,status,value
+RC1,M24l delivery fb556604: SHA256SUMS of the local originals,PASS,"51 files, 0 bad"
+RC2,M24l folder identical to the fixed commit (HEAD and work tree),PASS,git diff exit 0
+RC3,request file read at fixed commit 8c075b50,PASS,5470 bytes sha256 f75bdc358dff79393509495dcb960959d4be1d8c96c41ff1d624ba4bd2c2f681
+RC4,applied engine code before this change = M24l overlay files,PASS,"AgentYear.py:same, ExportDemand.py:same, NativeROW.py:same, NativeROWFunding.py:same, RowSettlement.py:same"
+RC5,reused raw results (16 runs) = hashes recorded by M24l / M24h,PASS,"1447 files, 0 differ, 0 unmatched"

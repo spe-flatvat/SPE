@@ -1,0 +1,40 @@
+PASS census6.xlsx 12779 a30197fbb11615aa8173259f4bcebf809bbdd15d56dba04ab36c48f39f657feb
+PASS sna.xlsx 39281 f5bb483eb9105a8910301416409465b7c9f097789dcb1db6fde1e7c03e8c2b2f
+PASS mext2025.pdf 162516 94714644ac77869a799e14fb16a80641ae94a4a2a6d1425481b83b1191244133
+PASS mext_school2023.pdf 1230529 fe8683df425cba7882d02d0d2fa38fcbb03f439a1e0ff228c5cdc8406642fc5a
+PASS housing2023.pdf 747841 4ffbfaf126bd9d81745ed351f477210f8041b3f94dbfdf96c469c2af922ed8f2
+PASS land.html 15480 02c37e290b060706831acd4afc3482c2f89500fc05cdd2d5d48f896f452a4e14
+PASS health_detail.pdf 1221754 3051bef1ddd0ab7104fe83f351cb4ce49c2ef6a3abecde9630dbcb6d4d95c2da
+PASS io2020.xlsx 8273008 9bd0707cc33b868ac46714fa9d0d72bb9c4f1ca5356d6ca931da46c7c590884b
+PASS io_codes.xlsx 70259 de952405143da09459096cece076f23682b9f2239f92b74842b1bd96038cb883
+PASS io_domestic.xlsx 332639 96543238127895926e90f576f55c30bb338972a0f46de91d24429364d7400720
+PASS original adapter rejects diagnostic by default
+PASS original adapter accepts explicit diagnostic opt-in
+PASS original adapter rejects relabelled unseparated observation
+N1: 53 rows
+N2: 50 rows
+N3: 17 rows
+N4: 9 rows
+N5: 42 rows
+N6: 14 rows
+Data/N1.csv: OK
+Data/N2.csv: OK
+Data/N3.csv: OK
+Data/N4.csv: OK
+Data/N5.csv: OK
+Data/N6.csv: OK
+Diagnostics/M24c_EDU_Upper_Bound.csv: OK
+PASS N1: 53 observations; complete provenance; no eligible production rows
+PASS N2: 50 observations; complete provenance; no eligible production rows
+PASS N3: 17 observations; complete provenance; no eligible production rows
+PASS N4: 9 observations; complete provenance; no eligible production rows
+PASS N5: 42 observations; complete provenance; no eligible production rows
+PASS N6: 14 observations; complete provenance; no eligible production rows
+PASS 2 reported missing tuition observations retained blank; no missing-value imputation
+PASS 844626 million JPY = 0.844626 trn JPY; national Census not added to prefectures
+RETAIN M24c FAIL Y2
+RETAIN M24c FAIL Y3b
+RETAIN M24c FAIL Y4b
+Python 3.12.16
+openpyxl 3.1.5
+pdftotext version 25.03.0

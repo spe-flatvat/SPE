@@ -1,0 +1,30 @@
+--- /home/claude/m24h/before/AgentYear.py	2026-12-25 19:40:57.673390764 +0900
++++ Overlay/AgentYear.py	2026-12-25 21:00:30.771504551 +0900
+@@ -801,7 +801,8 @@
+         fbi_rows=[]
+         import TaxAudit
+         AUDIT=TaxAudit.enabled() and policy!="OFF"; audit_rows=[]
+-        import TaxSettlement, HouseholdPrice
++        import TaxSettlement, HouseholdPrice, VolumeMeasure
++        VOLUME=VolumeMeasure.enabled() and policy!="OFF"; volume_rows=[]
+         if HouseholdPrice.rule() and policy=="OFF": raise ValueError("SPE_HH_PRICE_RULE needs a policy")
+         PRICE=HouseholdPrice.enabled() and policy!="OFF"; price_rows=[]; SETTLE=None
+         CBI=None; cbi_rows=[]
+@@ -1751,6 +1752,8 @@
+                             carved_base=_r["base"],output_tax_before_input_credit=_r["output_tax"],
+                             sq_tax_moved_to_held=fbt_row["moved"],scope=_v["scope"],gross=trial_values["gross"],
+                             uncarved_tax=vat["total"],removed_tax=fbt_row["removed"],static_adjust=fbt_row["adjust"]))
++                if VOLUME:
++                    volume_rows.append(VolumeMeasure.row(year,policy,HouseholdPrice.rule() or "REAL_QUANTITY",price_factor,d,row))
+                 if PRICE:
+                     price_rows.append(HouseholdPrice.row(year,policy,price_factor,trial_values["gross"],d,row))
+                 if AUDIT:
+@@ -1795,6 +1798,8 @@
+             pd.DataFrame(fbi_rows).to_csv(eq/"F_Base_Annual.csv",index=False)
+         if SETTLE is not None:
+             pd.DataFrame(SETTLE.rows,columns=list(TaxSettlement.COLUMNS)).to_csv(eq/"Tax_Settlement_Annual.csv",index=False)
++        if VOLUME:
++            pd.DataFrame(volume_rows,columns=list(VolumeMeasure.COLUMNS)).to_csv(eq/"Volume_Measure_Annual.csv",index=False)
+         if PRICE:
+             pd.DataFrame(price_rows,columns=list(HouseholdPrice.COLUMNS)).to_csv(eq/"Price_Volume_Annual.csv",index=False)
+         if AUDIT:

@@ -1,0 +1,14 @@
+id,check,status,value
+V1,fixed quantity: constant-base-price real GDP does not move with the tax wedge,PASS,spread 0.0e+00
+V2,fixed quantity: the CURRENT real GDP (nominal / d) does move (price counted as volume),PASS,spread 33.173
+V3,fixed quantity: the M24g measure also moves (import share not handled),PASS,spread 7.923
+B1,"desired quantity = target x factor^-epsilon for epsilon 0, 0.5, 1",PASS,max 0.0e+00
+B2,financed spending never exceeds available cash; unfinanced is recorded,PASS,
+R1,current order depends on names: swapping the comparison direction moves the money,PASS,
+R2,pro rata inside the oldest year: 4:2; younger year gets nothing,PASS,
+R3,cash conserved,PASS,
+R4,zero cash: nothing recovered,PASS,
+R5,no over-recovery and no second recovery,PASS,
+R6,current claims still come before old claims,PASS,
+R7c,"relabel and reorder, chained payers (CURRENT): creditor balances change (order dependence exists)",PASS,max difference 1
+R7,"relabel and reorder, chained payers (PRO_RATA): creditor balances invariant",PASS,max difference 4.44e-16

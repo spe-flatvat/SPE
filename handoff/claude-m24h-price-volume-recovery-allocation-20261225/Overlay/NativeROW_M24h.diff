@@ -1,0 +1,18 @@
+--- /home/claude/m24h/before/NativeROW.py	2026-12-25 19:40:57.673697638 +0900
++++ Overlay/NativeROW.py	2026-12-25 21:00:30.771727459 +0900
+@@ -235,7 +235,14 @@
+                 '    funding = {s:')
+         replace("ORDER,old_map=old_map)", "ORDER,old_map=old_map,rowcap=self.rowcap_clearing)")
+     import os
+-    ns=dict(fce.Engine.step.__globals__,CLOSURE=("CLR","UNID"),clear_rows=clear_rows,ORDER=order,OLD=OLD,old_destinations=old_destinations,
++    import Recovery
++    if Recovery.mode()=="NAME_REVERSED":
++        replace('key=lambda l: (l["year"], l["payer"], l["payee"], l["item"])):',
++                'key=lambda l: (l["year"], REV(l["payer"]), REV(l["payee"]), REV(l["item"]))):')
++    elif Recovery.mode()=="PRO_RATA":
++        a=source.index("        for it in range(100):"); b=source.index("if moved <= 1e-12: break",a)+len("if moved <= 1e-12: break")
++        source=source[:a]+"        rep_y += PRO(self, y, outgo, CLOSURE, PERSONAL_PRIORITY)"+source[b:]
++    ns=dict(fce.Engine.step.__globals__,CLOSURE=("CLR","UNID"),clear_rows=clear_rows,ORDER=order,OLD=OLD,REV=Recovery.reversed_name,PRO=Recovery.pro_rata,old_destinations=old_destinations,
+             PERSONAL_PRIORITY=bool(os.getenv("SPE_PERSONAL_TAX")),CAPACITY=capacity)
+     exec(compile(source,"<fixed FCE ROW hooks>","exec"),ns)
+     return ns["step"]

@@ -1,0 +1,34 @@
+--- /home/claude/m24h/before/HouseholdPrice.py	2026-12-25 19:40:57.673583027 +0900
++++ Overlay/HouseholdPrice.py	2026-12-25 21:00:30.771671785 +0900
+@@ -1,12 +1,14 @@
+ """M24g: what the consumer-price factor does to the household NOMINAL consumption budget, and a price/volume record.  Default OFF.
+ 
+ SPE_HH_PRICE_RULE   "" (current: nominal desired = money target x price factor, i.e. the real quantity wanted is held)
++                    "PARTIAL_05" (M24h diagnostic candidate: Q = Q0 (P/P0)^-0.5, so nominal = target x factor^0.5; 0.5 is not an estimate)
+                     "NOMINAL_BUDGET" (candidate, a BEHAVIOUR assumption: the money target is spent as it is; the quantity bought moves instead)
+                     The consumer price itself (and the tax on tax-inclusive purchases) is unchanged in both.
+ SPE_PRICE_AUDIT     "ON": write Price_Volume_Annual.csv from accepted values (observation only).
+ The engine measures real output as expenditure / GDP deflator; the consumer-price factor is not in that deflator.  The column
+ real_gdp_cpi_volume is an alternative MEASUREMENT (household market purchases deflated by deflator x factor); it is not fed back.
+ """
++import math
+ import os
+ 
+ COLUMNS = ("year", "policy", "rule", "money_target", "price_factor", "budget_factor", "desired_nominal", "financed_nominal", "market_nominal",
+@@ -15,12 +17,14 @@
+ 
+ def rule():
+     v = os.getenv("SPE_HH_PRICE_RULE", "")
+-    if v not in ("", "NOMINAL_BUDGET"): raise ValueError("SPE_HH_PRICE_RULE must be NOMINAL_BUDGET or unset")
++    if v not in ("", "NOMINAL_BUDGET", "PARTIAL_05"): raise ValueError("SPE_HH_PRICE_RULE must be NOMINAL_BUDGET, PARTIAL_05 or unset")
+     return v
+ 
+ 
+ def budget_factor(price_factor):
+-    return 1.0 if rule() == "NOMINAL_BUDGET" else price_factor
++    r = rule()
++    if r == "NOMINAL_BUDGET": return 1.0
++    return math.sqrt(price_factor) if r == "PARTIAL_05" else price_factor
+ 
+ 
+ def enabled():

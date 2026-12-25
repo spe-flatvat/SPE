@@ -1,0 +1,44 @@
+<section id="m24h"><details id="m24h_box" open><summary>価格と数量の測定・家計の消費反応・回収配分（M24h・限定候補・既定OFF・非正式）</summary>
+<p class="note warn">3つの切替は別々です。測定方式は出力の評価だけ、行動仮定は家計の希望支出、回収方式は過年度債権の配分を変えます。順位づけや正式な値ではありません。実行していない組合せは表示しません。M24gの節の「CPI数量」の測定は輸入分の扱いに不整合があり、本節の基準価格の測定を併記します。</p>
+<style>#m24h_checks td,#m24h_checks th{white-space:normal;text-align:left;vertical-align:top;font-size:.8rem}#m24h_checks td:last-child{overflow-wrap:anywhere;min-width:7em}#m24h select{max-width:100%}#m24h .row label{max-width:100%}</style>
+<h2>実質GDPの差の分解（2027–55累計、兆円）</h2>
+<div class="row"><label>行動仮定 <select id="m24h_e"></select></label></div>
+<div class="scroll"><table class="fdec" id="m24h_dec"></table></div>
+<p class="note">「現行測定・数量固定」＋測定＋行動＋相互作用＝「基準価格測定・選んだ行動」。実行した経路どうしの会計分解で、因果推定ではありません。</p>
+<h2>価格・数量・名目実質（年次）</h2>
+<div class="row"><label>測定方式 <select id="m24h_m"><option value="0">基準価格（候補）</option><option value="1">現行（名目÷デフレーター）</option></select></label> <label>ケース <select id="m24h_case"></select></label></div>
+<div class="scroll"><table class="fdec" id="m24h_price"></table></div>
+<h2>対照実計算の差（累計。残高・指数は2055年）</h2>
+<div class="row"><label>区分 <select id="m24h_grp"></select></label></div>
+<div class="scroll"><table class="fdec" id="m24h_cmp"></table></div>
+<h2>過年度回収の受取先（2027–55累計、兆円）</h2>
+<div class="row"><label>回収方式の比較 <select id="m24h_pol"><option value="Q">SQ</option><option value="F">F</option><option value="N">N3</option></select></label></div>
+<div class="scroll"><table class="fdec" id="m24h_rec"></table></div>
+<p class="note">当年の請求はどの方式でも支払者ごとの比例配分です。比例回収は同じ支払者・同じ発生年の中だけで、古い年が先です。</p>
+<h2>検査（旧FAILは保持）</h2><div class="scroll"><table class="fdec" id="m24h_checks"></table></div>
+<h2>限定STOP・未裁定</h2><ul>/*STOPS*/</ul></details>
+<script>(function(){"use strict";
+const D=/*M24H*/;const $=i=>document.getElementById(i);
+const f=v=>v===null||v===undefined?"—":(Math.abs(v)<0.05?"0.0":v.toFixed(1));
+function table(id,head,rows){const t=$(id);t.textContent="";[head].concat(rows).forEach((r,i)=>{const tr=t.insertRow();r.forEach(c=>{const e=document.createElement(i?"td":"th");e.textContent=c;tr.append(e)})})}
+function opts(id,list){list.forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;$(id).append(o)})}
+opts("m24h_e",[["中間0.5","中間0.5"],["名目固定","名目固定"]]);
+function dec(){const e=$("m24h_e").value;table("m24h_dec",["比較","現行測定・数量固定","測定の効果","行動の効果","相互作用","基準価格・選んだ行動"],D.dec.filter(r=>r[1]===e).map(r=>[r[0]].concat(r.slice(2).map(f))))}
+$("m24h_e").onchange=dec;dec();
+opts("m24h_case",D.price.map((c,i)=>[i,c.label]));
+function price(){const c=D.price[+$("m24h_case").value],m=$("m24h_m").value==="0";table("m24h_price",["年","価格係数","名目GDP","実質GDP","GDPデフレーター","消費者価格","市場消費名目","同数量","希望名目","未充足"],c.rows.map(r=>[r[0],r[1].toFixed(4),f(r[2]),f(m?r[4]:r[3]),(m?r[2]/r[4]:r[2]/r[3]).toFixed(4),r[5].toFixed(4),f(r[6]),f(m?r[8]:r[7]),f(r[9]),f(r[10])]))}
+$("m24h_case").onchange=price;$("m24h_m").onchange=price;price();
+opts("m24h_grp",D.cmp.map((c,i)=>[i,c.label]));
+function cmp(){const c=D.cmp[+$("m24h_grp").value];table("m24h_cmp",["指標","差"],c.rows.map(r=>[r[0],f(r[1])]))}
+$("m24h_grp").onchange=cmp;cmp();
+function rec(){const x=D.rec[$("m24h_pol").value];table("m24h_rec",["支払者→受取・項目"].concat(x.cols),x.rows.map(r=>[r[0]].concat(r.slice(1).map(v=>v.toFixed(3)))))}
+$("m24h_pol").onchange=rec;rec();
+table("m24h_checks",["検査","判定","実測"],D.checks.map(c=>[c.id+" "+c.title,c.status,c.value]));
+if(location.search.includes("selftest")){const res=[];const ok=(n,b)=>res.push([n,!!b]);
+ D.dec.forEach(r=>ok("dec "+r[0]+r[1],Math.abs(r[2]+r[3]+r[4]+r[5]-r[6])<1e-3));
+ D.price.forEach((c,i)=>{$("m24h_case").value=i;["0","1"].forEach(m=>{$("m24h_m").value=m;price();ok("price"+i+m,$("m24h_price").rows.length===c.rows.length+1)})});
+ D.cmp.forEach((c,i)=>{$("m24h_grp").value=i;cmp();ok("cmp"+i,$("m24h_cmp").rows.length===c.rows.length+1)});
+ ["Q","F","N"].forEach(p=>{$("m24h_pol").value=p;rec();ok("rec"+p,$("m24h_rec").rows.length>1)});
+ ok("m24g section kept",!!$("m24g"));ok("no external",!document.querySelector("script[src],link[href]"));
+ const bad=res.filter(r=>!r[1]);const pre=document.createElement("pre");pre.id="m24h_selftest";pre.textContent="M24h SELFTEST "+(bad.length?"FAIL ":"PASS ")+res.length+" "+JSON.stringify(bad.slice(0,20));$("m24h").append(pre);}
+})();</script></section>

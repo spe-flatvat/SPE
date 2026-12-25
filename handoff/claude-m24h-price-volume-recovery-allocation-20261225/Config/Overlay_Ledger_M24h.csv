@@ -1,0 +1,7 @@
+file,status,switch,default,behaviour_change_when_on
+Overlay/VolumeMeasure.py,new,SPE_VOLUME_MEASURE=ON,OFF,none (measurement record; not fed back)
+Overlay/HouseholdPrice.py,modified,SPE_HH_PRICE_RULE=PARTIAL_05,OFF,household nominal target scaled by price factor^0.5 (diagnostic behaviour assumption)
+Overlay/Recovery.py,new,SPE_RECOVERY=PRO_RATA,OFF,old claims of one payer and origin year are recovered in proportion to the open balance
+Overlay/Recovery.py,new,SPE_RECOVERY=NAME_REVERSED,OFF,diagnostic only: name comparison reversed
+Overlay/NativeROW.py,modified (hook),-,-,none when SPE_RECOVERY is unset
+Overlay/AgentYear.py,modified (hook),-,-,none when switches are off

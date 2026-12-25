@@ -1,0 +1,8 @@
+case,policy,profile,label
+G0F,F,0_NOREB,F 0% 基準（再利用）
+IF0,F,M05_NOREB,F −0.5% 基準（再利用）
+G0Q,SQ,0_NOREB,SQ 0% 基準（再利用）
+C24R1,F,M05_NOREB,F −0.5% 既定OFF回帰（M24cコード・基準CSV未設定）
+C24S0,SQ,0_BASEBOUND,SQ 0% 教育上限診断（SQ不変の確認）
+C24E0,F,0_BASEBOUND,F 0% 教育上限診断
+C24EM,F,M05_BASEBOUND,F −0.5% 教育上限診断

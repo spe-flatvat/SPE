@@ -1,0 +1,20 @@
+id,check,status,value,note
+Y1,"default-OFF regression: F -0.5% with the M24c code, base CSV unset, vs X_IF0 [pre-registered Y1]",PASS,85/85 identical; extra [] [],
+Y2,"SQ invariance, BYTE level: SQ 0% with the education upper-bound CSV vs X_G0Q: only Policy_Tax.csv may differ [pre-registered Y2; expectation turned out too strict]",FAIL,11/85 identical; extra ['F_Base_Annual.csv'],"floating-point order of the carved base differs at 1e-16, the solver path differs within its 1e-8 residual tolerance; see Y2c"
+Y2c,"SQ invariance, NUMERIC level (post-hoc, no pre-set threshold): max relative difference of Kernel_ON_Annual numeric columns, C24S0 vs G0Q",INFO,"all columns 1.79e-07 (b102_current_weakness); key macro series (GDP, consumption, tax, debt) 1.31e-11","solver residual tolerance is 1e-8; differences are of solver-noise order, not a policy effect"
+Y2b,"SQ identified + held + moved SQ tax on the carved amount equals the unchanged SQ total (max abs diff, trn)",PASS,3.03e-10,
+Y3a,C24E0 vs G0F: consumption-tax accrual difference positive in every year 2027-55 (cumulative 11.12 trn; 2027-29 mean 0.089; 2033 0.315; 2034 0.417; 2035 0.593) [pre-registered],PASS,"min 0.071, max 0.593",
+Y3b,C24E0 vs G0F: yearly difference not above the SQ tax on the carved amount [pre-registered cap],FAIL,"7 years exceed, max excess 0.0070 trn","the case's own macro path differs from the baseline's (endogenous feedback), so the cap is only approximate"
+Y3c,C24E0: cumulative effect relative to the F-SQ gap is a few percent (cumulative 11.12 trn vs -270.7 trn at 0%) [pre-registered Y3],INFO,11.12 trn,
+Y4a,C24EM vs IF0: consumption-tax accrual difference positive in every year 2027-55 (cumulative 9.00 trn; 2027-29 mean 0.087; 2033 0.298; 2034 0.388; 2035 0.470) [pre-registered],PASS,"min 0.069, max 0.472",
+Y4b,C24EM vs IF0: yearly difference not above the SQ tax on the carved amount [pre-registered cap],FAIL,"8 years exceed, max excess 0.0016 trn","the case's own macro path differs from the baseline's (endogenous feedback), so the cap is only approximate"
+Y4c,C24EM: cumulative effect relative to the F-SQ gap is a few percent (cumulative 9.00 trn vs -270.7 trn at 0%) [pre-registered Y3],INFO,9.00 trn,
+Y5a,"claim roll identity, no forced extinguishment (max)",PASS,1.14e-13,4 runs
+Y5b,cash conservation (max),PASS,6.82e-13,
+Y5c,issue identity (max),PASS,1.42e-14,
+Y5d,"BOJ underwriting, reserves added, BOP financing = 0 (max abs)",PASS,0.00e+00,
+Y5e,ROW deposit roll residual (max),PASS,4.69e-13,
+Y5f_C24R1,max residual last iteration (1e-8) / max iterations (<1800) / 30 years,PASS,8.13e-09 / 78 / 2026-2055,
+Y5f_C24S0,max residual last iteration (1e-8) / max iterations (<1800) / 30 years,PASS,9.31e-09 / 101 / 2026-2055,
+Y5f_C24E0,max residual last iteration (1e-8) / max iterations (<1800) / 30 years,PASS,9.90e-09 / 72 / 2026-2055,
+Y5f_C24EM,max residual last iteration (1e-8) / max iterations (<1800) / 30 years,PASS,8.14e-09 / 80 / 2026-2055,

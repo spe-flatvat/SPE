@@ -1,0 +1,33 @@
+794a795,801
+>         FBI=None
+>         if os.getenv("SPE_F_BASE_CSV"):
+>             import FBaseInput
+>             if policy not in ("SQ","F"):
+>                 raise ValueError("SPE_F_BASE_CSV applies to policies SQ and F only")
+>             FBI=FBaseInput.load(os.environ["SPE_F_BASE_CSV"])
+>         fbi_rows=[]
+884a892,893
+>                 if FBI is not None:
+>                     return FBI.bases(gross,food_share)
+1018c1027,1028
+<                     vat_total=vat["total"]+float(held.loc[year])+max(0.,medical_vat_guess)
+---
+>                     fbi_extra=FBI.held_extra(year,gross,food_share) if FBI is not None else 0.
+>                     vat_total=vat["total"]+float(held.loc[year])+fbi_extra+max(0.,medical_vat_guess)
+1715a1726,1732
+>                 if FBI is not None:
+>                     _ex=FBI.amounts(trial_values["gross"])
+>                     for _c,_v in FBI.t.items():
+>                         fbi_rows.append(dict(year=year,policy=policy,category=_c,status=_v["status"],share=_v["share"],
+>                             period=_v["period"],numerator_source=_v["num_source"],denominator_source=_v["den_source"],
+>                             carved_base=_ex[_c],output_tax_before_input_credit=vat["by_cat"].get(_c,0.),
+>                             sq_tax_moved_to_held=trial_values["fbi_extra"],scope=_v["scope"]))
+1719,1720c1736,1737
+<                         f_acc=vat["total"]+float(held.loc[year])+max(0.,trial_values["medical_vat"])
+<                         sq_acc=tp.vat_year("SQ",year,bases(trial_values["gross"]))["total"]+float(held.loc[year])
+---
+>                         f_acc=vat["total"]+float(held.loc[year])+trial_values["fbi_extra"]+max(0.,trial_values["medical_vat"])
+>                         sq_acc=tp.vat_year("SQ",year,bases(trial_values["gross"]))["total"]+float(held.loc[year])+trial_values["fbi_extra"]
+1734a1752,1753
+>         if FBI is not None:
+>             pd.DataFrame(fbi_rows).to_csv(eq/"F_Base_Annual.csv",index=False)

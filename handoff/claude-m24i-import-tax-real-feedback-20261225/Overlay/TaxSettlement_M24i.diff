@@ -1,0 +1,11 @@
+--- /home/claude/m24i/before/TaxSettlement.py	2026-12-25 21:12:24.005710750 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/TaxSettlement.py	2026-12-25 21:12:24.057672656 +0900
+@@ -6,7 +6,7 @@
+ import os
+ from collections import defaultdict
+ 
+-TAXES = ("consumption_tax", "corporate_tax", "other_production_tax", "income_tax")
++TAXES = ("consumption_tax", "import_consumption_tax", "corporate_tax", "other_production_tax", "income_tax")
+ CONTRIB = ("employer_contribution", "household_contribution")
+ COLUMNS = ("year", "policy", "kind", "payer", "receiver", "item", "origin_year", "opening", "accrued", "current_cash", "new_unpaid",
+            "prior_recovery", "total_cash", "extinguished", "closing")

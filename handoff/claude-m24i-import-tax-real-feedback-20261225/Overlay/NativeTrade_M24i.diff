@@ -1,0 +1,10 @@
+--- /home/claude/m24i/before/NativeTrade.py	2026-12-25 21:12:24.005695492 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/NativeTrade.py	2026-12-25 21:12:24.057491850 +0900
+@@ -181,6 +181,7 @@
+ 
+ TAX_SOURCES = {
+     "consumption_tax": "MARKET_CONSUMPTION",
++    "import_consumption_tax": "MARKET_CONSUMPTION",
+     "other_production_tax": "SQ_OTHER_TAX_PRICE_INDEX",
+     "corporate_tax": "CORPORATE",
+     "income_tax": "HOUSEHOLD_INCOME",

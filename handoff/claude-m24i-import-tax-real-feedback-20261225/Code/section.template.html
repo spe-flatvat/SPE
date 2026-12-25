@@ -1,0 +1,52 @@
+<section id="m24i"><details id="m24i_box" open><summary>輸入決済・輸入消費税と内部判定への接続（M24i・限定候補・既定OFF・非正式）</summary>
+<p class="note warn">輸入決済、測定方式、内部判定、行動仮定、回収方式は別々の切替です。順位づけや正式な値ではありません。実行していない組合せは表示しません。M24hの節は固定のまま残しています。</p>
+<style>#m24i_checks td,#m24i_checks th{white-space:normal;text-align:left;vertical-align:top;font-size:.8rem}#m24i_checks td:last-child{overflow-wrap:anywhere;min-width:7em}#m24i select{max-width:100%}#m24i .row label{max-width:100%}</style>
+<h2>切替を選んで比較（2027–55累計、兆円）</h2>
+<div class="row"><label>輸入決済・税額控除 <select id="m24i_imp"><option value="0">現行（税込×輸入割合）</option><option value="1">分離（税抜を海外へ・輸入税を政府へ）</option></select></label>
+<label>内部判定 <select id="m24i_fb"><option value="">接続なし</option><option value="N3_INCOME,FIRM_DEMAND">N3所得＋企業需要</option><option value="N3_INCOME">N3所得のみ</option><option value="FIRM_DEMAND">企業需要のみ</option></select></label>
+<label>行動仮定 <select id="m24i_eps"><option value="0">数量固定</option><option value="0.5">中間0.5</option><option value="1">名目固定</option></select></label>
+<label>回収方式 <select id="m24i_rec"><option value="">名称順</option><option value="PRO_RATA">比例</option></select></label>
+<label>測定方式 <select id="m24i_mea"><option value="1">基準価格（候補）</option><option value="0">現行（名目÷デフレーター）</option></select></label></div>
+<div class="scroll"><table class="fdec" id="m24i_pick"></table></div>
+<h2>年次比較</h2>
+<div class="row"><label>政策 <select id="m24i_pol"><option value="Q">SQ</option><option value="F">F</option><option value="N">N3</option></select></label> <label>指標 <select id="m24i_met"></select></label></div>
+<p class="note">上の切替で選んだ組合せと、現行（すべてOFF）を並べます。</p>
+<div class="scroll"><table class="fdec" id="m24i_year"></table></div>
+<h2>実質GDP差の分解（基準価格、累計）</h2>
+<div class="scroll"><table class="fdec" id="m24i_dec"></table></div>
+<p class="note">現行測定＋測定＋輸入分離＋内部接続＝基準価格（分離・接続）。この順に足した会計分解で、順序に依存し、因果推定ではありません。</p>
+<h2>対照実計算の差（累計。残高・指数は2055年）</h2>
+<div class="row"><label>区分 <select id="m24i_grp"></select></label></div>
+<div class="scroll"><table class="fdec" id="m24i_cmp"></table></div>
+<h2>検査（旧FAILは保持）</h2><div class="scroll"><table class="fdec" id="m24i_checks"></table></div>
+<h2>限定STOP・未裁定</h2><ul>/*STOPS*/</ul></details>
+<script>(function(){"use strict";
+const D=/*M24I*/;const $=i=>document.getElementById(i);
+const f=v=>v===null||v===undefined?"—":(Math.abs(v)<0.05?"0.0":v.toFixed(1));
+function table(id,head,rows){const t=$(id);t.textContent="";[head].concat(rows).forEach((r,i)=>{const tr=t.insertRow();r.forEach(c=>{const e=document.createElement(i?"td":"th");e.textContent=c;tr.append(e)})})}
+function opts(id,list){list.forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;$(id).append(o)})}
+const key=(p,i,fb,e,r)=>[p,i,fb,e,r].join("|");
+function find(p){return D.combo[key(p,$("m24i_imp").value,$("m24i_fb").value,$("m24i_eps").value,$("m24i_rec").value)]}
+opts("m24i_met",D.metrics);
+function series(c,m){if(m==="real")m=$("m24i_mea").value==="1"?"real_c":"real_o";return c[m]}
+function pick(){const rows=[];const base=[["名目GDP","gdp"],["実質GDP","real"],["純輸出","nx"],["海外への輸入支払","imports"],["輸入消費税","itax"],["消費税（国内＋輸入）","vat"],["政府債務（2055年）","debt",1],["政府資金不足","unfunded"],["租税の未収残高（2055年）","taxrec",1]];
+ const c={},has=[];["Q","F","N"].forEach(p=>c[p]=find(p));
+ base.forEach(([l,m,stock])=>{const v={};["Q","F","N"].forEach(p=>{const s=c[p]?series(c[p],m):null;v[p]=s?(stock?s[s.length-1]:s.reduce((a,b)=>a+b,0)):null});rows.push([l,f(v.Q),f(v.F),f(v.N),v.F===null||v.Q===null?"—":f(v.F-v.Q),v.N===null||v.Q===null?"—":f(v.N-v.Q)])});
+ table("m24i_pick",["指標","SQ","F","N3","F−SQ","N3−SQ"],rows);year()}
+function year(){const p=$("m24i_pol").value,c=find(p),b=D.combo[key(p,"0","","0","")],m=$("m24i_met").value;
+ if(!c){table("m24i_year",["年","この組合せは未実行"],[]);return}
+ const x=series(c,m),y=series(b,m);table("m24i_year",["年","現行","選択","差"],D.years.map((yr,i)=>[yr,f(y[i]),f(x[i]),f(x[i]-y[i])]))}
+["m24i_imp","m24i_fb","m24i_eps","m24i_rec","m24i_mea"].forEach(i=>$(i).onchange=pick);$("m24i_pol").onchange=year;$("m24i_met").onchange=year;pick();
+table("m24i_dec",["比較","行動","現行測定","測定","輸入分離","内部接続","基準価格・分離・接続"],D.dec.map(r=>[r[0],r[1]].concat(r.slice(2).map(f))));
+opts("m24i_grp",D.cmp.map((c,i)=>[i,c.label]));
+function cmp(){const c=D.cmp[+$("m24i_grp").value];table("m24i_cmp",["指標","差"],c.rows.map(r=>[r[0],f(r[1])]))}
+$("m24i_grp").onchange=cmp;cmp();
+table("m24i_checks",["検査","判定","実測"],D.checks.map(c=>[c.id+" "+c.title,c.status,c.value]));
+if(location.search.includes("selftest")){const res=[];const ok=(n,b)=>res.push([n,!!b]);
+ D.dec.forEach(r=>ok("dec "+r[0]+r[1],Math.abs(r[2]+r[3]+r[4]+r[5]-r[6])<1e-3));
+ let n=0;for(const i of ["0","1"])for(const fb of ["","N3_INCOME,FIRM_DEMAND","N3_INCOME","FIRM_DEMAND"])for(const e of ["0","0.5","1"])for(const r of ["","PRO_RATA"]){$("m24i_imp").value=i;$("m24i_fb").value=fb;$("m24i_eps").value=e;$("m24i_rec").value=r;pick();n+=$("m24i_pick").rows.length===10}
+ ok("switches",n===48);D.cmp.forEach((c,i)=>{$("m24i_grp").value=i;cmp();ok("cmp"+i,$("m24i_cmp").rows.length===c.rows.length+1)});
+ $("m24i_imp").value="0";$("m24i_fb").value="";$("m24i_eps").value="0";$("m24i_rec").value="";pick();
+ ok("m24h section kept",!!$("m24h"));ok("no external",!document.querySelector("script[src],link[href]"));
+ const bad=res.filter(r=>!r[1]);const pre=document.createElement("pre");pre.id="m24i_selftest";pre.textContent="M24i SELFTEST "+(bad.length?"FAIL ":"PASS ")+res.length+" "+JSON.stringify(bad.slice(0,20));$("m24i").append(pre);}
+})();</script></section>

@@ -1,0 +1,26 @@
+--- /home/claude/m24i/before/VolumeMeasure.py	2026-12-25 21:12:24.005682502 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/VolumeMeasure.py	2026-12-25 21:12:24.057198904 +0900
+@@ -24,17 +24,18 @@
+     return v == "ON"
+ 
+ 
+-def measure(gdp_nominal, market, import_share, factor, deflator):
+-    """(price wedge inside nominal GDP, real GDP at constant base prices)."""
+-    wedge = (1.0 - import_share) * market * (1.0 - 1.0 / factor)
++def measure(gdp_nominal, market, import_share, factor, deflator, separated=False):
++    """(price wedge inside nominal GDP, real GDP at constant base prices).  separated: imports are already booked ex tax (M24i)."""
++    wedge = (1.0 if separated else 1.0 - import_share) * market * (1.0 - 1.0 / factor)
+     return wedge, (gdp_nominal - wedge) / deflator
+ 
+ 
+ def row(year, policy, behaviour, factor, deflator, accepted):
+     g, c, m = accepted["gdp_nominal"], accepted["HH_market_consumption"], accepted["import_leak_share"]
+-    wedge, real = measure(g, c, m, factor, deflator)
++    separated = os.getenv("SPE_IMPORT_TAX", "") == "SEPARATE"
++    wedge, real = measure(g, c, m, factor, deflator, separated)
+     return dict(year=year, policy=policy, behaviour=behaviour, price_factor=factor, deflator=deflator, import_share=m,
+-                market_consumption_nominal=c, market_imports_nominal=m * c, gdp_nominal=g,
++                market_consumption_nominal=c, market_imports_nominal=m * c / factor if separated else m * c, gdp_nominal=g,
+                 gdp_components_residual=g - math.fsum(s * accepted[k] for k, s in COMPONENTS) + float(accepted.get("cash_delivery_unpaid_domestic_orders") or 0.0), price_wedge_in_gdp=wedge,
+                 real_gdp_current=g / deflator, real_gdp_constant_price=real, gdp_deflator_current=deflator, gdp_deflator_constant_price=g / real,
+                 market_price_index=deflator * factor, market_volume_current=c / deflator, market_volume_constant_price=c / (deflator * factor),

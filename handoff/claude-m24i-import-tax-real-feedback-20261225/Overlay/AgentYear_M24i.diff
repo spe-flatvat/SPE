@@ -1,0 +1,97 @@
+--- /home/claude/m24i/before/AgentYear.py	2026-12-25 21:12:24.005598588 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/AgentYear.py	2026-12-25 21:12:24.055422601 +0900
+@@ -276,7 +276,19 @@
+             if Ytot_dem > gross_order_ceiling:""")
+         src=exact_patch(src,"(gdp - noncash_g - m * domestic_payroll) / (1 - m) - ext",
+                         "(gross_order_ceiling - noncash_g - m * domestic_payroll) / (1 - m) - ext")
+-    ns=dict(vars(behavior_run))
++    import ImportTax
++    if ImportTax.mode():
++        f_ = 'float(iv.get("import_tax_factor",1.))'
++        src=exact_patch(src, 'buy("HH", "consumption_incl_vat", hh_c_r)',
++                        'hh_imp = m*hh_c_r/'+f_+'; pay("HH","NFC","consumption_incl_vat",hh_c_r-hh_imp); pay("HH","ROW","consumption_incl_vat_import_content",hh_imp)')
++        src=exact_patch(src, "M_imp = m * (hh_c_r + i_hh_r + firm_r + ext - domestic_payroll)",
++                        "M_imp = m * (hh_c_r/"+f_+" + i_hh_r + firm_r + ext - domestic_payroll)")
++        src=exact_patch(src, "+ noncash_g + m * domestic_payroll", "+ noncash_g + m * domestic_payroll + m*hh_c_ok*(1.0-1.0/"+f_+")")
++        src=exact_patch(src, "/ Dpriv) if Dpriv > 0", "/ (Dpriv + m*hh_c_ok*(1.0-1.0/"+f_+")/(1-m))) if Dpriv > 0")
++        src=exact_patch(src, 'pay("NFC", "GOV", "consumption_tax", vat);',
++                        'it_, cr_, dom_, ref_ = IMPORT_SPLIT(vat, m*hh_c_r/'+f_+', IMPORT_RATE('+f_+', float(iv.get("import_tax_food_share",0.0)))); '
++                        'pay("NFC", "GOV", "consumption_tax", dom_); pay("NFC", "GOV", "import_consumption_tax", it_); pay("GOV", "NFC", "consumption_tax_refund", ref_) if ref_ > 0 else None;')
++    ns=dict(vars(behavior_run),IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate)
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+     return ns["BehRun"](str(anchor),str(opening),p,
+         {"hh_beh":True,"firm_beh":True,"gov_id":True}, label="M21_AGENT_ON")
+@@ -801,7 +813,9 @@
+         fbi_rows=[]
+         import TaxAudit
+         AUDIT=TaxAudit.enabled() and policy!="OFF"; audit_rows=[]
+-        import TaxSettlement, HouseholdPrice, VolumeMeasure
++        import TaxSettlement, HouseholdPrice, VolumeMeasure, ImportTax
++        IMPORT=ImportTax.mode() if policy!="OFF" else ""; FEEDBACK=ImportTax.feedback() if policy!="OFF" else (); IMPORT_AUDIT=ImportTax.enabled() and policy!="OFF"
++        import_rows=[]; import_lines=[]; prev_volume=580.0
+         VOLUME=VolumeMeasure.enabled() and policy!="OFF"; volume_rows=[]
+         if HouseholdPrice.rule() and policy=="OFF": raise ValueError("SPE_HH_PRICE_RULE needs a policy")
+         PRICE=HouseholdPrice.enabled() and policy!="OFF"; price_rows=[]; SETTLE=None
+@@ -1127,6 +1141,8 @@
+                 if INVEST_MODE:
+                     iv["native_investment_quote"] = investment_quote
+                 iv["policy_merchant_price_factor"]=HouseholdPrice.budget_factor(price_factor)
++                if IMPORT:
++                    iv["import_tax_factor"]=price_factor; iv["import_tax_food_share"]=food_share
+                 if cash_delivery:
+                     iv["cash_delivery_wedge"] = max(0.,delivery_wedge)
+                 if trade_enabled:
+@@ -1166,6 +1182,8 @@
+                 row=trial.rows[-1]
+                 latent=row["gdp_expenditure_side"]+(1-trial.m_ratio)*sum(row[k] for k in
+                        ("RAT_unrealised_C_hh","RAT_unrealised_I_hh","RAT_unrealised_I_firm"))
++                if IMPORT:
++                    latent+=trial.m_ratio*row["RAT_unrealised_C_hh"]*(1.-1./price_factor)
+                 expenditure = row["gdp_expenditure_side"]
+                 if cash_delivery:
+                     if trade_enabled:
+@@ -1612,6 +1630,11 @@
+                 trial.st["gap"] = real*d - expenditure
+                 trial.st["Yr"] = real
+                 trial.st["g"] = real / annual[-1]["real_gdp"] - 1.
++                if "FIRM_DEMAND" in FEEDBACK:
++                    volume_=VolumeMeasure.measure(expenditure,row["HH_market_consumption"],row["import_leak_share"],price_factor,d,bool(IMPORT))[1]
++                    trial.st["Yr"] = volume_
++                    trial.st["g"] = volume_ / prev_volume - 1.
++                    prev_volume = volume_
+                 row.update(cash_delivery_gdp_expenditure=expenditure,
+                            cash_delivery_household_consumption=row["HH_consumption"]-losses["household_orders"],
+                            cash_delivery_formation_real=invest,
+@@ -1725,10 +1748,10 @@
+             capture_financial_movements(trial.led)
+             if policy!="OFF":
+                 n3_state=next_n3
+-                income_history[year]=row["HH_cash_resource"]/d
++                income_history[year]=row["HH_cash_resource"]/(d*price_factor if "N3_INCOME" in FEEDBACK else d)
+                 vat=trial_values["vat"]
+                 fbt_row=trial_values["cbt"] or trial_values["fbt"]
+-                cash_tax=[r for r in tax_sources(year,trial.cash_result) if r["source"]=="consumption_tax"]
++                cash_tax=[r for r in tax_sources(year,trial.cash_result) if r["source"] in ("consumption_tax","import_consumption_tax")]
+                 policy_rows.append(dict(year=year,policy=policy,rate_standard=rates[0],rate_food=rates[1],
+                     n3_planned=tp.rate_n3_planned(year) if policy=="N3" else None,
+                     n3_reason=reason,n3_prior_growth=growth,n3_queue=repr(n3_state["queue"]),
+@@ -1752,6 +1775,9 @@
+                             carved_base=_r["base"],output_tax_before_input_credit=_r["output_tax"],
+                             sq_tax_moved_to_held=fbt_row["moved"],scope=_v["scope"],gross=trial_values["gross"],
+                             uncarved_tax=vat["total"],removed_tax=fbt_row["removed"],static_adjust=fbt_row["adjust"]))
++                if IMPORT_AUDIT:
++                    r_,l_=ImportTax.records(year,policy,price_factor,food_share,row["HH_market_consumption"],row["import_leak_share"],trial.cash_result["ledger"])
++                    import_rows.append(r_); import_lines.extend(l_)
+                 if VOLUME:
+                     volume_rows.append(VolumeMeasure.row(year,policy,HouseholdPrice.rule() or "REAL_QUANTITY",price_factor,d,row))
+                 if PRICE:
+@@ -1798,6 +1824,9 @@
+             pd.DataFrame(fbi_rows).to_csv(eq/"F_Base_Annual.csv",index=False)
+         if SETTLE is not None:
+             pd.DataFrame(SETTLE.rows,columns=list(TaxSettlement.COLUMNS)).to_csv(eq/"Tax_Settlement_Annual.csv",index=False)
++        if IMPORT_AUDIT:
++            pd.DataFrame(import_rows,columns=list(ImportTax.COLUMNS)).to_csv(eq/"Import_Tax_Annual.csv",index=False)
++            pd.DataFrame(import_lines).to_csv(eq/"Import_Transactions_Annual.csv",index=False)
+         if VOLUME:
+             pd.DataFrame(volume_rows,columns=list(VolumeMeasure.COLUMNS)).to_csv(eq/"Volume_Measure_Annual.csv",index=False)
+         if PRICE:

@@ -1,0 +1,8 @@
+--- /home/claude/m24i/before/NativeRebate.py	2026-12-25 21:12:24.005722538 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/NativeRebate.py	2026-12-25 21:12:24.058622614 +0900
+@@ -80,4 +80,4 @@
+         self.src[year] = (max(0.0, float(f_cash)), max(0.0, float(ref_cash)), max(0.0, float(overlap)))
+ 
+ 
+-TAX4 = ("consumption_tax", "corporate_tax", "income_tax", "other_production_tax")
++TAX4 = ("consumption_tax", "import_consumption_tax", "corporate_tax", "income_tax", "other_production_tax")

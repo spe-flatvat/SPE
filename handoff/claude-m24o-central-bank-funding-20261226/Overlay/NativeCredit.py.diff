@@ -1,0 +1,64 @@
+--- before/NativeCredit.py	2026-12-26 06:29:19.493186900 +0900
++++ /home/claude/spe/handoff/claude-m24o-central-bank-funding-20261226/Overlay/NativeCredit.py	2026-12-26 06:46:27.103037455 +0900
+@@ -24,7 +24,7 @@
+     equity_ratio = item("FIN_ALL", "Ea/L") / item("FIN_ALL", "Z/A")
+     liquidity_ratio = reserves / deposits
+     params = dict(leak=P0["leak"], k_min=equity_ratio * (1 if mode == "CAPITAL" else .5),
+-                  liq_min=liquidity_ratio * (1 if mode == "LIQUIDITY" else .5),
++                  liq_min=liquidity_ratio * (1 if mode == "LIQUIDITY" or os.getenv("SPE_LIQ_STRESS") == "ON" else .5),
+                   existing_credit_frame_on=mode == "FUND", rate_hh=0., rate_nfc=0., rate_dep=0.)
+     loans = ledger.A["FIN"]["LOAN"]
+     bonds = ledger.A["FIN"]["BOND"]
+@@ -181,6 +181,9 @@
+     reserve_scope = os.getenv("SPE_RESERVE_SCOPE", "")
+     if reserve_scope not in ("", "ONUS") or (reserve_scope and not liquidity_mode):
+         raise ValueError(("Unsupported SPE_RESERVE_SCOPE", reserve_scope))
++    custody = os.getenv("SPE_CUSTODY_SCOPE", "")
++    if custody not in ("", "LIABILITY") or (custody and not reserve_scope):
++        raise ValueError(("Unsupported SPE_CUSTODY_SCOPE", custody))
+     if liquidity_mode:
+         from NativeBankIncome import MODE as income_mode, ITEMS, signed_cash
+         from NativeLiquidity import cash_components, facility
+@@ -199,7 +202,7 @@
+             # M24n diagnostic switch (default OFF): payments between FIN and a model
+             # depositor move deposit liabilities only, never the reserve proxy.
+             from NativeLiquidity import on_us_scope
+-            flows, x["cash_net_fin"] = on_us_scope(flows)
++            flows, x["cash_net_fin"] = on_us_scope(flows, custody == "LIABILITY")
+             x["onus"] = True
+         x["bank_cb_mode"] = liquidity_mode
+         # National facility terms are documented. The simulated aggregate has no award,
+@@ -209,6 +212,14 @@
+         x["facility_draw"] = 0. if contract is None else contract["approved"]
+         if x["facility_draw"]:
+             raise ValueError("No verified native institution counterparty")
++    operations, cb = (), {}
++    if os.getenv("SPE_CB_FACILITY", "") or os.getenv("SPE_CB_PURCHASE", ""):
++        import NativeCBOps
++        assert choice and liquidity_mode and "government_voluntary" in choice
++        probe, _ = step(dict(x, **choice), session.p, base)
++        operations, cb = NativeCBOps.plan(x, choice, session.p, base, probe, trial.fin_sector_book)
++        x["cash_net_fin"] += sum(value for _, value in operations)
++        x["retention_fin"] -= cb["cb_interest"]
+     screen, _ = step(dict(x, **choice), session.p, base)
+     if choice:
+         trial.cash_result["credit_choice"] = screen["choice"]
+@@ -233,6 +244,9 @@
+                   legacy_open_nfc=base["loans_nfc"]-base["inc_nfc"],
+                   legacy_open_hh=base["loans_hh"]-base["inc_hh"])
+     result.update(cr_info)
++    if cb:
++        result.update(cb)
++        session._t[2]["cb_loan"] = cb["cb_loan_close"]
+     if bank_mode:
+         result.update(screen["choice"]["meta"]["bank_screen"])
+         result.update(bank_cash_flow=x["cash_net_fin"],
+@@ -247,7 +261,7 @@
+                       dividend_invoice_close=fin["explicit_dividend_close"],
+                       consolidated_fin_bonds=ledger.A["FIN"]["BOND"],
+                       fin_bond_excluded_pension=ledger.A["FIN"]["BOND"]-outcome["bonds_close"])
+-        trial_record(trial, result, flows, bool(reserve_scope))
++        trial_record(trial, result, flows, bool(reserve_scope), operations)
+     controls = [screen["approved_hh"], screen["approved_nfc"],
+                 outcome["principal_hh"], outcome["principal_nfc"],
+                 base["inc_hh"], base["inc_nfc"], outcome["dividend_limit"]]

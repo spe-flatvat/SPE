@@ -1,0 +1,12 @@
+--- before/AgentYear.py	2026-12-26 06:29:19.493448157 +0900
++++ /home/claude/spe/handoff/claude-m24o-central-bank-funding-20261226/Overlay/AgentYear.py	2026-12-26 06:46:27.103386906 +0900
+@@ -1643,6 +1643,9 @@
+                     closed_book=CB.close(closed_book,cb_trace,cb_next)
+                     cb_rows.append(dict(cb_trace,year=year,treasury_posted=cb_receipt))
+                     cb_entries.extend((year,*line) for line in cb_journal)
++                if os.getenv("SPE_CB_FACILITY") or os.getenv("SPE_CB_PURCHASE"):
++                    import NativeCBOps
++                    closed_book = NativeCBOps.close(closed_book, credit_result)
+                 sector_session.trial(year,closed_book)
+                 sector_session.commit()
+                 trial.fin_sector_book=sector_session.committed[year]

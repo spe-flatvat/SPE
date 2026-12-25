@@ -1,0 +1,9 @@
+id,check,status,value
+RC1,M24n delivery d3b7b29a: SHA256SUMS of the local originals,PASS,"44 files, 0 bad"
+RC2,M24n folder identical to the fixed commit (HEAD and work tree),PASS,git diff exit 0
+RC3,request file read at fixed commit 5f764481,PASS,3350 bytes sha256 c319a4947f47416bf6225ce2d78c2e9f2daf1def477be97acc69c6bac5f6e13c
+RC4,code before this change = M24n overlay,PASS,"NativeCredit.py:same, fin_credit.py:same, NativeLiquidity.py:same"
+RC4b,delivered Overlay = code used by the final runs,PASS,"NativeCredit.py:same, NativeLiquidity.py:same, NativeCB.py:same, NativeCBOps.py:same, AgentYear.py:same"
+RC5_MNRQ,reused raw results of MNRQ = hashes recorded in M24n,PASS,"91 files, 0 differ, 0 missing"
+RC5_MNRF,reused raw results of MNRF = hashes recorded in M24n,PASS,"91 files, 0 differ, 0 missing"
+RC5_MNRN,reused raw results of MNRN = hashes recorded in M24n,PASS,"91 files, 0 differ, 0 missing"

@@ -1,0 +1,17 @@
+sector,instrument,asset,liability,source,note
+BANK,BOND,663.3775035570002,0.0,Sector_Book 2026,collateral / sale source of the candidates
+BANK,LOAN,1007.972697187861,0.0,Sector_Book 2026,
+BANK,DEP,0.0,1510.079790350038,Sector_Book 2026,deposit liability
+BANK,FUND,0.0,345.697467,Sector_Book 2026,
+BANK,RESERVES,394.859,0.0,Sector_Book 2026,sector book; separate from the engine proxy
+BOJ,BOND,394.859,0.0,Sector_Book 2026,no redemption or new purchase in the base
+BOJ,RESERVES,0.0,394.859,Sector_Book 2026,constant unless a candidate runs
+INS_PENSION,BOND,233.585033,0.0,Sector_Book 2026,held by insurer and pension
+INS_PENSION,FUND,0.0,233.585033,Sector_Book 2026,
+GOV,BOND,0.0,1319.1226365570003,Sector_Book 2026,issue and market allocation connected
+HH,DEP,1073.7786667407847,0.0,Sector_Book 2026,deposit asset of households
+HH,POLICY_FUND_SCOPE,233.585033,0.0,Sector_Book 2026,
+BANK_ENGINE,RESERVE_PROXY,397.4357451750403,,Credit_Annual 2027 opening,drives lending and bond purchases
+BANK_ENGINE,DEPOSITS,,1510.079790350038,Credit_Annual 2027 opening,
+BANK_ENGINE,FIRM_LOANS,592.1435,,Credit_Annual 2027 opening,
+BOJ,COUPON_CUSTODY_OPENING_2027,0.0,,BOJ_Annual 2027,paid to government as tax and remittance when due

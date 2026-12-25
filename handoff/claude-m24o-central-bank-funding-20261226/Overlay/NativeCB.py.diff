@@ -1,0 +1,39 @@
+--- before/NativeCB.py	2026-12-26 06:29:19.493502695 +0900
++++ /home/claude/spe/handoff/claude-m24o-central-bank-funding-20261226/Overlay/NativeCB.py	2026-12-26 06:46:27.103184452 +0900
+@@ -20,7 +20,11 @@
+     other=get(book,"INS_PENSION","COUPON_CUSTODY","A")
+     bank=get(book,"BANK","COUPON_CUSTODY","L")
+     reserves=get(book,"BOJ","RESERVES","L")
+-    if abs(custody+other-bank)>TOL or reserves!=394.859:
++    scope = reserves == 394.859
++    if os.getenv("SPE_CB_FACILITY") or os.getenv("SPE_CB_PURCHASE"):
++        import NativeCBOps
++        scope = abs(NativeCBOps.untracked_reserves(book)-394.859) <= TOL
++    if abs(custody+other-bank)>TOL or not scope:
+         raise ValueError("Unconfirmed custody counterpart or reserve scope")
+     cash=max(0.,custody)
+     accrued,paid=coupon["BOJ"]
+@@ -34,7 +38,11 @@
+             raise ValueError("Finite set-off path requires diagnostic authorization")
+         setoff=min(cash,interest_due)
+         cash-=setoff
+-    income=C.income_statement(accrued,0.,ir,0.,0.,prior["loss"],TAX)
++    facility_income=0.
++    if os.getenv("SPE_CB_FACILITY"):
++        import NativeCBOps
++        facility_income=NativeCBOps.RATE*get(book,"BOJ","BOJLOAN","A")   # interest on last year's loan, paid this year
++    income=C.income_statement(accrued,facility_income,ir,0.,0.,prior["loss"],TAX)
+     app=C.appropriation(income["surplus"],LEGAL)
+     tax_due=prior["tax_due"]+income["tax"]
+     tax_paid=min(tax_due,cash)
+@@ -57,6 +65,10 @@
+     record("COUPON_ACCRUAL","BOJ_GOV",C.coupon_accrual_entries(accrued))
+     record("COUPON_CASH","EXISTING_FCE",C.coupon_cash_entries(paid))
+     record("INTEREST_ACCRUAL","BOJ_BANK",C.interest_accrual_entries(ir))
++    if facility_income:
++        record("FACILITY_INTEREST_CASH","RESERVE_DEBIT",[
++            ("BOJ","RESERVES","L",-facility_income),("BOJ","EQ","L",facility_income),
++            ("BANK","RESERVES","A",-facility_income),("BANK","EQ","L",-facility_income)])
+     record("INTEREST_SETOFF","EXISTING_CUSTODY",[
+         ("BOJ","CUSTODY","A",-setoff),("BANK","CUSTODY","L",-setoff),
+         ("BOJ","INT_PAYABLE","L",-setoff),("BANK","INT_RECV","A",-setoff)])

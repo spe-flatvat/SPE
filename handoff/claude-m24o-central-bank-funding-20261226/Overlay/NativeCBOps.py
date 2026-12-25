@@ -1,0 +1,73 @@
+"""Two separate central-bank candidates for the bank reserve proxy (diagnostic, default OFF, not adopted).
+
+SPE_CB_FACILITY=ON  secured one-year loan against the bank's own government bonds, repaid the next year and drawn again if needed.
+SPE_CB_PURCHASE=ON  secondary-market purchase of government bonds from the bank; never a primary subscription.
+Both are sized by the shortage against this year's actual eligible demand: without demand or shortage nothing is supplied."""
+import os
+
+import fin_sector as F
+from NativeSector import BOJ_PAIR
+
+RATE = .015             # complementary deposit facility rate from 2026-12-21, held constant (assumption)
+HAIRCUT_RATIO = .93     # lowest value ratio for government bonds (over 30 years); the model has no maturities (assumption)
+PURCHASE_CAP = 24.0     # 12 x about 2 trillion yen a month, the announced pace from April 2027, held constant (assumption)
+
+
+def modes():
+    facility, purchase = os.getenv("SPE_CB_FACILITY", ""), os.getenv("SPE_CB_PURCHASE", "")
+    if facility not in ("", "ON") or purchase not in ("", "ON") or (facility and purchase):
+        raise ValueError("choose at most one central-bank candidate")
+    return bool(facility), bool(purchase)
+
+
+def plan(x, choice, p, base, probe, book):
+    facility, purchase = modes()
+    cost = p["liq_min"] + p["leak"]
+    demand = (min(x["demand_hh"], probe["cap_borrower_hh"]) + min(x["demand_nfc"], probe["cap_borrower_nfc"])
+              + choice["government_voluntary"])
+    # the same budget the portfolio sees: screen headroom plus purchases already inside deposits
+    available = probe["signed_liquidity_at_screen"] + cost * (choice["government_purchase"] + choice["external_actual"])
+    repay = base.get("cb_loan", 0.)
+    interest = RATE * repay
+    need = max(0., cost * demand - (available - repay - interest))
+    holdings = max(0., F.get(book, "BANK", "BOND", "A"))
+    collateral = HAIRCUT_RATIO * holdings
+    draw = min(need, collateral) if facility else 0.
+    bought = min(need, holdings, PURCHASE_CAP) if purchase else 0.
+    operations = []
+    if facility:
+        operations = [("central_bank_loan_repayment", -repay), ("central_bank_loan_interest", -interest),
+                      ("central_bank_loan_draw", draw)]
+    if purchase:
+        operations = [("central_bank_bond_purchase", bought)]
+    supplied = draw if facility else bought
+    reason = ("NO_SHORTAGE" if need <= 0 else "FULL" if supplied >= need - 1e-9 else
+              "COLLATERAL_LIMIT" if facility else "ANNUAL_CAP" if bought >= PURCHASE_CAP - 1e-9 else "HOLDINGS_LIMIT")
+    return operations, dict(cb_kind="FACILITY" if facility else "PURCHASE", cb_need=need, cb_eligible_demand=demand,
+                            cb_loan_open=repay, cb_repaid=repay, cb_interest=interest, cb_draw=draw, cb_loan_close=draw,
+                            cb_bought=bought, cb_bank_bonds_open=holdings, cb_collateral_capacity=collateral,
+                            cb_reason=reason)
+
+
+def untracked_reserves(book):
+    """Central-bank reserve liability less everything these operations added; must stay the opening amount."""
+    return (F.get(book, "BOJ", "RESERVES", "L") - F.get(book, "BOJ", "BOJLOAN", "A")
+            - (F.get(book, "BOJ", "BOND", "A") - BOJ_PAIR) + F.get(book, "BOJ", "FACILITY_INTEREST", "L"))
+
+
+def close(book, result):
+    """Symmetric entries for the accepted year."""
+    facility, purchase = modes()
+    if facility:
+        change = result["cb_draw"] - result["cb_repaid"]
+        book = F.post(book, [("BANK", "RESERVES", "A", change), ("BANK", "BOJLOAN", "L", change),
+                             ("BOJ", "BOJLOAN", "A", change), ("BOJ", "RESERVES", "L", change)], allow_negative=True)
+        paid = result["cb_interest"]
+        book = F.post(book, [("BANK", "RESERVES", "A", -paid), ("BOJ", "RESERVES", "L", -paid)], allow_negative=True)
+        # memo of interest paid so far (both sides, no effect on net worth); the income itself is in the BOJ profit (NativeCB)
+        total = F.get(book, "BOJ", "FACILITY_INTEREST", "L") + paid
+        F.set_(book, "BOJ", "FACILITY_INTEREST", "L", total)
+        F.set_(book, "BOJ", "FACILITY_INTEREST", "A", total)
+    if purchase and result["cb_bought"] > 0:
+        book = F.boj_buy_existing(book, "BANK", result["cb_bought"], authority=True)
+    return book

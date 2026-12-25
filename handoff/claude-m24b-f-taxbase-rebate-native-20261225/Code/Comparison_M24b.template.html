@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPE 政策シミュレーション比較（成長経路・成立法・F要因分解）</title>
+<style>
+#version{overflow-wrap:anywhere}
+:root{font:16px/1.55 system-ui,sans-serif;color:#17302d;background:#f6f3ec;--border:#d2ddd4}*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(14px,4vw,52px)}header{border-bottom:2px solid #365750;padding-bottom:1rem}h1{font-size:clamp(1.7rem,5vw,3.2rem);line-height:1.1;margin:.4em 0}h2{font-size:1.15rem;margin:0 0 .7rem}p{margin:.5rem 0}section{padding:1rem;background:#fff;border:1px solid var(--border);border-radius:10px;margin:1rem 0}.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:.4rem}.choice{display:block;border:1px solid var(--border);padding:.55rem;border-radius:6px}select{max-width:100%;padding:.55rem;font:inherit}input{margin-right:.5rem}canvas{display:block;width:100%;height:320px}table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.4rem .65rem;border-bottom:1px solid var(--border);white-space:nowrap}th{background:#e6eee7}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}a{color:#1b5b55}small{display:block}summary{cursor:pointer;font-weight:700}#legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem}.swatch{display:inline-block;width:.9rem;height:.38rem;margin-right:.35rem;vertical-align:middle}@media(max-width:540px){canvas{height:245px}.cases{grid-template-columns:1fr}th,td{padding:.4rem}}
+</style>
+<style>table.rates,table.fdec{border-collapse:collapse;font-size:.85rem;margin:.4rem 0;display:block;overflow-x:auto}table.rates td,table.rates th,table.fdec td,table.fdec th{border:1px solid var(--border);padding:.2rem .45rem;text-align:right;white-space:nowrap}table.rates th:first-child,table.fdec th:first-child,table.rates td:first-child,table.fdec td:first-child{text-align:left}.row{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;margin:.35rem 0}.row b{min-width:5.5em}.note{background:#f3efe2;border-left:4px solid #8a5410;padding:.5rem .7rem;margin:.5rem 0;font-size:.92rem}.warn{background:#fbeeea;border-left-color:#a34626}.mini label{display:inline-block;border:1px solid var(--border);border-radius:6px;padding:.25rem .55rem}table.map td:nth-child(n+4),table.map th:nth-child(n+4){white-space:normal;text-align:left}</style>
+<main>
+<header><p>SUZUME PolicyCraft Engine</p><h1>政策シミュレーション比較</h1><p id="version"></p><p>SPE v1 公開候補・成長経路／成立法反映／政策実装整合／F広基化・還元の閲覧候補・Owner裁定前</p></header>
+<section><h2>比較条件</h2>
+<div class="row mini"><b>モデル系列</b><span id="engine"></span></div>
+<div class="row mini"><b>条件A／C</b><span id="cond"></span></div>
+<div class="row mini"><b>成長経路</b><span id="path"></span></div>
+<div class="row mini"><b>成立法反映</b><span id="law"></span></div>
+<div class="row mini"><b>施策</b><span id="policy"></span></div>
+<div id="notes"></div>
+<details id="diagbox"><summary>未採用の診断候補を選択（M22のみ）</summary><p>CLR按分・引受ハードル免除などの機構診断と、旧イベント控除系列の技術水準への写像（M24診断）です。いずれも未採用で、A/C・成長経路の比較とは別扱いです。旧イベント系列の写像は「A/Cの復元」ではありません。</p><div class="cases" id="diagnostics"></div></details>
+<label>指標 <select id="metric"></select></label><p id="unit"></p><p id="legend"></p><canvas id="chart" aria-label="確定年次の推移。数値は年次表でも確認できます。" role="img"></canvas><p id="status" aria-live="polite"></p></section>
+<section><h2>年次表</h2><div class="scroll" tabindex="0" aria-label="年別の比較表"><table id="annual"></table></div></section>
+<section><details><summary>A/C条件・成長経路の状態（旧24組合せ＋M24追加）</summary><p>旧C5の固定24ケース（A／C×4経路×SQ／F／N3）と最新M22基盤での実計算状況です。M22では、経路差を生む実効入力は技術成長率の1値だけであることをM24で確認しました。そのためC条件は+1.0%・0%・−0.25%・−0.5%を実計算しています。逓減は固定原本に年次入力が無く限定STOP、A条件はM22に消費箇所がなくC条件と同一の出力になるため、−0.5%以外のAは実行していません。</p><div class="scroll" tabindex="0"><table class="map" id="map"></table></div></details></section>
+<section><details><summary>税率の区別（法定税率・年次換算税率・政策設定）とF要因分解（M24）</summary>
+<p>三つを区別します。<b>法定税率</b>は法令上の月次の税率（成立法：2027-04-01〜2029-03-31の飲食料品1%、国0.78%＋地方0.22%、前後は8%）。<b>年次換算税率</b>は本モデルが暦年（または年度近似）に平均した値で、課税ベースが月で均等という近似を含みます。<b>政策設定</b>はSQ/F/N3それぞれの政策原本の税率経路です。</p>
+/*RATE_TABLE*/
+<p>Fの政策原本の食料品1%は「政策・計算条件であり、法令成立の事実を示すものではない」と本文にあります。成立法とFの税率は別物で、Fでは低い方を採用します（二重の減税はしません）。2028–29年の1%継続は、表が節目年のみを示すことからの「状態の持続」解釈で、本文は継続を明記していません。</p>
+<p><b>Fの相対的な差の切り分け</b>（0%と−0.5%、LAWなし。Fの税率経路を1要素ずつ外した診断対照）。単純な差分であり因果の寄与ではありません。要素は互いに独立ではなく（非加法）、2037–42年の銀行流動性の枯渇付近では時期のずれが差を大きくします。</p>
+/*F_TABLE*/
+<p>F税率をSQ税率に置換した対照はSQと数値雑音（4e-7以下）の範囲で一致し、F固有の他の機構は実効入力に入っていません。広基化は医療のみ接続（教育・土地・不動産・賃貸は課税ベース未特定のため未接続）、F還元・増収50:50・社保料軽減・法人付加税等は未接続または既定OFFです。詳細は納品の `Basis/F_Implementation_Coverage.csv`。診断対照は上の「未採用の診断候補」から選べます。</p></details></section>
+<section><details id="rebatebox"><summary>F広基化税収・増収配分・還元（診断候補・未採用）</summary>
+<p>Fの広基化（医療のみ接続）の税収、増収プール、50:50の配分、還元予定額・実払額・未払額の年次台帳です。<b>未採用の診断候補</b>で、通常比較（上の図表）には入りません。増収の比較基準・現金ゲート・分配基準は本文で未確定のため、基準は候補（BROAD_DIRECT＝広基化税そのもの、SQ_CONS、TAX4_REF）として分けて示します。<b>現金ゲートON</b>は配分可能な政府現金の範囲でのみ支払い、<b>OFF</b>は支払予定額が出た場合に政府の資金不足・未払として表れる診断です（架空資金・日銀補填なし）。教育・住宅賃貸・土地の課税ベースは未識別のため「—」（ゼロではありません）。</p>
+<div class="row mini"><b>ケース</b><select id="rebcase"></select></div><div class="scroll" tabindex="0" aria-label="広基化・配分・還元の年次台帳"><table id="rebtable"></table></div><p id="rebnote"></p></details></section>
+<section><details><summary>計算条件と表示の定義</summary><p>欠測は「—」。確定できた年だけを表示し、途中の欠測では線を分けます。先行版のF・現金15は2051年限定STOPです。</p><p>「M22累積統合」は全追加候補OFF・ROW債なし・2026–2055年の実計算です。C・−0.5%のSQ／F／N3はWork固定環境の独立検算済み（Business Work）、A・−0.5%、C・+1.0%、C・0%、C・−0.25%の12本と診断候補6本はClaudeの補完環境での新規実計算で、独立検算は未了です。環境が異なり、バイト同一は主張しません。</p><p>A・−0.5%はM22の全出力でC・−0.5%と同一でした。A条件に固有の入力（更新投資スケジュール、旧需要コア、SQ消費税率の試算経路、家計残差）は実効入力に存在しますが、M22はそれらを読むM21の処理を置き換えているため年次出力に反映されません（M24で読取トレースにより確認）。したがって「A／C差の再現」は成立しておらず、M22側のA条件の意味は未裁定です。</p><p>「旧M20動学段」は固定2026-12-03時点の別モデル（需要・供給上限を扱う簡易マクロ段）の720行で、財政・資金循環・未払の系列を持ちません。M22と値や施策間差を直接比較せず、定義差を前提に読んでください。構造改善の因果効果を示すものではありません。</p><p>グラフの淡色帯は2037–2042年。−0.5%経路では2038年前後に企業預金と銀行の流動性枠が縮み、未払の増加が家計の現金所得・消費に波及します。輸出注文は名目GDPに固定比率を掛けた外生入力です。+1.0%経路では企業預金が2036–37年に1兆円を下回りますが、中央・地方の資金未調達は発生せず、同様の落ち込みは見られません。これは経路差の機構感度であり、政策効果や将来予測ではありません。</p><p>LAW・LTG・F還元・CLR按分・引受免除等は既定OFFで未採用です。成立法の共通反映は未裁定です。実質GDPはモデルの2026年価格。数値は固定仮定でのシミュレーションです。</p></details></section>
+</main>
+<script>
+const DATA = /*PAYLOAD*/;
+const byId = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat("ja-JP",{maximumFractionDigits:6});
+const PATHS={BASE_1PCT:"+1.0%（定数）",POSITIVE_P050:"+0.5%（定数・候補）",POSITIVE_P025:"+0.25%（定数・候補）",STAGNATION_0:"0%（中立参照候補）",NEGATIVE_M025:"−0.25%（定数・候補）",NEGATIVE_M05:"−0.5%（劣化ストレス候補）",DECLINE_1_06_03:"逓減 1.0→0.6→0.3%"};
+const POL={SQ:"SQ",F:"F",N3:"N3"}, PCOL={SQ:"#18705c",F:"#a34626",N3:"#3457a0"};
+const DASH=[[],[7,4],[2,3],[10,3,2,3],[4,4,1,4],[12,4],[1,2],[8,2,2,2]];
+const DCOL=["#8b4092","#475d25","#8a5410","#007582","#493d33","#6b2d5c","#2b6f4f","#7a3b1f","#444","#a0306b","#2f5d8a"];
+const sel={engine:"M22",cond:new Set(["C"]),path:new Set(["NEGATIVE_M05"]),law:new Set(["OFF"]),policy:new Set(["SQ","F","N3"])};
+function mk(container,name,items,type,checkedFn,onchange){
+  for(const [value,label] of items){const l=document.createElement("label");const b=document.createElement("input");b.type=type;b.name=name;b.value=value;b.checked=checkedFn(value);b.addEventListener("change",()=>onchange(value,b.checked));l.append(b,document.createTextNode(label));byId(container).append(l);}
+}
+mk("engine","engine",[["M22","M22累積統合（実計算）"],["M20","旧M20動学段（別モデル・旧固定24ケース）"]],"radio",v=>v==="M22",v=>{sel.engine=v;draw();});
+mk("cond","cond",[["A","A条件"],["C","C条件"]],"checkbox",v=>sel.cond.has(v),(v,c)=>{c?sel.cond.add(v):sel.cond.delete(v);draw();});
+mk("path","path",Object.entries(PATHS),"checkbox",v=>sel.path.has(v),(v,c)=>{c?sel.path.add(v):sel.path.delete(v);draw();});
+mk("law","law",[["OFF","LAWなし（従来前提）"],["ON","LAWあり（食料品1%・候補）"]],"checkbox",v=>sel.law.has(v),(v,c)=>{c?sel.law.add(v):sel.law.delete(v);draw();});
+mk("policy","policy",Object.entries(POL),"checkbox",v=>sel.policy.has(v),(v,c)=>{c?sel.policy.add(v):sel.policy.delete(v);draw();});
+const diagBoxes=DATA.cases.map((c,i)=>{if(!c.diagnostic)return null;
+  const l=document.createElement("label");l.className="choice";const box=document.createElement("input");box.type="checkbox";box.checked=false;box.dataset.i=i;
+  l.append(box,document.createTextNode(c.label));const info=document.createElement("small");info.textContent=[c.policy,c.scenario,c.status,c.assumption].join(" / ");info.title=[c.model??DATA.model,c.date??DATA.date,c.commit??DATA.commit].join(" / ");l.append(info);byId("diagnostics").append(l);box.addEventListener("change",draw);return box;});
+for(const [id,m] of Object.entries(DATA.metrics)){const o=document.createElement("option");o.value=id;o.textContent=m.label;byId("metric").append(o);}
+byId("version").textContent=DATA.model+" / "+DATA.date+" / 統合基盤 "+DATA.commit.slice(0,12)+" / 独立検算・UI "+DATA.ui_commit.slice(0,12);
+byId("metric").addEventListener("change",draw);
+window.addEventListener("resize",draw);
+(function(){const t=byId("map");const h=t.createTHead().insertRow();for(const x of ["条件","経路","施策","旧M20（再利用）","M22（本件）","備考"]){const th=document.createElement("th");th.scope="col";th.textContent=x;h.append(th);}
+  const b=t.createTBody();for(const r of DATA.condition_map){const row=b.insertRow();for(const v of [r.condition,PATHS[r.path]||r.path,r.policy,r.old_M20_status,r.m22_status,r.reason])row.insertCell().textContent=v;}})();
+function note(text,cls){const p=document.createElement("p");p.className="note"+(cls?" "+cls:"");p.textContent=text;byId("notes").append(p);}
+function current(){
+  const out=[],missing=[];
+  const order=["A","C"];
+  const laws=sel.engine==="M22"?["OFF","ON"]:["OFF"];
+  for(const cond of order)if(sel.cond.has(cond))for(const path of Object.keys(PATHS))if(sel.path.has(path))for(const law of laws)if(sel.engine==="M20"||sel.law.has(law))for(const policy of Object.keys(POL))if(sel.policy.has(policy)){
+    const c=DATA.cases.find(x=>!x.diagnostic&&x.engine===sel.engine&&x.cond===cond&&x.path===path&&x.policy===policy&&!!x.law===(law==="ON"));
+    if(c)out.push({...c,combo:cond+"|"+path+"|"+law});else missing.push(policy+"・"+cond+"条件・"+PATHS[path]+(law==="ON"?"・LAWあり":""));
+  }
+  if(sel.engine==="M22")DATA.cases.forEach((c,i)=>{if(c.diagnostic&&diagBoxes[i]&&diagBoxes[i].checked)out.push({...c,combo:"diag"});});
+  return {out,missing};
+}
+function draw(){
+  const key=byId("metric").value, cur=current();
+  const combos=[...new Set(cur.out.filter(c=>c.combo!=="diag").map(c=>c.combo))];
+  let di=0;
+  const selected=cur.out.map(c=>c.combo==="diag"?{...c,color:DCOL[di++%DCOL.length],dash:[1,3],width:2}:{...c,color:PCOL[c.policy],dash:DASH[combos.indexOf(c.combo)%DASH.length],width:2});
+  const years=[...new Set(selected.flatMap(c=>c.annual.map(r=>r.year)))].sort((a,b)=>a-b);
+  byId("unit").textContent=DATA.metrics[key].unit;
+  byId("notes").replaceChildren();
+  byId("diagbox").style.display=sel.engine==="M22"?"":"none";
+  if(sel.engine==="M20")note("旧M20動学段は別モデルです。実質GDP・需要・供給上限などマクロ段の系列だけを持ち、財政・資金循環・未払・税の系列はありません。M22と直接比較できません。","");
+  if(sel.engine==="M22"&&sel.law.has("ON")&&sel.policy.has("F")&&selected.some(c=>c.law&&c.policy==="F"))note("FはLAWありでもなしでも出力が同一です。F本文の食料品率は2027–2029年とも1%で、法定率（2.75%・1%・6.25%）以下のため、法定は上乗せされません。","");
+  if(sel.engine==="M22"&&selected.some(c=>c.law))note("LAWは令和8年法律第102号の食料品1%（2027年4月〜2029年3月）をSQ・N3に反映する限定候補で、地方特例交付金・就業者負担軽減支援金・F還元給付は含みません。成長経路の影響とは別に比較してください。未採用・Owner裁定前です。","");
+  if(sel.engine==="M22"&&sel.cond.has("A")&&sel.path.has("NEGATIVE_M05"))note("M22のA・−0.5%は、C・−0.5%と全出力が同一です。A条件固有の入力は実効入力に存在しますが、現行M22の年次出力に反映されません。同条件の線は重なります。","warn");
+  if(sel.engine==="M22"&&selected.some(c=>c.status&&c.status.includes("独立検算未了")))note("A・−0.5%、C・+1.0%、C・0%、C・−0.25%、診断候補はClaudeの補完環境による新規実計算で、独立検算は未了です。C・−0.5%はWork固定環境の独立検算済みです。","");
+  if(sel.engine==="M22"&&(sel.path.has("STAGNATION_0")||sel.path.has("NEGATIVE_M025"))&&selected.some(c=>c.path==="STAGNATION_0"||c.path==="NEGATIVE_M025"))note("0%と−0.25%は、経路差を生む唯一の実効入力（技術成長率）だけを置き換えた限定候補です。旧原本に同じ値の入力一式がある経路ではなく、未採用・Owner判断前です。","");
+  if(cur.missing.length)note("未算出（限定STOP）："+cur.missing.join("、")+"。逓減は固定原本に年次の入力が無く、A条件はM22で消費箇所が無いため、係数や入力を創作していません。","warn");
+  const status=byId("status");status.textContent=selected.length?selected.map(c=>c.label+"："+c.last+"年まで確定"+(c.stop?"、"+c.stop+"年限定STOP":"")).join(" ／ "):"比較条件を選んでください。";
+  const legend=byId("legend");legend.replaceChildren();
+  for(const c of selected){const item=document.createElement("span"),line=document.createElement("i");line.className="swatch";line.style.backgroundColor=c.color;item.append(line,document.createTextNode(c.label));legend.append(item);}
+  const canvas=byId("chart"), w=canvas.clientWidth,h=canvas.clientHeight, scale=window.devicePixelRatio||1;
+  canvas.width=w*scale;canvas.height=h*scale;
+  const ctx=canvas.getContext("2d");ctx.scale(scale,scale);
+  const numbers=selected.flatMap(c=>c.annual.map(r=>r[key]).filter(Number.isFinite));
+  if(numbers.length){
+    const min=Math.min(...numbers),max=Math.max(...numbers),lo=min-(max-min)*.06,span=(max-min)*1.12||1;
+    const x=y=>60+(w-78)*(y-years[0])/(years.at(-1)-years[0]||1), Y=v=>h-28-(h-45)*(v-lo)/span;
+    if(years[0]<=2037&&years.at(-1)>=2042){ctx.fillStyle="#f5edda";ctx.fillRect(x(2037),12,x(2042)-x(2037),h-40);}
+    ctx.font="11px system-ui";ctx.fillStyle="#344e48";ctx.strokeStyle="#d9e2db";
+    for(let j=0;j<=4;j++){const v=lo+span*j/4, yy=Y(v);ctx.beginPath();ctx.moveTo(60,yy);ctx.lineTo(w-18,yy);ctx.stroke();ctx.fillText(fmt.format(v),0,yy+4,55);}
+    for(const year of years.filter((y,i)=>i===0||i===years.length-1||y%10===0))ctx.fillText(year,x(year)-13,h-8);
+    for(const c of selected){
+      const index=new Map(c.annual.map(r=>[r.year,r[key]]));
+      ctx.beginPath();ctx.strokeStyle=c.color;ctx.lineWidth=c.width;ctx.setLineDash(c.dash);
+      let prior=false;
+      for(let year=years[0];year<=years.at(-1);year++){const v=index.get(year);if(!Number.isFinite(v)){prior=false;continue;}if(prior)ctx.lineTo(x(year),Y(v));else ctx.moveTo(x(year),Y(v));prior=true;}
+      ctx.stroke();
+    }
+  } else if(selected.length)status.append(" 選択した指標に確定値はありません（旧M20動学段は財政・資金循環系列を持ちません）。");
+  const table=byId("annual");table.replaceChildren();
+  let header=table.createTHead().insertRow();
+  for(const label of ["年",...selected.map(c=>c.label)]){const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th);}
+  const body=table.createTBody(),indexes=selected.map(c=>new Map(c.annual.map(r=>[r.year,r[key]])));
+  for(const year of years){const row=body.insertRow();row.insertCell().textContent=year;for(const values of indexes){const v=values.get(year);row.insertCell().textContent=Number.isFinite(v)?fmt.format(v):"—";}}
+}
+draw();
+
+(function(){const R=DATA.rebate||[];const sel=byId("rebcase");if(!sel)return;const ids=[...new Set(R.map(r=>r.case))];
+  const meta=DATA.rebate_meta||{};ids.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=(meta[c]||c);sel.append(o);});
+  const cols=[["year","年"],["broadening_output_tax","広基化 売上税"],["broadening_input_credit","仕入控除"],["broadening_net_payable","広基化 純納付"],["edu_land_rent_tax","教育・賃貸・土地"],["pool","増収プール"],["repayment_leg","返済レッグ(報告)"],["rebate_entitled","還元予定"],["rebate_paid","実払"],["rebate_unpaid_not_funded","未払(資金不足)"],["available_cash","配分可能現金(前年末)"]];
+  function show(){const tb=byId("rebtable");tb.textContent="";const h=tb.createTHead().insertRow();cols.forEach(c=>{const th=document.createElement("th");th.textContent=c[1];h.append(th);});
+    const b=tb.createTBody();R.filter(r=>r.case===sel.value&&r.year>=2033).forEach(r=>{const tr=b.insertRow();cols.forEach(c=>{const td=tr.insertCell();const v=r[c[0]];td.textContent=(v===null||v===undefined)?"—":(c[0]==="year"?String(v):fmt.format(v));});});
+    byId("rebnote").textContent="単位：兆円。「—」は未識別または対象外（補間・ゼロ埋めなし）。還元は2036年開始、前年の原資から50%。";}
+  sel.addEventListener("change",show);show();window.__rebShow=show;})();
+if(location.search.includes("selftest")){
+  const res=[];const ok=(n,c)=>res.push([n,!!c]);
+  const rows=()=>[...byId("annual").tBodies[0].rows].length;
+  ok("initial 3 series",current().out.length===3&&current().missing.length===0);
+  ok("initial legend 3",byId("legend").children.length===3);
+  ok("initial table rows 30",rows()===30);
+  sel.law.add("ON");draw();ok("law OFF+ON neg05: 6 series",current().out.length===6&&current().missing.length===0);
+  sel.law=new Set(["ON"]);draw();ok("law ON only: 3 series with LAW note",current().out.length===3&&byId("notes").textContent.includes("LAW"));
+  sel.law=new Set(["OFF"]);sel.path=new Set(["POSITIVE_P025","POSITIVE_P050","STAGNATION_0"]);draw();ok("+0.25/+0.5/0 OFF: 9 series",current().out.length===9&&current().missing.length===0);
+  sel.cond.add("A");draw();ok("A missing for new paths",current().missing.length===9);
+  sel.cond=new Set(["C"]);sel.path=new Set(["DECLINE_1_06_03"]);draw();ok("decline missing 3",current().out.length===0&&current().missing.length===3);
+  sel.path=new Set(["NEGATIVE_M05"]);sel.engine="M20";sel.law=new Set(["ON"]);draw();ok("M20 ignores law: 3 series",current().out.length===3);
+  sel.cond=new Set(["A","C"]);sel.path=new Set(["BASE_1PCT","DECLINE_1_06_03","STAGNATION_0","NEGATIVE_M05"]);draw();ok("M20 24 series",current().out.length===24&&current().missing.length===0);
+  byId("metric").value="gdp_real";draw();ok("M20 gdp_real table",byId("annual").tBodies[0].rows[0].cells[1].textContent!=="—");
+  byId("metric").value="nfc_deposit";draw();ok("M20 nfc_deposit shows missing",byId("annual").tBodies[0].rows[0].cells[1].textContent==="—");
+  sel.engine="M22";sel.law=new Set(["OFF"]);sel.cond=new Set(["C"]);sel.path=new Set(["NEGATIVE_M05"]);byId("metric").value="gdp_real";draw();
+  const iq=DATA.cases.find(c=>c.id==="IQ0");ok("IQ0 2042 value in table",byId("annual").tBodies[0].rows.length>0&&[...byId("annual").tBodies[0].rows].some(r=>r.cells[0].textContent==="2042"&&r.cells[1].textContent===fmt.format(iq.annual.find(a=>a.year===2042).gdp_real)));
+  sel.engine="M22";sel.law=new Set(["OFF"]);sel.cond=new Set(["C"]);sel.path=new Set(["STAGNATION_0"]);draw();
+  const n0=current().out.length;const di=DATA.cases.findIndex(c=>c.id==="M24_M24FS0");ok("control case present as diagnostic",di>=0&&DATA.cases[di].diagnostic&&diagBoxes[di]);
+  if(di>=0&&diagBoxes[di]){diagBoxes[di].checked=true;draw();ok("control adds one series",current().out.length===n0+1&&current().out.some(s=>s.id==="M24_M24FS0"));diagBoxes[di].checked=false;draw();}
+  ok("rate table present",!!document.querySelector("table.rates")&&!!document.querySelector("table.fdec"));
+  {const s=byId("rebcase");ok("rebate selector has cases",s&&s.options.length>=4);
+   if(s&&s.options.length){s.selectedIndex=Math.min(1,s.options.length-1);window.__rebShow();const rows=[...byId("rebtable").tBodies[0].rows];ok("rebate ledger rows 2033-2055",rows.length===23);
+    const rr=DATA.rebate.find(r=>r.case===s.value&&r.year===2040);const row=rows.find(x=>x.cells[0].textContent==="2040");ok("rebate 2040 paid matches data",row&&(rr.rebate_paid===null?row.cells[8].textContent==="—":row.cells[8].textContent===fmt.format(rr.rebate_paid)));}}
+  const pre=document.createElement("pre");pre.id="selftest";pre.textContent=JSON.stringify(res);document.body.append(pre);document.title="SELFTEST "+(res.every(r=>r[1])?"PASS":"FAIL");
+}
+</script>
+</html>

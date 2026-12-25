@@ -1,0 +1,72 @@
+801a802,809
+>         CBI=None; cbi_rows=[]
+>         if os.getenv("SPE_COMMON_BASE_CSV"):
+>             import CommonBase
+>             if FBI is not None or policy=="OFF":
+>                 raise ValueError("SPE_COMMON_BASE_CSV cannot be combined with SPE_F_BASE_CSV or policy OFF")
+>             CBI=CommonBase.load(policy,food_share)
+>         elif os.getenv("SPE_COMMON_BASE_MODE") or os.getenv("SPE_F_BROADEN_COMMON") or os.getenv("SPE_F_BROADEN_CREDIT"):
+>             raise ValueError("common base options need SPE_COMMON_BASE_CSV")
+892,893d899
+<                 if FBI is not None:
+<                     return FBI.bases(gross,food_share)
+898a905,906
+>                 if CBI is not None:
+>                     price_factor=CBI.price_factor(year,rates,price_factor)
+1027,1028c1035,1038
+<                     fbi_extra=FBI.held_extra(year,gross,food_share) if FBI is not None else 0.
+<                     vat_total=vat["total"]+float(held.loc[year])+fbi_extra+max(0.,medical_vat_guess)
+---
+>                     cbt=CBI.terms(year,gross,rates[0]) if CBI is not None else None
+>                     fbt=FBI.terms(policy,year,gross,food_share,executed) if FBI is not None else None
+>                     base_adjust=cbt["adjust"] if cbt is not None else fbt["adjust"] if fbt is not None else 0.
+>                     vat_total=vat["total"]+float(held.loc[year])+base_adjust+max(0.,medical_vat_guess)
+1709a1720
+>                 fbt_row=trial_values["cbt"] or trial_values["fbt"]
+1714c1725
+<                     price_factor=price_factor,identified_vat=vat["total"],remainder_held=float(held.loc[year]),
+---
+>                     price_factor=price_factor,identified_vat=vat["total"] if fbt_row is None else vat["total"]-fbt_row["removed"]+fbt_row["new_net"],remainder_held=float(held.loc[year]),
+1727,1729c1738,1740
+<                     _ex=FBI.amounts(trial_values["gross"])
+<                     for _c,_v in FBI.t.items():
+<                         fbi_rows.append(dict(year=year,policy=policy,category=_c,status=_v["status"],share=_v["share"],
+---
+>                     for _r in fbt_row["rows"]:
+>                         _v=FBI.t[_r["cls"]]
+>                         fbi_rows.append(dict(year=year,policy=policy,category=_r["cls"],status=_v["status"],share=_v["share"],
+1731,1732c1742,1752
+<                             carved_base=_ex[_c],output_tax_before_input_credit=vat["by_cat"].get(_c,0.),
+<                             sq_tax_moved_to_held=trial_values["fbi_extra"],scope=_v["scope"]))
+---
+>                             carved_base=_r["base"],output_tax_before_input_credit=_r["output_tax"],
+>                             sq_tax_moved_to_held=fbt_row["moved"],scope=_v["scope"],gross=trial_values["gross"],
+>                             uncarved_tax=vat["total"],removed_tax=fbt_row["removed"],static_adjust=fbt_row["adjust"]))
+>                 if CBI is not None:
+>                     _acc=math.fsum(r["accrued"] for r in cash_tax); _csh=policy_rows[-1]["cash"]
+>                     for _r in fbt_row["rows"]:
+>                         cbi_rows.append(dict(year=year,policy=policy,mode=CBI.mode,cls=_r["cls"],status=CBI.t[_r["cls"]]["status"],
+>                             share=CBI.t[_r["cls"]]["share"],gross=trial_values["gross"],base=_r["base"],removed_tax=_r["removed"],
+>                             moved_to_remainder=_r["moved"],output_tax=_r["output_tax"],input_credit=_r["input_credit"],net_payable=_r["net"],
+>                             uncarved_tax=vat["total"],remainder_held=float(held.loc[year]),adjust_total=fbt_row["adjust"],
+>                             medical_net=trial_values["medical_vat"],consumption_tax_accrued=_acc,consumption_tax_cash=_csh,price_factor=price_factor))
+1736,1737c1756,1759
+<                         f_acc=vat["total"]+float(held.loc[year])+trial_values["fbi_extra"]+max(0.,trial_values["medical_vat"])
+<                         sq_acc=tp.vat_year("SQ",year,bases(trial_values["gross"]))["total"]+float(held.loc[year])+trial_values["fbi_extra"]
+---
+>                         f_acc=vat["total"]+float(held.loc[year])+trial_values["base_adjust"]+max(0.,trial_values["medical_vat"])
+>                         sq_acc=tp.vat_year("SQ",year,bases(trial_values["gross"]))["total"]+float(held.loc[year])
+>                         if CBI is not None and CBI.mode=="TRUE":
+>                             sq_acc-=math.fsum(tp.vat_in_gross(r["base"],tp.rate_sq(year,tp.STD)) for r in fbt_row["rows"])
+1744c1766,1771
+<                         REB.record(year,max(0.,trial_values["medical_vat"]),0.)
+---
+>                         # M24e: separated classes that F broadens join the direct pool net of credit, cash-collected share only
+>                         _new=0.
+>                         if CBI is not None and CBI.broaden:
+>                             _acc=math.fsum(r["accrued"] for r in cash_tax)
+>                             _new=max(0.,fbt_row["new_net"])*(min(1.,f_cash/_acc) if _acc>0 else 0.)
+>                         REB.record(year,max(0.,trial_values["medical_vat"])+_new,0.)
+1751a1779,1780
+>         if CBI is not None:
+>             pd.DataFrame(cbi_rows).to_csv(eq/"Common_Base_Annual.csv",index=False)

@@ -1,0 +1,32 @@
+case,policy,profile,label
+W0Q,SQ,0_LAW_BASE,SQ 0%・LAW 基準（再利用）
+W0F,F,0_LAW_BASE,F 0%・LAW 基準（再利用）
+W0N,N3,0_LAW_BASE,N3 0%・LAW 基準（再利用）
+SQL,SQ,M05_LAW_BASE,SQ −0.5%・LAW 基準（再利用）
+FL,F,M05_LAW_BASE,F −0.5%・LAW 基準（再利用）
+N3L,N3,M05_LAW_BASE,N3 −0.5%・LAW 基準（再利用）
+G0Q,SQ,0_NOLAW_BASE,SQ 0%・LAWなし 基準（再利用）
+G0F,F,0_NOLAW_BASE,F 0%・LAWなし 基準（再利用）
+IF0,F,M05_NOLAW_BASE,F −0.5%・LAWなし 基準（再利用）
+E24RQ,SQ,0_LAW_REGRESSION,SQ 0%・LAW 既定OFF回帰
+E24RF,F,0_LAW_REGRESSION,F 0%・LAW 既定OFF回帰
+E24RN,N3,0_LAW_REGRESSION,N3 0%・LAW 既定OFF回帰
+E24S0,SQ,0_NOLAW_M24CFIX,SQ 0% M24c教育上限（修正コード）
+E24E0,F,0_NOLAW_M24CFIX,F 0% M24c教育上限（修正コード）
+E24EM,F,M05_NOLAW_M24CFIX,F −0.5% M24c教育上限（修正コード）
+E24HX,SQ,0_NOLAW_HOLD,SQ 0%・LAWなし 共通分離（税収維持）
+E24HQ,SQ,0_LAW_HOLD,SQ 0% 共通分離（税収維持）
+E24HF,F,0_LAW_HOLD,F 0% 共通分離（税収維持）・広基化追加なし
+E24HN,N3,0_LAW_HOLD,N3 0% 共通分離（税収維持）
+E24HB,F,0_LAW_HOLD_BROAD,F 0% 共通分離＋教育・賃貸課税（控除前・上限）
+E24HC,F,0_LAW_HOLD_BROADCR,F 0% 共通分離＋教育・賃貸課税（仕入控除後）
+E24HE,F,0_LAW_HOLD_BROADEDU,F 0% 共通分離＋教育のみ課税（控除前）
+E24TQ,SQ,0_LAW_TRUE,SQ 0% 共通分離（税収減をそのまま反映）
+E24TF,F,0_LAW_TRUE,F 0% 共通分離（税収減をそのまま反映）
+E24TN,N3,0_LAW_TRUE,N3 0% 共通分離（税収減をそのまま反映）
+E24MQ,SQ,M05_LAW_HOLD,SQ −0.5% 共通分離（税収維持）
+E24MF,F,M05_LAW_HOLD,F −0.5% 共通分離（税収維持）・広基化追加なし
+E24MN,N3,M05_LAW_HOLD,N3 −0.5% 共通分離（税収維持）
+E24MC,F,M05_LAW_HOLD_BROADCR,F −0.5% 共通分離＋教育・賃貸課税（仕入控除後）
+E24RB,F,0_LAW_HOLD_BROADCR_REB,F 0% 広基化（控除後）＋還元 現金ゲートON
+E24HC2,F,0_LAW_REPEAT,F 0% 広基化（控除後）再現

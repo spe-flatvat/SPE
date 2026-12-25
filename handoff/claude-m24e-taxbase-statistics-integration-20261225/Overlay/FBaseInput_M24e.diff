@@ -1,0 +1,12 @@
+85a86,96
+>     def terms(self, policy, year, gross, food_share, executed=None):
+>         """M24e fix of M24c FAIL Y2: same definition as bases()+held_extra(), written as one difference on the untouched base.
+>         SQ: moved and removed are the same floating-point number, new_net = 0 -> adjust is exactly 0.0 (M24c subtracted and re-added, 1e-16 noise)."""
+>         am = self.amounts(gross); e = math.fsum(am.values()); plain = {tp.STD: e * (1 - food_share), tp.FOOD: e * food_share}
+>         removed = tp.vat_year(policy, year, plain, executed)["total"]
+>         moved = tp.vat_year("SQ", year, plain)["total"]
+>         by = tp.vat_year(policy, year, am, executed)["by_cat"]
+>         net = math.fsum(by.values())
+>         rows = [dict(cls=c, base=am[c], output_tax=by[c]) for c in am]
+>         return dict(rows=rows, removed=removed, moved=moved, new_net=net, adjust=(moved - removed) + net)
+> 

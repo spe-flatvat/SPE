@@ -1,0 +1,39 @@
+column,unit,definition,source_file,note
+case,,run tag (X_<case> in the local run root),Config/Cases.csv,
+policy,,SQ / F / N3,Config/Cases.csv,
+profile,,profile name in Config/Cases.csv,Config/Cases.csv,candidate/diagnostic status is in Profiles.csv
+year,calendar year,2027..2055 (2026 is the opening year and is not in this table),,
+gdp_nominal,trn JPY nominal,GDP nominal,Kernel_ON_Annual.gdp_nominal,
+gdp_real,trn JPY (model price base),GDP real,Kernel_ON_Annual.real_gdp,price base as in the model; not rebased
+hh_primary_income,trn JPY,household primary income (accrual),Kernel_ON_Annual.HH_primary,MISSING in every run: the kernel does not populate HH_primary in this stack; use hh_disposable_accrual
+hh_disposable_accrual,trn JPY,household disposable income on an accrual basis (statistic; not the consumption driver),Kernel_ON_Annual.HH_disposable,unpaid claims are included; see hh_cash_income_Yd
+hh_cash_income_Yd,trn JPY,household cash income Yd (consumption driver),Kernel_ON_Annual.HH_Yd,cash basis
+hh_cash_resource,trn JPY,household cash resource,Kernel_ON_Annual.HH_cash_resource,
+hh_consumption,trn JPY,household consumption,Kernel_ON_Annual.HH_consumption,
+nfc_capex,trn JPY,non-financial corporate capital expenditure,Kernel_ON_Annual.NFC_capex,investment definition is the kernel's NFC_capex
+hh_capex,trn JPY,household capital expenditure,Kernel_ON_Annual.HH_capex,
+nfc_deposit,trn JPY,non-financial corporate deposit (cash) at year end,Cash_Annual.dep_NFC,0 = exhausted (not negative by construction)
+nfc_loans_close,trn JPY,non-financial corporate loans outstanding,Credit_Annual.loans_nfc_close,
+nfc_credit_demand,trn JPY,corporate credit demand,Credit_Annual.demand_nfc,
+nfc_credit_approved,trn JPY,corporate credit approved,Credit_Annual.approved_nfc,demand - approved = rejected
+bank_liquidity_cap,trn JPY,bank liquidity-based credit cap,Credit_Annual.cap_liquidity,0 = liquidity exhausted
+bank_liquidity_ratio,ratio,bank liquidity ratio,Credit_Annual.liquidity_ratio,
+bank_capital_ratio,ratio,bank capital ratio,Credit_Annual.capital_ratio,
+fin_deposit,trn JPY,financial sector deposit position,Cash_Annual.dep_FIN,negative = overdraft position in the model
+tax_rate_standard,ratio,standard consumption tax rate,Policy_Tax.rate_standard,empty when the policy file has no row
+tax_rate_food,ratio,food consumption tax rate,Policy_Tax.rate_food,M23 candidate when 0.01
+nominal_tax,trn JPY,nominal tax revenue,Kernel_ON_Annual.nominal_tax,accrual
+gov_debt_gg,trn JPY,general government debt,Kernel_ON_Annual.gg_debt,
+gov_unfunded_central_local,trn JPY,central + local funding_uncovered of the year (flow),Native_Government_Scopes.funding_uncovered,not a stock
+gov_payable_close,trn JPY,government payable (unpaid) closing stock,Claim_Roll debtor GOV close,
+all_new_unpaid,trn JPY,new unpaid claims of all sectors in the year,Cash_Annual.new_unpaid,
+all_repaid,trn JPY,repaid claims in the year,Cash_Annual.repaid,
+row_debtor_close,trn JPY,claims of domestic holders on ROW (ROW as debtor) closing stock (face),Claim_Roll debtor ROW close,face value; recoverable value is lower
+export_order,trn JPY,export invoice ROW->NFC,ledger,exogenous: 0.220498 x nominal GDP
+export_new_unpaid,trn JPY,export invoice minus current-year cash,External_Finance_Annual.export_new_unpaid,
+export_recovery,trn JPY,recovery of earlier export claims,External_Finance_Annual.export_old_recovery,
+row_payment,trn JPY,total ROW payment of the year (identified cash),ROW_Capacity.clearing_payment,
+row_restricted_deposit,trn JPY,ROW deposit restricted (unidentified-source) closing stock,ROW_Capacity.restriction_close,
+iterations,count,iterations used in the year (ceiling 1800),Iterations.csv,
+max_residual_last_iter,,max |residual| over residual columns at the last iteration of the year,Iterations.csv,tolerance 1e-8 (unchanged)
+converged_1e-8,0/1,1 if max_residual_last_iter <= 1e-8,derived,

@@ -1,0 +1,37 @@
+--- /home/claude/m24p/before/NativeGov.py	2026-12-26 07:03:25.157490812 +0900
++++ Overlay/NativeGov.py	2026-12-26 07:18:28.161381562 +0900
+@@ -9,13 +9,21 @@
+ TOL = 1e-8
+ 
+ 
+-def cap_issue(step, fin_guess, hh_guess, hh_open, nfc_guess=0., nfc_open=0., ins_guess=0.):
++def cap_issue(step, fin_guess, hh_guess, hh_open, nfc_guess=0., nfc_open=0., ins_guess=0., extra_need=0.):
+     """Keep the fiscal frame and legacy redemption; replace only positive placement."""
+     need = funding_need(-step["balance"], step["net_redemption"], step["asset_drawdown"])
+     plan = issue_plan(need["net_need"], step["frame_cap_nominal"])
+     offer = plan["offered"]
+     if abs(offer-max(0.,step["net_issuance"])) > TOL:
+         raise ValueError(("existing fiscal offer differs", offer, step))
++    accrual_offer, accrual_above = offer, plan["above_frame"]
++    if extra_need > 0.:   # M24p SPE_GOV_NEED=ARREARS: confirmed opening GOV arrears, inside the same frame
++        plan = issue_plan(need["net_need"] + extra_need, step["frame_cap_nominal"])
++        add = plan["offered"] - offer
++        offer = plan["offered"]
++        for key in ("net_financing","net_issuance","debt_close","net_debt","unallocated_cash"):
++            step[key] += add
++        need = dict(need, net_need=need["net_need"] + extra_need)
+     hh = min(offer, max(0.,hh_guess), max(0.,hh_open))
+     nfc = min(offer-hh,max(0.,nfc_guess),max(0.,nfc_open))
+     fin = min(offer-hh-nfc,max(0.,fin_guess))
+@@ -25,7 +33,10 @@
+         for key in ("net_financing","net_issuance","debt_close","net_debt","unallocated_cash"):
+             step[key] -= gap
+     step["ordinary_issuance"] = step["net_issuance"]
+-    return dict(net_need=need["net_need"],gross_refinancing=need["refinancing"],
++    more = {}
++    if extra_need > 0.:
++        more = dict(arrears_need=extra_need, accrual_offer=accrual_offer, accrual_above_frame=accrual_above)
++    return dict(**more, net_need=need["net_need"],gross_refinancing=need["refinancing"],
+                 offer=offer,frame=step["frame_cap_nominal"],above_frame=plan["above_frame"],
+                 fin_actual=fin,hh_actual=hh,nfc_actual=nfc,ins_actual=ins,unabsorbed=gap)
+ 

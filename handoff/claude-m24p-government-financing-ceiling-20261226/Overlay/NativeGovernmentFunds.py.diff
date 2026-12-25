@@ -1,0 +1,11 @@
+--- -	2026-12-26 07:18:28.187787770 +0900
++++ Overlay/NativeGovernmentFunds.py	2026-12-26 07:18:28.162546678 +0900
+@@ -77,7 +77,7 @@
+             for scope in SCOPES:
+                 f = fiscal[scope]
+                 balance = f["pb"] - f["interest_paid"] + f["interest_received"]
+-                position = funding_position(balance, f["net_financing"])
++                position = funding_position(balance, f["net_financing"]-f.get("arrears_financing",0.))
+                 require_close(position["unallocated"], f["unallocated_cash"], scope)
+                 require_close(position["uncovered"], f["uncovered_need"], scope)
+                 debt = f["debt_close"] - f["debt_open"]

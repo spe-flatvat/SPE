@@ -1,0 +1,45 @@
+--- /home/claude/m24p/before/AgentYear.py	2026-12-26 07:03:25.157422080 +0900
++++ Overlay/AgentYear.py	2026-12-26 07:18:28.160101007 +0900
+@@ -1150,7 +1150,14 @@
+                     exp=sum(v[k] for k in ("pension","medical","care","other_benefits","payroll","supplies","depreciation","net_fixed_capital","other_expense","transfer_out"))+max(v["other_nonfinancial"],0.)
+                     debt=fin[s]["debt_close"]; assets=fin[s]["assets_close"]
+                     r=float(fa.loc[s,"borrowing_rate"]); y=float(fa.loc[s,"asset_yield"])
+-                    frame=a.fiscal_model.frame(a.fiscal_mode,real*d,0.) if s=="CENTRAL" else 0.
++                    gov_frame=os.getenv("SPE_GOV_FRAME","")   # M24p limited sensitivity of the common convenience frame
++                    if gov_frame not in ("","REF_FY19","REF_FY21","OFF_FIXED","GDP_LINK","CAPOFF"):
++                        raise ValueError("SPE_GOV_FRAME")
++                    gov_need=os.getenv("SPE_GOV_NEED","")
++                    if gov_need not in ("","ARREARS"):
++                        raise ValueError("SPE_GOV_NEED must be ARREARS or unset")
++                    fiscal_mode=dict(a.fiscal_mode,frame=gov_frame) if gov_frame else a.fiscal_mode
++                    frame=a.fiscal_model.frame(fiscal_mode,real*d,0.) if s=="CENTRAL" else 0.
+                     ip,ir=r*debt,y*assets
+                     step=sim([year],[rec-exp-ip+ir],[debt],[assets],[debt],debt,assets,r,y,frame,
+                              dict(s=None,excess=True,dyn=True,shift=0.,order="ASSETS_FIRST"),
+@@ -1158,9 +1165,13 @@
+                     if market_mode and s=="CENTRAL":
+                         step["frame_cap_nominal"]=frame
+                         fin_guess, hh_guess = base_guess[-3:-1] if buyers else base_guess[-2:]
++                        arrears_need=0.
++                        if gov_need:
++                            arrears_need=max(0.,sum(x["out"] for x in state.cash_state["arrears"] if x["payer"]=="GOV")
++                                             -state.cash_state["dep"]["GOV"])
+                         placement = cap_issue(step,fin_guess,hh_guess if market_mode=="G2" or buyers else 0.,
+                                               state.cash_state["dep"]["HH"],base_guess[-1] if buyers else 0.,
+-                                              state.cash_state["dep"]["NFC"])
++                                              state.cash_state["dep"]["NFC"],extra_need=arrears_need)
+                         if pension_mode:
+                             # Cap the supplemental order before the recognized issue is posted.
+                             budget=Pension.opening_budget(state.fin_sector_book,credit_session.s["reserves"],real*d,
+@@ -1170,6 +1181,11 @@
+                                 step[name]+=order
+                             placement["ins_actual"]=order
+                             placement["unabsorbed"]-=order
++                        if arrears_need>0.:   # current-year accrual first; the rest is arrears finance, not current funding
++                            af=max(0.,step["net_issuance"]-placement["accrual_offer"])
++                            step["arrears_financing"]=af
++                            step["unallocated_cash"]-=af
++                            placement["arrears_financing"]=af
+                     fiscal[s]=dict(step,primary_revenue=rec,primary_expenditure=exp,pb=rec-exp,
+                                    tax=tax,interest_paid=ip,interest_received=ir,
+                                    uncovered_need=max(0.,-step["unallocated_cash"]))

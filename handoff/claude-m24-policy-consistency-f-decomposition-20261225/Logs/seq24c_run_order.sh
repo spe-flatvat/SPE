@@ -1,0 +1,9 @@
+#!/bin/bash
+cd /home/claude/m22w
+while pgrep -f 'seq24b.sh' >/dev/null; do sleep 5; done
+export SPE_SS_INSTITUTION=S1 SPE_ROW_CAPACITY=ON SPE_HH_ASSET=ON SPE_COMMON_FINANCIAL_MARKET=ON SPE_AC_ROUTE=C_NEGATIVE_M05
+SPE_M23_FOOD_VAT=LAW_YEAR SPE_AC_GROWTH=0.0 bash runcase.sh M24YQ0
+SPE_M23_FOOD_VAT=LAW_YEAR SPE_AC_GROWTH=0.0 bash runcase.sh M24YN0
+SPE_M23_FOOD_VAT=LAW_YEAR SPE_AC_GROWTH=-0.005 bash runcase.sh M24YQM
+SPE_M23_FOOD_VAT=LAW_YEAR SPE_AC_GROWTH=-0.005 bash runcase.sh M24YNM
+echo SEQ24C done >> times.txt

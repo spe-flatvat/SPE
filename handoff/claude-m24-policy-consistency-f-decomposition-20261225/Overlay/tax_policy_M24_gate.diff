@@ -1,0 +1,21 @@
+73a74,82
+> # ---- M24 diagnostic gate (default OFF): control runs that remove ONE element of F's own rate path (isolation of what is connected; not a policy proposal) -------
+> # SPE_M24_F_RATES: "" (F as in the formal text, unchanged) | "SQ" (F standard/food rates = SQ's incl. the M23 LAW when on; no broadening) |
+> # "NO_FOOD1" (F's own 2027-2029 food 1 % removed: food follows SQ) | "NO_CUT33" (F stays at the 2030 level 8 % from 2033; broadening at 5 % unchanged) |
+> # "NO_BROAD" (F rate path unchanged; broadening share 0 = no medical output tax).
+> def m24_f_rates():
+>     v = os.environ.get("SPE_M24_F_RATES", "")
+>     if v not in ("", "SQ", "NO_FOOD1", "NO_CUT33", "NO_BROAD"): raise ValueError("unknown SPE_M24_F_RATES " + v)
+>     return v
+> 
+76a86,87
+>     g = m24_f_rates()
+>     if g == "SQ": return rate_sq(year, cat)
+78c89
+<     if year >= 2033: return 0.05
+---
+>     if year >= 2033: return 0.08 if g == "NO_CUT33" else 0.05
+79a91
+>     if cat == FOOD and g == "NO_FOOD1": return rate_sq(year, cat)
+91a104
+>     if m24_f_rates() in ("SQ", "NO_BROAD"): return 0.0

@@ -1,0 +1,29 @@
+--- /home/claude/m24f/before/AgentYear.py	2026-12-25 16:07:36.065795644 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/AgentYear.py	2026-12-25 17:12:16.258325468 +0900
+@@ -799,6 +799,8 @@
+                 raise ValueError("SPE_F_BASE_CSV applies to policies SQ and F only")
+             FBI=FBaseInput.load(os.environ["SPE_F_BASE_CSV"])
+         fbi_rows=[]
++        import TaxAudit
++        AUDIT=TaxAudit.enabled() and policy!="OFF"; audit_rows=[]
+         CBI=None; cbi_rows=[]
+         if os.getenv("SPE_COMMON_BASE_CSV"):
+             import CommonBase
+@@ -1742,6 +1744,8 @@
+                             carved_base=_r["base"],output_tax_before_input_credit=_r["output_tax"],
+                             sq_tax_moved_to_held=fbt_row["moved"],scope=_v["scope"],gross=trial_values["gross"],
+                             uncarved_tax=vat["total"],removed_tax=fbt_row["removed"],static_adjust=fbt_row["adjust"]))
++                if AUDIT:
++                    audit_rows.append(TaxAudit.row(year,policy,rates,price_factor,float(held.loc[year]),trial_values,cash_tax,CBI,FBI))
+                 if CBI is not None:
+                     _acc=math.fsum(r["accrued"] for r in cash_tax); _csh=policy_rows[-1]["cash"]
+                     for _r in fbt_row["rows"]:
+@@ -1780,6 +1784,8 @@
+             pd.DataFrame(cbi_rows).to_csv(eq/"Common_Base_Annual.csv",index=False)
+         if FBI is not None:
+             pd.DataFrame(fbi_rows).to_csv(eq/"F_Base_Annual.csv",index=False)
++        if AUDIT:
++            pd.DataFrame(audit_rows,columns=list(TaxAudit.COLUMNS)).to_csv(eq/"Tax_Audit_Annual.csv",index=False)
+         if REB is not None:
+             pd.DataFrame(REB.rows if REB.active else [dict(year=0,basis=REB.basis,status="INERT_NOT_F")]).to_csv(eq/"F_Rebate_Annual.csv",index=False)
+         if trade_enabled:

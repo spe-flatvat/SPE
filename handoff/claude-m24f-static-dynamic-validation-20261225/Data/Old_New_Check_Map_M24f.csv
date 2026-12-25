@@ -1,0 +1,5 @@
+old_id,old_criterion,old_status,old_value,new_checks,new_result,relation
+M24c Y3b / O1,E24E0-G0F yearly consumption-tax difference <= moved SQ tax,FAIL,"7 years 2035-2041, max 0.0070 trn","S2,S3 (fixed B0); D1,D2 (own B); A2 (decomposition)",PASS,different question; old criterion compares a full-run difference with a bound on a different base. Not replaced.
+M24c Y4b / O2,"E24EM-IF0, same",FAIL,"8 years, max 0.0016 trn","S2,S3; D1,D2; A2",PASS,same as above
+M24e X8 / O3,static policy gap per unit of gross identical in HOLD and TRUE (1e-12),FAIL,"N3 2038,2039,2040,2042, max 1.9e-03",E1 replay; TTN/PON/TON controls,PASS (E1),holds only when the executed rate is the same; the N3 review reacts to revenue treatment
+M24c Y2,SQ invariance byte level,FAIL (M24c) -> PASS after fix (M24e X2),history kept,-,-,history

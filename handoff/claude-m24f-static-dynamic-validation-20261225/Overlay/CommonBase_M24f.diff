@@ -1,0 +1,41 @@
+--- /home/claude/m24f/before/CommonBase.py	2026-12-25 16:07:36.017795641 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/CommonBase.py	2026-12-25 17:12:11.963309136 +0900
+@@ -65,6 +65,10 @@
+         self.t, self.mode, self.policy, self.fs = table, mode, policy, food_share
+         self.broaden, self.credit = tuple(broaden), credit
+         self.total = math.fsum(v["share"] for v in table.values())
++        # M24f diagnostic controls (default ""): switch the tax side and the price side of this module separately. Not a policy.
++        self.cf_tax, self.cf_price = os.environ.get("SPE_CF_COMMON_TAX", ""), os.environ.get("SPE_CF_COMMON_PRICE", "")
++        for x in (self.cf_tax, self.cf_price):
++            if x not in ("", "SEP", "OFF"): raise ValueError("SPE_CF_COMMON_TAX/PRICE must be empty, SEP or OFF")
+         if self.total >= 1 - food_share: raise ValueError("separated classes exceed the standard part")
+ 
+     def terms(self, year, gross, rate_std):
+@@ -75,11 +79,12 @@
+             removed = tp.vat_in_gross(e, rate_std)
+             moved = tp.vat_in_gross(e, S) if self.mode == "HOLD" else 0.0
+             out = cr = 0.0
+-            if k in self.broaden:
++            if k in self.broaden and self.cf_tax != "SEP":
+                 b = tp.broaden_share_f(year, CLASSES[k]); r = tp.rate_f(year, CLASSES[k])
+                 if r is not None and b > 0:
+                     out = tp.vat_in_gross(e * b, r)
+                     cr = tp.vat_in_gross(v["theta"] * e * b, r) if self.credit else 0.0
++            if self.cf_tax == "OFF": removed = moved = out = cr = 0.0
+             rows.append(dict(cls=k, base=e, removed=removed, moved=moved, output_tax=out, input_credit=cr, net=out - cr))
+         s = lambda n: math.fsum(x[n] for x in rows)
+         removed, moved, net = s("removed"), s("moved"), s("net")
+@@ -88,10 +93,11 @@
+     def price_factor(self, year, rates, base_value):
+         """Tax-inclusive price of the household basket: only taxed parts move.  At SQ's non-LAW rates the engine's own value is returned unchanged."""
+         S0 = (.1, .08)
+-        if tuple(rates) == S0 and not self.broaden: return base_value
++        broaden = () if self.cf_price == "SEP" else self.broaden
++        if self.cf_price == "OFF" or (tuple(rates) == S0 and not broaden): return base_value
+         w = 1 - self.fs - self.total
+         num = 1 + w * rates[0] + self.fs * rates[1]
+-        for k in self.broaden:
++        for k in broaden:
+             r = tp.rate_f(year, CLASSES[k])
+             if r is not None:
+                 v = self.t[k]

@@ -1,0 +1,39 @@
+<section id="m24f"><details id="m24f_box" open><summary>静的・動的検査と政策効果の寄与分解（M24f・限定候補・非正式）</summary>
+<p class="note warn">共通分離は統計分類による限定候補です（OBSERVED_BASE 0件、2020年構成比を全年固定）。寄与分解は会計恒等式による内訳で、因果ではありません。因果として読めるのは「対照実計算」の欄で、モデル内で切り替えた経路の効果に限ります。</p>
+<h2>旧検査と新検査</h2><p>旧検査は基準を変えずに再現し、FAILのまま残しています。新検査は別の問いであり、旧FAILの代替ではありません。</p><style>#m24f_checks td,#m24f_checks th{white-space:normal;text-align:left;vertical-align:top;font-size:.8rem}#m24f_checks td:last-child{overflow-wrap:anywhere;min-width:7em}#m24f select{max-width:100%}#m24f .row label{max-width:100%}</style><div class="scroll"><table class="fdec" id="m24f_checks"></table></div>
+<h2>寄与分解（兆円）</h2>
+<div class="row"><label>比較 <select id="m24f_comp"></select></label> <label>期間 <select id="m24f_year"></select></label></div>
+<div class="scroll"><table class="fdec" id="m24f_dec"></table></div>
+<p class="note">直接＝基準年の家計購入額B0を固定した税率・範囲の差。基盤＝基準の係数×購入額の変化（物価・価格係数・実質数量に分割）。交差＝係数差×購入額差（配賦しません）。構成シェアは固定入力のため構成効果は定義上0です。</p>
+<h2>対照実計算（2×2）</h2>
+<div class="row"><label>対象 <select id="m24f_fac"></select></label></div>
+<div class="scroll"><table class="fdec" id="m24f_factor"></table></div>
+<p class="note">合計＝税側のみ＋価格側のみ＋交互作用。交互作用は配賦しません。流量は2027–55年累計、残高は2055年末の差です。</p>
+<h2>静的検査（固定B0・累計、兆円）</h2><div class="scroll"><table class="fdec" id="m24f_static"></table></div>
+<h2>N3 税率見直しの追跡</h2><div class="row"><label>ケース <select id="m24f_n3"></select></label></div><div class="scroll"><table class="fdec" id="m24f_trace"></table></div>
+<p class="note">成長率＝（y−1年の実質家計現金資源÷y−3年）の平方根−1。0.5%未満は1ポイントだけ、−2%未満は延期（いずれも作業仮定の閾値）。実質化はGDPデフレーターで、消費税込みの価格係数は使っていません。「前年の危機」判定は未接続（常に偽）です。</p>
+<h2>未識別・未接続</h2><ul><li>土地、医療の自己負担、金融手数料の課税標準は限定STOP。</li><li>増収の50:50配分は未完成。追加債務返済は未接続。</li><li>GDP・消費の変化のうち、政府資金不足を通じた経路は単独では識別していません。</li></ul></details>
+<script>(function(){"use strict";
+const D=/*M24F*/;const $=i=>document.getElementById(i);
+const f=v=>v===null||v===undefined?"—":(Math.abs(v)<0.005?"0.00":v.toFixed(2));
+function table(id,head,rows){const t=$(id);t.textContent="";[head].concat(rows).forEach((r,i)=>{const tr=t.insertRow();r.forEach(c=>{const e=document.createElement(i?"td":"th");e.textContent=c;tr.append(e)})})}
+function opts(id,list){list.forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;$(id).append(o)})}
+table("m24f_checks",["検査","判定","実測"],D.checks.map(c=>[c.id+" "+c.title,c.status,c.value]));
+opts("m24f_comp",D.comps.map((c,i)=>[i,c.label]));opts("m24f_year",[["sum","2027–55累計"]].concat(D.years.map(y=>[y,y+"年"])));
+function dec(){const c=D.comps[+$("m24f_comp").value],y=$("m24f_year").value,v=c.values[y];
+ table("m24f_dec",["区分","項目","兆円"],D.lines.map(([k,g,l])=>[g,l,f(v[k])]).concat([["合計","税額の差",f(v.difference)]]))}
+$("m24f_comp").onchange=dec;$("m24f_year").onchange=dec;dec();
+opts("m24f_fac",D.factor.map((c,i)=>[i,c.label]));
+function fac(){const c=D.factor[+$("m24f_fac").value];table("m24f_factor",["指標","合計","税側のみ","価格側のみ","交互作用"],c.rows.map(r=>[r[0],f(r[1]),f(r[2]),f(r[3]),f(r[4])]))}
+$("m24f_fac").onchange=fac;fac();
+table("m24f_static",["検査","静的調整額","上限"],D.static.map(r=>[r[0],f(r[1]),f(r[2])]));
+opts("m24f_n3",D.n3.map((c,i)=>[i,c.label]));
+function n3(){const c=D.n3[+$("m24f_n3").value];table("m24f_trace",["年","成長率%","0.5%との差","判定","税率%"],c.rows.map(r=>[r[0],r[1]===null?"—":(100*r[1]).toFixed(3),r[1]===null?"—":(100*(r[1]-0.005)).toFixed(3),r[2],(100*r[3]).toFixed(0)]))}
+$("m24f_n3").onchange=n3;n3();
+if(location.search.includes("selftest")){const res=[];const ok=(n,b)=>res.push([n,!!b]);
+ D.comps.forEach((c,i)=>{$("m24f_comp").value=i;["sum",2027,2040,2055].forEach(y=>{$("m24f_year").value=y;dec();const v=c.values[y];const s=D.lines.reduce((a,[k])=>a+v[k],0);ok("comp"+i+" "+y,Math.abs(s-v.difference)<1e-4&&$("m24f_dec").rows.length===D.lines.length+2)})});
+ D.factor.forEach(c=>c.rows.forEach(r=>ok("factor "+c.label+" "+r[0],Math.abs(r[1]-r[2]-r[3]-r[4])<1e-3)));
+ ok("old fail kept",D.checks.filter(c=>c.group==="O"&&c.status==="FAIL").length===3);ok("no external",!document.querySelector("script[src],link[href]"));
+ const bad=res.filter(r=>!r[1]);const pre=document.createElement("pre");pre.id="m24f_selftest";pre.textContent="M24f SELFTEST "+(bad.length?"FAIL ":"PASS ")+res.length+" "+JSON.stringify(bad);$("m24f").append(pre);
+ $("m24f_comp").value=0;$("m24f_year").value="sum";dec();}
+})();</script></section>

@@ -1,0 +1,12 @@
+--- /home/claude/m24n/before/fin_credit.py	2026-12-26 06:09:47.891182526 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/fin_credit.py	2026-12-26 06:09:47.920872752 +0900
+@@ -119,7 +119,8 @@
+     due_div = x["div_declared_fin"] + s["div_payable"]
+     div_limit = min(due_div, headroom)
+     if "settled_dividends" in x:
+-        cash_before_dividend = s["reserves"] + x["settled_dividends"]
++        # On-us scope: the dividend never left reserves; only the requirement on the new deposit is restored.
++        cash_before_dividend = s["reserves"] + (p["liq_min"] * x["settled_dividends"] if x.get("onus") else x["settled_dividends"])
+         dividend_liquidity = max(0., cash_before_dividend - encumbered - p["liq_min"] * s["deposits"])
+         div_limit = min(div_limit, dividend_liquidity)
+     div_paid = x.get("settled_dividends", div_limit)

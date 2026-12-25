@@ -1,0 +1,28 @@
+--- /home/claude/m24n/before/NativeLiquidity.py	2026-12-26 06:09:47.891251996 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/NativeLiquidity.py	2026-12-26 06:09:47.920745933 +0900
+@@ -64,11 +64,23 @@
+     return dict(flows)
+ 
+ 
+-def trial_record(trial, result, flows):
++def on_us_scope(flows):
++    """Keep only flows that leave the deposit system (central-bank custody and set-off).
++
++    Every ledger counterparty holds its deposit at the consolidated FIN, so its
++    payments to or from FIN change the deposit liability, not reserves.
++    Excluded rows stay listed with a zero proxy amount."""
++    kept = {key: (value if key[0] == "RECLASSIFICATION" and key[1] == "BOJ" else 0.)
++            for key, value in flows.items()}
++    return kept, fsum(kept.values())
++
++
++def trial_record(trial, result, flows, on_us=False):
+     """Attach a fresh snapshot to the isolated trial, consumed only on commit."""
+     trial.cash_result["Bank_Reserve_Entries"] = [
+         (result["year"],phase,peer,item,value,
+-         "LEGACY_PROXY_ROUTE_UNOBSERVED" if phase != "RECLASSIFICATION" else "PROXY_SCOPE_ADJUSTMENT")
++         "ON_US_DEPOSIT_SETTLEMENT_EXCLUDED" if on_us and not (phase == "RECLASSIFICATION" and peer == "BOJ")
++         else "LEGACY_PROXY_ROUTE_UNOBSERVED" if phase != "RECLASSIFICATION" else "PROXY_SCOPE_ADJUSTMENT")
+         for (phase,peer,item),value in sorted(flows.items())]
+     trial.cash_result["Bank_Reserve_Entries"] += [
+         (result["year"],"DIAGNOSTIC","OUTSIDE_MODEL","new_credit_assumed_settlement_leak",

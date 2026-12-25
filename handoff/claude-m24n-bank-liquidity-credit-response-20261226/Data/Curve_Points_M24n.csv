@@ -1,0 +1,29 @@
+curve,input,input_value,condition,output
+C01,R,200,"D=2000, m=0.132, enc=0",0.0
+C01,R,250,"D=2000, m=0.132, enc=0",0.0
+C01,R,265,"D=2000, m=0.132, enc=0",5.4945
+C01,R,300,"D=2000, m=0.132, enc=0",197.8022
+C01,R,350,"D=2000, m=0.132, enc=0",472.5275
+C01,R,400,"D=2000, m=0.132, enc=0",747.2527
+C01,D,1500,"R=315, m=0.132, enc=0",642.8571
+C01,D,1750,"R=315, m=0.132, enc=0",461.5385
+C01,D,2000,"R=315, m=0.132, enc=0",280.2198
+C01,D,2250,"R=315, m=0.132, enc=0",98.9011
+C01,D,2500,"R=315, m=0.132, enc=0",0.0
+C02,m,0.013,"R=315.8, D=2433 (MNRQ 2055)",4510.6508
+C02,m,0.066,"R=315.8, D=2433 (MNRQ 2055)",1338.1207
+C02,m,0.132,"R=315.8, D=2433 (MNRQ 2055)",0.0
+C02,m,0.264,"R=315.8, D=2433 (MNRQ 2055)",0.0
+C08,own_funds,0,"desired investment 150, legacy_room 0; output=request",150
+C08,own_funds,50,"desired investment 150, legacy_room 0; output=request",100
+C08,own_funds,100,"desired investment 150, legacy_room 0; output=request",50
+C08,own_funds,150,"desired investment 150, legacy_room 0; output=request",0
+C08,own_funds,200,"desired investment 150, legacy_room 0; output=request",0
+C16,Yexp,540,"capacity 580, vK 3.66, psi 1; output=real expansion",0.0
+C16,Yexp,551,"capacity 580, vK 3.66, psi 1; output=real expansion",0.0
+C16,Yexp,560,"capacity 580, vK 3.66, psi 1; output=real expansion",3.294
+C16,Yexp,580,"capacity 580, vK 3.66, psi 1; output=real expansion",10.614
+C16,Yexp,600,"capacity 580, vK 3.66, psi 1; output=real expansion",17.934
+C14,Yd - Yp,-10,other terms fixed; output=change in desired C,-2.1
+C14,Yd - Yp,0,other terms fixed; output=change in desired C,0.0
+C14,Yd - Yp,10,other terms fixed; output=change in desired C,2.1

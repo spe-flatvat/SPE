@@ -1,0 +1,10 @@
+id,check,status,value
+RC1,M24m delivery e0e98d48: SHA256SUMS of the local originals,PASS,"45 files, 0 bad"
+RC2,M24m folder identical to the fixed commit (HEAD and work tree),PASS,git diff exit 0
+RC3,request file read at fixed commit 0d3fbddf,PASS,3997 bytes sha256 0c84577b940955347fac2318846530ce759e4096afb560102aad9b7b4778c196
+RC4,AgentYear.py / InvestFunds.py before this change = M24m overlay,PASS,"AgentYear.py:same, InvestFunds.py:same"
+RC4b,delivered Overlay = code used by the runs,PASS,"NativeCredit.py:same, fin_credit.py:same, NativeLiquidity.py:same"
+RC5_MLBQ,reused raw results of MLBQ = hashes recorded earlier,PASS,"91 of 91 files matched, 0 differ, 0 missing"
+RC5_MLBF,reused raw results of MLBF = hashes recorded earlier,PASS,"91 of 91 files matched, 0 differ, 0 missing"
+RC5_MLBN,reused raw results of MLBN = hashes recorded earlier,PASS,"91 of 91 files matched, 0 differ, 0 missing"
+RC5_MMLQ,reused raw results of MMLQ = hashes recorded earlier,PASS,"91 of 91 files matched, 0 differ, 0 missing"

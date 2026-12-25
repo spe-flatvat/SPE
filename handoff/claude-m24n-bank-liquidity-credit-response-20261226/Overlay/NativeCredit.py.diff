@@ -1,0 +1,34 @@
+--- /home/claude/m24n/before/NativeCredit.py	2026-12-26 06:09:47.887974469 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/NativeCredit.py	2026-12-26 06:09:47.919655361 +0900
+@@ -178,6 +178,9 @@
+         from NativeLoss import finance_provision
+         x["loss_other_target"] = finance_provision(trial.cash_state)
+     liquidity_mode = os.getenv("SPE_BANK_CB", "")
++    reserve_scope = os.getenv("SPE_RESERVE_SCOPE", "")
++    if reserve_scope not in ("", "ONUS") or (reserve_scope and not liquidity_mode):
++        raise ValueError(("Unsupported SPE_RESERVE_SCOPE", reserve_scope))
+     if liquidity_mode:
+         from NativeBankIncome import MODE as income_mode, ITEMS, signed_cash
+         from NativeLiquidity import cash_components, facility
+@@ -192,6 +195,12 @@
+             flows = {key: value for key, value in flows.items() if key[2] not in ITEMS}
+         if abs(fsum(flows.values()) - x["cash_net_fin"]) > 1e-8:
+             raise ValueError(("Unidentified difference in reserve proxy bridge", year))
++        if reserve_scope:
++            # M24n diagnostic switch (default OFF): payments between FIN and a model
++            # depositor move deposit liabilities only, never the reserve proxy.
++            from NativeLiquidity import on_us_scope
++            flows, x["cash_net_fin"] = on_us_scope(flows)
++            x["onus"] = True
+         x["bank_cb_mode"] = liquidity_mode
+         # National facility terms are documented. The simulated aggregate has no award,
+         # bank-specific eligibility or pledged-lot inventory.
+@@ -238,7 +247,7 @@
+                       dividend_invoice_close=fin["explicit_dividend_close"],
+                       consolidated_fin_bonds=ledger.A["FIN"]["BOND"],
+                       fin_bond_excluded_pension=ledger.A["FIN"]["BOND"]-outcome["bonds_close"])
+-        trial_record(trial, result, flows)
++        trial_record(trial, result, flows, bool(reserve_scope))
+     controls = [screen["approved_hh"], screen["approved_nfc"],
+                 outcome["principal_hh"], outcome["principal_nfc"],
+                 base["inc_hh"], base["inc_nfc"], outcome["dividend_limit"]]

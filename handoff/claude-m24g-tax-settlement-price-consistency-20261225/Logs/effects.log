@@ -1,0 +1,45 @@
+          group policy                 metric  total  tax_only  price_only  interaction
+separation_HOLD     SQ         real_gdp_model   -0.0       0.0        -0.0          0.0
+separation_HOLD     SQ    real_gdp_cpi_volume    0.0       0.0         0.0          0.0
+separation_HOLD     SQ            gdp_nominal   -0.2       0.0        -0.2          0.0
+separation_HOLD     SQ household_volume_model   -0.1       0.0        -0.1          0.0
+separation_HOLD     SQ   household_volume_cpi    0.0       0.0         0.0          0.0
+separation_HOLD      F         real_gdp_model   51.8     -54.0        76.1         29.7
+separation_HOLD      F    real_gdp_cpi_volume   27.7     -55.1        52.4         30.4
+separation_HOLD      F            gdp_nominal   83.8     -92.0       130.5         45.3
+separation_HOLD      F household_volume_model   36.4     -24.6        46.7         14.3
+separation_HOLD      F   household_volume_cpi   12.4     -25.7        23.1         15.0
+separation_HOLD     N3         real_gdp_model    0.1       5.5        -6.9          1.5
+separation_HOLD     N3    real_gdp_cpi_volume   31.9       5.3        25.1          1.5
+separation_HOLD     N3            gdp_nominal  -20.2      11.4       -34.0          2.4
+separation_HOLD     N3 household_volume_model   -3.5       5.4        -9.8          0.9
+separation_HOLD     N3   household_volume_cpi   28.3       5.2        22.2          0.9
+     broadening      F         real_gdp_model   22.2     -20.6        28.0         14.8
+     broadening      F    real_gdp_cpi_volume   12.1     -20.9        18.0         15.0
+     broadening      F            gdp_nominal   36.8     -34.2        48.2         22.8
+     broadening      F household_volume_model   16.5      -8.2        18.0          6.7
+     broadening      F   household_volume_cpi    6.4      -8.5         7.9          7.0
+m                                                   gdp_nominal  real_gdp_model  real_gdp_cpi_volume  household_market_volume_cpi  consumption_tax_accrued  consumption_tax_cash  tax_receivable_close  gov_debt_gg  gov_payable_close
+g                          c                                                                                                                                                                                                          
+four_cells                 F: both - off                  601.8           306.0                314.5                        208.6                     17.0                  21.5                 -20.4         -0.5              -95.4
+                           F: price only - off            601.8           306.0                314.5                        208.6                     17.0                  21.5                 -20.4         -0.5              -95.4
+                           F: recovery only - off           0.0             0.0                  0.0                          0.0                      0.0                   0.0                   0.0          0.0                0.0
+                           N3: both - off                -538.6          -223.4               -209.6                       -160.4                    -50.4                 -55.2                  17.7          4.4               78.5
+                           N3: price only - off          -538.6          -223.4               -209.6                       -160.4                    -50.4                 -55.2                  17.7          4.4               78.5
+                           N3: recovery only - off          0.0             0.0                  0.0                          0.0                      0.0                   0.0                   0.0          0.0                0.0
+                           SQ: both - off                  18.1             3.4                  3.4                          4.5                      0.9                   1.1                  -0.9          1.7               -2.6
+                           SQ: price only - off            18.1             3.4                  3.4                          4.5                      0.9                   1.1                  -0.9          1.7               -2.6
+                           SQ: recovery only - off          0.0             0.0                  0.0                          0.0                      0.0                   0.0                   0.0          0.0                0.0
+policy_gap_candidate       F-SQ HOLD                       98.1            31.4                189.7                        171.3                   -168.9                -134.7                 -44.3         65.8               28.3
+                           F-SQ HOLD+broadening            93.8            30.0                177.2                        161.0                   -154.3                -122.9                 -41.2         61.3               23.8
+                           F-SQ TRUE                       92.9            36.8                195.2                        146.5                   -172.3                -141.4                 -35.8         56.7               50.7
+                           F-SQ before separation         117.4            38.5                223.4                        196.6                   -202.8                -162.3                 -51.9         80.4               34.2
+                           N3-SQ HOLD                    -393.4          -213.1               -461.2                       -370.4                    287.8                 211.5                  88.1       -101.2              -15.0
+                           N3-SQ TRUE                    -185.4           -96.3               -353.5                       -279.3                    313.9                 243.9                  72.1        -63.2             -107.0
+                           N3-SQ before separation       -443.6          -242.9               -519.8                       -419.9                    327.5                 239.7                 100.5       -105.0              -24.5
+separation_under_candidate F HOLD                         -19.3            -7.1                -33.7                        -25.2                     33.9                  27.6                   7.7        -14.6               -5.9
+                           F TRUE                          36.3            17.6                 -8.9                        -31.5                    -51.3                 -44.6                  -8.3         15.2               19.8
+                           N3 HOLD                         50.2            29.9                 58.7                         49.6                    -39.7                 -28.3                 -12.4          3.8                9.5
+                           N3 TRUE                        319.0           166.0                185.7                        159.3                    -95.5                 -61.4                 -52.8         80.7              -79.2
+                           SQ HOLD                          0.0             0.0                  0.1                          0.1                      0.0                   0.0                   0.0          0.0                0.0
+                           SQ TRUE                         60.8            19.3                 19.4                         18.6                    -81.9                 -65.6                 -24.4         38.9                3.3

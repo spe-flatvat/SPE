@@ -1,0 +1,59 @@
+--- /home/claude/m24g/before/AgentYear.py	2026-12-25 17:12:16.258325468 +0900
++++ Overlay/AgentYear.py	2026-12-25 19:34:32.692424076 +0900
+@@ -801,6 +801,9 @@
+         fbi_rows=[]
+         import TaxAudit
+         AUDIT=TaxAudit.enabled() and policy!="OFF"; audit_rows=[]
++        import TaxSettlement, HouseholdPrice
++        if HouseholdPrice.rule() and policy=="OFF": raise ValueError("SPE_HH_PRICE_RULE needs a policy")
++        PRICE=HouseholdPrice.enabled() and policy!="OFF"; price_rows=[]; SETTLE=None
+         CBI=None; cbi_rows=[]
+         if os.getenv("SPE_COMMON_BASE_CSV"):
+             import CommonBase
+@@ -848,6 +851,8 @@
+                 raise ValueError("Underwriting audit requires the scoped FIN and insurer placement")
+             underwriting_audit = UnderwritingAudit(credit_session.p)
+         government_funds = NativeGovernmentFunds(state.cash_state) if GOV_FUNDS else None
++        if TaxSettlement.enabled():
++            SETTLE=TaxSettlement.Register(policy,state.cash_state["arrears"])
+         investment_prices = InvestmentPrice(ANCHOR)
+         investment_rows = []
+         from Intraperiod import ENABLED as TIMING_TRACE, Timing, WINDOW as TIMING_WINDOW
+@@ -1120,7 +1125,7 @@
+                     iv["native_nfc_corporate_tax"] = nfc_central + nfc_local
+                 if INVEST_MODE:
+                     iv["native_investment_quote"] = investment_quote
+-                iv["policy_merchant_price_factor"]=price_factor
++                iv["policy_merchant_price_factor"]=HouseholdPrice.budget_factor(price_factor)
+                 if cash_delivery:
+                     iv["cash_delivery_wedge"] = max(0.,delivery_wedge)
+                 if trade_enabled:
+@@ -1700,6 +1705,8 @@
+             if cash_enabled:
+                 assert cash_rows[-1]["year"] + 1 == year
+                 cash_rows.append(trial.cash_result["annual"])
++                if SETTLE is not None:
++                    SETTLE.accept(year,trial.cash_result,trial.cash_state["arrears"])
+                 if loss_mode:
+                     from NativeLoss import claims_roll
+                     trial.cash_result["Claim_Roll"] = claims_roll(year,state.cash_state,trial.cash_state,trial.cash_result,loss_mode)
+@@ -1744,6 +1751,8 @@
+                             carved_base=_r["base"],output_tax_before_input_credit=_r["output_tax"],
+                             sq_tax_moved_to_held=fbt_row["moved"],scope=_v["scope"],gross=trial_values["gross"],
+                             uncarved_tax=vat["total"],removed_tax=fbt_row["removed"],static_adjust=fbt_row["adjust"]))
++                if PRICE:
++                    price_rows.append(HouseholdPrice.row(year,policy,price_factor,trial_values["gross"],d,row))
+                 if AUDIT:
+                     audit_rows.append(TaxAudit.row(year,policy,rates,price_factor,float(held.loc[year]),trial_values,cash_tax,CBI,FBI))
+                 if CBI is not None:
+@@ -1784,6 +1793,10 @@
+             pd.DataFrame(cbi_rows).to_csv(eq/"Common_Base_Annual.csv",index=False)
+         if FBI is not None:
+             pd.DataFrame(fbi_rows).to_csv(eq/"F_Base_Annual.csv",index=False)
++        if SETTLE is not None:
++            pd.DataFrame(SETTLE.rows,columns=list(TaxSettlement.COLUMNS)).to_csv(eq/"Tax_Settlement_Annual.csv",index=False)
++        if PRICE:
++            pd.DataFrame(price_rows,columns=list(HouseholdPrice.COLUMNS)).to_csv(eq/"Price_Volume_Annual.csv",index=False)
+         if AUDIT:
+             pd.DataFrame(audit_rows,columns=list(TaxAudit.COLUMNS)).to_csv(eq/"Tax_Audit_Annual.csv",index=False)
+         if REB is not None:

@@ -1,0 +1,5 @@
+file,status,switch,default,behaviour_change_when_on
+Overlay/TaxSettlement.py,new,SPE_TAX_SETTLEMENT=ON,OFF,none (observation register of tax and contribution claims)
+Overlay/HouseholdPrice.py,new,SPE_PRICE_AUDIT=ON,OFF,none (measurement columns only)
+Overlay/HouseholdPrice.py,new,SPE_HH_PRICE_RULE=NOMINAL_BUDGET,OFF,household money target is not scaled by the consumer price factor (behaviour assumption; candidate)
+Overlay/AgentYear.py,modified (hooks only; diff in AgentYear_M24g.diff),-,-,none when all switches are off

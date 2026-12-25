@@ -1,0 +1,49 @@
+<section id="m24g"><details id="m24g_box" open><summary>租税債権・延滞回収と価格・購買力（M24g・限定候補・既定OFF・非正式）</summary>
+<p class="note warn">発生税額は現金ではありません。回収は既存の支払順位のままで、強制回収・免除・延滞金はありません。価格候補「名目予算固定」は消費行動の仮定の変更で、会計の修正でも正式採用でもありません。実行していないケース・年は表示しません。</p>
+<style>#m24g_checks td,#m24g_checks th{white-space:normal;text-align:left;vertical-align:top;font-size:.8rem}#m24g_checks td:last-child{overflow-wrap:anywhere;min-width:7em}#m24g select{max-width:100%}#m24g .row label{max-width:100%}</style>
+<h2>租税債権（発生・現金・未収）兆円</h2>
+<div class="row"><label>ケース <select id="m24g_case"></select></label> <label>税目 <select id="m24g_item"></select></label> <label>納税主体 <select id="m24g_payer"></select></label></div>
+<div class="scroll"><table class="fdec" id="m24g_tax"></table></div>
+<p class="note">期首＋新規未納−過年度回収−消滅＝期末。現金合計＝当年分納付＋過年度回収。「社保（拠出）」は租税と別の区分です。</p>
+<h2>価格と数量（兆円・指数）</h2>
+<div class="row"><label>ケース <select id="m24g_pcase"></select></label></div>
+<div class="scroll"><table class="fdec" id="m24g_price"></table></div>
+<p class="note">実質GDP（現行）＝名目GDP／デフレーター。実質GDP（CPI数量）＝家計市場購入を消費者価格（デフレーター×価格係数）で数量化した測定候補で、モデルへ戻していません。</p>
+<h2>対照実計算の差（2027–55累計。残高・指数は2055年）</h2>
+<div class="row"><label>区分 <select id="m24g_grp"></select></label></div>
+<div class="scroll"><table class="fdec" id="m24g_cmp"></table></div>
+<p class="note">回収のみは台帳の観測で経路が変わらないため差は0です。</p>
+<h2>M24fの分離効果の再測定（現行ルールの既存実走）</h2>
+<div class="row"><label>対象 <select id="m24g_re"></select></label></div>
+<div class="scroll"><table class="fdec" id="m24g_retab"></table></div>
+<p class="note">測定の置き換え（会計分解）であり、因果の追加推定ではありません。</p>
+<h2>検査（旧FAILは保持）</h2><div class="scroll"><table class="fdec" id="m24g_checks"></table></div>
+<h2>限定STOP・未裁定</h2><ul>/*STOPS*/</ul></details>
+<script>(function(){"use strict";
+const D=/*M24G*/;const $=i=>document.getElementById(i);
+const f=v=>v===null||v===undefined?"—":(Math.abs(v)<0.05?"0.0":v.toFixed(1));
+function table(id,head,rows){const t=$(id);t.textContent="";[head].concat(rows).forEach((r,i)=>{const tr=t.insertRow();r.forEach(c=>{const e=document.createElement(i?"td":"th");e.textContent=c;tr.append(e)})})}
+function opts(id,list){list.forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;$(id).append(o)})}
+opts("m24g_case",D.tax.map((c,i)=>[i,c.label]));opts("m24g_item",D.items);opts("m24g_payer",D.payers);
+function tax(){const c=D.tax[+$("m24g_case").value],it=$("m24g_item").value,p=$("m24g_payer").value,m=new Map();
+ c.rows.forEach(r=>{if((it==="ALL"?r[2]!=="CONTRIB":r[1]===it)&&(p==="ALL"||r[3]===p)){const a=m.get(r[0])||[0,0,0,0,0];for(let k=0;k<5;k++)a[k]+=r[4+k];m.set(r[0],a)}});
+ table("m24g_tax",["年","発生","当年納付","過年度回収","現金合計","期末未収"],[...m.keys()].sort().map(y=>[y].concat(m.get(y).map(f))))}
+["m24g_case","m24g_item","m24g_payer"].forEach(i=>$(i).onchange=tax);tax();
+opts("m24g_pcase",D.price.map((c,i)=>[i,c.label]));
+function price(){const c=D.price[+$("m24g_pcase").value];table("m24g_price",["年","価格係数","CPI","デフレーター","希望名目","市場購入名目","数量(現行)","数量(CPI)","名目GDP","実質GDP","実質GDP(CPI数量)"],c.rows.map(r=>[r[0],r[1].toFixed(4),r[2].toFixed(4),r[3].toFixed(4)].concat(r.slice(4).map(f))))}
+$("m24g_pcase").onchange=price;price();
+opts("m24g_grp",D.cmp.map((c,i)=>[i,c.label]));
+function cmp(){const c=D.cmp[+$("m24g_grp").value];table("m24g_cmp",["指標","差"],c.rows.map(r=>[r[0],f(r[1])]))}
+$("m24g_grp").onchange=cmp;cmp();
+opts("m24g_re",D.re.map((c,i)=>[i,c.label]));
+function re(){const c=D.re[+$("m24g_re").value];table("m24g_retab",["指標","合計","税側のみ","価格側のみ","交互作用"],c.rows.map(r=>[r[0],f(r[1]),f(r[2]),f(r[3]),f(r[4])]))}
+$("m24g_re").onchange=re;re();
+table("m24g_checks",["検査","判定","実測"],D.checks.map(c=>[c.id+" "+c.title,c.status,c.value]));
+if(location.search.includes("selftest")){const res=[];const ok=(n,b)=>res.push([n,!!b]);
+ D.tax.forEach((c,i)=>{$("m24g_case").value=i;D.items.forEach(([v])=>{$("m24g_item").value=v;$("m24g_payer").value="ALL";tax();ok("tax"+i+v,$("m24g_tax").rows.length>1)});
+  c.rows.forEach(r=>ok("cash"+i,Math.abs(r[5]+r[6]-r[7])<1e-5))});
+ D.price.forEach((c,i)=>{$("m24g_pcase").value=i;price();ok("price"+i,$("m24g_price").rows.length===c.rows.length+1)});
+ D.re.forEach(c=>c.rows.forEach(r=>ok("re "+c.label+r[0],Math.abs(r[1]-r[2]-r[3]-r[4])<1e-3)));
+ ok("m24f old fail shown",document.querySelector("#m24f_checks").textContent.includes("FAIL"));ok("no external",!document.querySelector("script[src],link[href]"));
+ const bad=res.filter(r=>!r[1]);const pre=document.createElement("pre");pre.id="m24g_selftest";pre.textContent="M24g SELFTEST "+(bad.length?"FAIL ":"PASS ")+res.length+" "+JSON.stringify(bad.slice(0,20));$("m24g").append(pre);}
+})();</script></section>

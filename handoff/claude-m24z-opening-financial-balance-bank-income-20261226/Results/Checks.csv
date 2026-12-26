@@ -1,0 +1,14 @@
+check,result,detail
+C01_off_regression_ZREG_vs_X0Q,PASS,"95 CSV compared, 0 differ"
+C02_capital_roll_identity,PASS,max gap 1.06e-13
+C03_capital_open_equals_prior_close,PASS,max gap 0.00e+00
+C04_opening_residual_fully_itemised,PASS,unexplained 1.15e-10
+C05_screen_residual_annual_identity,PASS,max 6.25e-10
+C06_no_second_cfc_deduction,PASS,10 jobs
+C07_bank_only_bonds_equal_sector_book_2027,PASS,max gap 2.27e-13
+C08_no_payer_bounds_and_second_path,PASS,out of bounds 0; max path gap 2.53e-14
+C09_clearing_pays_out_what_it_received_over_2027_55,PASS,"max net 4.54e-07; years with a timing gap [2027, 2028, 2039, 2040, 2041, 2042, 2043, 2044, 2045, 2046, 2047, 2048, 2049]; max one-year gap 3.406"
+C10_Z_and_ZP_leave_2027_unchanged,PASS,"max change 0.00e+00; ZE changes 2027 by 0.052 (unpaid government interest of 2027, same rule)"
+C11_switch_code_reads_no_policy,PASS,SPE_BANK_BOOK; SPE_BANK_CFC; SPE_BANK_PARTIAL; SPE_BANK_RECV; SPE_BANK_REFI
+C12_converged_within_ceiling,PASS,max iterations 43
+C13_case_and_year_coverage,PASS,"12 cases, 29-29 years"

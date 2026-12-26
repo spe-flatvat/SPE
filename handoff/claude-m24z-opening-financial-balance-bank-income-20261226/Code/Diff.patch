@@ -1,0 +1,55 @@
+--- a/NativeClosure.py	2026-12-26 17:23:58.032704817 +0900
++++ b/NativeClosure.py	2026-12-26 17:34:08.981230310 +0900
+@@ -8,6 +8,9 @@
+                             reserves), bonds bought from the pension reserve (FIN OTHER) are added.
+ SPE_BANK_RECV=EXCLUDE       valuation bound (not a correction): income accrued to FIN with no cash from the payer is not
+                             counted as bank capital.  Current receivables are deducted, later cash receipts added back.
++SPE_BANK_RECV=NOPAYER       M24z valuation sensitivity: only the part of FIN's unpaid clearing receipts for which no
++                            payer accrued anything (clearing outflows promised above inflows accrued, pro rata) is not
++                            counted as bank capital.  Claims with an identified debtor stay as accrual income.
+ SPE_BANK_REFI=VIABLE        contract sensitivity: at the opening of a year, overdue NFC principal is repaid by a new loan
+                             (no cash moves; old claim down, new claim up by the same amount) only if last year's debt was
+                             within the borrower limit and only up to maturity x last year's operating cash less the loans
+@@ -31,6 +34,28 @@
+     return bool(v)
+ 
+ 
++def recv_mode():
++    v = os.getenv("SPE_BANK_RECV", "")
++    if v not in ("", "EXCLUDE", "NOPAYER"):
++        raise ValueError("SPE_BANK_RECV must be EXCLUDE, NOPAYER or unset")
++    return v
++
++
++def no_payer_share(rows):
++    """FIN's clearing receipts that no payer owes: per item group, the clearing outflow accrued above the inflow accrued
++    is spread pro rata over all payees; capped at FIN's own unpaid amount.  rows: (year, payer, payee, item, accrued, paid)."""
++    result = 0.
++    for transfers in (False, True):
++        group = [r for r in rows if ("transfer" in r[3]) == transfers]
++        promised = math.fsum(r[4] for r in group if r[1] == "CLR")
++        owed = math.fsum(r[4] for r in group if r[2] == "CLR")
++        if promised <= 0 or promised <= owed:
++            continue
++        fin = [r for r in group if r[1] == "CLR" and r[2] == "FIN"]
++        result += min((promised - owed) / promised * math.fsum(r[4] for r in fin), math.fsum(r[4] - r[5] for r in fin))
++    return result
++
++
+ def rescheduled_not_due(state):
+     """Rescheduled principal not yet past due (the past-due part is already in arrears)."""
+     total = []
+--- a/NativeCredit.py	2026-12-26 17:23:58.032723889 +0900
++++ b/NativeCredit.py	2026-12-26 17:34:08.981296504 +0900
+@@ -122,7 +122,10 @@
+     import NativeClosure
+     if NativeClosure.on("SPE_BANK_CFC"):
+         x["retention_fin"] -= fin["cfc"]
+-    if NativeClosure.on("SPE_BANK_RECV"):
++    mode = NativeClosure.recv_mode()
++    if mode == "NOPAYER":
++        x["retention_fin"] -= NativeClosure.no_payer_share(trial.cash_result["ledger"])
++    if mode == "EXCLUDE":
+         unpaid = math.fsum(a - p for _, payer, payee, _, a, p in trial.cash_result["ledger"] if payee == "FIN" and payer != "FIN")
+         later = math.fsum(rows[-1] for _, payer, payee, _, *rows in trial.cash_result["repayments"] if payee == "FIN" and payer != "FIN")
+         x["retention_fin"] -= unpaid - later

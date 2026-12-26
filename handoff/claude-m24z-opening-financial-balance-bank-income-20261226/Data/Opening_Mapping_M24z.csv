@@ -1,0 +1,14 @@
+item,model_bank_book_2026end,model_fin_consolidated_2026open,boj_fof_deposit_takers_FY2025end,boj_fof_financial_all_FY2025end,boj_fof_central_bank_FY2025end,boj_fof_insurance_pension_FY2025end,sna_financial_corporations_CY2024end,status,note
+loans_asset,1007.97,1006.49,1048.4,1886.2,78.1,43.3,1851.9,close_to_deposit_takers,model -40 vs deposit takers; non-bank and public lenders are not in the model bank
+debt_securities_asset,663.38,1273.42,282.5,1072.2,487.6,236.9,1186.8,explained_not_closed,model assigns all government debt not held by BOJ or insurers to the bank; +381 vs deposit takers
+of_which_central_bank_JGB,394.86,394.86,,,485.4,,,explained_not_closed,model central bank holds 90.5 less than FoF
+reserves_bank_asset,394.86,,,,459.7,,,explained_not_closed,FoF BOJ deposits 459.7; screen uses 397.44
+deposits_liability,1510.08,1505.72,1746.8,2329.6,582.8,,2393.9,explained_not_closed,model -237 vs deposit takers; FoF total includes central bank liabilities
+insurance_pension_reserve_liability,345.70,579.28,,580.3,,584.2,575.9,misallocated_in_model,an insurers liability carried by the model bank; assets of insurers other than JGB are not modelled
+insurer_JGB,0,233.59,,,,236.9,,holder_separated_in_book,FoF insurers debt securities (all types) 236.9
+equity_securities_and_fund_units_asset,0,0,129.9,702.6,,123.0,588.8,not_modelled,
+outward_securities_asset,0,0,144.0,496.9,,143.9,,not_modelled,
+other_unidentified_asset,0,-236.09,,,,,724.2,unidentified,construction residual of the fixed opening; kept as is (no plug added)
+fixed_assets,0,0,,,,,19.0,not_modelled,SNA produced fixed assets
+land,0,0,,,,,28.3,not_modelled,SNA land
+net_worth_or_capital,200.34,,,,,,95.1,definition_differs,screen capital 200.34; SNA net worth 95.1 (excl. shares 238.9 in liabilities); FoF FIN shares (market) 395.0

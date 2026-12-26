@@ -1,0 +1,10 @@
+parameter,value,used_in,source,status
+lev_nfc (borrower limit multiple),6.0,"limit = 6 x max(0, operating profit - tax + consumption of fixed capital); whole request rejected when debt > limit",fin_credit.P0 comment,assumption; no external evidence identified in this work
+payback years (repayment capacity),5,"cap = 5 x signed operating cash of the year",bank_credit.credit_screen (loan maturity),assumption (code calls the coefficient uncalibrated)
+maturity,5,cohort principal = 1/5 per year,fin_credit.P0,assumption
+leak,0.05,reserves -= 0.05 x new credit,"fin_credit.P0 comment: settled with reserves outside the modelled sectors",assumption; no counterparty account in the engine
+liq_min,0.131594,"liquidity cap = max(0, reserves - encumbered - m x deposits) / (leak + m)",NativeCredit.setup: half of the opening reserves/deposits,diagnostic ratio; not the statutory reserve ratio
+liq_min sensitivity,0.013,same,https://www.boj.or.jp/statistics/boj/other/reservereq/junbi.htm (upper statutory ratio for other deposits since 1991-10-16),sensitivity only
+k_min,0.0371,capital cap = equity / k - assets,NativeCredit.setup: half of the opening equity ratio,assumption
+loss_given_arrears,0.5,provision on arrears,fin_credit.P0,assumption
+lev_nfc sensitivity,8,N3 only,chosen to show whether the stop is only postponed,sensitivity; no external evidence

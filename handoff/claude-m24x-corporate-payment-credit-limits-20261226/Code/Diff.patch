@@ -1,0 +1,195 @@
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -26,6 +26,8 @@
+     params = dict(leak=P0["leak"], k_min=equity_ratio * (1 if mode == "CAPITAL" else .5),
+                   liq_min=liquidity_ratio * (1 if mode == "LIQUIDITY" or os.getenv("SPE_LIQ_STRESS") == "ON" else .5),
+                   existing_credit_frame_on=mode == "FUND", rate_hh=0., rate_nfc=0., rate_dep=0.)
++    import NativePayPolicy   # M24x (default OFF)
++    NativePayPolicy.bank_params(params)
+     loans = ledger.A["FIN"]["LOAN"]
+     bonds = ledger.A["FIN"]["BOND"]
+     hh = ledger.L["HH"]["LOAN"]
+@@ -109,6 +111,11 @@
+         x["nfc_funds"] = priority["pre_investment_own_cash"]
+         for key,value in priority.items():
+             row["A_"+key] = value
++    # M24x (default OFF): principal ranks below the current claims.  Applied after every route that sets the
++    # repayment funds (R2 and the contract-priority candidate A), otherwise the latter overwrites it.
++    import NativePayPolicy
++    if "PRINCIPAL_JUNIOR" in NativePayPolicy.orders():
++        x["nfc_funds"] = max(0., x["nfc_funds"] - NativePayPolicy.unpaid_before_principal(trial.cash_result["ledger"]))
+     allocation=trial.cash_result.get("sector_coupon")
+     if allocation:
+         # No second cash payment: restrict the identified subsidiaries' actual
+@@ -220,6 +227,9 @@
+         operations, cb = NativeCBOps.plan(x, choice, session.p, base, probe, trial.fin_sector_book)
+         x["cash_net_fin"] += sum(value for _, value in operations)
+         x["retention_fin"] -= cb["cb_interest"]
++    import NativePayPolicy   # M24x (default OFF): no new NFC credit to a borrower in arrears
++    if NativePayPolicy.arrears_stop(base.get("arrears_nfc", 0.)):
++        x["demand_nfc"] = 0.
+     screen, _ = step(dict(x, **choice), session.p, base)
+     if choice:
+         trial.cash_result["credit_choice"] = screen["choice"]
+--- a/NativeROW.py
++++ b/NativeROW.py
+@@ -108,9 +108,19 @@
+                             new[i] = min(cap, claims[i][3])
+                             cap -= new[i]
+                     idx = [i for i in idx if claims[i][2] not in old_map]
++                junior=[]
++                if p == "NFC":   # M24x (default OFF): dividends after every other current claim
++                    import NativePayPolicy
++                    if "DIV_JUNIOR" in NativePayPolicy.orders():
++                        junior=[i for i in idx if claims[i][2] == NativePayPolicy.DIVIDEND]
++                        idx=[i for i in idx if claims[i][2] != NativePayPolicy.DIVIDEND]
+                 total=sum(claims[i][3] for i in idx)
+                 frac=min(1.,cap/total) if total else 0.
+                 for i in idx:new[i]=frac*claims[i][3]
++                if junior:
++                    left=max(0.,cap-sum(new[i] for i in idx)); total=sum(claims[i][3] for i in junior)
++                    frac=min(1.,left/total) if total else 0.
++                    for i in junior:new[i]=frac*claims[i][3]
+                 continue
+             if rowcap is not None and rowcap["mode"] == "ON":
+                 cash = sum(paid[i] for i in eligible) + (lin(paid) if lineage else 0.)
+--- a/Enterprise.py
++++ b/Enterprise.py
+@@ -24,7 +24,7 @@
+                              "gg_interest_direct_holder", "gg_interest_paid"))
+ 
+ 
+-def accrue(year, claims, basis, mode, noncash):
++def accrue(year, claims, basis, mode, noncash, nfc_cap=None):
+     """Use actual native claims and preserve the original envelope and counterparties."""
+     div_mode = mode in ("DIV", "JOINT", "WIDE") and year > 2026
+     allocated = {}
+@@ -54,6 +54,10 @@
+         # owns payments, arrears and balances.
+         profile, _ = step(x, {"dist_mode": "profit_linked" if div_mode else "existing"}, initial_state())
+         diagnostic_base += profile["entrepreneurial_profit"]
++        if div_mode and sector == "NFC" and nfc_cap is not None:   # M24x (default OFF): cash condition on the declaration
++            cut = max(0., profile["dividends_declared"] - max(0., nfc_cap))
++            profile = dict(profile, dividends_declared=profile["dividends_declared"] - cut,
++                           retention_accrual=profile["retention_accrual"] + cut)
+         allocated[sector] = (income["dividend_pool"], div, profile["dividends_declared"])
+         prepared.append((sector, x, profile))
+     if not div_mode:
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -138,8 +138,10 @@
+         settlement, options = settle_year, OPTIONS
+     if enterprise_mode:
+         from Enterprise import accrue, close
++        import NativePayPolicy   # M24x (default OFF)
++        nfc_cap = opening.get("nfc_ocf_prior") if NativePayPolicy.dividend_rule() else None
+         settlement_claims, enterprise_accrual, enterprise_tax = accrue(
+-            year, settlement_claims, enterprise_basis, enterprise_mode, noncash)
++            year, settlement_claims, enterprise_basis, enterprise_mode, noncash, nfc_cap)
+     if fin_dividend_limit is not None:
+         from FINDividends import apply_limit, restore
+         opening_for_settlement, claims_for_settlement, controls = apply_limit(
+@@ -233,6 +235,9 @@
+         from NativeROWCapacity import finalize
+         finalize(opening,closing,result)
+     if enterprise_mode:
++        import NativePayPolicy
++        if NativePayPolicy.dividend_rule():
++            closing["nfc_ocf_prior"] = NativePayPolicy.operating_cash(result)
+         result["enterprise_profit"] = close(year, enterprise_accrual, result, opening, closing)
+         result["enterprise_tax_target"] = enterprise_tax
+     if asset_mode:
+--- /dev/null
++++ b/NativePayPolicy.py
+@@ -0,0 +1,91 @@
++"""M24x: corporate payment order, dividend condition and bank / borrower limit switches.  Every switch is default OFF.
++All of them act on the common corporate and bank routes; none reads the policy name (SQ / F / N3).
++
++SPE_BANK_LEAK=OFF            connection-correction candidate: no reserve outflow per new loan.  The fixed engine removes
++                             leak (0.05) x new credit from the bank reserve proxy while the matching deposit stays at the
++                             bank and no other account receives it.
++SPE_BANK_LIQ_MIN=<ratio>     sensitivity: required reserves / deposits used by the bank screen (fixed engine: half of the
++                             opening ratio, about 0.13)
++SPE_LEV_NFC=<multiple>       sensitivity: NFC borrower limit = multiple x income base (fixed engine: 6)
++SPE_NFC_DIV=OCF              behaviour sensitivity: NFC dividends declared <= operating cash flow of the previous accepted year
++                             (receipts - payments, before dividends, capital-goods imports and loan principal)
++SPE_BANK_ARREARS=STOP        behaviour sensitivity: no new NFC credit while NFC principal is in arrears at the opening
++SPE_NFC_ORDER                priority sensitivities, comma list of
++    DIV_JUNIOR               NFC pays current dividends only after every other current claim
++    PRINCIPAL_JUNIOR         NFC loan principal only from cash left after the current claims (unpaid stays a bank claim)
++"""
++import math
++import os
++
++ORDERS = ("DIV_JUNIOR", "PRINCIPAL_JUNIOR")
++DIVIDEND = "profit_linked_dividend"
++PURCHASES = ("capex_purchase", "consumption_incl_vat", "patient_charge_within_consumption")
++
++
++def _number(name, low, high):
++    v = os.getenv(name, "")
++    if not v:
++        return None
++    x = float(v)
++    if not (math.isfinite(x) and low <= x <= high):
++        raise ValueError(f"{name} out of range: {v}")
++    return x
++
++
++def orders():
++    s = {x for x in os.getenv("SPE_NFC_ORDER", "").split(",") if x}
++    if s - set(ORDERS):
++        raise ValueError("SPE_NFC_ORDER takes DIV_JUNIOR, PRINCIPAL_JUNIOR")
++    return s
++
++
++def bank_params(params):
++    """Override bank screen parameters in place."""
++    leak = os.getenv("SPE_BANK_LEAK", "")
++    if leak not in ("", "OFF"):
++        raise ValueError("SPE_BANK_LEAK must be OFF or unset")
++    if leak:
++        params["leak"] = 0.0
++    liq = _number("SPE_BANK_LIQ_MIN", 1e-6, 1.0)
++    if liq is not None:
++        params["liq_min"] = liq
++    lev = _number("SPE_LEV_NFC", 0.0, 100.0)
++    if lev is not None:
++        params["lev_nfc"] = lev
++    return params
++
++
++def arrears_stop(opening_arrears):
++    v = os.getenv("SPE_BANK_ARREARS", "")
++    if v not in ("", "STOP"):
++        raise ValueError("SPE_BANK_ARREARS must be STOP or unset")
++    return v == "STOP" and opening_arrears > 1e-8
++
++
++def unpaid_before_principal(ledger_lines):
++    """Current-year NFC bills left unpaid that rank above principal; lines are (year, payer, payee, item, accrued, paid)."""
++    skip_div = "DIV_JUNIOR" in orders()
++    return math.fsum(a - p for _, payer, _, item, a, p in ledger_lines
++                     if payer == "NFC" and not item.startswith(PURCHASES) and not (skip_div and item == DIVIDEND))
++
++
++def dividend_rule():
++    v = os.getenv("SPE_NFC_DIV", "")
++    if v not in ("", "OCF"):
++        raise ValueError("SPE_NFC_DIV must be OCF or unset")
++    return v
++
++
++def operating_cash(result):
++    """NFC cash receipts less cash payments of the settled year, without dividends, capital goods and loan principal."""
++    total = []
++    for rows in (result["ledger"], result["repayments"]):
++        for _, payer, payee, item, *rest in rows:
++            paid = rest[-1]
++            if payer == payee:
++                continue
++            if payee == "NFC":
++                total.append(paid)
++            elif payer == "NFC" and item != DIVIDEND and not item.startswith("capex_purchase"):
++                total.append(-paid)
++    return math.fsum(total)

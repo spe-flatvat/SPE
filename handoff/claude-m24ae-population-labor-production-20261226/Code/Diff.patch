@@ -1,0 +1,96 @@
+--- a/AgentYear.py	2026-12-26 20:59:50.041163185 +0900
++++ b/AgentYear.py	2026-12-26 21:11:31.662409698 +0900
+@@ -379,6 +379,30 @@
+     return out,cells
+ 
+ 
++def supply_basis():
++    """M24ae: "VOLUME" puts the capacity ceiling on quantities (consumer price factor removed).  Default OFF."""
++    v = os.getenv("SPE_SUPPLY_BASIS", "")
++    if v not in ("", "VOLUME"):
++        raise ValueError("SPE_SUPPLY_BASIS must be VOLUME or unset")
++    if v and os.getenv("SPE_IMPORT_TAX", "") != "SEPARATE":
++        raise ValueError("SPE_SUPPLY_BASIS=VOLUME needs SPE_IMPORT_TAX=SEPARATE")
++    return v == "VOLUME"
++
++
++def elderly_labor_bound(cells, year, mode):
++    """M24ae upper-bound sensitivity (not a policy effect): 65-74 year olds not yet receiving the pension are
++    employed at the observed 60-64 rate of the same nationality and sex."""
++    from NativeSSPolicy import start_age
++    c = cells.loc[cells.year == year]
++    ref = c.loc[c.age_lower == 60].set_index(["nationality", "sex"]).employment_rate
++    total = 0.0
++    for low in (65, 70):
++        not_paid = sum(1.0 - min(1.0, max(0.0, a + 1 - start_age(year - (a - 65), mode))) for a in range(low, low + 5)) / 5.0
++        band = c.loc[c.age_lower == low].set_index(["nationality", "sex"])
++        total += float((band.persons * (ref - band.employment_rate)).sum()) * not_paid
++    return total
++
++
+ def isolated(state, year, n, iv, fiscal):
+     trial=deepcopy(state)
+     trial.N=pd.DataFrame([n],index=[year])
+@@ -1057,6 +1081,13 @@
+ 
+             opening=deepcopy(prod)
+             labor=float(demo.loc[year,"L_used"])
++            labor_extra=0.0
++            if os.getenv("SPE_LABOR_SENS",""):
++                if os.getenv("SPE_LABOR_SENS")!="N3_AGE_BOUND" or policy!="N3" or not os.getenv("SPE_N3_PENSION_AGE",""):
++                    raise ValueError("SPE_LABOR_SENS=N3_AGE_BOUND applies to N3 with SPE_N3_PENSION_AGE only")
++                labor_extra=elderly_labor_bound(cells,year,os.environ["SPE_N3_PENSION_AGE"])
++                labor+=labor_extra
++            wedge_share=(1.0-1.0/price_factor) if supply_basis() else 0.0
+             caprow=opening.open(year,labor,math.nan)
+             cap=caprow["capacity"]; dep=Growth.DEPRECIATION*opening.capital
+             pp=deepcopy(price)
+@@ -1166,7 +1197,7 @@
+                 real,c,inc=guess[:3]
+                 # Existing nominal wage contract factor; starting compensation is observed-share based.
+                 income_state=formation(dict(alpha=.5,wage_reset_factor=ps["wage_reset_factor"]),
+-                                       year,real,caprow["labor"],labor0,d,0.,0.)
++                                       year,real-wedge_share*max(0.,c-p["owner_service_ratio"]*real*d)/d,caprow["labor"],labor0,d,0.,0.)
+                 comp=wage_scale*income_state["wage_bill"]
+                 scale=demo.loc[year]/demo.loc[2026]
+                 idx=dict(n=real*d/600,household_resource=max(0.,inc)/income0,
+@@ -1423,7 +1454,10 @@
+                 consumption_target = row["HH_consumption"]
+                 if cash_delivery:
+                     consumption_target -= losses["household_orders"]
+-                target=[min(cap,latent/d),consumption_target,row["HH_disposable"]]
++                wedge_trial=0.0
++                if wedge_share:   # M24ae: the ceiling binds quantities, so the price wedge sits on top of capacity
++                    wedge_trial=wedge_share*(row["HH_market_consumption"]-(losses["household_orders"] if cash_delivery else 0.0))
++                target=[min(cap+wedge_trial/d,latent/d),consumption_target,row["HH_disposable"]]
+                 if cash_enabled:
+                     import InvestFunds   # M24m: default OFF
+                     nfc_gap = InvestFunds.funds_gap(trial.cash_gap["NFC"], trial.cash_result, row) if InvestFunds.active() else trial.cash_gap["NFC"]
+@@ -1993,11 +2027,14 @@
+             caprow["agent_realized"]=invest
+             native_trace=dict(native_core_deflator=d,wage_bill=comp,
+                               employer_contribution=n["b5_employer_contribution"])
+-            opening.close(caprow,(),max(real,latent/d),real,native_trace)
++            wedge_done=wedge_share*(row["HH_market_consumption"]-(losses["household_orders"] if cash_delivery else 0.0)) if wedge_share else 0.0
++            real_volume=real-wedge_done/d
++            desired_volume=latent/d-(wedge_done+wedge_share*row["RAT_unrealised_C_hh"])/d if wedge_share else latent/d
++            opening.close(caprow,(),max(real_volume,desired_volume),real_volume,native_trace)
+             row.update(native_trace)
+             assert abs(opening.capital-trial.Kc)<=TOL, (year,opening.capital,trial.Kc,caprow)
+             firm_emp = float(trial.I.loc[year,"ss_firm_emp"]) if "ss_firm_emp" in trial.I.columns else 0.0   # M24u labour cost
+-            pp.close(ps,real,latent/d,cap,real,dict(wage_bill=comp+firm_emp-n["b5_employer_contribution"],
++            pp.close(ps,real_volume,desired_volume,cap,real_volume,dict(wage_bill=comp+firm_emp-n["b5_employer_contribution"],
+                      employer_contribution=n["b5_employer_contribution"],wage_bill_before_gap=comp+firm_emp,effective_labor=labor))
+             if os.getenv("SPE_CR_RISK") == "ON":
+                 import expbank
+@@ -2006,7 +2043,9 @@
+                                capacity=cap,formation_real=invest,depreciation_real=dep,labor=labor,
+                                desired_real=latent/d,nominal_tax=gg["tax"],contributions=contribution,
+                                gg_pb=gg["pb"],gg_debt=gg["debt_close"],ss_uncovered=fiscal["SOCIAL_SECURITY"]["uncovered_need"],
+-                               interpretation="M21_NATIVE_STAGE_AGENT_ON"))
++                               interpretation="M21_NATIVE_STAGE_AGENT_ON",
++                               **(dict(supply_wedge=wedge_done,real_volume=real_volume,desired_volume=desired_volume) if supply_basis() else {}),
++                               **(dict(labor_sens_extra=labor_extra) if os.getenv("SPE_LABOR_SENS","") else {})))
+             fiscal_out.extend(dict(r,year=year,scope=s) for s,r in fiscal.items())
+             if finance_mode:
+                 interest_rows.extend((year,*r) for r in trial.interest_claims)

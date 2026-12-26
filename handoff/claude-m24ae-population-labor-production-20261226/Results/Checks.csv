@@ -1,0 +1,18 @@
+id,check,value,tolerance,result
+C01,both switches OFF: CSV files differing from M24ad SQ/F/N3 (300 compared),0,0,PASS
+C02,capacity formula reproduced (trn),3.41061e-13,1e-08,PASS
+C03,capital stock identity close=open-depreciation+formation (trn),6.82121e-13,1e-08,PASS
+C04,capital continuity open(t)=close(t-1) (trn),0,1e-08,PASS
+C05,labor = fixed L_used + declared sensitivity (persons),1.07102e-08,1e-06,PASS
+C06,sum of age-sex cells = L_used (persons),1.49012e-08,1e-06,PASS
+C07,"labor identical for SQ, F, N3 without sensitivity (persons)",0,0,PASS
+C08,"VOLUME switch: constant-price real GDP = capacity, 2027-55 (trn)",5.96174e-10,1e-08,PASS
+C09,"supply binds: minimum unrealised household demand, all cases 2027-55 (trn, must be >0)",30.1471,0,PASS
+C10,resource identity: real GDP = consumption volume + other uses (trn),2.84217e-13,1e-08,PASS
+C11,decomposition residuals (trn),8.37509e-13,1e-08,PASS
+C12,maximum solver iterations (ceiling 1800),71,1800,PASS
+C13,"last-iteration residual max over gdp/consumption/income/expenditure (all years, cases)",9.98165e-09,1e-08,PASS
+C14,labor sensitivity is zero before 2033 (persons),0,0,PASS
+C15,2026 elderly employment ratios vs LFS 2025 published 54.5/36.2/12.6 (points),0.045133,0.5,PASS
+C16,"SQ jobs carry no F-only, N3-only or labor-sensitivity switch (count)",0,0,PASS
+C17,labor sensitivity on SQ stops with an error (guard),1,1,PASS

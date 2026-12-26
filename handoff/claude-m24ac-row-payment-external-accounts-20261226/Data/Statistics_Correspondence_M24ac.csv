@@ -1,0 +1,14 @@
+item,period,value_trillion_yen,source,model_counterpart,definition_gap
+current_account,FY2024,30.3771,"MOF balance of payments, preliminary FY2024 https://www.mof.go.jp/policy/international_policy/reference/balance_of_payments/preliminary/pg2024fy.htm",External_Flow current_account_analogue,"model: cash claims on ROW accrued less receipts from residents, reinvested earnings excluded"
+goods_and_services,FY2024,-6.6247,same page,trade import content / exports lines,model sector concepts differ
+primary_income,FY2024,41.7114,same page,property_income_external lines,includes reinvested earnings
+secondary_income,FY2024,-4.7095,same page,current transfers to/from abroad,
+financial_account_net,FY2024,26.1856,same page,asset_acquisition (GDP:share rule),includes reinvested earnings and reserve assets; no valuation changes
+capital_transfer_account,FY2024,-0.3078,MOF BOP FY2024 release,none,not modelled
+errors_and_omissions,FY2024,-3.8837,MOF BOP FY2024 release,none,not modelled
+reinvested_earnings_received,FY2024,13.0966,SNA 2024i2_jp.xlsx AF29 (10.3449) + 2024i3_jp.xlsx AF33 (2.7517); handoff claude-m24aa Config/Clearing_Basis_FY2024.csv,noncash property income,noncash
+reinvested_earnings_paid,FY2024,1.7541,SNA 2024i2_jp.xlsx AF13 (1.1036) + 2024i3_jp.xlsx AF13 (0.6505); same file,noncash property income,noncash
+nominal_gdp,FY2024,642.4147,ESRI SNA value used as repository constant,previous-year model nominal GDP,base of the share
+acquisition_share_phi,FY2024,0.023,(26.1856-(13.0966-1.7541))/642.4147,SPE_ROW_FA=GDP:0.023,assumption derived from one year; not calibrated
+acquisition_share_total,FY2024,0.041,26.1856/642.4147,sensitivity,includes reinvested earnings
+acquisition_income_lambda,FY2024,0.49,14.843/30.37 (cash financial account / primary income ex net reinvested),sensitivity SPE_ROW_FA=INCOME:0.49,base year value 30.36 used for 2027 only

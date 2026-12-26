@@ -1,0 +1,123 @@
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -170,6 +170,11 @@
+         options["row_funding_service"] = service_legs(year, opening.get("row_funding_bonds", ()))
+     if os.getenv("SPE_ROW_CAPACITY"):
+         options["rowcap_restricted"] = opening.get("rowcap_restricted",0.)
++        if os.getenv("SPE_ROW_OWN"):   # M24ac (default OFF): prior-year own pass-through receipts become usable
++            if os.getenv("SPE_ROW_OWN") != "LAG":
++                raise ValueError("SPE_ROW_OWN must be LAG or unset")
++            own_release = min(options["rowcap_restricted"], opening.get("row_own_pending", 0.))
++            options["rowcap_restricted"] -= own_release
+     if pension_forgone:
+         claims_for_settlement = pen_only_income_cut(claims_for_settlement, pension_forgone)
+     if ss_finance:
+@@ -242,9 +247,17 @@
+             result["bond_sale"]["coupon_transferred"]=sold_coupon
+     if funding_order is not None:
+         finish(year, funding_order, opening, closing, result, financing)
++        import NativeROWFunding
++        if NativeROWFunding.FA:
++            NativeROWFunding.fa_bases(closing, result, nominal)
+     if "rowcap_clearing" in result:
+         from NativeROWCapacity import finalize
+         finalize(opening,closing,result)
++        if os.getenv("SPE_ROW_OWN"):
++            report = result["rowcap_clearing"]
++            own = max(0., report.get("lin_clr_to_row", 0.) - report.get("lin_release", 0.))
++            closing["row_own_pending"] = min(own, closing.get("rowcap_restricted", 0.))
++            report.update(own_released=own_release, own_pending=closing["row_own_pending"])
+     if enterprise_mode:
+         import NativePayPolicy
+         if NativePayPolicy.dividend_rule():
+--- a/NativeROW.py
++++ b/NativeROW.py
+@@ -74,6 +74,13 @@
+             if not clr_row:
+                 return 0.
+             dom = sum(paid[i] for i in clr_dom); rin = sum(paid[i] for i in clr_rin)
++            share = os.environ.get("SPE_ROW_CLR_SHARE", "")   # M24ac identification bounds (default: pooled)
++            if share == "ROW_FIRST":
++                return min(max(0., sum(paid[i] for i in clr_row) - rin), dom)
++            if share == "DOM_FIRST":
++                return min(sum(paid[i] for i in clr_row), dom)
++            if share:
++                raise ValueError("SPE_ROW_CLR_SHARE must be ROW_FIRST, DOM_FIRST or unset")
+             w = dom/(dom+rin) if dom+rin > 0 else 0.
+             return min(w*sum(paid[i] for i in clr_row), dom)
+         opening = max(0., rowcap["opening_actual"] - rowcap["restriction_open"]
+--- a/NativeROWFunding.py
++++ b/NativeROWFunding.py
+@@ -8,8 +8,14 @@
+ from rowfund import coupon_due, exchange_in_kind, form_bid, form_request, issue_bond, match, settle_claim
+ 
+ START = int(os.getenv("SPE_ROW_FUNDING_START", "2039"))   # M24l: start year switch; default unchanged
+-RATE = .03
+-MATURITY = 5
++# M24ac (default OFF): residents' net acquisition of ROW securities (external financial account).
++# SPE_ROW_FA = GDP:<share of prior-year nominal GDP> | INCOME:<share of prior-year net cash property income from ROW>
++FA = os.getenv("SPE_ROW_FA", "")
++if FA and FA.split(":")[0] not in ("GDP", "INCOME"):
++    raise ValueError("SPE_ROW_FA must be GDP:<share> or INCOME:<share>")
++FA_FIRST = {"GDP": 642.4147, "INCOME": 30.36}   # FY2024 SNA nominal GDP / BOP primary income 41.71 less SNA net reinvested earnings 11.35 (2027 base only)
++RATE = float(os.getenv("SPE_ROW_FA_RATE", ".03")) if FA else .03
++MATURITY = 99 if FA else 5   # FA mode: net acquisition, no redemption inside the horizon
+ TOL = 1e-8
+ CURRENCY = "JPY"
+ 
+@@ -61,11 +67,21 @@
+     mode = os.getenv("SPE_ROW_FUNDING", "")
+     if mode not in ("", "CASH", "IN_KIND", "NO_AGREEMENT", "BANK_UNIDENTIFIED"):
+         raise ValueError("unknown ROW funding mode")
++    if FA and mode != "CASH":
++        raise ValueError("SPE_ROW_FA needs the CASH funding route")
+     if not mode or year < START:
+         return settlement_open, None
+-    limit = float(os.getenv("SPE_ROW_FUNDING_WISH", "15"))
+-    if not isfinite(limit) or limit not in (5., 15., 30.):
+-        raise ValueError("ROW artificial bid must be 5, 15 or 30")
++    if FA:
++        kind, share = FA.split(":")
++        share = float(share)
++        if not isfinite(share) or not 0. <= share <= 1.:
++            raise ValueError("SPE_ROW_FA share out of range")
++        base = opening.get("row_fa_base_" + kind, FA_FIRST[kind])
++        limit = share * max(0., base)
++    else:
++        limit = float(os.getenv("SPE_ROW_FUNDING_WISH", "15"))
++        if not isfinite(limit) or limit not in (5., 15., 30.):
++            raise ValueError("ROW artificial bid must be 5, 15 or 30")
+     info = InfoSet()
+     info.put("identified_opening_need", fsum(v for _, v in available_claims(opening, year)), "OPENING")
+     info.put("buyer_opening_deposit", opening["dep"]["HH"], "OPENING")
+@@ -74,10 +90,10 @@
+     # Positive current financing is never an eligible source for the reservation.
+     free = max(0., cash + min(0., financing["HH"]) - max(0., floor))
+     need = info.read("identified_opening_need", "OPENING")
+-    request = form_request({}, need, 30., RATE, CURRENCY, MATURITY)
++    request = form_request({}, need, limit if FA else 30., RATE, CURRENCY, MATURITY)
+     holder_resource = need if mode == "IN_KIND" else free
+     bid = None if mode == "BANK_UNIDENTIFIED" else form_bid(
+-        holder_resource, limit, .04 if mode == "NO_AGREEMENT" else .02, CURRENCY, MATURITY)
++        holder_resource, limit, .04 if mode == "NO_AGREEMENT" else (min(.02, RATE) if FA else .02), CURRENCY, MATURITY)
+     agreement, reason = match(request, bid)
+     if os.getenv("SPE_ROW_CAPACITY") == "ON":
+         from rowcap import issue
+@@ -194,3 +210,17 @@
+         hh_bond_face=fsum(c.face for c in successor if c.holder=="HH"),
+         nfc_bond_face=fsum(c.face for c in successor if c.holder=="NFC"),
+         row_bond_face=fsum(c.face for c in successor),valuation=0.)
++
++
++def fa_bases(closing, result, nominal):
++    """M24ac: predetermined bases for next year's acquisition limit (only called when SPE_ROW_FA is set)."""
++    net = 0.
++    for line in result["ledger"]:
++        _, payer, payee, item, _, cash = line
++        if item.startswith("property") and "ROW" in (payer, payee):
++            net += cash if payer == "ROW" else -cash
++    for _, payer, payee, item, _, cash in result["repayments"]:
++        if item.startswith("property") and "ROW" in (payer, payee):
++            net += cash if payer == "ROW" else -cash
++    closing["row_fa_base_GDP"] = nominal
++    closing["row_fa_base_INCOME"] = max(0., net)

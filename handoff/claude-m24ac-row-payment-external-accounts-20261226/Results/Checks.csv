@@ -1,0 +1,21 @@
+check,result,detail
+C01_off_regression_AC_REGQ_vs_KQ,PASS,"96 CSV compared, 0 differ, same file list True"
+C01_off_regression_AC_REGF_vs_KF,PASS,"96 CSV compared, 0 differ, same file list True"
+C01_off_regression_AC_REGN_vs_KN,PASS,"96 CSV compared, 0 differ, same file list True"
+C02_row_deposit_account_identity,PASS,max 1.34e-12; native 1.05e-12
+C03_row_deposit_continuity,PASS,max gap 0.00e+00
+C04_no_negative_deposit,PASS,min -6.91e-11
+C05_row_claim_roll_and_continuity,PASS,roll 3.25e-10; continuity 1.02e-12; min 0.00e+00
+C06_unpaid_stock_change_equals_cash_gap_plus_deposit_plus_coupon_minus_asset_sale,PASS,max gap 4.09e-12 (AC_CSUQ); 2028-55
+C07_asset_sale_funded_by_resident_deposit_and_matched,PASS,violations none; reservation = refund + issue
+C08_releases_within_traced_receipts,PASS,lineage excess 0.00e+00; own release minus prior pending 0.00e+00
+C09_clearing_deposit_continuity,PASS,max gap 6.66e-14
+C10_bank_capital_roll_and_continuity,PASS,roll 1.31e-13; continuity 0.00e+00
+C11_no_promise_without_payer_in_combined_and_connected_runs,PASS,"16 runs with final removal, max 8.53e-14"
+C12_no_policy_setting_in_SQ_jobs,PASS,none
+C13_new_runs_differ_from_K_only_by_common_switches,PASS,none
+C14_completed_runs_within_iteration_ceiling,PASS,max iterations 39
+C15_all_listed_runs_reach_2055,PASS,22 runs
+C16_solver_guard_never_acted,PASS,0 events
+C17_lineage_lower_bound_sensitivity_converges,FAIL,AC_CSLQ (ROW_FIRST) stops in the 2026 pre-year: ROW gross clearing did not converge; tolerances and ceiling unchanged; not rerun
+C18_baseline_plus_original_creditor_claims_30_years,FAIL,carried over from M24ab: M baseline still not converged (SQ reaches 2053); the completed AC_RO* runs do not replace it

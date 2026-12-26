@@ -1,0 +1,21 @@
+  File "/home/claude/m22w/run-x/stages/bank_cb/AgentYear.py", line 518, in apply_cash
+    trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+                                                          ~~~~~~~~~~^
+        ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None), external_config, getattr(trial,"anchor_formation",None) if year==2026 else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pension_draw, pension_drawn, pension_forgone, getattr(trial,"ss_finance",None))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/m22w/run-x/stages/bank_cb/CashBridge.py", line 251, in cash_trial
+    sold=sale(ledger,opening,closing,result,external_config,year)
+  File "/home/claude/m22w/run-x/stages/bank_cb/NativeAsset.py", line 35, in sale
+    assert abs(ledger.A["FIN"]["BOND"]-after["bonds"])<=TOL
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "/dev/shm/m24ag/X_AG_RN1/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpnx4jng09/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,0 +1,6 @@
+guard,setting,result,message
+G1,"SQ SPE_N3_CORP_RATE=DIRECT20 ",STOPPED,"ValueError: SPE_N3_CORP_RATE applies to the N3 route with the common corporate mechanism only"
+G2,"F SPE_N3_CORP_RATE=STAT_RATIO ",STOPPED,"ValueError: SPE_N3_CORP_RATE applies to the N3 route with the common corporate mechanism only"
+G3,"N3 SPE_GOV_SURPLUS_REDEEM=M2 ",STOPPED,"ValueError: SPE_GOV_SURPLUS_REDEEM must be M0, M1, M3 or unset"
+G4,"F SPE_GOV_SURPLUS_REDEEM=M1 SPE_F_REPAY=ON ",STOPPED,"ValueError: common surplus redemption is not defined together with the F rebate / repayment candidates (no double use)"
+G5,"N3 SPE_N3_CORP_RATE=0.2 ",STOPPED,"ValueError: SPE_N3_CORP_RATE applies to the N3 route with the common corporate mechanism only"

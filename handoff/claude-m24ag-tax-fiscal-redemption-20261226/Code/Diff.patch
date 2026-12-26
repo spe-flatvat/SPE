@@ -1,0 +1,178 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -433,6 +433,7 @@
+     trial.gov_plan = iv.get("gov_plan")
+     trial.pension_quote = iv.get("pension_quote")
+     trial.f_repay = iv.get("f_repay",0.)
++    trial.surplus_redeem = iv.get("surplus_redeem",0.)
+     trial.ss_finance = iv.get("ss_finance")
+     trial.ss_link_row = iv.get("ss_link_row") or {}
+     trial.cb_receipt = iv.get("cb_receipt",0.)
+@@ -511,6 +512,9 @@
+     if getattr(trial,"f_repay",0.):
+         from NativeDebtRoll import post_redemption
+         trial.f_repay_paid = post_redemption(ledger, trial.f_repay)
++    if getattr(trial,"surplus_redeem",0.):   # M24ag (default OFF): refunding reduced by accumulated government cash
++        from NativeDebtRoll import post_redemption
++        trial.surplus_paid = post_redemption(ledger, trial.surplus_redeem)
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+@@ -1031,6 +1035,8 @@
+             raise ValueError("Investment price route requires native deliveries and has its own scenario")
+         import NativeDebtRoll, NativePensionDraw   # M24q (both default OFF)
+         debt_roll_rows, debt_roll_entries, pension_draw_rows = [], [], []
++        import NativeSurplusRedeem   # M24ag (default OFF)
++        surplus_months, surplus_rows = NativeSurplusRedeem.months(), []
+         import NativeSSFinance, CashBridge   # M24r (all default OFF)
+         ss_finance_rows, ss_addon = [], {}
+         ss_basis_rows = []
+@@ -1045,6 +1051,12 @@
+             if REB is not None and REB.active:
+                 state.adapter.amt[year]=reb_amt
+             f_repay = REB.repay_due if REB is not None and REB.active and REB.repay_mode=="ON" else 0.
++            red_quote = None
++            if surplus_months is not None:
++                if not market_mode:
++                    raise ValueError("surplus redemption needs the government market route")
++                red_quote = NativeSurplusRedeem.quote(year,state.cash_state,state.cash_result,
++                    fin["CENTRAL"]["debt_close"],fin["LOCAL"]["debt_close"],surplus_months)
+             pen_quote = None
+             if NativePensionDraw.enabled():
+                 if os.getenv("SPE_FISCAL_CASH")!="ON" or not os.getenv("SPE_PUBLIC_SS") or not choice_mode:
+@@ -1321,6 +1333,11 @@
+                         for name in ("debt_close","net_debt","unallocated_cash"):
+                             step[name]-=f_repay
+                         step["redemption"]=step.get("redemption",0.)+f_repay
++                    if red_quote is not None and s in ("CENTRAL","LOCAL"):   # M24ag: stock redemption, not a current-year flow
++                        part=red_quote["redemption_central" if s=="CENTRAL" else "redemption_local"]
++                        for name in ("debt_close","net_debt"):
++                            step[name]-=part
++                        step["net_redemption"]+=part
+                     fiscal[s]=dict(step,primary_revenue=rec,primary_expenditure=exp,pb=rec-exp,
+                                    tax=tax,interest_paid=ip,interest_received=ir,
+                                    uncovered_need=max(0.,-step["unallocated_cash"]))
+@@ -1351,6 +1368,8 @@
+                     iv["pension_quote"]=pen_quote
+                 if f_repay:
+                     iv["f_repay"]=f_repay
++                if red_quote is not None and red_quote["redemption"]>0.:
++                    iv["surplus_redeem"]=red_quote["redemption"]
+                 if ss_quote is not None:
+                     iv["ss_link_row"]=ss_link_row
+                     iv["ss_finance"]=dict(ss_quote,items=ss_split[2]) if ss_split else ss_quote
+@@ -1913,6 +1932,13 @@
+                 ss_addon = dict(ss_quote["addon"])
+                 ss_finance_rows.append(dict(year=year,premium_addon_MED=ss_addon.get("MED",0.),premium_addon_LTC=ss_addon.get("LTC",0.),
+                     ledger_cash_share=trial.cash_share,ledger_market_share=trial.mk_share,**trial.ss_link_row))
++            if red_quote is not None:
++                paid_red = math.fsum(getattr(trial,"surplus_paid",{}).values())
++                assert abs(paid_red-red_quote["redemption"]) <= TOL
++                surplus_rows.append(dict(red_quote,paid=paid_red,policy=policy,
++                    debt_close_general=fiscal["CENTRAL"]["debt_close"]+fiscal["LOCAL"]["debt_close"],
++                    ledger_bond_liability=trial.led.L["GOV"]["BOND"],deposit_close=trial.cash_state["dep"]["GOV"],
++                    interest_paid=fiscal["CENTRAL"]["interest_paid"]+fiscal["LOCAL"]["interest_paid"]))
+             if pen_quote is not None:
+                 pension_drawn_total = pen_quote["drawn_cumulative"]
+                 pension_draw_rows.append(pen_quote)
+@@ -1921,7 +1947,7 @@
+                     raise ValueError("debt roll needs the government market route")
+                 new_issue = {"FIN":trace["fin_actual"]+trace.get("ins_actual",0.),"HH":trace["hh_actual"],"NFC":trace["nfc_actual"]}
+                 r_rows, r_entries = NativeDebtRoll.year_rows(year, trial.led, new_issue, sold,
+-                    getattr(trial,"f_repay_paid",{}),
++                    {k: getattr(trial,"f_repay_paid",{}).get(k,0.)+getattr(trial,"surplus_paid",{}).get(k,0.) for k in ("FIN","HH","NFC")},
+                     fiscal["CENTRAL"]["interest_paid"]+fiscal["LOCAL"]["interest_paid"],
+                     fiscal["CENTRAL"]["debt_close"]+fiscal["LOCAL"]["debt_close"])
+                 debt_roll_rows.extend(r_rows); debt_roll_entries.extend(r_entries)
+@@ -2280,6 +2306,8 @@
+             pd.DataFrame(ss_finance_rows).to_csv(eq/"SS_Finance_Annual.csv",index=False)
+         if pension_draw_rows:
+             pd.DataFrame(pension_draw_rows).to_csv(eq/"Pension_Draw_Annual.csv",index=False)
++        if surplus_rows:
++            pd.DataFrame(surplus_rows).to_csv(eq/"Surplus_Redemption_Annual.csv",index=False)
+         if native_liq:
+             pd.DataFrame(asset_rows).to_csv(eq/"Bond_Sales.csv",index=False)
+         if ext_native:
+--- a/CorporateTax.py
++++ b/CorporateTax.py
+@@ -16,6 +16,20 @@
+ ELIGIBLE_SHARE = .5
+ 
+ 
++# M24ag (default OFF): N3 formal text 4.1 "corporate income 20 %".  The mapping from that statutory rate to this effective
++# rate on SNA entrepreneurial income is NOT established; these two values bracket it and are declared sensitivities.
++N3_RATES = {"DIRECT20": .20, "STAT_RATIO": .218 * 20. / 29.74}
++
++
++def effective_rate():
++    v = os.getenv("SPE_N3_CORP_RATE", "")
++    if not v:
++        return COMMON_RATE
++    if v not in N3_RATES or os.getenv("SPE_NATIVE_TAX_POLICY") != "N3" or MODE != "COMMON":
++        raise ValueError("SPE_N3_CORP_RATE applies to the N3 route with the common corporate mechanism only")
++    return N3_RATES[v]
++
++
+ def profile(year, profits, invoices, opening, central_share):
+     """Return trial-only cohort state and four sector-by-jurisdiction targets."""
+     result = {}
+@@ -29,8 +43,9 @@
+         if hyper:
+             cohorts[year] = ELIGIBLE_SHARE * delivered
+         carry = prior.get("carry_out", 0.)
+-        local = max(0., profit) * COMMON_RATE * (1. - central_share)
+-        rate = COMMON_RATE * central_share if MODE == "COMMON" else F_RATE
++        common = effective_rate()
++        local = max(0., profit) * common * (1. - central_share)
++        rate = common * central_share if MODE == "COMMON" else F_RATE
+         base_tax = max(0., profit) * rate
+         kind = "INCOME" if MODE == "INCOME" else "TAX"
+         surcharge_rate = (.01 if kind == "INCOME" else .10) * min(1., (year - 2026) / 9)
+--- a/NativeDebtRoll.py
++++ b/NativeDebtRoll.py
+@@ -77,4 +77,5 @@
+         ledger.A[h]["DEP"] += v
+         ledger._flow[(h, "DEP")] += v
+     ledger.sector_acct[(ledger.year, "GOV")]["fin:bond_redemption"] += paid
++    ledger.fin_sync()   # M24ag: keep the derived FIN bond position current for later same-year uses (bond sale check)
+     return pay
+--- /dev/null
++++ b/NativeSurplusRedeem.py
+@@ -0,0 +1,37 @@
++"""M24ag: common (SQ / F / N3) use of accumulated government cash to reduce refunding at maturity.  Default OFF.
++
++SPE_GOV_SURPLUS_REDEEM = M<months>   required cash buffer in months of the previous year's central+local cash disbursements.
++                                     No legal or policy basis for the buffer is established: it is a declared sensitivity.
++Redeemable(t) = max(0, GOV deposits(t-1 close) - GOV unpaid claims(t-1 close) - buffer(t)), capped at the face amount that
++matures in year t (SHARE x opening bonds, NativeDebtRoll assumption).  Bonds are not called before maturity: the government
++refunds only (matured - redeemed).  Only information committed at the end of t-1 is used (no same-year circularity).
++The central / local split of the fiscal debt follows their opening debt.  Social-security funds are never used."""
++import os
++from math import fsum
++import NativeDebtRoll
++
++
++def months():
++    v = os.getenv("SPE_GOV_SURPLUS_REDEEM", "")
++    if not v:
++        return None
++    if v not in ("M0", "M1", "M3"):
++        raise ValueError("SPE_GOV_SURPLUS_REDEEM must be M0, M1, M3 or unset")
++    if os.getenv("SPE_F_REPAY") or os.getenv("SPE_F_REBATE"):
++        raise ValueError("common surplus redemption is not defined together with the F rebate / repayment candidates (no double use)")
++    return int(v[1:])
++
++
++def quote(year, cash_state, cash_result, debt_central, debt_local, m):
++    dep = float(cash_state["dep"]["GOV"])
++    unpaid = fsum(x["out"] for x in cash_state["arrears"] if x["payer"] == "GOV")
++    disb = float(cash_result["annual"]["cash_out_GOV"])
++    buffer = m / 12.0 * disb
++    free = max(0.0, dep - unpaid - buffer)
++    stock = debt_central + debt_local
++    maturing = NativeDebtRoll.SHARE * stock
++    q = min(free, maturing)
++    qc = q * debt_central / stock if stock > 0 else 0.0
++    return dict(year=year, buffer_months=m, deposit_open=dep, unpaid_open=unpaid, disbursement_prior=disb, buffer=buffer,
++                redeemable=free, maturing=maturing, redemption=q, redemption_central=qc, redemption_local=q - qc,
++                refunding_after=maturing - q)

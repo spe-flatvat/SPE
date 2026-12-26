@@ -1,0 +1,20 @@
+id,check,result,detail
+C01,新切替OFFはAF_CQと全CSVバイト一致,PASS,101 files
+C02,新切替OFFはAF_CFと全CSVバイト一致,PASS,101 files
+C03,新切替OFFはAF_CNIと全CSVバイト一致,PASS,101 files
+C04,SQ/Fは償還切替ONでも償還0・共通CSV一致,PASS,max redemption 0
+C05,SQ/Fは償還切替ONでも償還0・共通CSV一致,PASS,max redemption 0
+C06,財政の国・地方債務と台帳の国債負債が一致,PASS,max gap 9.09e-13
+C07,台帳の支払額＝償還予定額,PASS,1.42e-14
+C08,償還は使える現金と満期額を超えない（早期償還なし）,PASS,0 / -53.9
+C09,政府預金は負にならない,PASS,min -9.23706e-14
+C10_first,（当初の式・事後に不適切と判明）N3償還ケースの政府未払が全年0,FAIL,max 1.23。原因は法人14.66%ケースの2027–28年の未払で、償還前から同じ
+C10,償還を入れても政府の未払は対照ケースより増えない（事後に定式化）,PASS,max increase 0
+C11,債務増減＝新規発行−償還（全区分・全年）,PASS,max 5.9e-13
+C12,政府の現金恒等式と銀行の預金負債の一致,PASS,max 4.55e-13
+C13,反復回数は上限1800以内,PASS,max 19
+C14,所得税＝(既存−置換分)＋N3分で二重課税がない,PASS,max 4.62e-10
+C15,国税分＋地方税分＝正の利益×指定率（N3感度以外は21.8%）。tax_total列は国税分,PASS,max 7.11e-15
+C16,F固有の増収50:50還元は未発動（共通償還と重複なし）,PASS,max rebate 0
+C17,償還で債務は基準より増えない,PASS,max diff 0
+C18,借換台帳ONでも他の全CSVは一致・台帳残差0・償還額一致,PASS,"holders: FIN 679.7, HH 34.8, NFC 13.3"

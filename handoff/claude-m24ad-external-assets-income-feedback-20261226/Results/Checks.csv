@@ -1,0 +1,24 @@
+check,result,detail
+C01_off_regression_AD_OFFQ_vs_AC_RQ,PASS,"99 CSV compared, 0 differ, same file list True"
+C01_off_regression_AD_OFFF_vs_AC_RF,PASS,"99 CSV compared, 0 differ, same file list True"
+C01_off_regression_AD_OFFN_vs_AC_RN,PASS,"99 CSV compared, 0 differ, same file list True"
+C01_off_regression_AD_OFFKQ_vs_KQ,PASS,"96 CSV compared, 0 differ, same file list True"
+C02_row_deposit_account_identity,PASS,max 3.69e-13; native 3.98e-13
+C03_row_deposit_continuity,PASS,max gap 0.00e+00
+C04_no_negative_deposit,PASS,min -1.09e-11
+C05_row_claim_roll_and_continuity,PASS,roll 3.25e-10; continuity 1.02e-12; min 0.00e+00
+C06_unpaid_stock_change_equals_cash_gap_plus_deposit_plus_coupon_minus_asset_sale,PASS,max gap -5.46e-12 (AD_SHQ); 2028-55
+C07_acquisition_matched_and_within_each_holders_opening_cash,PASS,violations none
+C19_holder_roll_and_liability_match,PASS,roll 5.68e-14; holders minus ROW liability 9.66e-13
+C20_income_netting_within_base_growth_and_coupon_within_claim,PASS,netted above base growth 4.00e-15; paid above claim 1.39e-16
+C08_releases_within_traced_receipts,PASS,lineage excess -6.93e+00; own release minus prior pending 0.00e+00
+C09_clearing_deposit_continuity,PASS,max gap 6.66e-14
+C10_bank_capital_roll_and_continuity,PASS,roll 1.22e-13; continuity 0.00e+00
+C11_no_promise_without_payer_in_combined_and_connected_runs,PASS,"18 runs with final removal, max 9.24e-14"
+C12_no_policy_setting_in_SQ_jobs,PASS,none
+C13_new_runs_differ_from_M24ac_candidate_only_by_acquisition_switches,PASS,none
+C14_completed_runs_within_iteration_ceiling,PASS,max iterations 31
+C15_all_listed_runs_reach_2055,PASS,21 runs
+C16_solver_guard_never_acted,PASS,0 events
+C17_lineage_lower_bound_sensitivity_converges,FAIL,AC_CSLQ (ROW_FIRST) stops in the 2026 pre-year: ROW gross clearing did not converge; tolerances and ceiling unchanged; not rerun
+C18_baseline_plus_original_creditor_claims_30_years,FAIL,carried over from M24ab: M baseline still not converged (SQ reaches 2053); the completed AC_RO* and AD_SOQ runs do not replace it

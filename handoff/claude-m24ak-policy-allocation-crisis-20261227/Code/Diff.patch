@@ -1,0 +1,189 @@
+diff -ruN -x __pycache__ m24aj/Runtime/bank_cb/AgentYear.py m24ak/Runtime/bank_cb/AgentYear.py
+--- m24aj/Runtime/bank_cb/AgentYear.py	2026-12-27 04:02:49.284880764 +0900
++++ m24ak/Runtime/bank_cb/AgentYear.py	2026-12-27 05:25:24.672167085 +0900
+@@ -1060,10 +1060,29 @@
+         pension_drawn_total = 0.
+         recovery = NativeRisk.Recovery() if NativeRisk.settings()["recon"] == "FUNDED" else None   # M24aj
+         for year in range(2027,a.through+1):
+-            reb_amt=REB.amount(year,sum(fin[k].get("unallocated_cash",0.) for k in ("CENTRAL","LOCAL"))) if REB is not None else 0.0
+-            if REB is not None and REB.active:
+-                state.adapter.amt[year]=reb_amt
+-            f_repay = REB.repay_due if REB is not None and REB.active and REB.repay_mode=="ON" else 0.
++            f_reserved = 0.
++            if REB is not None and REB.alloc:   # M24ak (default OFF)
++                reb_amt = 0.
++                if REB.active:
++                    gov_free = max(0., min(sum(fin[k].get("unallocated_cash",0.) for k in ("CENTRAL","LOCAL")),
++                        float(state.cash_state["dep"]["GOV"])-math.fsum(x["out"] for x in state.cash_state["arrears"] if x["payer"]=="GOV")))
++                    maturing = NativeDebtRoll.SHARE*(fin["CENTRAL"]["debt_close"]+fin["LOCAL"]["debt_close"])
++                    book = getattr(state,"fin_sector_book",None)
++                    if book is not None:   # same FIN holder cap as the common surplus redemption
++                        alloc_bonds = {h: state.led.A[h]["BOND"] for h in ("HH","NFC","FIN")}
++                        if alloc_bonds["FIN"] > 0:
++                            from NativeAsset import SALE_SHARE
++                            maturing = min(maturing, max(0.,book["BANK"]["BOND"]["A"]-SALE_SHARE*alloc_bonds["FIN"])*math.fsum(alloc_bonds.values())/alloc_bonds["FIN"])
++                    suspended = bool(REB.suspend) and recovery is not None and recovery.backlog() > 1e-8   # model tolerance
++                    reb_amt = REB.amount_formal(year, gov_free, maturing, suspended)
++                    state.adapter.amt[year]=reb_amt
++                    f_reserved = min(gov_free, reb_amt+REB.repay_due)
++                f_repay = REB.repay_due if REB.active else 0.
++            else:
++                reb_amt=REB.amount(year,sum(fin[k].get("unallocated_cash",0.) for k in ("CENTRAL","LOCAL"))) if REB is not None else 0.0
++                if REB is not None and REB.active:
++                    state.adapter.amt[year]=reb_amt
++                f_repay = REB.repay_due if REB is not None and REB.active and REB.repay_mode=="ON" else 0.
+             red_quote = None
+             if surplus_months is not None:
+                 if not market_mode:
+@@ -1074,7 +1093,8 @@
+                     bonds_held = {h: state.led.A[h]["BOND"] for h in ("HH","NFC","FIN")}
+                     holders = (book["BANK"]["BOND"]["A"], bonds_held["FIN"], math.fsum(bonds_held.values()))
+                 red_quote = NativeSurplusRedeem.quote(year,state.cash_state,state.cash_result,
+-                    fin["CENTRAL"]["debt_close"],fin["LOCAL"]["debt_close"],surplus_months,holders)
++                    fin["CENTRAL"]["debt_close"],fin["LOCAL"]["debt_close"],surplus_months,holders,
++                    f_reserved,f_repay if REB is not None and REB.alloc else 0.)
+             pen_quote = None
+             if NativePensionDraw.enabled():
+                 if os.getenv("SPE_FISCAL_CASH")!="ON" or not os.getenv("SPE_PUBLIC_SS") or not choice_mode:
+@@ -1363,10 +1383,15 @@
+                             step["arrears_financing"]=af
+                             step["unallocated_cash"]-=af
+                             placement["arrears_financing"]=af
+-                    if f_repay and s=="CENTRAL":   # M24q: retained half of the F increase redeems debt from unallocated cash
+-                        for name in ("debt_close","net_debt","unallocated_cash"):
+-                            step[name]-=f_repay
+-                        step["redemption"]=step.get("redemption",0.)+f_repay
++                    if f_repay and s=="CENTRAL":
++                        if REB.alloc:   # M24ak: paid from the opening cash stock, booked like the common surplus redemption
++                            for name in ("debt_close","net_debt"):
++                                step[name]-=f_repay
++                            step["net_redemption"]+=f_repay
++                        else:   # M24q: retained half of the F increase redeems debt from unallocated cash
++                            for name in ("debt_close","net_debt","unallocated_cash"):
++                                step[name]-=f_repay
++                            step["redemption"]=step.get("redemption",0.)+f_repay
+                     if red_quote is not None and s in ("CENTRAL","LOCAL"):   # M24ag: stock redemption, not a current-year flow
+                         part=red_quote["redemption_central" if s=="CENTRAL" else "redemption_local"]
+                         for name in ("debt_close","net_debt"):
+@@ -2243,6 +2268,12 @@
+                         REB.record(year,max(0.,trial_values["medical_vat"])+_new,0.)
+                     else:
+                         REB.record(year,0.,0.)
++                    if REB.alloc and REB.rows and REB.rows[-1]["year"]==year:   # M24ak: actual cash on the accepted solution
++                        KEY_R = "ART:f_rebate_cash_benefit"   # name of the adapter transaction in the ledger
++                        REB.rows[-1].update(
++                            rebate_cash_paid=math.fsum(x[5] for x in trial.cash_result["ledger"] if x[0]==year and x[3]==KEY_R),
++                            rebate_old_arrears_paid=math.fsum(x[5] for x in trial.cash_result.get("repayments",()) if x[0]==year and x[3]==KEY_R),
++                            rebate_arrears_close=math.fsum(x["out"] for x in trial.cash_state["arrears"] if x["item"]==KEY_R))
+             state,prod,price,fin,medical=trial,opening,pp,fiscal,next_medical
+         if diagnostic.mode:
+             pd.DataFrame(diagnostic_rows).to_csv(eq/"Transmission_Diagnostic.csv",index=False)
+diff -ruN -x __pycache__ m24aj/Runtime/bank_cb/NativeRebate.py m24ak/Runtime/bank_cb/NativeRebate.py
+--- m24aj/Runtime/bank_cb/NativeRebate.py	2026-12-27 04:02:49.284998617 +0900
++++ m24ak/Runtime/bank_cb/NativeRebate.py	2026-12-27 04:10:41.406699469 +0900
+@@ -53,6 +53,17 @@
+         self.repay_mode = os.getenv("SPE_F_REPAY", "")
+         if self.repay_mode not in ("", "ON"): raise ValueError("SPE_F_REPAY must be ON or unset")
+         self.repay_due = 0.0
++        # M24ak (default OFF, diagnostic): formal 8.2 allocation.  CASH = pay only from free government cash; ACCRUAL = the rebate half is booked
++        # as a government obligation even without cash (unpaid part becomes a claim).  The repayment half always needs cash (maturing bonds not refunded).
++        self.alloc = os.getenv("SPE_F_ALLOC", "")
++        self.suspend = os.getenv("SPE_F_ALLOC_SUSPEND", "")
++        if self.alloc not in ("", "CASH", "ACCRUAL"): raise ValueError("SPE_F_ALLOC must be CASH, ACCRUAL or unset")
++        if self.suspend not in ("", "BACKLOG_OPEN"): raise ValueError("SPE_F_ALLOC_SUSPEND must be BACKLOG_OPEN or unset")
++        if self.suspend and not self.alloc: raise ValueError("SPE_F_ALLOC_SUSPEND needs SPE_F_ALLOC")
++        if self.alloc:
++            if self.basis not in ("BROAD_DIRECT", "TEST_POOL"): raise ValueError("SPE_F_ALLOC needs the BROAD_DIRECT pool (TEST_POOL: mechanism check only)")
++            if os.getenv("SPE_F_REPAY") or os.getenv("SPE_F_REBATE_CASH_GATE"): raise ValueError("SPE_F_ALLOC defines its own repayment and cash rules")
++        self.queue = []   # suspended allocations [(source year, rebate, repay)], oldest first; neither cancelled nor paid while suspended
+         self.ref = {}
+         if self.basis == "TEST_POOL":
+             self.test_pool = float(os.getenv("SPE_F_REBATE_TEST_POOL", "nan"))
+@@ -85,6 +96,39 @@
+             self.rows[-1].update(repayment_cash_limit=self.repay_due, repayment_paid=0.0)
+         return paid
+ 
++    def amount_formal(self, year, available_cash, maturing, suspended):
++        """M24ak: (rebate booked, repayment scheduled) for `year`.  Source = confirmed cash of year-1, once per source year.
++        While suspended the whole allocation of the year is queued.  On resumption the current year's allocation is due plus at most ONE queued
++        source year (no lump-sum catch-up).  Feasible maturity redemption takes free cash first; the rebate takes the rest (CASH) or is booked in full
++        (ACCRUAL).  Amounts due but not executed for lack of cash are recorded and not carried."""
++        self.repay_due = 0.0
++        if not self.active or year < self.start: return 0.0
++        if self.basis == "TEST_POOL": f, r, o = self.test_pool, 0.0, 0.0
++        else:
++            if year - 1 not in self.src: raise ValueError(f"no confirmed source-year values for {year-1}")
++            f, r, o = self.src[year - 1]
++        plan = self.ledger.plan(str(year - 1), year, f, r, o, False, {2: 1, 3: 1, 4: 1}, start_year=self.start)
++        rebate, repay = plan["rebate"], plan["repay"]
++        added = released = 0.0
++        if suspended:
++            self.queue.append((year - 1, rebate, repay))
++            added, due_reb, due_rep, src_released = rebate + repay, 0.0, 0.0, 0
++        else:
++            due_reb, due_rep, src_released = rebate, repay, 0
++            if self.queue:
++                src_released, q_reb, q_rep = self.queue.pop(0)
++                due_reb += q_reb; due_rep += q_rep; released = q_reb + q_rep
++        avail = max(0.0, available_cash)
++        self.repay_due = min(due_rep, avail, max(0.0, maturing))
++        booked = due_reb if self.alloc == "ACCRUAL" else min(due_reb, avail - self.repay_due)
++        self.rows.append(dict(year=year, basis=self.basis, mode=self.alloc, suspended=bool(suspended), source_year=year - 1, pool=plan["pool"],
++                              planned_rebate=rebate, planned_repayment=repay, deferred_added=added, deferred_released=released,
++                              released_source_year=src_released, deferred_balance=sum(a + b for _, a, b in self.queue),
++                              rebate_due=due_reb, repayment_due=due_rep, free_cash=avail, maturing=maturing, rebate_booked=booked,
++                              repayment_scheduled=self.repay_due, repayment_paid=0.0, rebate_cash_paid=0.0, rebate_old_arrears_paid=0.0,
++                              rebate_arrears_close=0.0, status="ACTIVE"))
++        return booked
++
+     def record(self, year, f_cash, ref_cash, overlap=0.0):
+         self.src[year] = (max(0.0, float(f_cash)), max(0.0, float(ref_cash)), max(0.0, float(overlap)))
+ 
+diff -ruN -x __pycache__ m24aj/Runtime/bank_cb/NativeRisk.py m24ak/Runtime/bank_cb/NativeRisk.py
+--- m24aj/Runtime/bank_cb/NativeRisk.py	2026-12-27 04:02:49.284294051 +0900
++++ m24ak/Runtime/bank_cb/NativeRisk.py	2026-12-27 04:49:50.292428576 +0900
+@@ -56,8 +56,8 @@
+     if freeze not in ("", "PREV_EVENT_YEAR", "BACKLOG_OPEN"):
+         raise ValueError("SPE_N3_CRISIS_FREEZE must be PREV_EVENT_YEAR, BACKLOG_OPEN or unset")
+     share = os.getenv("SPE_RISK_PUBLIC_SHARE", "")
+-    if share not in ("", "0.75"):
+-        raise ValueError("SPE_RISK_PUBLIC_SHARE must be 0.75 (add-on PUBLIC_HIGH) or unset")
++    if share not in ("", "0.75", "0.31"):   # 0.31: M24ak sensitivity, not a calibrated value
++        raise ValueError("SPE_RISK_PUBLIC_SHARE must be 0.75 (add-on PUBLIC_HIGH), 0.31 (M24ak sensitivity) or unset")
+     if share and recon != "FUNDED":
+         raise ValueError("SPE_RISK_PUBLIC_SHARE needs SPE_RISK_RECON=FUNDED")
+     if recon and case not in ONSET:
+diff -ruN -x __pycache__ m24aj/Runtime/bank_cb/NativeSurplusRedeem.py m24ak/Runtime/bank_cb/NativeSurplusRedeem.py
+--- m24aj/Runtime/bank_cb/NativeSurplusRedeem.py	2026-12-27 04:02:49.284817531 +0900
++++ m24ak/Runtime/bank_cb/NativeSurplusRedeem.py	2026-12-27 04:10:41.407779745 +0900
+@@ -21,25 +21,25 @@
+         return None
+     if v not in ("M0", "M1", "M3"):
+         raise ValueError("SPE_GOV_SURPLUS_REDEEM must be M0, M1, M3 or unset")
+-    if os.getenv("SPE_F_REPAY") or os.getenv("SPE_F_REBATE"):
++    if os.getenv("SPE_F_REPAY") or (os.getenv("SPE_F_REBATE") and not os.getenv("SPE_F_ALLOC")):   # M24ak: SPE_F_ALLOC reserves its cash first
+         raise ValueError("common surplus redemption is not defined together with the F rebate / repayment candidates (no double use)")
+     return int(v[1:])
+ 
+ 
+-def quote(year, cash_state, cash_result, debt_central, debt_local, m, holders=None):
++def quote(year, cash_state, cash_result, debt_central, debt_local, m, holders=None, reserved_cash=0.0, reserved_maturity=0.0):
+     dep = float(cash_state["dep"]["GOV"])
+     unpaid = fsum(x["out"] for x in cash_state["arrears"] if x["payer"] == "GOV")
+     disb = float(cash_result["annual"]["cash_out_GOV"])
+     buffer = m / 12.0 * disb
+-    free = max(0.0, dep - unpaid - buffer)
++    free = max(0.0, dep - unpaid - buffer - reserved_cash)   # M24ak: cash already committed to the F allocation is not used twice
+     stock = debt_central + debt_local
+     maturing = NativeDebtRoll.SHARE * stock
+     cap = float("inf")
+     if holders is not None:
+         bank, fin, total = holders
+         cap = max(0.0, bank - SALE_SHARE * fin) * total / fin if fin > 0 else 0.0
+-    q = min(free, maturing, cap)
++    q = min(free, max(0.0, maturing - reserved_maturity), max(0.0, cap - reserved_maturity))
+     qc = q * debt_central / stock if stock > 0 else 0.0
+     return dict(year=year, buffer_months=m, deposit_open=dep, unpaid_open=unpaid, disbursement_prior=disb, buffer=buffer,
+                 redeemable=free, maturing=maturing, holder_cap=cap, holder_cap_binds=cap < min(free, maturing), redemption=q, redemption_central=qc, redemption_local=q - qc,
+-                refunding_after=maturing - q)
++                refunding_after=maturing - reserved_maturity - q)

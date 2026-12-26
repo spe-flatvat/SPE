@@ -1,0 +1,20 @@
+check,result,detail
+C01_off_regression_AAREG_vs_ZQ,PASS,"95 CSV compared, 0 differ"
+C01_off_regression_AAREGF_vs_ZF,PASS,"95 CSV compared, 0 differ"
+C01_off_regression_AAREGN_vs_ZN,PASS,"95 CSV compared, 0 differ"
+C02_bank_capital_roll_identity,PASS,max gap 1.07e-13
+C03_bank_capital_continuity,PASS,max gap 0.00e+00
+C04_screen_residual_identity,PASS,max unexplained 6.25e-10
+C05_no_negative_claim_or_payment,PASS,0 rows below zero
+C06_government_transfer_outlay_unchanged_in_total,PASS,max gap 0.00e+00
+C07_government_property_no_longer_from_unidentified_payer,PASS,remaining 0.00e+00
+C08_reinvested_earnings_cut_equals_observed_times_k,FAIL,max relative gap 3.98e-01; capped at the available leg: MCN47 2047-2047 short 3.75; MEQ 2055-2055 short 0.23; MEF 2054-2055 short 3.34; MEN 2054-2055 short 3.37
+C09_no_promise_without_payer_in_every_year_M_cases,FAIL,"MF: 7 years, sum 27.881, max 8.173; MN: 4 years, sum 11.295, max 7.445; MQ: 2 years, sum 0.536, max 0.386"
+C10_clearing_deposit_continuity,PASS,max gap 6.57e-14 (MEQ)
+C11_no_negative_deposit,PASS,min -2.07e-11
+C12_claim_roll_and_no_overpayment,PASS,roll gap 9.00e-09; min balance -9.77e-15
+C13_later_recovery_paid_on_only_from_same_year_collections,PASS,max excess 7.11e-15
+C14_no_duplicate_repayment_line,PASS,0 duplicates
+C15_switches_read_no_policy_setting,PASS,"SPE_CLR_BASIS,SPE_CLR_CLAIMS,SPE_CLR_PARTS"
+C16_completed_runs_within_iteration_ceiling,PASS,max iterations 42
+C17_every_requested_case_completed_30_years,FAIL,"original-creditor cases stop as non-converged (nonfinite corporate funding input): SQ 2053, F 2051, N3 2048; delivered to 2052/2050/2047"

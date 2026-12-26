@@ -1,0 +1,24 @@
+check,result,detail
+C01_off_regression_ABREG_vs_MQ,PASS,"96 CSV compared, 0 differ"
+C01_off_regression_ABREGF_vs_MF,PASS,"96 CSV compared, 0 differ"
+C01_off_regression_ABREGN_vs_MN,PASS,"96 CSV compared, 0 differ"
+C01_off_regression_ABREG2_vs_MQ,PASS,"96 CSV compared, 0 differ"
+C01_off_regression_ABREG2F_vs_MF,PASS,"96 CSV compared, 0 differ"
+C02_nfc_cash_flows_explain_deposit_change,PASS,"max residual 6.01e-10, 20 cases"
+C03_nfc_deposit_continuity,PASS,max gap 0.00e+00
+C04_accrual_decomposition_identity,PASS,max gap 7.70e-09
+C05_no_negative_deposit,PASS,min -4.06e-10
+C06_clearing_deposit_continuity,PASS,max gap 5.86e-14
+C07_bank_capital_roll_and_continuity,PASS,roll 1.07e-13; continuity 0.00e+00
+C08_lineage_release_within_domestic_origin_cash,PASS,"9 cases; max excess over clearing-to-ROW -6.20e+00, over domestic-origin receipts -1.01e+02"
+C09_row_cash_reconciliation,PASS,max 1.05e-12
+C10_claim_roll_and_no_overpayment,PASS,roll gap 6.00e-09; min balance -9.77e-15
+C11_later_recovery_only_from_same_year_collections_no_duplicate,PASS,max excess 3.55e-15; duplicates 0
+C12_no_promise_without_payer_with_final_removal,PASS,"max 1.92e-13 (MFf, MNf, DQf)"
+C13_no_promise_without_payer_other_cases,FAIL,MQ 0.15; MF 27.49; MN 10.91; KQ 0.15; KF 0.15; KN 0.15; KCQ 0.15; KCF 0.15; KCN 0.15; KEQ 0.15; KEF 0.15; KEN 0.15; DQ 585.98; XQ 0.15; LQ 0.15; RQ 0.15; MCGQ53 23.75
+C14_no_policy_setting_in_SQ_jobs,PASS,none
+C15_candidates_differ_from_baseline_only_by_common_switches,PASS,none
+C16_guard_never_acted_in_K_KC_KE_runs,PASS,KQ:0; KF:0; KN:0; KCQ:0; KCF:0; KCN:0; KEQ:0; KEF:0; KEN:0
+C17_completed_runs_within_iteration_ceiling,PASS,max iterations 39
+C18_candidate_and_sensitivity_runs_reach_2055,PASS,"M, K, KC, KE, sensitivities"
+C19_baseline_plus_original_creditor_claims_30_years,FAIL,"still not converged: guard reaches SQ 2053, stops at 2054 (negative import tax in a later re-solve, no feasible trial yet); F, N3 not rerun with guard"

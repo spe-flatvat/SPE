@@ -1,0 +1,9 @@
+case,setting,policy,last_converged_year,stop_year,detail,note
+MCQ,M+claims,SQ,2052,2053,nonfinite corporate funding input,M24aa delivery
+MCF,M+claims,F,2050,2051,nonfinite corporate funding input,M24aa delivery
+MCN,M+claims,N3,2047,2048,nonfinite corporate funding input,M24aa delivery
+DBGQ,M+claims (trace),SQ,2052,2053,probe 71: NFC deposit -553; next probe nonfinite,"this delivery (diagnostic prints, removed)"
+MCGQ,M+claims+guard(-1e-6),SQ,2053,2054,negative import tax,first guard threshold; rejected converging iterates
+MCGQ2,M+claims+guard(-1),SQ,2053,2054,"negative import tax in a later re-solve of 2054, before any feasible trial in that pass",
+MCGQ53,"M+claims+guard(-1), END=2053",SQ,2053,,converged to 2053,
+KCQ/KCF/KCN,K+claims,SQ/F/N3,2055,,converged 30 years; guard not triggered,

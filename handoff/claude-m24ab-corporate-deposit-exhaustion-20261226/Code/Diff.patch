@@ -1,0 +1,114 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -1533,6 +1533,10 @@
+                 last_update = "SEED"
+             initial_guess = guess[:]
+             audit_open_credit = deepcopy(credit_session.s) if native_credit and year == 2041 else None
++            solver_guard = os.getenv("SPE_SOLVER_GUARD","")   # M24ab (default OFF): see below
++            if solver_guard not in ("","FEASIBLE"):
++                raise ValueError("SPE_SOLVER_GUARD must be FEASIBLE or unset")
++            good_guess = None
+             for i in range(1,1801 if hh_trial_restart else 401):
+                 if trade_enabled and i == 401:
+                     current_orders = math.fsum(entry["order"] for entry in trial_values["trade_trial"][3]
+@@ -1558,8 +1562,19 @@
+                         guess[principal_index]=project(raw_principal,nfc_due)
+                 if cash_delivery:
+                     guess, delivery_wedge = guess[:-1], guess[-1]
++                # M24ab: a trial that breaks the corporate cash constraint (negative deposit) is not a candidate solution.
++                # With the guard on, the step from the last feasible trial is halved; tolerances and the ceiling are unchanged.
++                full_guess = [*guess,delivery_wedge] if cash_delivery else list(guess)
++                def step_back(reason):
++                    print(f"SOLVER_GUARD year {year} iteration {i}: {reason}; step halved",flush=True)
++                    return [g+.5*(u-g) for g,u in zip(good_guess,full_guess)]
+                 try:
+                     trial_values = evaluate(guess, delivery_wedge if cash_delivery else 0.)
++                except ValueError as error:
++                    if not (solver_guard and good_guess and ("corporate funding input" in str(error) or "negative import tax" in str(error))):
++                        raise
++                    guess = step_back(str(error)[:60]); stepper = FixedPointStep(); previous = None
++                    continue
+                 except KeyError as error:
+                     if (os.getenv("SPE_ROW_CAPACITY") != "ON"
+                             or not str(error.args[0]).startswith("SS item without scheme rule:")):
+@@ -1570,6 +1585,15 @@
+                  contribution,comp,gov,rules,ratio) = (trial_values.get(k) for k in
+                  ("trial","row","real","n","iv","expenditure","latent","errors","target","finance",
+                   "fiscal","gg","contribution","comp","gov","rules","ratio"))
++                if solver_guard:
++                    nfc_cash = trial.cash_state["dep"]["NFC"]
++                    # only a gross overdraft (more than 1 trillion) is stepped back from; iterates near zero are left to converge
++                    if not (nfc_cash >= -1.0 and all(math.isfinite(v) for v in target)):
++                        if good_guess:
++                            guess = step_back(f"NFC deposit {nfc_cash:.3f}"); stepper = FixedPointStep(); previous = None
++                            continue
++                    else:
++                        good_guess = full_guess
+                 if ss_memo_ledger is not None and (year == 2040 or year == 2054):
+                     memo = trial.cash_result["ss_unallocated"]
+                     ss_probes.append(dict(**memo, iteration=i,
+--- a/NativeROW.py
++++ b/NativeROW.py
+@@ -66,7 +66,9 @@
+         import os
+         lineage = os.environ.get("SPE_ROW_CLR_LINEAGE_DIAG") == "ON"
+         clr_row = [i for i in excluded if claims[i][0] == "CLR"] if lineage else []
+-        clr_dom = [i for i,(p,q,_,_) in enumerate(claims) if q == "CLR" and p in ("FIN","NFC","HH","NPISH")] if lineage else []
++        import NativeClearing   # M24ab: with the clearing counterparts connected, government is an identified domestic payer
++        dom_payers = ("FIN","NFC","HH","NPISH") + (("GOV",) if NativeClearing.basis() else ())
++        clr_dom = [i for i,(p,q,_,_) in enumerate(claims) if q == "CLR" and p in dom_payers] if lineage else []
+         clr_rin = [i for i,(p,q,_,_) in enumerate(claims) if q == "CLR" and p == "ROW"] if lineage else []
+         def lin(paid):
+             if not clr_row:
+@@ -188,7 +190,7 @@
+                     dom_in = sum(paid[i] for i in clr_dom); row_in = sum(paid[i] for i in clr_rin)
+                     to_row = sum(paid[i] for i in clr_row)
+                     to_dom = sum(paid[i] for i,(p_,q_,_,_) in enumerate(claims) if p_ == "CLR" and q_ != "ROW")
+-                    other_in = sum(paid[i] for i,(p_,q_,_,_) in enumerate(claims) if q_ == "CLR" and p_ not in ("FIN","NFC","HH","NPISH","ROW"))
++                    other_in = sum(paid[i] for i,(p_,q_,_,_) in enumerate(claims) if q_ == "CLR" and p_ not in (*dom_payers,"ROW"))
+                     rowcap.update(lin_domestic_origin_in=dom_in, lin_row_origin_in=row_in, lin_clr_to_row=to_row,
+                                   lin_clr_to_domestic=to_dom, lin_other_origin_in=other_in, lin_w=(dom_in/(dom_in+row_in) if dom_in+row_in > 0 else 0.),
+                                   lin_release=lin_cash)
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -146,6 +146,9 @@
+         nfc_cap = opening.get("nfc_ocf_prior") if NativePayPolicy.dividend_rule() else None
+         settlement_claims, enterprise_accrual, enterprise_tax = accrue(
+             year, settlement_claims, enterprise_basis, enterprise_mode, noncash, nfc_cap)
++    if clearing_records is not None and year > 2026:   # M24ab (default OFF)
++        settlement_claims, removed = NativeClearing.final(year, settlement_claims, noncash)
++        clearing_records = clearing_records + removed
+     if fin_dividend_limit is not None:
+         from FINDividends import apply_limit, restore
+         opening_for_settlement, claims_for_settlement, controls = apply_limit(
+--- a/NativeClearing.py
++++ b/NativeClearing.py
+@@ -116,6 +116,28 @@
+     return [(p, q, i, a) for (p, q, i), a in legs.items() if a > 0.], records
+ 
+ 
++def final(year, claims, noncash=()):
++    """M24ab (SPE_CLR_FINAL=ON, default OFF): the enterprise step can lower what a firm pays into the clearing account
++    (profit-linked dividends) after the correction above.  Cash claims promised without a payer are removed again from the
++    domestic receipts, pro rata.  Only removals; nothing is added."""
++    if os.getenv("SPE_CLR_FINAL") != "ON":
++        return claims, []
++    out = [list(c) for c in claims]
++    records = []
++    for g in ("property", "transfers"):
++        cash = [c for c in out if c[2] not in noncash and group(c[2]) == g]
++        promised = math.fsum(c[3] for c in cash if c[0] == "CLR")
++        owed = math.fsum(c[3] for c in cash if c[1] == "CLR")
++        targets = [c for c in cash if c[0] == "CLR" and c[1] in DOMESTIC]
++        base = math.fsum(c[3] for c in targets)
++        if promised - owed > 1e-12 and base > 0:
++            share = min(1., (promised - owed) / base)
++            for c in targets:
++                records.append((year, "FINAL_no_payer", c[0], c[1], c[2], -c[3] * share))
++                c[3] *= 1. - share
++    return [tuple(c) for c in out if c[3] > 0.], records
++
++
+ # ---- original-creditor attribution (patched into the fixed clearing step) ----
+ def reserve(engine, year):
+     """Open claims on CLR by origin year, read before clearing."""

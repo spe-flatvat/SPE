@@ -1,0 +1,13 @@
+policy,item,original,connection_M24t,switch,status
+common,"pension indexation (new wage / existing lower of price, wage)",current system (not a policy change),"connected, simplified",SPE_SS_PENSION_BASE=COHORT,default OFF
+common,"macro-economic slide, earnings-related to FY2030 at 1/3",current law (2025 Act),"connected, proxy slide rate",SPE_SS_PENSION_SLIDE,default OFF
+common,"macro-economic slide, basic pension",current law; end year is a projection,connected as two scenarios FY2052/FY2034,SPE_SS_PENSION_SLIDE,"default OFF, scenario assumption"
+F,income-linked premium relief up to 30-40% (<=5 million),fixed range; taper shape and funding not fixed,"connected as diagnostic (T30, T40, FLAT40; treasury or funds)","SPE_F_PREMIUM_RELIEF, SPE_F_PREMIUM_FUND","default OFF, diagnostic"
+F,in-kind vouchers (<=3 million),amount not specified,not connected,,limited STOP
+F,medical co-payment 30% uniform / high-cost cap lowered,cap level and use response not specified,not connected,,limited STOP
+F,"consumption-tax rebate / social premium refund benefit, extra repayment","comparison base, cash gate, priority not ruled","not connected, no payout (check P7)",,Owner ruling held
+N3,"pension start age 75, 2033-2038, existing recipients continue","principle fixed, transition later",connected as diagnostic (two transition shapes),SPE_N3_PENSION_AGE,"default OFF, diagnostic"
+N3,premium reduction <=5 million and in-kind,rate not specified,not connected,,limited STOP
+N3,medical co-payment phased to 50%,path and cap not specified,not connected,,limited STOP
+N3,DC transition,not specified enough,not connected,,limited STOP
+assets,"foreign bonds, equities, unidentified reserve",-,not sold,,limited STOP

@@ -1,0 +1,9 @@
+id,expected,observed,verdict,status
+E1,all OFF: new code identical to SI and PBX,"TG=SI 93/93, TP=PBX 91/91 for SQ, F, N3",HIT,pre-registered
+E2,indexation base alone raises 2055 fund payables over SI,SQ 331.9 -> 342.3; F 356.5 -> 368.5; N3 314.3 -> 322.9,HIT,pre-registered
+E3,"common main S below W; pension payable below SI, not zero",SQ payables 236.9 (W 342.3); pension 165.4 (SI 251.8),HIT,SQ seen in trial
+E4,N3 age 75 at least halves 2055 pension payables; N3 disposable income and consumption fall,"pension 168.4 -> 0.0; 2027-55 DI -620, C -225.5",HIT,seen in trial
+E5,"F treasury-funded: DI up, fund payables within +/-5, government bonds/payables up; funds-funded: fund payables rise >= half of relief","treasury: DI +90.4, fund payables +19.4, government payables +58.8, debt +19.4; funds: payables +70.8, new unpaid +68.0 against relief about 69",PARTIAL,treasury case seen in trial; funds case pre-registered
+E6,pension draw within domestic bonds; investment income not counted twice,"check S9, S1-S3 PASS",HIT,pre-registered
+E7,"no flow between schemes, ledger = fiscal balance, BOJ 0, convergence","S4, N1, G2e, G11 PASS",HIT,pre-registered
+E8,budget-level anchor: SQ 2027 new unpaid above 0.43,4.46,HIT,pre-registered

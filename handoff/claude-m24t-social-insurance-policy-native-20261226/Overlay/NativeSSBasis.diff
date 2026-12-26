@@ -1,0 +1,47 @@
+--- before/NativeSSBasis.py
++++ after/NativeSSBasis.py
+@@ -7,6 +7,7 @@
+                                  (general-budget programmes excluded); operations split by administration cost.
+ SPE_SS_TRANSFER_BASIS=OWN        the government-to-funds flow is the funds' own fiscal revenue net of contributions actually
+                                  paid to them; it is no longer reduced by other government scopes' contributions.
++SPE_SS_BRIDGE=BUDGET_LEVEL        (M24t, limited check) the funds' FY2026 anchor equals the FY2026 budget figures.
+ SPE_SS_BRIDGE=SAME_BASIS         FY2024->FY2026 bridge of pension, medical and contributions uses the same budget basis in
+                                  both years (the fixed bridge divides a FY2026 budget figure by a FY2024 actual).
+ SPE_SS_RESIDUAL_INKIND=OTH       sensitivity (needs SNA_SS): in-kind not identified as medical / care goes to OTH.
+@@ -31,7 +32,11 @@
+ def ledger_on(): return _switch("SPE_SS_LEDGER_BASIS", "SNA_SS")
+ def coverage_on(): return _switch("SPE_SS_SCHEME_COVERAGE", "SS_FUNDS")
+ def transfer_on(): return _switch("SPE_SS_TRANSFER_BASIS", "OWN")
+-def bridge_on(): return _switch("SPE_SS_BRIDGE", "SAME_BASIS")
++def bridge_on():
++    v = os.getenv("SPE_SS_BRIDGE", "")
++    if v not in ("", "SAME_BASIS", "BUDGET_LEVEL"):
++        raise ValueError("SPE_SS_BRIDGE must be SAME_BASIS, BUDGET_LEVEL or unset")
++    return bool(v)
+ def residual_oth(): return _switch("SPE_SS_RESIDUAL_INKIND", "OTH")
+ 
+ 
+@@ -67,11 +72,23 @@
+     # fixed bridge: model = FY2024 SNA/ILO actual x (FY2026 budget / FY2024 actual); new = FY2024 actual x (FY2026 budget / FY2024 budget)
+     old_actual = dict(pension=57.8528, medical=44.8055, social_contributions=83.0)
+     old_budget26 = dict(pension=63.7, medical=44.6, social_contributions=84.5)
++    level = os.getenv("SPE_SS_BRIDGE") == "BUDGET_LEVEL"
+     for item, (b24, b26) in BUDGET.items():
+         factor = (b26 / b24) / (old_budget26[item] / old_actual[item])
++        if level:   # M24t check: the fund's FY2026 anchor equals the FY2026 budget figure itself
++            factor = b26 / float(d.loc["SOCIAL_SECURITY", item])
+         delta = float(d.loc["SOCIAL_SECURITY", item]) * (factor - 1.0)
+         d.loc["SOCIAL_SECURITY", item] += delta          # funds only; the consolidated row carries the same delta
+         d.loc["GENERAL_GOVERNMENT", item] += delta
++    if level:   # care, and medical including the funds' share of the unidentified in-kind, at the FY2026 budget figures
++        import CashBridge
++        t = CashBridge.SHARES
++        residual = float(d.loc["SOCIAL_SECURITY", "other_benefits"]) * (1.0 - cash_part_of_other())
++        for item, target, scheme in (("medical", 44.6, "MED"), ("care", 14.3, "LTC")):
++            value = target - float(t.loc[scheme, "inkind_market_share"]) * residual
++            delta = value - float(d.loc["SOCIAL_SECURITY", item])
++            d.loc["SOCIAL_SECURITY", item] = value
++            d.loc["GENERAL_GOVERNMENT", item] += delta
+     return d
+ 
+ 

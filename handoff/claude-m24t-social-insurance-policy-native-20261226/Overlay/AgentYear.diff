@@ -1,0 +1,77 @@
+--- before/AgentYear.py
++++ after/AgentYear.py
+@@ -385,6 +385,8 @@
+     if iv.get("ss_benefit_link"):   # M24r: per-year shares, always re-derived from the unchanged anchor shares
+         trial.ss_share_base = getattr(state, "ss_share_base", None) or (state.cash_share, state.mk_share)
+         trial.cash_share, trial.mk_share = iv["ss_benefit_link"]
++    if iv.get("ss_policy_obs"):
++        trial.ss_policy_obs = iv["ss_policy_obs"]
+     ledger_basis = iv.get("ss_ledger")   # M24s: ledger-only adjustment of the funds' row; fiscal books are unchanged
+     if ledger_basis or iv.get("ss_own_revenue") is not None:
+         row = trial.F["SOCIAL_SECURITY"]
+@@ -998,6 +1000,8 @@
+         import NativeSSFinance, CashBridge   # M24r (all default OFF)
+         ss_finance_rows, ss_addon = [], {}
+         ss_basis_rows = []
++        import NativeSSPolicy
++        ss_history, ss_policy_rows = {2026:(1.0,1.0)}, []
+         ss_basis = NativeSSFinance.Basis(CashBridge.ROOT, CashBridge.SHARES) if NativeSSFinance.enabled() else None
+         pension_drawn_total = 0.
+         for year in range(2027,a.through+1):
+@@ -1186,6 +1190,9 @@
+                     if NativeSSFinance.state_link():
+                         ss_link_row = NativeSSFinance.apply_state_link(rules,fa,idx["prices"],ss_basis.national_share)
+                     rules["SOCIAL_SECURITY"]["social_contributions"] += math.fsum(ss_quote["addon"].values())
++                ss_policy_row = None
++                if NativeSSPolicy.enabled():   # M24t (all default OFF): changes the year's fiscal rows before the ledger composition
++                    ss_policy_row = NativeSSPolicy.apply(rules,year,ss_history,demo,hh_ratio,CashBridge.SHARES)
+                 ss_comp = None
+                 if NativeSSBasis.ledger_on():
+                     if NativeSSFinance.benefit_link_on():
+@@ -1274,6 +1281,10 @@
+                        b5_wage_bill=comp*p["HH_prim_net"]/p["HH_comp"],b5_employer_contribution=contribution*emp_ratio,
+                        b5_household_contribution=contribution*hh_ratio,social_contributions=contribution,
+                        consumption_real_trn=0.)
++                if ss_policy_row and ss_policy_row["relief"]:   # M24t: the relief lowers the household's own share only
++                    before_relief=contribution+ss_policy_row["relief"]
++                    n["b5_employer_contribution"]=before_relief*emp_ratio
++                    n["b5_household_contribution"]=before_relief*hh_ratio-ss_policy_row["relief"]
+                 n.update({key:sum(v[key] for v in rules.values()) for key in taxes})
+                 iv=dict(capacity=cap,depreciation=dep,capital_open=opening.capital,
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
+@@ -1289,8 +1300,14 @@
+                 if ss_comp is not None:
+                     iv["ss_ledger"]=(ss_comp["cash_share"],ss_comp["mk_share"],ss_comp["transfer_out"])
+                     iv["ss_finance"]=dict(iv.get("ss_finance") or {},items=ss_comp["items"])
++                    if ss_policy_row is not None:
++                        targeted={k:ss_policy_row["targeted_"+k] for k in ("PEN","MED","LTC","OTH") if ss_policy_row["targeted_"+k]}
++                        if targeted:
++                            iv["ss_finance"]["state_addon"]=targeted
+                 if NativeSSBasis.transfer_on():   # contributions of other scopes are not paid to the funds
+                     iv["ss_own_revenue"]=contribution-n["b5_employer_contribution"]-n["b5_household_contribution"]
++                if ss_policy_row is not None:
++                    iv["ss_policy_obs"]=((idx["prices"],idx["wage"]),ss_policy_row)
+                 if os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON":
+                     prior = state.rows[-1]
+                     iv["funding_prior_nominal"] = prior["gdp_nominal"]
+@@ -1774,6 +1791,11 @@
+                 REB.rows[-1]["repayment_paid"] = math.fsum(paid_extra.values())
+             if NativeSSBasis.ledger_on() or NativeSSBasis.transfer_on() or NativeSSBasis.coverage_on() or NativeSSBasis.bridge_on():
+                 ss_basis_rows.append(dict(year=year,ledger_cash_share=trial.cash_share,ledger_market_share=trial.mk_share))
++            if NativeSSPolicy.enabled():
++                policy_obs,policy_record = trial.ss_policy_obs
++                assert policy_record["year"] == year
++                ss_history[year] = policy_obs
++                ss_policy_rows.append(dict(policy_record,prices=policy_obs[0],wage=policy_obs[1]))
+             if ss_quote is not None:
+                 ss_addon = dict(ss_quote["addon"])
+                 ss_finance_rows.append(dict(year=year,premium_addon_MED=ss_addon.get("MED",0.),premium_addon_LTC=ss_addon.get("LTC",0.),
+@@ -2128,6 +2150,8 @@
+         if debt_roll_rows:
+             pd.DataFrame(debt_roll_rows).to_csv(eq/"Debt_Roll_Annual.csv",index=False)
+             pd.DataFrame(debt_roll_entries,columns="year kind holder sector instrument side delta".split()).to_csv(eq/"Debt_Roll_Entries.csv",index=False)
++        if ss_policy_rows:
++            pd.DataFrame(ss_policy_rows).to_csv(eq/"SS_Policy_Annual.csv",index=False)
+         if ss_basis_rows:
+             pd.DataFrame(ss_basis_rows).to_csv(eq/"SS_Basis_Annual.csv",index=False)
+         if ss_finance_rows:

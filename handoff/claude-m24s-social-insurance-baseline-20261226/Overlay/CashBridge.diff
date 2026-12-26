@@ -1,0 +1,11 @@
+--- ../before/CashBridge.py	2026-12-26 11:31:10.042573666 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/CashBridge.py	2026-12-26 11:32:09.712004627 +0900
+@@ -13,6 +13,8 @@
+ from inputs import unid_ident_factory
+ 
+ SHARES = pd.read_csv(ROOT / "Data/SS_Scheme_Allocation_Shares.csv", index_col=0)
++import NativeSSBasis
++SHARES = NativeSSBasis.shares(SHARES, ROOT)   # M24s: unchanged unless SPE_SS_SCHEME_COVERAGE=SS_FUNDS
+ OPTIONS = dict(row_fin=True, clr_memo=True, unid_memo=True, noncash=True,
+                unid_ident=True, ss_scheme=True, repay=True, ss_reserve_draw=False)
+ 

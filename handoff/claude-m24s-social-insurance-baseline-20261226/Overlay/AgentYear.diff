@@ -1,0 +1,78 @@
+--- ../before/AgentYear.py	2026-12-26 11:31:10.042314905 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/AgentYear.py	2026-12-26 11:34:30.344718998 +0900
+@@ -385,6 +385,15 @@
+     if iv.get("ss_benefit_link"):   # M24r: per-year shares, always re-derived from the unchanged anchor shares
+         trial.ss_share_base = getattr(state, "ss_share_base", None) or (state.cash_share, state.mk_share)
+         trial.cash_share, trial.mk_share = iv["ss_benefit_link"]
++    ledger_basis = iv.get("ss_ledger")   # M24s: ledger-only adjustment of the funds' row; fiscal books are unchanged
++    if ledger_basis or iv.get("ss_own_revenue") is not None:
++        row = trial.F["SOCIAL_SECURITY"]
++        if ledger_basis:
++            trial.cash_share, trial.mk_share, netted = ledger_basis
++            row.loc[year, "primary_expenditure"] -= netted
++            row.loc[year, "primary_revenue"] -= netted
++        if iv.get("ss_own_revenue") is not None:
++            row.loc[year, "primary_revenue"] += iv["ss_own_revenue"]
+     trial.year(year)
+     trial.patient_claim = iv.get("patient_claim")
+     trial.fin_dividend_limit = iv.get("credit_dividend_limit")
+@@ -584,6 +593,9 @@
+     sim=runpy.run_path(str(fixed(a.cache,"656fe2b9e686e22bab3de449dbafb20c69a61ca7","handoff/*/Fiscal_Overlay.py")))["simulate"]
+     fa=pd.read_csv(fs.parent/"Annual.csv")
+     fa=fa.loc[(fa.year==2026)&(fa.condition=="C")&(fa.variant=="CENTRAL_ESTIMATE")].set_index("scope")
++    import NativeSSBasis
++    fa=NativeSSBasis.bridge_anchor(fa)   # M24s: unchanged unless SPE_SS_BRIDGE=SAME_BASIS
++    ss_kappa=NativeSSBasis.cash_part_of_other() if NativeSSBasis.ledger_on() else None
+     assert set(SCOPES)<=set(fa.index)
+     opts=a.native_options
+     ROUTE = os.getenv("SPE_AC_ROUTE","C_NEGATIVE_M05")
+@@ -985,6 +997,7 @@
+         debt_roll_rows, debt_roll_entries, pension_draw_rows = [], [], []
+         import NativeSSFinance, CashBridge   # M24r (all default OFF)
+         ss_finance_rows, ss_addon = [], {}
++        ss_basis_rows = []
+         ss_basis = NativeSSFinance.Basis(CashBridge.ROOT, CashBridge.SHARES) if NativeSSFinance.enabled() else None
+         pension_drawn_total = 0.
+         for year in range(2027,a.through+1):
+@@ -1173,6 +1186,11 @@
+                     if NativeSSFinance.state_link():
+                         ss_link_row = NativeSSFinance.apply_state_link(rules,fa,idx["prices"],ss_basis.national_share)
+                     rules["SOCIAL_SECURITY"]["social_contributions"] += math.fsum(ss_quote["addon"].values())
++                ss_comp = None
++                if NativeSSBasis.ledger_on():
++                    if NativeSSFinance.benefit_link_on():
++                        raise ValueError("SNA_SS composition replaces the benefit link; set only one")
++                    ss_comp = NativeSSBasis.composition(rules["SOCIAL_SECURITY"],CashBridge.SHARES,ss_kappa)
+                 if CORP_MODE:
+                     nfc_central,nfc_local,fin_central,fin_local = (max(0., x) for x in guess[6:10])
+                     rules["CENTRAL"]["corporate_tax"] = nfc_central + fin_central
+@@ -1268,6 +1286,11 @@
+                     iv["ss_finance"]=dict(ss_quote,items=ss_split[2]) if ss_split else ss_quote
+                     if ss_split:
+                         iv["ss_benefit_link"]=ss_split[:2]
++                if ss_comp is not None:
++                    iv["ss_ledger"]=(ss_comp["cash_share"],ss_comp["mk_share"],ss_comp["transfer_out"])
++                    iv["ss_finance"]=dict(iv.get("ss_finance") or {},items=ss_comp["items"])
++                if NativeSSBasis.transfer_on():   # contributions of other scopes are not paid to the funds
++                    iv["ss_own_revenue"]=contribution-n["b5_employer_contribution"]-n["b5_household_contribution"]
+                 if os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON":
+                     prior = state.rows[-1]
+                     iv["funding_prior_nominal"] = prior["gdp_nominal"]
+@@ -1749,6 +1772,8 @@
+                 paid_extra = getattr(trial,"f_repay_paid",{})
+                 assert abs(math.fsum(paid_extra.values())-f_repay) <= TOL
+                 REB.rows[-1]["repayment_paid"] = math.fsum(paid_extra.values())
++            if NativeSSBasis.ledger_on() or NativeSSBasis.transfer_on() or NativeSSBasis.coverage_on() or NativeSSBasis.bridge_on():
++                ss_basis_rows.append(dict(year=year,ledger_cash_share=trial.cash_share,ledger_market_share=trial.mk_share))
+             if ss_quote is not None:
+                 ss_addon = dict(ss_quote["addon"])
+                 ss_finance_rows.append(dict(year=year,premium_addon_MED=ss_addon.get("MED",0.),premium_addon_LTC=ss_addon.get("LTC",0.),
+@@ -2103,6 +2128,8 @@
+         if debt_roll_rows:
+             pd.DataFrame(debt_roll_rows).to_csv(eq/"Debt_Roll_Annual.csv",index=False)
+             pd.DataFrame(debt_roll_entries,columns="year kind holder sector instrument side delta".split()).to_csv(eq/"Debt_Roll_Entries.csv",index=False)
++        if ss_basis_rows:
++            pd.DataFrame(ss_basis_rows).to_csv(eq/"SS_Basis_Annual.csv",index=False)
+         if ss_finance_rows:
+             pd.DataFrame(ss_finance_rows).to_csv(eq/"SS_Finance_Annual.csv",index=False)
+         if pension_draw_rows:

@@ -1,0 +1,8 @@
+id,expected,observed,verdict,status
+F1,all switches OFF: SQ/F/N3 identical to PBX,"91/91 CSV identical for SQ, F, N3",HIT,pre-registered
+F2,integrated: 2027 new unpaid of funds < 1 (baseline 4.13),0.43 / 0.43 / 0.43,HIT,SQ seen in the trial before the main runs; F and N3 pre-registered
+F3,"integrated: 2055 fund payables <= half of diagnostic baseline, not zero",65% / 68% / 64% of SBL; not zero,MISS,SQ seen in the trial; F and N3 pre-registered
+F4,"A: ledger non-market about 18 -> about 3 (2027), OTH payables down, PEN payables up",18.0 -> 3.3; OTH 204 -> 0; PEN 253 -> 591 (SQ),HIT,SQ partly seen in the trial
+F5,"C: fund payables down, government payables up",471->437 / 489->452 / 452->418; 301->377 / 429->503 / 143->220,HIT,pre-registered
+F6,"D: pension payables down, household disposable income down",PEN 253->149 (SQ); disposable income sum 10314->10130,HIT,pre-registered
+F7,"no inter-scheme flow, identities, ledger = fiscal fund balance, no BOJ underwriting","checks S4, S1-S3, N1, N3, G2e PASS",HIT,pre-registered

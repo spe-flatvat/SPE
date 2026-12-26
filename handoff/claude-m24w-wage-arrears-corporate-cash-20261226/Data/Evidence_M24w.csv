@@ -1,0 +1,10 @@
+id,topic,formula_or_rule,value_sq,unit,period,source_file,status,assumption_or_limit
+F1,営業資金（投資・返済・申込の基礎）,内部資金＋（当年の発生額−当年の支払額）−過年度の返済（投資財・消費の注文は除く）,,兆円/年,各年,AgentYear.py / CashBridge.py / InvestFunds.py,現行式。払えなかった請求が足し戻される,現行の本線は LEGACY_ROOM だけを除外
+F2,当年の未払留保（2040年）,NFCの当年請求のうち未払,151.2,兆円,2040,X_AQR0 Kernel_ON_Annual.INV_retained_unpaid,確認,
+F3,非現金の受取,海外の再投資収益（現金が動かない）,14.7,兆円,2040,X_AQR0 noncash.csv,確認,2030年10.6、2036年12.9、2038年13.8
+F4,預金の減少,非現金分を資金に数えると借入が不足する,15.0,兆円/年,2036–2039,X_AQR0 Cash_Annual.dep_NFC 59.2→44.3→29.3→14.3→0,確認,非現金の受取とほぼ同じ速さ
+F5,銀行の申込,投資計画−自己資金（承認は期首の申込が上限、実行は当年の不足分まで）,89.2,兆円,2040年の承認,X_AQR0 Credit_Annual / Corporate_Funding_Plan,承認89.2・実行0,自己資金に未払が入り、当年の不足が0と判定
+F6,元本返済,期末預金＋返済額−新規借入を原資とする（当年請求より先に差し引かれる）,79.3,兆円,2040,NativeCredit.py（R2）,確認,支払順位は本作業で変えていない
+F7,修正候補W,営業資金から未払留保と非現金受取を除く（M24mの既存切替）,,,2027–2055,"SPE_INVEST_EXCLUDE=RETAINED,NONCASH,LEGACY_ROOM",診断・既定OFF,新しいコードはない
+F8,企業の構造的な不足（W）,当年受取405.3＋過年度受取108.6−支払558.9,-45.0,兆円/年,2040–2045平均,X_TRQ2 ledger / repayments,確認,同期間の配当支払40.5
+F9,銀行の流動性余力,準備代理値−担保拘束−0.132×預金,2.6,兆円,2050（W）,X_TRQ2 Credit_Annual.cap_liquidity,確認,係数は既存の作業仮定

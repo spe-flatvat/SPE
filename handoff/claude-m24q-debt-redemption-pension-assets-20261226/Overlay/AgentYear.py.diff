@@ -1,0 +1,124 @@
+--- /home/claude/m24q/before/AgentYear.py	2026-12-26 09:58:51.765143684 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/AgentYear.py	2026-12-26 10:18:50.822322118 +0900
+@@ -388,6 +388,8 @@
+     trial.external_bank_room = iv.get("external_bank_room")
+     trial.asset_sale_room = iv.get("asset_sale_room")
+     trial.gov_plan = iv.get("gov_plan")
++    trial.pension_quote = iv.get("pension_quote")
++    trial.f_repay = iv.get("f_repay",0.)
+     trial.cb_receipt = iv.get("cb_receipt",0.)
+     if os.getenv("SPE_FISCAL_CASH") == "ON":
+         apply_cash(trial, getattr(state, "cash_state", None), year)
+@@ -454,10 +456,21 @@
+             external_config["nfc_floor"]=row["F_floor"]
+             if getattr(trial,"cb_state",None) is not None:
+                 external_config["cb_receipt"]=trial.cb_receipt
++    pension_draw = pension_drawn = pension_forgone = 0.
++    if getattr(trial,"pension_quote",None):
++        import NativePensionDraw
++        pension_draw = trial.pension_quote["draw"]
++        pension_drawn = trial.pension_quote["drawn_cumulative"] - pension_draw
++        NativePensionDraw.post(ledger, pension_draw)
++        pension_forgone = trial.pension_quote["income_forgone"]
++    if getattr(trial,"f_repay",0.):
++        from NativeDebtRoll import post_redemption
++        trial.f_repay_paid = post_redemption(ledger, trial.f_repay)
+     trial.cash_state, trial.cash_result, trial.cash_gap = cash_trial(
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+-        row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None), external_config, getattr(trial,"anchor_formation",None) if year==2026 else None)
++        row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None), external_config, getattr(trial,"anchor_formation",None) if year==2026 else None,
++        pension_draw, pension_drawn, pension_forgone)
+     if getattr(trial,"fin_sector_book",None) is not None:
+         from NativeSector import coupon_allocation
+         trial.cash_result["sector_coupon"]=coupon_allocation(
+@@ -963,10 +976,23 @@
+             raise ValueError(sensitivity)
+         if INVEST_MODE and (diagnostic.mode or not trade_enabled):
+             raise ValueError("Investment price route requires native deliveries and has its own scenario")
++        import NativeDebtRoll, NativePensionDraw   # M24q (both default OFF)
++        debt_roll_rows, debt_roll_entries, pension_draw_rows = [], [], []
++        pension_drawn_total = 0.
+         for year in range(2027,a.through+1):
+             reb_amt=REB.amount(year,sum(fin[k].get("unallocated_cash",0.) for k in ("CENTRAL","LOCAL"))) if REB is not None else 0.0
+             if REB is not None and REB.active:
+                 state.adapter.amt[year]=reb_amt
++            f_repay = REB.repay_due if REB is not None and REB.active and REB.repay_mode=="ON" else 0.
++            pen_quote = None
++            if NativePensionDraw.enabled():
++                if os.getenv("SPE_FISCAL_CASH")!="ON" or not os.getenv("SPE_PUBLIC_SS") or not choice_mode:
++                    raise ValueError("pension draw needs the cash, public SS and common capacity routes")
++                prior = capacity_rows[-1] if capacity_rows and capacity_rows[-1]["year"]==year-1 else None
++                pen_quote = NativePensionDraw.quote(year,state.cash_state,pension_drawn_total,prior,
++                    credit_session.p["liq_min"]+credit_session.p["leak"],credit_session.p["k_min"])
++                # income on assets already sold no longer belongs to SS (opening basis, same yield as the fiscal block)
++                pen_quote["income_forgone"] = float(fa.loc["SOCIAL_SECURITY","asset_yield"])*pension_drawn_total
+             executed, reason, growth, next_n3 = n3_state["rate"],"NOT_N3",None,n3_state
+             if policy=="N3":
+                 executed,reason,growth,next_n3=tp.n3_review(n3_state,year,income_history,False)
+@@ -1159,6 +1185,8 @@
+                     fiscal_mode=dict(a.fiscal_mode,frame=gov_frame) if gov_frame else a.fiscal_mode
+                     frame=a.fiscal_model.frame(fiscal_mode,real*d,0.) if s=="CENTRAL" else 0.
+                     ip,ir=r*debt,y*assets
++                    if pen_quote is not None and s=="SOCIAL_SECURITY":
++                        ir-=pen_quote["income_forgone"]
+                     step=sim([year],[rec-exp-ip+ir],[debt],[assets],[debt],debt,assets,r,y,frame,
+                              dict(s=None,excess=True,dyn=True,shift=0.,order="ASSETS_FIRST"),
+                              a_floor=float(fa.loc[s,"conditional_opening_assets"]))[0]
+@@ -1186,6 +1214,10 @@
+                             step["arrears_financing"]=af
+                             step["unallocated_cash"]-=af
+                             placement["arrears_financing"]=af
++                    if f_repay and s=="CENTRAL":   # M24q: retained half of the F increase redeems debt from unallocated cash
++                        for name in ("debt_close","net_debt","unallocated_cash"):
++                            step[name]-=f_repay
++                        step["redemption"]=step.get("redemption",0.)+f_repay
+                     fiscal[s]=dict(step,primary_revenue=rec,primary_expenditure=exp,pb=rec-exp,
+                                    tax=tax,interest_paid=ip,interest_received=ir,
+                                    uncovered_need=max(0.,-step["unallocated_cash"]))
+@@ -1202,6 +1234,10 @@
+                 n.update({key:sum(v[key] for v in rules.values()) for key in taxes})
+                 iv=dict(capacity=cap,depreciation=dep,capital_open=opening.capital,
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
++                if pen_quote is not None:
++                    iv["pension_quote"]=pen_quote
++                if f_repay:
++                    iv["f_repay"]=f_repay
+                 if os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON":
+                     prior = state.rows[-1]
+                     iv["funding_prior_nominal"] = prior["gdp_nominal"]
+@@ -1679,6 +1715,22 @@
+                                         status="COMMITTED"))
+                 market_entries.extend((year,*entry) for entry in entries)
+                 market_payments.extend((year,*line) for line in market["cash_comparison"])
++            if f_repay:
++                paid_extra = getattr(trial,"f_repay_paid",{})
++                assert abs(math.fsum(paid_extra.values())-f_repay) <= TOL
++                REB.rows[-1]["repayment_paid"] = math.fsum(paid_extra.values())
++            if pen_quote is not None:
++                pension_drawn_total = pen_quote["drawn_cumulative"]
++                pension_draw_rows.append(pen_quote)
++            if NativeDebtRoll.enabled():
++                if not market_mode:
++                    raise ValueError("debt roll needs the government market route")
++                new_issue = {"FIN":trace["fin_actual"]+trace.get("ins_actual",0.),"HH":trace["hh_actual"],"NFC":trace["nfc_actual"]}
++                r_rows, r_entries = NativeDebtRoll.year_rows(year, trial.led, new_issue, sold,
++                    getattr(trial,"f_repay_paid",{}),
++                    fiscal["CENTRAL"]["interest_paid"]+fiscal["LOCAL"]["interest_paid"],
++                    fiscal["CENTRAL"]["debt_close"]+fiscal["LOCAL"]["debt_close"])
++                debt_roll_rows.extend(r_rows); debt_roll_entries.extend(r_entries)
+             if choice_mode:
+                 chosen = trial.cash_result["credit_choice"]
+                 choice_rows.extend(dict(r,year=year) for r in chosen["trace"])
+@@ -2014,6 +2066,11 @@
+         if choice_mode:
+             pd.DataFrame(choice_rows).to_csv(eq/"Credit_Choice.csv",index=False)
+             pd.DataFrame(capacity_rows).to_csv(eq/"Capacity_Choice.csv",index=False)
++        if debt_roll_rows:
++            pd.DataFrame(debt_roll_rows).to_csv(eq/"Debt_Roll_Annual.csv",index=False)
++            pd.DataFrame(debt_roll_entries,columns="year kind holder sector instrument side delta".split()).to_csv(eq/"Debt_Roll_Entries.csv",index=False)
++        if pension_draw_rows:
++            pd.DataFrame(pension_draw_rows).to_csv(eq/"Pension_Draw_Annual.csv",index=False)
+         if native_liq:
+             pd.DataFrame(asset_rows).to_csv(eq/"Bond_Sales.csv",index=False)
+         if ext_native:

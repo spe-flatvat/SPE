@@ -1,0 +1,32 @@
+--- /home/claude/m24q/before/NativeRebate.py	2026-12-26 10:01:30.015873362 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/NativeRebate.py	2026-12-26 10:02:19.026676849 +0900
+@@ -49,6 +49,10 @@
+         self.src = {}                 # source year -> (f_cash, ref_cash, overlap)
+         self.rows = []
+         self.test_pool = 0.0
++        # M24q (default OFF, diagnostic): pay the repayment leg from the cash left after the existing rebate (rebate priority unchanged).
++        self.repay_mode = os.getenv("SPE_F_REPAY", "")
++        if self.repay_mode not in ("", "ON"): raise ValueError("SPE_F_REPAY must be ON or unset")
++        self.repay_due = 0.0
+         self.ref = {}
+         if self.basis == "TEST_POOL":
+             self.test_pool = float(os.getenv("SPE_F_REBATE_TEST_POOL", "nan"))
+@@ -63,6 +67,7 @@
+         """Rebate paid in `year` out of the pool fixed from year-1 confirmed cash.  Pure function of previously committed values.
+         Cash gate (default ON): payment is limited to the government cash actually unallocated at the end of year-1 (CENTRAL+LOCAL pooled, positive part);
+         the unpaid remainder is reported as deferred_for_cash and is neither carried nor created as a claim (carry-over is an Owner decision)."""
++        self.repay_due = 0.0
+         if not self.active or year < self.start: return 0.0
+         if self.basis == "TEST_POOL": f, r, o = self.test_pool, 0.0, 0.0
+         else:
+@@ -74,6 +79,10 @@
+         self.rows.append(dict(year=year, basis=self.basis, gate=self.gate, source_year=year - 1, f_cash_source=f, ref_cash_source=r, overlap_excess=o,
+                               pool=plan["pool"], rebate_entitled=entitled, available_cash=available_cash, rebate_paid=paid,
+                               deferred_for_cash=entitled - paid, repayment_leg=plan["repay"], status="ACTIVE"))
++        if self.repay_mode == "ON":
++            # same cash is never used twice: only what the rebate leg did not take; nothing is forced or carried
++            self.repay_due = min(plan["repay"], max(0.0, available_cash - paid))
++            self.rows[-1].update(repayment_cash_limit=self.repay_due, repayment_paid=0.0)
+         return paid
+ 
+     def record(self, year, f_cash, ref_cash, overlap=0.0):

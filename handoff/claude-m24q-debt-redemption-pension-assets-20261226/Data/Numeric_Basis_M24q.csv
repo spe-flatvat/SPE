@@ -1,0 +1,9 @@
+item,value,unit,kind,formula_or_note,source
+bond_maturity_share,0.118561,per year,diagnostic assumption from official plan,135.8 / 1145.4 (FY2026 refunding plan / ordinary bonds expected end FY2026),https://www.mof.go.jp/public_relations/finance/202603/202603f.pdf ; https://www.mof.go.jp/jgbs/publication/debt_management_report/2026/saimu2026-2-2.pdf
+pension_reserve_identified,260.0757,trillion yen,existing engine value,unchanged (NativeSS.PENSION_RESERVE),existing SPE source (MHLW)
+gpif_domestic_bond_share,0.2691,share,official (end FY2025),applied to the existing reserve: vintage and coverage differ (assumption),https://www.gpif.go.jp/en/performance/73509681gpif/annual_report_summary_2025_en.pdf
+pension_draw_pool,69.9864,trillion yen,diagnostic,260.0757 x 0.2691,derived
+pension_draw_rule,,,diagnostic assumption,"min(opening PEN arrears, remaining pool, previous-year free bank liquidity/0.1816, free capital/k_min)",NativePensionDraw.py
+bank_liquidity_cost,0.1816,per yen of bond bought,existing engine parameters,required liquidity 0.132 + leak (observed liq_used / approved),Data/Bank_Bond_Capacity_Trace_M24q.csv
+financing_frame,0.06569993,x nominal GDP,provisional diagnostic baseline (Owner pending),kept; 29.584 fixed and 10.39% kept as controls,M24p
+ss_asset_yield_on_sold_assets,0.011660,per year,existing engine value,"SS interest received / SS assets (4.4474/381.406), removed from PEN on the opening cumulative draw",Native_Government_Scopes (baseline)

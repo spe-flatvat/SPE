@@ -1,0 +1,43 @@
+--- /home/claude/m24q/before/NativeSS.py	2026-12-26 09:58:51.765219711 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/NativeSS.py	2026-12-26 10:02:08.783309036 +0900
+@@ -40,7 +40,7 @@
+     return out
+ 
+ 
+-def account(year, opening, closing, result, financing, other, mode):
++def account(year, opening, closing, result, financing, other, mode, drawn=0., draw=0.):
+     """Evaluate current-first proportional clearing and subsequent existing FIFO.
+ 
+     The pure-function budget is based on actual receipts, including actual
+@@ -93,9 +93,10 @@
+         for name,value in (("unpaid_open",op[key]),("new_unpaid",current[key]),
+                            ("old_repaid",past[key]),("unpaid_close",cl[key])):
+             sums[p,name]+=value
++    held=PENSION_RESERVE-drawn-draw          # identified reserve left after M24q draws (0/0 when the switch is off)
+     reg=AssetRegister()
+-    reg.register("public_pension_reserve","PEN",manager=None,amount=PENSION_RESERVE)
+-    reg.register("unidentified_SS_OTHER","UNID",amount=other-PENSION_RESERVE)
++    reg.register("public_pension_reserve","PEN",manager=None,amount=held)
++    reg.register("unidentified_SS_OTHER","UNID",amount=other-held)
+     annual=[]
+     for scheme,sector in NAMES.items():
+         f=financing.get(sector,0.)
+@@ -111,14 +112,14 @@
+             raise ValueError((year,sector,"exceeds own finite funds",outflow[sector],maximum))
+         row=dict(year=year,scheme=scheme,deposit_open=own,deposit_close=closing_dep,
+                  financing_existing=f,cash_received=inflow[sector],cash_paid=outflow[sector],
+-                 identified_reserve=PENSION_RESERVE if scheme=="PEN" else 0.,
+-                 conditional_draw_ceiling=PENSION_RESERVE if scheme=="PEN" else 0.,
+-                 usable_reserve=0.,reserve_draw=0.,valuation_cash=0.,
++                 identified_reserve=held if scheme=="PEN" else 0.,
++                 conditional_draw_ceiling=held if scheme=="PEN" else 0.,
++                 usable_reserve=draw if scheme=="PEN" else 0.,reserve_draw=draw if scheme=="PEN" else 0.,valuation_cash=0.,
+                  next_year_available_deposit=max(0.,closing_dep),cash_residual=error,
+                  finite_payment_upper=maximum["paid"])
+         row.update({name:value for (s,name),value in sums.items() if s==sector})
+         row.update({k+"_"+basis:value for (s,k,basis),value in detail.items() if s==sector})
+         annual.append(row)
+     annual.append(dict(year=year,scheme="UNID",identified_reserve=0.,
+-                       unassigned_assets=other-PENSION_RESERVE,usable_reserve=0.,reserve_draw=0.))
++                       unassigned_assets=other-held,usable_reserve=0.,reserve_draw=0.))
+     return annual,sides

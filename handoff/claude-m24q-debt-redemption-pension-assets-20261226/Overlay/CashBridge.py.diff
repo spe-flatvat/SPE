@@ -1,0 +1,66 @@
+--- /home/claude/m24q/before/CashBridge.py	2026-12-26 09:58:51.765199391 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/CashBridge.py	2026-12-26 10:18:50.824327238 +0900
+@@ -23,7 +23,28 @@
+     return deposits
+ 
+ 
+-def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None, anchor_formation=None):
++def pen_only_income_cut(claims, forgone):
++    """M24q: the SS investment income already excludes the sold PEN assets.  Split it by the existing capital shares here so
++    that the whole reduction falls on PEN and the other schemes receive what they received before."""
++    out, done = [], False
++    for p, q, item, amount in claims:
++        if q != "SS" or item != "gg_interest_received":
++            out.append((p, q, item, amount))
++            continue
++        full = amount + forgone
++        for key, name in FUN.items():
++            value = full * SHARES.loc[key, "capital_share"] - (forgone if key == "PEN" else 0.)
++            if value < -1e-12:
++                raise ValueError("PEN investment income below the forgone amount")
++            if value:
++                out.append((p, name, item, value))
++        done = True
++    if not done:
++        raise ValueError("SS investment income claim not found")
++    return out
++
++
++def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None, anchor_formation=None, pension_draw=0., pension_drawn=0., pension_forgone=0.):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -31,8 +52,13 @@
+     for payer, payee, _, amount in claims:
+         net[payer] -= amount
+         net[payee] += amount
+-    financing = split({s: ledger.A[s]["DEP"] - ledger._open[(s, "DEP")][0] - net[s]
+-                       for s in ledger.A if s != "FIN"})
++    raw_financing = {s: ledger.A[s]["DEP"] - ledger._open[(s, "DEP")][0] - net[s]
++                     for s in ledger.A if s != "FIN"}
++    if pension_draw:
++        raw_financing["SS"] -= pension_draw      # the PEN reserve is never shared with other schemes
++    financing = split(raw_financing)
++    if pension_draw:
++        financing["SS_PEN"] += pension_draw
+     if external_config is not None:
+         financing["GOV"] += external_config.get("cb_receipt",0.)
+     if opening is None:
+@@ -133,6 +159,8 @@
+         options["row_funding_service"] = service_legs(year, opening.get("row_funding_bonds", ()))
+     if os.getenv("SPE_ROW_CAPACITY"):
+         options["rowcap_restricted"] = opening.get("rowcap_restricted",0.)
++    if pension_forgone:
++        claims_for_settlement = pen_only_income_cut(claims_for_settlement, pension_forgone)
+     closing, result = settlement(
+         opening_for_settlement, year, claims_for_settlement, financing, options, SHARES,
+         noncash,
+@@ -233,7 +261,7 @@
+     if ss_mode:
+         from NativeSS import account
+         result["public_ss_annual"], result["public_ss_bilateral"] = account(
+-            year, opening, closing, result, financing, ledger.A["SS"]["OTHER"], ss_mode)
++            year, opening, closing, result, financing, ledger.A["SS"]["OTHER"], ss_mode, pension_drawn, pension_draw)
+     # Orders and financing transactions are excluded from the operating-income
+     # correction. Repayments move cash without creating new income or output.
+     gap = defaultdict(float)

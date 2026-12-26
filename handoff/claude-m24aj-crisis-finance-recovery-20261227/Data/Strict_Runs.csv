@@ -1,0 +1,13 @@
+scenario,policy,result,stop_year,sector,shortfall_trn,stop_message
+BG,SQ,COMPLETED_30Y,,,,
+BG,F,COMPLETED_30Y,,,,
+BG,N3,COMPLETED_30Y,,,,
+TW,SQ,COMPLETED_30Y,,,,
+TW,F,COMPLETED_30Y,,,,
+TW,N3,COMPLETED_30Y,,,,
+NK,SQ,STOP,2040.0,FIN,-0.03917509971780864,"ValueError: ('Limited STOP (accepted value): ROW acquisition made a holder deposit negative', 2040, ('FIN', np.float64(-0.03917509971780864)))"
+NK,F,STOP,2038.0,FIN,-1.5739109953413004,"ValueError: ('Limited STOP (accepted value): ROW acquisition made a holder deposit negative', 2038, ('FIN', np.float64(-1.5739109953413004)))"
+NK,N3,STOP,2041.0,FIN,-0.07591446669242212,"ValueError: ('Limited STOP (accepted value): ROW acquisition made a holder deposit negative', 2041, ('FIN', np.float64(-0.07591446669242212)))"
+CP,SQ,STOP,2036.0,FIN,-0.7565438772000059,"ValueError: ('Limited STOP (accepted value): ROW acquisition made a holder deposit negative', 2036, ('FIN', np.float64(-0.7565438772000059)))"
+CP,F,STOP,2035.0,FIN,-1.9462831045570508,"ValueError: ('Limited STOP (accepted value): ROW acquisition made a holder deposit negative', 2035, ('FIN', np.float64(-1.9462831045570508)))"
+CP,N3,STOP,2036.0,FIN,-0.06885468755730173,"ValueError: ('Limited STOP (accepted value): ROW acquisition made a holder deposit negative', 2036, ('FIN', np.float64(-0.06885468755730173)))"

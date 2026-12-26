@@ -1,0 +1,266 @@
+diff -ruN -x __pycache__ m24ai/Runtime/bank_cb/AgentYear.py Runtime/bank_cb/AgentYear.py
+--- m24ai/Runtime/bank_cb/AgentYear.py	2026-12-27 03:01:56.734935949 +0900
++++ Runtime/bank_cb/AgentYear.py	2026-12-27 03:11:22.931021693 +0900
+@@ -96,7 +96,11 @@
+             if "native_authorized" in iv:
+                 ceiling = float(iv["native_authorized"]) * iv.get("native_investment_quote", defl) * bp.get("firm_cash_limit",1.)
+                 W_repl = min(W_repl, ceiling)
+-                W_exp = min(W_exp, max(0.,ceiling-W_repl))""")
++                W_exp = min(W_exp, max(0.,ceiling-W_repl))
++            if iv.get("native_private_recon", 0.) > 0:   # M24aj (default OFF): private reconstruction is replacement demand outside the ordinary ceiling
++                recon_p = float(iv["native_private_recon"]) * investment_quote
++                W_repl = W_repl + recon_p
++                d["RISK_private_recon_order_nominal"] = recon_p""")
+     if os.getenv("SPE_FISCAL_CASH") == "ON":
+         src=exact_patch(src, 'Yd = hh_disp * (1 + bp["income_shock"])',
+                         'Yd = max(1e-8, hh_disp + iv["household_cash_gap"]) * (1 + bp["income_shock"])')
+@@ -1054,6 +1058,7 @@
+         ss_revision_total, ss_burden_rows = {}, []
+         ss_basis = NativeSSFinance.Basis(CashBridge.ROOT, CashBridge.SHARES) if NativeSSFinance.enabled() else None
+         pension_drawn_total = 0.
++        recovery = NativeRisk.Recovery() if NativeRisk.settings()["recon"] == "FUNDED" else None   # M24aj
+         for year in range(2027,a.through+1):
+             reb_amt=REB.amount(year,sum(fin[k].get("unallocated_cash",0.) for k in ("CENTRAL","LOCAL"))) if REB is not None else 0.0
+             if REB is not None and REB.active:
+@@ -1089,7 +1094,8 @@
+             ss_link_row = {}
+             executed, reason, growth, next_n3 = n3_state["rate"],"NOT_N3",None,n3_state
+             if policy=="N3":
+-                executed,reason,growth,next_n3=tp.n3_review(n3_state,year,income_history,NativeRisk.freeze_flag(policy,year))
++                executed,reason,growth,next_n3=tp.n3_review(n3_state,year,income_history,
++                    NativeRisk.freeze_flag(policy,year,recovery.backlog() if recovery else (opts["capital"][year-2027]["backlog_real_trn"] if NativeRisk.settings()["freeze"]=="BACKLOG_OPEN" else 0.)))
+             local_review_growth = growth
+             local_review_reason = reason
+             executed,reason,growth,next_n3 = diagnostic.review(year,executed,reason,growth,next_n3)
+@@ -1115,6 +1121,11 @@
+             wedge_share=(1.0-1.0/price_factor) if supply_basis() else 0.0
+             caprow=opening.open(year,labor,math.nan)
+             recon_order = NativeRisk.public_reconstruction_real(opts,year); recon_delivered = 0.
++            rplan = recovery.plan(opts,year) if recovery else None; recon_private = 0.
++            if rplan:
++                if not CAPITAL_SCOPE:
++                    raise ValueError("SPE_RISK_RECON=FUNDED needs the capital scope route")
++                recon_order, recon_private = rplan["public"], rplan["private"]
+             cap=caprow["capacity"]; dep=Growth.DEPRECIATION*opening.capital
+             pp=deepcopy(price)
+             ps=pp.begin(year,ANCHOR); d=ps["adjusted_deflator"]
+@@ -1302,7 +1313,7 @@
+                     for v in rules.values():
+                         v["income_tax"] *= max(0., personal_guess) / old_income
+                 if recon_order:   # M24ai (default OFF)
+-                    rules["CENTRAL"]["net_fixed_capital"] += recon_order*d
++                    rules["CENTRAL"]["net_fixed_capital"] += recon_order*(investment_quote if rplan else d)
+                 ratio=sum(v["transfer_out"] for v in rules.values())/sum(v["transfer_in"] for v in rules.values())
+                 fiscal={}
+                 taxes=("income_tax","consumption_tax","corporate_tax","other_tax")
+@@ -1387,6 +1398,8 @@
+                 n.update({key:sum(v[key] for v in rules.values()) for key in taxes})
+                 iv=dict(capacity=cap,depreciation=dep,capital_open=opening.capital,
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
++                if recon_private:   # M24aj (default OFF)
++                    iv["native_private_recon"]=recon_private
+                 if pen_quote is not None:
+                     iv["pension_quote"]=pen_quote
+                 if f_repay:
+@@ -1993,6 +2006,9 @@
+                 external_acquisitions.extend(trial.cash_result["external_acquisitions"])
+                 external_books.extend(dict(item,year=year) for item in trial.cash_state["external_assignments"])
+             from spe_agents.ledger import SECTORS
++            if cash_enabled and trial.cash_result.get("row_negative_holder"):   # M24aj: judged on the accepted solution only
++                raise ValueError(("Limited STOP (accepted value): ROW acquisition made a holder deposit negative",
++                                  year, trial.cash_result["row_negative_holder"]))
+             assert all(ok for _,ok,_ in trial.led.check())
+             assert max(abs(row["NL_"+s]-row["dNW_"+s]) for s in SECTORS)<=TOL
+             assert abs(sum(row["NL_"+s] for s in SECTORS))<=TOL
+@@ -2069,9 +2085,30 @@
+                 if recon_order and row["I_gg"] > 0:   # the rebuilt stock is added by the schedule's repair, not twice
+                     gov_cut = math.fsum(v["identified_unfulfilled"]+v["supply_short"] for v in invoices
+                                         if v["payer"]=="GOV" and v["item"].startswith("capex_purchase"))
+-                    recon_nominal = min(recon_order*d, row["I_gg"])*max(0., row["I_gg"]-gov_cut)/row["I_gg"]
++                    recon_nominal = min(recon_order*(investment_quote if rplan else d), row["I_gg"])*max(0., row["I_gg"]-gov_cut)/row["I_gg"]
+                     recon_delivered = min(recon_nominal/investment_quote, invest)
+                     invest -= recon_delivered
++                recon_extra = None
++                if rplan:   # M24aj: private half = its pro-rata share of financed replacement, then of what was actually delivered
++                    order_p = row.get("RISK_private_recon_order_nominal", 0.) or 0.
++                    financed_p = row["F_fin_repl"] * order_p / row["F_repl_wanted"] if order_p else 0.
++                    ordered = row["F_fin_repl"] + row["F_fin_exp"]
++                    ratio_p = max(0., firm_delivery) / ordered if ordered > 0 else 0.
++                    delivered_p = min(financed_p * ratio_p / investment_quote, invest)
++                    invest -= delivered_p
++                    planned = recon_order + recon_private
++                    fraction = (recon_delivered + delivered_p) / planned if planned > 0 else 1.
++                    if fraction > 1. + 1e-6:
++                        raise ValueError(("reconstruction delivery exceeds plan", year, fraction))
++                    fraction = min(1., fraction) if fraction < 1. - 1e-9 else 1.
++                    caprow["repair"] = recovery.settle(rplan, fraction)
++                    recon_extra = dict(recon_mode="FUNDED", recovery_backlog_open=rplan["backlog_open"],
++                        recovery_planned_repair=rplan["planned_repair"], recovery_actual_repair=caprow["repair"],
++                        recovery_unexecuted_repair=rplan["planned_repair"]-caprow["repair"],
++                        recovery_backlog_close=recovery.backlog(), funded_fraction=fraction,
++                        public_recon_funded_plan_real=recon_order, private_recon_funded_plan_real=recon_private,
++                        private_recon_order_nominal=order_p, private_recon_financed_nominal=financed_p,
++                        private_recon_delivered_real=delivered_p, capital_price=investment_quote)
+                 trial.Kc = opening.capital - dep + invest - caprow["damage"] + caprow["repair"]
+                 row.update(scope_row, capital_scope_opening_reference=Growth.INITIAL_CAPITAL,
+                     capital_scope_depreciation_rate=Growth.DEPRECIATION, capital_price=investment_quote,
+@@ -2089,9 +2126,9 @@
+             opening.close(caprow,(),max(real_volume,desired_volume),real_volume,native_trace)
+             row.update(native_trace)
+             if NativeRisk.settings()["case"]:
+-                risk_rows.append(NativeRisk.ledger_row(opts,year,caprow,recon_order,recon_delivered,d,
++                risk_rows.append(NativeRisk.ledger_row(opts,year,caprow,recon_order,recon_delivered,(investment_quote if rplan else d),
+                     trial.cash_state["dep"].get("FIN") if cash_enabled else None,
+-                    trial.cash_result.get("row_fin_withheld") if cash_enabled else None))
++                    trial.cash_result.get("row_fin_withheld") if cash_enabled else None, recon_extra if rplan else None))
+             assert abs(opening.capital-trial.Kc)<=TOL, (year,opening.capital,trial.Kc,caprow)
+             firm_emp = float(trial.I.loc[year,"ss_firm_emp"]) if "ss_firm_emp" in trial.I.columns else 0.0   # M24u labour cost
+             pp.close(ps,real_volume,desired_volume,cap,real_volume,dict(wage_bill=comp+firm_emp-n["b5_employer_contribution"],
+diff -ruN -x __pycache__ m24ai/Runtime/bank_cb/NativeCredit.py Runtime/bank_cb/NativeCredit.py
+--- m24ai/Runtime/bank_cb/NativeCredit.py	2026-12-27 03:01:56.735368611 +0900
++++ Runtime/bank_cb/NativeCredit.py	2026-12-27 03:11:16.073970647 +0900
+@@ -299,7 +299,19 @@
+                       consolidated_fin_bonds=ledger.A["FIN"]["BOND"],
+                       fin_bond_excluded_pension=ledger.A["FIN"]["BOND"]-outcome["bonds_close"])
+         trial_record(trial, result, flows, bool(reserve_scope), operations)
++    dividend_limit = outcome["dividend_limit"]
++    own_cash_mode = os.getenv("SPE_FIN_DIVIDEND_CASH", "")
++    if own_cash_mode not in ("", "OWN"):
++        raise ValueError("SPE_FIN_DIVIDEND_CASH must be OWN or unset")
++    if own_cash_mode:   # M24aj (default OFF): existing rule fin_liq.pay_dividend - also limited by own settlement cash
++        # Cash before this year's dividends and ROW bond purchase (the purchase is made from what is left).
++        acquisition = trial.cash_result.get("row_funding", {}).get("fin_issue", 0.)
++        own_cash = trial.cash_state["dep"]["FIN"] + dividend_cash + acquisition
++        dividend_limit = min(dividend_limit, max(0., own_cash))
++        result.update(fin_cash_before_dividend=own_cash, fin_dividend_rule_limit=outcome["dividend_limit"],
++                      fin_dividend_cash_limit=dividend_limit,
++                      fin_dividend_cash_binding=int(own_cash < outcome["dividend_limit"] - 1e-8))
+     controls = [screen["approved_hh"], screen["approved_nfc"],
+                 outcome["principal_hh"], outcome["principal_nfc"],
+-                base["inc_hh"], base["inc_nfc"], outcome["dividend_limit"]]
++                base["inc_hh"], base["inc_nfc"], dividend_limit]
+     return result, controls
+diff -ruN -x __pycache__ m24ai/Runtime/bank_cb/NativeROWFunding.py Runtime/bank_cb/NativeROWFunding.py
+--- m24ai/Runtime/bank_cb/NativeROWFunding.py	2026-12-27 03:01:56.735330465 +0900
++++ Runtime/bank_cb/NativeROWFunding.py	2026-12-27 03:11:16.073633201 +0900
+@@ -265,7 +265,11 @@
+             financing[k] = financing.get(k, 0.) - amount
+             financing["NFC"] += amount
+             if deps[k] < -TOL:
+-                raise ValueError(("ROW acquisition made a holder deposit negative", k, deps[k]))
++                # M24aj SPE_ROW_CHECK=ACCEPTED (default OFF): a trial iterate may break the constraint; only the accepted
++                # fixed point is judged (AgentYear).  Without the switch every iterate stops the run, as before.
++                if os.getenv("SPE_ROW_CHECK", "") != "ACCEPTED":
++                    raise ValueError(("ROW acquisition made a holder deposit negative", k, deps[k]))
++                result["row_negative_holder"] = (k, deps[k])
+         if abs(fsum(deps.values()) - before) > TOL:
+             raise ValueError("ROW transaction violated deposit conservation")
+         for k, amount in bought.items():
+diff -ruN -x __pycache__ m24ai/Runtime/bank_cb/NativeRisk.py Runtime/bank_cb/NativeRisk.py
+--- m24ai/Runtime/bank_cb/NativeRisk.py	2026-12-27 03:01:56.734315117 +0900
++++ Runtime/bank_cb/NativeRisk.py	2026-12-27 03:11:16.065218448 +0900
+@@ -20,6 +20,15 @@
+     the cash left after the year's own payments.  Without it, a year in which the sector's cash runs out stops the run.
+ SPE_N3_CRISIS_FREEZE=PREV_EVENT_YEAR   sensitivity only: the existing N3 VAT review receives its 'danger in the previous
+     year' flag in the year after an event begins.  The formal text leaves the criterion to later design.
++M24aj (all default OFF):
++SPE_RISK_RECON=FUNDED      public AND private reconstruction are orders that must be financed and delivered.  Public: central
++    government capital formation.  Private: the business sector's replacement-investment demand (the damaged pool is defined by
++    5fa8272d as business-type productive capital), financed by the same own-cash / credit route as other replacement, pro rata.
++    Both are valued at the capital-goods price.  Capital is repaired only in proportion to what was delivered; the rest stays in
++    the backlog ("unexecuted").  The 50:50 public/private split is the add-on's uncalibrated experimental value, not official.
++SPE_RISK_PUBLIC_SHARE=0.75 sensitivity: the add-on's defined PUBLIC_HIGH value.
++SPE_N3_CRISIS_FREEZE=BACKLOG_OPEN      sensitivity only: the N3 review receives the danger flag while unrepaired damage remains
++    at the start of the year.  Neither the trigger nor the duration is defined by the formal text.
+ """
+ import math
+ import os
+@@ -42,10 +51,15 @@
+         raise ValueError("SPE_RISK_INVEST_PRICE needs a risk case")
+     if case not in CASES:
+         raise ValueError("SPE_RISK_CASE must be one of BACKGROUND,TAIWAN,NANKAI,COMPOUND or unset")
+-    if recon not in ("", "PUBLIC"):
+-        raise ValueError("SPE_RISK_RECON must be PUBLIC or unset")
+-    if freeze not in ("", "PREV_EVENT_YEAR"):
+-        raise ValueError("SPE_N3_CRISIS_FREEZE must be PREV_EVENT_YEAR or unset")
++    if recon not in ("", "PUBLIC", "FUNDED"):
++        raise ValueError("SPE_RISK_RECON must be PUBLIC, FUNDED or unset")
++    if freeze not in ("", "PREV_EVENT_YEAR", "BACKLOG_OPEN"):
++        raise ValueError("SPE_N3_CRISIS_FREEZE must be PREV_EVENT_YEAR, BACKLOG_OPEN or unset")
++    share = os.getenv("SPE_RISK_PUBLIC_SHARE", "")
++    if share not in ("", "0.75"):
++        raise ValueError("SPE_RISK_PUBLIC_SHARE must be 0.75 (add-on PUBLIC_HIGH) or unset")
++    if share and recon != "FUNDED":
++        raise ValueError("SPE_RISK_PUBLIC_SHARE needs SPE_RISK_RECON=FUNDED")
+     if recon and case not in ONSET:
+         raise ValueError("SPE_RISK_RECON needs a case with a damaging event")
+     if freeze and case not in ONSET:
+@@ -71,20 +85,60 @@
+     return opts
+ 
+ 
+-def freeze_flag(policy, year):
++def freeze_flag(policy, year, backlog_open=0.):
+     s = settings()
+     if not s["freeze"]:
+         return False
+     if policy != "N3":
+         raise ValueError("SPE_N3_CRISIS_FREEZE applies to the N3 route only")
++    if s["freeze"] == "BACKLOG_OPEN":
++        return backlog_open > 1e-9
+     return (year - 1) in ONSET[s["case"]]
+ 
+ 
++class Recovery:
++    """M24aj: the 5fa8272d work schedule, advanced year by year from the backlog that was actually repaired."""
++    ONSET_YEAR = dict(tw=2027, na=2031)
++    DELAY = 1            # Parameters.json mobilization_delay
++    EFFICIENCY = .85     # Parameters.json efficiency
++    COST = 1.2           # Parameters.json cost_per_repair
++
++    def __init__(self):
++        self.pending = dict(tw=0., na=0.)
++        self.underfunded = False
++
++    def backlog(self):
++        return sum(self.pending.values())
++
++    def plan(self, opts, year):
++        row = opts["capital"][year - 2026]
++        share = float(os.getenv("SPE_RISK_PUBLIC_SHARE", "") or .5)
++        damage = dict(tw=row["damage_tw_real_trn"], na=row["damage_na_real_trn"])
++        stock = {k: self.pending[k] + damage[k] for k in damage}
++        eligible = {k: v if year >= self.ONSET_YEAR[k] + self.DELAY else 0. for k, v in stock.items()}
++        total = sum(eligible.values())
++        work = min(total / self.EFFICIENCY, row["workforce_limit_real_trn"], row["material_limit_real_trn"])
++        repair = work * self.EFFICIENCY
++        alloc = {k: repair * v / total if total else 0. for k, v in eligible.items()}
++        spend = work * self.COST
++        if not self.underfunded and abs(repair - row["repairs_real_trn"]) > 1e-9:
++            raise ValueError(("recovery state departs from the fixed schedule while fully funded", year, repair))
++        return dict(year=year, backlog_open=self.backlog(), damage=sum(damage.values()), stock=stock, alloc=alloc,
++                    planned_repair=repair, work=work, public=spend * share, private=spend * (1. - share))
++
++    def settle(self, plan, fraction):
++        done = {k: v * fraction for k, v in plan["alloc"].items()}
++        self.pending = {k: max(0., plan["stock"][k] - done[k]) for k in done}
++        if fraction < 1. - 1e-9:
++            self.underfunded = True
++        return sum(done.values())
++
++
+ def public_reconstruction_real(opts, year):
+     return opts["capital"][year - 2026]["public_reconstruction_real_trn"] if settings()["recon"] else 0.
+ 
+ 
+-def ledger_row(opts, year, state, recon_order, recon_delivered, deflator, fin_cash, fin_withheld):
++def ledger_row(opts, year, state, recon_order, recon_delivered, deflator, fin_cash, fin_withheld, extra=None):
+     """One row of Risk_Events.csv: planned values of the schedule and what the native year actually used."""
+     i = year - 2026
+     cap = opts["capital"][i]
+@@ -99,4 +153,4 @@
+                 public_recon_ordered_real=recon_order, public_recon_delivered_real=recon_delivered,
+                 public_recon_ordered_nominal=recon_order * deflator,
+                 capacity_real=state["capacity"], capital_open_real=state["capital_open"],
+-                fin_cash_close=fin_cash, row_fin_purchase_withheld=fin_withheld)
++                fin_cash_close=fin_cash, row_fin_purchase_withheld=fin_withheld, **(extra or {}))

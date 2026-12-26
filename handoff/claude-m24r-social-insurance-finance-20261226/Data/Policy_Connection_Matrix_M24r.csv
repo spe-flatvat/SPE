@@ -1,0 +1,14 @@
+item,SQ,F,N3,policy_source,engine_before_M24r,M24r_treatment,status
+premium base (wage-proportional contributions),existing system,existing system,existing system + reductions,StatusQuo.md L26,contributions = anchor ratio x wage bill,unchanged,connected
+medical / care premium revision,existing practice; not stated in originals,same,same,(not in originals),no revision: premium rate frozen at 2026,SPE_SS_PREMIUM_BALANCE=MED_LTC (revision-rule assumption),"candidate, default OFF"
+public funding of the funds (national+local),existing shares,existing shares,existing shares,StatusQuo.md L26,transfer_in follows prices only,SPE_SS_STATE_LINK=ON,"candidate, default OFF"
+benefit attribution by scheme,-,-,-,fiscal function rows,fixed 2026 cash/in-kind/scheme shares; all schemes grow at one rate,SPE_SS_BENEFIT_LINK=FUNCTION,"candidate, default OFF"
+non-market in-kind provision by scheme,-,-,-,assumption,100% OTH,SPE_SS_NONMARKET_ALLOC=ADMIN,sensitivity only
+pension macro-economic slide,existing system,not stated,replaced by DC system,(adjustment period not in originals),pension = per-capita x age65+ x prices,none,limited STOP
+pension reserve: domestic bonds,-,-,-,M24q,"draw available (M24q, default OFF)",diagnostic baseline ON,"diagnostic, not adopted"
+pension reserve: foreign bonds / equities / unidentified 121.33,-,-,-,M24q,not saleable: no counterpart/price basis,none,limited STOP
+medical co-payment,keep,uniform 30%,phase to 50%,FreedomPolicies.md L194; New3linesPolicies.md L92,not connected to fund outlays,"none (schedule, cap and behaviour not specified)",limited STOP
+income-linked premium reduction,-,<=5m yen: 30-40% of own share,<=5m yen: reduction + in-kind,FreedomPolicies.md L184-186; New3linesPolicies.md L94,not connected (no income distribution),none,limited STOP
+premium refund from consumption tax,-,refund benefit; auto-refund fund,-,"FreedomPolicies.md L186, L277",existing F rebate candidate (M24) is separate and OFF,none,limited STOP
+pension start age 75,-,-,2033-38 phased,New3linesPolicies.md L88,not connected (transition measures not specified),none,limited STOP
+semi-public DC pension / medical insurance,-,-,transition,New3linesPolicies.md L82-86,not connected (design left to later),none,limited STOP

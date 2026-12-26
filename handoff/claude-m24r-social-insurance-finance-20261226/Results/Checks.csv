@@ -1,0 +1,58 @@
+id,check,status,value,note
+R1,"new code, all M24r switches OFF: every CSV of SRGQ is byte identical to PBXQ",PASS,91/91,
+R1,"new code, all M24r switches OFF: every CSV of SRGF is byte identical to PBXF",PASS,91/91,
+R1,"new code, all M24r switches OFF: every CSV of SRGN is byte identical to PBXN",PASS,91/91,
+R1,"new code, pension draw only (must equal HPDF): every CSV of SRPF is byte identical to HPDF (which has 2 extra roll-ledger files)",PASS,92/92,
+R3,record-only fix changes no result: SRGQ,PASS,91/91 identical,
+R3,record-only fix changes no result: SRGF,PASS,91/91 identical,
+R3,record-only fix changes no result: SRGN,PASS,91/91 identical,
+R3,record-only fix changes no result: SRPF,PASS,92/92 identical,
+R3,record-only fix changes no result: SBLQ,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SSLQ,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SPBQ,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SINQ,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SCPQ,PASS,92/92 identical,
+R3,record-only fix changes no result: SCIQ,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SBLF,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SSLF,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SPBF,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SINF,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SCPF,PASS,92/92 identical,
+R3,record-only fix changes no result: SCIF,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SBLN,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SSLN,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SPBN,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SINN,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SCPN,PASS,92/92 identical,
+R3,record-only fix changes no result: SCIN,PASS,92/93 identical,['SS_Finance_Annual.csv']
+R3,record-only fix changes no result: SNMF,PASS,92/93 identical,['SS_Finance_Annual.csv']
+S1,"scheme cash identity: close = open + receipts + asset sale - payments, 25 runs",PASS,8.53e-14,
+S2a,"scheme payable identity, 25 runs",PASS,9.95e-14,
+S2b,"payable = cumulative (new unpaid - arrears repaid), 25 runs",PASS,1.71e-13,
+S2c,"scheme deposit open = previous close, 25 runs",PASS,0.00e+00,
+S2d,"no negative deposit / receivable / payable, 25 runs",PASS,3.11e-12,
+S3a,"premium receivable = line registers (unpaid - repaid), 25 runs",PASS,3.55e-14,
+S3b,"state-burden receivable = line registers, 25 runs",PASS,2.84e-14,
+S3c,"benefit payable = line registers, 25 runs",PASS,1.42e-13,
+S4,"no flow between schemes, 25 runs",PASS,0.00e+00,
+S5,"intergovernmental and government-fund transfers: in = out, 25 runs",PASS,5.68e-14,
+S6,"fund outlays: scheme accounts = ledger, 25 runs",PASS,5.68e-14,
+S7,"premium add-on >= 0, 25 runs",PASS,0.00e+00,
+S8,"national + local part = linked public transfer, 25 runs",PASS,3.33e-16,
+S9,"pension asset sale reaches PEN only, pool roll closes, cumulative <= domestic bond pool, 25 runs",PASS,4.42e-14,
+G2a,"buyers + unabsorbed = offer, 25 runs",PASS,1.42e-14,
+G2b,"offer + above frame = need, 25 runs",PASS,1.42e-14,
+G2c,"offer <= frame, 25 runs",PASS,0.00e+00,
+G2d,"no negative shortfall, 25 runs",PASS,0.00e+00,
+G2e,"BOJ underwriting / reserves added / BOP financing = 0, 25 runs",PASS,0.00e+00,
+G3a,"debt close - open = issuance - redemption, 25 runs",PASS,1.23e-12,
+G3b,"debt open = previous close, 25 runs",PASS,0.00e+00,
+G3d,"government cash identity, 25 runs",PASS,9.40e-12,
+G3e,"no negative government / fund deposit, 25 runs",PASS,9.40e-12,
+G6,"frame = 6.57% x nominal GDP (CAPOFF: none), 25 runs",PASS,1.18e-17,
+G7,"claim roll, no forced extinguishment, 25 runs",PASS,2.27e-13,
+G8,"cash conservation, 25 runs",PASS,9.09e-13,
+G9,"ROW deposit roll, 25 runs",PASS,9.95e-13,
+G10,"bank: approved <= requested, free liquidity and capital >= 0, 25 runs",PASS,0.00e+00,
+S10,"payable decomposition closes (accrual gap + receivables - asset sales + deposit change), all cases and schemes",PASS,2.27e-13,
+G11,"convergence 1e-8, iterations < 1800, 2026-2055, 25 runs",PASS,"max residual 1.0e-08, max iterations 98; bad []",

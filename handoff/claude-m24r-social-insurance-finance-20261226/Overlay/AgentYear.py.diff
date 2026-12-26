@@ -1,0 +1,103 @@
+--- /home/claude/m24r/before/AgentYear.py	2026-12-26 10:36:40.553422716 +0900
++++ Overlay/AgentYear.py	2026-12-26 11:19:29.706488908 +0900
+@@ -382,6 +382,9 @@
+     trial.I=pd.DataFrame([iv],index=[year])
+     trial.A=pd.DataFrame([{"gg_pb":fiscal["GENERAL_GOVERNMENT"]["pb"]}],index=[year])
+     trial.F={s:pd.DataFrame([row],index=[year]) for s,row in fiscal.items()}
++    if iv.get("ss_benefit_link"):   # M24r: per-year shares, always re-derived from the unchanged anchor shares
++        trial.ss_share_base = getattr(state, "ss_share_base", None) or (state.cash_share, state.mk_share)
++        trial.cash_share, trial.mk_share = iv["ss_benefit_link"]
+     trial.year(year)
+     trial.patient_claim = iv.get("patient_claim")
+     trial.fin_dividend_limit = iv.get("credit_dividend_limit")
+@@ -390,6 +393,8 @@
+     trial.gov_plan = iv.get("gov_plan")
+     trial.pension_quote = iv.get("pension_quote")
+     trial.f_repay = iv.get("f_repay",0.)
++    trial.ss_finance = iv.get("ss_finance")
++    trial.ss_link_row = iv.get("ss_link_row") or {}
+     trial.cb_receipt = iv.get("cb_receipt",0.)
+     if os.getenv("SPE_FISCAL_CASH") == "ON":
+         apply_cash(trial, getattr(state, "cash_state", None), year)
+@@ -470,7 +475,7 @@
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+         row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None), external_config, getattr(trial,"anchor_formation",None) if year==2026 else None,
+-        pension_draw, pension_drawn, pension_forgone)
++        pension_draw, pension_drawn, pension_forgone, getattr(trial,"ss_finance",None))
+     if getattr(trial,"fin_sector_book",None) is not None:
+         from NativeSector import coupon_allocation
+         trial.cash_result["sector_coupon"]=coupon_allocation(
+@@ -978,6 +983,9 @@
+             raise ValueError("Investment price route requires native deliveries and has its own scenario")
+         import NativeDebtRoll, NativePensionDraw   # M24q (both default OFF)
+         debt_roll_rows, debt_roll_entries, pension_draw_rows = [], [], []
++        import NativeSSFinance, CashBridge   # M24r (all default OFF)
++        ss_finance_rows, ss_addon = [], {}
++        ss_basis = NativeSSFinance.Basis(CashBridge.ROOT, CashBridge.SHARES) if NativeSSFinance.enabled() else None
+         pension_drawn_total = 0.
+         for year in range(2027,a.through+1):
+             reb_amt=REB.amount(year,sum(fin[k].get("unallocated_cash",0.) for k in ("CENTRAL","LOCAL"))) if REB is not None else 0.0
+@@ -993,6 +1001,14 @@
+                     credit_session.p["liq_min"]+credit_session.p["leak"],credit_session.p["k_min"])
+                 # income on assets already sold no longer belongs to SS (opening basis, same yield as the fiscal block)
+                 pen_quote["income_forgone"] = float(fa.loc["SOCIAL_SECURITY","asset_yield"])*pension_drawn_total
++            ss_quote = None
++            if ss_basis is not None:
++                if os.getenv("SPE_FISCAL_CASH")!="ON" or not os.getenv("SPE_PUBLIC_SS"):
++                    raise ValueError("social insurance connections need the cash and public SS routes")
++                ss_quote = dict(addon=NativeSSFinance.premium_quote(year,state.cash_result["ledger"],ss_addon)
++                                if NativeSSFinance.premium_balance() else {},
++                                nonmarket=ss_basis.admin_share if NativeSSFinance.nonmarket_admin() else None)
++            ss_link_row = {}
+             executed, reason, growth, next_n3 = n3_state["rate"],"NOT_N3",None,n3_state
+             if policy=="N3":
+                 executed,reason,growth,next_n3=tp.n3_review(n3_state,year,income_history,False)
+@@ -1148,6 +1164,15 @@
+                         rules["LOCAL"]["transfer_in"]+=grant
+                     if reb_amt:
+                         rules["CENTRAL"]["other_benefits"]+=reb_amt   # cash benefit to households (GOV->HH leg is booked through the engine adapter)
++                ss_split = None
++                ss_link_row = {}
++                if ss_quote is not None:
++                    if NativeSSFinance.benefit_link_on():
++                        ss_split = NativeSSFinance.benefit_link(rules,fa,CashBridge.SHARES,
++                            *(getattr(state,"ss_share_base",None) or (state.cash_share,state.mk_share)))
++                    if NativeSSFinance.state_link():
++                        ss_link_row = NativeSSFinance.apply_state_link(rules,fa,idx["prices"],ss_basis.national_share)
++                    rules["SOCIAL_SECURITY"]["social_contributions"] += math.fsum(ss_quote["addon"].values())
+                 if CORP_MODE:
+                     nfc_central,nfc_local,fin_central,fin_local = (max(0., x) for x in guess[6:10])
+                     rules["CENTRAL"]["corporate_tax"] = nfc_central + fin_central
+@@ -1238,6 +1263,11 @@
+                     iv["pension_quote"]=pen_quote
+                 if f_repay:
+                     iv["f_repay"]=f_repay
++                if ss_quote is not None:
++                    iv["ss_link_row"]=ss_link_row
++                    iv["ss_finance"]=dict(ss_quote,items=ss_split[2]) if ss_split else ss_quote
++                    if ss_split:
++                        iv["ss_benefit_link"]=ss_split[:2]
+                 if os.getenv("SPE_CORPORATE_FUNDING_PLAN") == "ON":
+                     prior = state.rows[-1]
+                     iv["funding_prior_nominal"] = prior["gdp_nominal"]
+@@ -1719,6 +1749,10 @@
+                 paid_extra = getattr(trial,"f_repay_paid",{})
+                 assert abs(math.fsum(paid_extra.values())-f_repay) <= TOL
+                 REB.rows[-1]["repayment_paid"] = math.fsum(paid_extra.values())
++            if ss_quote is not None:
++                ss_addon = dict(ss_quote["addon"])
++                ss_finance_rows.append(dict(year=year,premium_addon_MED=ss_addon.get("MED",0.),premium_addon_LTC=ss_addon.get("LTC",0.),
++                    ledger_cash_share=trial.cash_share,ledger_market_share=trial.mk_share,**trial.ss_link_row))
+             if pen_quote is not None:
+                 pension_drawn_total = pen_quote["drawn_cumulative"]
+                 pension_draw_rows.append(pen_quote)
+@@ -2069,6 +2103,8 @@
+         if debt_roll_rows:
+             pd.DataFrame(debt_roll_rows).to_csv(eq/"Debt_Roll_Annual.csv",index=False)
+             pd.DataFrame(debt_roll_entries,columns="year kind holder sector instrument side delta".split()).to_csv(eq/"Debt_Roll_Entries.csv",index=False)
++        if ss_finance_rows:
++            pd.DataFrame(ss_finance_rows).to_csv(eq/"SS_Finance_Annual.csv",index=False)
+         if pension_draw_rows:
+             pd.DataFrame(pension_draw_rows).to_csv(eq/"Pension_Draw_Annual.csv",index=False)
+         if native_liq:

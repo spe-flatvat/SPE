@@ -1,0 +1,21 @@
+--- /home/claude/m24r/before/CashBridge.py	2026-12-26 10:36:40.553476665 +0900
++++ Overlay/CashBridge.py	2026-12-26 11:19:29.706856151 +0900
+@@ -44,7 +44,7 @@
+     return out
+ 
+ 
+-def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None, anchor_formation=None, pension_draw=0., pension_drawn=0., pension_forgone=0.):
++def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None, anchor_formation=None, pension_draw=0., pension_drawn=0., pension_forgone=0., ss_finance=None):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -161,6 +161,9 @@
+         options["rowcap_restricted"] = opening.get("rowcap_restricted",0.)
+     if pension_forgone:
+         claims_for_settlement = pen_only_income_cut(claims_for_settlement, pension_forgone)
++    if ss_finance:
++        from NativeSSFinance import split_claims
++        claims_for_settlement = split_claims(claims_for_settlement, SHARES, FUN, **ss_finance)
+     closing, result = settlement(
+         opening_for_settlement, year, claims_for_settlement, financing, options, SHARES,
+         noncash,

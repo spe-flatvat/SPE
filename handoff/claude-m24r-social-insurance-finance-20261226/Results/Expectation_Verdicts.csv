@@ -1,0 +1,8 @@
+id,registered,expectation,verdict,evidence
+E1,before runs,all-OFF = PBX byte identical; pension-only F = HPDF all CSVs,PARTIAL,OFF 91/91 x3 identical; pension-only 92/92 identical but HPDF has 2 extra roll-ledger files (wording of the expectation was wrong)
+E2,before runs,"linked public transfer positive from 2028 and growing; fund payables down, government up, combined change small",PARTIAL,"positive every year but peaks 2043 (not monotonic), sum about 26 trn; funds -12.5/-15.6/-15.2, government +22.3/+25.0/+7.3, combined +9.8/+9.4/-8.0 (SQ/F/N3)"
+E3,before runs,"premium revision removes at least 80% of MED and LTC payables; PEN, OTH unchanged; household disposable income down",MISS,LTC only -28%/-19%/-49%; MED already near 0; PEN/OTH unchanged and HH income down as expected
+E4,before runs,non-market split by administration cost lowers total fund payables,MISS,F total 489.1 -> 895.7: OTH surplus is stranded (no diversion)
+E5,before runs,"even without bond frame plus connections, fund payables remain, mostly PEN and OTH",HIT,"SCIF 440.4 of which PEN 316.9, OTH 113.1"
+E6,before runs,"no inter-scheme cash, identities close, transfers equal both sides, no BOJ underwriting",HIT,Results/Checks.csv
+E7,AFTER looking at trial STRI (not pre-registered),"benefit link: PEN up, OTH down, MED surplus, LTC add-on, total benefits about unchanged",HIT (reference only),"PEN +90, OTH -72, LTC +20 (F/SQ)"

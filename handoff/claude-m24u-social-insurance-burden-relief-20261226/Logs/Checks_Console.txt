@@ -1,0 +1,65 @@
+PASS R1 new code, all SS switches OFF / M24u switches OFF: every CSV of RTSQ is byte ide 94/94
+PASS R1 new code, all SS switches OFF / M24u switches OFF: every CSV of RTSF is byte ide 94/94
+PASS R1 new code, all SS switches OFF / M24u switches OFF: every CSV of RTSN is byte ide 94/94
+PASS R1 new code, all SS switches OFF / M24u switches OFF: every CSV of RTAT4F is byte i 94/94
+PASS R1 new code, all SS switches OFF / M24u switches OFF: every CSV of RTN7N is byte id 94/94
+PASS R1 new code, all SS switches OFF / M24u switches OFF: every CSV of ROQ is byte iden 91/91
+PASS R1 new code, all SS switches OFF / M24u switches OFF: every CSV of ROF is byte iden 91/91
+PASS R1 new code, all SS switches OFF / M24u switches OFF: every CSV of RON is byte iden 91/91
+PASS S1 scheme cash identity: close = open + receipts + asset sale - payments, 39 runs 1.99e-13
+PASS S2a scheme payable identity, 39 runs 1.88e-13
+PASS S2b payable = cumulative (new unpaid - arrears repaid), 39 runs 1.71e-13
+PASS S2c scheme deposit open = previous close, 39 runs 0.00e+00
+PASS S2d no negative deposit / receivable / payable, 39 runs 3.54e-12
+PASS S3a premium receivable = line registers (unpaid - repaid), 39 runs 7.11e-14
+PASS S3b state-burden receivable = line registers, 39 runs 4.26e-14
+PASS S3c benefit payable = line registers, 39 runs 1.14e-13
+PASS S4 no flow between schemes, 39 runs 0.00e+00
+PASS S5 intergovernmental and government-fund transfers: in = out, 39 runs 5.68e-14
+PASS S6 fund outlays: scheme accounts = ledger, 39 runs 5.68e-14
+PASS N1 transfer switch ON: funds ledger (in - out) = fiscal funds balance, 39 runs 6.04e-14
+PASS N2 transfer switch OFF: fiscal balance - ledger = the noncash imputed contributions 0.00e+00
+PASS N3 composition switch ON: ledger outlays = fiscal expenditure - transfer to governm 5.68e-14
+PASS N4 no unpaid amount left on an unidentified scheme, 39 runs 0.00e+00
+PASS S9 pension asset sale reaches PEN only, pool roll closes, cumulative <= domestic bo 7.87e-14
+PASS G2a buyers + unabsorbed = offer, 39 runs 2.13e-14
+PASS G2b offer + above frame = need, 39 runs 1.42e-14
+PASS G2c offer <= frame, 39 runs 0.00e+00
+PASS G2d no negative shortfall, 39 runs 0.00e+00
+PASS G2e BOJ underwriting / reserves added / BOP financing = 0, 39 runs 0.00e+00
+PASS G3a debt close - open = issuance - redemption, 39 runs 1.26e-12
+PASS G3b debt open = previous close, 39 runs 0.00e+00
+PASS G3d government cash identity, 39 runs 9.99e-12
+PASS G3e no negative government / fund deposit, 39 runs 9.99e-12
+PASS G6 frame = 6.57% x nominal GDP (CAPOFF: none), 39 runs 1.18e-17
+PASS G7 claim roll, no forced extinguishment, 39 runs 1.14e-13
+PASS G8 cash conservation, 39 runs 9.09e-13
+PASS G9 ROW deposit roll, 39 runs 1.17e-12
+PASS G10 bank: approved <= requested, free liquidity and capital >= 0, 39 runs 0.00e+00
+PASS S10 payable decomposition closes (accrual gap + receivables - asset sales + deposit  2.48e-13
+PASS G11 convergence 1e-8, iterations < 1800, 2026-2055, 39 runs max residual 1.0e-08, max iterations 123; bad []
+PASS K1 cash share of 'other benefits' held in code = value recomputed from the fixed so 6.0e-12
+PASS K2 scheme shares over fund systems: every column sums to 1, none negative 2.2e-16
+PASS K3 same-basis bridge: fund anchor = FY2024 actual x FY2026 budget / FY2024 budget;  1.4e-14
+PASS P1 pension in the fiscal rows = pension actually accrued to households by the pensi 4.26e-14
+PASS P2 treasury changes assigned to schemes add up to basic-pension change (+ relief co 1.11e-15
+PASS P3 basic-pension treasury change = one half of the change in basic-pension benefits 6.22e-15
+PASS P4 public money left after targeted changes keeps the unchanged scheme allocation ( 2.22e-16
+PASS P5 relief / (household own contribution + relief) = stated rate, 6 runs 2.08e-17
+PASS P6 employer contribution per household own contribution before relief unchanged, 6  4.44e-16
+PASS P7 no new ledger item in policy runs (no rebate / extra-repayment payout invented), 0.00e+00
+PASS P8 slide factors never rise; recipient ratio <= 1 and = 1 before 2033, 6 runs 0.00e+00
+PASS U1 households + employers + treasury change = revision - returned co-pay saving, by 7.11e-15
+PASS U2 premium revision amount = recomputation from the previous year's ledger (accrual 2.49e-14
+PASS U3 named premium changes reach the named scheme; the remainder keeps the reference  3.33e-16
+PASS U3b treasury change = 30%/0% of revision - returned public money + relief compensati 1.89e-15
+PASS U4 relief / (household premium + relief) = stated rate, from the stated first year, 2.08e-17
+PASS U5 before relief, household and employer premium changes are equal (50/50 assumptio 1.78e-15
+PASS U6 fund medical benefit in the fiscal rows = before - extra patient charge, 33 runs 0.00e+00
+PASS U7 patient charge in the ledger = recorded total; extra = medical x (share - 14.6%) 7.11e-15
+PASS U8 patient-share path = stated phase-in, 16 runs 5.55e-17
+PASS U9 returned saving = extra patient charge, public part 32.0/85.4 (KEEP: nothing ret 7.11e-15
+PASS U10 no ledger item that the reference run does not have, 33 runs 0.00e+00
+PASS U11 FIRM incidence: borne amount / employer change within [0.75, 1] (rest is governm 0.00e+00
+PASS U12 incidence switch OFF: nothing borne by firms, 23 runs 0.00e+00
+PASS U13 first revision year: wages (firm - pass-through) = amount borne by firms (genera 1.47e-04

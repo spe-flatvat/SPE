@@ -1,0 +1,35 @@
+--- ../before/NativeSSFinance.py	2026-12-26 13:04:40.406259901 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/NativeSSFinance.py	2026-12-26 13:05:27.327762123 +0900
+@@ -86,7 +86,7 @@
+     return new_cash, new_market, items
+ 
+ 
+-def split_claims(claims, shares, fun, addon=None, nonmarket=None, items=None, state_addon=None):
++def split_claims(claims, shares, fun, addon=None, nonmarket=None, items=None, state_addon=None, cash_addon=None):
+     """Pre-split only the claims whose fund shares differ from the fixed table; totals are unchanged."""
+     out = []
+     # M24t: a change in the public share that belongs to named schemes is not spread over all schemes
+@@ -94,12 +94,23 @@
+     state_extra = fsum(state_addon.values()) if state_addon else 0.
+     total = fsum(a for _, q, item, a in claims if q == "SS" and item in CONTRIBUTIONS)
+     extra = fsum(addon.values()) if addon else 0.
++    # M24u: named changes in household / employer premiums go to named schemes; the rest keeps the fixed shares
++    paid_by = {i: fsum(a for _, q, item, a in claims if q == "SS" and item == i) for i in (cash_addon or {})}
+     for p, q, item, amount in claims:
+         if extra and q == "SS" and item in CONTRIBUTIONS:
+             for key, name in fun.items():
+                 weight = ((total - extra) * shares.loc[key, "contrib_share"] + addon.get(key, 0.)) / total
+                 if weight:
+                     out.append((p, name, item, amount * weight))
++        elif cash_addon and q == "SS" and item in cash_addon:
++            change = cash_addon[item]
++            moved = fsum(change.values())
++            for key, name in fun.items():
++                weight = ((paid_by[item] - moved) * shares.loc[key, "contrib_share"] + change.get(key, 0.)) / paid_by[item]
++                if weight < 0.:
++                    raise ValueError("targeted premium share is negative")
++                if weight:
++                    out.append((p, name, item, amount * weight))
+         elif state_addon and q == "SS" and item == "gov_to_ss_transfer":
+             for key, name in fun.items():
+                 weight = ((state_total - state_extra) * shares.loc[key, "public_share"] + state_addon.get(key, 0.)) / state_total

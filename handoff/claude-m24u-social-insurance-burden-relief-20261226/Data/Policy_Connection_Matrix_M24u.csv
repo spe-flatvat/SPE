@@ -1,0 +1,14 @@
+policy,item,connection,switch,status
+common,household premium -> disposable income -> consumption,connected both ways,(existing),active
+common,"employer premium -> wages or firm labour cost, profit, investment, prices","connected, two bounds",SPE_SS_EMPLOYER_INCIDENCE,default OFF (= wages)
+common,medical / care premium revision with and without 30% treasury,connected,SPE_SS_PREMIUM_REVISION,default OFF
+common,pension / other scheme premium revision,not connected (fixed rates),,
+common,"paid / unpaid premiums, state burden, benefits; fund deposits and assets",existing ledger reused,,active
+F,medical patient share,effective 20% diagnostic,SPE_SS_COPAY=F20,default OFF
+N3,medical patient share,effective 55% diagnostic,SPE_SS_COPAY=N55,default OFF
+F/N3,care patient charge; scheme-specific high-cost cap; in-kind vouchers,not connected,,limited STOP
+F,income-linked premium relief (<=5 million) with treasury compensation,connected (M24t),"SPE_F_PREMIUM_RELIEF, SPE_F_PREMIUM_FUND","default OFF, diagnostic"
+N3,income-linked premium relief (<=5 million),connected at F rates,SPE_N3_PREMIUM_RELIEF,"default OFF, diagnostic"
+N3,pension start 75,M24t connection reused,SPE_N3_PENSION_AGE,default OFF
+F,excess consumption-tax rebate / extra redemption,"not connected; no new payout, so no double funding",,limited STOP
+common,employment / labour supply / use of care response,no existing connection; nothing added,,not identified

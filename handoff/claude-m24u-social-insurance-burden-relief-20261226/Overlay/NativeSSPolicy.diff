@@ -1,0 +1,20 @@
+--- ../before/NativeSSPolicy.py	2026-12-26 13:04:40.406270261 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/NativeSSPolicy.py	2026-12-26 13:05:27.327214044 +0900
+@@ -107,7 +107,7 @@
+     return dict(base=stock / base if s["base"] else 1.0, basic=k["basic"], prop=k["prop"], slide_rate=last["rate"], real_wage_3y=last["real_wage"])
+ 
+ 
+-def apply(rules, year, history, demo, hh_ratio, shares):
++def apply(rules, year, history, demo, hh_ratio, shares, skip_relief=False):
+     """Change the year's fiscal rows in place; return the record of what was changed."""
+     s = settings()
+     ss, central = rules["SOCIAL_SECURITY"], rules["CENTRAL"]
+@@ -128,7 +128,7 @@
+         central["transfer_out"] += change
+         row.update(pension_base_factor=f["base"], slide_factor_basic=f["basic"], slide_factor_prop=f["prop"], slide_rate=f["slide_rate"],
+                    real_wage_3y=f["real_wage_3y"], recipient_ratio=h, pension_after=ss["pension"], basic_subsidy_change=change)
+-    if s["relief"] and year >= F_START:
++    if s["relief"] and year >= F_START and not skip_relief:   # M24u computes the relief itself
+         total = sum(v["social_contributions"] for v in rules.values())
+         relief = RELIEF[s["relief"]] * total * hh_ratio
+         ss["social_contributions"] -= relief

@@ -1,0 +1,124 @@
+--- ../before/AgentYear.py	2026-12-26 13:04:40.406144393 +0900
++++ /home/claude/m22w/run-x/stages/bank_cb/AgentYear.py	2026-12-26 13:05:27.336771124 +0900
+@@ -105,6 +105,9 @@
+                         'hh_c_ok = min(hh_c_des, max(0., fund_h))')
+         src=exact_patch(src, 'avail_n = max(0.0, IF)',
+                         'avail_n = max(0.0, IF + iv["firm_cash_gap"])')
++    if os.getenv("SPE_SS_EMPLOYER_INCIDENCE") == "FIRM":   # M24u: compensation rises with the employers' premium change
++        src=exact_patch(src, 'wages = comp - emp; dep_nom',
++                        'comp = comp + (float(iv["ss_firm_emp"]) if "ss_firm_emp" in iv.index else 0.0); wages = comp - emp; dep_nom')
+     if os.getenv("SPE_CLOSURE") == "ON":
+         src=exact_patch(src, 'fund_h = avail_h + room_h',
+                         'avail_h = max(0., avail_h - iv["cash_hold_hh"]); fund_h = avail_h + room_h')
+@@ -387,6 +390,8 @@
+         trial.cash_share, trial.mk_share = iv["ss_benefit_link"]
+     if iv.get("ss_policy_obs"):
+         trial.ss_policy_obs = iv["ss_policy_obs"]
++    if iv.get("ss_burden_obs"):
++        trial.ss_burden_obs = iv["ss_burden_obs"]
+     ledger_basis = iv.get("ss_ledger")   # M24s: ledger-only adjustment of the funds' row; fiscal books are unchanged
+     if ledger_basis or iv.get("ss_own_revenue") is not None:
+         row = trial.F["SOCIAL_SECURITY"]
+@@ -1002,6 +1007,8 @@
+         ss_basis_rows = []
+         import NativeSSPolicy
+         ss_history, ss_policy_rows = {2026:(1.0,1.0)}, []
++        import NativeSSBurden
++        ss_revision_total, ss_burden_rows = {}, []
+         ss_basis = NativeSSFinance.Basis(CashBridge.ROOT, CashBridge.SHARES) if NativeSSFinance.enabled() else None
+         pension_drawn_total = 0.
+         for year in range(2027,a.through+1):
+@@ -1192,7 +1199,14 @@
+                     rules["SOCIAL_SECURITY"]["social_contributions"] += math.fsum(ss_quote["addon"].values())
+                 ss_policy_row = None
+                 if NativeSSPolicy.enabled():   # M24t (all default OFF): changes the year's fiscal rows before the ledger composition
+-                    ss_policy_row = NativeSSPolicy.apply(rules,year,ss_history,demo,hh_ratio,CashBridge.SHARES)
++                    ss_policy_row = NativeSSPolicy.apply(rules,year,ss_history,demo,hh_ratio,CashBridge.SHARES,
++                                                         skip_relief=NativeSSBurden.enabled())
++                ss_burden_row = None
++                if NativeSSBurden.enabled():   # M24u (all default OFF)
++                    total = {}
++                    if NativeSSBurden.settings()["revision"] and year >= NativeSSBurden.REVISION_FIRST:
++                        total = NativeSSFinance.premium_quote(year,state.cash_result["ledger"],ss_revision_total)
++                    ss_burden_row = NativeSSBurden.apply(rules,year,total,CashBridge.SHARES,hh_ratio)
+                 ss_comp = None
+                 if NativeSSBasis.ledger_on():
+                     if NativeSSFinance.benefit_link_on():
+@@ -1285,6 +1299,12 @@
+                     before_relief=contribution+ss_policy_row["relief"]
+                     n["b5_employer_contribution"]=before_relief*emp_ratio
+                     n["b5_household_contribution"]=before_relief*hh_ratio-ss_policy_row["relief"]
++                if ss_burden_row is not None:   # M24u: named household / employer changes on top of the fixed ratios
++                    hh_change = {k:ss_burden_row["household_change_"+k] for k in NativeSSBurden.SCHEMES}
++                    emp_change = {k:ss_burden_row["employer_change_"+k] for k in NativeSSBurden.SCHEMES}
++                    unchanged = contribution-math.fsum(hh_change.values())-math.fsum(emp_change.values())
++                    n["b5_employer_contribution"]=unchanged*emp_ratio+math.fsum(emp_change.values())
++                    n["b5_household_contribution"]=unchanged*hh_ratio+math.fsum(hh_change.values())
+                 n.update({key:sum(v[key] for v in rules.values()) for key in taxes})
+                 iv=dict(capacity=cap,depreciation=dep,capital_open=opening.capital,
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
+@@ -1304,6 +1324,18 @@
+                         targeted={k:ss_policy_row["targeted_"+k] for k in ("PEN","MED","LTC","OTH") if ss_policy_row["targeted_"+k]}
+                         if targeted:
+                             iv["ss_finance"]["state_addon"]=targeted
++                if ss_burden_row is not None:
++                    if ss_comp is None:
++                        raise ValueError("M24u needs the M24s ledger composition")
++                    iv["ss_finance"]["cash_addon"]={"household_contribution":hh_change,"employer_contribution":emp_change}
++                    state_addon = dict(iv["ss_finance"].get("state_addon") or {})
++                    for k in NativeSSBurden.SCHEMES:
++                        v = ss_burden_row["treasury_change_"+k]
++                        if v:
++                            state_addon[k] = state_addon.get(k,0.) + v
++                    if state_addon:
++                        iv["ss_finance"]["state_addon"]=state_addon
++                    iv["ss_burden_obs"]=ss_burden_row
+                 if NativeSSBasis.transfer_on():   # contributions of other scopes are not paid to the funds
+                     iv["ss_own_revenue"]=contribution-n["b5_employer_contribution"]-n["b5_household_contribution"]
+                 if ss_policy_row is not None:
+@@ -1339,6 +1371,11 @@
+                     iv.update({f"fiscal_{key}": value for key,value in gov.items()})
+                     if income_mode == "FULL":
+                         iv["fiscal_other_revenue"] = sum(v["other_revenue"] for v in rules.values())
++                if ss_burden_row is not None:
++                    if ss_burden_row["patient_extra"]:   # paid inside household consumption, as the existing patient charge
++                        iv["patient_claim"] = med["baseline_patient_model_trn"] + ss_burden_row["patient_extra"]
++                    if NativeSSBurden.settings()["firm"]:   # private employers only; government staff keep the pass-through
++                        iv["ss_firm_emp"] = math.fsum(emp_change.values())*(1.-iv.get("fiscal_payroll",0.)/comp)
+                 if finance_mode:
+                     iv["hh_old_cash"] = guess[5]
+                 if native_credit:
+@@ -1796,6 +1833,12 @@
+                 assert policy_record["year"] == year
+                 ss_history[year] = policy_obs
+                 ss_policy_rows.append(dict(policy_record,prices=policy_obs[0],wage=policy_obs[1]))
++            if NativeSSBurden.enabled():
++                burden = trial.ss_burden_obs
++                assert burden["year"] == year
++                ss_revision_total = {k:burden["revision_total_"+k] for k in ("MED","LTC")}
++                ss_burden_rows.append(dict(burden, employer_firm_borne=float(trial.I.loc[year,"ss_firm_emp"]) if "ss_firm_emp" in trial.I.columns else 0.0,
++                                           patient_charge_total=trial.patient_claim))
+             if ss_quote is not None:
+                 ss_addon = dict(ss_quote["addon"])
+                 ss_finance_rows.append(dict(year=year,premium_addon_MED=ss_addon.get("MED",0.),premium_addon_LTC=ss_addon.get("LTC",0.),
+@@ -1917,8 +1960,9 @@
+             opening.close(caprow,(),max(real,latent/d),real,native_trace)
+             row.update(native_trace)
+             assert abs(opening.capital-trial.Kc)<=TOL, (year,opening.capital,trial.Kc,caprow)
+-            pp.close(ps,real,latent/d,cap,real,dict(wage_bill=comp-n["b5_employer_contribution"],
+-                     employer_contribution=n["b5_employer_contribution"],wage_bill_before_gap=comp,effective_labor=labor))
++            firm_emp = float(trial.I.loc[year,"ss_firm_emp"]) if "ss_firm_emp" in trial.I.columns else 0.0   # M24u labour cost
++            pp.close(ps,real,latent/d,cap,real,dict(wage_bill=comp+firm_emp-n["b5_employer_contribution"],
++                     employer_contribution=n["b5_employer_contribution"],wage_bill_before_gap=comp+firm_emp,effective_labor=labor))
+             if os.getenv("SPE_CR_RISK") == "ON":
+                 import expbank
+                 expbank.record_return(year, row.get("os_nfc"), opening.capital)
+@@ -2150,6 +2194,8 @@
+         if debt_roll_rows:
+             pd.DataFrame(debt_roll_rows).to_csv(eq/"Debt_Roll_Annual.csv",index=False)
+             pd.DataFrame(debt_roll_entries,columns="year kind holder sector instrument side delta".split()).to_csv(eq/"Debt_Roll_Entries.csv",index=False)
++        if ss_burden_rows:
++            pd.DataFrame(ss_burden_rows).to_csv(eq/"SS_Burden_Annual.csv",index=False)
+         if ss_policy_rows:
+             pd.DataFrame(ss_policy_rows).to_csv(eq/"SS_Policy_Annual.csv",index=False)
+         if ss_basis_rows:

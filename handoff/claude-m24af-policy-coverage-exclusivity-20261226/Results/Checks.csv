@@ -1,0 +1,21 @@
+id,check,value,tolerance,result
+C01,OFF regression AF_OFFQ vs M24ae AE_SQV: differing CSV of 100,0,0,PASS
+C02,OFF regression AF_OFFF vs M24ae AE_SFV: differing CSV of 100,0,0,PASS
+C03,OFF regression AF_OFFN vs M24ae AE_SNV: differing CSV of 100,0,0,PASS
+C04,F-only mechanisms zero in SQ and N3 (trn),0,1e-12,PASS
+C05,N3 income tax zero in SQ and F (trn),0,1e-12,PASS
+C06,pension age change absent in SQ and F (recipient ratio - 1),0,1e-12,PASS
+C07,no premium relief / copay change in SQ (trn),0,1e-12,PASS
+C08,first activation year of each policy mechanism equals the stated timing (mismatches),0,0,PASS
+C09,N3 pension age change starts 2033 (year),2033,2033,PASS
+C10,"SQ separation: tax removed = tax held, direct revenue adjustment is zero (trn)",0,0,PASS
+C11,F base adjustment = held - removed + new net (trn),8.88178e-16,1e-10,PASS
+C12,"broadening net = output tax - input credit, no double credit (trn)",1.11022e-16,1e-10,PASS
+C13,financial services stay exempt in F (trn),0,1e-12,PASS
+C14,premium burden identity: household+employer+treasury = revision - copay return (trn),7.10543e-15,1e-09,PASS
+C15,maximum solver iterations (ceiling 1800),71,1800,PASS
+C16,"last-iteration residual max (all years, all cases)",9.92378e-09,1e-08,PASS
+C17,"constant-price real GDP = capacity (price/volume consistency, trn)",5.96174e-10,1e-08,PASS
+C18,"supply constraint binds: minimum unrealised household demand (trn, >0)",5.66551,0,PASS
+C19,consumer price factor identical in tax and volume ledgers,0,1e-12,PASS
+C20,"temporary food VAT 2027-29: SQ and N3 = statute (month-weighted), F = lower of own path and statute (no double cut)",1.00614e-16,1e-12,PASS

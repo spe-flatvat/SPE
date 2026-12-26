@@ -1,0 +1,17 @@
+implementation,applies_to,category,basis,clause_ids,finding
+rate_sq / rate_f / rate_n3,各政策,正式施策,各政策4章,"F01–03,S01,N01",整合
+SPE_M23_FOOD_VAT=LAW,SQ・N3（F は低い方）,現行制度,令和8年法律102号,S02,整合
+CommonBase（非課税分離 HOLD）,全政策,現行制度の修正候補,消費税法の非課税＋IO2020分類,"S04,F07",本線は未適用＝混入
+SPE_F_BROADEN_COMMON / CREDIT,Fのみ,正式施策,F 4.1・4.2,"F05,F08",本線は未適用＝漏れ
+SPE_F_MED_DIAGNOSTIC / MED_INPUT_SHARE,Fのみ,正式施策（作業値）,F 4.1,F04,整合
+SPE_F_PREMIUM_RELIEF / FUND,Fのみ,正式施策（診断値）,F 7.1,F16,整合
+SPE_SS_COPAY=F20 / N55,F／N3,診断条件（Owner裁定）,F 7.2／N3 5.2,"F18,N09",本文率と実効率は区別
+SPE_N3_PENSION_AGE=75_2038,N3のみ,正式施策（解釈）,N3 5.1,N08,整合
+SPE_N3_PREMIUM_RELIEF=T40,N3のみ,診断条件（Owner裁定）,N3 5.2,N10,整合
+n3_review の閾値,N3のみ,作業仮定,N3 4.2（基準は後続設計）,N01,本文は具体値を定めない
+SPE_PERSONAL_TAX=COMMON,SQ・F・N3,共通現行制度の推計,SQ,S01,N3では4.1の未適用
+SPE_PERSONAL_TAX=BOTH / HALF,N3のみ,正式施策（作業仮定）,N3 4.1,N02,本件で接続
+SPE_CORPORATE_DIAGNOSTIC=COMMON,全政策,共通現行制度,SQ,"F10,N03",N3の20%は未適用
+"SPE_SS_PENSION_SLIDE/BASE, SPE_SS_PREMIUM_REVISION=R100",全政策,共通制度・診断条件,SQ年金財政検証・医療見直し,—,政策固有でない
+"SPE_REAL_FEEDBACK=N3_INCOME,FIRM_DEMAND",全政策（N3審査に使用）,共通経済機構,—,N01,政策固有の行動効果を足さない
+SPE_SUPPLY_BASIS=VOLUME ほか S 構成,全政策,共通経済機構（診断本線候補）,M24ad／M24ae,—,政策固有でない

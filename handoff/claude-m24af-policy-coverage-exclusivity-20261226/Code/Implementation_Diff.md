@@ -1,0 +1,5 @@
+# 実装差分
+ソースコードの変更なし（M24ae 納品 Overlay と同一の stage を使用）。差分は実行条件のみ：
+- SQ：`SPE_COMMON_BASE_CSV`、`SPE_COMMON_BASE_ALLOW_CANDIDATE=ON`、`SPE_COMMON_BASE_MODE=HOLD`
+- F：上記＋`SPE_F_BROADEN_COMMON=EDU,RENT`、`SPE_F_BROADEN_CREDIT=ON`
+- N3：上記3点＋個人税列 `BOTH`

@@ -1,0 +1,7 @@
+case,wrong_switch,error,result
+AF_G1,SQにN3年金75歳,SPE_N3_PENSION_AGE applies to the N3 route only,PASS(停止)
+AF_G2,SQにN3所得課税(BOTH),Personal tax requires corporate common and N3 for policy diagnostics,PASS(停止)
+AF_G3,SQにF広基化(教育・賃貸),SPE_F_BROADEN_COMMON applies to F only,PASS(停止)
+AF_G4,FにN3保険料軽減,SPE_N3_PREMIUM_RELIEF applies to the N3 route only,PASS(停止)
+AF_G5,N3にF窓口負担F20,SPE_SS_COPAY does not match the policy route,PASS(停止)
+AF_G6,SQにF保険料軽減,SPE_F_PREMIUM_RELIEF applies to the F route only,PASS(停止)

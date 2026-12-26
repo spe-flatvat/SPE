@@ -1,0 +1,5 @@
+  File "/home/claude/m22w/run-x/stages/bank_cb/AgentYear.py", line 1886, in main
+    closed_book=close_book(trial.fin_sector_book,trial.led,allocation)
+  File "/home/claude/m22w/run-x/stages/bank_cb/NativeSector.py", line 66, in close_book
+    raise ValueError(("identified holdings exceed consolidated bond stock",prior,bank_bond))
+ValueError: ('identified holdings exceed consolidated bond stock', np.float64(24.68428955303773), np.float64(-18.256668921127016))

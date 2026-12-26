@@ -1,0 +1,10 @@
+id,check,status,note
+UI1,initial view = integrated SQ/F/N3; annual; level,PASS,{"met":"real_gdp_constant_price";"sc":"main";"cum":"0";"dif":"0";"per":"2055";"vp":"N3";"legend":"SQFN3"}
+UI2,JSON complete: every scenario case and metric present; array length = 29,PASS,24 cases; 27 metrics; 0 wrong
+UI3,embedded values = CSV (missing stays missing),PASS,18792 values; 0 differ; 0 missing
+UI4,year table = CSV (all scenarios x metrics; cumulative; minus SQ),PASS,810 views; 58725 cells; 0 differ
+UI5,line vertices read back through the axis = CSV,PASS,58725 points; 0 differ
+UI6,summary table 2045/2055/cumulative = CSV,PASS,243 cells; 0 differ
+UI7,no page-level horizontal overflow at 320/390/820 px (wide tables scroll inside cards),PASS,320/320 390/390 820/820
+UI8,pointer on the graph shows the year readout,PASS,2037年　SQ 558.5 ／ F 558.6 ／ N3 558.2（兆円）
+UI9,loads and runs offline: no script error; no network request; no external resource,PASS,errors 0 requests 0 external 0 

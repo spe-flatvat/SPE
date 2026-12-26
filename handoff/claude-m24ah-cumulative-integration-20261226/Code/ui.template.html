@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPE M24ah 累積統合比較（診断）</title>
+<style>
+:root{color-scheme:light dark;--bg:#fcfcfb;--card:#ffffff;--ink:#0b0b0b;--sub:#52514e;--line:#e3e2de;--sq:#2a78d6;--f:#eb6834;--n:#1baf7a;--warn:#fff4d6;--warnink:#5c4300}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--card:#232322;--ink:#ffffff;--sub:#c3c2b7;--line:#3a3a37;--sq:#3987e5;--f:#d95926;--n:#199e70;--warn:#3a2f10;--warnink:#ffe3a1}}
+:root[data-theme="light"]{--bg:#fcfcfb;--card:#ffffff;--ink:#0b0b0b;--sub:#52514e;--line:#e3e2de;--sq:#2a78d6;--f:#eb6834;--n:#1baf7a;--warn:#fff4d6;--warnink:#5c4300}
+:root[data-theme="dark"]{--bg:#1a1a19;--card:#232322;--ink:#ffffff;--sub:#c3c2b7;--line:#3a3a37;--sq:#3987e5;--f:#d95926;--n:#199e70;--warn:#3a2f10;--warnink:#ffe3a1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+main{max-width:760px;margin:0 auto;padding:12px}
+h1{font-size:18px;margin:4px 0 8px}h2{font-size:15px;margin:0 0 6px}
+.note{background:var(--warn);color:var(--warnink);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+label{font-size:11.5px;color:var(--sub);display:block}
+select{width:100%;font:inherit;padding:7px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.wide{grid-column:1/-1}
+.legend{display:flex;gap:14px;font-size:12.5px;margin:4px 0;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+svg text{font-size:10px;fill:var(--sub)}
+.readout{font-variant-numeric:tabular-nums;font-size:13px;min-height:3em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:12px}
+th,td{border-bottom:1px solid var(--line);padding:4px 5px;text-align:right;white-space:nowrap;vertical-align:top}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:8em}
+th{color:var(--sub);font-weight:600}
+.text td{white-space:normal}
+summary{cursor:pointer;font-weight:600}
+.small{font-size:12px;color:var(--sub);overflow-wrap:anywhere;margin:6px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>SPE M24ah 累積統合比較</h1>
+<div class="note"><b>診断用の計算です。正式採用・承認ではありません。独立検算は未了</b>（自己検査のみ）。税・年金・償還などの扱いには仮定があります。数値の大小は政策の優劣を示しません。</div>
+
+<div class="card">
+<div class="controls">
+<div class="wide"><label for="met">指標</label><select id="met"></select></div>
+<div class="wide"><label for="sc">条件</label><select id="sc"></select></div>
+<div><label for="cum">期間の扱い</label><select id="cum"><option value="0">年次</option><option value="1">2027年からの累計</option></select></div>
+<div><label for="dif">見方</label><select id="dif"><option value="0">水準</option><option value="1">SQとの差</option></select></div>
+</div>
+<p class="small" id="scnote"></p>
+<div class="legend" id="legend"></div>
+<div id="chartbox"><svg id="chart" viewBox="0 0 360 220" role="img" aria-label="年次推移の折れ線グラフ"></svg></div>
+<div class="readout" id="readout" aria-live="polite"></div>
+</div>
+
+<div class="card">
+<h2>主要指標（選択中の条件）</h2>
+<div class="controls"><div><label for="per">時点</label><select id="per"><option value="2045">2045年</option><option value="2055" selected>2055年</option><option value="cum">2027–55年の累計</option></select></div></div>
+<div class="scroll"><table id="summary"></table></div>
+<p class="small">表示は兆円・名目（注記を除く）。累計欄の「—」は、年末残高や比率のため合計しない項目です。2026年は起点で表示しません。</p>
+</div>
+
+<div class="card"><h2>適用している税率・条件（統合）</h2><div class="scroll"><table id="rates"></table></div>
+<p class="small">N3の法定の構想は、給与・事業30%、金融・法人・消費20%。法人税は本文の20%を接続せず、現行の実効21.8%のままです（感度で切替）。給与所得控除を含む控除の廃止は診断の仮定です。</p></div>
+
+<div class="card"><h2>政策措置の発動（統合）</h2><div class="scroll"><table id="act"></table></div>
+<p class="small">「なし」はその政策で対象外か未発動です。</p>
+<h2 style="margin-top:10px">未接続・STOP（ゼロや適用済みとして扱わない）</h2><div class="scroll"><table class="text" id="nc"></table></div></div>
+
+<div class="card"><h2>制約と収束（統合）</h2><div class="scroll"><table class="text" id="cons"></table></div>
+<p class="small">既知の停止・FAIL：手元資金ゼロ（M0）は停止。銀行の保有上限を入れる前の統合N3は停止（修正して再実行）。当初の検査式1件（実質GDPと供給能力の一致）は需要が制約する年を含むため不適切で、FAILのまま記録。M24yの無効13ケースは使用していません。</p></div>
+
+<div class="card"><h2>版の推移（仮計算と接続不備の解消の過程）</h2>
+<div class="controls"><div><label for="vp">政策</label><select id="vp"><option>SQ</option><option>F</option><option selected>N3</option></select></div></div>
+<div class="scroll"><table id="ver"></table></div>
+<p class="small">M24ae：非課税の区分とN3所得課税が未接続。M24af：非課税分離、Fの教育・賃貸の広基化、N3所得課税を接続。M24ag：国債の償還を接続（SQ・Fは償還ゼロ）。M24ah：N3の混合所得・配当を接続、銀行の保有上限を追加。差は未接続の解消などによるもので、「改善幅」や政策の優劣ではありません。</p></div>
+
+<div class="card"><details><summary>全年の数値（選択中の指標・条件）</summary><div class="scroll"><table id="full"></table></div></details></div>
+
+<div class="card"><h2>条件・出典</h2>
+<p class="small">計算期間2026–2055年。統合条件＝M24afの修正構成＋国債償還（手元資金1か月は暫定の仮定）＋N3の混合所得・配当。依頼固定コミット <code>7f0e153bd359e064f7ab52a700275683d88f0335</code>、起点 M24ag <code>9674018383d9e4edcd074fc0941a2f11274e31f4</code>、正式施策原本 <code>9cb76462e1a0c5d737cddab5e98e6de5b86b0702</code>。本UIは同じ納品の <code>Data/</code> から生成しています。</p></div>
+</main>
+<script>
+"use strict";
+const D=/*DATA*/;
+const POL=["SQ","F","N3"],COL={SQ:"var(--sq)",F:"var(--f)",N3:"var(--n)"},DASH={SQ:"",F:"6 3",N3:"2 2"};
+const st={met:D.metrics[0].key,sc:"main",cum:"0",dif:"0",per:"2055",vp:"N3"};
+const $=id=>document.getElementById(id);
+const metric=()=>D.metrics.find(m=>m.key===st.met);
+const scen=()=>D.scenarios.find(s=>s.key===st.sc);
+const fmt=(v,d)=>v===null||v===undefined||!isFinite(v)?"—":(Math.abs(v)<0.5*Math.pow(10,-d)?0:v).toLocaleString("ja-JP",{minimumFractionDigits:d,maximumFractionDigits:d});
+function series(p,key,cum){const a=D.series[scen().cases[p]][key];if(cum!=="1")return a;let t=0;return a.map(v=>v===null?null:(t+=v));}
+function shown(p){const m=metric(),cum=m.kind==="flow"?st.cum:"0";const a=series(p,m.key,cum);if(st.dif!=="1")return a;const q=series("SQ",m.key,cum);return a.map((v,i)=>v===null||q[i]===null?null:v-q[i]);}
+const pols=()=>st.dif==="1"?["F","N3"]:POL;
+function el(n,a,t){const e=document.createElementNS("http://www.w3.org/2000/svg",n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e;}
+function ticks(lo,hi){const span=hi-lo||1,step0=span/4,pow=Math.pow(10,Math.floor(Math.log10(step0))),step=[1,2,2.5,5,10].map(k=>k*pow).find(s=>s>=step0);const o=[];for(let v=Math.floor(lo/step)*step;v<=hi+step*0.999;v+=step)o.push(+v.toFixed(8));return {o,step};}
+let geo=null,cursor=null;
+function chart(){
+  const svg=$("chart");svg.textContent="";const m=metric();
+  const all=pols().map(p=>({p,a:shown(p)}));const vals=all.flatMap(s=>s.a).filter(v=>v!==null);
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(st.dif==="1"){lo=Math.min(lo,0);hi=Math.max(hi,0);}
+  if(hi-lo<Math.max(1e-9,Math.abs(hi)*0.002)){lo-=1;hi+=1;}
+  const t=ticks(lo,hi);lo=t.o[0];hi=t.o[t.o.length-1];
+  const L=46,R=326,T=10,B=196,x=i=>L+(R-L)*i/(D.years.length-1),y=v=>B-(B-T)*(v-lo)/(hi-lo);
+  let dg=0;while(dg<4&&Math.abs(+t.step.toFixed(dg)-t.step)>1e-9)dg++;
+  for(const v of t.o){svg.append(el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:"var(--line)","stroke-width":v===0&&st.dif==="1"?1.6:1}));svg.append(el("text",{x:L-4,y:y(v)+3.5,"text-anchor":"end"},fmt(v,dg)));}
+  for(const yr of [2027,2035,2045,2055])svg.append(el("text",{x:x(yr-2027),y:B+14,"text-anchor":"middle"},String(yr)));
+  const ends=[];
+  for(const s of all){let d="",pen=false;s.a.forEach((v,i)=>{if(v===null){pen=false;return;}d+=(pen?"L":"M")+x(i).toFixed(2)+" "+y(v).toFixed(2);pen=true;});
+    const path=el("path",{d,fill:"none",stroke:COL[s.p],"stroke-width":2,"stroke-dasharray":DASH[s.p],"stroke-linejoin":"round"});path.dataset.pol=s.p;svg.append(path);
+    const last=s.a[s.a.length-1];if(last!==null)ends.push({p:s.p,y:y(last)});}
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<11)ends[i].y=ends[i-1].y+11;
+  for(const e of ends){svg.append(el("circle",{cx:R+6,cy:e.y,r:3,fill:COL[e.p]}));const tx=el("text",{x:R+11,y:e.y+3.5},e.p);tx.style.fill="var(--ink)";svg.append(tx);}
+  const cl=el("line",{x1:0,x2:0,y1:T,y2:B,stroke:"var(--sub)","stroke-width":1,visibility:"hidden"});svg.append(cl);
+  geo={x,L,R,cl};readout(cursor===null?D.years.length-1:cursor);
+}
+function readout(i){const m=metric();if(geo){geo.cl.setAttribute("x1",geo.x(i));geo.cl.setAttribute("x2",geo.x(i));geo.cl.setAttribute("visibility","visible");}
+  const unit=st.dif==="1"&&m.unit==="%"?"ポイント":m.unit;
+  $("readout").textContent=D.years[i]+"年"+(m.kind==="flow"&&st.cum==="1"?"まで累計":"")+"　"+pols().map(p=>(st.dif==="1"?p+"−SQ ":p+" ")+fmt(shown(p)[i],m.digits)).join(" ／ ")+"（"+unit+"）";}
+function move(ev){const r=$("chart").getBoundingClientRect(),px=(ev.clientX-r.left)*360/r.width;const i=Math.max(0,Math.min(D.years.length-1,Math.round((px-geo.L)/(geo.R-geo.L)*(D.years.length-1))));cursor=i;readout(i);}
+function row(cells,head){const tr=document.createElement("tr");for(const c of cells){const td=document.createElement(head?"th":"td");td.textContent=c;tr.append(td);}return tr;}
+function table(id,head,rows){const t=$(id);t.textContent="";t.append(row(head,true));for(const r of rows)t.append(row(r,false));}
+function summary(){
+  const d=st.dif==="1";
+  table("summary",["指標",...pols().map(p=>d?p+"−SQ":p)],D.metrics.map(m=>{
+    const get=p=>{const a=D.series[scen().cases[p]][m.key];if(st.per==="cum")return m.kind==="flow"&&!a.includes(null)?a.reduce((s,v)=>s+v,0):null;return a[D.years.indexOf(+st.per)];};
+    const q=get("SQ");return [m.label+(m.unit==="兆円"?"":"（"+m.unit+"）"),...pols().map(p=>{const v=get(p);return fmt(d?(v===null||q===null?null:v-q):v,m.digits);})];}));
+}
+function full(){const m=metric();table("full",["年",...pols().map(p=>st.dif==="1"?p+"−SQ":p)],D.years.map((y,i)=>[String(y),...pols().map(p=>fmt(shown(p)[i],Math.max(m.digits,1)))]));}
+function ver(){table("ver",["項目","M24ae","M24af","M24ag","M24ah"],D.versions.map(v=>[v.label,...v.values[st.vp].map(x=>fmt(x,1))]));}
+function fixed(){
+  const t=$("rates");t.textContent="";t.append(row(["項目",...D.rateYears.map(String)],true));
+  for(const p of POL){const tr=document.createElement("tr"),th=document.createElement("th");th.colSpan=D.rateYears.length+1;th.textContent=p;th.style.textAlign="left";tr.append(th);t.append(tr);for(const r of D.rates)t.append(row([r.label,...r.values[p]],false));}
+  table("act",["措置",...POL],D.activation.map(a=>[a.label,...a.values]));
+  table("nc",["項目","扱い"],D.notConnected);
+  table("cons",["項目",...POL],D.constraints.map(a=>[a.label,...a.values]));
+}
+function draw(){
+  const m=metric(),s=scen();$("cum").disabled=m.kind!=="flow";$("cum").value=m.kind==="flow"?st.cum:"0";
+  $("scnote").textContent=s.n3only?"この条件はN3だけを変えます。SQ・Fは統合（基本）のままです。":s.key==="nr"?"SQ・Fは統合でも償還がゼロのため、値は変わりません。":"";
+  const lg=$("legend");lg.textContent="";for(const p of pols()){const sp=document.createElement("span"),i=document.createElement("i");i.style.background=p==="SQ"?COL[p]:"repeating-linear-gradient(90deg,"+COL[p]+" 0 "+(p==="F"?"6px,transparent 6px 9px)":"2px,transparent 2px 4px)");sp.append(i,document.createTextNode(st.dif==="1"?p+"−SQ":p));lg.append(sp);}
+  chart();summary();full();ver();
+}
+for(const m of D.metrics){const o=new Option(m.label+"（"+m.unit+"）",m.key);$("met").append(o);}
+for(const s of D.scenarios)$("sc").append(new Option(s.label,s.key));
+for(const k of ["met","sc","cum","dif","per","vp"])$(k).addEventListener("change",e=>{st[k]=e.target.value;draw();});
+$("chart").addEventListener("pointermove",move);$("chart").addEventListener("pointerdown",move);
+fixed();draw();
+window.__spe={D,st,draw};
+</script>
+</body>
+</html>

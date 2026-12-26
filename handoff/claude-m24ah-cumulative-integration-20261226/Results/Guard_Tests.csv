@@ -1,0 +1,14 @@
+job,policy,added_switches,exit,verdict,message
+AH_G01,SQ,SPE_SS_COPAY=F20,1,GUARD_STOP（SQへの適用を停止）,ValueError: SPE_SS_COPAY does not match the policy route
+AH_G02,SQ,SPE_SS_COPAY=N55,1,GUARD_STOP（SQへの適用を停止）,ValueError: SPE_SS_COPAY does not match the policy route
+AH_G03,SQ,SPE_N3_PENSION_AGE=75_2038,1,GUARD_STOP（SQへの適用を停止）,ValueError: SPE_N3_PENSION_AGE applies to the N3 route only
+AH_G04,SQ,SPE_N3_PREMIUM_RELIEF=T40,1,GUARD_STOP（SQへの適用を停止）,ValueError: SPE_N3_PREMIUM_RELIEF applies to the N3 route only
+AH_G05,SQ,SPE_F_PREMIUM_RELIEF=T40 SPE_F_PREMIUM_FUND=STATE,1,GUARD_STOP（SQへの適用を停止）,ValueError: SPE_F_PREMIUM_RELIEF applies to the F route only
+AH_G06,SQ,TAXCOL=BOTH,1,GUARD_STOP（SQへの適用を停止）,ValueError: Personal tax requires corporate common and N3 for policy diagnostics
+AH_G07,SQ,"SPE_F_BROADEN_COMMON=EDU,RENT SPE_F_BROADEN_CREDIT=ON",1,GUARD_STOP（SQへの適用を停止）,ValueError: SPE_F_BROADEN_COMMON applies to F only
+AH_G08,SQ,SPE_N3_CORP_RATE=DIRECT20,1,GUARD_STOP（SQへの適用を停止）,ValueError: SPE_N3_CORP_RATE applies to the N3 route with the common corporate mechanism only
+AH_G09,SQ,"SPE_N3_INCOME_LINES=MIXED,DIVIDEND",1,GUARD_STOP（SQへの適用を停止）,ValueError: SPE_N3_INCOME_LINES applies to the N3 route with the N3 personal tax only
+AH_G10,SQ,SPE_F_REBATE=ON,1,CONFIG_ERROR（設定不足。排他性の証拠に数えない）,"ValueError: SPE_F_REBATE_BASIS must be one of SQ_CONS,TAX4_REF,TEST_POOL,BROAD_DIRECT"
+AH_G11,SQ,SPE_F_REPAY=ON,0,ISOLATED（SQ基準と全CSV一致：Checks B09/B10）,
+AH_G12,SQ,SPE_F_REBATE=ON SPE_F_REBATE_BASIS=TAX4_REF,1,CONFIG_ERROR（設定不足。排他性の証拠に数えない）,KeyError: 'SPE_F_REBATE_REF_CSV'
+AH_G13,SQ,SPE_F_REBATE=ON SPE_F_REBATE_BASIS=BROAD_DIRECT SPE_F_REBATE_CASH_GATE=ON,0,ISOLATED（SQ基準と全CSV一致：Checks B09/B10）,

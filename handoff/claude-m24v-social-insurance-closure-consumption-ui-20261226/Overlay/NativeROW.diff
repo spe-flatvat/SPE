@@ -1,0 +1,63 @@
+--- a/NativeROW.py
++++ b/NativeROW.py
+@@ -19,6 +19,19 @@
+         return "UNIDENTIFIED"
+ 
+ 
++def vintage_pro_rata(allot,totals,keys,year_of):
++    """M24v diagnostic (SPE_ROW_OLD_ALLOC=PRO_RATA, default OFF): same total to old claims, oldest year first,
++    but claims of the same origin year share in proportion to the open amount instead of name order."""
++    cash=sum(allot.get(k,0.) for k in keys)
++    for year in sorted({year_of[k] for k in keys}):
++        tier=[k for k in keys if year_of[k]==year]
++        owed=sum(totals[k] for k in tier)
++        share=min(1.,max(0.,cash)/owed) if owed else 0.
++        for k in tier: allot[k]=totals[k]*share
++        cash-=owed*share
++    return allot
++
++
+ def clear_rows(claims,funding,sectors,order,tol=TOL,maxit=20000,old_map=None,rowcap=None):
+     by_payer=defaultdict(list)
+     for idx,(p,q,item,amount) in enumerate(claims):
+@@ -70,6 +83,11 @@
+         coupon = sum(totals[k] for k in coupons)
+         principal = sum(totals[k] for k in principals)
+         plan = opening_plan(opening,coupon,principal,old_dues)
++    import os
++    old_alloc=os.environ.get("SPE_ROW_OLD_ALLOC","")
++    if old_alloc not in ("","PRO_RATA"): raise ValueError("SPE_ROW_OLD_ALLOC must be PRO_RATA or unset")
++    year_of={k:old_map[k]["year"] for k in old if old_map and k in old_map}
++    invoices=[k for k in old if k in year_of]
+     paid=[a for _,_,_,a in claims]
+     for it in range(maxit):
+         inc=defaultdict(float)
+@@ -103,6 +121,7 @@
+                         "proportional" if order=="PROPORTIONAL" else [k for k in ordered if k in current],
+                         old_dues, settle_by_priority)
+                     allot = {old_invoices[i]: value for i,value in old_paid}
++                    if old_alloc: allot = vintage_pro_rata(allot,totals,invoices,year_of)
+                     for keys, amount in ((coupons,cpn),(principals,red)):
+                         allot.update(settle_by_priority(amount, {k:totals[k] for k in keys}, keys))
+                     allot.update(cur)
+@@ -112,6 +131,7 @@
+                     continue
+                 result = reserve_waterfall(opening,cash,coupon,principal,old_dues)
+                 allot = {old_invoices[i]: value for i,value in result["claims_paid_by_year"]}
++                if old_alloc: allot = vintage_pro_rata(allot,totals,invoices,year_of)
+                 for keys, amount in ((coupons,result["coupon_paid"]),(principals,result["redemption_paid"])):
+                     allot.update(settle_by_priority(amount, {k:totals[k] for k in keys}, keys))
+                 allot.update(settle_by_priority(result["closing_deposit"],
+@@ -121,10 +141,12 @@
+                 allot=settle_by_priority(cap,totals,"proportional")
+             elif order=="PROPORTIONAL":
+                 allot=settle_by_priority(cap,{k:totals[k] for k in old},old)
++                if old_alloc: allot=vintage_pro_rata(allot,totals,invoices,year_of)
+                 left=max(0.,cap-sum(allot.values()))
+                 allot.update(settle_by_priority(left,{k:v for k,v in totals.items() if k in current},"proportional"))
+             else:
+                 allot=settle_by_priority(cap,totals,ordered)
++                if old_alloc: allot=vintage_pro_rata(allot,totals,invoices,year_of)
+             for key,idxs in row_groups.items():
+                 frac=allot.get(key,0.)/totals[key] if totals[key] else 0.
+                 for i in idxs:new[i]=frac*claims[i][3]

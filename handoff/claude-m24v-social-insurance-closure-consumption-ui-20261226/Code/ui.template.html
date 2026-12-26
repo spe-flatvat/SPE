@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPE M24v 累積比較（診断）</title>
+<style>
+:root{color-scheme:light dark;--bg:#fcfcfb;--card:#ffffff;--ink:#0b0b0b;--sub:#52514e;--line:#e3e2de;--q:#2a78d6;--f:#eb6834;--n:#1baf7a;--warn:#fff4d6;--warnink:#5c4300}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--card:#232322;--ink:#ffffff;--sub:#c3c2b7;--line:#3a3a37;--q:#3987e5;--f:#d95926;--n:#199e70;--warn:#3a2f10;--warnink:#ffe3a1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+main{max-width:720px;margin:0 auto;padding:12px}
+h1{font-size:18px;margin:4px 0}h2{font-size:15px;margin:18px 0 6px}
+.note{background:var(--warn);color:var(--warnink);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+label{font-size:11.5px;color:var(--sub);display:block}
+select{width:100%;font:inherit;padding:7px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.wide{grid-column:1/-1}
+.legend{display:flex;gap:14px;font-size:12.5px;margin:4px 0}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.readout{font-variant-numeric:tabular-nums;font-size:13px;min-height:1.5em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:12px}
+th,td{border-bottom:1px solid var(--line);padding:4px 5px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:8em}
+#summary th:first-child,#summary td:first-child{position:sticky;left:0;background:var(--card)}
+th{color:var(--sub);font-weight:600}
+summary{cursor:pointer;font-weight:600}
+.small{font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+.cond{font-size:12.5px;margin:6px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>SPE M24v 累積比較</h1>
+<div class="note">診断用の計算です。<b>正式採用・承認ではありません。</b>独立検算は未了（自己検査のみ）。F・N3固有の接続は診断候補、F実効2割・N3実効5.5割は高額療養費制度そのものではない簡略診断です。GDPなどは採用基準ではありません。</div>
+
+<div class="card">
+<div class="controls">
+<div><label for="prof">保険料の扱い</label><select id="prof"></select></div>
+<div><label for="ink">13.8兆円の扱い</label><select id="ink"></select></div>
+<div><label for="pen">年金の改定（診断）</label><select id="pen"></select></div>
+<div><label for="ord">海外からの回収順</label><select id="ord"></select></div>
+<div class="wide"><label for="met">指標（兆円・名目。実質GDPは固定価格）</label><select id="met"></select></div>
+<div><label for="cum">時系列</label><select id="cum"><option value="0">年次値</option><option value="1">2027年からの累計</option></select></div>
+<div><label for="dif">比較</label><select id="dif"><option value="0">水準（SQ/F/N3）</option><option value="1">SQとの差</option></select></div>
+</div>
+<p class="cond" id="cond"></p>
+</div>
+
+<div class="card">
+<div class="legend" id="legend"></div>
+<svg id="chart" viewBox="0 0 360 240" role="img" aria-label="年次推移グラフ"></svg>
+<div class="readout" id="readout"></div>
+<div class="scroll"><table id="points"></table></div>
+</div>
+
+<h2>主要指標（選択中の条件）</h2>
+<div class="card scroll"><table id="summary"></table><div class="small">「累計」は2027–2055年の合計、「残高」は2055年末。</div></div>
+
+<h2>13.8兆円：両方式を並べる</h2>
+<div class="card scroll"><table id="inkt"></table></div>
+
+<h2>年金の改定：3方式を並べる</h2>
+<div class="card scroll"><table id="pent"></table></div>
+
+<h2>全年の数値</h2>
+<details class="card"><summary>表を開く（グラフと同じ系列）</summary><div class="scroll"><table id="full"></table></div></details>
+
+<h2>改善の段階ごと（M24p→M24v）</h2>
+<div class="card">
+<div class="note">段階ごとに<b>前提が違います</b>。横に比べて「改善幅」と読まないでください。同じ段階の中のSQ/F/N3だけが同条件です。</div>
+<label for="smet">指標</label><select id="smet"></select>
+<div class="scroll"><table id="stage"></table></div>
+</div>
+
+<h2>条件・出典</h2>
+<details class="card"><summary>固定Commitと前提</summary><div id="src" class="small"></div></details>
+<details class="card"><summary>未採用・限定STOP・未検査</summary><div id="stop" class="small"></div></details>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const POL=[["Q","SQ","var(--q)"],["F","F","var(--f)"],["N","N3","var(--n)"]];
+const PROF={A:"全額保険料・事業主分は賃金へ",B:"全額保険料・事業主分は企業",C:"3割国債＋7割保険料・賃金へ",T:"固定保険料（対照）"};
+const INK={R:"区分のみ（伸びは不変）",G:"医療・介護の伸びを適用"};
+const PEN={"0":"改定なし（現行は固定料率）",C:"未払が出た分だけ（準備金売却後）",A:"毎年の不足分（翌年に上乗せ）"};
+const ORD={P:"同年分は按分（診断本線）",N:"現行の名前順（対照）"};
+const st={prof:"A",ink:"R",pen:"0",ord:"P"};
+const caseId=(s,p)=>s.ord==="N"?(s.prof==="A"&&s.ink==="R"&&s.pen==="0"?(p==="Q"?"URPQ_M24u":"K"+p+"R0"):null):s.prof+p+s.ink+s.pen;
+const has=s=>POL.every(([p])=>caseId(s,p)&&D.cases[caseId(s,p)]);
+const OPTS={prof:PROF,ink:INK,pen:PEN,ord:ORD};
+function fillControls(){
+  for(const [key,map] of Object.entries(OPTS)){
+    const el=$(key);el.innerHTML="";
+    for(const [v,l] of Object.entries(map)){
+      const o=document.createElement("option");o.value=v;o.textContent=l;
+      if(!has({...st,[key]:v}))o.textContent=l+"（この組合せは未計算）";
+      el.appendChild(o);
+    }
+    el.value=st[key];
+  }
+}
+function onPick(key){
+  const next={...st,[key]:$(key).value};
+  if(!has(next)){ // move the other selectors to the nearest computed combination
+    const pools={prof:Object.keys(PROF),ink:Object.keys(INK),pen:Object.keys(PEN),ord:["P","N"]};
+    let best=null,score=-1;
+    for(const prof of pools.prof)for(const ink of pools.ink)for(const pen of pools.pen)for(const ord of pools.ord){
+      const c={prof,ink,pen,ord};if(c[key]!==next[key]||!has(c))continue;
+      const n=Object.keys(c).filter(k=>c[k]===next[k]).length;if(n>score){best=c;score=n}
+    }
+    if(best)Object.assign(next,best);
+  }
+  Object.assign(st,next);draw();
+}
+const metric=()=>D.metrics.find(m=>m.key===$("met").value);
+function series(s,p,m,cum,dif){
+  const id=caseId(s,p);if(!id||!D.cases[id])return null;
+  const get=i=>{const a=D.cases[i][m.key];if(!a)return null;if(!cum)return a.slice();let t=0,bad=false;return a.map(v=>{if(v===null)bad=true;t+=v||0;return bad?null:t})};
+  const a=get(id);if(!a)return null;
+  if(!dif)return a;
+  const b=get(caseId(s,"Q"));return a.map((v,i)=>v===null||b[i]===null?null:v-b[i]);
+}
+const fmt=(v,d=1)=>v===null||v===undefined||!isFinite(v)?"—":(Math.abs(v)<0.05&&d===1?"0.0":v.toLocaleString("ja-JP",{minimumFractionDigits:d,maximumFractionDigits:d}));
+const signed=v=>v===null?"—":(v>0.05?"+":"")+fmt(v);
+function ticks(lo,hi){const span=hi-lo||1,raw=span/4,mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(x=>x*mag).find(x=>x>=raw);const out=[];for(let v=Math.floor(lo/step)*step;v<=hi+step*.999;v+=step)out.push(+v.toFixed(10));return out}
+let cur={};
+function draw(){
+  fillControls();
+  const m=metric(),cumAllowed=m.kind==="flow";
+  if(!cumAllowed)$("cum").value="0";$("cum").disabled=!cumAllowed;
+  const cum=$("cum").value==="1",dif=$("dif").value==="1";
+  const list=POL.filter(([p])=>!(dif&&p==="Q")).map(([p,n,c])=>({p,n:dif?n+"−SQ":n,c,v:series(st,p,m,cum,dif)})).filter(x=>x.v);
+  cur={m,cum,dif,list};
+  $("cond").textContent=`表示中：${PROF[st.prof]}／13.8兆は${INK[st.ink]}／年金は${PEN[st.pen]}／回収順は${ORD[st.ord]}`;
+  $("legend").innerHTML=list.map(x=>`<span><i style="background:${x.c}"></i>${x.n}</span>`).join("");
+  const svg=$("chart"),W=360,H=240,L=46,R=30,T=10,B=22;
+  const all=list.flatMap(x=>x.v).filter(v=>v!==null);
+  if(!all.length){svg.innerHTML=`<text x="180" y="120" text-anchor="middle" fill="var(--sub)">この指標はこの条件では出力がありません</text>`;$("readout").textContent="";}
+  else{
+    let lo=Math.min(...all),hi=Math.max(...all);if(dif){lo=Math.min(lo,0);hi=Math.max(hi,0)}
+    if(hi-lo<1e-9){hi=lo+1}
+    const tk=ticks(lo,hi);lo=tk[0];hi=tk[tk.length-1];
+    const X=i=>L+i*(W-L-R)/(D.years.length-1),Y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
+    let g="";
+    for(const t of tk)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-width="${t===0?1.5:.8}"/><text x="${L-4}" y="${Y(t)+3.5}" text-anchor="end" font-size="10" fill="var(--sub)">${t.toLocaleString("ja-JP")}</text>`;
+    for(const y of [2027,2035,2045,2055])g+=`<text x="${X(y-2027)}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--sub)">${y}</text>`;
+    for(const x of list){let d="",pen=false;x.v.forEach((v,i)=>{if(v===null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(2)+" "+Y(v).toFixed(2);pen=true});
+      g+=`<path d="${d}" fill="none" stroke="${x.c}" stroke-width="2" stroke-linejoin="round" data-pol="${x.p}"/>`}
+    const ends=list.map(x=>({x,y:x.v[x.v.length-1]===null?null:Y(x.v[x.v.length-1])})).filter(e=>e.y!==null).sort((a,b)=>a.y-b.y);
+    for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<11)ends[i].y=ends[i-1].y+11;
+    for(const e of ends)g+=`<text x="${W-R+3}" y="${e.y+3.5}" font-size="9.5" fill="var(--ink)">${e.x.n.replace("−SQ","差")}</text>`;
+    g+=`<line id="cross" y1="${T}" y2="${H-B}" x1="-9" x2="-9" stroke="var(--sub)" stroke-dasharray="3 3"/>`;
+    svg.innerHTML=g;
+    const show=i=>{$("cross").setAttribute("x1",X(i));$("cross").setAttribute("x2",X(i));$("readout").textContent=`${D.years[i]}年　`+list.map(x=>`${x.n} ${fmt(x.v[i])}`).join("　")};
+    svg.onpointermove=svg.onpointerdown=ev=>{const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)*W/r.width;show(Math.max(0,Math.min(D.years.length-1,Math.round((px-L)/(W-L-R)*(D.years.length-1)))))};
+    show(D.years.length-1);
+  }
+  const pick=[2027,2033,2036,2040,2055];
+  $("points").innerHTML=`<tr><th>${m.label}</th>${pick.map(y=>`<th>${y}</th>`).join("")}</tr>`+list.map(x=>`<tr><td>${x.n}</td>${pick.map(y=>`<td>${fmt(x.v[y-2027])}</td>`).join("")}</tr>`).join("");
+  $("full").innerHTML=`<tr><th>年</th>${list.map(x=>`<th>${x.n}</th>`).join("")}</tr>`+D.years.map((y,i)=>`<tr><td>${y}</td>${list.map(x=>`<td>${fmt(x.v[i],2)}</td>`).join("")}</tr>`).join("");
+  tables();
+}
+const SUM=[["real_gdp","実質GDP 累計"],["nominal_gdp","名目GDP 累計"],["household_consumption","家計消費 累計"],["household_disposable_income","可処分所得 累計"],["tax_all_to_government","税収（受取）累計"],["premium_household","保険料・家計 累計"],["premium_employer","保険料・事業主 累計"],["patient_charge","窓口負担 累計"],["benefit_total","社会保険給付 累計"],["public_funding","公費 累計"],["business_investment","企業投資 累計"],["exports","輸出 累計"],["row_old_claims_paid_total","海外の旧債権支払 累計"],["fund_deposits","基金の預金 残高"],["fund_unpaid","基金の未払 残高"],["government_debt","政府債務（国・地方）残高"],["government_unpaid","政府の未払 残高"],["row_export_claims_close","輸出の未回収 残高"]];
+function total(id,key){if(!id||!D.cases[id]||!D.cases[id][key])return null;const a=D.cases[id][key],m=D.metrics.find(x=>x.key===key);if(m.kind==="stock")return a[a.length-1];return a.some(v=>v===null)?null:a.reduce((s,v)=>s+v,0)}
+function tables(){
+  $("summary").innerHTML=`<tr><th>指標</th><th>SQ</th><th>F</th><th>N3</th><th>F−SQ</th><th>N3−SQ</th></tr>`+SUM.map(([k,l])=>{const v=POL.map(([p])=>total(caseId(st,p),k));const d=i=>v[i]===null||v[0]===null?null:v[i]-v[0];return `<tr><td>${l}</td>${v.map(x=>`<td>${fmt(x)}</td>`).join("")}<td>${signed(d(1))}</td><td>${signed(d(2))}</td></tr>`}).join("");
+  const side=(el,key,map,rows)=>{const cols=Object.keys(map).filter(v=>has({...st,ord:"P",[key]:v}));
+    let h=`<tr><th>指標（回収順は按分）</th>${cols.map(c=>`<th>${({R:"区分のみ",G:"伸び適用","0":"なし",C:"未払分",A:"不足分"})[c]}</th>`).join("")}</tr>`;
+    for(const [k,l] of rows)for(const [p,n] of POL)h+=`<tr><td>${l}・${n}</td>${cols.map(c=>`<td>${fmt(total(caseId({...st,ord:"P",[key]:c},p),k))}</td>`).join("")}</tr>`;
+    $(el).innerHTML=h};
+  side("inkt","ink",INK,[["real_gdp","実質GDP累計"],["household_consumption","消費累計"],["patient_charge","窓口負担累計"],["benefit_medical_care","医療介護給付累計"],["fund_unpaid","基金未払2055"]]);
+  side("pent","pen",PEN,[["pension_unpaid","年金未払2055"],["revision_pension","年金の上乗せ保険料累計"],["pension_bond_sale","年金の国債売却累計"],["household_consumption","消費累計"],["real_gdp","実質GDP累計"]]);
+}
+function stage(){
+  const m=$("smet").value;
+  $("stage").innerHTML=`<tr><th>段階と前提</th><th>SQ</th><th>F</th><th>N3</th></tr>`+D.stages.map(s=>`<tr><td><b>${s.id}</b> ${s.label}</td>${["SQ","F","N3"].map(p=>`<td>${fmt(s.values[p]?s.values[p][m]??null:null)}</td>`).join("")}</tr>`).join("");
+}
+$("met").innerHTML=D.metrics.map(m=>`<option value="${m.key}">${m.group}｜${m.label}</option>`).join("");
+$("smet").innerHTML=D.stage_metrics.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join("");
+for(const k of Object.keys(OPTS))$(k).onchange=()=>onPick(k);
+for(const k of ["met","cum","dif"])$(k).onchange=draw;
+$("smet").onchange=stage;
+$("src").innerHTML=D.sources.map(x=>`<p>${x}</p>`).join("");
+$("stop").innerHTML=D.stops.map(x=>`<p>・${x}</p>`).join("");
+draw();stage();
+window.__spe={D,st,series,caseId,total,draw,cur:()=>cur,has};
+</script>
+</body>
+</html>

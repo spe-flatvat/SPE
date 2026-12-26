@@ -1,0 +1,11 @@
+id,check,status,note
+UI1,initial view = SQ/F/N3 same conditions (full premium / REL / no pension revision / pro-rata),PASS,{"st":{"prof":"A";"ink":"R";"pen":"0";"ord":"P"};"met":"real_gdp"}
+UI2,embedded values = CSV (missing stays missing; never zero-filled),PASS,48807 values; 0 differ; 58 missing
+UI3,year table on screen = CSV (values; cumulative; policy minus SQ),PASS,378 views; 17 condition sets; 27405 cells; 0 differ
+UI4,graph line vertices, read back through the axis, = CSV,PASS,27405 points; 0 differ
+UI5,summary table = cumulative CSV,PASS,18 rows; 0 differ
+UI6,stage table has every stage,PASS,10
+UI7,no horizontal page overflow at 390 px (wide tables scroll inside their card),PASS,390/390
+UI8,pointer on the graph shows the year readout,PASS,2032年　SQ 3;456.7　F 3;470.3　N3 3;451.6
+UI9,selecting a profile with no such pension/order combination moves to a computed one,PASS,{"prof":"B";"ink":"R";"pen":"C";"ord":"P";"has":true}
+UI10,no script error or warning; no network request; no external resource,PASS,errors 0 requests 0 

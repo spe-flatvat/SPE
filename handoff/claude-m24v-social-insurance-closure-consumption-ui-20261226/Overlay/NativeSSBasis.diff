@@ -1,0 +1,48 @@
+--- a/NativeSSBasis.py
++++ b/NativeSSBasis.py
+@@ -92,6 +92,34 @@
+     return d
+ 
+ 
++def inkind_id():
++    """M24v (default OFF): treatment of the in-kind the fiscal bridge left inside 'other benefits' (13.8 at FY2024)."""
++    v = os.getenv("SPE_SS_INKIND_ID", "")
++    if v not in ("", "REL", "GRW"):
++        raise ValueError("SPE_SS_INKIND_ID must be REL, GRW or unset")
++    if v and not ledger_on():
++        raise ValueError("SPE_SS_INKIND_ID needs the SNA_SS composition")
++    if v and residual_oth():
++        raise ValueError("SPE_SS_INKIND_ID and SPE_SS_RESIDUAL_INKIND=OTH exclude each other")
++    return v
++
++
++def reclass_anchor(anchor, table):
++    """GRW: move the artifact in-kind into medical / care at the anchor, so it grows with those functions."""
++    if inkind_id() != "GRW":
++        return anchor
++    if os.getenv("SPE_SS_BRIDGE") == "BUDGET_LEVEL":
++        raise ValueError("GRW is not defined on the budget-level bridge")
++    d = anchor.copy()
++    residual = float(d.loc["SOCIAL_SECURITY", "other_benefits"]) * (1.0 - _cash_part())
++    for item, scheme in (("medical", "MED"), ("care", "LTC")):
++        delta = float(table.loc[scheme, "inkind_market_share"]) * residual
++        for scope in ("SOCIAL_SECURITY", "GENERAL_GOVERNMENT"):
++            d.loc[scope, item] += delta
++            d.loc[scope, "other_benefits"] -= delta
++    return d
++
++
+ def cash_part_of_other():
+     """Share of cash in the funds' 'other benefits' item at FY2024.
+ 
+@@ -99,6 +127,10 @@
+     ss_cash 62.1978, ss_kind 51.6146; pension 57.8528 (ILO FY2024); medical / care = ss_kind x 44.6 / 80.4, x 14.3 / 80.4.
+     The run-time tree does not materialise that file, so the four source figures are held here and re-checked after the run.
+     """
++    return 1.0 if inkind_id() == "GRW" else _cash_part()
++
++
++def _cash_part():
+     cash, kind, pension = 62.1978, 51.6146, 57.8528
+     medical, care = kind * 44.6 / 80.4, kind * 14.3 / 80.4
+     return (cash - pension) / (cash + kind - pension - medical - care)

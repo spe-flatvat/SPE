@@ -1,0 +1,92 @@
+--- a/NativeSSBurden.py
++++ b/NativeSSBurden.py
+@@ -8,6 +8,9 @@
+ SPE_SS_COPAY_RETURN=KEEP             sensitivity: the funds keep the saving.  Unset: the saving goes back to the payers
+                                      by the present financing mix (public money and premiums).
+ SPE_N3_PREMIUM_RELIEF=T30 | T40      N3 household relief, borrowing the F rates (diagnostic, treasury funded, from 2027).
++SPE_SS_PENSION_REVISION=CASH | ACCR  M24v diagnostic (current law fixes the pension rate): pension and other schemes.
++                                     CASH: add-on = last year-end unpaid that this year's reserve sale cannot cover.
++                                     ACCR: add-on(t) = max(0, add-on(t-1) + accrued outlays - accrued receipts)(t-1).
+ SPE_SS_EMPLOYER_INCIDENCE=FIRM       the change in private employers' premiums stays with the firm (labour cost, profit);
+                                      unset: the fixed model's full pass-through to cash wages.
+ """
+@@ -15,6 +18,7 @@
+ from math import fsum
+ 
+ from NativeSSPolicy import RELIEF
++import NativeSSBasis
+ 
+ SCHEMES = ("PEN", "MED", "LTC", "OTH")
+ PATIENT_NOW = 0.146                          # MHLW FY2023: effective benefit rate 85.4%
+@@ -34,7 +38,10 @@
+ def settings():
+     s = dict(revision=_get("SPE_SS_PREMIUM_REVISION", TREASURY), copay=_get("SPE_SS_COPAY", COPAY),
+              keep=_get("SPE_SS_COPAY_RETURN", ("KEEP",)), n3relief=_get("SPE_N3_PREMIUM_RELIEF", ("T30", "T40")),
+-             firm=_get("SPE_SS_EMPLOYER_INCIDENCE", ("FIRM",)))
++             firm=_get("SPE_SS_EMPLOYER_INCIDENCE", ("FIRM",)),
++             pension=_get("SPE_SS_PENSION_REVISION", ("CASH", "ACCR")))
++    if s["pension"] and not s["revision"]:
++        raise ValueError("SPE_SS_PENSION_REVISION needs SPE_SS_PREMIUM_REVISION (it sets the treasury share)")
+     policy = os.getenv("SPE_NATIVE_TAX_POLICY", "")
+     if s["copay"] and policy != {"F20": "F", "N55": "N3"}[s["copay"]]:
+         raise ValueError("SPE_SS_COPAY does not match the policy route")
+@@ -56,7 +63,22 @@
+     return bool(s["revision"] or s["copay"] or s["n3relief"])
+ 
+ 
+-def apply(rules, year, revision_total, shares, hh_ratio):
++def other_schemes(year, previous_ledger, previous_total, arrears, reserve_draw):
++    """M24v: pension / other revision, symmetric with MED / LTC.  Past arrears are never added twice."""
++    rule, out = settings()["pension"], {}
++    for k in ("PEN", "OTH"):
++        name = "SS_" + k
++        if rule == "ACCR":
++            paid_out = fsum(a for _, p, q, _, a, _ in previous_ledger if p == name)
++            received = fsum(a for _, p, q, _, a, _ in previous_ledger if q == name)
++            out[k] = max(0.0, previous_total.get(k, 0.0) + paid_out - received)
++        else:
++            unpaid = fsum(x["out"] for x in arrears if x["payer"] == name)
++            out[k] = max(0.0, unpaid - (reserve_draw if k == "PEN" else 0.0))
++    return out
++
++
++def apply(rules, year, revision_total, shares, hh_ratio, kappa=None):
+     """Change the year's fiscal rows in place; return who pays how much more or less, by scheme."""
+     s = settings()
+     ss, central = rules["SOCIAL_SECURITY"], rules["CENTRAL"]
+@@ -64,17 +86,22 @@
+     hh = dict.fromkeys(SCHEMES, 0.0)
+     emp = dict.fromkeys(SCHEMES, 0.0)
+     state = dict.fromkeys(SCHEMES, 0.0)
+-    total = {k: (revision_total.get(k, 0.0) if s["revision"] else 0.0) for k in ("MED", "LTC")}
++    revised = SCHEMES if s["pension"] else ("MED", "LTC")
++    total = {k: (revision_total.get(k, 0.0) if s["revision"] else 0.0) for k in revised}
+     theta = TREASURY.get(s["revision"], 0.0)
+     for k, t in total.items():
+         hh[k] += t * (1.0 - theta) / 2.0
+         emp[k] += t * (1.0 - theta) / 2.0
+         state[k] += t * theta
+     medical, share, delta, public, premium = ss["medical"], PATIENT_NOW, 0.0, 0.0, 0.0
++    inkind = NativeSSBasis.inkind_id()
++    identified = 0.0
++    if inkind == "REL":   # label only: growth unchanged, but the identified medical share enters the co-pay base
++        identified = (float(shares.loc["MED", "inkind_market_share"]) * ss["other_benefits"] * (1.0 - kappa))
+     if s["copay"]:
+         target, first, years = COPAY[s["copay"]]
+         share = PATIENT_NOW + (target - PATIENT_NOW) * min(1.0, max(0.0, (year - first + 1) / years))
+-        delta = medical * (share - PATIENT_NOW) / (1.0 - PATIENT_NOW)
++        delta = (medical + identified) * (share - PATIENT_NOW) / (1.0 - PATIENT_NOW)
+         ss["medical"] = medical - delta
+         if not s["keep"]:
+             public = delta * PUBLIC_OF_BENEFIT
+@@ -100,6 +127,10 @@
+     row = dict(year=year, revision_total_MED=total["MED"], revision_total_LTC=total["LTC"], revision_treasury_share=theta,
+                patient_share=share, medical_benefit_before=medical, patient_extra=delta, copay_public_return=public,
+                copay_premium_return=premium, relief=fsum(relief.values()), base_contributions=base)
++    if s["pension"]:
++        row.update(revision_total_PEN=total["PEN"], revision_total_OTH=total["OTH"])
++    if inkind:
++        row.update(inkind_identified_medical=identified)
+     for k in SCHEMES:
+         row.update({"household_change_" + k: hh[k], "employer_change_" + k: emp[k], "treasury_change_" + k: state[k]})
+     return row

@@ -1,0 +1,11 @@
+id,expectation,verdict,observed
+E1,全OFFはM24uとバイト一致,PASS,6ケース全CSV一致（URPQ・WRPF・WRPN・TSQ・TSF・ROQ）
+E2,RELはSQの数値を変えない,PASS,95/95ファイル一致
+E3,RELでF・N3の窓口追加負担が約2〜4割増,PASS,2055年の比 F 1.33／N3 1.33
+E4,GRWはRELより2055年の医療介護支出と保険料が大きい,PASS,SQ 支出+3.6兆／保険料+2.1兆（差は小さい）
+E5,CASHの上乗せ開始は2039年以降,PASS,SQ・Fとも2045年
+E6,年金未払2055が改定なしの半分未満,PASS,SQ 163→CASH 17.8／ACCR 23.2
+E7,ACCRは準備金売却がCASHより少ない,FAIL,どちらも累計70兆（売却可能枠を使い切る）。ACCRは売却の時期が後ろにずれるだけ
+E8,年金改定で30年累計の消費が減る,FAIL,CASHは+1.4（SQ）+1.8（F）で増加。ACCRは-7.7／-8.0。可処分所得はCASH・ACCRともSQ約145兆・F約137〜153兆減
+E9,OTHの改定はゼロ,PASS,48本全年ゼロ
+E10,主体間の合計が一致し資金を作らない,PASS,検査U1ほか

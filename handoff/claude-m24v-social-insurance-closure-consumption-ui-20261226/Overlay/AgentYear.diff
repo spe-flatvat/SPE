@@ -1,0 +1,33 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -602,6 +602,9 @@
+     fa=fa.loc[(fa.year==2026)&(fa.condition=="C")&(fa.variant=="CENTRAL_ESTIMATE")].set_index("scope")
+     import NativeSSBasis
+     fa=NativeSSBasis.bridge_anchor(fa)   # M24s: unchanged unless SPE_SS_BRIDGE=SAME_BASIS
++    if NativeSSBasis.inkind_id():   # M24v (default OFF)
++        import CashBridge
++        fa=NativeSSBasis.reclass_anchor(fa,CashBridge.SHARES)
+     ss_kappa=NativeSSBasis.cash_part_of_other() if NativeSSBasis.ledger_on() else None
+     assert set(SCOPES)<=set(fa.index)
+     opts=a.native_options
+@@ -1206,7 +1209,10 @@
+                     total = {}
+                     if NativeSSBurden.settings()["revision"] and year >= NativeSSBurden.REVISION_FIRST:
+                         total = NativeSSFinance.premium_quote(year,state.cash_result["ledger"],ss_revision_total)
+-                    ss_burden_row = NativeSSBurden.apply(rules,year,total,CashBridge.SHARES,hh_ratio)
++                        if NativeSSBurden.settings()["pension"]:   # M24v (default OFF)
++                            total.update(NativeSSBurden.other_schemes(year,state.cash_result["ledger"],ss_revision_total,
++                                state.cash_state["arrears"],pen_quote["draw"] if pen_quote else 0.))
++                    ss_burden_row = NativeSSBurden.apply(rules,year,total,CashBridge.SHARES,hh_ratio,ss_kappa)
+                 ss_comp = None
+                 if NativeSSBasis.ledger_on():
+                     if NativeSSFinance.benefit_link_on():
+@@ -1836,7 +1842,7 @@
+             if NativeSSBurden.enabled():
+                 burden = trial.ss_burden_obs
+                 assert burden["year"] == year
+-                ss_revision_total = {k:burden["revision_total_"+k] for k in ("MED","LTC")}
++                ss_revision_total = {k:burden["revision_total_"+k] for k in NativeSSBurden.SCHEMES if "revision_total_"+k in burden}
+                 ss_burden_rows.append(dict(burden, employer_firm_borne=float(trial.I.loc[year,"ss_firm_emp"]) if "ss_firm_emp" in trial.I.columns else 0.0,
+                                            patient_charge_total=trial.patient_claim))
+             if ss_quote is not None:

@@ -1,0 +1,222 @@
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -1,4 +1,5 @@
+ """Scoped FIN bridge. Reserves and equity are diagnostic state, not ledger money."""
++import math
+ import os
+ 
+ import pandas as pd
+@@ -36,6 +37,7 @@
+     equity = equity_ratio * (loans + bonds + reserves)
+     session = Session(params, initial_state(equity, reserves, deposits, hh, nfc, bonds))
+     session.s["other_loans"] = loans - hh - nfc
++    session.fin_other_open = ledger.A["FIN"]["OTHER"]   # M24y: baseline for bonds bought from the pension reserve
+     return session
+ 
+ 
+@@ -116,6 +118,24 @@
+     import NativePayPolicy
+     if "PRINCIPAL_JUNIOR" in NativePayPolicy.orders():
+         x["nfc_funds"] = max(0., x["nfc_funds"] - NativePayPolicy.unpaid_before_principal(trial.cash_result["ledger"]))
++    # M24y (default OFF): bank capital on a closed basis, and partial approval above the borrower limit
++    import NativeClosure
++    if NativeClosure.on("SPE_BANK_CFC"):
++        x["retention_fin"] -= fin["cfc"]
++    if NativeClosure.on("SPE_BANK_RECV"):
++        unpaid = math.fsum(a - p for _, payer, payee, _, a, p in trial.cash_result["ledger"] if payee == "FIN" and payer != "FIN")
++        later = math.fsum(rows[-1] for _, payer, payee, _, *rows in trial.cash_result["repayments"] if payee == "FIN" and payer != "FIN")
++        x["retention_fin"] -= unpaid - later
++    if NativeClosure.on("SPE_BANK_BOOK"):
++        from fin_sector import get
++        book = trial.fin_sector_book
++        insurer = get(book,"INS_PENSION","BOND","A")
++        if os.getenv("SPE_INS_PENSION") and getattr(trial,"gov_plan",None) is not None:
++            from NativePension import BASE_BOND   # later insurer purchases are already outside the bank's bonds
++            insurer = BASE_BOND
++        x["book_adjust"] = -get(book,"BOJ","BOND","A") - insurer + ledger.A["FIN"]["OTHER"] - session.fin_other_open
++    if NativeClosure.on("SPE_BANK_PARTIAL"):
++        x["partial_cap"] = max(0., row["CFP_maintenance_demand"])
+     allocation=trial.cash_result.get("sector_coupon")
+     if allocation:
+         # No second cash payment: restrict the identified subsidiaries' actual
+@@ -248,7 +268,7 @@
+                   legacy_loan_net_hh=x["d_loans_hh_exist"],
+                   legacy_loan_net_nfc=x["d_loans_nfc_exist"],
+                   legacy_deposit_net=x["d_deposits_exist"], bond_net=x["d_bonds_exist"],
+-                  opening_due_hh=base["arrears_hh"], opening_due_nfc=base["arrears_nfc"],
++                  opening_due_hh=base["arrears_hh"], opening_due_nfc=base["arrears_nfc"] - outcome.get("refi_nfc", 0.),
+                   repayment_funds_hh=x["hh_funds"], repayment_funds_nfc=x["nfc_funds"],
+                   screening_base_nfc=x["nfc_base"], screening_base_hh=x["hh_income"],
+                   legacy_open_nfc=base["loans_nfc"]-base["inc_nfc"],
+--- a/fin_credit.py
++++ b/fin_credit.py
+@@ -18,6 +18,12 @@
+     demand_hh, demand_nfc, hh_income, nfc_base, hh_funds, nfc_funds. Returns (out, new_state); inputs not mutated."""
+     p = {**P0, **p}; s = deepcopy(s)
+     reserve_open = s["reserves"]
++    import NativeClosure   # M24y (default OFF)
++    refi_nfc = 0.
++    npl_rs_open = NativeClosure.rescheduled_not_due(s)
++    npl_open_nfc = s["arrears_nfc"] + npl_rs_open
++    if NativeClosure.on("SPE_BANK_REFI") and "cohort_year" in x:
++        refi_nfc = NativeClosure.refinance(s, p["lev_nfc"], p["maturity"], x["cohort_year"])
+     for k in ("d_loans_hh_exist", "d_loans_nfc_exist", "d_bonds_exist", "d_deposits_exist", "cash_net_fin", "retention_fin", "div_declared_fin", "demand_hh", "demand_nfc", "hh_income", "nfc_base", "hh_funds", "nfc_funds"):
+         if k not in x: raise KeyError(k)
+     if min(x["demand_hh"], x["demand_nfc"], x["div_declared_fin"], x["hh_funds"], x["nfc_funds"]) < 0: raise ValueError("negative amount where non-negative required")
+@@ -48,12 +54,14 @@
+     paid_nfc, arr_nfc, sched_nfc = contracts["nfc"]
+     prin_hh = min(paid_hh, s["inc_hh"]); prin_nfc = min(paid_nfc, s["inc_nfc"])    # principal destroyed with deposits
+     s["inc_hh"] -= prin_hh; s["inc_nfc"] -= prin_nfc; s["loans_hh"] -= prin_hh; s["loans_nfc"] -= prin_nfc; s["deposits"] -= prin_hh + prin_nfc
+-    new_arrears = max(0.0, arr_hh - s["arrears_hh"]) + max(0.0, arr_nfc - s["arrears_nfc"]); s["arrears_hh"] = arr_hh; s["arrears_nfc"] = arr_nfc
++    rs_close = NativeClosure.rescheduled_not_due(s)
++    # rescheduled (not yet due) principal stays non-performing: a new contract is not a cure and earns no provision release
++    new_arrears = max(0.0, arr_hh - s["arrears_hh"]) + max(0.0, arr_nfc + rs_close - npl_open_nfc); s["arrears_hh"] = arr_hh; s["arrears_nfc"] = arr_nfc
+     prior_provision = s["provision"]
+     if "loss_other_target" in x:
+         from NativeLoss import replacement_provision
+         effect, private_provision, s["provision"] = replacement_provision(
+-            s["equity"], prior_provision, arr_hh + arr_nfc, x["loss_other_target"])
++            s["equity"], prior_provision, arr_hh + arr_nfc + rs_close, x["loss_other_target"])
+         provision = effect["provision_change"]
+         equity_screen = effect["equity_after"]
+     else:
+@@ -62,8 +70,15 @@
+         equity_screen = s["equity"] - provision
+     # screening
+     s["other_loans"] = x.get("other_loans", s.get("other_loans", 0.))
+-    assets_pre = s["loans_hh"] + s["loans_nfc"] + s["bonds"] + s["reserves"] + s["other_loans"]
++    book_adjust = x.get("book_adjust", 0.)   # M24y: non-bank bond holdings out, bought pension assets in (0 when OFF)
++    assets_pre = s["loans_hh"] + s["loans_nfc"] + s["bonds"] + s["reserves"] + s["other_loans"] + book_adjust
+     cap_hh = max(0.0, p["lev_hh"] * x["hh_income"] - s["loans_hh"]); cap_nfc = max(0.0, p["lev_nfc"] * max(0.0, x["nfc_base"]) - s["loans_nfc"])
++    nfc_limit = p["lev_nfc"] * max(0.0, x["nfc_base"]); partial = 0.
++    if x.get("partial_cap") is not None:
++        # floor on the room, on both sides of the limit (monotone): redraw up to min(principal repaid, maintenance)
++        floor = max(0.0, min(prin_nfc, x["partial_cap"]))
++        if floor > nfc_limit - s["loans_nfc"]:
++            partial = floor; nfc_limit = s["loans_nfc"] + floor; cap_nfc = floor
+     a_hh = min(x["demand_hh"], cap_hh); a_nfc = min(x["demand_nfc"], cap_nfc); borrower_limited = (a_hh < x["demand_hh"]) or (a_nfc < x["demand_nfc"])
+     cap_capital = max(0.0, equity_screen / p["k_min"] - assets_pre) if p["k_min"] > 0 else float("inf")
+     encumbered = p["leak"] * x.get("foreign_bank_stock",0.) + x.get("gov_purchase_encumbrance",0.)
+@@ -87,8 +102,8 @@
+     if "choice_mode" in x:
+         from NativeChoice import portfolio
+         raw_liquidity = s["reserves"] - encumbered - p["liq_min"] * s["deposits"]
+-        x = dict(x, signed_debt_room=p["lev_nfc"] * x["nfc_base"] - s["loans_nfc"],
+-                 debt_nfc_at_screen=s["loans_nfc"], debt_nfc_limit=p["lev_nfc"] * x["nfc_base"])
++        x = dict(x, signed_debt_room=(nfc_limit if partial else p["lev_nfc"] * x["nfc_base"]) - s["loans_nfc"],
++                 debt_nfc_at_screen=s["loans_nfc"], debt_nfc_limit=nfc_limit if partial else p["lev_nfc"] * x["nfc_base"])
+         approved, trace, meta = portfolio(x, p, assets_pre, equity_screen, raw_liquidity,
+                                           {"HH":cap_hh,"NFC":cap_nfc})
+         a_hh, a_nfc = approved["HH"], approved["NFC"]
+@@ -114,7 +129,7 @@
+     net_int_new = interest_new - dep_int_new
+     # capital-constrained dividends; unpaid dividends are payable (never cancelled)
+     pre_equity = s["equity"] + x["retention_fin"] + x["div_declared_fin"] + net_int_new - provision      # before paying dividends
+-    assets_post = s["loans_hh"] + s["loans_nfc"] + s["bonds"] + s["reserves"] + s["other_loans"]
++    assets_post = s["loans_hh"] + s["loans_nfc"] + s["bonds"] + s["reserves"] + s["other_loans"] + book_adjust
+     headroom = max(0.0, pre_equity - p["k_min"] * assets_post)
+     due_div = x["div_declared_fin"] + s["div_payable"]
+     div_limit = min(due_div, headroom)
+@@ -143,6 +158,11 @@
+                reserve_leak_memo=leak, net_interest_new=net_int_new, fisim_margin_not_added=0.0, dividends_declared=x["div_declared_fin"], dividends_paid=div_paid, dividend_limit=div_limit, dividends_payable_close=s["div_payable"],
+                equity_close=s["equity"], reserves_close=s["reserves"], deposits_close=s["deposits"], loans_hh_close=s["loans_hh"], loans_nfc_close=s["loans_nfc"], bonds_close=s["bonds"],
+                incremental_loans_close=s["inc_hh"] + s["inc_nfc"], assets_close=assets_post, capital_ratio=s["equity"] / assets_post if assets_post else float("nan"), liquidity_ratio=s["reserves"] / s["deposits"] if s["deposits"] else float("nan"))
++    if NativeClosure.on("SPE_BANK_REFI"):
++        s["refi_prior"] = dict(base=x["nfc_base"], cash=x.get("signed_operating_cash", x["nfc_funds"]))
++    if any(NativeClosure.on(k) for k in NativeClosure.FLAGS):   # no extra columns when every switch is off
++        out.update(refi_nfc=refi_nfc, rescheduled_not_due_nfc=NativeClosure.rescheduled_not_due(s), partial_limit_nfc=partial,
++                   book_adjust=book_adjust)
+     if x.get("bank_cb_mode"):
+         out.update(signed_liquidity_at_screen=signed_liq,
+                    signed_capital_at_screen=equity_screen-p["k_min"]*assets_pre,
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -1519,7 +1519,11 @@
+                 from credit_engine import cohort_step, cohort_new
+                 from fin_credit import P0
+                 credit_parameters={**P0,**credit_session.p}
+-                due, _ = cohort_step(credit_session.s.get("cohorts_nfc",cohort_new()),year,0.,0.,
++                import NativeClosure   # M24y: the debt due after refinancing (default OFF: state unchanged)
++                refi_opening = deepcopy(credit_session.s)
++                if NativeClosure.on("SPE_BANK_REFI"):
++                    NativeClosure.refinance(refi_opening, credit_parameters["lev_nfc"], credit_parameters["maturity"], year)
++                due, _ = cohort_step(refi_opening.get("cohorts_nfc",cohort_new()),year,0.,0.,
+                     int(credit_parameters["maturity"]),credit_parameters["loss_given_arrears"])
+                 nfc_due = due["due_total"]
+                 principal_index=credit_offset+3
+--- /dev/null
++++ b/NativeClosure.py
+@@ -0,0 +1,73 @@
++"""M24y: closing the bank account used by the credit screen, refinancing of overdue NFC principal and partial approval
++for a borrower above its limit.  Every switch is default OFF and acts on the common bank route; none reads the policy.
++
++SPE_BANK_CFC=NET            accounting correction: consumption of fixed capital is not retained as bank equity.  The fixed
++                            engine books gross retention (incl. CFC) into the equity used by the capital screen.
++SPE_BANK_BOOK=BANK_ONLY     accounting correction: the capital screen's assets are the bank book.  Government bonds held by
++                            the central bank and by insurers are removed (the former are already on the bank side as
++                            reserves), bonds bought from the pension reserve (FIN OTHER) are added.
++SPE_BANK_RECV=EXCLUDE       valuation bound (not a correction): income accrued to FIN with no cash from the payer is not
++                            counted as bank capital.  Current receivables are deducted, later cash receipts added back.
++SPE_BANK_REFI=VIABLE        contract sensitivity: at the opening of a year, overdue NFC principal is repaid by a new loan
++                            (no cash moves; old claim down, new claim up by the same amount) only if last year's debt was
++                            within the borrower limit and only up to maturity x last year's operating cash less the loans
++                            not yet due.  The amount stays a non-performing (rescheduled) stock for provisioning.
++SPE_BANK_PARTIAL=MAINTENANCE contract sensitivity: a borrower may always draw up to the smaller of the principal it repaid
++                            this year and this year's maintenance investment demand, even when its room under the income
++                            multiple is smaller or negative (debt does not rise above opening less repayment plus redraw).
++                            The repayment-capacity and bank capacity tests still apply.
++"""
++import math
++import os
++
++FLAGS = dict(SPE_BANK_CFC="NET", SPE_BANK_BOOK="BANK_ONLY", SPE_BANK_RECV="EXCLUDE", SPE_BANK_REFI="VIABLE",
++             SPE_BANK_PARTIAL="MAINTENANCE")
++
++
++def on(name):
++    v = os.getenv(name, "")
++    if v not in ("", FLAGS[name]):
++        raise ValueError(f"{name} must be {FLAGS[name]} or unset")
++    return bool(v)
++
++
++def rescheduled_not_due(state):
++    """Rescheduled principal not yet past due (the past-due part is already in arrears)."""
++    total = []
++    for c in state.get("cohorts_nfc", {}).get("cohorts", []):
++        balance = c["principal"] - c["paid"]
++        past = max(0., c.get("due_cum", 0.) - c["paid"])
++        if c.get("rs", 0.) and c["principal"] > 0:
++            total.append(max(0., balance - past) * min(1., c["rs"] / c["principal"]))
++    return math.fsum(total)
++
++
++def refinance(s, lev, maturity, year):
++    """Modify the opening state s in place and return the refinanced amount.  Uses only the previous year's information."""
++    prior = s.get("refi_prior")
++    if not prior or s.get("arrears_nfc", 0.) <= 1e-8:
++        return 0.
++    if s["loans_nfc"] > lev * max(0., prior["base"]) or prior["cash"] <= 0:
++        return 0.
++    not_due = s["inc_nfc"] - s["arrears_nfc"]
++    room = min(s["arrears_nfc"], maturity * prior["cash"] - not_due)
++    if room <= 1e-8:
++        return 0.
++    cohorts = s["cohorts_nfc"]["cohorts"]
++    left = room
++    for c in sorted(cohorts, key=lambda c: c["year"]):
++        past = max(0., c.get("due_cum", 0.) - c["paid"])
++        a = min(past, left)
++        if a > 0:
++            c["paid"] += a      # old claim settled by the new loan; no deposit is created or destroyed
++            left -= a
++    amount = room - left
++    last = [c for c in cohorts if c["year"] == year - 1]
++    if last:
++        last[0]["principal"] += amount
++        last[0]["rs"] = last[0].get("rs", 0.) + amount
++    else:
++        cohorts.append(dict(year=year - 1, principal=amount, paid=0., due_cum=0., rs=amount))
++    s["arrears_nfc"] -= amount
++    s["cohorts_nfc"]["arrears_prev"] = max(0., s["cohorts_nfc"].get("arrears_prev", 0.) - amount)
++    return amount

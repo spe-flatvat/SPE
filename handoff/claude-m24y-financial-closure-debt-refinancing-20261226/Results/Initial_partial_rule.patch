@@ -1,0 +1,33 @@
+--- v1/fin_credit.py
++++ final/fin_credit.py
+@@ -74,9 +74,11 @@
+     assets_pre = s["loans_hh"] + s["loans_nfc"] + s["bonds"] + s["reserves"] + s["other_loans"] + book_adjust
+     cap_hh = max(0.0, p["lev_hh"] * x["hh_income"] - s["loans_hh"]); cap_nfc = max(0.0, p["lev_nfc"] * max(0.0, x["nfc_base"]) - s["loans_nfc"])
+     nfc_limit = p["lev_nfc"] * max(0.0, x["nfc_base"]); partial = 0.
+-    if x.get("partial_cap") is not None and s["loans_nfc"] > nfc_limit:
+-        partial = max(0.0, min(prin_nfc, x["partial_cap"]))
+-        nfc_limit = s["loans_nfc"] + partial; cap_nfc = partial
++    if x.get("partial_cap") is not None:
++        # floor on the room, on both sides of the limit (monotone): redraw up to min(principal repaid, maintenance)
++        floor = max(0.0, min(prin_nfc, x["partial_cap"]))
++        if floor > nfc_limit - s["loans_nfc"]:
++            partial = floor; nfc_limit = s["loans_nfc"] + floor; cap_nfc = floor
+     a_hh = min(x["demand_hh"], cap_hh); a_nfc = min(x["demand_nfc"], cap_nfc); borrower_limited = (a_hh < x["demand_hh"]) or (a_nfc < x["demand_nfc"])
+     cap_capital = max(0.0, equity_screen / p["k_min"] - assets_pre) if p["k_min"] > 0 else float("inf")
+     encumbered = p["leak"] * x.get("foreign_bank_stock",0.) + x.get("gov_purchase_encumbrance",0.)
+--- v1/NativeCredit.py
++++ final/NativeCredit.py
+@@ -129,8 +129,11 @@
+     if NativeClosure.on("SPE_BANK_BOOK"):
+         from fin_sector import get
+         book = trial.fin_sector_book
+-        x["book_adjust"] = (-get(book,"BOJ","BOND","A") - get(book,"INS_PENSION","BOND","A")
+-                            + ledger.A["FIN"]["OTHER"] - session.fin_other_open)
++        insurer = get(book,"INS_PENSION","BOND","A")
++        if os.getenv("SPE_INS_PENSION") and getattr(trial,"gov_plan",None) is not None:
++            from NativePension import BASE_BOND   # later insurer purchases are already outside the bank's bonds
++            insurer = BASE_BOND
++        x["book_adjust"] = -get(book,"BOJ","BOND","A") - insurer + ledger.A["FIN"]["OTHER"] - session.fin_other_open
+     if NativeClosure.on("SPE_BANK_PARTIAL"):
+         x["partial_cap"] = max(0., row["CFP_maintenance_demand"])
+     allocation=trial.cash_result.get("sector_coupon")

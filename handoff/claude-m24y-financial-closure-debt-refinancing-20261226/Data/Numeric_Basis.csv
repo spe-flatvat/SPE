@@ -1,0 +1,12 @@
+item,value,status,basis
+bank capital floor k_min,0.0371 x screening assets,model diagnostic assumption,fin_credit.P0 (marked assumption)
+liquidity floor liq_min,0.131594 x deposits,model diagnostic assumption,half of opening reserves (BOJ current account scaled)/deposits; NativeCredit.setup
+statutory reserve ratio (upper range),1.3% or lower by deposit type,institutional fact; sensitivity only,https://www.boj.or.jp/statistics/boj/other/reservereq/junbi.htm
+liquidity coverage ratio minimum,100%; central-bank deposits and 0% risk-weight government bonds are level 1 assets,institutional fact; NOT implemented,"https://www.fsa.go.jp/policy/basel_ii/ginkou1-02.pdf (Art. 2, 9)"
+restructured loans,principal deferral to support a debtor is a disclosed category,institutional fact; model keeps refinanced principal non-performing,https://www.fsa.go.jp/news/21/ginkou/20091130-1/09.pdf
+borrower limit,6 x income base,model diagnostic assumption,fin_credit.P0 lev_nfc
+repayment capacity,5 x signed operating cash,model diagnostic assumption,bank_credit.credit_screen; maturity 5
+allowance,50% of overdue principal,model diagnostic assumption,fin_credit.P0 loss_given_arrears
+M24y redraw floor,"min(principal repaid this year, maintenance investment demand)","M24y sensitivity, not adopted",NativeClosure / fin_credit
+M24y refinancing rule,overdue NFC principal -> new 5-year cohort if prior debt <= 6 x prior base and prior cash > 0; amount <= 5 x cash - not-yet-due,"M24y sensitivity, not adopted",NativeClosure.refinance
+solver,"tolerance 1e-8 (price 1e-12), ceiling 1800 iterations",unchanged,engine

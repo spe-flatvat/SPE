@@ -1,0 +1,11 @@
+id,check,status,note
+UI1,initial view = peacetime SQ/F/N3; annual; level; no event card or band,PASS,{"met":"real_gdp";"sc":"NONE";"cum":"0";"dif":"0";"per":"2055";"ref":"NONE";"legend":"SQFN3";"ev":true;"bands":0;"sel":"平時（イベントなし）"}
+UI2,embedded values = CSV (missing stays missing; no zero fill),PASS,41 series; 29725 values; 0 differ; 928 missing
+UI3,year table = CSV for every scenario / metric / view (level; minus SQ; minus peace; % of peace; minus background) and cumulative,PASS,2072 views; 153932 cells; 0 differ
+UI4,line vertices read back through the axis = CSV,PASS,149662 points; 0 differ
+UI5,event bands drawn only for event conditions,PASS,2072 views; 0 wrong
+UI6,summary table 2045/2055/cumulative = CSV for every condition,PASS,3675 cells; 0 differ
+UI7,event card (shortfall; trough year; recovery year) = CSV,PASS,123 cells; 0 differ
+UI8,no page-level horizontal overflow at 320/390/820 px (wide tables scroll inside cards),PASS,320/320 390/390 820/820
+UI9,pointer on the graph shows the year readout,PASS,2037年　SQ -0.3 ／ F -3.2 ／ N3 0.0（兆円）
+UI10,loads and runs offline: no script error; no network request; no external resource,PASS,errors 0 requests 0 external 0 

@@ -1,0 +1,18 @@
+event_or_item,year_or_timing,strength,duration_or_shape,target_variable_in_cumulative_route,connection_in_M24ai,source
+台湾有事,2027,損失5%,5年で線形回復,供給能力の係数,接続（SPE_RISK_CASE）,"docs/CommonRiskEvents.md (main 2d168a8b, v0.2); e6419dff compound-risk Config.json / Run.py"
+台湾有事の物価,2027,+5ポイント,水準差は持続,消費価格,接続（SPE_RISK_CASE）,"docs/CommonRiskEvents.md (main 2d168a8b, v0.2); e6419dff compound-risk Config.json / Run.py"
+台湾有事の物価（資本財）,2027以降,同上の直接分,水準差は持続,投資価格・資本財の契約価格,接続（SPE_RISK_INVEST_PRICE=SHOCK、既定OFF）,2d4a70ab B10-3 Price.py
+南海トラフ地震,2031,損失10%,20年で線形回復,供給能力の係数,接続（SPE_RISK_CASE）,"docs/CommonRiskEvents.md (main 2d168a8b, v0.2); e6419dff compound-risk Config.json / Run.py"
+複合,2027と2031,1-(1-台湾)(1-南海),各イベントに従う,供給能力の係数,接続,"docs/CommonRiskEvents.md (main 2d168a8b, v0.2); e6419dff compound-risk Config.json / Run.py"
+地域災害（背景）,2029から3年ごと,1%,単年,供給能力の係数,接続（4条件すべてに適用）,"docs/CommonRiskEvents.md (main 2d168a8b, v0.2); 0311d99e Sens_Run.py EVENTS"
+気候（背景）,2028から隔年,0.5%,単年,供給能力の係数,接続（4条件すべてに適用）,"docs/CommonRiskEvents.md (main 2d168a8b, v0.2); 0311d99e Sens_Run.py EVENTS"
+資本の毀損（台湾／南海）,2027／2031,productive_pool 1160 × 0.025／0.09（非資本分0.70／0.55を考慮した日程）,発生年,資本ストック,接続（既存経路）,5fa8272d capital-recovery Parameters.json / 日程
+資本の修復,発生の翌年以降,固定日程の量,人手・資材の上限内（日程に織込み済み）,資本ストック,接続（既存経路、日程の量を予定どおり適用）,5fa8272d capital-recovery Parameters.json / 日程
+復旧の公費,修復と同時期,修復費の公費分50%,日程に従う,中央政府の資本形成,接続（SPE_RISK_RECON=PUBLIC、既定OFF）,5fa8272d capital-recovery Parameters.json / 日程
+復旧の民間分,修復と同時期,残り50%,日程に従う,支払主体の定義なし,未接続,5fa8272d capital-recovery Parameters.json / 日程
+復旧の輸入分・人手・移転,日程内,import_share 0.20 ほか,-,旧経路の変数のみ,未接続,5fa8272d capital-recovery Parameters.json / 日程
+南海の直接税収減,2031,-10%,感度（主比較はOFF）,税収,未実行（NANKAI_TAX）,"docs/CommonRiskEvents.md (main 2d168a8b, v0.2); e6419dff compound-risk Config.json / Run.py"
+オイルショック,2026,旧設定,-,-,比較に含めない（共通定義どおり）,"docs/CommonRiskEvents.md (main 2d168a8b, v0.2)"
+N3の危機時凍結,イベント翌年,消費税見直しの凍結,1回,N3の見直し判定,感度のみ（正式基準は未定義）,tax_policy.n3_review
+Fの危機時停止・減税延期,-,-,-,-,基準が未定義のため未接続,policies
+雇用・労働力への影響,-,-,-,-,固定定義に経路なし（未接続）,-

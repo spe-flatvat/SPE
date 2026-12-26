@@ -1,0 +1,253 @@
+diff -ruN -x __pycache__ m24ah/Runtime/bank_cb/AgentYear.py Runtime/bank_cb/AgentYear.py
+--- m24ah/Runtime/bank_cb/AgentYear.py	2026-12-26 23:08:31.261100854 +0900
++++ Runtime/bank_cb/AgentYear.py	2026-12-26 23:59:22.322329761 +0900
+@@ -10,6 +10,7 @@
+ import sys
+ 
+ from Settlement import settle
++import NativeRisk
+ from CapitalScope import MODE as CAPITAL_SCOPE, initialise as initialise_scope, account as capital_account
+ from NativeBankIncome import MODE as BANK_INCOME, Audit as BankIncomeAudit
+ from NativeReproduction import ENABLED as FIN_REPRODUCTION, Audit as ReproductionAudit
+@@ -980,6 +981,8 @@
+         n3_state={"rate":.10,"queue":[]}
+         income_history={2026:state.rows[-1].get("HH_cash_resource",income0)/ANCHOR}
+         policy_rows=[]
++        risk_rows=[]
++        shock_price_level=1.
+         med_overlay=policy=="F" and os.getenv("SPE_F_MED_DIAGNOSTIC")=="ON"
+         from FBroadening import medical_tax
+         from f_base import medical_year
+@@ -1086,7 +1089,7 @@
+             ss_link_row = {}
+             executed, reason, growth, next_n3 = n3_state["rate"],"NOT_N3",None,n3_state
+             if policy=="N3":
+-                executed,reason,growth,next_n3=tp.n3_review(n3_state,year,income_history,False)
++                executed,reason,growth,next_n3=tp.n3_review(n3_state,year,income_history,NativeRisk.freeze_flag(policy,year))
+             local_review_growth = growth
+             local_review_reason = reason
+             executed,reason,growth,next_n3 = diagnostic.review(year,executed,reason,growth,next_n3)
+@@ -1111,11 +1114,19 @@
+                 labor+=labor_extra
+             wedge_share=(1.0-1.0/price_factor) if supply_basis() else 0.0
+             caprow=opening.open(year,labor,math.nan)
++            recon_order = NativeRisk.public_reconstruction_real(opts,year); recon_delivered = 0.
+             cap=caprow["capacity"]; dep=Growth.DEPRECIATION*opening.capital
+             pp=deepcopy(price)
+             ps=pp.begin(year,ANCHOR); d=ps["adjusted_deflator"]
+             investment_quote = investment_prices.quote(year,d)
+-            opening.reprice(caprow,investment_prices.contract(year,ps))
++            capital_contract = investment_prices.contract(year,ps)
++            if NativeRisk.settings()["invest_price"]:   # M24ai (default OFF): the external price shock also reaches capital goods
++                if investment_prices.growth is None:
++                    raise ValueError("SPE_RISK_INVEST_PRICE needs the exogenous capital-price path")
++                shock_price_level *= math.exp(ps["shock_log_inflation"])
++                investment_quote *= shock_price_level
++                capital_contract = dict(capital_contract, contract_price=capital_contract["contract_price"]*shock_price_level)
++            opening.reprice(caprow,capital_contract)
+             if os.getenv("SPE_S1_INTERVENTION") == "INVESTMENT" and year == 2027:
+                 caprow["ordinary_authorized"] *= 0.5
+             medical.deflators[year-2026]=d
+@@ -1290,6 +1301,8 @@
+                         raise ValueError("missing fixed personal tax fiscal shares")
+                     for v in rules.values():
+                         v["income_tax"] *= max(0., personal_guess) / old_income
++                if recon_order:   # M24ai (default OFF)
++                    rules["CENTRAL"]["net_fixed_capital"] += recon_order*d
+                 ratio=sum(v["transfer_out"] for v in rules.values())/sum(v["transfer_in"] for v in rules.values())
+                 fiscal={}
+                 taxes=("income_tax","consumption_tax","corporate_tax","other_tax")
+@@ -2053,6 +2066,12 @@
+                     raise ValueError("Capital scope requires the native investment-price route")
+                 invest, scope_row = capital_account(row, invoices, investment_quote,
+                     losses["capital_orders"], dep, invest)
++                if recon_order and row["I_gg"] > 0:   # the rebuilt stock is added by the schedule's repair, not twice
++                    gov_cut = math.fsum(v["identified_unfulfilled"]+v["supply_short"] for v in invoices
++                                        if v["payer"]=="GOV" and v["item"].startswith("capex_purchase"))
++                    recon_nominal = min(recon_order*d, row["I_gg"])*max(0., row["I_gg"]-gov_cut)/row["I_gg"]
++                    recon_delivered = min(recon_nominal/investment_quote, invest)
++                    invest -= recon_delivered
+                 trial.Kc = opening.capital - dep + invest - caprow["damage"] + caprow["repair"]
+                 row.update(scope_row, capital_scope_opening_reference=Growth.INITIAL_CAPITAL,
+                     capital_scope_depreciation_rate=Growth.DEPRECIATION, capital_price=investment_quote,
+@@ -2069,6 +2088,10 @@
+             desired_volume=latent/d-(wedge_done+wedge_share*row["RAT_unrealised_C_hh"])/d if wedge_share else latent/d
+             opening.close(caprow,(),max(real_volume,desired_volume),real_volume,native_trace)
+             row.update(native_trace)
++            if NativeRisk.settings()["case"]:
++                risk_rows.append(NativeRisk.ledger_row(opts,year,caprow,recon_order,recon_delivered,d,
++                    trial.cash_state["dep"].get("FIN") if cash_enabled else None,
++                    trial.cash_result.get("row_fin_withheld") if cash_enabled else None))
+             assert abs(opening.capital-trial.Kc)<=TOL, (year,opening.capital,trial.Kc,caprow)
+             firm_emp = float(trial.I.loc[year,"ss_firm_emp"]) if "ss_firm_emp" in trial.I.columns else 0.0   # M24u labour cost
+             pp.close(ps,real_volume,desired_volume,cap,real_volume,dict(wage_bill=comp+firm_emp-n["b5_employer_contribution"],
+@@ -2188,6 +2211,8 @@
+             pd.DataFrame(diagnostic_rows).to_csv(eq/"Transmission_Diagnostic.csv",index=False)
+         if policy!="OFF":
+             pd.DataFrame(policy_rows).to_csv(eq/"Policy_Tax.csv",index=False)
++            if risk_rows:
++                pd.DataFrame(risk_rows).to_csv(eq/"Risk_Events.csv",index=False)
+         if CBI is not None:
+             pd.DataFrame(cbi_rows).to_csv(eq/"Common_Base_Annual.csv",index=False)
+         if FBI is not None:
+diff -ruN -x __pycache__ m24ah/Runtime/bank_cb/NativeDispatch.py Runtime/bank_cb/NativeDispatch.py
+--- m24ah/Runtime/bank_cb/NativeDispatch.py	2026-12-26 23:08:31.259570141 +0900
++++ Runtime/bank_cb/NativeDispatch.py	2026-12-26 23:12:43.330193790 +0900
+@@ -5,6 +5,7 @@
+ from types import SimpleNamespace
+ 
+ from AgentYear import exact_patch, main
++import NativeRisk
+ 
+ 
+ def stage_common_dispatch(stage, output):
+@@ -34,7 +35,7 @@
+     firm_test = inputs.pop("firm_test")
+     args = SimpleNamespace(**{k:Path(v) for k,v in inputs.items()}, through=2028 if firm_test or os.getenv("SPE_CLOSURE_CASH_TEST") or os.getenv("SPE_S1_INTERVENTION") else int(os.getenv("SPE_TRADE_THROUGH","2055")),
+                            firm_test=firm_test, native_stage=Path(os.environ["SPE_AGENT_STAGE"]),
+-                           native_options=model.options(condition,route,risk,mode),
++                           native_options=NativeRisk.options(model,condition,route,risk,mode),
+                            fiscal_model=model, fiscal_mode=mode)
+     print("Entered M21 common execute(job)",job[:4],flush=True)
+     main(args)
+diff -ruN -x __pycache__ m24ah/Runtime/bank_cb/NativeROWFunding.py Runtime/bank_cb/NativeROWFunding.py
+--- m24ah/Runtime/bank_cb/NativeROWFunding.py	2026-12-26 23:08:31.259772744 +0900
++++ Runtime/bank_cb/NativeROWFunding.py	2026-12-27 00:41:56.469058133 +0900
+@@ -215,13 +215,28 @@
+         # Same export-claim settlement as below, split over the holders by their reservations.
+         deps = closing["dep"]
+         books = Books()
++        # M24ai SPE_ROW_FIN_BUY=AVAILABLE (default OFF).  FIN is the payment issuer of the settlement, so this year's
++        # payments are not limited by its cash, while its bond bid was fixed at the opening.  With the switch, FIN buys
++        # only what is left after the year's own payments (the same "fixed debits first" order HH and NFC already have).
++        fin_mode = os.getenv("SPE_ROW_FIN_BUY", "")
++        if fin_mode not in ("", "AVAILABLE"):
++            raise ValueError("SPE_ROW_FIN_BUY must be AVAILABLE or unset")
++        returned = dict(order.reserves)
++        usable = dict(returned)
++        if fin_mode and "FIN" in usable:
++            usable["FIN"] = min(usable["FIN"], max(0., deps["FIN"] + usable["FIN"]))
++            if not usable["FIN"]:
++                del usable["FIN"]
+         for k, v in order.reserves:
+             deps[k] += v
+             before += v
+-            books.open(k, "A", "deposit_JPY", v)
+-        weight = {k: v / order.reserve for k, v in order.reserves} if order.reserve else {}
++            books.open(k, "A", "deposit_JPY", usable.get(k, 0.))
++        total = fsum(usable.values()) if fin_mode else order.reserve
++        weight = {k: v / total for k, v in usable.items()} if total else {}
+         bought = {k: 0. for k in weight}
+-        remaining = order.agreement
++        remaining = order.agreement - (order.reserve - total) if total != order.reserve else order.agreement
++        if fin_mode:
++            result["row_fin_withheld"] = returned.get("FIN", 0.) - usable.get("FIN", 0.)
+         for claim, eligible in available_claims(closing, year):
+             quantity = min(remaining, eligible)
+             if not quantity or not weight:
+diff -ruN -x __pycache__ m24ah/Runtime/bank_cb/NativeRisk.py Runtime/bank_cb/NativeRisk.py
+--- m24ah/Runtime/bank_cb/NativeRisk.py	1970-01-01 09:00:00.000000000 +0900
++++ Runtime/bank_cb/NativeRisk.py	2026-12-26 23:59:22.323083934 +0900
+@@ -0,0 +1,102 @@
++"""M24ai: reconnect the existing SPE common risk events to the cumulative native route.  Every switch is default OFF.
++
++SPE_RISK_CASE=BACKGROUND|TAIWAN|NANKAI|COMPOUND   (unset = no event at all, i.e. the M24ah peacetime series)
++    Definitions are taken from the fixed assets the engine already loads (model.options): compound-risk add-on e6419dff
++    (Taiwan 2027: loss 5%, 5-year linear recovery, +5pp inflation; Nankai 2031: loss 10%, 20 years) and capital-recovery
++    add-on 5fa8272d (productive-capital damage, reconstruction work capacity, non-capital share of the loss).
++    BACKGROUND factors (regional disaster 1% every third year from 2029, climate 0.5% every other year from 2028, one year
++    each) come from the same EVENTS list the fixed engine installs (0311d99e Sens_Run.py).  TAIWAN, NANKAI and COMPOUND
++    include BACKGROUND, as docs/CommonRiskEvents.md section 5 defines the comparison cases.
++    The GDP-denominated loss is translated into the capacity multiplier with output/core ratio 1: in the cumulative route
++    real GDP equals supply capacity when supply binds (the old engine used its own SQ output/core ratio).
++SPE_RISK_RECON=PUBLIC      the existing schedule's public reconstruction spending is ordered as central government capital
++    formation (same definition as the capital-recovery add-on's public_book).  The private half has no payer in any fixed
++    definition and stays unconnected.  Repaired capital is added once, by the schedule; the purchase is not added again.
++SPE_RISK_INVEST_PRICE=SHOCK   the capital-goods price is an exogenous SNA trend in the cumulative route, so the external
++    price shock reached consumption prices only and inflated real capital formation.  With the switch, the direct shock
++    level exp(sum of shock_log_inflation) also multiplies the capital price (the B10-3 price definition 2d4a70ab sets
++    investment_price equal to the shocked price).  Indirect second-round price effects are not added.
++SPE_ROW_FIN_BUY=AVAILABLE   (implemented in NativeROWFunding.py) the private financial sector buys ROW bonds only out of
++    the cash left after the year's own payments.  Without it, a year in which the sector's cash runs out stops the run.
++SPE_N3_CRISIS_FREEZE=PREV_EVENT_YEAR   sensitivity only: the existing N3 VAT review receives its 'danger in the previous
++    year' flag in the year after an event begins.  The formal text leaves the criterion to later design.
++"""
++import math
++import os
++
++YEARS = range(2026, 2056)
++CASES = ("", "BACKGROUND", "TAIWAN", "NANKAI", "COMPOUND")
++ONSET = {"TAIWAN": (2027,), "NANKAI": (2031,), "COMPOUND": (2027, 2031)}
++BACKGROUND_EVENTS = [(y, "disaster", .01) for y in range(2029, 2056, 3)] + \
++                    [(y, "climate", .005) for y in range(2028, 2056, 2)]
++
++
++def settings():
++    case = os.getenv("SPE_RISK_CASE", "")
++    recon = os.getenv("SPE_RISK_RECON", "")
++    freeze = os.getenv("SPE_N3_CRISIS_FREEZE", "")
++    invest_price = os.getenv("SPE_RISK_INVEST_PRICE", "")
++    if invest_price not in ("", "SHOCK"):
++        raise ValueError("SPE_RISK_INVEST_PRICE must be SHOCK or unset")
++    if invest_price and not case:
++        raise ValueError("SPE_RISK_INVEST_PRICE needs a risk case")
++    if case not in CASES:
++        raise ValueError("SPE_RISK_CASE must be one of BACKGROUND,TAIWAN,NANKAI,COMPOUND or unset")
++    if recon not in ("", "PUBLIC"):
++        raise ValueError("SPE_RISK_RECON must be PUBLIC or unset")
++    if freeze not in ("", "PREV_EVENT_YEAR"):
++        raise ValueError("SPE_N3_CRISIS_FREEZE must be PREV_EVENT_YEAR or unset")
++    if recon and case not in ONSET:
++        raise ValueError("SPE_RISK_RECON needs a case with a damaging event")
++    if freeze and case not in ONSET:
++        raise ValueError("SPE_N3_CRISIS_FREEZE needs a case with an event")
++    return dict(case=case, recon=recon, freeze=freeze, invest_price=invest_price)
++
++
++def background_factor(year):
++    return math.prod(1. - loss for y, _, loss in BACKGROUND_EVENTS if y == year)
++
++
++def options(model, condition, route, risk, mode):
++    """The native route options; unchanged object path when no case is set."""
++    case = settings()["case"]
++    if not case:
++        return model.options(condition, route, risk, mode)
++    unit = [dict(Y=1., coreY=1.) for _ in YEARS]
++    opts = model.options(condition, route, case, mode, unit)
++    opts = dict(opts)
++    event_only = list(opts["multipliers"])
++    opts["multipliers"] = [m * background_factor(y) for y, m in zip(YEARS, event_only, strict=True)]
++    opts["m24ai_event_multiplier"] = event_only
++    return opts
++
++
++def freeze_flag(policy, year):
++    s = settings()
++    if not s["freeze"]:
++        return False
++    if policy != "N3":
++        raise ValueError("SPE_N3_CRISIS_FREEZE applies to the N3 route only")
++    return (year - 1) in ONSET[s["case"]]
++
++
++def public_reconstruction_real(opts, year):
++    return opts["capital"][year - 2026]["public_reconstruction_real_trn"] if settings()["recon"] else 0.
++
++
++def ledger_row(opts, year, state, recon_order, recon_delivered, deflator, fin_cash, fin_withheld):
++    """One row of Risk_Events.csv: planned values of the schedule and what the native year actually used."""
++    i = year - 2026
++    cap = opts["capital"][i]
++    return dict(year=year, case=settings()["case"],
++                event_multiplier=opts["m24ai_event_multiplier"][i], background_factor=background_factor(year),
++                applied_multiplier=state["disruption"], inflation_shock_pp=opts["inflation"][i],
++                damage_tw_real=cap["damage_tw_real_trn"], damage_nankai_real=cap["damage_na_real_trn"],
++                applied_damage_real=state["damage"], repair_real=cap["repairs_real_trn"],
++                applied_repair_real=state["repair"], backlog_real=cap["backlog_real_trn"],
++                public_recon_planned_real=cap["public_reconstruction_real_trn"],
++                private_recon_planned_real=cap["private_reconstruction_real_trn"],
++                public_recon_ordered_real=recon_order, public_recon_delivered_real=recon_delivered,
++                public_recon_ordered_nominal=recon_order * deflator,
++                capacity_real=state["capacity"], capital_open_real=state["capital_open"],
++                fin_cash_close=fin_cash, row_fin_purchase_withheld=fin_withheld)

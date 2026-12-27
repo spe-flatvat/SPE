@@ -1,0 +1,17 @@
+# runs/X_GM_CP_V1P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/Execution.log (error lines)
+AssertionError
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpsd0gbavo/Run.py', '--repo', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job', '--scratch', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 1.
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpo3pq1w0r/B3.py', '--repo', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job', '--scratch', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpt5yrm4fg/Run.py', '--repo', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job', '--scratch', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmp7kdl_2to/Run.py', '--repo', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job', '--scratch', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/aq/root/runs/X_GM_CP_V1P_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.
+  File "/dev/shm/aq/root/stages/bank_cb/NativeDispatch.py", line 41, in dispatch
+    main(args)
+    ~~~~^^^^^^
+  File "/dev/shm/aq/root/stages/bank_cb/AgentYear.py", line 1913, in main
+    assert abs(approved["loans_"+sector+"_close"] - trial.led.L[sector.upper()]["LOAN"]) <= TOL
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

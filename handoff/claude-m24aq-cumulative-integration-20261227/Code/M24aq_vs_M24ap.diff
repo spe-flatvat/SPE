@@ -1,0 +1,192 @@
+diff -ru ../../claude-m24ap-social-insurance-comparison-20261227/Runtime/bank_cb/AgentYear.py bank_cb/AgentYear.py
+--- ../../claude-m24ap-social-insurance-comparison-20261227/Runtime/bank_cb/AgentYear.py	2026-12-27 16:59:48.793714812 +0900
++++ bank_cb/AgentYear.py	2026-12-27 17:24:59.854973463 +0900
+@@ -708,6 +708,8 @@
+     public_ss_annual, public_ss_bilateral = [], []
+     cash_tables = {k: [] for k in ("ledger", "repayments", "unpaid_lines", "memo_closure_residual",
+                                    "noncash", "negative_funding", "reserve_drawn")}
++    if os.getenv("SPE_PRINCIPAL_BOOKING",""):   # M24aq
++        cash_tables["principal_sequence"]=[]
+     asset_mode=os.getenv("SPE_ASSET", "")
+     if asset_mode not in ("","OPENING","FULL") or asset_mode and os.getenv("SPE_PRIMARY")!="FULL":
+         raise ValueError("Asset-linked stage needs the primary-income improvement")
+@@ -955,6 +957,9 @@
+         if HouseholdPrice.rule() and policy=="OFF": raise ValueError("SPE_HH_PRICE_RULE needs a policy")
+         PRICE=HouseholdPrice.enabled() and policy!="OFF"; price_rows=[]; SETTLE=None
+         CBI=None; cbi_rows=[]
++        copay_exempt=os.getenv("SPE_COPAY_EXEMPT","")   # M24aq (default OFF)
++        if copay_exempt not in ("","ON"): raise ValueError("SPE_COPAY_EXEMPT must be ON or unset")
++        copay_share_prev=0.0
+         if os.getenv("SPE_COMMON_BASE_CSV"):
+             import CommonBase
+             if FBI is not None or policy=="OFF":
+@@ -1158,7 +1163,11 @@
+                 rates=[tp.rate_policy(policy,year,k,executed) for k in (tp.STD,tp.FOOD)]
+                 price_factor=(1+(1-food_share)*rates[0]+food_share*rates[1])/(1.1-.02*food_share)
+                 if CBI is not None:
+-                    price_factor=CBI.price_factor(year,rates,price_factor)
++                    if copay_exempt:
++                        price_factor=CBI.price_factor(year,rates,price_factor,copay_share_prev,
++                            os.getenv("SPE_F_MED_DIAGNOSTIC")=="ON",float(os.getenv("SPE_MED_INPUT_SHARE","0")))
++                    else:
++                        price_factor=CBI.price_factor(year,rates,price_factor)
+             else:
+                 price_factor=1.
+ 
+@@ -1348,6 +1357,16 @@
+                     if cmp_quote is not None and NativeSSCompare.bond_on():
+                         for k in NativeSSBurden.SCHEMES:
+                             ss_burden_row.update({"bridge_"+k:cmp_quote["bridge"][k],"surcharge_"+k:cmp_quote["surcharge"][k]})
++                if copay_exempt and policy!="OFF":   # M24aq: applied after the year's patient charge is known
++                    if CBI is None: raise ValueError("SPE_COPAY_EXEMPT needs the common base table")
++                    pc_sq=med["baseline_patient_model_trn"]
++                    pc=pc_sq+(ss_burden_row["patient_extra"] if ss_burden_row else 0.)
++                    cp_delta=CBI.add_copay(cbt,year,pc,pc_sq,rates[0],os.getenv("SPE_F_MED_DIAGNOSTIC")=="ON",
++                                           float(os.getenv("SPE_MED_INPUT_SHARE","0")))
++                    cp_before=sum(v["consumption_tax"] for v in rules.values())
++                    for v in rules.values():
++                        v["consumption_tax"] *= (cp_before+cp_delta)/cp_before
++                    base_adjust+=cp_delta; vat_total+=cp_delta
+                 ss_comp = None
+                 if NativeSSBasis.ledger_on():
+                     if NativeSSFinance.benefit_link_on():
+@@ -2250,6 +2269,8 @@
+                 income_history[year]=row["HH_cash_resource"]/(d*price_factor if "N3_INCOME" in FEEDBACK else d)
+                 vat=trial_values["vat"]
+                 fbt_row=trial_values["cbt"] or trial_values["fbt"]
++                if copay_exempt:
++                    copay_share_prev=next(r["base"] for r in fbt_row["rows"] if r["cls"]=="MEDCOPAY")/trial_values["gross"]
+                 cash_tax=[r for r in tax_sources(year,trial.cash_result) if r["source"] in ("consumption_tax","import_consumption_tax")]
+                 policy_rows.append(dict(year=year,policy=policy,rate_standard=rates[0],rate_food=rates[1],
+                     n3_planned=tp.rate_n3_planned(year) if policy=="N3" else None,
+@@ -2287,8 +2308,8 @@
+                 if CBI is not None:
+                     _acc=math.fsum(r["accrued"] for r in cash_tax); _csh=policy_rows[-1]["cash"]
+                     for _r in fbt_row["rows"]:
+-                        cbi_rows.append(dict(year=year,policy=policy,mode=CBI.mode,cls=_r["cls"],status=CBI.t[_r["cls"]]["status"],
+-                            share=CBI.t[_r["cls"]]["share"],gross=trial_values["gross"],base=_r["base"],removed_tax=_r["removed"],
++                        cbi_rows.append(dict(year=year,policy=policy,mode=CBI.mode,cls=_r["cls"],status=CBI.t[_r["cls"]]["status"] if _r["cls"] in CBI.t else "MODEL_FLOW",
++                            share=CBI.t[_r["cls"]]["share"] if _r["cls"] in CBI.t else _r["base"]/trial_values["gross"],gross=trial_values["gross"],base=_r["base"],removed_tax=_r["removed"],
+                             moved_to_remainder=_r["moved"],output_tax=_r["output_tax"],input_credit=_r["input_credit"],net_payable=_r["net"],
+                             uncarved_tax=vat["total"],remainder_held=float(held.loc[year]),adjust_total=fbt_row["adjust"],
+                             medical_net=trial_values["medical_vat"],consumption_tax_accrued=_acc,consumption_tax_cash=_csh,price_factor=price_factor))
+@@ -2363,6 +2384,7 @@
+                 "clearing_basis": "year part payer payee item amount",
+                 "negative_funding": "year sector funding",
+                 "reserve_drawn": "year scheme amount",
++                "principal_sequence": "year opening_deposit other_financing deposit_after_settlement principal_paid closing_deposit",
+                 "domestic_coupon_basis": "year holder bond_open modeled_debt target matched",
+                 "external_asset_income_basis": "year payer payee item instrument principal_open diagnostic_yield accrual",
+                 "holder_equity": "year holder issuer opening addition closing",
+diff -ru ../../claude-m24ap-social-insurance-comparison-20261227/Runtime/bank_cb/CashBridge.py bank_cb/CashBridge.py
+--- ../../claude-m24ap-social-insurance-comparison-20261227/Runtime/bank_cb/CashBridge.py	2026-12-27 16:59:48.792452552 +0900
++++ bank_cb/CashBridge.py	2026-12-27 17:24:59.853729333 +0900
+@@ -198,10 +198,32 @@
+     # M24an (default OFF): cash the NFC holds before the year's claims are cleared (opening deposit and financing flows).
+     nfc_settlement_funding = (opening_for_settlement["dep"].get("NFC", 0.) + financing.get("NFC", 0.)
+                               if os.getenv("SPE_NFC_PRINCIPAL") else None)
++    # M24aq (ruling 01; default OFF): the year's NFC principal is not booked before settlement.  The current claims and the
++    # recovery of old unpaid are settled from the opening deposit, the other financing and the cash actually received;
++    # the principal (already limited to that remainder by PRINCIPAL_JUNIOR) is paid afterwards.  Amounts are not changed here.
++    booking = os.getenv("SPE_PRINCIPAL_BOOKING", "")
++    if booking not in ("", "AFTER_RECEIPTS"):
++        raise ValueError("SPE_PRINCIPAL_BOOKING must be AFTER_RECEIPTS or unset")
++    principal_after = 0.
++    financing_for_settlement = financing
++    if booking:
++        import NativePayPolicy
++        if "PRINCIPAL_JUNIOR" not in NativePayPolicy.orders() or os.getenv("SPE_NFC_PRINCIPAL"):
++            raise ValueError("SPE_PRINCIPAL_BOOKING needs PRINCIPAL_JUNIOR and excludes SPE_NFC_PRINCIPAL")
++        principal_after = ledger.sector_acct[(year, "NFC")].get("fin:loan_repay", 0.)
++        financing_for_settlement = dict(financing)
++        financing_for_settlement["NFC"] = financing.get("NFC", 0.) + principal_after
+     closing, result = settlement(
+-        opening_for_settlement, year, claims_for_settlement, financing, options, SHARES,
++        opening_for_settlement, year, claims_for_settlement, financing_for_settlement, options, SHARES,
+         noncash,
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
++    if booking:
++        before = closing["dep"]["NFC"]
++        closing["dep"]["NFC"] = before - principal_after
++        result["annual"]["dep_NFC"] = closing["dep"]["NFC"]
++        result["principal_sequence"] = [dict(year=year, opening_deposit=opening_for_settlement["dep"].get("NFC", 0.),
++            other_financing=financing_for_settlement.get("NFC", 0.), deposit_after_settlement=before,
++            principal_paid=principal_after, closing_deposit=closing["dep"]["NFC"])]
+     if nfc_settlement_funding is not None:
+         result["nfc_settlement_funding"] = nfc_settlement_funding
+     if clearing_records is not None:
+diff -ru ../../claude-m24ap-social-insurance-comparison-20261227/Runtime/bank_cb/CommonBase.py bank_cb/CommonBase.py
+--- ../../claude-m24ap-social-insurance-comparison-20261227/Runtime/bank_cb/CommonBase.py	2026-12-27 16:59:48.793516793 +0900
++++ bank_cb/CommonBase.py	2026-12-27 17:24:59.854723468 +0900
+@@ -91,13 +91,40 @@
+         removed, moved, net = s("removed"), s("moved"), s("net")
+         return dict(rows=rows, removed=removed, moved=moved, new_net=net, adjust=(moved - removed) + net)
+ 
+-    def price_factor(self, year, rates, base_value):
++    def add_copay(self, t, year, copay, copay_sq, rate_std, broaden_med, theta_med):
++        """M24aq (default OFF, SPE_COPAY_EXEMPT=ON): insured medical co-payments are non-taxable in current law.
++        copay: the policy's model patient charge (inside household consumption); copay_sq: the SQ-equivalent charge.
++        Only the SQ-equivalent tax is re-labelled into the remainder under HOLD, so no policy taxes the extra co-payment.
++        F taxes the class only when medicine is broadened (same schedule and rate as the insured medical purchases)."""
++        S = tp.rate_sq(year, tp.STD)
++        removed = tp.vat_in_gross(copay, rate_std)
++        moved = tp.vat_in_gross(copay_sq, S) if self.mode == "HOLD" else 0.0
++        out = cr = 0.0
++        if self.policy == "F" and broaden_med and self.cf_tax != "SEP":
++            b, r = tp.broaden_share_f(year, tp.MED), tp.rate_f(year, tp.MED)
++            if r is not None and b > 0:
++                out = tp.vat_in_gross(copay * b, r)
++                cr = tp.vat_in_gross(theta_med * copay * b, r) if self.credit else 0.0
++        row = dict(cls="MEDCOPAY", base=copay, removed=removed, moved=moved, output_tax=out, input_credit=cr, net=out - cr)
++        t["rows"].append(row)
++        for k, n in (("removed", "removed"), ("moved", "moved"), ("new_net", "net")):
++            t[k] += row[n]
++        delta = (moved - removed) + row["net"]
++        t["adjust"] += delta
++        return delta
++
++    def price_factor(self, year, rates, base_value, copay_share=0.0, broaden_med=False, theta_med=0.0):
+         """Tax-inclusive price of the household basket: only taxed parts move.  At SQ's non-LAW rates the engine's own value is returned unchanged."""
+         S0 = (.1, .08)
+         broaden = () if self.cf_price == "SEP" else self.broaden
+-        if self.cf_price == "OFF" or (tuple(rates) == S0 and not broaden): return base_value
+-        w = 1 - self.fs - self.total
++        med = broaden_med and self.policy == "F" and self.cf_price != "SEP"
++        if self.cf_price == "OFF" or (tuple(rates) == S0 and not broaden and not (med and copay_share and tp.broaden_share_f(year, tp.MED) > 0)): return base_value
++        w = 1 - self.fs - self.total - copay_share
+         num = 1 + w * rates[0] + self.fs * rates[1]
++        if med and copay_share:
++            r = tp.rate_f(year, tp.MED)
++            if r is not None:
++                num += copay_share * tp.broaden_share_f(year, tp.MED) * r * (1 - (theta_med if self.credit else 0.0))
+         for k in broaden:
+             r = tp.rate_f(year, CLASSES[k])
+             if r is not None:
+diff -ru ../../claude-m24ap-social-insurance-comparison-20261227/Runtime/bank_cb/CorporateTax.py bank_cb/CorporateTax.py
+--- ../../claude-m24ap-social-insurance-comparison-20261227/Runtime/bank_cb/CorporateTax.py	2026-12-27 16:59:48.792493806 +0900
++++ bank_cb/CorporateTax.py	2026-12-27 17:24:59.853772500 +0900
+@@ -18,7 +18,10 @@
+ 
+ # M24ag (default OFF): N3 formal text 4.1 "corporate income 20 %".  The mapping from that statutory rate to this effective
+ # rate on SNA entrepreneurial income is NOT established; these two values bracket it and are declared sensitivities.
+-N3_RATES = {"DIRECT20": .20, "STAT_RATIO": .218 * 20. / 29.74}
++# M24aq (ruling 04): 20 % read as the national statutory rate with local taxes on top, converted with the same standard rates
++# that give 29.74 % at the current 23.2 % (local corporate 10.3 %, inhabitant 7.0 %, enterprise incl. special 3.6 %).
++STAT_NATIONAL_EFFECTIVE = (20. * (1 + .103 + .07) + 3.6) / 1.036
++N3_RATES = {"DIRECT20": .20, "STAT_RATIO": .218 * 20. / 29.74, "STAT_NATIONAL": .218 * STAT_NATIONAL_EFFECTIVE / 29.74}
+ 
+ 
+ def effective_rate():
+diff -ru ../../claude-m24ap-social-insurance-comparison-20261227/Runtime/bank_cb/Intraperiod.py bank_cb/Intraperiod.py
+--- ../../claude-m24ap-social-insurance-comparison-20261227/Runtime/bank_cb/Intraperiod.py	2026-12-27 16:59:48.792590591 +0900
++++ bank_cb/Intraperiod.py	2026-12-27 17:24:59.853856918 +0900
+@@ -64,6 +64,9 @@
+             import os   # M24an (default OFF): the same cash-ledger limit is applied to the reconstruction
+             if os.getenv("SPE_NFC_PRINCIPAL"):
+                 reconstructed = min(reconstructed, max(0., row["credit_paid_nfc"] + result["nfc_settlement_funding"]))
++            import NativePayPolicy   # M24aq: the reconstruction follows the same junior-principal rule as the repayment funds
++            if "PRINCIPAL_JUNIOR" in NativePayPolicy.orders():
++                reconstructed = max(0., reconstructed - NativePayPolicy.unpaid_before_principal(result["ledger"]))
+             if not isclose(reconstructed,r["repayment_funds_nfc"],rel_tol=0.,abs_tol=TOL):
+                 raise ValueError(("R2 funds reconstruction",year,reconstructed,r["repayment_funds_nfc"]))
+             repayment = dict(r2_deposit_at_evaluation=closing_book,r2_add_back_principal=principal_guess,

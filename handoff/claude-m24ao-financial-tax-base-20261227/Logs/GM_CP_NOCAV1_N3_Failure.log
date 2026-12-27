@@ -1,0 +1,37 @@
+GFS NEGATIVE_M05 COMMON_05 SQ
+GFS NEGATIVE_M05 COMMON_05 F
+GFS NEGATIVE_M05 COMMON_05 N3
+regenerated VAT residual C NEGATIVE_M05
+Entered M21 common execute(job) ('BASE', 'C', 'NEGATIVE_M05', 'BACKGROUND')
+Baseline and demand contracts linked 91
+Traceback (most recent call last):
+  File "/dev/shm/ao/root/runs/X_GM_CP_NOCAV1_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpte7_x955/Run.py", line 266, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.output.resolve(), args.representative)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/ao/root/runs/X_GM_CP_NOCAV1_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpte7_x955/Run.py", line 215, in run
+    groups.extend(pool.map(execute, pending))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/dev/shm/ao/root/runs/X_GM_CP_NOCAV1_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpte7_x955/Run.py", line 205, in execute
+    dispatch(model, job)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "/dev/shm/ao/root/stages/bank_cb/NativeDispatch.py", line 41, in dispatch
+    main(args)
+    ~~~~^^^^^^
+  File "/dev/shm/ao/root/stages/bank_cb/AgentYear.py", line 1888, in main
+    assert abs(approved["loans_"+sector+"_close"] - trial.led.L[sector.upper()]["LOAN"]) <= TOL
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):

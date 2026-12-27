@@ -1,0 +1,80 @@
+diff -ru claude-m24an-low-growth-financial-closure-20261227/Runtime/bank_cb/AgentYear.py claude-m24ao-financial-tax-base-20261227/Runtime/bank_cb/AgentYear.py
+--- claude-m24an-low-growth-financial-closure-20261227/Runtime/bank_cb/AgentYear.py	2026-12-27 11:44:56.609741902 +0900
++++ claude-m24ao-financial-tax-base-20261227/Runtime/bank_cb/AgentYear.py	2026-12-27 15:13:27.829991260 +0900
+@@ -988,7 +988,13 @@
+         risk_rows=[]
+         shock_price_level=1.
+         med_overlay=policy=="F" and os.getenv("SPE_F_MED_DIAGNOSTIC")=="ON"
+-        from FBroadening import medical_tax
++        from FBroadening import medical_tax, care_tax
++        care_on=os.getenv("SPE_F_CARE_INKIND","")
++        if care_on not in ("","ON"): raise ValueError("SPE_F_CARE_INKIND must be ON or unset")
++        care_overlay=policy=="F" and care_on=="ON"
++        if care_overlay and not med_overlay: raise ValueError("SPE_F_CARE_INKIND needs the F medical overlay")
++        care_theta=float(os.getenv("SPE_CARE_INPUT_SHARE","0"))
++        if not 0.<=care_theta<1.: raise ValueError("SPE_CARE_INPUT_SHARE")
+         from f_base import medical_year
+         theta=float(os.getenv("SPE_MED_INPUT_SHARE","0"))
+         if theta not in (0.,.46,.59):
+@@ -1597,6 +1603,8 @@
+                     theta,0.,0.,0.,"KEEP",on=med_overlay)
+                 if theta:
+                     medical_vat = medical_detail["payable"]
++                care_gross,care_output,care_credit=care_tax(year,trial.cash_result["ledger"],care_theta) if care_overlay else (0.,0.,0.)
++                medical_vat += care_output-care_credit   # carried in the same VAT leg; reported separately
+                 if med_overlay:
+                     guess=[*guess,medical_vat_guess]
+                     target.append(medical_vat)
+@@ -2222,7 +2230,8 @@
+                     medical_domestic_cash_base=trial_values["medical_gross"],
+                     medical_output_vat=trial_values["medical_detail"]["sales_tax"],
+                     medical_input_credit=trial_values["medical_detail"]["credit"],
+-                    medical_credit_net_payable=trial_values["medical_vat"],
++                    medical_credit_net_payable=trial_values["medical_vat"]-(trial_values["care_output"]-trial_values["care_credit"]),
++                    care_inkind_base=trial_values["care_gross"],care_output_vat=trial_values["care_output"],care_input_credit=trial_values["care_credit"],
+                     medical_embedded_tax=trial_values["medical_detail"]["embedded"],
+                     medical_nondeductible=trial_values["medical_detail"]["nondeductible"],
+                     medical_elimination=trial_values["medical_detail"]["elimination"],
+diff -ru claude-m24an-low-growth-financial-closure-20261227/Runtime/bank_cb/CommonBase.py claude-m24ao-financial-tax-base-20261227/Runtime/bank_cb/CommonBase.py
+--- claude-m24an-low-growth-financial-closure-20261227/Runtime/bank_cb/CommonBase.py	2026-12-27 11:44:56.607121292 +0900
++++ claude-m24ao-financial-tax-base-20261227/Runtime/bank_cb/CommonBase.py	2026-12-27 15:13:27.829744139 +0900
+@@ -17,7 +17,8 @@
+ import csv, math, os
+ import tax_policy as tp
+ 
+-CLASSES = {"EDU": tp.EDU, "RENT": tp.RENT, "FIN": None}
++# M24ao: CARE (social welfare, childcare, long-term care paid by households) follows the same broadening schedule and rate as the other sectors
++CLASSES = {"EDU": tp.EDU, "RENT": tp.RENT, "FIN": None, "CARE": tp.EDU}
+ STATUS = ("OBSERVED_BASE", "STAT_CLASS_CANDIDATE")
+ COLS = ("class", "numerator_trn", "numerator_source", "denominator_trn", "denominator_source", "period", "unit", "status", "overlap_removed",
+         "taxable_input_share", "input_share_source", "scope_note")
+@@ -60,7 +61,7 @@
+         if policy not in ("SQ", "F", "N3"): raise ValueError("policy " + str(policy))
+         for b in broaden:
+             if policy != "F": raise ValueError("SPE_F_BROADEN_COMMON applies to F only")
+-            if b not in ("EDU", "RENT") or b not in table: raise ValueError("cannot broaden " + b)
++            if b not in ("EDU", "RENT", "CARE") or b not in table: raise ValueError("cannot broaden " + b)
+         if credit and not broaden: raise ValueError("SPE_F_BROADEN_CREDIT needs SPE_F_BROADEN_COMMON")
+         self.t, self.mode, self.policy, self.fs = table, mode, policy, food_share
+         self.broaden, self.credit = tuple(broaden), credit
+diff -ru claude-m24an-low-growth-financial-closure-20261227/Runtime/bank_cb/FBroadening.py claude-m24ao-financial-tax-base-20261227/Runtime/bank_cb/FBroadening.py
+--- claude-m24an-low-growth-financial-closure-20261227/Runtime/bank_cb/FBroadening.py	2026-12-27 11:44:56.598079879 +0900
++++ claude-m24ao-financial-tax-base-20261227/Runtime/bank_cb/FBroadening.py	2026-12-27 15:13:27.828569028 +0900
+@@ -13,6 +13,17 @@
+     return gross,vat_in_gross(gross*share,.05)
+ 
+ 
++def care_tax(year, lines, theta):
++    """M24ao (default OFF, SPE_F_CARE_INKIND): output tax and input credit on long-term care insurance in-kind purchases,
++    treated like the insured medical purchases above (cash-paid part only, tax inside the delivered gross, no price pass-through)."""
++    gross = fsum(paid for y, payer, payee, item, accrued, paid in lines
++                 if y == year and (payer, payee, item) == ("SS_LTC", "NFC", "ss_inkind_market_purchases"))
++    share = broaden_share_f(year, MED)
++    output = vat_in_gross(gross * share, .05)
++    credit = vat_in_gross(theta * gross * share, .05)
++    return gross, output, credit
++
++
+ def filing(output_tax, eligible_input_tax):
+     # Call only for independently evidenced invoices; this does not authorize a cash refund.
+     return vat_filing(output_tax,eligible_input_tax)

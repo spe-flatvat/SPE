@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE 政策シミュレーション</title>
+<link href="style.css" rel="stylesheet">
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><p class="brand">SUZUME PolicyCraft Engine</p><h1>政策シミュレーション</h1>
+<p>施策とリスクを選び、このブラウザで2026〜2055年を計算します。</p></header>
+<form id="controls">
+<label>施策<select id="policy" required><option value="SQ">SQ｜現行制度</option><option value="F">F｜FlatVAT</option><option value="N3">N3</option></select></label>
+<label>経済条件<select id="condition" required aria-describedby="condition-note"><option value="C_NEGATIVE_M05">条件C｜NEGATIVE_M05</option></select></label>
+<label>リスクイベント<select id="risk" required><option value="BACKGROUND">背景リスク</option><option value="NONE">平時</option><option value="TAIWAN">台湾有事</option><option value="NANKAI">南海トラフ地震</option><option value="COMPOUND">複合リスク</option></select></label>
+<p id="condition-note">M24aj暫定モデルの固定Configで選択できる経済条件は条件Cです。</p>
+<p id="selection"></p>
+<div class="actions"><button id="run" disabled>実計算を開始</button><button type="button" id="stop" disabled>中断</button></div>
+</form>
+<section aria-label="実行状況"><p id="status" role="status">ケースを読み込み中</p><p id="elapsed"></p>
+<p class="note">実計算には数分かかり、初回は100 MB前後の転送と端末メモリを使います。先行検証はローカル配信のHeadless Chromeで実施しました。</p>
+<details><summary>使用する設定とエンジン</summary><pre id="config"></pre><a id="config-download" hidden>実行設定を保存</a></details></section>
+<section id="out" hidden><h2>ブラウザ実計算結果</h2><p id="final-value"></p>
+<canvas id="chart" aria-label="実質GDPと名目GDPの年次推移" role="img"></canvas><p class="key"><span>実質GDP</span>　<span>名目GDP</span>　（兆円）</p><p><a id="annual-download" hidden>年次要約CSVを保存</a></p>
+<details><summary>年次データ</summary><div class="table-wrap"><table>
+<thead><tr><th>年</th><th>実質GDP</th><th>名目GDP</th><th>家計可処分所得</th><th>政府債務</th></tr></thead><tbody id="rows"></tbody>
+</table></div></details><details><summary>生出力ファイル</summary><div id="downloads"></div></details>
+</section>
+</main>
+</body>
+</html>

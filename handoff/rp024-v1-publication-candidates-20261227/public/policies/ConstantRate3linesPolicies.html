@@ -28,12 +28,13 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 .overview-table th,.overview-table td{overflow-wrap:anywhere;word-break:normal}
 .overview-table th:first-child{width:27%;min-width:0}
 .overview-table tbody th{background:#e8eff5}
-.overview-flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0}
+.overview-flow{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:0;padding:0}
 .overview-flow li{position:relative;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;background:white;border:1px solid #9aaebf;border-radius:6px;padding:10px 8px;margin:0;line-height:1.5;font-size:.92rem}
-.overview-flow li:not(:last-child)::after{content:"→";position:absolute;right:-20px;width:20px;color:#48647a}
+.overview-flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;width:12px;color:#48647a}
 .mechanism-figure{margin:.8rem auto 1rem;max-width:440px}
 .policy-mechanism{display:block;width:100%;height:auto}
-@media(max-width:600px){.overview-flow{grid-template-columns:1fr;gap:19px}.overview-flow li:not(:last-child)::after{content:"↓";right:auto;bottom:-20px;width:auto}.overview-table th:first-child{width:30%}.policy-overview .overview-table{font-size:.88rem}}
+@media(max-width:850px){.overview-flow{grid-template-columns:1fr;gap:19px}.overview-flow li{flex-direction:row;justify-content:space-between;text-align:left;padding:7px 10px}.overview-flow li:not(:last-child)::after{content:"↓";right:auto;left:calc(50% - .4em);bottom:-20px;width:auto}}
+@media(max-width:600px){.overview-table th:first-child{width:30%}.policy-overview .overview-table{font-size:.88rem}}
 .policy-overview .overview-tax th:first-child{width:56%}
 .policy-overview .overview-tax td{text-align:center;font-variant-numeric:tabular-nums}
 .policy-overview .overview-tax thead th:not(:first-child){text-align:center}
@@ -69,9 +70,13 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <ol class="overview-flow">
 <li><strong>2030年</strong><span>12%</span></li>
 <li><strong>2035年</strong><span>18%・中間評価</span></li>
-<li><strong>2040年</strong><span>24%</span></li>
+<li><strong>2037年</strong><span>20%</span></li>
+<li><strong>2039年</strong><span>23%</span></li>
+<li><strong>2041年</strong><span>25%</span></li>
+<li><strong>2043年</strong><span>28%</span></li>
 <li><strong>2045年</strong><span>30%（目標）</span></li>
 </ol>
+<p>20%到達後は2年ごとに+3、+2、+3、+2ポイントの順で引き上げる。標準経路で延期等がなければ2040年は23%となる。</p>
 <h3 id="n3共通の社会保障とc3固有の中間評価">N3共通の社会保障とC3固有の中間評価</h3>
 <figure class="mechanism-figure"><svg class="policy-mechanism" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 320" role="img" aria-labelledby="c3-scheme-title c3-scheme-desc">
 <title id="c3-scheme-title">N3と共通の社会保障とC3固有の2035年中間評価</title>
@@ -170,30 +175,35 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table>
 <thead>
 <tr class="header">
-<th>年</th>
-<th style="text-align: right;">消費税率</th>
+<th>年</th><th style="text-align: right;">消費税率</th><th style="text-align: right;">引上げ幅</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>2030年</td>
-<td style="text-align: right;">12%</td>
+<td>2030年</td><td style="text-align: right;">12%</td><td style="text-align: right;">—</td>
 </tr>
 <tr class="even">
-<td>2035年</td>
-<td style="text-align: right;">18%</td>
+<td>2035年</td><td style="text-align: right;">18%</td><td style="text-align: right;">—</td>
 </tr>
 <tr class="odd">
-<td>2040年</td>
-<td style="text-align: right;">24%</td>
+<td>2037年</td><td style="text-align: right;">20%</td><td style="text-align: right;">+2ポイント</td>
 </tr>
 <tr class="even">
-<td>2045年</td>
-<td style="text-align: right;">30%（目標）</td>
+<td>2039年</td><td style="text-align: right;">23%</td><td style="text-align: right;">+3ポイント</td>
+</tr>
+<tr class="odd">
+<td>2041年</td><td style="text-align: right;">25%</td><td style="text-align: right;">+2ポイント</td>
+</tr>
+<tr class="even">
+<td>2043年</td><td style="text-align: right;">28%</td><td style="text-align: right;">+3ポイント</td>
+</tr>
+<tr class="odd">
+<td>2045年</td><td style="text-align: right;">30%（目標）</td><td style="text-align: right;">+2ポイント</td>
 </tr>
 </tbody>
 </table></div>
-<p>2035年を正式な中間評価とし、それ以前も予定された税率変更前に経済・家計の状況を確認する。所得成長率の目標未達時は引上げペースを緩和し、著しい経済悪化・重大危機時には凍結・延期できる。回復後は再評価の上で再開し、延期分を機械的に一括引上げしない。具体的な発動基準、判定期間及び再開条件は後続の制度設計で定める。 C3では所得成長率の目標未達時に最終目標税率を28%へ修正する条項を維持する。個々の課税対象、軽減税率からの移行時期及び調整後の税率経路は制度設計で明確にする。</p>
+<p>20%到達後は2年ごとに+3、+2、+3、+2ポイントの順で引き上げる。標準経路で延期等がなければ2040年は23%となる。</p>
+<p>2035年を正式な中間評価とし、それ以前も予定された税率変更前に経済・家計の状況を確認する。所得成長率の目標未達時は引上げペースを緩和し、著しい経済悪化・重大危機時には凍結・延期できる。回復後は再評価の上で再開し、延期分を機械的に一括引上げしない。具体的な発動基準、判定期間及び再開条件は後続の制度設計で定める。 C3では所得成長率の目標未達時に最終目標税率を28%へ修正する条項を維持する。個々の課税対象、軽減税率からの移行時期及び調整後の税率経路は制度設計で明確にする。最終税率目標を28%に修正する場合、引上げの緩和・延期等がなければ2043年に28%に到達するが、同年への到達を強制するものではない。</p>
 <h3 id="43-高配当積極投資企業への優遇">4.3 高配当・積極投資企業への優遇</h3>
 <p>国内再投資、研究開発、配当政策等に関する所定の条件を満たす企業について、法人税の実効税率を15%程度まで引き下げる優遇を設ける。</p>
 <p>具体的な判定基準、優遇の適用範囲及び期間は制度設計で定める。税優遇によって実現する投資、成長又は税収を、あらかじめ一定の値に固定しない。</p>
@@ -236,11 +246,11 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 </tr>
 <tr class="even">
 <td>2033〜2038年：構造改革期</td>
-<td>N3と共通の半官営年金・医療保険及び負担構造への移行を本格化し、原則75歳受給開始へ段階的に移行。2035年に中間評価を行う。</td>
+<td>N3と共通の半官営年金・医療保険及び負担構造への移行を本格化し、原則75歳受給開始へ段階的に移行。2035年に中間評価を行う。 消費税の標準経路では2035年18%、2037年20%とする。</td>
 </tr>
 <tr class="odd">
 <td>2039年以降：定着・最適化期</td>
-<td>税制を簡素化し、社会保障の再編を定着させ、金融・投資・労働による成長を促す。2045年に消費税の到達目標を設定する。</td>
+<td>税制を簡素化し、社会保障の再編を定着させ、金融・投資・労働による成長を促す。消費税の標準経路では2039年23%、2041年25%、2043年28%、2045年30%（目標）とし、中間評価・危機時の調整は4.2節に従う。</td>
 </tr>
 </tbody>
 </table></div>

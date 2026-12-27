@@ -1,0 +1,716 @@
+case,kind,event,first_year,value,ledger,code,order
+G0_PZ_P_SQ,baseline_same_environment,firm_new_borrowing_starts,2048,10.92917626,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_PZ_P_SQ,baseline_same_environment,loan_principal_repayment_starts,2049,1.202666635,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+G0_PZ_P_SQ,baseline_same_environment,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+G0_PZ_P_SQ,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,4
+G0_PZ_P_SQ,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,5
+G0_PZ_P_SQ,baseline_same_environment,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,6
+G0_PZ_P_SQ,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,7
+G0_PZ_P_SQ,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),8
+G0_PZ_P_SQ,baseline_same_environment,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,9
+G0_PZ_P_SQ,baseline_same_environment,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),10
+G0_PZ_P_SQ,baseline_same_environment,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+G0_PZ_P_SQ,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+G0_PZ_P_SQ,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+G0_PZ_P_F,baseline_same_environment,firm_new_borrowing_starts,2048,7.843271989,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_PZ_P_F,baseline_same_environment,loan_principal_repayment_starts,2050,2.530334342,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+G0_PZ_P_F,baseline_same_environment,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+G0_PZ_P_F,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,4
+G0_PZ_P_F,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,5
+G0_PZ_P_F,baseline_same_environment,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,6
+G0_PZ_P_F,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,7
+G0_PZ_P_F,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),8
+G0_PZ_P_F,baseline_same_environment,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,9
+G0_PZ_P_F,baseline_same_environment,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),10
+G0_PZ_P_F,baseline_same_environment,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+G0_PZ_P_F,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+G0_PZ_P_F,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+G0_PZ_P_N3,baseline_same_environment,firm_new_borrowing_starts,2038,20.06831801,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_PZ_P_N3,baseline_same_environment,loan_principal_repayment_starts,2039,3.503806628,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+G0_PZ_P_N3,baseline_same_environment,principal_arrears_over_1,2052,18.20688624,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,3
+G0_PZ_P_N3,baseline_same_environment,firm_free_cash_below_1,2053,0.2064155251,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+G0_PZ_P_N3,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,5
+G0_PZ_P_N3,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,6
+G0_PZ_P_N3,baseline_same_environment,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,7
+G0_PZ_P_N3,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,8
+G0_PZ_P_N3,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),9
+G0_PZ_P_N3,baseline_same_environment,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,10
+G0_PZ_P_N3,baseline_same_environment,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),11
+G0_PZ_P_N3,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+G0_PZ_P_N3,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+G0_TW_P_SQ,baseline_same_environment,firm_new_borrowing_starts,2047,1.611818693,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_TW_P_SQ,baseline_same_environment,loan_principal_repayment_starts,2050,1.690534455,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+G0_TW_P_SQ,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,511.6174676,Volume_Measure_Annual.real_gdp_constant_price,,3
+G0_TW_P_SQ,baseline_same_environment,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+G0_TW_P_SQ,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,5
+G0_TW_P_SQ,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,6
+G0_TW_P_SQ,baseline_same_environment,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,7
+G0_TW_P_SQ,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,8
+G0_TW_P_SQ,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),9
+G0_TW_P_SQ,baseline_same_environment,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,10
+G0_TW_P_SQ,baseline_same_environment,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),11
+G0_TW_P_SQ,baseline_same_environment,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,12
+G0_TW_P_SQ,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+G0_TW_P_F,baseline_same_environment,firm_new_borrowing_starts,2048,3.263894993,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_TW_P_F,baseline_same_environment,loan_principal_repayment_starts,2050,1.11240082,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+G0_TW_P_F,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,511.799919,Volume_Measure_Annual.real_gdp_constant_price,,3
+G0_TW_P_F,baseline_same_environment,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+G0_TW_P_F,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,5
+G0_TW_P_F,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,6
+G0_TW_P_F,baseline_same_environment,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,7
+G0_TW_P_F,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,8
+G0_TW_P_F,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),9
+G0_TW_P_F,baseline_same_environment,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,10
+G0_TW_P_F,baseline_same_environment,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),11
+G0_TW_P_F,baseline_same_environment,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,12
+G0_TW_P_F,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+G0_TW_P_N3,baseline_same_environment,firm_new_borrowing_starts,2036,1.177639676,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_TW_P_N3,baseline_same_environment,loan_principal_repayment_starts,2038,4.726183977,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+G0_TW_P_N3,baseline_same_environment,real_gdp_below_capacity,2039,551.0159725,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,3
+G0_TW_P_N3,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,507.1158475,Volume_Measure_Annual.real_gdp_constant_price,,4
+G0_TW_P_N3,baseline_same_environment,principal_arrears_over_1,2052,9.304433076,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,5
+G0_TW_P_N3,baseline_same_environment,firm_free_cash_below_1,2053,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,6
+G0_TW_P_N3,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,7
+G0_TW_P_N3,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,8
+G0_TW_P_N3,baseline_same_environment,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,9
+G0_TW_P_N3,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,10
+G0_TW_P_N3,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+G0_TW_P_N3,baseline_same_environment,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,12
+G0_TW_P_N3,baseline_same_environment,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),13
+G0_NA_P_SQ,baseline_same_environment,firm_new_borrowing_starts,2039,2.65463112,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_NA_P_SQ,baseline_same_environment,loan_principal_repayment_starts,2041,3.365846786,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+G0_NA_P_SQ,baseline_same_environment,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+G0_NA_P_SQ,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,4
+G0_NA_P_SQ,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,5
+G0_NA_P_SQ,baseline_same_environment,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,6
+G0_NA_P_SQ,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,7
+G0_NA_P_SQ,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),8
+G0_NA_P_SQ,baseline_same_environment,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,9
+G0_NA_P_SQ,baseline_same_environment,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),10
+G0_NA_P_SQ,baseline_same_environment,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+G0_NA_P_SQ,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+G0_NA_P_SQ,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+G0_NA_P_F,baseline_same_environment,firm_new_borrowing_starts,2039,1.55218474,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_NA_P_F,baseline_same_environment,loan_principal_repayment_starts,2041,3.17224329,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+G0_NA_P_F,baseline_same_environment,deposit_ceiling_reached,2054,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+G0_NA_P_F,baseline_same_environment,government_unpaid_over_10,2054,13.22062421,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+G0_NA_P_F,baseline_same_environment,bank_dividends_zero,2054,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+G0_NA_P_F,baseline_same_environment,credit_cut_by_bank_liquidity,2054,53.60760071,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+G0_NA_P_F,baseline_same_environment,investment_falls_10pct,2055,141.5651807,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+G0_NA_P_F,baseline_same_environment,replacement_shortfall_over_15,2055,23.98718642,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+G0_NA_P_F,baseline_same_environment,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+G0_NA_P_F,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),10
+G0_NA_P_F,baseline_same_environment,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+G0_NA_P_F,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+G0_NA_P_F,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+G0_NA_P_N3,baseline_same_environment,firm_new_borrowing_starts,2036,25.21847125,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_NA_P_N3,baseline_same_environment,loan_principal_repayment_starts,2037,4.671364864,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+G0_NA_P_N3,baseline_same_environment,principal_arrears_over_1,2048,8.393256285,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,3
+G0_NA_P_N3,baseline_same_environment,firm_free_cash_below_1,2049,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+G0_NA_P_N3,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,5
+G0_NA_P_N3,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,6
+G0_NA_P_N3,baseline_same_environment,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,7
+G0_NA_P_N3,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,8
+G0_NA_P_N3,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),9
+G0_NA_P_N3,baseline_same_environment,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,10
+G0_NA_P_N3,baseline_same_environment,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),11
+G0_NA_P_N3,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+G0_NA_P_N3,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+G0_CP_P_SQ,baseline_same_environment,firm_new_borrowing_starts,2038,11.17838511,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_CP_P_SQ,baseline_same_environment,firm_free_cash_below_1,2040,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,2
+G0_CP_P_SQ,baseline_same_environment,loan_principal_repayment_starts,2040,2.075219978,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,3
+G0_CP_P_SQ,baseline_same_environment,deposit_ceiling_reached,2055,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,4
+G0_CP_P_SQ,baseline_same_environment,bank_dividends_zero,2055,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+G0_CP_P_SQ,baseline_same_environment,credit_cut_by_bank_liquidity,2055,42.19821902,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+G0_CP_P_SQ,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,7
+G0_CP_P_SQ,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),8
+G0_CP_P_SQ,baseline_same_environment,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,9
+G0_CP_P_SQ,baseline_same_environment,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),10
+G0_CP_P_SQ,baseline_same_environment,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+G0_CP_P_SQ,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+G0_CP_P_SQ,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+G0_CP_P_F,baseline_same_environment,firm_new_borrowing_starts,2038,9.061897621,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_CP_P_F,baseline_same_environment,firm_free_cash_below_1,2040,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,2
+G0_CP_P_F,baseline_same_environment,loan_principal_repayment_starts,2040,1.844312176,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,3
+G0_CP_P_F,baseline_same_environment,deposit_ceiling_reached,2052,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,4
+G0_CP_P_F,baseline_same_environment,government_unpaid_over_10,2052,29.68961932,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,5
+G0_CP_P_F,baseline_same_environment,bank_dividends_zero,2052,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,6
+G0_CP_P_F,baseline_same_environment,credit_cut_by_bank_liquidity,2052,42.03117645,Credit_Annual.cap_liquidity,fin_liq.py:11-16,7
+G0_CP_P_F,baseline_same_environment,investment_falls_10pct,2053,143.6318364,Corporate_Funding_Plan.investment,CorporateFunding.py,8
+G0_CP_P_F,baseline_same_environment,replacement_shortfall_over_15,2053,24.97523887,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),9
+G0_CP_P_F,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),10
+G0_CP_P_F,baseline_same_environment,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+G0_CP_P_F,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+G0_CP_P_F,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+G0_CP_P_N3,baseline_same_environment,firm_new_borrowing_starts,2035,19.55033802,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+G0_CP_P_N3,baseline_same_environment,loan_principal_repayment_starts,2036,3.382008349,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+G0_CP_P_N3,baseline_same_environment,firm_free_cash_below_1,2038,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+G0_CP_P_N3,baseline_same_environment,principal_arrears_over_1,2048,5.225078547,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,4
+G0_CP_P_N3,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,5
+G0_CP_P_N3,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,6
+G0_CP_P_N3,baseline_same_environment,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,7
+G0_CP_P_N3,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,8
+G0_CP_P_N3,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),9
+G0_CP_P_N3,baseline_same_environment,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,10
+G0_CP_P_N3,baseline_same_environment,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),11
+G0_CP_P_N3,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+G0_CP_P_N3,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+GM_PZ_P_SQ,baseline_same_environment,firm_new_borrowing_starts,2040,2.645722564,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_PZ_P_SQ,baseline_same_environment,loan_principal_repayment_starts,2042,3.263514095,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_PZ_P_SQ,baseline_same_environment,deposit_ceiling_reached,2053,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+GM_PZ_P_SQ,baseline_same_environment,government_unpaid_over_10,2053,68.19018043,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+GM_PZ_P_SQ,baseline_same_environment,bank_dividends_zero,2053,1.712182436e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+GM_PZ_P_SQ,baseline_same_environment,credit_cut_by_bank_liquidity,2053,112.8783005,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+GM_PZ_P_SQ,baseline_same_environment,investment_falls_10pct,2053,118.0946535,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+GM_PZ_P_SQ,baseline_same_environment,replacement_shortfall_over_15,2053,32.97876248,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+GM_PZ_P_SQ,baseline_same_environment,firm_free_cash_below_1,2054,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+GM_PZ_P_SQ,baseline_same_environment,principal_arrears_over_1,2055,1.73858068,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+GM_PZ_P_SQ,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+GM_PZ_P_SQ,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+GM_PZ_P_SQ,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+GM_PZ_P_F,baseline_same_environment,firm_new_borrowing_starts,2040,1.085082917,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_PZ_P_F,baseline_same_environment,loan_principal_repayment_starts,2042,3.123920566,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_PZ_P_F,baseline_same_environment,deposit_ceiling_reached,2051,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+GM_PZ_P_F,baseline_same_environment,government_unpaid_over_10,2051,34.23471276,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+GM_PZ_P_F,baseline_same_environment,bank_dividends_zero,2051,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+GM_PZ_P_F,baseline_same_environment,credit_cut_by_bank_liquidity,2051,112.8546632,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+GM_PZ_P_F,baseline_same_environment,replacement_shortfall_over_15,2051,17.29982553,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+GM_PZ_P_F,baseline_same_environment,investment_falls_10pct,2052,84.64403589,Corporate_Funding_Plan.investment,CorporateFunding.py,8
+GM_PZ_P_F,baseline_same_environment,firm_free_cash_below_1,2053,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+GM_PZ_P_F,baseline_same_environment,principal_arrears_over_1,2055,27.70357517,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+GM_PZ_P_F,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+GM_PZ_P_F,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+GM_PZ_P_F,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+GM_PZ_P_N3,baseline_same_environment,firm_new_borrowing_starts,2036,8.93910231,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_PZ_P_N3,baseline_same_environment,loan_principal_repayment_starts,2038,6.908984856,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_PZ_P_N3,baseline_same_environment,principal_arrears_over_1,2046,12.35732946,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,3
+GM_PZ_P_N3,baseline_same_environment,firm_free_cash_below_1,2047,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+GM_PZ_P_N3,baseline_same_environment,credit_cut_by_borrower_limit,2049,131.9069068,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+GM_PZ_P_N3,baseline_same_environment,investment_falls_10pct,2049,138.0026132,Corporate_Funding_Plan.investment,CorporateFunding.py,6
+GM_PZ_P_N3,baseline_same_environment,replacement_shortfall_over_15,2049,18.99879252,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+GM_PZ_P_N3,baseline_same_environment,real_gdp_below_capacity,2052,430.353329,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,8
+GM_PZ_P_N3,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2052,430.353329,Volume_Measure_Annual.real_gdp_constant_price,,9
+GM_PZ_P_N3,baseline_same_environment,bank_dividends_zero,2054,2.528903741e-11,Credit_Annual.dividends_paid,fin_credit.py:130-140,10
+GM_PZ_P_N3,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,11
+GM_PZ_P_N3,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,12
+GM_PZ_P_N3,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,13
+GM_TW_P_SQ,baseline_same_environment,firm_new_borrowing_starts,2039,6.713644946,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_TW_P_SQ,baseline_same_environment,firm_free_cash_below_1,2040,0.7210982381,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,2
+GM_TW_P_SQ,baseline_same_environment,loan_principal_repayment_starts,2040,1.266395518,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,3
+GM_TW_P_SQ,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,447.2709198,Volume_Measure_Annual.real_gdp_constant_price,,4
+GM_TW_P_SQ,baseline_same_environment,deposit_ceiling_reached,2051,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,5
+GM_TW_P_SQ,baseline_same_environment,government_unpaid_over_10,2051,58.48116575,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,6
+GM_TW_P_SQ,baseline_same_environment,bank_dividends_zero,2051,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,7
+GM_TW_P_SQ,baseline_same_environment,credit_cut_by_bank_liquidity,2051,116.0816475,Credit_Annual.cap_liquidity,fin_liq.py:11-16,8
+GM_TW_P_SQ,baseline_same_environment,replacement_shortfall_over_15,2051,17.85286203,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),9
+GM_TW_P_SQ,baseline_same_environment,investment_falls_10pct,2052,91.76335106,Corporate_Funding_Plan.investment,CorporateFunding.py,10
+GM_TW_P_SQ,baseline_same_environment,principal_arrears_over_1,2055,21.65074032,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+GM_TW_P_SQ,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),12
+GM_TW_P_SQ,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+GM_TW_P_F,baseline_same_environment,firm_new_borrowing_starts,2039,5.125927787,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_TW_P_F,baseline_same_environment,loan_principal_repayment_starts,2041,4.951347312,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_TW_P_F,baseline_same_environment,deposit_ceiling_reached,2050,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+GM_TW_P_F,baseline_same_environment,government_unpaid_over_10,2050,76.85357609,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+GM_TW_P_F,baseline_same_environment,bank_dividends_zero,2050,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+GM_TW_P_F,baseline_same_environment,credit_cut_by_bank_liquidity,2050,66.9949019,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+GM_TW_P_F,baseline_same_environment,investment_falls_10pct,2050,73.60211471,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+GM_TW_P_F,baseline_same_environment,replacement_shortfall_over_15,2050,60.86818459,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+GM_TW_P_F,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,447.1992599,Volume_Measure_Annual.real_gdp_constant_price,,9
+GM_TW_P_F,baseline_same_environment,firm_free_cash_below_1,2052,0.2694246423,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,10
+GM_TW_P_F,baseline_same_environment,principal_arrears_over_1,2055,16.36859205,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+GM_TW_P_F,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),12
+GM_TW_P_F,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+GM_TW_P_N3,baseline_same_environment,firm_new_borrowing_starts,2035,10.94187172,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_TW_P_N3,baseline_same_environment,loan_principal_repayment_starts,2036,1.372238674,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_TW_P_N3,baseline_same_environment,firm_free_cash_below_1,2046,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+GM_TW_P_N3,baseline_same_environment,principal_arrears_over_1,2046,21.65067282,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,4
+GM_TW_P_N3,baseline_same_environment,credit_cut_by_borrower_limit,2050,129.1387786,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+GM_TW_P_N3,baseline_same_environment,investment_falls_10pct,2050,135.1065638,Corporate_Funding_Plan.investment,CorporateFunding.py,6
+GM_TW_P_N3,baseline_same_environment,replacement_shortfall_over_15,2050,25.80792575,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+GM_TW_P_N3,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,444.0020013,Volume_Measure_Annual.real_gdp_constant_price,,8
+GM_TW_P_N3,baseline_same_environment,real_gdp_below_capacity,2051,443.5485367,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,9
+GM_TW_P_N3,baseline_same_environment,bank_dividends_zero,2054,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,10
+GM_TW_P_N3,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,11
+GM_TW_P_N3,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,12
+GM_TW_P_N3,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,13
+GM_NA_P_SQ,baseline_same_environment,firm_new_borrowing_starts,2037,14.67117372,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_NA_P_SQ,baseline_same_environment,loan_principal_repayment_starts,2038,2.166853458,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_NA_P_SQ,baseline_same_environment,deposit_ceiling_reached,2049,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+GM_NA_P_SQ,baseline_same_environment,government_unpaid_over_10,2049,37.34419615,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+GM_NA_P_SQ,baseline_same_environment,bank_dividends_zero,2049,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+GM_NA_P_SQ,baseline_same_environment,credit_cut_by_bank_liquidity,2049,138.3874193,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+GM_NA_P_SQ,baseline_same_environment,investment_falls_10pct,2050,110.8409834,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+GM_NA_P_SQ,baseline_same_environment,replacement_shortfall_over_15,2050,33.2052191,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+GM_NA_P_SQ,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,443.9054892,Volume_Measure_Annual.real_gdp_constant_price,,9
+GM_NA_P_SQ,baseline_same_environment,firm_free_cash_below_1,2051,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,10
+GM_NA_P_SQ,baseline_same_environment,principal_arrears_over_1,2051,13.86233761,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+GM_NA_P_SQ,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),12
+GM_NA_P_SQ,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+GM_NA_P_F,baseline_same_environment,firm_new_borrowing_starts,2037,13.97756282,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_NA_P_F,baseline_same_environment,loan_principal_repayment_starts,2038,2.023166239,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_NA_P_F,baseline_same_environment,deposit_ceiling_reached,2048,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+GM_NA_P_F,baseline_same_environment,government_unpaid_over_10,2048,71.07321741,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+GM_NA_P_F,baseline_same_environment,bank_dividends_zero,2048,6.33146363e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+GM_NA_P_F,baseline_same_environment,credit_cut_by_bank_liquidity,2048,129.4744837,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+GM_NA_P_F,baseline_same_environment,investment_falls_10pct,2048,135.4577825,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+GM_NA_P_F,baseline_same_environment,firm_free_cash_below_1,2049,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,8
+GM_NA_P_F,baseline_same_environment,replacement_shortfall_over_15,2049,34.46495059,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),9
+GM_NA_P_F,baseline_same_environment,principal_arrears_over_1,2050,16.17583302,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+GM_NA_P_F,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,441.0760101,Volume_Measure_Annual.real_gdp_constant_price,,11
+GM_NA_P_F,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),12
+GM_NA_P_F,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+GM_NA_P_N3,baseline_same_environment,firm_new_borrowing_starts,2035,20.11138468,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_NA_P_N3,baseline_same_environment,loan_principal_repayment_starts,2036,3.005075916,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_NA_P_N3,baseline_same_environment,firm_free_cash_below_1,2044,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+GM_NA_P_N3,baseline_same_environment,principal_arrears_over_1,2044,29.00571964,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,4
+GM_NA_P_N3,baseline_same_environment,credit_cut_by_borrower_limit,2047,108.3222206,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+GM_NA_P_N3,baseline_same_environment,investment_falls_10pct,2047,113.3280272,Corporate_Funding_Plan.investment,CorporateFunding.py,6
+GM_NA_P_N3,baseline_same_environment,replacement_shortfall_over_15,2047,26.28642207,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+GM_NA_P_N3,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,433.126007,Volume_Measure_Annual.real_gdp_constant_price,,8
+GM_NA_P_N3,baseline_same_environment,real_gdp_below_capacity,2051,410.2085937,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,9
+GM_NA_P_N3,baseline_same_environment,bank_dividends_zero,2052,4.539887198e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,10
+GM_NA_P_N3,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,11
+GM_NA_P_N3,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,12
+GM_NA_P_N3,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,13
+GM_CP_P_SQ,baseline_same_environment,firm_new_borrowing_starts,2036,10.28805197,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_CP_P_SQ,baseline_same_environment,loan_principal_repayment_starts,2037,1.729213571,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_CP_P_SQ,baseline_same_environment,deposit_ceiling_reached,2048,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+GM_CP_P_SQ,baseline_same_environment,government_unpaid_over_10,2048,72.11773937,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+GM_CP_P_SQ,baseline_same_environment,bank_dividends_zero,2048,1.638299018e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+GM_CP_P_SQ,baseline_same_environment,credit_cut_by_bank_liquidity,2048,115.4393237,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+GM_CP_P_SQ,baseline_same_environment,investment_falls_10pct,2048,120.7740272,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+GM_CP_P_SQ,baseline_same_environment,replacement_shortfall_over_15,2048,24.70673018,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+GM_CP_P_SQ,baseline_same_environment,firm_free_cash_below_1,2049,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+GM_CP_P_SQ,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,440.8040788,Volume_Measure_Annual.real_gdp_constant_price,,10
+GM_CP_P_SQ,baseline_same_environment,principal_arrears_over_1,2051,26.71546746,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+GM_CP_P_SQ,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),12
+GM_CP_P_SQ,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+GM_CP_P_F,baseline_same_environment,firm_new_borrowing_starts,2036,8.988426521,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_CP_P_F,baseline_same_environment,loan_principal_repayment_starts,2037,1.443144584,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_CP_P_F,baseline_same_environment,deposit_ceiling_reached,2047,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+GM_CP_P_F,baseline_same_environment,government_unpaid_over_10,2047,78.43893871,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+GM_CP_P_F,baseline_same_environment,bank_dividends_zero,2047,1.977954897e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+GM_CP_P_F,baseline_same_environment,credit_cut_by_bank_liquidity,2047,89.04198195,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+GM_CP_P_F,baseline_same_environment,investment_falls_10pct,2047,93.15680653,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+GM_CP_P_F,baseline_same_environment,replacement_shortfall_over_15,2047,40.6191191,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+GM_CP_P_F,baseline_same_environment,firm_free_cash_below_1,2048,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+GM_CP_P_F,baseline_same_environment,principal_arrears_over_1,2050,20.28051399,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+GM_CP_P_F,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,436.4489102,Volume_Measure_Annual.real_gdp_constant_price,,11
+GM_CP_P_F,baseline_same_environment,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),12
+GM_CP_P_F,baseline_same_environment,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+GM_CP_P_N3,baseline_same_environment,firm_new_borrowing_starts,2034,9.925781537,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+GM_CP_P_N3,baseline_same_environment,loan_principal_repayment_starts,2036,7.787562896,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+GM_CP_P_N3,baseline_same_environment,firm_free_cash_below_1,2044,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+GM_CP_P_N3,baseline_same_environment,principal_arrears_over_1,2044,31.85751569,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,4
+GM_CP_P_N3,baseline_same_environment,credit_cut_by_borrower_limit,2047,148.2119658,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+GM_CP_P_N3,baseline_same_environment,investment_falls_10pct,2048,122.0567794,Corporate_Funding_Plan.investment,CorporateFunding.py,6
+GM_CP_P_N3,baseline_same_environment,replacement_shortfall_over_15,2048,25.2029775,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+GM_CP_P_N3,baseline_same_environment,real_gdp_yoy_le_minus2_from2045,2050,437.9876083,Volume_Measure_Annual.real_gdp_constant_price,,8
+GM_CP_P_N3,baseline_same_environment,real_gdp_below_capacity,2051,423.2410985,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,9
+GM_CP_P_N3,baseline_same_environment,bank_dividends_zero,2052,6.155693565e-10,Credit_Annual.dividends_paid,fin_credit.py:130-140,10
+GM_CP_P_N3,baseline_same_environment,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,11
+GM_CP_P_N3,baseline_same_environment,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,12
+GM_CP_P_N3,baseline_same_environment,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,13
+D1CB_PZ_F,diagnostic,firm_new_borrowing_starts,2040,1.085082917,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D1CB_PZ_F,diagnostic,loan_principal_repayment_starts,2042,3.123920566,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D1CB_PZ_F,diagnostic,deposit_ceiling_reached,2051,3036.732371,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D1CB_PZ_F,diagnostic,bank_dividends_zero,2051,1.657022165e-12,Credit_Annual.dividends_paid,fin_credit.py:130-140,4
+D1CB_PZ_F,diagnostic,credit_cut_by_bank_liquidity,2051,112.8546632,Credit_Annual.cap_liquidity,fin_liq.py:11-16,5
+D1CB_PZ_F,diagnostic,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,6
+D1CB_PZ_F,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,7
+D1CB_PZ_F,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),8
+D1CB_PZ_F,diagnostic,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,9
+D1CB_PZ_F,diagnostic,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),10
+D1CB_PZ_F,diagnostic,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+D1CB_PZ_F,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D1CB_PZ_F,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D1CB_PZ_N3,diagnostic,firm_new_borrowing_starts,2036,8.93910231,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D1CB_PZ_N3,diagnostic,loan_principal_repayment_starts,2038,6.908984856,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D1CB_PZ_N3,diagnostic,principal_arrears_over_1,2046,12.35732946,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,3
+D1CB_PZ_N3,diagnostic,firm_free_cash_below_1,2047,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+D1CB_PZ_N3,diagnostic,credit_cut_by_borrower_limit,2049,131.9069068,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+D1CB_PZ_N3,diagnostic,investment_falls_10pct,2049,138.0026132,Corporate_Funding_Plan.investment,CorporateFunding.py,6
+D1CB_PZ_N3,diagnostic,replacement_shortfall_over_15,2049,18.99879252,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+D1CB_PZ_N3,diagnostic,real_gdp_below_capacity,2052,430.353329,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,8
+D1CB_PZ_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,2052,430.353329,Volume_Measure_Annual.real_gdp_constant_price,,9
+D1CB_PZ_N3,diagnostic,bank_dividends_zero,2054,2.528903741e-11,Credit_Annual.dividends_paid,fin_credit.py:130-140,10
+D1CB_PZ_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,11
+D1CB_PZ_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,12
+D1CB_PZ_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,13
+D1CB_PZ_SQ,diagnostic,firm_new_borrowing_starts,2040,2.645722564,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D1CB_PZ_SQ,diagnostic,loan_principal_repayment_starts,2042,3.263514095,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D1CB_PZ_SQ,diagnostic,deposit_ceiling_reached,2053,3094.596908,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D1CB_PZ_SQ,diagnostic,bank_dividends_zero,2053,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,4
+D1CB_PZ_SQ,diagnostic,credit_cut_by_bank_liquidity,2053,137.3966889,Credit_Annual.cap_liquidity,fin_liq.py:11-16,5
+D1CB_PZ_SQ,diagnostic,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,6
+D1CB_PZ_SQ,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,7
+D1CB_PZ_SQ,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),8
+D1CB_PZ_SQ,diagnostic,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,9
+D1CB_PZ_SQ,diagnostic,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),10
+D1CB_PZ_SQ,diagnostic,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+D1CB_PZ_SQ,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D1CB_PZ_SQ,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D23_PZ_F,diagnostic,firm_new_borrowing_starts,2040,1.085082917,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D23_PZ_F,diagnostic,loan_principal_repayment_starts,2042,3.123920566,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D23_PZ_F,diagnostic,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+D23_PZ_F,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,4
+D23_PZ_F,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,5
+D23_PZ_F,diagnostic,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,6
+D23_PZ_F,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,7
+D23_PZ_F,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),8
+D23_PZ_F,diagnostic,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,9
+D23_PZ_F,diagnostic,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),10
+D23_PZ_F,diagnostic,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+D23_PZ_F,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D23_PZ_F,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D23_PZ_N3,diagnostic,firm_new_borrowing_starts,2036,8.93910231,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D23_PZ_N3,diagnostic,loan_principal_repayment_starts,2038,6.908984856,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D23_PZ_N3,diagnostic,principal_arrears_over_1,2046,12.35732946,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,3
+D23_PZ_N3,diagnostic,firm_free_cash_below_1,2047,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+D23_PZ_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,5
+D23_PZ_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,6
+D23_PZ_N3,diagnostic,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,7
+D23_PZ_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,8
+D23_PZ_N3,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),9
+D23_PZ_N3,diagnostic,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,10
+D23_PZ_N3,diagnostic,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),11
+D23_PZ_N3,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D23_PZ_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D23_PZ_SQ,diagnostic,firm_new_borrowing_starts,2040,2.645722564,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D23_PZ_SQ,diagnostic,loan_principal_repayment_starts,2042,3.263514095,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D23_PZ_SQ,diagnostic,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+D23_PZ_SQ,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,4
+D23_PZ_SQ,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,5
+D23_PZ_SQ,diagnostic,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,6
+D23_PZ_SQ,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,7
+D23_PZ_SQ,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),8
+D23_PZ_SQ,diagnostic,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,9
+D23_PZ_SQ,diagnostic,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),10
+D23_PZ_SQ,diagnostic,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+D23_PZ_SQ,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D23_PZ_SQ,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D2LEV_CP_F,diagnostic,firm_new_borrowing_starts,2036,8.988426521,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D2LEV_CP_F,diagnostic,loan_principal_repayment_starts,2037,1.443144584,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D2LEV_CP_F,diagnostic,deposit_ceiling_reached,2047,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D2LEV_CP_F,diagnostic,government_unpaid_over_10,2047,78.43893871,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D2LEV_CP_F,diagnostic,bank_dividends_zero,2047,1.977954897e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D2LEV_CP_F,diagnostic,credit_cut_by_bank_liquidity,2047,89.04198195,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D2LEV_CP_F,diagnostic,investment_falls_10pct,2047,93.15680653,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D2LEV_CP_F,diagnostic,replacement_shortfall_over_15,2047,40.6191191,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+D2LEV_CP_F,diagnostic,firm_free_cash_below_1,2048,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D2LEV_CP_F,diagnostic,principal_arrears_over_1,2050,20.28051399,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+D2LEV_CP_F,diagnostic,real_gdp_yoy_le_minus2_from2045,2050,436.4489102,Volume_Measure_Annual.real_gdp_constant_price,,11
+D2LEV_CP_F,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),12
+D2LEV_CP_F,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+D2LEV_CP_N3,diagnostic,firm_new_borrowing_starts,2034,9.925781537,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D2LEV_CP_N3,diagnostic,loan_principal_repayment_starts,2036,7.787562896,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D2LEV_CP_N3,diagnostic,firm_free_cash_below_1,2044,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+D2LEV_CP_N3,diagnostic,principal_arrears_over_1,2044,31.85751569,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,4
+D2LEV_CP_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,2050,442.9144825,Volume_Measure_Annual.real_gdp_constant_price,,5
+D2LEV_CP_N3,diagnostic,bank_dividends_zero,2051,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,6
+D2LEV_CP_N3,diagnostic,investment_falls_10pct,2051,81.92313277,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D2LEV_CP_N3,diagnostic,replacement_shortfall_over_15,2051,56.6063347,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+D2LEV_CP_N3,diagnostic,real_gdp_below_capacity,2051,439.9894141,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,9
+D2LEV_CP_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,10
+D2LEV_CP_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,11
+D2LEV_CP_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,12
+D2LEV_CP_N3,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),13
+D2LEV_CP_SQ,diagnostic,firm_new_borrowing_starts,2036,10.28805197,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D2LEV_CP_SQ,diagnostic,loan_principal_repayment_starts,2037,1.729213571,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D2LEV_CP_SQ,diagnostic,deposit_ceiling_reached,2048,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D2LEV_CP_SQ,diagnostic,government_unpaid_over_10,2048,72.11773937,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D2LEV_CP_SQ,diagnostic,bank_dividends_zero,2048,1.638299018e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D2LEV_CP_SQ,diagnostic,credit_cut_by_bank_liquidity,2048,115.4393237,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D2LEV_CP_SQ,diagnostic,investment_falls_10pct,2048,120.7740272,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D2LEV_CP_SQ,diagnostic,replacement_shortfall_over_15,2048,24.70673018,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+D2LEV_CP_SQ,diagnostic,firm_free_cash_below_1,2049,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D2LEV_CP_SQ,diagnostic,real_gdp_yoy_le_minus2_from2045,2050,440.8040788,Volume_Measure_Annual.real_gdp_constant_price,,10
+D2LEV_CP_SQ,diagnostic,principal_arrears_over_1,2051,26.71546746,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+D2LEV_CP_SQ,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),12
+D2LEV_CP_SQ,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+D2LEV_PZ_F,diagnostic,firm_new_borrowing_starts,2040,1.085082917,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D2LEV_PZ_F,diagnostic,loan_principal_repayment_starts,2042,3.123920566,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D2LEV_PZ_F,diagnostic,deposit_ceiling_reached,2051,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D2LEV_PZ_F,diagnostic,government_unpaid_over_10,2051,34.23471276,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D2LEV_PZ_F,diagnostic,bank_dividends_zero,2051,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D2LEV_PZ_F,diagnostic,credit_cut_by_bank_liquidity,2051,112.8546632,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D2LEV_PZ_F,diagnostic,replacement_shortfall_over_15,2051,17.29982553,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+D2LEV_PZ_F,diagnostic,investment_falls_10pct,2052,84.64403589,Corporate_Funding_Plan.investment,CorporateFunding.py,8
+D2LEV_PZ_F,diagnostic,firm_free_cash_below_1,2053,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D2LEV_PZ_F,diagnostic,principal_arrears_over_1,2055,27.70357517,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+D2LEV_PZ_F,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+D2LEV_PZ_F,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D2LEV_PZ_F,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D2LEV_PZ_N3,diagnostic,firm_new_borrowing_starts,2036,8.93910231,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D2LEV_PZ_N3,diagnostic,loan_principal_repayment_starts,2038,6.908984856,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D2LEV_PZ_N3,diagnostic,principal_arrears_over_1,2046,12.35732946,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,3
+D2LEV_PZ_N3,diagnostic,firm_free_cash_below_1,2047,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+D2LEV_PZ_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,5
+D2LEV_PZ_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,6
+D2LEV_PZ_N3,diagnostic,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,7
+D2LEV_PZ_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,8
+D2LEV_PZ_N3,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),9
+D2LEV_PZ_N3,diagnostic,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,10
+D2LEV_PZ_N3,diagnostic,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),11
+D2LEV_PZ_N3,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D2LEV_PZ_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D2LEV_PZ_SQ,diagnostic,firm_new_borrowing_starts,2040,2.645722564,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D2LEV_PZ_SQ,diagnostic,loan_principal_repayment_starts,2042,3.263514095,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D2LEV_PZ_SQ,diagnostic,deposit_ceiling_reached,2053,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D2LEV_PZ_SQ,diagnostic,government_unpaid_over_10,2053,68.19018043,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D2LEV_PZ_SQ,diagnostic,bank_dividends_zero,2053,1.712182436e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D2LEV_PZ_SQ,diagnostic,credit_cut_by_bank_liquidity,2053,112.8783005,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D2LEV_PZ_SQ,diagnostic,investment_falls_10pct,2053,118.0946535,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D2LEV_PZ_SQ,diagnostic,replacement_shortfall_over_15,2053,32.97876248,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+D2LEV_PZ_SQ,diagnostic,firm_free_cash_below_1,2054,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D2LEV_PZ_SQ,diagnostic,principal_arrears_over_1,2055,1.73858068,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+D2LEV_PZ_SQ,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+D2LEV_PZ_SQ,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D2LEV_PZ_SQ,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D3LIQ_CP_F,diagnostic,firm_new_borrowing_starts,2036,8.988426521,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D3LIQ_CP_F,diagnostic,loan_principal_repayment_starts,2037,1.443144584,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D3LIQ_CP_F,diagnostic,real_gdp_yoy_le_minus2_from2045,2050,446.068363,Volume_Measure_Annual.real_gdp_constant_price,,3
+D3LIQ_CP_F,diagnostic,firm_free_cash_below_1,2054,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+D3LIQ_CP_F,diagnostic,principal_arrears_over_1,2055,11.59548849,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,5
+D3LIQ_CP_F,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,6
+D3LIQ_CP_F,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,7
+D3LIQ_CP_F,diagnostic,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,8
+D3LIQ_CP_F,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,9
+D3LIQ_CP_F,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),10
+D3LIQ_CP_F,diagnostic,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,11
+D3LIQ_CP_F,diagnostic,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),12
+D3LIQ_CP_F,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+D3LIQ_CP_N3,diagnostic,firm_new_borrowing_starts,2034,9.925781537,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D3LIQ_CP_N3,diagnostic,loan_principal_repayment_starts,2036,7.787562896,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D3LIQ_CP_N3,diagnostic,firm_free_cash_below_1,2044,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+D3LIQ_CP_N3,diagnostic,principal_arrears_over_1,2044,31.85751569,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,4
+D3LIQ_CP_N3,diagnostic,credit_cut_by_borrower_limit,2047,148.2119658,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+D3LIQ_CP_N3,diagnostic,investment_falls_10pct,2048,122.0567794,Corporate_Funding_Plan.investment,CorporateFunding.py,6
+D3LIQ_CP_N3,diagnostic,replacement_shortfall_over_15,2048,25.2029775,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+D3LIQ_CP_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,2050,437.9876083,Volume_Measure_Annual.real_gdp_constant_price,,8
+D3LIQ_CP_N3,diagnostic,real_gdp_below_capacity,2051,423.2410985,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,9
+D3LIQ_CP_N3,diagnostic,bank_dividends_zero,2052,6.155693565e-10,Credit_Annual.dividends_paid,fin_credit.py:130-140,10
+D3LIQ_CP_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,11
+D3LIQ_CP_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,12
+D3LIQ_CP_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,13
+D3LIQ_CP_SQ,diagnostic,firm_new_borrowing_starts,2036,10.28805197,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D3LIQ_CP_SQ,diagnostic,loan_principal_repayment_starts,2037,1.729213571,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D3LIQ_CP_SQ,diagnostic,real_gdp_yoy_le_minus2_from2045,2050,445.9510972,Volume_Measure_Annual.real_gdp_constant_price,,3
+D3LIQ_CP_SQ,diagnostic,firm_free_cash_below_1,2054,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+D3LIQ_CP_SQ,diagnostic,principal_arrears_over_1,2055,3.749312371,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,5
+D3LIQ_CP_SQ,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,6
+D3LIQ_CP_SQ,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,7
+D3LIQ_CP_SQ,diagnostic,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,8
+D3LIQ_CP_SQ,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,9
+D3LIQ_CP_SQ,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),10
+D3LIQ_CP_SQ,diagnostic,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,11
+D3LIQ_CP_SQ,diagnostic,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),12
+D3LIQ_CP_SQ,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+D3LIQ_PZ_F,diagnostic,firm_new_borrowing_starts,2040,1.085082917,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D3LIQ_PZ_F,diagnostic,loan_principal_repayment_starts,2042,3.123920566,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D3LIQ_PZ_F,diagnostic,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+D3LIQ_PZ_F,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,4
+D3LIQ_PZ_F,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,5
+D3LIQ_PZ_F,diagnostic,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,6
+D3LIQ_PZ_F,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,7
+D3LIQ_PZ_F,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),8
+D3LIQ_PZ_F,diagnostic,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,9
+D3LIQ_PZ_F,diagnostic,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),10
+D3LIQ_PZ_F,diagnostic,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+D3LIQ_PZ_F,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D3LIQ_PZ_F,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D3LIQ_PZ_N3,diagnostic,firm_new_borrowing_starts,2036,8.93910231,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D3LIQ_PZ_N3,diagnostic,loan_principal_repayment_starts,2038,6.908984856,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D3LIQ_PZ_N3,diagnostic,principal_arrears_over_1,2046,12.35732946,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,3
+D3LIQ_PZ_N3,diagnostic,firm_free_cash_below_1,2047,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+D3LIQ_PZ_N3,diagnostic,credit_cut_by_borrower_limit,2049,131.9069068,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+D3LIQ_PZ_N3,diagnostic,investment_falls_10pct,2049,138.0026132,Corporate_Funding_Plan.investment,CorporateFunding.py,6
+D3LIQ_PZ_N3,diagnostic,replacement_shortfall_over_15,2049,18.99879252,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+D3LIQ_PZ_N3,diagnostic,real_gdp_below_capacity,2052,430.353329,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,8
+D3LIQ_PZ_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,2052,430.353329,Volume_Measure_Annual.real_gdp_constant_price,,9
+D3LIQ_PZ_N3,diagnostic,bank_dividends_zero,2054,2.528903741e-11,Credit_Annual.dividends_paid,fin_credit.py:130-140,10
+D3LIQ_PZ_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,11
+D3LIQ_PZ_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,12
+D3LIQ_PZ_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,13
+D3LIQ_PZ_SQ,diagnostic,firm_new_borrowing_starts,2040,2.645722564,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D3LIQ_PZ_SQ,diagnostic,loan_principal_repayment_starts,2042,3.263514095,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D3LIQ_PZ_SQ,diagnostic,firm_free_cash_below_1,,,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+D3LIQ_PZ_SQ,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,4
+D3LIQ_PZ_SQ,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,5
+D3LIQ_PZ_SQ,diagnostic,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,6
+D3LIQ_PZ_SQ,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,7
+D3LIQ_PZ_SQ,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),8
+D3LIQ_PZ_SQ,diagnostic,investment_falls_10pct,,,Corporate_Funding_Plan.investment,CorporateFunding.py,9
+D3LIQ_PZ_SQ,diagnostic,replacement_shortfall_over_15,,,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),10
+D3LIQ_PZ_SQ,diagnostic,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+D3LIQ_PZ_SQ,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D3LIQ_PZ_SQ,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D4DIV_PZ_F,diagnostic,firm_new_borrowing_starts,2041,6.577190064,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D4DIV_PZ_F,diagnostic,loan_principal_repayment_starts,2043,4.722169305,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D4DIV_PZ_F,diagnostic,deposit_ceiling_reached,2051,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D4DIV_PZ_F,diagnostic,government_unpaid_over_10,2051,18.13307562,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D4DIV_PZ_F,diagnostic,bank_dividends_zero,2051,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D4DIV_PZ_F,diagnostic,credit_cut_by_bank_liquidity,2051,103.6979963,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D4DIV_PZ_F,diagnostic,investment_falls_10pct,2052,79.91458372,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D4DIV_PZ_F,diagnostic,replacement_shortfall_over_15,2052,55.45578694,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+D4DIV_PZ_F,diagnostic,firm_free_cash_below_1,2054,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D4DIV_PZ_F,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),10
+D4DIV_PZ_F,diagnostic,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+D4DIV_PZ_F,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D4DIV_PZ_F,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D4DIV_PZ_N3,diagnostic,bank_dividends_zero,2036,7.717292719e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,1
+D4DIV_PZ_N3,diagnostic,firm_new_borrowing_starts,2038,22.58922094,Corporate_Funding_Plan.credit_request,CorporateFunding.py,2
+D4DIV_PZ_N3,diagnostic,loan_principal_repayment_starts,2039,3.774659703,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,3
+D4DIV_PZ_N3,diagnostic,principal_arrears_over_1,2051,12.38732838,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,4
+D4DIV_PZ_N3,diagnostic,firm_free_cash_below_1,2052,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,5
+D4DIV_PZ_N3,diagnostic,credit_cut_by_borrower_limit,2055,129.9897655,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),6
+D4DIV_PZ_N3,diagnostic,investment_falls_10pct,2055,135.9968766,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D4DIV_PZ_N3,diagnostic,replacement_shortfall_over_15,2055,25.96470892,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+D4DIV_PZ_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,9
+D4DIV_PZ_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,10
+D4DIV_PZ_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,11
+D4DIV_PZ_N3,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D4DIV_PZ_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D4DIV_PZ_SQ,diagnostic,firm_new_borrowing_starts,2041,7.59702594,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D4DIV_PZ_SQ,diagnostic,loan_principal_repayment_starts,2043,4.8319134,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D4DIV_PZ_SQ,diagnostic,deposit_ceiling_reached,2053,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D4DIV_PZ_SQ,diagnostic,government_unpaid_over_10,2053,65.7927438,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D4DIV_PZ_SQ,diagnostic,bank_dividends_zero,2053,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D4DIV_PZ_SQ,diagnostic,credit_cut_by_bank_liquidity,2053,121.8631413,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D4DIV_PZ_SQ,diagnostic,investment_falls_10pct,2053,134.3540379,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D4DIV_PZ_SQ,diagnostic,replacement_shortfall_over_15,2053,23.91010288,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+D4DIV_PZ_SQ,diagnostic,firm_free_cash_below_1,2055,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D4DIV_PZ_SQ,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),10
+D4DIV_PZ_SQ,diagnostic,principal_arrears_over_1,,,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,11
+D4DIV_PZ_SQ,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D4DIV_PZ_SQ,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D5PART_PZ_F,diagnostic,firm_new_borrowing_starts,2040,1.085082917,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D5PART_PZ_F,diagnostic,loan_principal_repayment_starts,2042,3.123920566,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D5PART_PZ_F,diagnostic,deposit_ceiling_reached,2051,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D5PART_PZ_F,diagnostic,government_unpaid_over_10,2051,34.23471276,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D5PART_PZ_F,diagnostic,bank_dividends_zero,2051,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D5PART_PZ_F,diagnostic,credit_cut_by_bank_liquidity,2051,112.8546632,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D5PART_PZ_F,diagnostic,replacement_shortfall_over_15,2051,17.29982553,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+D5PART_PZ_F,diagnostic,investment_falls_10pct,2052,84.64403589,Corporate_Funding_Plan.investment,CorporateFunding.py,8
+D5PART_PZ_F,diagnostic,firm_free_cash_below_1,2053,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D5PART_PZ_F,diagnostic,principal_arrears_over_1,2055,27.70357517,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+D5PART_PZ_F,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+D5PART_PZ_F,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D5PART_PZ_F,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D5PART_PZ_N3,diagnostic,firm_new_borrowing_starts,2036,8.93910231,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D5PART_PZ_N3,diagnostic,loan_principal_repayment_starts,2038,6.908984856,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D5PART_PZ_N3,diagnostic,principal_arrears_over_1,2046,12.35732946,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,3
+D5PART_PZ_N3,diagnostic,firm_free_cash_below_1,2047,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+D5PART_PZ_N3,diagnostic,credit_cut_by_borrower_limit,2049,131.9069068,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+D5PART_PZ_N3,diagnostic,investment_falls_10pct,2049,138.0026132,Corporate_Funding_Plan.investment,CorporateFunding.py,6
+D5PART_PZ_N3,diagnostic,replacement_shortfall_over_15,2049,18.99879252,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+D5PART_PZ_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,2054,416.1576971,Volume_Measure_Annual.real_gdp_constant_price,,8
+D5PART_PZ_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,9
+D5PART_PZ_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,10
+D5PART_PZ_N3,diagnostic,bank_dividends_zero,,,Credit_Annual.dividends_paid,fin_credit.py:130-140,11
+D5PART_PZ_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,12
+D5PART_PZ_N3,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,13
+D5PART_PZ_SQ,diagnostic,firm_new_borrowing_starts,2040,2.645722564,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D5PART_PZ_SQ,diagnostic,loan_principal_repayment_starts,2042,3.263514095,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D5PART_PZ_SQ,diagnostic,deposit_ceiling_reached,2053,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D5PART_PZ_SQ,diagnostic,government_unpaid_over_10,2053,68.19018043,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D5PART_PZ_SQ,diagnostic,bank_dividends_zero,2053,1.712182436e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D5PART_PZ_SQ,diagnostic,credit_cut_by_bank_liquidity,2053,112.8783005,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D5PART_PZ_SQ,diagnostic,investment_falls_10pct,2053,118.0946535,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D5PART_PZ_SQ,diagnostic,replacement_shortfall_over_15,2053,32.97876248,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+D5PART_PZ_SQ,diagnostic,firm_free_cash_below_1,2054,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D5PART_PZ_SQ,diagnostic,principal_arrears_over_1,2055,1.73858068,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+D5PART_PZ_SQ,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+D5PART_PZ_SQ,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D5PART_PZ_SQ,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D6REFI_PZ_F,diagnostic,firm_new_borrowing_starts,2040,1.085082917,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D6REFI_PZ_F,diagnostic,loan_principal_repayment_starts,2042,3.123920566,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D6REFI_PZ_F,diagnostic,deposit_ceiling_reached,2051,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D6REFI_PZ_F,diagnostic,government_unpaid_over_10,2051,34.23471276,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D6REFI_PZ_F,diagnostic,bank_dividends_zero,2051,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D6REFI_PZ_F,diagnostic,credit_cut_by_bank_liquidity,2051,112.8546632,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D6REFI_PZ_F,diagnostic,replacement_shortfall_over_15,2051,17.29982553,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+D6REFI_PZ_F,diagnostic,investment_falls_10pct,2052,84.64403589,Corporate_Funding_Plan.investment,CorporateFunding.py,8
+D6REFI_PZ_F,diagnostic,firm_free_cash_below_1,2053,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D6REFI_PZ_F,diagnostic,principal_arrears_over_1,2055,27.20148989,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+D6REFI_PZ_F,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+D6REFI_PZ_F,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D6REFI_PZ_F,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D6REFI_PZ_N3,diagnostic,firm_new_borrowing_starts,2036,8.93910231,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D6REFI_PZ_N3,diagnostic,loan_principal_repayment_starts,2038,6.908984856,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D6REFI_PZ_N3,diagnostic,principal_arrears_over_1,2046,12.35732946,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,3
+D6REFI_PZ_N3,diagnostic,firm_free_cash_below_1,2047,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+D6REFI_PZ_N3,diagnostic,credit_cut_by_borrower_limit,2049,131.9068406,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+D6REFI_PZ_N3,diagnostic,investment_falls_10pct,2049,138.002544,Corporate_Funding_Plan.investment,CorporateFunding.py,6
+D6REFI_PZ_N3,diagnostic,replacement_shortfall_over_15,2049,18.99883615,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+D6REFI_PZ_N3,diagnostic,real_gdp_below_capacity,2052,430.3533127,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,8
+D6REFI_PZ_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,2052,430.3533127,Volume_Measure_Annual.real_gdp_constant_price,,9
+D6REFI_PZ_N3,diagnostic,bank_dividends_zero,2054,2.924704848e-11,Credit_Annual.dividends_paid,fin_credit.py:130-140,10
+D6REFI_PZ_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,11
+D6REFI_PZ_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,12
+D6REFI_PZ_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,13
+D6REFI_PZ_SQ,diagnostic,firm_new_borrowing_starts,2040,2.645722564,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D6REFI_PZ_SQ,diagnostic,loan_principal_repayment_starts,2042,3.263514095,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D6REFI_PZ_SQ,diagnostic,deposit_ceiling_reached,2053,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D6REFI_PZ_SQ,diagnostic,government_unpaid_over_10,2053,68.19018043,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D6REFI_PZ_SQ,diagnostic,bank_dividends_zero,2053,1.712182436e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D6REFI_PZ_SQ,diagnostic,credit_cut_by_bank_liquidity,2053,112.8783005,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D6REFI_PZ_SQ,diagnostic,investment_falls_10pct,2053,118.0946535,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D6REFI_PZ_SQ,diagnostic,replacement_shortfall_over_15,2053,32.97876248,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+D6REFI_PZ_SQ,diagnostic,firm_free_cash_below_1,2054,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D6REFI_PZ_SQ,diagnostic,principal_arrears_over_1,2055,1.73858068,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+D6REFI_PZ_SQ,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+D6REFI_PZ_SQ,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D6REFI_PZ_SQ,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D7LAB_PZ_N3,diagnostic,firm_new_borrowing_starts,2036,8.284995306,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D7LAB_PZ_N3,diagnostic,loan_principal_repayment_starts,2038,6.837378979,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D7LAB_PZ_N3,diagnostic,firm_free_cash_below_1,2047,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,3
+D7LAB_PZ_N3,diagnostic,principal_arrears_over_1,2047,28.24956444,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,4
+D7LAB_PZ_N3,diagnostic,credit_cut_by_borrower_limit,2050,136.1354643,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+D7LAB_PZ_N3,diagnostic,replacement_shortfall_over_15,2050,18.17749421,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),6
+D7LAB_PZ_N3,diagnostic,investment_falls_10pct,2051,108.5990257,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D7LAB_PZ_N3,diagnostic,real_gdp_below_capacity,2052,449.6820349,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,8
+D7LAB_PZ_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,2052,449.6820349,Volume_Measure_Annual.real_gdp_constant_price,,9
+D7LAB_PZ_N3,diagnostic,bank_dividends_zero,2053,9.330482987e-10,Credit_Annual.dividends_paid,fin_credit.py:130-140,10
+D7LAB_PZ_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,11
+D7LAB_PZ_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,12
+D7LAB_PZ_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,13
+D8SEED_PZ_F,diagnostic,firm_new_borrowing_starts,2040,1.085082917,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D8SEED_PZ_F,diagnostic,loan_principal_repayment_starts,2042,3.123920566,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D8SEED_PZ_F,diagnostic,deposit_ceiling_reached,2051,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D8SEED_PZ_F,diagnostic,government_unpaid_over_10,2051,34.23471276,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D8SEED_PZ_F,diagnostic,bank_dividends_zero,2051,0,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D8SEED_PZ_F,diagnostic,credit_cut_by_bank_liquidity,2051,112.8546632,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D8SEED_PZ_F,diagnostic,replacement_shortfall_over_15,2051,17.29982553,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+D8SEED_PZ_F,diagnostic,investment_falls_10pct,2052,84.64403589,Corporate_Funding_Plan.investment,CorporateFunding.py,8
+D8SEED_PZ_F,diagnostic,firm_free_cash_below_1,2053,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D8SEED_PZ_F,diagnostic,principal_arrears_over_1,2055,27.70357517,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+D8SEED_PZ_F,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+D8SEED_PZ_F,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D8SEED_PZ_F,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13
+D8SEED_PZ_N3,diagnostic,firm_new_borrowing_starts,2036,8.93910231,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D8SEED_PZ_N3,diagnostic,loan_principal_repayment_starts,2038,6.908984856,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D8SEED_PZ_N3,diagnostic,principal_arrears_over_1,2046,12.35732946,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,3
+D8SEED_PZ_N3,diagnostic,firm_free_cash_below_1,2047,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,4
+D8SEED_PZ_N3,diagnostic,credit_cut_by_borrower_limit,2049,131.9069068,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),5
+D8SEED_PZ_N3,diagnostic,investment_falls_10pct,2049,138.0026132,Corporate_Funding_Plan.investment,CorporateFunding.py,6
+D8SEED_PZ_N3,diagnostic,replacement_shortfall_over_15,2049,18.99879252,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),7
+D8SEED_PZ_N3,diagnostic,real_gdp_below_capacity,2052,430.353329,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,8
+D8SEED_PZ_N3,diagnostic,real_gdp_yoy_le_minus2_from2045,2052,430.353329,Volume_Measure_Annual.real_gdp_constant_price,,9
+D8SEED_PZ_N3,diagnostic,bank_dividends_zero,2054,2.528903741e-11,Credit_Annual.dividends_paid,fin_credit.py:130-140,10
+D8SEED_PZ_N3,diagnostic,deposit_ceiling_reached,,,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,11
+D8SEED_PZ_N3,diagnostic,government_unpaid_over_10,,,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,12
+D8SEED_PZ_N3,diagnostic,credit_cut_by_bank_liquidity,,,Credit_Annual.cap_liquidity,fin_liq.py:11-16,13
+D8SEED_PZ_SQ,diagnostic,firm_new_borrowing_starts,2040,2.645722564,Corporate_Funding_Plan.credit_request,CorporateFunding.py,1
+D8SEED_PZ_SQ,diagnostic,loan_principal_repayment_starts,2042,3.263514095,Credit_Annual.principal_nfc,fin_credit.py:12 maturity=5,2
+D8SEED_PZ_SQ,diagnostic,deposit_ceiling_reached,2053,3005.044184,"Credit_Annual.deposits_close,reserves_close,liq_min_parameter",fin_liq.py:11-16; NativeCredit.py:37-41,3
+D8SEED_PZ_SQ,diagnostic,government_unpaid_over_10,2053,68.19018043,unpaid_lines(payer=GOV).unpaid,underwriting capacity from fin_liq.py:11-16,4
+D8SEED_PZ_SQ,diagnostic,bank_dividends_zero,2053,1.712182436e-09,Credit_Annual.dividends_paid,fin_credit.py:130-140,5
+D8SEED_PZ_SQ,diagnostic,credit_cut_by_bank_liquidity,2053,112.8783005,Credit_Annual.cap_liquidity,fin_liq.py:11-16,6
+D8SEED_PZ_SQ,diagnostic,investment_falls_10pct,2053,118.0946535,Corporate_Funding_Plan.investment,CorporateFunding.py,7
+D8SEED_PZ_SQ,diagnostic,replacement_shortfall_over_15,2053,32.97876248,Kernel_ON_Annual.capital_replacement_shortfall,InvestFunds.py orders(),8
+D8SEED_PZ_SQ,diagnostic,firm_free_cash_below_1,2054,0,Corporate_Funding_Plan.opening_discretionary,CorporateFunding.py,9
+D8SEED_PZ_SQ,diagnostic,principal_arrears_over_1,2055,1.73858068,Credit_Annual.arrears_nfc_close,NativePayPolicy.py PRINCIPAL_JUNIOR,10
+D8SEED_PZ_SQ,diagnostic,credit_cut_by_borrower_limit,,,Credit_Annual.cap_borrower_nfc,fin_credit.py:75 (lev_nfc=6),11
+D8SEED_PZ_SQ,diagnostic,real_gdp_below_capacity,,,Kernel_ON_Annual.capacity / Volume_Measure_Annual,AgentYear.py:1683 branch,12
+D8SEED_PZ_SQ,diagnostic,real_gdp_yoy_le_minus2_from2045,,,Volume_Measure_Annual.real_gdp_constant_price,,13

@@ -1,0 +1,15 @@
+channel,policy,status,what_the_model_does,symmetry,evidence
+政府の赤字→預金→銀行の手元流動性→企業融資,"SQ,F,N3共通",接続済み（仮定依存）,銀行の国債取得で預金が増える。準備預金は固定で、預金は準備÷必要比率が上限。上限で国債引受と企業融資が止まる,規則は共通。債務の大きいSQ・Fだけが上限に達する。上限の水準は固定準備と比率の仮定で決まる,"fin_liq.py:11-16; NativeCredit.py:37-41; fin_credit.py:3,32,122; Diagnostic_Comparison.csv(D1CB,D3LIQ)"
+政府の支払不能→民間,"SQ,F（N3は発生せず）",限定,引受不能分は政府未払になる。賃金・仕入・利払・社会保障繰入の現金が欠けるが、政府需要は発生額で全額GDPに入る,非対称。企業は資金不足で発注を止めるが、政府は未払でも供給が続く,unpaid_lines(payer=GOV); Volume_Measure_Annual.csv; GDP_Contributions.csv
+債務→金利・物価,"SQ,F,N3",未接続,国債利回りは債務残高やGDP比に反応しない。通貨・信用リスクもない,SQの財政悪化の負担と、N3の財政改善の便益の双方が現れない,Public_Baseline_Annual.csv government_interest; Government_Market.csv
+財政改善→利払減,N3,接続済み,利払は累計でSQより小さい。利払減は受取側（銀行・家計・企業）の所得減でもある,対称（発生と受取を両側記帳）,Public_Baseline_Annual.csv; Debt_Roll_Annual.csv
+財政改善→民間の信用余地,N3,限定,銀行の流動性余力は大きいまま残る。企業は借入上限（収益の6倍）で借りられず、余力は投資に回らない,上限規則は共通だが、N3は早く借りるため先に到達する,"Credit_Annual.csv cap_liquidity,cap_borrower_nfc; Diagnostic_Comparison.csv(D2LEV)"
+財政改善→減税・給付への還元,N3,未接続,黒字は国債償還に使う。追加の減税・給付・投資への再配分はない,N3の改善が民間の需要に戻る経路がない,Config/Jobs.txt SPE_GOV_SURPLUS_REDEEM=M1; Surplus_Redemption_Annual.csv
+年金75歳→就労・所得,N3,限定,給付開始だけを変える。追加の就労は本線OFF,給付減の負担は接続、就労増の便益は未接続,AgentYear.py:1177; Diagnostic D7LAB
+消費税減税・広基化,F,限定接続,税率5%と医療・教育・住宅賃貸・介護の広基化。土地・中古建物・免税点は未接続,—,Config/Jobs.txt; Common_Base_Annual.csv
+増収50:50の償還・還元,F,限定（実払0）,予定と繰延を記録。政府に現金がないため実払は本線で0,便益が実現せず、負担だけが残る。日銀貸付の診断でも0,F_Rebate_Annual.csv; Diagnostic D1CB_PZ_F
+企業の借換え,共通,未接続,本線は借換えOFF。元本は5年で返す,共通。投資を続ける企業ほど返済が現金を圧迫する,"fin_credit.py:12 maturity=5; Diagnostic D5PART,D6REFI"
+維持更新投資,共通,限定,自己資金と新規借入の範囲だけ。不足は資本の減少と供給能力の低下になる,共通。政府の投資は未払でも実行扱い,InvestFunds.py orders(); Kernel_ON_Annual.csv
+企業の配当,共通,接続済み（行動は固定）,借入で投資を賄う年も配当を払う,共通。借入の増加と上限到達を早める,NativePayPolicy.py; Diagnostic D4DIV
+超過需要の吸収,"SQ,F",接続済み,供給能力が拘束するため、投資が減ると消費と純輸出が埋めてGDPは落ちにくい。N3は需要が能力を下回るとGDPが落ちる,同じ規則だが、需要の強さの差でGDPへの現れ方が違う,AgentYear.py:1683; GDP_Contributions.csv
+消費税の価格転嫁,"SQ,F,N3共通",接続済み（全額転嫁の仮定）,税率の変化を消費者価格に全額反映。家計は実質量を保とうとする。デフレーターには入れない,式は共通。税率が違うので価格への効果は政策で異なる,AgentYear.py:1160-1172; HouseholdPrice.py; GDP_Levels.price_wedge

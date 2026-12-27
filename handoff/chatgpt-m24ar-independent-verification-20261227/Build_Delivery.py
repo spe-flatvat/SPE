@@ -20,7 +20,8 @@ files = ["Checkpoint_01.md", "Report.md", "Reproduce.md", "Environment.txt", "Se
 if not main_only:
     files += ["Sensitivity_Jobs.txt", "Sensitivity_Execution.log", "Additional_Jobs.txt",
               "Additional_Execution.log", "Solver_Jobs.txt", "Solver_Execution.log",
-              "Compare_Solver.py", "Solver_Comparison.csv"]
+              "Compare_Solver.py", "Solver_Comparison.csv", "Verify_Policy.py", "Policy_Verification.json",
+              "Check_Custody.py", "Mainline_Custody.csv", "Findings.md", "Difference_FAIL_STOP.md"]
 for name in files:
     source = evidence / name
     if source.is_file():
@@ -49,6 +50,8 @@ for row in ledger:
         log = runtime / "logs" / ("X_" + tag + ".log")
         if log.is_file():
             shutil.copyfile(log, destination / "STOP.log")
+        for log in case.glob("job/staged/*/Execution.log"):
+            shutil.copyfile(log, destination / "Staged_Execution.log")
     if "terminal_zero_nfc_credit_start" in row and row["terminal_zero_nfc_credit_start"] and tag in {
             "GM_PZ_P_N3", "GM_NA_P_N3", "GM_TW_P_N3", "GM_CP_P_N3"}:
         for log in case.glob("job/staged/*/Execution.log"):

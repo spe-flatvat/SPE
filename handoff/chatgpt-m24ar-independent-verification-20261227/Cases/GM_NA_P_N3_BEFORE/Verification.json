@@ -1,0 +1,821 @@
+{
+  "case": "GM_NA_P_N3_BEFORE",
+  "checks": {
+    "GDP nominal vs expenditure GDP": {
+      "maximum": 5.802576197311282e-09,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "GDP volume times deflator vs nominal": {
+      "maximum": 2.2737367544323206e-13,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Consumption volume times price vs nominal": {
+      "maximum": 5.684341886080802e-14,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Government pool and SS cash movement": {
+      "maximum": 1.0813572259849025e-13,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 58,
+      "status": "PASS"
+    },
+    "HH settled nonpurchase cash vs consumption input": {
+      "maximum": 5.933486590947723e-09,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "NFC principal beyond credit repayment funds": {
+      "maximum": 0.0,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "NFC principal beyond opening arrears and scheduled principal": {
+      "maximum": 0.0,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "NFC principal exceeds settled funding": {
+      "maximum": 4.867288794230262e-10,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "NFC principal final cash deficit": {
+      "maximum": 4.867306557798655e-10,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "NFC principal cash subtraction": {
+      "maximum": 4.263256414560601e-14,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Opening loan continuity nfc": {
+      "maximum": 0.0,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Credit stock minus signed flows nfc": {
+      "maximum": 1.7408297026122455e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Opening loan continuity hh": {
+      "maximum": 0.0,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Credit stock minus signed flows hh": {
+      "maximum": 5.684341886080802e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Credit loan vs balance sheet HH": {
+      "maximum": 0.0,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Credit loan vs balance sheet NFC": {
+      "maximum": 3.771901901927777e-09,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Medical copay VAT output_tax": {
+      "maximum": 0.0,
+      "limit": 1e-12,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Medical copay VAT input_credit": {
+      "maximum": 0.0,
+      "limit": 1e-12,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Medical copay VAT net_payable": {
+      "maximum": 0.0,
+      "limit": 1e-12,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Reported bond holder total vs holder sum": {
+      "maximum": 2.2737367544323206e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Consolidated public debt vs GOV and SS bond liabilities": {
+      "maximum": 1.4310774787418268e-12,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Bond holder roll from signed transactions": {
+      "maximum": 7.034373084024992e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 116,
+      "status": "PASS"
+    },
+    "Deposit roll CLR": {
+      "maximum": 2.7447970095119357e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll FIN": {
+      "maximum": 1.2451373265776056e-10,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll GOV": {
+      "maximum": 4.440892098500626e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll HH": {
+      "maximum": 1.0693668173189508e-12,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll NFC": {
+      "maximum": 1.2437340046744794e-10,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll NPISH": {
+      "maximum": 7.105427357601002e-15,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll ROW": {
+      "maximum": 1.794120407794253e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll SS_LTC": {
+      "maximum": 4.769487469695721e-15,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll SS_MED": {
+      "maximum": 1.0880185641326534e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll SS_OTH": {
+      "maximum": 2.3092638912203256e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll SS_PEN": {
+      "maximum": 5.861977570020827e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll UNID": {
+      "maximum": 8.881784197001252e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Unpaid stock roll NPISH": {
+      "maximum": 1.1102230246251565e-16,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Unpaid stock roll SS_PEN": {
+      "maximum": 0.0,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Unpaid stock roll SS_LTC": {
+      "maximum": 1.0269562977782698e-15,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Unpaid stock roll FIN": {
+      "maximum": 3.552713678800501e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Unpaid stock roll NFC": {
+      "maximum": 6.661338147750939e-16,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Social fund cash": {
+      "maximum": 5.684341886080802e-14,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 120,
+      "status": "PASS"
+    },
+    "Social fund unpaid": {
+      "maximum": 1.096345236817342e-15,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 120,
+      "status": "PASS"
+    },
+    "LOAN system asset/liability gap drift": {
+      "maximum": 4.547473508864641e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "BOND system asset/liability gap drift": {
+      "maximum": 2.2737367544323206e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Government bond funding need": {
+      "maximum": 7.105427357601002e-15,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Government bond bid above approved cash": {
+      "maximum": 2.1966695129549407e-10,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Wedge global row numbering": {
+      "maximum": 0.0,
+      "limit": 0,
+      "missing": 0,
+      "checked": 4762,
+      "status": "PASS"
+    },
+    "C13": {
+      "maximum": 6951.0,
+      "limit": 1800,
+      "missing": 0,
+      "checked": 29,
+      "status": "FAIL"
+    },
+    "C13Y": {
+      "maximum": 2148.0,
+      "limit": 1800,
+      "missing": 0,
+      "checked": 29,
+      "status": "FAIL"
+    },
+    "Accepted annual original residual vector": {
+      "maximum": 8.599830179289781e-09,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Accepted annual expenditure residual": {
+      "maximum": 5.802576197311282e-09,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Accepted annual price residual": {
+      "maximum": 0.0,
+      "limit": 1e-12,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Accepted annual cash delta": {
+      "maximum": 9.410769052919932e-09,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    }
+  },
+  "metrics": {},
+  "iterations": [
+    {
+      "year": 2027,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2028,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2029,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2030,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2031,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2032,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2033,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2034,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2035,
+      "C13": 67,
+      "C13Y": 67,
+      "plain_logged": 67,
+      "plain_index_max": 67,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2036,
+      "C13": 71,
+      "C13Y": 71,
+      "plain_logged": 71,
+      "plain_index_max": 71,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2037,
+      "C13": 99,
+      "C13Y": 99,
+      "plain_logged": 99,
+      "plain_index_max": 99,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2038,
+      "C13": 100,
+      "C13Y": 100,
+      "plain_logged": 100,
+      "plain_index_max": 100,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2039,
+      "C13": 92,
+      "C13Y": 92,
+      "plain_logged": 92,
+      "plain_index_max": 92,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2040,
+      "C13": 92,
+      "C13Y": 92,
+      "plain_logged": 92,
+      "plain_index_max": 92,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2041,
+      "C13": 104,
+      "C13Y": 104,
+      "plain_logged": 104,
+      "plain_index_max": 104,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2042,
+      "C13": 96,
+      "C13Y": 96,
+      "plain_logged": 96,
+      "plain_index_max": 96,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2043,
+      "C13": 93,
+      "C13Y": 93,
+      "plain_logged": 93,
+      "plain_index_max": 93,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2044,
+      "C13": 115,
+      "C13Y": 115,
+      "plain_logged": 115,
+      "plain_index_max": 115,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2045,
+      "C13": 95,
+      "C13Y": 95,
+      "plain_logged": 95,
+      "plain_index_max": 95,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2046,
+      "C13": 95,
+      "C13Y": 95,
+      "plain_logged": 95,
+      "plain_index_max": 95,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2047,
+      "C13": 112,
+      "C13Y": 112,
+      "plain_logged": 112,
+      "plain_index_max": 112,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2048,
+      "C13": 78,
+      "C13Y": 78,
+      "plain_logged": 78,
+      "plain_index_max": 78,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2049,
+      "C13": 80,
+      "C13Y": 80,
+      "plain_logged": 80,
+      "plain_index_max": 80,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2050,
+      "C13": 83,
+      "C13Y": 83,
+      "plain_logged": 83,
+      "plain_index_max": 83,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2051,
+      "C13": 78,
+      "C13Y": 78,
+      "plain_logged": 78,
+      "plain_index_max": 78,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2052,
+      "C13": 84,
+      "C13Y": 84,
+      "plain_logged": 84,
+      "plain_index_max": 84,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2053,
+      "C13": 3885,
+      "C13Y": 2148,
+      "plain_logged": 27,
+      "plain_index_max": 402,
+      "plain_sequence_gaps": 375,
+      "logged_guard_rejections": 375,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 1746
+    },
+    {
+      "year": 2054,
+      "C13": 5292,
+      "C13Y": 1784,
+      "plain_logged": 25,
+      "plain_index_max": 402,
+      "plain_sequence_gaps": 377,
+      "logged_guard_rejections": 377,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 1382
+    },
+    {
+      "year": 2055,
+      "C13": 6951,
+      "C13Y": 2036,
+      "plain_logged": 25,
+      "plain_index_max": 402,
+      "plain_sequence_gaps": 377,
+      "logged_guard_rejections": 377,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 1634
+    }
+  ],
+  "last_year": 2055,
+  "observed_patient_shares": [
+    0.146,
+    0.2133333333333333,
+    0.2806666666666666,
+    0.348,
+    0.4153333333333333,
+    0.4826666666666667,
+    0.55
+  ],
+  "balance_sheet_net_by_instrument": {
+    "BOND": {
+      "closing_net_max": 4.547473508864641e-13,
+      "opening_to_closing_net_change_max": 2.2737367544323206e-13
+    },
+    "DEP": {
+      "closing_net_max": 6.821210263296962e-13,
+      "opening_to_closing_net_change_max": 9.094947017729282e-13
+    },
+    "FUND": {
+      "closing_net_max": 0.0,
+      "opening_to_closing_net_change_max": 0.0
+    },
+    "LOAN": {
+      "closing_net_max": 2.2737367544323206e-13,
+      "opening_to_closing_net_change_max": 4.547473508864641e-13
+    },
+    "OTHER": {
+      "closing_net_max": 2684.7122999999997,
+      "opening_to_closing_net_change_max": 0.0
+    }
+  },
+  "ltc_cash_2026_27": {
+    "2026": {
+      "paid_receipts": 12.887219610809336,
+      "paid_outlays": 12.887219610809334
+    },
+    "2027": {
+      "paid_receipts": 13.162860927134775,
+      "paid_outlays": 13.162860927134776
+    }
+  },
+  "wedge_rejection_log_lines": 0,
+  "ordinary_evaluations_reconciled_with_guard_log": true,
+  "zero_endpoint_eligible": 3,
+  "first_zero_investment": 2048,
+  "first_zero_nfc_credit": 2027,
+  "terminal_zero_nfc_credit_start": 2048,
+  "first_principal_arrears": 2043,
+  "investment_stop_window": {
+    "2046": {
+      "real_gdp": 461.8482817151333,
+      "firm_investment": 148.14484103928078,
+      "credit_demand": 145.14109717121522,
+      "new_credit": 141.6011427748871,
+      "principal_arrears": 116.07612680014496,
+      "bank_equity": 231.2413315710877,
+      "credit_liquidity_cap": 1266.956818344093,
+      "credit_capital_cap": 3879.050768385524,
+      "bank_screen_reason": "APPROVED",
+      "debt_room": 141.60114277553555,
+      "debt_stock_at_screen": 991.6195483498468,
+      "debt_limit": 1133.2206911253825,
+      "operating_cash_at_screen": 77.89883660403846
+    },
+    "2047": {
+      "real_gdp": 455.49861056970593,
+      "firm_investment": 106.91720857810066,
+      "credit_demand": 149.01701599065427,
+      "new_credit": 102.19457397642373,
+      "principal_arrears": 149.81450596635938,
+      "bank_equity": 215.63317683498948,
+      "credit_liquidity_cap": 1250.4602038296923,
+      "credit_capital_cap": 3467.3263452950177,
+      "bank_screen_reason": "APPROVED",
+      "debt_room": 102.19457397642373,
+      "debt_stock_at_screen": 1026.3047629462271,
+      "debt_limit": 1128.4993369226509,
+      "operating_cash_at_screen": 63.8149353844654
+    },
+    "2048": {
+      "real_gdp": 398.2548329962609,
+      "firm_investment": 7.807683585496548e-14,
+      "credit_demand": 149.80665337475943,
+      "new_credit": 0.0,
+      "principal_arrears": 168.4421763589055,
+      "bank_equity": 208.18538815502347,
+      "credit_liquidity_cap": 1269.4635633707378,
+      "credit_capital_cap": 3269.905413111934,
+      "bank_screen_reason": "REJECT_OVER_LIMIT",
+      "debt_room": -169.25226353790947,
+      "debt_stock_at_screen": 1013.3214809782248,
+      "debt_limit": 844.0692174403152,
+      "operating_cash_at_screen": 14.51273449924102
+    },
+    "2049": {
+      "real_gdp": 384.7541299680783,
+      "firm_investment": 0.0,
+      "credit_demand": 149.00822929364844,
+      "new_credit": 0.0,
+      "principal_arrears": 248.74911177442505,
+      "bank_equity": 170.14761558260216,
+      "credit_liquidity_cap": 1294.565799544947,
+      "credit_capital_cap": 2264.449699737914,
+      "bank_screen_reason": "REJECT_OVER_LIMIT",
+      "debt_room": -167.13077463150353,
+      "debt_stock_at_screen": 987.6578132777576,
+      "debt_limit": 820.527038646254,
+      "operating_cash_at_screen": 7.253744830017069
+    },
+    "2050": {
+      "real_gdp": 376.9246992798816,
+      "firm_investment": 0.0,
+      "credit_demand": 137.59524962787688,
+      "new_credit": 0.0,
+      "principal_arrears": 307.68731307735266,
+      "bank_equity": 143.05520774211806,
+      "credit_liquidity_cap": 1311.4540180870667,
+      "credit_capital_cap": 1545.2008187099973,
+      "bank_screen_reason": "REJECT_OVER_LIMIT",
+      "debt_room": -158.48315137138138,
+      "debt_stock_at_screen": 969.0288712163745,
+      "debt_limit": 810.5457198449931,
+      "operating_cash_at_screen": 0.5687749914811491
+    }
+  },
+  "largest_gdp_drop": {
+    "year": 2048,
+    "rate": -0.12567278196929843
+  }
+}

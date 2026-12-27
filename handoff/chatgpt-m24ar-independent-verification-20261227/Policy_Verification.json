@@ -1,0 +1,941 @@
+{
+  "model_rates": {
+    "N50CAP_additive_rounded_inputs": "0.204489",
+    "N50CAP_fixed_unrounded_calculation_rounded_to_6dp": "0.204490",
+    "corporate_mainline": "0.218",
+    "corporate_DIRECT20": "0.20",
+    "corporate_STAT_RATIO": "0.1466039004707464694014794889",
+    "corporate_STAT_NATIONAL": "0.1914624298618918659268356646"
+  },
+  "fixed_self_reported_fail_cases": {
+    "C13": [
+      "GM_CP_PS0_F",
+      "GM_CP_PS4_F",
+      "GM_NA_P_N3",
+      "GM_PZ_PS0_N3",
+      "GM_PZ_PS1_N3",
+      "GM_PZ_PS2_N3",
+      "GM_PZ_PS3_N3",
+      "GM_PZ_PS5_N3",
+      "GM_PZ_P_N3"
+    ],
+    "C13Y": [
+      "GM_CP_PS0_F",
+      "GM_CP_PS4_F",
+      "GM_PZ_PS0_N3"
+    ],
+    "C18": [
+      "GM_CP_PFA_F",
+      "GM_PZ_PFA_F"
+    ],
+    "C11_GM_OFF": [
+      "GM_PZ_M_F",
+      "GM_PZ_M_N3"
+    ],
+    "C12_GM_OFF": [
+      "GM_PZ_M_N3"
+    ]
+  },
+  "raw_results": {
+    "G0_CP_P_F": {
+      "minimum_cash_deposit": -7.603695451052772e-12,
+      "minimum_cash_year_and_sector": [
+        2038,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 59.801098604534914,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "G0_CP_P_N3": {
+      "minimum_cash_deposit": -2.1225243784783743e-11,
+      "minimum_cash_year_and_sector": [
+        2037,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.555337848473824,
+          "cash_paid": 13.555337848473828,
+          "deposit_close": -2.898180827271002e-15,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.6797608721388698,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.98674665410356
+        }
+      ]
+    },
+    "G0_CP_P_SQ": {
+      "minimum_cash_deposit": -9.35251875944232e-12,
+      "minimum_cash_year_and_sector": [
+        2053,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "G0_NA_P_F": {
+      "minimum_cash_deposit": -9.64028856742516e-12,
+      "minimum_cash_year_and_sector": [
+        2031,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 55.8640423329316,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "G0_NA_P_N3": {
+      "minimum_cash_deposit": -8.213874025386758e-12,
+      "minimum_cash_year_and_sector": [
+        2032,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.178004694844606,
+          "cash_paid": 13.17800469484461,
+          "deposit_close": -4.022823740790216e-15,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.390996359791437,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.697982141756127
+        }
+      ]
+    },
+    "G0_NA_P_SQ": {
+      "minimum_cash_deposit": -9.71667191151937e-12,
+      "minimum_cash_year_and_sector": [
+        2031,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "G0_PZ_P_F": {
+      "minimum_cash_deposit": -6.778577699151356e-12,
+      "minimum_cash_year_and_sector": [
+        2033,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 55.04259153179052,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "G0_PZ_P_N3": {
+      "minimum_cash_deposit": -1.0569767283641339e-11,
+      "minimum_cash_year_and_sector": [
+        2046,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.178004694844606,
+          "cash_paid": 13.17800469484461,
+          "deposit_close": -4.022823740790216e-15,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.390996359791437,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.697982141756127
+        }
+      ]
+    },
+    "G0_PZ_P_SQ": {
+      "minimum_cash_deposit": -3.005595772265224e-12,
+      "minimum_cash_year_and_sector": [
+        2026,
+        "dep_NPISH"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "G0_TW_P_F": {
+      "minimum_cash_deposit": -5.297096095091547e-12,
+      "minimum_cash_year_and_sector": [
+        2032,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 59.038759063903775,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "G0_TW_P_N3": {
+      "minimum_cash_deposit": -9.680256596311663e-12,
+      "minimum_cash_year_and_sector": [
+        2049,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.555337848473824,
+          "cash_paid": 13.555337848473828,
+          "deposit_close": -2.898180827271002e-15,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.6797608721388698,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.98674665410356
+        }
+      ]
+    },
+    "G0_TW_P_SQ": {
+      "minimum_cash_deposit": -5.454303675378469e-12,
+      "minimum_cash_year_and_sector": [
+        2034,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_CP_PFA_F": {
+      "minimum_cash_deposit": -4.1854519849948695e-11,
+      "minimum_cash_year_and_sector": [
+        2053,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 0.0,
+      "F_rebate_arrears_2055": 4.592805936066956,
+      "F_rebate_arrears_max": 4.592805936066956,
+      "F_rebate_arrears_max_year": 2055,
+      "C18_limit": 1e-08,
+      "C18": "FAIL"
+    },
+    "GM_CP_PS0_F": {
+      "minimum_cash_deposit": -4.133626774205368e-11,
+      "minimum_cash_year_and_sector": [
+        2053,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 56.18602512088832,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "GM_CP_PS4_F": {
+      "minimum_cash_deposit": -4.138733800118644e-11,
+      "minimum_cash_year_and_sector": [
+        2053,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 56.18478010818454,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "GM_CP_PS4_F_BEFORE": {
+      "minimum_cash_deposit": -4.138733800118644e-11,
+      "minimum_cash_year_and_sector": [
+        2053,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 56.18478010818454,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "GM_CP_P_F": {
+      "minimum_cash_deposit": -4.163380751265322e-11,
+      "minimum_cash_year_and_sector": [
+        2053,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 57.85802077681391,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "GM_CP_P_N3": {
+      "minimum_cash_deposit": -4.621369953383692e-11,
+      "minimum_cash_year_and_sector": [
+        2052,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.540132823085052,
+          "cash_paid": 13.540132823085054,
+          "deposit_close": -1.8330606130212423e-15,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.6946548412107536,
+          "old_repaid": 0.0,
+          "unpaid_close": 1.0016406231754436
+        }
+      ]
+    },
+    "GM_CP_P_N3_AFTER": {
+      "minimum_cash_deposit": -4.3626435797250445e-11,
+      "minimum_cash_year_and_sector": [
+        2052,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_CP_P_N3_BEFORE": {
+      "minimum_cash_deposit": -4.3626435797250445e-11,
+      "minimum_cash_year_and_sector": [
+        2052,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_CP_P_SQ": {
+      "minimum_cash_deposit": -4.2003733824458316e-11,
+      "minimum_cash_year_and_sector": [
+        2053,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_NA_P_F": {
+      "minimum_cash_deposit": -4.063860359337923e-11,
+      "minimum_cash_year_and_sector": [
+        2053,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 54.43360227602509,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "GM_NA_P_N3": {
+      "minimum_cash_deposit": -4.6705454530814645e-11,
+      "minimum_cash_year_and_sector": [
+        2051,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.162860927134776,
+          "cash_paid": 13.162860927134776,
+          "deposit_close": -4.860478339252516e-16,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.4058303243613677,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.7128161063260577
+        }
+      ]
+    },
+    "GM_NA_P_N3_AFTER": {
+      "minimum_cash_deposit": -4.5380789621793546e-11,
+      "minimum_cash_year_and_sector": [
+        2051,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_NA_P_N3_BEFORE": {
+      "minimum_cash_deposit": -4.5380789621793546e-11,
+      "minimum_cash_year_and_sector": [
+        2051,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_NA_P_SQ": {
+      "minimum_cash_deposit": -3.8049563499953365e-11,
+      "minimum_cash_year_and_sector": [
+        2053,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_PZ_M_F": {
+      "minimum_cash_deposit": -2.049697185211893,
+      "minimum_cash_year_and_sector": [
+        2055,
+        "dep_FIN"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "FAIL",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 36.37692574700503,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "GM_PZ_M_N3": {
+      "minimum_cash_deposit": -63.45611557499053,
+      "minimum_cash_year_and_sector": [
+        2055,
+        "dep_FIN"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "FAIL",
+      "C12": "FAIL",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 1.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.162860927134776,
+          "cash_paid": 13.162860927134776,
+          "deposit_close": -4.860478339252516e-16,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.4058303243613677,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.7128161063260577
+        }
+      ]
+    },
+    "GM_PZ_M_SQ": {
+      "minimum_cash_deposit": -1.007105510097972e-11,
+      "minimum_cash_year_and_sector": [
+        2043,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_PZ_PC50_N3": {
+      "minimum_cash_deposit": -5.10427256017465e-11,
+      "minimum_cash_year_and_sector": [
+        2051,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.162860927134776,
+          "cash_paid": 13.162860927134776,
+          "deposit_close": -4.860478339252516e-16,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.4058303243613677,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.7128161063260577
+        }
+      ]
+    },
+    "GM_PZ_PD20_N3": {
+      "minimum_cash_deposit": -5.009592740634616e-11,
+      "minimum_cash_year_and_sector": [
+        2051,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.162860927134776,
+          "cash_paid": 13.162860927134776,
+          "deposit_close": -4.860478339252516e-16,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.4058303243613677,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.7128161063260577
+        }
+      ]
+    },
+    "GM_PZ_PFA_F": {
+      "minimum_cash_deposit": -4.226574645826986e-11,
+      "minimum_cash_year_and_sector": [
+        2055,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 0.0,
+      "F_rebate_arrears_2055": 2.207333492894593,
+      "F_rebate_arrears_max": 2.207333492894593,
+      "F_rebate_arrears_max_year": 2055,
+      "C18_limit": 1e-08,
+      "C18": "FAIL"
+    },
+    "GM_PZ_PS0_N3": {
+      "minimum_cash_deposit": -4.6346482207582085e-11,
+      "minimum_cash_year_and_sector": [
+        2051,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.162860927134776,
+          "cash_paid": 13.162860927134776,
+          "deposit_close": -4.860478339252516e-16,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.4058303243613677,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.7128161063260577
+        }
+      ]
+    },
+    "GM_PZ_PS4_N3": {
+      "minimum_cash_deposit": -4.6346926296791935e-11,
+      "minimum_cash_year_and_sector": [
+        2051,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.162860927134776,
+          "cash_paid": 13.162860927134776,
+          "deposit_close": -4.860478339252516e-16,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.4058303243613677,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.7128161063260577
+        }
+      ]
+    },
+    "GM_PZ_P_F": {
+      "minimum_cash_deposit": -3.9717562572150194e-11,
+      "minimum_cash_year_and_sector": [
+        2055,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 54.52902445675325,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "GM_PZ_P_N3": {
+      "minimum_cash_deposit": -4.863043301384096e-11,
+      "minimum_cash_year_and_sector": [
+        2052,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.162860927134776,
+          "cash_paid": 13.162860927134776,
+          "deposit_close": -4.860478339252516e-16,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.4058303243613677,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.7128161063260577
+        }
+      ]
+    },
+    "GM_PZ_P_N3_AFTER": {
+      "minimum_cash_deposit": -4.8061110646813177e-11,
+      "minimum_cash_year_and_sector": [
+        2052,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_PZ_P_N3_BEFORE": {
+      "minimum_cash_deposit": -4.8061110646813177e-11,
+      "minimum_cash_year_and_sector": [
+        2052,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_PZ_P_SQ": {
+      "minimum_cash_deposit": -9.122480548739986e-12,
+      "minimum_cash_year_and_sector": [
+        2041,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    },
+    "GM_TW_P_F": {
+      "minimum_cash_deposit": -4.282085797058244e-11,
+      "minimum_cash_year_and_sector": [
+        2052,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "F_deferred_balance_2055": 58.10235402753205,
+      "F_rebate_arrears_2055": 0.0,
+      "F_rebate_arrears_max": 0.0,
+      "F_rebate_arrears_max_year": 2036,
+      "C18_limit": 1e-08,
+      "C18": "PASS"
+    },
+    "GM_TW_P_N3": {
+      "minimum_cash_deposit": -5.262723590249152e-11,
+      "minimum_cash_year_and_sector": [
+        2053,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0,
+      "LTC_2026_2027": [
+        {
+          "year": 2026,
+          "deposit_open": 0.0,
+          "cash_received": 12.887219610809336,
+          "cash_paid": 12.887219610809334,
+          "deposit_close": -4.440892098500626e-16,
+          "unpaid_open": 0.0,
+          "new_unpaid": 0.30698578196469,
+          "old_repaid": 0.0,
+          "unpaid_close": 0.30698578196469
+        },
+        {
+          "year": 2027,
+          "deposit_open": -4.440892098500626e-16,
+          "cash_received": 13.540132823085052,
+          "cash_paid": 13.540132823085054,
+          "deposit_close": -1.8330606130212423e-15,
+          "unpaid_open": 0.30698578196469,
+          "new_unpaid": 0.6946548412107536,
+          "old_repaid": 0.0,
+          "unpaid_close": 1.0016406231754436
+        }
+      ]
+    },
+    "GM_TW_P_SQ": {
+      "minimum_cash_deposit": -3.978328777520801e-11,
+      "minimum_cash_year_and_sector": [
+        2054,
+        "dep_CLR"
+      ],
+      "C11_limit": -1e-06,
+      "C11": "PASS",
+      "C12": "PASS",
+      "C12_limit": 1e-08,
+      "C12_maximum_negative_funding_cases": 0.0
+    }
+  }
+}

@@ -1,0 +1,76 @@
+--- /dev/shm/as/del/handoff/claude-m24ar-final-comparison-20261227/Runtime/bank_cb/AgentYear.py	2026-12-27 20:20:41.000000000 +0900
++++ /dev/shm/as/diagkeep/patch/AgentYear.py	2026-12-27 21:30:08.241051011 +0900
+@@ -1707,6 +1707,21 @@
+                 guess[0] *= eq_seed
+                 last_update = "SEED"
+             initial_guess = guess[:]
++            _map = dict((int(k), float(v)) for k, v in (e.split(":") for e in os.getenv("SPE_DIAG_SEEDMAP","").split(",") if e))
++            if year in _map:   # M24as DIAGNOSTIC ONLY (default OFF): starting value of NFC approval per year
++                guess[credit_offset+1] = _map[year]
++            if os.getenv("SPE_DIAG_LAG_BASE"):   # M24as DIAGNOSTIC ONLY: screening base from the accepted previous year
++                import NativeCredit as _nc
++                _p = {line[1]: dict(zip(ENTERPRISE_SCHEMA.split(), line)) for line in state.cash_result["enterprise_profit"]}["NFC"]
++                _nc.DIAG_PREV_BASE = max(0., _p["entrepreneurial_profit"] - _p["tax_accrued"] + _p["cfc"])
++            # M24as DIAGNOSTIC ONLY (default OFF): different starting values for one year; equations, tolerances,
++            # policy values and iteration limits are unchanged.
++            if os.getenv("SPE_DIAG_SEED") and str(year) in os.getenv("SPE_DIAG_YEAR","").split(","):
++                seed_a, seed_r = (float(v) for v in os.getenv("SPE_DIAG_SEED").split(","))
++                guess[credit_offset+1] = seed_a
++                if seed_r >= 0.:
++                    guess[credit_offset+3] = seed_r
++                print(f"DIAG_SEED year {year} approve_nfc={seed_a} repay_nfc={seed_r} previous={initial_guess[credit_offset+1]:.4f},{initial_guess[credit_offset+3]:.4f}", flush=True)
+             audit_open_credit = deepcopy(credit_session.s) if native_credit and year == 2041 else None
+             solver_guard = os.getenv("SPE_SOLVER_GUARD","")   # M24ab (default OFF): see below
+             if solver_guard not in ("","FEASIBLE"):
+@@ -1739,6 +1754,9 @@
+                     guess, delivery_wedge = guess[:-1], guess[-1]
+                 # M24ab: a trial that breaks the corporate cash constraint (negative deposit) is not a candidate solution.
+                 # With the guard on, the step from the last feasible trial is halved; tolerances and the ceiling are unchanged.
++                _pin = dict((int(k), float(v)) for k, v in (e.split(":") for e in os.getenv("SPE_DIAG_PIN","").split(",") if e)).get(year)
++                if _pin is not None:   # M24as DIAGNOSTIC ONLY (default OFF): hold NFC approval, solve the rest
++                    guess[credit_offset+1] = _pin
+                 full_guess = [*guess,delivery_wedge] if cash_delivery else list(guess)
+                 def step_back(reason):
+                     print(f"SOLVER_GUARD year {year} iteration {i}: {reason}; step halved",flush=True)
+@@ -1769,6 +1787,11 @@
+                             continue
+                     else:
+                         good_guess = full_guess
++                if _pin is not None:
++                    _screen = target[credit_offset+1]
++                    errors[credit_offset+1] = 0.0
++                    with open(os.environ["SPE_DIAG_OUT"], "w") as _f:
++                        _f.write(f"{year},{i},{_pin},{_screen:.6f},{credit_result['screening_base_nfc']:.6f},{max(map(abs,errors)):.3e}\n")
+                 if ss_memo_ledger is not None and (year == 2040 or year == 2054):
+                     memo = trial.cash_result["ss_unallocated"]
+                     ss_probes.append(dict(**memo, iteration=i,
+@@ -1929,6 +1952,9 @@
+                 for sector in ("hh","nfc"):
+                     assert abs(approved["approved_"+sector] - row["credit_draw_"+sector]) <= TOL
+                     assert abs(approved["principal_"+sector] - row["credit_paid_"+sector]) <= TOL
++                    if os.getenv("SPE_DIAG_LOANDRIFT"):   # M24as DIAGNOSTIC ONLY: record the two loan balances before the check
++                        with open(os.environ["SPE_DIAG_LOANDRIFT"], "a") as _f:
++                            _f.write(f"{year},{sector},{approved['loans_'+sector+'_close']!r},{trial.led.L[sector.upper()]['LOAN']!r},{approved['approved_'+sector]!r},{row['credit_draw_'+sector]!r},{approved['principal_'+sector]!r},{row['credit_paid_'+sector]!r}\n")
+                     assert abs(approved["loans_"+sector+"_close"] - trial.led.L[sector.upper()]["LOAN"]) <= TOL
+                 assert approved["dividends_paid"] <= approved["dividend_limit"] + TOL
+                 assert abs(approved["deposits_close"] - trial.led.L["FIN"]["DEP"]) <= TOL
+--- /dev/shm/as/del/handoff/claude-m24ar-final-comparison-20261227/Runtime/bank_cb/NativeCredit.py	2026-12-27 20:20:41.000000000 +0900
++++ /dev/shm/as/diagkeep/patch/NativeCredit.py	2026-12-27 21:30:08.241124467 +0900
+@@ -34,6 +34,8 @@
+     hh = ledger.L["HH"]["LOAN"]
+     # Unallocated legacy loans enter the capital denominator separately.
+     nfc = ledger.L["NFC"]["LOAN"]
++    if os.getenv("SPE_DIAG_LEV_NFC"):   # M24as DIAGNOSTIC ONLY (default OFF): borrower limit multiple (assumption 6.0)
++        params["lev_nfc"] = float(os.environ["SPE_DIAG_LEV_NFC"])
+     equity = equity_ratio * (loans + bonds + reserves)
+     session = Session(params, initial_state(equity, reserves, deposits, hh, nfc, bonds))
+     session.s["other_loans"] = loans - hh - nfc
+@@ -83,6 +85,8 @@
+              nfc_base=max(0., nfc["entrepreneurial_profit"] - nfc["tax_accrued"] + nfc["cfc"]),
+              settled_dividends=dividend_cash,
+              hh_funds=row["credit_funds_hh"], nfc_funds=row["credit_funds_nfc"])
++    if os.getenv("SPE_DIAG_LAG_BASE"):   # M24as DIAGNOSTIC ONLY (default OFF)
++        x["nfc_base"] = DIAG_PREV_BASE
+     mode = os.getenv("SPE_REPAYMENT", "")
+     if mode not in ("", "R1", "R2"):
+         raise ValueError(mode)

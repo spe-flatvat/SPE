@@ -1,0 +1,15 @@
+item,public_condition_or_limit,status,where
+全般,自己検査のみの候補値。独立検算は未実施。正式採用・公開承認なし,必須の注記,Report.md
+全般,政策の順位や採否を示さない,必須の注記,Report.md
+N3の急落,非労働成長−0.5%のN3は2048〜2054年に企業投資がゼロになり実質GDPが急落する。原因は未切り分け,公開前にOwner判断,Report.md 第3節
+反復回数,従来指標C13は本線の2本がFAIL（行番号が全年の通し）。年の実反復は本線24本すべて1800回以内,FAIL保持。指標の改定は未裁定,Results/Iteration_Counts.csv
+反復回数,複合S0 F・複合PS4 F・平時S0 N3は年の実反復も1800回超,FAIL保持,Results/Iteration_Counts.csv
+STOP,平時S4 N3は2049年に貸出残高の整合検査で停止（差1.16e-8、許容1e-8）,値なし。補間しない,Logs/STOP_GM_PZ_PS4_N3.log
+N3医療負担,窓口50%をそのまま負担率とする上限側の近似。高額療養費の軽減を含まない,近似。55%の算出基準は未接続,Report.md 第5節
+N3医療負担,現行限度額据置きの20.4%は簡易な請求モデルからの近似,感度,Code/copay_effective.py
+法人税,本線の実効21.8%は暫定の比較条件,未確定,Data/Corporate_Tax_Decomposition.csv
+損税相当額,事後の推計でシミュレーションに戻していない。補塡額は未確定,推計,Data/Noncreditable_Tax_Summary.csv
+F 50:50,本線は繰延で実行額0。予定額を実払いとして示さない,必須の注記,Data/F_Allocation_Summary.csv
+社会保険料,医療・介護の毎年改定は法定の改定方式と一致しない。S4は未確定,比較条件,Data/SS_Readings.csv
+未接続,土地・中古建物、免税点、相続・贈与、16%優遇、自動還元基金、高額療養費の限度額設計,未接続・留保,Data/Policy_Correspondence.csv
+再現性,実行環境はパッケージ指定と違う版。Pyodideの実機照合は未実施,別管制,Handoff_Pyodide.md

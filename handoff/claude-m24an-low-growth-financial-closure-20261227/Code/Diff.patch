@@ -1,0 +1,63 @@
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -113,6 +113,15 @@
+         x["nfc_funds"] = priority["pre_investment_own_cash"]
+         for key,value in priority.items():
+             row["A_"+key] = value
++    # M24an (default OFF): principal is limited to the cash-ledger amount, i.e. the funds the NFC has before clearing
++    # plus the principal already deducted in this trial.  The rest stays a bank claim in arrears.
++    principal_basis = os.getenv("SPE_NFC_PRINCIPAL", "")
++    if principal_basis not in ("", "OPENING_CASH"):
++        raise ValueError("SPE_NFC_PRINCIPAL must be OPENING_CASH or unset")
++    if principal_basis:
++        if mode != "R2":
++            raise ValueError("SPE_NFC_PRINCIPAL requires the R2 repayment route")
++        x["nfc_funds"] = min(x["nfc_funds"], max(0., row["credit_paid_nfc"] + trial.cash_result["nfc_settlement_funding"]))
+     # M24x (default OFF): principal ranks below the current claims.  Applied after every route that sets the
+     # repayment funds (R2 and the contract-priority candidate A), otherwise the latter overwrites it.
+     import NativePayPolicy
+--- a/NativeROW.py
++++ b/NativeROW.py
+@@ -294,6 +294,12 @@
+                 '    funding = {s:')
+         replace("ORDER,old_map=old_map)", "ORDER,old_map=old_map,rowcap=self.rowcap_clearing)")
+     import os
++    # M24an (default OFF): the financial sector pays its current claims only from its own cash and same-year receipts,
++    # by the same proportional rule as every other payer.  No new funding and no priority change.
++    fin_cash=os.getenv("SPE_FIN_CASH","")
++    if fin_cash not in ("","OWN"): raise ValueError("SPE_FIN_CASH must be OWN or unset")
++    if fin_cash:
++        replace('    sectors.discard("FIN")\n','')
+     import Recovery
+     import NativeClearing
+     if Recovery.mode()=="NAME_REVERSED":
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -188,10 +188,15 @@
+         claims_for_settlement = split_claims(claims_for_settlement, SHARES, FUN, **ss_finance)
+     if NativeClearing.original_claims() and year > 2026:
+         options = dict(options, clr_memo=False)
++    # M24an (default OFF): cash the NFC holds before the year's claims are cleared (opening deposit and financing flows).
++    nfc_settlement_funding = (opening_for_settlement["dep"].get("NFC", 0.) + financing.get("NFC", 0.)
++                              if os.getenv("SPE_NFC_PRINCIPAL") else None)
+     closing, result = settlement(
+         opening_for_settlement, year, claims_for_settlement, financing, options, SHARES,
+         noncash,
+         unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
++    if nfc_settlement_funding is not None:
++        result["nfc_settlement_funding"] = nfc_settlement_funding
+     if clearing_records is not None:
+         result["clearing_basis"] = clearing_records
+     if fin_dividend_limit is not None:
+--- a/Intraperiod.py
++++ b/Intraperiod.py
+@@ -61,6 +61,9 @@
+             excluded_close = year_end[0] if year_end else 0.
+             add_back_capital = year_end[1] if len(year_end) > 1 else 0.
+             reconstructed = max(0., closing_book + principal_guess - new_and_legacy_draw - excluded_close + add_back_capital)
++            import os   # M24an (default OFF): the same cash-ledger limit is applied to the reconstruction
++            if os.getenv("SPE_NFC_PRINCIPAL"):
++                reconstructed = min(reconstructed, max(0., row["credit_paid_nfc"] + result["nfc_settlement_funding"]))
+             if not isclose(reconstructed,r["repayment_funds_nfc"],rel_tol=0.,abs_tol=TOL):
+                 raise ValueError(("R2 funds reconstruction",year,reconstructed,r["repayment_funds_nfc"]))
+             repayment = dict(r2_deposit_at_evaluation=closing_book,r2_add_back_principal=principal_guess,

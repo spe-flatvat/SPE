@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE｜中級・ブラウザ実計算</title>
+<style>
+body { margin: 0; background: #f7f9f8; color: #162c26; font: 1rem/1.75 system-ui,sans-serif; }
+main { max-width: 45rem; padding: 2rem 1rem 3rem; margin: auto; }
+h1,h2 { line-height: 1.35; }
+a { color: #075d4f; }
+nav ul { display: flex; flex-wrap: wrap; gap: 1rem; padding: 0; list-style: none; }
+section { border-top: 1px solid #cedad5; margin-top: 1.5rem; }
+</style>
+<main>
+<nav aria-label="公開導線"><ul>
+<li>READ（配置先の相対パス確定待ち）</li>
+<li>COMPARE（閲覧型の相対パス確定待ち）</li>
+<li><a href="#simulate">SIMULATE</a></li>
+</ul></nav>
+<h1>SPE｜中級・ブラウザ実計算</h1>
+<p>施策の検証済み年次結果は、公開トップの COMPARE から直接閲覧できます。この案内は、条件を変えて端末で再計算する方や、原本を使って再現する方を対象にしています。</p>
+<section id="simulate"><h2>ブラウザで2026〜2055年を計算する</h2>
+<p>標準設定では固定の施策・経済・リスク条件で計算します。入力を変更すると「利用者改変」と表示されます。標準との差は同じエンジン・基準ケースの事前計算済み標準があるときに表示します。</p>
+<p>LinuxでのFの代表試算はHeadless Chromeで約7分12秒、WebKitで約8分25秒でした。先行の別条件では約14〜15分かかりました。初回の固定資産転送は約95 MBが目安です。計算後に確保されたWebAssemblyヒープは約188 MBで、ブラウザ全体のメモリ消費は別に発生します。十分な空きメモリと通信量を確保し、計算中はタブを開いてください。端末や条件によって時間は変わります。Android・iPhoneの今回版の実機性能は確認前です。</p>
+<p>実計算はブラウザのWorker内で行います。計算結果をサーバーへ送る機能はありません。実効設定、年次要約、個別の生CSVはダウンロードできます。</p>
+<p>実計算画面への公開相対パスは確定待ちです。固定原本からローカルで組み立てた場合は、配信ルートを開いて実行できます。</p></section>
+<section><h2>結果の読み方と中断</h2>
+<p>数値はモデルの仮定に依存する試算です。入力範囲は固定エンジンが扱える組合せに限られます。未収束・STOPの場合は対象年を最後まで計算できなかったことを示し、画面に残る途中結果で30年比較はできません。実行中は「中断」を選べます。</p></section>
+<section><h2>原本で分析・再現する</h2><p>CSVをPythonで分析する例と再現手順は、<a href="Simulate_Source_Guide.html">上級・原本利用案内</a>を参照してください。</p></section>
+</main>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE 政策シミュレーション</title>
+<link href="style.css" rel="stylesheet">
+<script defer src="experiment.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><p class="brand">SUZUME PolicyCraft Engine</p><h1>政策シミュレーション</h1>
+<p>標準ケースを選び、仮説を加えて2026〜2055年をこのブラウザで実計算します。</p></header>
+<form id="controls">
+<label>施策<select id="policy" required><option value="SQ">SQ｜現行制度</option><option value="F">F｜FlatVAT</option><option value="N3">N3</option></select></label>
+<label>経済条件<select id="condition" required aria-describedby="condition-note"><option value="C_NEGATIVE_M05">条件C｜NEGATIVE_M05</option></select></label>
+<label>リスクイベント<select id="risk" required><option value="BACKGROUND">背景リスク</option><option value="NONE">平時</option><option value="TAIWAN">台湾有事</option><option value="NANKAI">南海トラフ地震</option><option value="COMPOUND">複合リスク</option></select></label>
+<p id="condition-note">M24aj暫定モデルの固定Configで選択できる経済条件は条件Cです。</p>
+<fieldset class="hypothesis"><legend>利用者の仮説</legend>
+<label>非労働技術成長率（年率 %）<input id="growth" type="number" inputmode="decimal" min="0" max="0.1" step="0.001" placeholder="標準 0"></label>
+<label>復旧費の公的負担配分<select id="share"><option value="">標準（対象リスクでは50%）</option><option value="75">75%</option></select></label>
+<label id="f-relief-label" hidden>Fの家計保険料軽減<select id="f-relief"><option value="">標準（T40・国庫負担）</option><option value="T30">T30・国庫負担</option></select></label>
+<label id="n3-corporate-label" hidden>N3の法人税率感度<select id="n3-corporate"><option value="">標準（モデル実効率21.8%）</option><option value="DIRECT20">モデル実効率20%</option><option value="STAT_RATIO">法定税率比で換算（約14.66%）</option></select></label>
+<button type="button" id="restore">標準値に戻す</button>
+<p class="note">技術成長率の試験範囲は年0〜0.1%。公的配分は資金付き復旧のケースで使えます。変更は利用者の試算として扱います。</p></fieldset>
+<p id="selection"></p>
+<div class="actions"><button id="run" disabled>実計算を開始</button><button type="button" id="stop" disabled>中断</button></div>
+</form>
+<section aria-label="実行状況"><p id="status" role="status">ケースを読み込み中</p><p id="elapsed"></p>
+<p class="note">実計算には数分かかり、初回は100 MB前後の転送と端末メモリを使います。先行検証はローカル配信のHeadless Chromeで実施しました。</p>
+<details><summary>使用する設定とエンジン</summary><pre id="config"></pre></details></section>
+<section id="out" hidden><h2>ブラウザ実計算結果</h2><p id="final-value"></p><p id="comparison"></p>
+<details><summary>この結果の実効設定</summary><pre id="result-config"></pre><a id="config-download" hidden>実行設定を保存</a></details>
+<details><summary>標準との差（年次）</summary><div class="table-wrap"><table><thead><tr><th>年</th><th>実質GDP差</th><th>名目GDP差</th><th>家計所得差</th><th>政府債務差</th></tr></thead><tbody id="delta-rows"></tbody></table></div><p>単位は兆円。差は実計算結果から同じケースの固定標準を引いた値です。</p><a id="delta-download" hidden>年次差分CSVを保存</a></details>
+<canvas id="chart" aria-label="実質GDPと名目GDPの年次推移" role="img"></canvas><p class="key"><span>実質GDP</span>　<span>名目GDP</span>　（兆円）</p><p><a id="annual-download" hidden>年次要約CSVを保存</a></p>
+<details><summary>経済・家計・財政の年次データ（兆円）</summary><div class="table-wrap"><table>
+<thead><tr><th>年</th><th>実質GDP</th><th>名目GDP</th><th>家計可処分所得</th><th>政府債務</th></tr></thead><tbody id="rows"></tbody>
+</table></div></details><details><summary>詳細診断</summary><pre id="diagnostics"></pre></details><details><summary>個別の生CSV</summary><div id="downloads"></div></details>
+</section>
+</main>
+</body>
+</html>

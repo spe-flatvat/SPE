@@ -1,0 +1,261 @@
+--- prior/experiment.js
++++ candidate/experiment.js
+@@ -2,7 +2,7 @@
+ const Experiment = (() => {
+   const damaging = new Set(["TAIWAN","NANKAI","COMPOUND"]);
+   function apply(item, launch, inputs={}) {
+-    const {growth="",share=""}=inputs;
++    const {growth="",share="",fRelief="",n3Corporate=""}=inputs;
+     if(typeof growth!=="string" || (growth!=="" && !/^(?:0(?:\.\d{1,3})?|0?\.\d{1,3})$/.test(growth))) {
+       throw Error("技術成長率は0〜0.1の範囲で小数第3位まで入力してください。");
+     }
+@@ -15,6 +15,20 @@
+     const overrides={};
+     if(rate&&Number(launch.env.SPE_AC_GROWTH)!==rate/100)overrides.SPE_AC_GROWTH=(rate/100).toFixed(5);
+     if(share&&launch.env.SPE_RISK_PUBLIC_SHARE!=="0.75")overrides.SPE_RISK_PUBLIC_SHARE="0.75";
++    if (fRelief) {
++      if (fRelief !== "T30" || item.policy !== "F" ||
++          launch.env.SPE_F_PREMIUM_RELIEF !== "T40" || launch.env.SPE_F_PREMIUM_FUND !== "STATE") {
++        throw Error("Fの保険料軽減は国庫負担のT40標準からT30へ変更できます。");
++      }
++      overrides.SPE_F_PREMIUM_RELIEF = fRelief;
++    }
++    if (n3Corporate) {
++      if (!["DIRECT20", "STAT_RATIO"].includes(n3Corporate) || item.policy !== "N3" ||
++          launch.env.SPE_CORPORATE_DIAGNOSTIC !== "COMMON" || launch.env.SPE_N3_CORP_RATE) {
++        throw Error("N3の法人税率感度には共通法人税計算の標準設定が必要です。");
++      }
++      overrides.SPE_N3_CORP_RATE = n3Corporate;
++    }
+     const altered=Object.keys(overrides).length>0;
+     return {launch:altered?{...launch,env:{...launch.env,...overrides}}:launch,overrides,altered};
+   }
+--- prior/index.html
++++ candidate/index.html
+@@ -20,6 +20,8 @@
+ <fieldset class="hypothesis"><legend>利用者の仮説</legend>
+ <label>非労働技術成長率（年率 %）<input id="growth" type="number" inputmode="decimal" min="0" max="0.1" step="0.001" placeholder="標準 0"></label>
+ <label>復旧費の公的負担配分<select id="share"><option value="">標準（対象リスクでは50%）</option><option value="75">75%</option></select></label>
++<label id="f-relief-label" hidden>Fの家計保険料軽減<select id="f-relief"><option value="">標準（T40・国庫負担）</option><option value="T30">T30・国庫負担</option></select></label>
++<label id="n3-corporate-label" hidden>N3の法人税率感度<select id="n3-corporate"><option value="">標準（モデル実効率21.8%）</option><option value="DIRECT20">モデル実効率20%</option><option value="STAT_RATIO">法定税率比で換算（約14.66%）</option></select></label>
+ <button type="button" id="restore">標準値に戻す</button>
+ <p class="note">技術成長率の試験範囲は年0〜0.1%。公的配分は資金付き復旧のケースで使えます。変更は利用者の試算として扱います。</p></fieldset>
+ <p id="selection"></p>
+--- prior/app.js
++++ candidate/app.js
+@@ -5,8 +5,16 @@
+ const config=byId("config"), configDownload=byId("config-download");
+ let catalog, standards, current, preview, lastRows=[], generation=0;
+ const growth=byId("growth"),share=byId("share"),restore=byId("restore");
+-const controls=[policy,condition,risk,growth,share,restore];
+-const inputs=()=>({growth:growth.value,share:share.value});
++const fRelief=byId("f-relief"),n3Corporate=byId("n3-corporate");
++const controls=[policy,condition,risk,growth,share,fRelief,n3Corporate,restore];
++function policyInputs() {
++  for (const [control, route] of [[fRelief, "F"], [n3Corporate, "N3"]]) {
++    control.disabled = policy.value !== route;
++    byId(control.id + "-label").hidden = control.disabled;
++    if (control.disabled) control.value = "";
++  }
++}
++const inputs=()=>({growth:growth.value,share:share.value,fRelief:fRelief.value,n3Corporate:n3Corporate.value});
+ const rawUrls=new Set();
+ function discard() {
+   urls.splice(0).forEach(URL.revokeObjectURL);
+@@ -27,6 +35,7 @@
+ }
+ async function refresh() {
+   const seq=++generation,item=selected();
++  policyInputs();
+   preview=undefined;run.disabled=true;
+   if(!item||current)return;
+   share.disabled=!["TAIWAN","NANKAI","COMPOUND"].includes(item.risk);
+@@ -113,10 +122,11 @@
+   clearInterval(job.timer);job.worker.onmessage=null;job.worker.onerror=null;job.worker.terminate();current=undefined;
+   for(const input of controls)input.disabled=false;
+   share.disabled=!["TAIWAN","NANKAI","COMPOUND"].includes(risk.value);
++  policyInputs();
+   status.textContent=label;stop.disabled=true;run.textContent="最初から実計算";run.disabled=!selected();
+ }
+ stop.onclick=()=>{if(current){finish(current,"中断しました。");discard();}};
+-restore.onclick=()=>{growth.value="";share.value="";refresh();};
++restore.onclick=()=>{growth.value="";share.value="";fRelief.value="";n3Corporate.value="";refresh();};
+ growth.oninput=refresh;
+ form.onchange=event=>{if(event.target!==growth)refresh();};
+ form.onsubmit=event=>{
+--- prior/worker.js
++++ candidate/worker.js
+@@ -10,6 +10,7 @@
+ self.onmessage=async function ({data}){
+   if(data.type!=="run")return;
+   const started=performance.now(), phases={}, memory={}, log=[];
++  performance.setResourceTimingBufferSize(3000);
+   let py;
+   function sample(label){
+     const bytes=py?._module?.HEAPU8?.buffer?.byteLength;
+@@ -46,6 +47,14 @@
+     const bundleStart=performance.now();
+     const manifest=await (await get("inputs.json")).json();
+     const lazy = new Map();
++    const treeFiles = new Map();
++    for (const [name] of manifest.files) {
++      const match = /^workspace\/runtime\/trees\/([^/]+)\/(.+)$/.exec(name);
++      if (!match) continue;
++      const [, pin, relative] = match;
++      if (!treeFiles.has(pin)) treeFiles.set(pin, []);
++      treeFiles.get(pin).push([name, relative]);
++    }
+     function place(source,destination){
+       const dir=destination.slice(0,destination.lastIndexOf("/"));
+       py.FS.mkdirTree(dir);
+@@ -69,10 +78,9 @@
+       return open(path,flags,...rest);
+     };
+     self.speCopyTree=(pin,destination)=>{
+-      const prefix="workspace/runtime/trees/"+pin+"/";
+-      const files=manifest.files.filter(([name])=>name.startsWith(prefix));
+-      if(!files.length)throw Error("Missing fixed worktree "+pin);
+-      for(const [name] of files)place(name,destination+"/"+name.slice(prefix.length));
++      const files=treeFiles.get(pin);
++      if(!files)throw Error("Missing fixed worktree "+pin);
++      for(const [name,relative] of files)place(name,destination+"/"+relative);
+     };
+     for(const [name,target] of manifest.links)py.FS.symlink(target,"/spe/"+name);
+     for(const name of ["Browser.py"]){
+@@ -90,12 +98,14 @@
+       name:new URL(r.name).pathname,transfer_bytes:r.transferSize,encoded_bytes:r.encodedBodySize,
+       decoded_bytes:r.decodedBodySize,duration_ms:r.duration
+     }));
++    const outputStart=performance.now();
+     const result=JSON.parse(raw);
+     const files={};
+     for(const name of result.files){
+       const bytes=py.FS.readFile("/spe/"+name);
+       files[name]=bytes;
+     }
++    phases.output_read_ms=performance.now()-outputStart;
+     postMessage({type:"result",caseId:chosen.id,engine:catalog.engine,overrides,altered,launch,result,files,phases,memory,log,resources,
+       worker_total_ms:performance.now()-started},Object.values(files).map(bytes=>bytes.buffer));
+   } catch(error){
+--- prior/style.css
++++ candidate/style.css
+@@ -23,3 +23,5 @@
+ .hypothesis{grid-column:1/-1;border:1px solid #94b6ac;border-radius:8px;background:#f4faf7;padding:.8rem;display:grid;grid-template-columns:1fr 1fr;gap:.65rem;min-width:0;margin:0}
+ .hypothesis legend{font-weight:700;padding:0 .35rem}.hypothesis p{grid-column:1/-1}.hypothesis button{justify-self:start}.hypothesis input{width:100%;font:inherit;min-height:44px;padding:.35rem .6rem;border:1px solid #9bb6ae;border-radius:7px}.hypothesis input:focus-visible{outline:3px solid #e39740;outline-offset:2px}
+ @media(max-width:640px){.hypothesis{grid-template-columns:1fr}}
++
++label[hidden] { display: none; }
+--- prior/Build_Static.py
++++ candidate/Build_Static.py
+@@ -74,10 +74,10 @@
+         stage=Path(scratch)/'site'
+         stage.mkdir()
+         (stage/'.nojekyll').touch()
+-        for name in ('Browser.py','packages.json','cases.json'):
++        for name in ('packages.json','cases.json'):
+             shutil.copyfile(kit/name,stage/name)
+         shutil.copytree(kit/'specs',stage/'specs')
+-        for name in ('index.html','style.css','app.js','worker.js','experiment.js','Standards.json'):
++        for name in ('Browser.py','Simulate_Guide.html','Simulate_Source_Guide.html','index.html','style.css','app.js','worker.js','experiment.js','Standards.json'):
+             shutil.copyfile(HERE/name,stage/name)
+         prepare(root,config,kit,stage)
+         if runtime is None:
+--- prior/Compatibility.json
++++ candidate/Compatibility.json
+@@ -24,5 +24,8 @@
+     "specs/K_TW_F.json": "2dba7cd78ac9755659655eda0899330ac74010fb25c2d3ec406e13195b56d2d1",
+     "specs/K_TW_N3.json": "fa65e1cf2197edafb561c8aa9ebb2c455dbd726e1514e4a868ad471f5efcc7a6",
+     "specs/K_TW_SQ.json": "461b74a6ee177f1bc613f72de6c8d39e393710824eea7bdbee125c071b7cc9a9"
+-  }
++  },
++  "prior_directory": "handoff/chatgpt-pyodide-policy-ui-20261227",
++  "engine_directory": "handoff/claude-m24aj-crisis-finance-recovery-20261227",
++  "m22_directory": "handoff/chatgpt-m22-integrated-runtime-20261224"
+ }
+--- prior/Termux_Build.sh
++++ candidate/Termux_Build.sh
+@@ -3,15 +3,23 @@
+ kit=$(realpath "${1:?納品フォルダを指定してください}")
+ work=$(realpath -m "${2:-$HOME/spe-m24aj-custom}")
+ mkdir -p "$work"
+-prior=bc26025c94cb5f920be7035ea8039e733aac231f
+-engine=2aa1e96575d3ddc7dc542f056c4dfae9fd1df028
+-m22=9a96881749a195dc739e938c9da17b8ba026c015
++mapfile -t fixed < <(python -c '
++import json, sys
++with open(sys.argv[1]) as stream:
++    pins = json.load(stream)
++for name in ("prior", "engine", "m22", "prior_directory", "engine_directory", "m22_directory"):
++    print(pins[name])
++' "$kit/Compatibility.json")
++[[ ${#fixed[@]} -eq 6 ]]
++prior=${fixed[0]}
++engine=${fixed[1]}
++m22=${fixed[2]}
++ui_dir=${fixed[3]}
++engine_dir=${fixed[4]}
++m22_dir=${fixed[5]}
+ repository=https://github.com/spe-flatvat/SPE.git
+-ui_dir=handoff/chatgpt-pyodide-policy-ui-20261227
+-engine_dir=handoff/claude-m24aj-crisis-finance-recovery-20261227
+-m22_dir=handoff/chatgpt-m22-integrated-runtime-20261224
+ sources="$work/sources.git"
+-root="$work/m22-m24aj"
++root="$work/m22-${m22:0:12}-engine-${engine:0:12}"
+ if [[ ! -d "$sources" ]]; then git init --bare -q "$sources"; fi
+ git -C "$sources" fetch --depth=1 "$repository" "$prior" "$engine" "$m22"
+ mkdir -p "$work/fixed-ui" "$work/fixed-engine" "$work/fixed-m22"
+@@ -31,7 +39,8 @@
+   mkdir "$root/stages/m22-original"
+   mv "$root/stages/bank_cb" "$root/stages/m22-original/"
+   cp -a "$work/fixed-engine/Runtime/bank_cb" "$root/stages/"
+-  touch "$root/.spe-ready"
++  printf '%s %s\n' "$m22" "$engine" > "$root/.spe-ready"
+ fi
++[[ $(cat "$root/.spe-ready") == "$m22 $engine" ]]
+ python "$kit/Build_Static.py" "$root" "$work/fixed-engine/Config" "$work/fixed-ui" "$work/site"
+-printf '\npython -m http.server 8765 --bind 127.0.0.1 --directory "%s"\n' "$work/site"
++printf '\npython %q %q\n' "$kit/Serve.py" "$work/site"
+--- fixed-ui/Browser.py
++++ candidate/Browser.py
+@@ -16,6 +16,7 @@
+ ROOT = Path('/spe')
+ BASE_MODULES = set(sys.modules)
+ PROGRESS = sys.stdout
++child_timings = []
+ PROCESS_APIS = {name: getattr(subprocess, name) for name in ('run', 'call', 'check_output')}
+ 
+ 
+@@ -43,6 +44,7 @@
+     script = Path(args[0]).resolve()
+     if not script.is_file() or not any(script.is_relative_to(root) for root in (ROOT, Path('/tmp'))):
+         raise ValueError(f'Unexpected Python worker: {script}')
++    started = time.perf_counter()
+     print(f'実行中 {script.name} {args[1] if len(args) > 1 else ""}', flush=True, file=PROGRESS)
+     old_dir, old_args, old_path = Path.cwd(), sys.argv, sys.path[:]
+     old_env = dict(os.environ)
+@@ -88,6 +90,8 @@
+         os.environ.clear()
+         os.environ.update(old_env)
+         importlib.invalidate_caches()
++        child_timings.append(dict(script=script.name, argument=args[1] if len(args)>1 else "",
++                                  seconds=time.perf_counter()-started))
+     result = subprocess.CompletedProcess(command, status)
+     if check:
+         result.check_returncode()
+@@ -146,7 +150,9 @@
+     stagehook.loader.exec_module(module)
+     _, _, _, _, engine, staging, *_ = spec['argv']
+     Path(staging).parent.mkdir(parents=True, exist_ok=True)
++    stage_started = time.perf_counter()
+     module.prepare(Path(engine), Path(staging))
++    stage_seconds = time.perf_counter() - stage_started
+     subprocess.run = run_child
+     subprocess.call = lambda command, **kw: run_child(command, **kw).returncode
+     subprocess.check_output = lambda command, **kw: run_child(command, check=True, **kw).stdout
+@@ -185,4 +191,4 @@
+     stop = next((line[:500] for line in execution.splitlines() if 'STOP' in line), None)
+     complete = code == 0 and not stop and [row['year'] for row in rows] == list(range(2026,2056))
+     return dict(returncode=code, files=files, seconds=time.perf_counter()-started,
+-                complete=complete, rows=rows, stop=stop, error=failure, execution=execution)
++                complete=complete, rows=rows, stage_seconds=stage_seconds, child_timings=child_timings, stop=stop, error=failure, execution=execution)

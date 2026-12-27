@@ -1,0 +1,2315 @@
+{
+  "type": "result",
+  "caseId": "K_BG_F",
+  "engine": "2aa1e96575d3ddc7dc542f056c4dfae9fd1df028",
+  "overrides": {
+    "SPE_F_PREMIUM_RELIEF": "T30"
+  },
+  "altered": true,
+  "launch": {
+    "argv": [
+      "python3",
+      "-B",
+      "/spe/stages/bank_cb/RunSelected.py",
+      "/spe/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py",
+      "/spe/workspace/main/engine/rp024/b11-4-engine",
+      "/spe/runs/X_K_BG_F/stage",
+      "/spe/workspace/runtime",
+      "/spe/workspace/runtime/cache/f27714111eef85defac5b4d70aa8950ed2642849/handoff/rp024-b12-11-investment-self-induction-20261219",
+      "/spe/runs/X_K_BG_F"
+    ],
+    "cwd": "/spe/workspace",
+    "env": {
+      "PYTHONPATH": "/spe/stages/bank_cb",
+      "SELECT_RISKS": "BACKGROUND",
+      "SHIM_LOG": "/spe/runs/X_K_BG_F/Shim.log",
+      "SHIM_REPO": "/spe/fiscal-source.git",
+      "SPE_AC_GROWTH": "0.0",
+      "SPE_AC_ROUTE": "C_NEGATIVE_M05",
+      "SPE_AGENT_INPUTS": "{\"repo\": \"/spe/fiscal-source.git\", \"base\": \"/spe/workspace/handoff/rp024-b12-12-integrated-full-series-20261219\", \"claude\": \"/spe/workspace/handoff/claude-agent-behavior-demand-formation-20261220\", \"income\": \"/spe/workspace/handoff/claude-income-formation-redistribution-20261219\", \"work\": \"/spe/workspace/handoff/chatgpt-native-agent-integration-foundation-20261219\", \"statistics\": \"/spe/workspace/handoff/chatgpt-primary-statistics-acquisition-20261219/Data/Extracted\", \"cache\": \"/spe/workspace/runtime/cache\", \"out\": \"/spe/runs/X_K_BG_F\", \"firm_test\": false}",
+      "SPE_AGENT_MODE": "ON",
+      "SPE_ANCHOR_FORMATION": "ON",
+      "SPE_ASSET": "FULL",
+      "SPE_ASSET_TABLE": "/spe/source/handoff/chatgpt-asset-linked-property-income-20261220/Data/External_Yields.csv",
+      "SPE_BANK_BOOK": "BANK_ONLY",
+      "SPE_BANK_CB": "M1",
+      "SPE_BANK_INCOME": "R0",
+      "SPE_BANK_LEAK": "OFF",
+      "SPE_BANK_STRUCT": "L3",
+      "SPE_CAPITAL_SCOPE": "ON1",
+      "SPE_CB_INCOME": "J2",
+      "SPE_CLAUDE_PROPERTY": "JOINT",
+      "SPE_CLOSURE": "ON",
+      "SPE_CLR_BASIS": "MATCHED",
+      "SPE_CLR_FINAL": "ON",
+      "SPE_COMMON_BASE_ALLOW_CANDIDATE": "ON",
+      "SPE_COMMON_BASE_CSV": "/spe/config/Common_Base_Input_IO2020_M24e.csv",
+      "SPE_COMMON_BASE_MODE": "HOLD",
+      "SPE_COMMON_FINANCIAL_MARKET": "ON",
+      "SPE_CONTRACT_PRIORITY": "A",
+      "SPE_CONVDIAG": "0",
+      "SPE_CONV_ZERO_FACE": "0",
+      "SPE_CORPORATE_DIAGNOSTIC": "COMMON",
+      "SPE_CORPORATE_FUNDING_PLAN": "ON",
+      "SPE_CREDIT_CHOICE": "C1",
+      "SPE_CROSS_LOSS": "D2",
+      "SPE_CUSTODY_SCOPE": "LIABILITY",
+      "SPE_DEBT_ROLL": "ON",
+      "SPE_DISCONTINUITY": "TRACE",
+      "SPE_ENTERPRISE": "DIV",
+      "SPE_EQ_AUDIT": "1",
+      "SPE_EQ_DAMPING": ".35",
+      "SPE_EQ_NO_STEPPER": "0",
+      "SPE_EQ_PROJECT": "0",
+      "SPE_EQ_SEED": "1",
+      "SPE_EXPORT_DEMAND": "PATH",
+      "SPE_EXPORT_PATH_CSV": "/spe/config/Export_Path_M24j_SQ.csv",
+      "SPE_EXPORT_SUPPLY": "SHARED",
+      "SPE_EXTERNAL": "FULL",
+      "SPE_EXTERNAL_FINANCE_OBSERVE": "1",
+      "SPE_EXT_NATIVE": "E2",
+      "SPE_FCE_ROOT": "/spe/workspace/handoff/claude-fiscal-agent-funds-circulation-20261220",
+      "SPE_FINANCE": "FULL",
+      "SPE_FIN_BOJ": "/spe/inputs/handoff/claude-financial-agent-credit-supply-20261220/Data/BOJ_Heterogeneity_2026Q1.csv",
+      "SPE_FIN_DIVIDEND_CASH": "OWN",
+      "SPE_FIN_REPRODUCTION": "ON",
+      "SPE_FIN_SECTOR": "K3",
+      "SPE_FISCAL_CASH": "ON",
+      "SPE_F_BROADEN_COMMON": "EDU,RENT",
+      "SPE_F_BROADEN_CREDIT": "ON",
+      "SPE_F_MED_DIAGNOSTIC": "ON",
+      "SPE_F_PREMIUM_FUND": "STATE",
+      "SPE_F_PREMIUM_RELIEF": "T30",
+      "SPE_GOV_ACCOUNTING": "ON",
+      "SPE_GOV_CAPITAL": "",
+      "SPE_GOV_FUNDS": "ON",
+      "SPE_GOV_INCOME": "FULL",
+      "SPE_GOV_MARKET": "G1",
+      "SPE_GOV_SURPLUS_REDEEM": "M1",
+      "SPE_GOV_UPSTREAM": "ON",
+      "SPE_HH_ASSET": "ON",
+      "SPE_HOUSEHOLD": "H3",
+      "SPE_IMPORT_AUDIT": "ON",
+      "SPE_IMPORT_M_CONSISTENT": "ON",
+      "SPE_IMPORT_NPISH": "ON",
+      "SPE_IMPORT_TAX": "SEPARATE",
+      "SPE_INS_PENSION": "P2",
+      "SPE_INVESTMENT_PRICE": "SNA_TREND",
+      "SPE_INVESTMENT_SNA": "/spe/source/handoff/chatgpt-common-investment-price-surplus-native-20261221/Sources/SNA_Investment.csv",
+      "SPE_INVEST_EXCLUDE": "RETAINED,NONCASH,LEGACY_ROOM",
+      "SPE_M23_FOOD_VAT": "LAW",
+      "SPE_MED_INPUT_SHARE": ".46",
+      "SPE_NATIVE_ASSET": "L3",
+      "SPE_NATIVE_FIN": "STANDARD",
+      "SPE_NATIVE_ROW": "E1",
+      "SPE_NATIVE_TAX_POLICY": "F",
+      "SPE_NPISH_INV": "VOLUME",
+      "SPE_OPENING_AUDIT": "ON",
+      "SPE_PERSONAL_TAX": "COMMON",
+      "SPE_PRICE_AUDIT": "ON",
+      "SPE_PRIMARY": "FULL",
+      "SPE_PRIMARY_TABLE": "/spe/source/handoff/chatgpt-primary-income-formation-20261220/Data/BOP_Primary_FY.csv",
+      "SPE_PROFIT_SNA": "/spe/cb/Data/SNA_FY2024_Corporate.csv",
+      "SPE_PUBLIC_SS": "S2",
+      "SPE_REAL_FEEDBACK": "N3_INCOME,FIRM_DEMAND",
+      "SPE_RECOVERY": "PRO_RATA",
+      "SPE_REPAYMENT": "R2",
+      "SPE_RESERVE_SCOPE": "ONUS",
+      "SPE_RISK_CASE": "BACKGROUND",
+      "SPE_RISK_INVEST_PRICE": "SHOCK",
+      "SPE_ROW_CAPACITY": "ON",
+      "SPE_ROW_CASH_TRACE": "1",
+      "SPE_ROW_CHECK": "ACCEPTED",
+      "SPE_ROW_CLR_LINEAGE_DIAG": "ON",
+      "SPE_ROW_FA": "GDP:0.023",
+      "SPE_ROW_FA_ALLOC": "SECTOR",
+      "SPE_ROW_FIN_BUY": "AVAILABLE",
+      "SPE_ROW_FUNDING": "CASH",
+      "SPE_ROW_FUNDING_START": "2027",
+      "SPE_ROW_FUNDING_WISH": "15",
+      "SPE_ROW_OLD_ALLOC": "PRO_RATA",
+      "SPE_ROW_OWN": "LAG",
+      "SPE_S1_CASH_DELIVERY": "DIAGNOSTIC",
+      "SPE_SOLVER_GUARD": "FEASIBLE",
+      "SPE_SS_BRIDGE": "SAME_BASIS",
+      "SPE_SS_COPAY": "F20",
+      "SPE_SS_INKIND_ID": "REL",
+      "SPE_SS_INSTITUTION": "S1",
+      "SPE_SS_LEDGER_BASIS": "SNA_SS",
+      "SPE_SS_PENSION_BASE": "COHORT",
+      "SPE_SS_PENSION_DRAW": "DOMESTIC_BOND",
+      "SPE_SS_PENSION_SLIDE": "LAW2025_B2052",
+      "SPE_SS_PREMIUM_REVISION": "R100",
+      "SPE_SS_SCHEME_COVERAGE": "SS_FUNDS",
+      "SPE_SS_TRANSFER_BASIS": "OWN",
+      "SPE_SUPPLY_BASIS": "VOLUME",
+      "SPE_TAX_AUDIT": "ON",
+      "SPE_TAX_FIXED_DIAGNOSTIC": "/spe/Code/Fixed_Tax_Diagnostic.csv",
+      "SPE_TAX_SETTLEMENT": "ON",
+      "SPE_TIMING_TRACE": "1",
+      "SPE_TRADE_DAYS": "2",
+      "SPE_TRADE_THROUGH": "2055",
+      "SPE_TRANSMISSION_CF": "",
+      "SPE_UNDERWRITING_AUDIT": "ON",
+      "SPE_VOLUME_MEASURE": "ON",
+      "SPE_WORKINGCAP": "BOTH"
+    }
+  },
+  "result": {
+    "returncode": 0,
+    "files": [
+      "runs/X_K_BG_F/Anchor_Formation.csv",
+      "runs/X_K_BG_F/BOJ_Annual.csv",
+      "runs/X_K_BG_F/BOJ_Entries.csv",
+      "runs/X_K_BG_F/Balance_Sheets.csv",
+      "runs/X_K_BG_F/Bank_Income_Annual.csv",
+      "runs/X_K_BG_F/Bank_Interest_Invoices.csv",
+      "runs/X_K_BG_F/Bank_Reserve_Entries.csv",
+      "runs/X_K_BG_F/Bilateral_Arrears.csv",
+      "runs/X_K_BG_F/Bond_Sales.csv",
+      "runs/X_K_BG_F/Capacity_Choice.csv",
+      "runs/X_K_BG_F/Cash_Annual.csv",
+      "runs/X_K_BG_F/Claim_Roll.csv",
+      "runs/X_K_BG_F/Common_Base_Annual.csv",
+      "runs/X_K_BG_F/Corporate_Funding_Plan.csv",
+      "runs/X_K_BG_F/Corporate_Tax_Diagnostic.csv",
+      "runs/X_K_BG_F/Credit_Annual.csv",
+      "runs/X_K_BG_F/Credit_Choice.csv",
+      "runs/X_K_BG_F/Credit_Cohorts.csv",
+      "runs/X_K_BG_F/Debt_Roll_Annual.csv",
+      "runs/X_K_BG_F/Debt_Roll_Entries.csv",
+      "runs/X_K_BG_F/Debt_Solver_2041.csv",
+      "runs/X_K_BG_F/Direct_Interest_Basis.csv",
+      "runs/X_K_BG_F/Equilibrium_Probe_2041.csv",
+      "runs/X_K_BG_F/External_Acquisitions.csv",
+      "runs/X_K_BG_F/External_Annual.csv",
+      "runs/X_K_BG_F/External_Books.csv",
+      "runs/X_K_BG_F/External_Entries.csv",
+      "runs/X_K_BG_F/External_Finance_Annual.csv",
+      "runs/X_K_BG_F/External_Finance_Journal.csv",
+      "runs/X_K_BG_F/Finance_Gaps.csv",
+      "runs/X_K_BG_F/Financial_Movements.csv",
+      "runs/X_K_BG_F/Financial_Reproduction.csv",
+      "runs/X_K_BG_F/Fiscal_Source_Components.csv",
+      "runs/X_K_BG_F/Government_Bond_Entries.csv",
+      "runs/X_K_BG_F/Government_Cash_Attribution.csv",
+      "runs/X_K_BG_F/Government_Market.csv",
+      "runs/X_K_BG_F/Government_Upstream.csv",
+      "runs/X_K_BG_F/HH_Asset_Annual.csv",
+      "runs/X_K_BG_F/Import_Tax_Annual.csv",
+      "runs/X_K_BG_F/Import_Transactions_Annual.csv",
+      "runs/X_K_BG_F/Insurance_Annual.csv",
+      "runs/X_K_BG_F/Insurance_Entries.csv",
+      "runs/X_K_BG_F/Intraperiod_Accepted.csv",
+      "runs/X_K_BG_F/Intraperiod_NFC_Cash.csv",
+      "runs/X_K_BG_F/Investment_Price_Annual.csv",
+      "runs/X_K_BG_F/Iterations.csv",
+      "runs/X_K_BG_F/Kernel_ON_Annual.csv",
+      "runs/X_K_BG_F/Kernel_ON_Fiscal.csv",
+      "runs/X_K_BG_F/Medical_Claims.csv",
+      "runs/X_K_BG_F/Native_Government_Cash.csv",
+      "runs/X_K_BG_F/Native_Government_Scopes.csv",
+      "runs/X_K_BG_F/Opening_BS_Native.csv",
+      "runs/X_K_BG_F/Opening_Counterpart_Checks.csv",
+      "runs/X_K_BG_F/Pension_Draw_Annual.csv",
+      "runs/X_K_BG_F/Personal_Income.csv",
+      "runs/X_K_BG_F/Personal_Tax.csv",
+      "runs/X_K_BG_F/Policy_Tax.csv",
+      "runs/X_K_BG_F/Price_Volume_Annual.csv",
+      "runs/X_K_BG_F/Public_SS_Annual.csv",
+      "runs/X_K_BG_F/Public_SS_Bilateral.csv",
+      "runs/X_K_BG_F/ROW_Bonds.csv",
+      "runs/X_K_BG_F/ROW_Capacity.csv",
+      "runs/X_K_BG_F/ROW_Capacity_Transactions.csv",
+      "runs/X_K_BG_F/ROW_Export_Conversions.csv",
+      "runs/X_K_BG_F/ROW_Funding.csv",
+      "runs/X_K_BG_F/Risk_Events.csv",
+      "runs/X_K_BG_F/SS_Basis_Annual.csv",
+      "runs/X_K_BG_F/SS_Burden_Annual.csv",
+      "runs/X_K_BG_F/SS_Policy_Annual.csv",
+      "runs/X_K_BG_F/SS_Trial_2040_2054.csv",
+      "runs/X_K_BG_F/SS_Unallocated.csv",
+      "runs/X_K_BG_F/Sector_Book.csv",
+      "runs/X_K_BG_F/Sector_Coupon.csv",
+      "runs/X_K_BG_F/Surplus_Redemption_Annual.csv",
+      "runs/X_K_BG_F/Tax_Audit_Annual.csv",
+      "runs/X_K_BG_F/Tax_Settlement_Annual.csv",
+      "runs/X_K_BG_F/Tax_Sources.csv",
+      "runs/X_K_BG_F/Trade_Credit_Roll.csv",
+      "runs/X_K_BG_F/Trade_Invoices.csv",
+      "runs/X_K_BG_F/Transactions.csv",
+      "runs/X_K_BG_F/UNID_Native_2026_Events.csv",
+      "runs/X_K_BG_F/UNID_Native_Annual.csv",
+      "runs/X_K_BG_F/Underwriting_Accepted.csv",
+      "runs/X_K_BG_F/Underwriting_Candidates.csv",
+      "runs/X_K_BG_F/Unfunded.csv",
+      "runs/X_K_BG_F/Volume_Measure_Annual.csv",
+      "runs/X_K_BG_F/WorkingCap_Bridge.csv",
+      "runs/X_K_BG_F/WorkingCap_Transactions.csv",
+      "runs/X_K_BG_F/accounting_journal.csv",
+      "runs/X_K_BG_F/clearing_basis.csv",
+      "runs/X_K_BG_F/domestic_coupon_basis.csv",
+      "runs/X_K_BG_F/enterprise_profit.csv",
+      "runs/X_K_BG_F/external_asset_income_basis.csv",
+      "runs/X_K_BG_F/holder_equity.csv",
+      "runs/X_K_BG_F/ledger.csv",
+      "runs/X_K_BG_F/memo_closure_residual.csv",
+      "runs/X_K_BG_F/negative_funding.csv",
+      "runs/X_K_BG_F/noncash.csv",
+      "runs/X_K_BG_F/reinvest_equity.csv",
+      "runs/X_K_BG_F/repayments.csv",
+      "runs/X_K_BG_F/reserve_drawn.csv",
+      "runs/X_K_BG_F/row_servicing.csv",
+      "runs/X_K_BG_F/trade_offset.csv",
+      "runs/X_K_BG_F/unpaid_lines.csv"
+    ],
+    "seconds": 462.4135,
+    "complete": true,
+    "rows": [
+      {
+        "year": 2026,
+        "nominal": "600.0",
+        "real": "580.0",
+        "disposable": "299.88588707176046",
+        "debt": ""
+      },
+      {
+        "year": 2027,
+        "nominal": "600.549550148836",
+        "real": "578.4848490332669",
+        "disposable": "296.8739124523963",
+        "debt": "1357.3811564497053"
+      },
+      {
+        "year": 2028,
+        "nominal": "606.0761804028648",
+        "real": "574.2640490458862",
+        "disposable": "301.15646679677667",
+        "debt": "1396.0570273863682"
+      },
+      {
+        "year": 2029,
+        "nominal": "612.0045393907035",
+        "real": "569.8041447138335",
+        "disposable": "304.94221159830056",
+        "debt": "1436.12753972625"
+      },
+      {
+        "year": 2030,
+        "nominal": "625.3723608114449",
+        "real": "570.6878668496254",
+        "disposable": "310.1933855018858",
+        "debt": "1475.4532206790766"
+      },
+      {
+        "year": 2031,
+        "nominal": "638.3522421255988",
+        "real": "572.7888422788116",
+        "disposable": "315.5351696011037",
+        "debt": "1514.9239066813147"
+      },
+      {
+        "year": 2032,
+        "nominal": "637.2829042743625",
+        "real": "562.2783810636292",
+        "disposable": "318.41224877152877",
+        "debt": "1556.7933488822816"
+      },
+      {
+        "year": 2033,
+        "nominal": "651.3874143372929",
+        "real": "568.8502703873805",
+        "disposable": "325.5503309987949",
+        "debt": "1599.589456407108"
+      },
+      {
+        "year": 2034,
+        "nominal": "655.4025541710153",
+        "real": "563.242449534666",
+        "disposable": "329.554801217016",
+        "debt": "1642.649358337965"
+      },
+      {
+        "year": 2035,
+        "nominal": "661.2865002856316",
+        "real": "557.9516496176332",
+        "disposable": "333.58326286773104",
+        "debt": "1686.095835116676"
+      },
+      {
+        "year": 2036,
+        "nominal": "673.6988001558556",
+        "real": "558.2755693858504",
+        "disposable": "339.2242222748322",
+        "debt": "1730.3577991279938"
+      },
+      {
+        "year": 2037,
+        "nominal": "685.0815491801475",
+        "real": "558.1392612444265",
+        "disposable": "344.5873464659876",
+        "debt": "1775.3676089534197"
+      },
+      {
+        "year": 2038,
+        "nominal": "682.6750563751809",
+        "real": "546.785466384619",
+        "disposable": "347.0925299079837",
+        "debt": "1820.2193123700151"
+      },
+      {
+        "year": 2039,
+        "nominal": "702.8878329697296",
+        "real": "552.1907604293247",
+        "disposable": "354.1722883622684",
+        "debt": "1866.398993793917"
+      },
+      {
+        "year": 2040,
+        "nominal": "706.7431813023022",
+        "real": "546.4569615148141",
+        "disposable": "358.1266656259457",
+        "debt": "1912.8319713334556"
+      },
+      {
+        "year": 2041,
+        "nominal": "711.9961651390265",
+        "real": "540.4620112484814",
+        "disposable": "361.65740988161394",
+        "debt": "1959.6100695433581"
+      },
+      {
+        "year": 2042,
+        "nominal": "724.5121565796617",
+        "real": "539.8976437276661",
+        "disposable": "366.7983482952495",
+        "debt": "2007.210467514791"
+      },
+      {
+        "year": 2043,
+        "nominal": "736.3683712047585",
+        "real": "539.2856802735494",
+        "disposable": "371.77610986350754",
+        "debt": "2055.5898179571573"
+      },
+      {
+        "year": 2044,
+        "nominal": "733.7154728042796",
+        "real": "528.1345557938103",
+        "disposable": "373.81839630190507",
+        "debt": "2103.7948731603155"
+      },
+      {
+        "year": 2045,
+        "nominal": "755.0801385215926",
+        "real": "532.8197716216092",
+        "disposable": "380.59614107521304",
+        "debt": "2153.4035854055255"
+      },
+      {
+        "year": 2046,
+        "nominal": "758.7190344194386",
+        "real": "526.7518921338248",
+        "disposable": "384.00042031214997",
+        "debt": "2203.2513728565505"
+      },
+      {
+        "year": 2047,
+        "nominal": "763.7142415709861",
+        "real": "520.3377106027889",
+        "disposable": "387.0705142337173",
+        "debt": "2253.4273450677674"
+      },
+      {
+        "year": 2048,
+        "nominal": "777.5004634896206",
+        "real": "519.7707502124425",
+        "disposable": "392.269884983635",
+        "debt": "2304.509071094003"
+      },
+      {
+        "year": 2049,
+        "nominal": "789.9301492761964",
+        "real": "518.956935414648",
+        "disposable": "397.144497076953",
+        "debt": "2356.4074266062808"
+      },
+      {
+        "year": 2050,
+        "nominal": "786.717235559715",
+        "real": "508.07113300171534",
+        "disposable": "398.7943488933691",
+        "debt": "2408.0946939123473"
+      },
+      {
+        "year": 2051,
+        "nominal": "809.3496831363057",
+        "real": "512.5324045410657",
+        "disposable": "405.52926802900816",
+        "debt": "2461.268911439877"
+      },
+      {
+        "year": 2052,
+        "nominal": "813.785999376016",
+        "real": "507.16193042819015",
+        "disposable": "409.16520021259447",
+        "debt": "2514.734594633861"
+      },
+      {
+        "year": 2053,
+        "nominal": "819.7285236005107",
+        "real": "501.5180695137855",
+        "disposable": "413.0164455254141",
+        "debt": "2568.590701253418"
+      },
+      {
+        "year": 2054,
+        "nominal": "835.3548018907285",
+        "real": "501.5823566589291",
+        "disposable": "419.206804849344",
+        "debt": "2623.4734532627936"
+      },
+      {
+        "year": 2055,
+        "nominal": "850.0165262694037",
+        "real": "501.6148300709075",
+        "disposable": "425.2542650222643",
+        "debt": "2679.31947953745"
+      }
+    ],
+    "stage_seconds": 0.29219999900000104,
+    "child_timings": [
+      {
+        "script": "Run.py",
+        "argument": "--anchor",
+        "seconds": 27.907699999000002
+      },
+      {
+        "script": "Run.py",
+        "argument": "--f-worker",
+        "seconds": 14.790099999999995
+      },
+      {
+        "script": "Run.py",
+        "argument": "--macro",
+        "seconds": 85.367700001
+      },
+      {
+        "script": "Run.py",
+        "argument": "--repo",
+        "seconds": 454.79519999999997
+      },
+      {
+        "script": "B3.py",
+        "argument": "--repo",
+        "seconds": 455.354300001
+      },
+      {
+        "script": "Run.py",
+        "argument": "--repo",
+        "seconds": 456.020300001
+      },
+      {
+        "script": "Run.py",
+        "argument": "--repo",
+        "seconds": 461.54789999999997
+      },
+      {
+        "script": "Native_Entry.py",
+        "argument": "--repo",
+        "seconds": 461.90019999900005
+      },
+      {
+        "script": "RunSelected.py",
+        "argument": "/spe/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py",
+        "seconds": 462.389299999
+      }
+    ],
+    "stop": null,
+    "error": null,
+    "execution": "GFS NEGATIVE_M05 COMMON_05 SQ\nGFS NEGATIVE_M05 COMMON_05 F\nGFS NEGATIVE_M05 COMMON_05 N3\nregenerated VAT residual C NEGATIVE_M05\nEntered M21 common execute(job) ('BASE', 'C', 'NEGATIVE_M05', 'BACKGROUND')\nBaseline and demand contracts linked 91\nCommitted 30 years; trial rows 1808 elapsed=355.690s\n"
+  },
+  "phases": {
+    "bootstrap_ms": 3052.399999999907,
+    "packages_ms": 9621.70000000007,
+    "model_upload_ms": 516.9000000000233,
+    "computation_ms": 462910.29999999993
+  },
+  "memory": {
+    "after_bootstrap": 20971520,
+    "latest_stdout": 187695104,
+    "after_packages": 30212096,
+    "before_computation": 30212096,
+    "after_computation": 187695104
+  },
+  "log": [
+    "Loading numpy, openblas, pandas, python-dateutil, pytz, scipy, six",
+    "Loaded numpy, openblas, pandas, python-dateutil, pytz, scipy, six",
+    "実行中 RunSelected.py /spe/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py",
+    "実行中 Native_Entry.py --repo",
+    "実行中 Run.py --repo",
+    "実行中 Run.py --repo",
+    "実行中 B3.py --repo",
+    "実行中 Run.py --repo",
+    "実行中 Run.py --macro",
+    "実行中 Run.py --anchor",
+    "実行中 Run.py --f-worker",
+    "B113_reallocation__C_NEGATIVE_M05 exit=0 elapsed_sec=461.92"
+  ],
+  "resources": [
+    {
+      "name": "/experiment.js",
+      "transfer_bytes": 0,
+      "encoded_bytes": 1988,
+      "decoded_bytes": 1988,
+      "duration_ms": 5.600000000093132
+    },
+    {
+      "name": "/cases.json",
+      "transfer_bytes": 0,
+      "encoded_bytes": 2625,
+      "decoded_bytes": 2625,
+      "duration_ms": 0.9000000000232831
+    },
+    {
+      "name": "/specs/K_BG_F.json",
+      "transfer_bytes": 0,
+      "encoded_bytes": 6017,
+      "decoded_bytes": 6017,
+      "duration_ms": 1.8000000000465661
+    },
+    {
+      "name": "/runtime/pyodide.js",
+      "transfer_bytes": 15213,
+      "encoded_bytes": 14913,
+      "decoded_bytes": 14913,
+      "duration_ms": 5.800000000046566
+    },
+    {
+      "name": "/runtime/python_stdlib.zip",
+      "transfer_bytes": 2361037,
+      "encoded_bytes": 2360737,
+      "decoded_bytes": 2360737,
+      "duration_ms": 301.69999999995343
+    },
+    {
+      "name": "/runtime/pyodide.asm.wasm",
+      "transfer_bytes": 10105845,
+      "encoded_bytes": 10105545,
+      "decoded_bytes": 10105545,
+      "duration_ms": 403.0999999999767
+    },
+    {
+      "name": "/runtime/pyodide-lock.json",
+      "transfer_bytes": 112505,
+      "encoded_bytes": 112205,
+      "decoded_bytes": 112205,
+      "duration_ms": 12
+    },
+    {
+      "name": "/runtime/pyodide.asm.js",
+      "transfer_bytes": 1255988,
+      "encoded_bytes": 1255688,
+      "decoded_bytes": 1255688,
+      "duration_ms": 99
+    },
+    {
+      "name": "/packages.json",
+      "transfer_bytes": 427,
+      "encoded_bytes": 127,
+      "decoded_bytes": 127,
+      "duration_ms": 6.299999999930151
+    },
+    {
+      "name": "/runtime/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "transfer_bytes": 3061433,
+      "encoded_bytes": 3061133,
+      "decoded_bytes": 3061133,
+      "duration_ms": 192.5
+    },
+    {
+      "name": "/runtime/pandas-2.2.3-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "transfer_bytes": 5707478,
+      "encoded_bytes": 5707178,
+      "decoded_bytes": 5707178,
+      "duration_ms": 242.09999999997672
+    },
+    {
+      "name": "/runtime/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+      "transfer_bytes": 230192,
+      "encoded_bytes": 229892,
+      "decoded_bytes": 229892,
+      "duration_ms": 39
+    },
+    {
+      "name": "/runtime/six-1.16.0-py2.py3-none-any.whl",
+      "transfer_bytes": 11353,
+      "encoded_bytes": 11053,
+      "decoded_bytes": 11053,
+      "duration_ms": 15.599999999976717
+    },
+    {
+      "name": "/runtime/pytz-2024.1-py2.py3-none-any.whl",
+      "transfer_bytes": 505774,
+      "encoded_bytes": 505474,
+      "decoded_bytes": 505474,
+      "duration_ms": 51.199999999953434
+    },
+    {
+      "name": "/runtime/scipy-1.14.1-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "transfer_bytes": 13477751,
+      "encoded_bytes": 13477451,
+      "decoded_bytes": 13477451,
+      "duration_ms": 1396.7999999999302
+    },
+    {
+      "name": "/runtime/openblas-0.3.26.zip",
+      "transfer_bytes": 6117892,
+      "encoded_bytes": 6117592,
+      "decoded_bytes": 6117592,
+      "duration_ms": 1086.1000000000931
+    },
+    {
+      "name": "/runtime/openpyxl-3.1.5-py2.py3-none-any.whl",
+      "transfer_bytes": 251210,
+      "encoded_bytes": 250910,
+      "decoded_bytes": 250910,
+      "duration_ms": 15.70000000006985
+    },
+    {
+      "name": "/runtime/et_xmlfile-2.0.0-py3-none-any.whl",
+      "transfer_bytes": 18359,
+      "encoded_bytes": 18059,
+      "decoded_bytes": 18059,
+      "duration_ms": 3.300000000046566
+    },
+    {
+      "name": "/inputs.json",
+      "transfer_bytes": 1347764,
+      "encoded_bytes": 1347464,
+      "decoded_bytes": 1347464,
+      "duration_ms": 15.100000000093132
+    },
+    {
+      "name": "/Browser.py",
+      "transfer_bytes": 8596,
+      "encoded_bytes": 8296,
+      "decoded_bytes": 8296,
+      "duration_ms": 6.900000000023283
+    },
+    {
+      "name": "/inputs/stages/bank_cb/StageHook.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 13
+    },
+    {
+      "name": "/inputs/stages/bank_cb/StageHook.py",
+      "transfer_bytes": 3440,
+      "encoded_bytes": 3140,
+      "decoded_bytes": 3140,
+      "duration_ms": 6.699999999953434
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Allocation.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 11
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Allocation.py",
+      "transfer_bytes": 952,
+      "encoded_bytes": 652,
+      "decoded_bytes": 652,
+      "duration_ms": 7.5
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Analyze.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 17.099999999976717
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Analyze.py",
+      "transfer_bytes": 22675,
+      "encoded_bytes": 22375,
+      "decoded_bytes": 22375,
+      "duration_ms": 6.899999999906868
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Fetch.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 7.300000000046566
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Fetch.py",
+      "transfer_bytes": 3219,
+      "encoded_bytes": 2919,
+      "decoded_bytes": 2919,
+      "duration_ms": 5.199999999953434
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Fixed_Inputs.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Fixed_Inputs.json",
+      "transfer_bytes": 1150,
+      "encoded_bytes": 850,
+      "decoded_bytes": 850,
+      "duration_ms": 23.599999999976717
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Integrate.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8.599999999976717
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Integrate.py",
+      "transfer_bytes": 14123,
+      "encoded_bytes": 13823,
+      "decoded_bytes": 13823,
+      "duration_ms": 13.5
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Manifest.csv",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.800000000046566
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Manifest.csv",
+      "transfer_bytes": 22998,
+      "encoded_bytes": 22698,
+      "decoded_bytes": 22698,
+      "duration_ms": 11.300000000046566
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Run.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 7.100000000093132
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/Run.py",
+      "transfer_bytes": 7665,
+      "encoded_bytes": 7365,
+      "decoded_bytes": 7365,
+      "duration_ms": 6.399999999906868
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/UI.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.099999999976717
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/UI.py",
+      "transfer_bytes": 7921,
+      "encoded_bytes": 7621,
+      "decoded_bytes": 7621,
+      "duration_ms": 24.400000000023283
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/git",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 4.900000000023283
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b11-4-engine/git",
+      "transfer_bytes": 2369,
+      "encoded_bytes": 2069,
+      "decoded_bytes": 2069,
+      "duration_ms": 6.399999999906868
+    },
+    {
+      "name": "/inputs/stages/bank_cb/RunSelected.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 4.199999999953434
+    },
+    {
+      "name": "/inputs/stages/bank_cb/RunSelected.py",
+      "transfer_bytes": 1333,
+      "encoded_bytes": 1033,
+      "decoded_bytes": 1033,
+      "duration_ms": 4.699999999953434
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 4.599999999976717
+    },
+    {
+      "name": "/inputs/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py",
+      "transfer_bytes": 3453,
+      "encoded_bytes": 3153,
+      "decoded_bytes": 3153,
+      "duration_ms": 3.200000000069849
+    },
+    {
+      "name": "/inputs/workspace/runtime/cache/f27714111eef85defac5b4d70aa8950ed2642849/handoff/rp024-b12-11-investment-self-induction-20261219/Manifest.csv",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 13.800000000046566
+    },
+    {
+      "name": "/inputs/workspace/runtime/cache/f27714111eef85defac5b4d70aa8950ed2642849/handoff/rp024-b12-11-investment-self-induction-20261219/Manifest.csv",
+      "transfer_bytes": 3736,
+      "encoded_bytes": 3436,
+      "decoded_bytes": 3436,
+      "duration_ms": 10.5
+    },
+    {
+      "name": "/inputs/workspace/runtime/cache/f27714111eef85defac5b4d70aa8950ed2642849/handoff/rp024-b12-11-investment-self-induction-20261219/ON_Patches.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 16.900000000023283
+    },
+    {
+      "name": "/inputs/workspace/runtime/cache/f27714111eef85defac5b4d70aa8950ed2642849/handoff/rp024-b12-11-investment-self-induction-20261219/ON_Patches.json",
+      "transfer_bytes": 10621,
+      "encoded_bytes": 10321,
+      "decoded_bytes": 10321,
+      "duration_ms": 6.299999999930151
+    },
+    {
+      "name": "/inputs/workspace/runtime/cache/a590a95ce94869bcc0b5464014f6e32b1f08e4df/handoff/rp024-b11-2-capital-sensitivity-20261217/Cases.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 30.800000000046566
+    },
+    {
+      "name": "/inputs/workspace/runtime/cache/a590a95ce94869bcc0b5464014f6e32b1f08e4df/handoff/rp024-b11-2-capital-sensitivity-20261217/Cases.json",
+      "transfer_bytes": 1653,
+      "encoded_bytes": 1353,
+      "decoded_bytes": 1353,
+      "duration_ms": 6.099999999976717
+    },
+    {
+      "name": "/inputs/workspace/runtime/cache/e841d10f4fe7cec66b3bd996be29101a9c3ab445/handoff/rp024-b10-5-integrated-full-series-20261216/Run.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.599999999976717
+    },
+    {
+      "name": "/inputs/workspace/runtime/cache/e841d10f4fe7cec66b3bd996be29101a9c3ab445/handoff/rp024-b10-5-integrated-full-series-20261216/Run.py",
+      "transfer_bytes": 4309,
+      "encoded_bytes": 4009,
+      "decoded_bytes": 4009,
+      "duration_ms": 6.300000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Run.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8.900000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Run.py",
+      "transfer_bytes": 4919,
+      "encoded_bytes": 4619,
+      "decoded_bytes": 4619,
+      "duration_ms": 16.699999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Finance.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 9.20000000006985
+    },
+    {
+      "name": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Finance.py",
+      "transfer_bytes": 7312,
+      "encoded_bytes": 7012,
+      "decoded_bytes": 7012,
+      "duration_ms": 7.800000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Settings.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 7.699999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Settings.json",
+      "transfer_bytes": 567,
+      "encoded_bytes": 267,
+      "decoded_bytes": 267,
+      "duration_ms": 8.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Run.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 13.900000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Run.py",
+      "transfer_bytes": 14369,
+      "encoded_bytes": 14069,
+      "decoded_bytes": 14069,
+      "duration_ms": 63.300000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Settings.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Settings.json",
+      "transfer_bytes": 1307,
+      "encoded_bytes": 1007,
+      "decoded_bytes": 1007,
+      "duration_ms": 6.800000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Transmission.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 16.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Transmission.py",
+      "transfer_bytes": 4156,
+      "encoded_bytes": 3856,
+      "decoded_bytes": 3856,
+      "duration_ms": 12.5
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Income.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Income.py",
+      "transfer_bytes": 4652,
+      "encoded_bytes": 4352,
+      "decoded_bytes": 4352,
+      "duration_ms": 6.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Patch.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 4.899999999906868
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Patch.py",
+      "transfer_bytes": 3734,
+      "encoded_bytes": 3434,
+      "decoded_bytes": 3434,
+      "duration_ms": 3.299999999930151
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Capacity.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 10.300000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Capacity.py",
+      "transfer_bytes": 7622,
+      "encoded_bytes": 7322,
+      "decoded_bytes": 7322,
+      "duration_ms": 8.600000000093132
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Price.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 44.5
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Price.py",
+      "transfer_bytes": 6384,
+      "encoded_bytes": 6084,
+      "decoded_bytes": 6084,
+      "duration_ms": 9.399999999906868
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Resilience.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.199999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Resilience.py",
+      "transfer_bytes": 6115,
+      "encoded_bytes": 5815,
+      "decoded_bytes": 5815,
+      "duration_ms": 4.799999999930151
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Growth.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.699999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Growth.py",
+      "transfer_bytes": 11550,
+      "encoded_bytes": 11250,
+      "decoded_bytes": 11250,
+      "duration_ms": 3.799999999930151
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/SQ_Core_Reference.csv",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 7.300000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/SQ_Core_Reference.csv",
+      "transfer_bytes": 34092,
+      "encoded_bytes": 33792,
+      "decoded_bytes": 33792,
+      "duration_ms": 3.6000000000931323
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeDispatch.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 10.400000000023283
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeDispatch.py",
+      "transfer_bytes": 2647,
+      "encoded_bytes": 2347,
+      "decoded_bytes": 2347,
+      "duration_ms": 5.299999999930151
+    },
+    {
+      "name": "/inputs/stages/bank_cb/AgentYear.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 7.600000000093132
+    },
+    {
+      "name": "/inputs/stages/bank_cb/AgentYear.py",
+      "transfer_bytes": 168349,
+      "encoded_bytes": 168049,
+      "decoded_bytes": 168049,
+      "duration_ms": 5.5
+    },
+    {
+      "name": "/inputs/stages/bank_cb/Settlement.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8.800000000046566
+    },
+    {
+      "name": "/inputs/stages/bank_cb/Settlement.py",
+      "transfer_bytes": 2234,
+      "encoded_bytes": 1934,
+      "decoded_bytes": 1934,
+      "duration_ms": 6.800000000046566
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeRisk.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.5
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeRisk.py",
+      "transfer_bytes": 9900,
+      "encoded_bytes": 9600,
+      "decoded_bytes": 9600,
+      "duration_ms": 27.29999999993015
+    },
+    {
+      "name": "/inputs/stages/bank_cb/CapitalScope.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 15
+    },
+    {
+      "name": "/inputs/stages/bank_cb/CapitalScope.py",
+      "transfer_bytes": 2852,
+      "encoded_bytes": 2552,
+      "decoded_bytes": 2552,
+      "duration_ms": 10
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeBankIncome.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 20.699999999953434
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeBankIncome.py",
+      "transfer_bytes": 6852,
+      "encoded_bytes": 6552,
+      "decoded_bytes": 6552,
+      "duration_ms": 21.400000000023283
+    },
+    {
+      "name": "/inputs/stages/bank_cb/bank_income.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 26.400000000023283
+    },
+    {
+      "name": "/inputs/stages/bank_cb/bank_income.py",
+      "transfer_bytes": 5377,
+      "encoded_bytes": 5077,
+      "decoded_bytes": 5077,
+      "duration_ms": 28.300000000046566
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeReproduction.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 11.29999999993015
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeReproduction.py",
+      "transfer_bytes": 4938,
+      "encoded_bytes": 4638,
+      "decoded_bytes": 4638,
+      "duration_ms": 7.199999999953434
+    },
+    {
+      "name": "/inputs/stages/bank_cb/fin_reproduction.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8.20000000006985
+    },
+    {
+      "name": "/inputs/stages/bank_cb/fin_reproduction.py",
+      "transfer_bytes": 6567,
+      "encoded_bytes": 6267,
+      "decoded_bytes": 6267,
+      "duration_ms": 9
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeAnchorTransfer.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.599999999976717
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeAnchorTransfer.py",
+      "transfer_bytes": 6098,
+      "encoded_bytes": 5798,
+      "decoded_bytes": 5798,
+      "duration_ms": 4.700000000069849
+    },
+    {
+      "name": "/inputs/stages/bank_cb/gov_transfer.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 3.699999999953434
+    },
+    {
+      "name": "/inputs/stages/bank_cb/gov_transfer.py",
+      "transfer_bytes": 5519,
+      "encoded_bytes": 5219,
+      "decoded_bytes": 5219,
+      "duration_ms": 27.699999999953434
+    },
+    {
+      "name": "/inputs/stages/bank_cb/IncomeProduction.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 4.800000000046566
+    },
+    {
+      "name": "/inputs/stages/bank_cb/IncomeProduction.py",
+      "transfer_bytes": 2725,
+      "encoded_bytes": 2425,
+      "decoded_bytes": 2425,
+      "duration_ms": 7.5
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeOpeningAudit.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 79.79999999993015
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeOpeningAudit.py",
+      "transfer_bytes": 4663,
+      "encoded_bytes": 4363,
+      "decoded_bytes": 4363,
+      "duration_ms": 12.699999999953434
+    },
+    {
+      "name": "/inputs/stages/bank_cb/opening_bs.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.800000000046566
+    },
+    {
+      "name": "/inputs/stages/bank_cb/opening_bs.py",
+      "transfer_bytes": 5914,
+      "encoded_bytes": 5614,
+      "decoded_bytes": 5614,
+      "duration_ms": 11.699999999953434
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeUnderwriting.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.900000000023283
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeUnderwriting.py",
+      "transfer_bytes": 3101,
+      "encoded_bytes": 2801,
+      "decoded_bytes": 2801,
+      "duration_ms": 7.300000000046566
+    },
+    {
+      "name": "/inputs/stages/bank_cb/fin_underwriting.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 10.800000000046566
+    },
+    {
+      "name": "/inputs/stages/bank_cb/fin_underwriting.py",
+      "transfer_bytes": 6979,
+      "encoded_bytes": 6679,
+      "decoded_bytes": 6679,
+      "duration_ms": 9.70000000006985
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeGovernmentFunds.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.800000000046566
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeGovernmentFunds.py",
+      "transfer_bytes": 7751,
+      "encoded_bytes": 7451,
+      "decoded_bytes": 7451,
+      "duration_ms": 11.400000000023283
+    },
+    {
+      "name": "/inputs/stages/bank_cb/gov_funds.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.700000000069849
+    },
+    {
+      "name": "/inputs/stages/bank_cb/gov_funds.py",
+      "transfer_bytes": 5669,
+      "encoded_bytes": 5369,
+      "decoded_bytes": 5369,
+      "duration_ms": 6
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeInvestmentPrice.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 3.200000000069849
+    },
+    {
+      "name": "/inputs/stages/bank_cb/NativeInvestmentPrice.py",
+      "transfer_bytes": 2080,
+      "encoded_bytes": 1780,
+      "decoded_bytes": 1780,
+      "duration_ms": 6.300000000046566
+    },
+    {
+      "name": "/inputs/stages/bank_cb/invest_surplus.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 20.900000000023283
+    },
+    {
+      "name": "/inputs/stages/bank_cb/invest_surplus.py",
+      "transfer_bytes": 6837,
+      "encoded_bytes": 6537,
+      "decoded_bytes": 6537,
+      "duration_ms": 9.699999999953434
+    },
+    {
+      "name": "/inputs/stages/bank_cb/CorporateTax.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 16
+    },
+    {
+      "name": "/inputs/stages/bank_cb/CorporateTax.py",
+      "transfer_bytes": 3233,
+      "encoded_bytes": 2933,
+      "decoded_bytes": 2933,
+      "duration_ms": 7.800000000046566
+    },
+    {
+      "name": "/inputs/stages/bank_cb/corp_f.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 7.900000000023283
+    },
+    {
+      "name": "/inputs/stages/bank_cb/corp_f.py",
+      "transfer_bytes": 8495,
+      "encoded_bytes": 8195,
+      "decoded_bytes": 8195,
+      "duration_ms": 36
+    },
+    {
+      "name": "/inputs/stages/bank_cb/MedicalLink.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 18.400000000023283
+    },
+    {
+      "name": "/inputs/stages/bank_cb/MedicalLink.py",
+      "transfer_bytes": 1433,
+      "encoded_bytes": 1133,
+      "decoded_bytes": 1133,
+      "duration_ms": 4.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/a2a1e5956041482a1c015b6623b063c78bd98061/handoff/rp024-b3-integration-20261215/Annual_BASE.csv",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5
+    },
+    {
+      "name": "/inputs/git-blobs/a2a1e5956041482a1c015b6623b063c78bd98061/handoff/rp024-b3-integration-20261215/Annual_BASE.csv",
+      "transfer_bytes": 571395,
+      "encoded_bytes": 571095,
+      "decoded_bytes": 571095,
+      "duration_ms": 15.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/a6387536959966f1e5a027286065fcb9355439e5/handoff/chatgpt-sq-common-fiscal-20261126/Diagnostics.csv",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 26
+    },
+    {
+      "name": "/inputs/git-blobs/a6387536959966f1e5a027286065fcb9355439e5/handoff/chatgpt-sq-common-fiscal-20261126/Diagnostics.csv",
+      "transfer_bytes": 34827,
+      "encoded_bytes": 34527,
+      "decoded_bytes": 34527,
+      "duration_ms": 6
+    },
+    {
+      "name": "/inputs/git-blobs/f6861604ce1107a42247b6407b877f704798c744/handoff/chatgpt-sq-fiscal-completion-20261126/Annual.csv",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 21.300000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/f6861604ce1107a42247b6407b877f704798c744/handoff/chatgpt-sq-fiscal-completion-20261126/Annual.csv",
+      "transfer_bytes": 319279,
+      "encoded_bytes": 318979,
+      "decoded_bytes": 318979,
+      "duration_ms": 13
+    },
+    {
+      "name": "/inputs/git-blobs/a2a1e5956041482a1c015b6623b063c78bd98061/handoff/rp024-b3-integration-20261215/Run.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 17.70000000006985
+    },
+    {
+      "name": "/inputs/git-blobs/a2a1e5956041482a1c015b6623b063c78bd98061/handoff/rp024-b3-integration-20261215/Run.py",
+      "transfer_bytes": 7904,
+      "encoded_bytes": 7604,
+      "decoded_bytes": 7604,
+      "duration_ms": 12.800000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Run.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 10.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Run.py",
+      "transfer_bytes": 8976,
+      "encoded_bytes": 8676,
+      "decoded_bytes": 8676,
+      "duration_ms": 22.199999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Settings.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8
+    },
+    {
+      "name": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Settings.json",
+      "transfer_bytes": 1180,
+      "encoded_bytes": 880,
+      "decoded_bytes": 880,
+      "duration_ms": 12.79999999993015
+    },
+    {
+      "name": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Schedule.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Schedule.py",
+      "transfer_bytes": 2594,
+      "encoded_bytes": 2294,
+      "decoded_bytes": 2294,
+      "duration_ms": 9.5
+    },
+    {
+      "name": "/inputs/git-blobs/a913eda56263460b40940c3c0ee5445117642218/handoff/rp024-supply-capacity-transmission-20261215/Facility.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/a913eda56263460b40940c3c0ee5445117642218/handoff/rp024-supply-capacity-transmission-20261215/Facility.py",
+      "transfer_bytes": 2784,
+      "encoded_bytes": 2484,
+      "decoded_bytes": 2484,
+      "duration_ms": 9.5
+    },
+    {
+      "name": "/inputs/git-blobs/aed2efb782cec396f2554efbd5286508449e2f1f/handoff/rp024-common-supply-feedback-20261215/Market.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 11
+    },
+    {
+      "name": "/inputs/git-blobs/aed2efb782cec396f2554efbd5286508449e2f1f/handoff/rp024-common-supply-feedback-20261215/Market.py",
+      "transfer_bytes": 2681,
+      "encoded_bytes": 2381,
+      "decoded_bytes": 2381,
+      "duration_ms": 10.20000000006985
+    },
+    {
+      "name": "/inputs/git-blobs/7b74465a4e6989ef6d1b29700f4bc13d69a399b2/handoff/rp024-policy-connection-completion-20261214/N3_Reviews.csv",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 3.300000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/7b74465a4e6989ef6d1b29700f4bc13d69a399b2/handoff/rp024-policy-connection-completion-20261214/N3_Reviews.csv",
+      "transfer_bytes": 99622,
+      "encoded_bytes": 99322,
+      "decoded_bytes": 99322,
+      "duration_ms": 8.29999999993015
+    },
+    {
+      "name": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Run.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 15.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Run.py",
+      "transfer_bytes": 28117,
+      "encoded_bytes": 27817,
+      "decoded_bytes": 27817,
+      "duration_ms": 10.5
+    },
+    {
+      "name": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Settings.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 28.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Settings.json",
+      "transfer_bytes": 1555,
+      "encoded_bytes": 1255,
+      "decoded_bytes": 1255,
+      "duration_ms": 117.39999999990687
+    },
+    {
+      "name": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Export.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8.70000000006985
+    },
+    {
+      "name": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Export.py",
+      "transfer_bytes": 13031,
+      "encoded_bytes": 12731,
+      "decoded_bytes": 12731,
+      "duration_ms": 17.29999999993015
+    },
+    {
+      "name": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Run.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 15
+    },
+    {
+      "name": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Run.py",
+      "transfer_bytes": 8795,
+      "encoded_bytes": 8495,
+      "decoded_bytes": 8495,
+      "duration_ms": 234.70000000006985
+    },
+    {
+      "name": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Results.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 33.59999999997672
+    },
+    {
+      "name": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Results.py",
+      "transfer_bytes": 12176,
+      "encoded_bytes": 11876,
+      "decoded_bytes": 11876,
+      "duration_ms": 17.900000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Config.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 11.599999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Config.json",
+      "transfer_bytes": 756,
+      "encoded_bytes": 456,
+      "decoded_bytes": 456,
+      "duration_ms": 5.700000000069849
+    },
+    {
+      "name": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Capital.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 4.699999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Capital.py",
+      "transfer_bytes": 7874,
+      "encoded_bytes": 7574,
+      "decoded_bytes": 7574,
+      "duration_ms": 4
+    },
+    {
+      "name": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Parameters.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8.5
+    },
+    {
+      "name": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Parameters.json",
+      "transfer_bytes": 1110,
+      "encoded_bytes": 810,
+      "decoded_bytes": 810,
+      "duration_ms": 5.699999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Supply.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 17.899999999906868
+    },
+    {
+      "name": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Supply.py",
+      "transfer_bytes": 3563,
+      "encoded_bytes": 3263,
+      "decoded_bytes": 3263,
+      "duration_ms": 12.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Scenarios.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 7.800000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Scenarios.json",
+      "transfer_bytes": 980,
+      "encoded_bytes": 680,
+      "decoded_bytes": 680,
+      "duration_ms": 5.200000000069849
+    },
+    {
+      "name": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Household.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 40.90000000002328
+    },
+    {
+      "name": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Household.py",
+      "transfer_bytes": 7132,
+      "encoded_bytes": 6832,
+      "decoded_bytes": 6832,
+      "duration_ms": 22.699999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Plan.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.199999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Plan.py",
+      "transfer_bytes": 830,
+      "encoded_bytes": 530,
+      "decoded_bytes": 530,
+      "duration_ms": 4.800000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Stage.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 2.800000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Stage.py",
+      "transfer_bytes": 3073,
+      "encoded_bytes": 2773,
+      "decoded_bytes": 2773,
+      "duration_ms": 7.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Settings.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Settings.json",
+      "transfer_bytes": 974,
+      "encoded_bytes": 674,
+      "decoded_bytes": 674,
+      "duration_ms": 12.900000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/e376d44ec88eafc4e4a1ca5184f2c6d2da184cc9/handoff/chatgpt-f-vat-transmission-addon-20261210/VAT.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.700000000069849
+    },
+    {
+      "name": "/inputs/git-blobs/e376d44ec88eafc4e4a1ca5184f2c6d2da184cc9/handoff/chatgpt-f-vat-transmission-addon-20261210/VAT.py",
+      "transfer_bytes": 3390,
+      "encoded_bytes": 3090,
+      "decoded_bytes": 3090,
+      "duration_ms": 5.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/656fe2b9e686e22bab3de449dbafb20c69a61ca7/handoff/chatgpt-fiscal-dynamics-addon-20261209/Fiscal_Overlay.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.599999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/656fe2b9e686e22bab3de449dbafb20c69a61ca7/handoff/chatgpt-fiscal-dynamics-addon-20261209/Fiscal_Overlay.py",
+      "transfer_bytes": 7127,
+      "encoded_bytes": 6827,
+      "decoded_bytes": 6827,
+      "duration_ms": 3.800000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/8641866a9012ed76ba093542a41b0cc4a2e6009c/handoff/chatgpt-m20-formal-baseline-adoption-20261202/Report.md",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.299999999930151
+    },
+    {
+      "name": "/inputs/git-blobs/8641866a9012ed76ba093542a41b0cc4a2e6009c/handoff/chatgpt-m20-formal-baseline-adoption-20261202/Report.md",
+      "transfer_bytes": 4462,
+      "encoded_bytes": 4162,
+      "decoded_bytes": 4162,
+      "duration_ms": 5.199999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/cd441e1c24d79ebd0ea9eb718081bf201deeed68/handoff/chatgpt-baseline-consolidation-20261130/Stages.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/cd441e1c24d79ebd0ea9eb718081bf201deeed68/handoff/chatgpt-baseline-consolidation-20261130/Stages.json",
+      "transfer_bytes": 1450,
+      "encoded_bytes": 1150,
+      "decoded_bytes": 1150,
+      "duration_ms": 4.300000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5_README.md",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 21.800000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5_README.md",
+      "transfer_bytes": 4766,
+      "encoded_bytes": 4466,
+      "decoded_bytes": 4466,
+      "duration_ms": 4.299999999930151
+    },
+    {
+      "name": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Validation.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 9
+    },
+    {
+      "name": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Validation.json",
+      "transfer_bytes": 39111,
+      "encoded_bytes": 38811,
+      "decoded_bytes": 38811,
+      "duration_ms": 4.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/cd7590c2c0de40004ffb61b87a5cb225a7f29020/handoff/chatgpt-c4-2-household-distribution-20261208/Custody.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 3.300000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/cd7590c2c0de40004ffb61b87a5cb225a7f29020/handoff/chatgpt-c4-2-household-distribution-20261208/Custody.json",
+      "transfer_bytes": 27218,
+      "encoded_bytes": 26918,
+      "decoded_bytes": 26918,
+      "duration_ms": 6.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Custody.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 14.5
+    },
+    {
+      "name": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Custody.json",
+      "transfer_bytes": 14459,
+      "encoded_bytes": 14159,
+      "decoded_bytes": 14159,
+      "duration_ms": 16
+    },
+    {
+      "name": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Validation.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 10.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Validation.json",
+      "transfer_bytes": 84121,
+      "encoded_bytes": 83821,
+      "decoded_bytes": 83821,
+      "duration_ms": 10
+    },
+    {
+      "name": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Capital_Validation.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 7.599999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Capital_Validation.json",
+      "transfer_bytes": 935,
+      "encoded_bytes": 635,
+      "decoded_bytes": 635,
+      "duration_ms": 104.70000000006985
+    },
+    {
+      "name": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Validation.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 82.79999999993015
+    },
+    {
+      "name": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Validation.json",
+      "transfer_bytes": 125038,
+      "encoded_bytes": 124738,
+      "decoded_bytes": 124738,
+      "duration_ms": 43
+    },
+    {
+      "name": "/inputs/git-blobs/656fe2b9e686e22bab3de449dbafb20c69a61ca7/handoff/chatgpt-fiscal-dynamics-addon-20261209/Custody.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 24.20000000006985
+    },
+    {
+      "name": "/inputs/git-blobs/656fe2b9e686e22bab3de449dbafb20c69a61ca7/handoff/chatgpt-fiscal-dynamics-addon-20261209/Custody.json",
+      "transfer_bytes": 11990,
+      "encoded_bytes": 11690,
+      "decoded_bytes": 11690,
+      "duration_ms": 3.900000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/3403c001b93a50dad51160aa5b493fcc2430341d/handoff/chatgpt-f-fiscal-recovery-addon-20261210/Custody.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 16.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/3403c001b93a50dad51160aa5b493fcc2430341d/handoff/chatgpt-f-fiscal-recovery-addon-20261210/Custody.json",
+      "transfer_bytes": 3011,
+      "encoded_bytes": 2711,
+      "decoded_bytes": 2711,
+      "duration_ms": 8.29999999993015
+    },
+    {
+      "name": "/inputs/git-blobs/e376d44ec88eafc4e4a1ca5184f2c6d2da184cc9/handoff/chatgpt-f-vat-transmission-addon-20261210/Custody.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/e376d44ec88eafc4e4a1ca5184f2c6d2da184cc9/handoff/chatgpt-f-vat-transmission-addon-20261210/Custody.json",
+      "transfer_bytes": 3417,
+      "encoded_bytes": 3117,
+      "decoded_bytes": 3117,
+      "duration_ms": 7.900000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/78572e9691dff59dedf901b4b3f4c7c598197099/handoff/claude-common-fiscal-issuance-audit-20261210/Work_Implementation_Handoff.md",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.699999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/78572e9691dff59dedf901b4b3f4c7c598197099/handoff/claude-common-fiscal-issuance-audit-20261210/Work_Implementation_Handoff.md",
+      "transfer_bytes": 6385,
+      "encoded_bytes": 6085,
+      "decoded_bytes": 6085,
+      "duration_ms": 6.5
+    },
+    {
+      "name": "/inputs/git-blobs/baff8cfa1d2863fd3c87a90c5c242acf0e929a19/handoff/claude-fiscal-stock-flow-audit-20261209/Work_Implementation_Handoff.md",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 9.800000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/baff8cfa1d2863fd3c87a90c5c242acf0e929a19/handoff/claude-fiscal-stock-flow-audit-20261209/Work_Implementation_Handoff.md",
+      "transfer_bytes": 6620,
+      "encoded_bytes": 6320,
+      "decoded_bytes": 6320,
+      "duration_ms": 7.199999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Work_Implementation_Handoff.md",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.399999999906868
+    },
+    {
+      "name": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Work_Implementation_Handoff.md",
+      "transfer_bytes": 4453,
+      "encoded_bytes": 4153,
+      "decoded_bytes": 4153,
+      "duration_ms": 2.5
+    },
+    {
+      "name": "/inputs/git-blobs/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-aligned-labor-baseline-20261123/BASE_SQ_UNCHANGED/Component_Initialization.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-aligned-labor-baseline-20261123/BASE_SQ_UNCHANGED/Component_Initialization.json",
+      "transfer_bytes": 63905,
+      "encoded_bytes": 63605,
+      "decoded_bytes": 63605,
+      "duration_ms": 10.79999999993015
+    },
+    {
+      "name": "/inputs/git-blobs/78572e9691dff59dedf901b4b3f4c7c598197099/handoff/claude-common-fiscal-issuance-audit-20261210/Code/Frames_Settings.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 14.199999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/78572e9691dff59dedf901b4b3f4c7c598197099/handoff/claude-common-fiscal-issuance-audit-20261210/Code/Frames_Settings.json",
+      "transfer_bytes": 3124,
+      "encoded_bytes": 2824,
+      "decoded_bytes": 2824,
+      "duration_ms": 5.900000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Results/F_Transmission_Annual.csv",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.900000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Results/F_Transmission_Annual.csv",
+      "transfer_bytes": 52968,
+      "encoded_bytes": 52668,
+      "decoded_bytes": 52668,
+      "duration_ms": 7.599999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Code/Recovery_Funding.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.899999999906868
+    },
+    {
+      "name": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Code/Recovery_Funding.py",
+      "transfer_bytes": 13424,
+      "encoded_bytes": 13124,
+      "decoded_bytes": 13124,
+      "duration_ms": 4.5
+    },
+    {
+      "name": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Run.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.800000000046566
+    },
+    {
+      "name": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Run.py",
+      "transfer_bytes": 9077,
+      "encoded_bytes": 8777,
+      "decoded_bytes": 8777,
+      "duration_ms": 3.900000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Config.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 3.5
+    },
+    {
+      "name": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Config.json",
+      "transfer_bytes": 790,
+      "encoded_bytes": 490,
+      "decoded_bytes": 490,
+      "duration_ms": 14.600000000093132
+    },
+    {
+      "name": "/inputs/git-blobs/10e49fdaf8970827918a57781a6d3bc75f896471/handoff/chatgpt-c4-economic-fiscal-addon-20261205/C4.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 8.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/10e49fdaf8970827918a57781a6d3bc75f896471/handoff/chatgpt-c4-economic-fiscal-addon-20261205/C4.py",
+      "transfer_bytes": 7556,
+      "encoded_bytes": 7256,
+      "decoded_bytes": 7256,
+      "duration_ms": 8.5
+    },
+    {
+      "name": "/inputs/git-blobs/10e49fdaf8970827918a57781a6d3bc75f896471/handoff/chatgpt-c4-economic-fiscal-addon-20261205/C4_Fiscal.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.199999999953434
+    },
+    {
+      "name": "/inputs/git-blobs/10e49fdaf8970827918a57781a6d3bc75f896471/handoff/chatgpt-c4-economic-fiscal-addon-20261205/C4_Fiscal.py",
+      "transfer_bytes": 22510,
+      "encoded_bytes": 22210,
+      "decoded_bytes": 22210,
+      "duration_ms": 3.5
+    },
+    {
+      "name": "/inputs/git-blobs/0311d99ee2efe96591c2f592167d5f0c742a71b9/handoff/claude-supply-side-audit-n3-gap-20261203/Code/Runtime_Sens.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/0311d99ee2efe96591c2f592167d5f0c742a71b9/handoff/claude-supply-side-audit-n3-gap-20261203/Code/Runtime_Sens.py",
+      "transfer_bytes": 17581,
+      "encoded_bytes": 17281,
+      "decoded_bytes": 17281,
+      "duration_ms": 4.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/0311d99ee2efe96591c2f592167d5f0c742a71b9/handoff/claude-supply-side-audit-n3-gap-20261203/Code/Sens_Run.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 4.5
+    },
+    {
+      "name": "/inputs/git-blobs/0311d99ee2efe96591c2f592167d5f0c742a71b9/handoff/claude-supply-side-audit-n3-gap-20261203/Code/Sens_Run.py",
+      "transfer_bytes": 4550,
+      "encoded_bytes": 4250,
+      "decoded_bytes": 4250,
+      "duration_ms": 8.5
+    },
+    {
+      "name": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 4.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5.py",
+      "transfer_bytes": 10700,
+      "encoded_bytes": 10400,
+      "decoded_bytes": 10400,
+      "duration_ms": 6.099999999976717
+    },
+    {
+      "name": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5_Config.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5_Config.json",
+      "transfer_bytes": 1157,
+      "encoded_bytes": 857,
+      "decoded_bytes": 857,
+      "duration_ms": 15.400000000023283
+    },
+    {
+      "name": "/inputs/git-blobs/3c77eafc2073fdaba4c129164817d2f57c9421b9/handoff/claude-n3-model-draft-20261121/SPE_N3_Medical_On_CommonSQ_Draft_DRAFT_20261121.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 3.200000000069849
+    },
+    {
+      "name": "/inputs/git-blobs/3c77eafc2073fdaba4c129164817d2f57c9421b9/handoff/claude-n3-model-draft-20261121/SPE_N3_Medical_On_CommonSQ_Draft_DRAFT_20261121.py",
+      "transfer_bytes": 12705,
+      "encoded_bytes": 12405,
+      "decoded_bytes": 12405,
+      "duration_ms": 4.899999999906868
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-native-vs-diagnostic-separation-20261123/Resolved_Separation_Runtime.py.txt",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.100000000093132
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-native-vs-diagnostic-separation-20261123/Resolved_Separation_Runtime.py.txt",
+      "transfer_bytes": 16703,
+      "encoded_bytes": 16403,
+      "decoded_bytes": 16403,
+      "duration_ms": 9.300000000046566
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-policy-burden-diagnosis-20261122/N3_Policy_Burden_Diagnosis_Reproduce.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 3.699999999953434
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-policy-burden-diagnosis-20261122/N3_Policy_Burden_Diagnosis_Reproduce.py",
+      "transfer_bytes": 55822,
+      "encoded_bytes": 55522,
+      "decoded_bytes": 55522,
+      "duration_ms": 20.70000000006985
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-f-parity-implementation-20261122/Macro_Adapter.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.400000000023283
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-f-parity-implementation-20261122/Macro_Adapter.py",
+      "transfer_bytes": 2417,
+      "encoded_bytes": 2117,
+      "decoded_bytes": 2117,
+      "duration_ms": 3.400000000023283
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-f-parity-implementation-20261122/Inputs.json",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 5.5
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-f-parity-implementation-20261122/Inputs.json",
+      "transfer_bytes": 40119,
+      "encoded_bytes": 39819,
+      "decoded_bytes": 39819,
+      "duration_ms": 2.900000000023283
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-f-parity-implementation-20261122/Model.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 10
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-f-parity-implementation-20261122/Model.py",
+      "transfer_bytes": 4203,
+      "encoded_bytes": 3903,
+      "decoded_bytes": 3903,
+      "duration_ms": 2.400000000023283
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-pension-counterpart-20261121/Gap_Model.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 6.599999999976717
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-pension-counterpart-20261121/Gap_Model.py",
+      "transfer_bytes": 12887,
+      "encoded_bytes": 12587,
+      "decoded_bytes": 12587,
+      "duration_ms": 6.900000000023283
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-f-parity-implementation-20261122/Components.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 3.099999999976717
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-f-parity-implementation-20261122/Components.py",
+      "transfer_bytes": 5828,
+      "encoded_bytes": 5528,
+      "decoded_bytes": 5528,
+      "duration_ms": 2.5
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-pension-counterpart-20261121/Gap_Components.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 37
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-pension-counterpart-20261121/Gap_Components.py",
+      "transfer_bytes": 9711,
+      "encoded_bytes": 9411,
+      "decoded_bytes": 9411,
+      "duration_ms": 2.700000000069849
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-model-expansion-20261121/N3_Components.py",
+      "transfer_bytes": 300,
+      "encoded_bytes": 0,
+      "decoded_bytes": 0,
+      "duration_ms": 4.300000000046566
+    },
+    {
+      "name": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-model-expansion-20261121/N3_Components.py",
+      "transfer_bytes": 12716,
+      "encoded_bytes": 12416,
+      "decoded_bytes": 12416,
+      "duration_ms": 3.200000000069849
+    }
+  ],
+  "worker_total_ms": 476145.59999999986,
+  "page_ms": 476185.80000000005,
+  "display_ms": 1.1000000000931323,
+  "browser": "131.0.6778.33"
+}

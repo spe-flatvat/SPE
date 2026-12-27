@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/11cf2dcb0a04/spe/handoff/chatgpt-pyodide-release-preparation-20261227/Build_Static.py", line 106, in <module>
+    build(a.root,a.config,a.kit,a.output,a.runtime_source)
+  File "/workspace/scratch/11cf2dcb0a04/spe/handoff/chatgpt-pyodide-release-preparation-20261227/Build_Static.py", line 89, in build
+    data=(runtime/spec['path']).read_bytes()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/11cf2dcb0a04/missing-runtime/runtime/pyodide.js'
+PASS same destination retry and fixed inputs; guide matches source.

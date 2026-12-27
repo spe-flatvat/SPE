@@ -1,0 +1,16 @@
+--- root/stages/bank_cb/AgentYear.py	2026-12-27 22:17:56.803094797 +0900
++++ diag/stages/bank_cb/AgentYear.py	2026-12-27 22:24:17.460021045 +0900
+@@ -1706,6 +1706,13 @@
+                 principal_index=credit_offset+3
+                 guess[0] *= eq_seed
+                 last_update = "SEED"
++            if os.getenv("SPE_DIAG_SEEDALL"):   # M24at DIAGNOSTIC ONLY (not in the delivered runtime): start value of NFC approval, every year
++                guess[credit_offset+1] = float(os.environ["SPE_DIAG_SEEDALL"])
++                if os.getenv("SPE_DIAG_SEEDREPAY"):
++                    guess[credit_offset+3] = float(os.environ["SPE_DIAG_SEEDREPAY"])
++            _map = dict((int(k), float(v)) for k, v in (e.split(":") for e in os.getenv("SPE_DIAG_SEEDMAP","").split(",") if e))
++            if year in _map:   # M24at DIAGNOSTIC ONLY: start value of NFC approval in the listed years
++                guess[credit_offset+1] = _map[year]
+             initial_guess = guess[:]
+             audit_open_credit = deepcopy(credit_session.s) if native_credit and year == 2041 else None
+             solver_guard = os.getenv("SPE_SOLVER_GUARD","")   # M24ab (default OFF): see below

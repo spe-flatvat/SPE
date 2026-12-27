@@ -1,0 +1,163 @@
+"""Execute the frozen M22/M24aj launcher in the worker's virtual filesystem."""
+import contextlib
+import concurrent.futures
+import importlib
+import io
+import json
+import os
+from pathlib import Path
+import runpy
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path('/spe')
+BASE_MODULES = set(sys.modules)
+PROGRESS = sys.stdout
+PROCESS_APIS = {name: getattr(subprocess, name) for name in ('run', 'call', 'check_output')}
+
+
+def run_child(command, *, check=False, cwd=None, env=None, stdout=None,
+              stderr=None, capture_output=False, text=False, **options):
+    if options or stderr not in (None, subprocess.STDOUT):
+        raise ValueError(f'Unsupported process options: {options}, stderr={stderr}')
+    if command == 'lscpu':
+        raise FileNotFoundError('lscpu is unavailable on wasm32')
+    if isinstance(command, str):
+        raise ValueError(f'Unsupported shell command: {command}')
+    command = list(map(str, command))
+    if command[0] in ('git','curl'):
+        data = git(command)
+        return subprocess.CompletedProcess(command, 0, data.decode() if text else data,
+                                           '' if text else b'')
+    if capture_output or text:
+        raise ValueError('Unexpected captured Python subprocess')
+    if Path(command[0]).name not in ('python', 'python3', 'python3.12'):
+        if command[0] != sys.executable:
+            raise ValueError(f'Unsupported child: {command[:3]}')
+    args = command[1:]
+    if args[0] == '-B':
+        args = args[1:]
+    script = Path(args[0]).resolve()
+    if not script.is_file() or not any(script.is_relative_to(root) for root in (ROOT, Path('/tmp'))):
+        raise ValueError(f'Unexpected Python worker: {script}')
+    print(f'実行中 {script.name} {args[1] if len(args) > 1 else ""}', flush=True, file=PROGRESS)
+    old_dir, old_args, old_path = Path.cwd(), sys.argv, sys.path[:]
+    old_env = dict(os.environ)
+    modules = {}
+    for name, module in list(sys.modules.items()):
+        if name in BASE_MODULES:
+            continue
+        file = getattr(module, '__file__', None)
+        if file and any(Path(file).is_relative_to(root) for root in (ROOT, Path('/tmp'))):
+            modules[name] = sys.modules.pop(name)
+    status = 0
+    try:
+        if cwd is not None:
+            os.chdir(cwd)
+        if env is not None:
+            os.environ.clear()
+            os.environ.update(env)
+        sys.argv = args
+        sys.path[:] = [str(script.parent), *os.environ.get('PYTHONPATH', '').split(os.pathsep), *INITIAL_PATH]
+        with contextlib.ExitStack() as stack:
+            if stdout is not None:
+                stream = stdout
+                if 'b' in getattr(stdout, 'mode', ''):
+                    stream = io.TextIOWrapper(stdout, encoding='utf-8', write_through=True)
+                    stack.callback(stream.detach)
+                stack.enter_context(contextlib.redirect_stdout(stream))
+                if stderr == subprocess.STDOUT:
+                    stack.enter_context(contextlib.redirect_stderr(stream))
+            try:
+                runpy.run_path(str(script), run_name='__main__')
+            except SystemExit as error:
+                status = error.code or 0
+    finally:
+        for name, module in list(sys.modules.items()):
+            file = getattr(module, '__file__', None)
+            if name not in BASE_MODULES and file and any(
+                Path(file).is_relative_to(root) for root in (ROOT, Path('/tmp'))
+            ):
+                sys.modules.pop(name, None)
+        sys.modules.update(modules)
+        sys.argv, sys.path[:] = old_args, old_path
+        os.chdir(old_dir)
+        os.environ.clear()
+        os.environ.update(old_env)
+        importlib.invalidate_caches()
+    result = subprocess.CompletedProcess(command, status)
+    if check:
+        result.check_returncode()
+    return result
+
+
+def git(command):
+    blobs = ROOT / 'git-blobs'
+    if command[0] == 'curl':
+        prefix = 'https://raw.githubusercontent.com/spe-flatvat/SPE/'
+        if not command[-1].startswith(prefix):
+            raise ValueError(f'Unsupported curl invocation {command}')
+        return (blobs / command[-1].removeprefix(prefix)).read_bytes()
+    args = command[3:] if command[1] == '-C' else command[1:]
+    if args[:2] == ['cat-file', '-e']:
+        if not (blobs / args[2]).is_dir():
+            raise ValueError(f'Missing fixed source commit: {args[2]}')
+        return b''
+    if args[:2] == ['cat-file', 'blob'] or args[0] == 'show':
+        pin, source = args[-1].split(':', 1)
+        return (blobs / pin / source).read_bytes()
+    if args[:3] == ['worktree', 'add', '--detach']:
+        destination, pin = map(Path, args[3:])
+        from js import speCopyTree
+        speCopyTree(str(pin), str(destination))
+        return b''
+    if args[:3] == ['worktree', 'remove', '--force']:
+        shutil.rmtree(args[3])
+        return b''
+    raise ValueError(f'Unsupported Git invocation {command}')
+
+
+class SequentialExecutor:
+    def __init__(self, max_workers=None):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exception):
+        return False
+
+    def map(self, callback, *iterables):
+        return map(callback, *iterables)
+
+
+def run():
+    global INITIAL_PATH
+    INITIAL_PATH = sys.path[:]
+    spec = json.loads((ROOT / 'launch.json').read_text())
+    os.chdir(spec['cwd'])
+    sys.dont_write_bytecode = True
+    from importlib.util import module_from_spec, spec_from_file_location
+    stagehook = spec_from_file_location('m24_stagehook', ROOT/'stages/bank_cb/StageHook.py')
+    module = module_from_spec(stagehook)
+    stagehook.loader.exec_module(module)
+    _, _, _, _, engine, staging, *_ = spec['argv']
+    Path(staging).parent.mkdir(parents=True, exist_ok=True)
+    module.prepare(Path(engine), Path(staging))
+    subprocess.run = run_child
+    subprocess.call = lambda command, **kw: run_child(command, **kw).returncode
+    subprocess.check_output = lambda command, **kw: run_child(command, check=True, **kw).stdout
+    executor = concurrent.futures.ThreadPoolExecutor
+    concurrent.futures.ThreadPoolExecutor = SequentialExecutor
+    started = time.perf_counter()
+    try:
+        code = run_child(spec['argv'], env=dict(os.environ, **spec['env'])).returncode
+    finally:
+        concurrent.futures.ThreadPoolExecutor = executor
+        for name, function in PROCESS_APIS.items():
+            setattr(subprocess, name, function)
+    outputs = ROOT / 'runs/X_K_BG_SQ'
+    files = [str(p.relative_to(ROOT)) for p in sorted(outputs.glob('*')) if p.is_file()]
+    return dict(returncode=code, files=files, seconds=time.perf_counter()-started)

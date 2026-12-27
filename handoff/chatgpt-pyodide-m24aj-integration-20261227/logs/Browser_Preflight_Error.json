@@ -1,0 +1,1672 @@
+{
+  "type": "error",
+  "message": "PythonError: Traceback (most recent call last):\n  File \"/lib/python312.zip/_pyodide/_base.py\", line 523, in eval_code\n    .run(globals, locals)\n     ^^^^^^^^^^^^^^^^^^^^\n  File \"/lib/python312.zip/_pyodide/_base.py\", line 357, in run\n    coroutine = eval(self.code, globals, locals)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<exec>\", line 5, in <module>\n  File \"/spe/Browser.py\", line 134, in run\n    code = run_child(spec['argv'], env=dict(os.environ, **spec['env'])).returncode\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/spe/Browser.py\", line 60, in run_child\n    runpy.run_path(str(script), run_name='__main__')\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/spe/stages/bank_cb/RunSelected.py\", line 20, in <module>\n    exec(compile(source,str(route),\"exec\"),{\"__file__\":str(route),\"__name__\":\"__main__\"})\n  File \"/spe/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py\", line 72, in <module>\n  File \"/spe/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py\", line 68, in main\n    if __name__=='__main__':\n                        ^^^^^\n  File \"/spe/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py\", line 64, in run\n    with ThreadPoolExecutor(max_workers=2) as pool:\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/spe/workspace/main/engine/rp024/b11-4-engine/Run.py\", line 114, in run_job\n    p=subprocess.run([sys.executable,\"-B\",str(entry),\"--repo\",str(work),\"--scratch\",str(stage/\"exec\"),\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/spe/Browser.py\", line 60, in run_child\n    runpy.run_path(str(script), run_name='__main__')\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/spe/runs/X_K_BG_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py\", line 82, in <module>\n    main(parser.parse_args())\n  File \"/spe/runs/X_K_BG_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py\", line 72, in main\n    subprocess.run(command, check=True, env=dict(os.environ, SPE_B105_PATH=path))\n  File \"/spe/Browser.py\", line 60, in run_child\n    runpy.run_path(str(script), run_name='__main__')\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/tmpsyqc8ihl/Run.py\", line 108, in <module>\n  File \"/tmp/tmpsyqc8ihl/Run.py\", line 98, in run\n  File \"/spe/Browser.py\", line 60, in run_child\n    runpy.run_path(str(script), run_name='__main__')\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/tmp_24g2wm5/Run.py\", line 225, in <module>\n  File \"/tmp/tmp_24g2wm5/Run.py\", line 211, in run\n  File \"/spe/Browser.py\", line 60, in run_child\n    runpy.run_path(str(script), run_name='__main__')\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/spe/runs/X_K_BG_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpdwh3oq6l/B3.py\", line 193, in <module>\n  File \"/spe/runs/X_K_BG_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpdwh3oq6l/B3.py\", line 184, in run\n  File \"/spe/Browser.py\", line 60, in run_child\n    runpy.run_path(str(script), run_name='__main__')\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/spe/runs/X_K_BG_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpmmvhkdgh/Run.py\", line 266, in <module>\n  File \"/spe/runs/X_K_BG_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpmmvhkdgh/Run.py\", line 188, in run\n  File \"/spe/runs/X_K_BG_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpnb1o4s6m/Integrated.py\", line 388, in run_group\n  File \"/spe/runs/X_K_BG_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpnb1o4s6m/Integrated.py\", line 216, in evaluate\n  File \"/spe/Browser.py\", line 60, in run_child\n    runpy.run_path(str(script), run_name='__main__')\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/spe/runs/X_K_BG_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpnb1o4s6m/fixed/Run.py\", line 221, in <module>\n  File \"/spe/runs/X_K_BG_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpnb1o4s6m/fixed/Run.py\", line 155, in macro\n  File \"/spe/Browser.py\", line 35, in run_child\n    print(f'実行中 {script.name} {args[1] if len(args) > 1 else \"\"}', flush=True)\n  File \"/lib/python312.zip/tempfile.py\", line 499, in func_wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\nTypeError: a bytes-like object is required, not 'str'\n",
+  "phases": {
+    "bootstrap_ms": 2959.5,
+    "packages_ms": 10122.70000000007,
+    "model_upload_ms": 510.9000000000233
+  },
+  "memory": {
+    "after_bootstrap": 20971520,
+    "latest_stdout": 36306944,
+    "after_packages": 30212096,
+    "before_computation": 30212096
+  },
+  "log": [
+    "Loading numpy, openblas, pandas, python-dateutil, pytz, scipy, six",
+    "Loaded numpy, openblas, pandas, python-dateutil, pytz, scipy, six",
+    "実行中 RunSelected.py /spe/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py",
+    "実行中 Native_Entry.py --repo"
+  ],
+  "page_total_ms": 22422.800000000047,
+  "browser": "131.0.6778.33",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+  "page_heap": {
+    "usedSize": 2507268,
+    "totalSize": 3616768
+  },
+  "requests": [
+    {
+      "path": "/app.js",
+      "requestBodySize": 0,
+      "requestHeadersSize": 491,
+      "responseBodySize": 1865,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/",
+      "requestBodySize": 0,
+      "requestHeadersSize": 630,
+      "responseBodySize": 671,
+      "responseHeadersSize": 187
+    },
+    {
+      "path": "/runtime/pyodide.js",
+      "requestBodySize": 0,
+      "requestHeadersSize": 382,
+      "responseBodySize": 14913,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/runtime/pyodide.asm.js",
+      "requestBodySize": 0,
+      "requestHeadersSize": 386,
+      "responseBodySize": 1255688,
+      "responseHeadersSize": 197
+    },
+    {
+      "path": "/runtime/pyodide-lock.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 385,
+      "responseBodySize": 112205,
+      "responseHeadersSize": 197
+    },
+    {
+      "path": "/runtime/python_stdlib.zip",
+      "requestBodySize": 0,
+      "requestHeadersSize": 385,
+      "responseBodySize": 2360737,
+      "responseHeadersSize": 197
+    },
+    {
+      "path": "/runtime/pyodide.asm.wasm",
+      "requestBodySize": 0,
+      "requestHeadersSize": 384,
+      "responseBodySize": 10105545,
+      "responseHeadersSize": 199
+    },
+    {
+      "path": "/packages.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 373,
+      "responseBodySize": 127,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/runtime/pytz-2024.1-py2.py3-none-any.whl",
+      "requestBodySize": 0,
+      "requestHeadersSize": 400,
+      "responseBodySize": 505474,
+      "responseHeadersSize": 205
+    },
+    {
+      "path": "/runtime/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+      "requestBodySize": 0,
+      "requestHeadersSize": 416,
+      "responseBodySize": 229892,
+      "responseHeadersSize": 205
+    },
+    {
+      "path": "/runtime/six-1.16.0-py2.py3-none-any.whl",
+      "requestBodySize": 0,
+      "requestHeadersSize": 399,
+      "responseBodySize": 11053,
+      "responseHeadersSize": 204
+    },
+    {
+      "path": "/runtime/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "requestBodySize": 0,
+      "requestHeadersSize": 417,
+      "responseBodySize": 3061133,
+      "responseHeadersSize": 206
+    },
+    {
+      "path": "/runtime/openblas-0.3.26.zip",
+      "requestBodySize": 0,
+      "requestHeadersSize": 387,
+      "responseBodySize": 6117592,
+      "responseHeadersSize": 197
+    },
+    {
+      "path": "/runtime/pandas-2.2.3-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "requestBodySize": 0,
+      "requestHeadersSize": 418,
+      "responseBodySize": 5707178,
+      "responseHeadersSize": 206
+    },
+    {
+      "path": "/runtime/scipy-1.14.1-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "requestBodySize": 0,
+      "requestHeadersSize": 418,
+      "responseBodySize": 13477451,
+      "responseHeadersSize": 207
+    },
+    {
+      "path": "/runtime/openpyxl-3.1.5-py2.py3-none-any.whl",
+      "requestBodySize": 0,
+      "requestHeadersSize": 403,
+      "responseBodySize": 250910,
+      "responseHeadersSize": 205
+    },
+    {
+      "path": "/runtime/et_xmlfile-2.0.0-py3-none-any.whl",
+      "requestBodySize": 0,
+      "requestHeadersSize": 401,
+      "responseBodySize": 18059,
+      "responseHeadersSize": 204
+    },
+    {
+      "path": "/inputs.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 371,
+      "responseBodySize": 1342220,
+      "responseHeadersSize": 198
+    },
+    {
+      "path": "/Browser.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 370,
+      "responseBodySize": 5496,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/launch.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 371,
+      "responseBodySize": 5841,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/stages/bank_cb/StageHook.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 395,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/StageHook.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 394,
+      "responseBodySize": 3140,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Allocation.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 422,
+      "responseBodySize": 0,
+      "responseHeadersSize": 191
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Allocation.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 421,
+      "responseBodySize": 652,
+      "responseHeadersSize": 191
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Analyze.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 419,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Analyze.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 418,
+      "responseBodySize": 22375,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Fetch.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 417,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Fetch.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 416,
+      "responseBodySize": 2919,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Fixed_Inputs.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 426,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Fixed_Inputs.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 425,
+      "responseBodySize": 850,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Integrate.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 421,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Integrate.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 420,
+      "responseBodySize": 13823,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Manifest.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 421,
+      "responseBodySize": 0,
+      "responseHeadersSize": 188
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Manifest.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 420,
+      "responseBodySize": 22698,
+      "responseHeadersSize": 188
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 415,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 414,
+      "responseBodySize": 7365,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/UI.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 414,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/UI.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 413,
+      "responseBodySize": 7621,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/git",
+      "requestBodySize": 0,
+      "requestHeadersSize": 412,
+      "responseBodySize": 0,
+      "responseHeadersSize": 203
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b11-4-engine/git",
+      "requestBodySize": 0,
+      "requestHeadersSize": 411,
+      "responseBodySize": 2069,
+      "responseHeadersSize": 203
+    },
+    {
+      "path": "/inputs/stages/bank_cb/RunSelected.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 397,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/RunSelected.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 396,
+      "responseBodySize": 1033,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 440,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 439,
+      "responseBodySize": 3153,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/runtime/cache/f27714111eef85defac5b4d70aa8950ed2642849/handoff/rp024-b12-11-investment-self-induction-20261219/Manifest.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 501,
+      "responseBodySize": 0,
+      "responseHeadersSize": 187
+    },
+    {
+      "path": "/inputs/workspace/runtime/cache/f27714111eef85defac5b4d70aa8950ed2642849/handoff/rp024-b12-11-investment-self-induction-20261219/Manifest.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 500,
+      "responseBodySize": 3436,
+      "responseHeadersSize": 187
+    },
+    {
+      "path": "/inputs/workspace/runtime/cache/f27714111eef85defac5b4d70aa8950ed2642849/handoff/rp024-b12-11-investment-self-induction-20261219/ON_Patches.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 504,
+      "responseBodySize": 0,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/workspace/runtime/cache/f27714111eef85defac5b4d70aa8950ed2642849/handoff/rp024-b12-11-investment-self-induction-20261219/ON_Patches.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 503,
+      "responseBodySize": 10321,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/workspace/runtime/cache/a590a95ce94869bcc0b5464014f6e32b1f08e4df/handoff/rp024-b11-2-capital-sensitivity-20261217/Cases.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 492,
+      "responseBodySize": 0,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/workspace/runtime/cache/a590a95ce94869bcc0b5464014f6e32b1f08e4df/handoff/rp024-b11-2-capital-sensitivity-20261217/Cases.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 491,
+      "responseBodySize": 1353,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/workspace/runtime/cache/e841d10f4fe7cec66b3bd996be29101a9c3ab445/handoff/rp024-b10-5-integrated-full-series-20261216/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 491,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/workspace/runtime/cache/e841d10f4fe7cec66b3bd996be29101a9c3ab445/handoff/rp024-b10-5-integrated-full-series-20261216/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 490,
+      "responseBodySize": 4009,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 479,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 478,
+      "responseBodySize": 4619,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Finance.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 483,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Finance.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 7012,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 486,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/c8c7f178a2da278c763b9eda1f7591ce96b7113b/handoff/rp024-b10-4-fiscal-crisis-resilience-20261216/Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 485,
+      "responseBodySize": 267,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 481,
+      "responseBodySize": 14069,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 489,
+      "responseBodySize": 0,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 488,
+      "responseBodySize": 1007,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Transmission.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 491,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Transmission.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 490,
+      "responseBodySize": 3856,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Income.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 485,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Income.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 484,
+      "responseBodySize": 4352,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Patch.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 484,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Patch.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 483,
+      "responseBodySize": 3434,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Capacity.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 487,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Capacity.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 486,
+      "responseBodySize": 7322,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Price.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 484,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Price.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 483,
+      "responseBodySize": 6084,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Resilience.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 489,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Resilience.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 488,
+      "responseBodySize": 5815,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Growth.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 485,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/Growth.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 484,
+      "responseBodySize": 11250,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/SQ_Core_Reference.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 497,
+      "responseBodySize": 0,
+      "responseHeadersSize": 188
+    },
+    {
+      "path": "/inputs/git-blobs/2d4a70abcfcff916b1980c7176d4e1358d06f061/handoff/rp024-b10-3-price-nominal-real-dynamics-20261216/SQ_Core_Reference.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 496,
+      "responseBodySize": 33792,
+      "responseHeadersSize": 188
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeDispatch.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 400,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeDispatch.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 399,
+      "responseBodySize": 2347,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/AgentYear.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 395,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/stages/bank_cb/AgentYear.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 394,
+      "responseBodySize": 168049,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/stages/bank_cb/Settlement.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 396,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/Settlement.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 395,
+      "responseBodySize": 1934,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeRisk.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 396,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeRisk.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 395,
+      "responseBodySize": 9600,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/CapitalScope.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 398,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/CapitalScope.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 397,
+      "responseBodySize": 2552,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeBankIncome.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 402,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeBankIncome.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 401,
+      "responseBodySize": 6552,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/bank_income.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 397,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/bank_income.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 396,
+      "responseBodySize": 5077,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeReproduction.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 404,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeReproduction.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 403,
+      "responseBodySize": 4638,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/fin_reproduction.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 402,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/fin_reproduction.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 401,
+      "responseBodySize": 6267,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeAnchorTransfer.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 406,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeAnchorTransfer.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 405,
+      "responseBodySize": 5798,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/gov_transfer.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 398,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/gov_transfer.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 397,
+      "responseBodySize": 5219,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/IncomeProduction.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 402,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/IncomeProduction.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 401,
+      "responseBodySize": 2425,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeOpeningAudit.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 404,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeOpeningAudit.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 403,
+      "responseBodySize": 4363,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/opening_bs.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 396,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/opening_bs.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 395,
+      "responseBodySize": 5614,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeUnderwriting.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 404,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeUnderwriting.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 403,
+      "responseBodySize": 2801,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/fin_underwriting.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 402,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/fin_underwriting.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 401,
+      "responseBodySize": 6679,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeGovernmentFunds.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 407,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeGovernmentFunds.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 406,
+      "responseBodySize": 7451,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/gov_funds.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 395,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/gov_funds.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 394,
+      "responseBodySize": 5369,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeInvestmentPrice.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 407,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/NativeInvestmentPrice.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 406,
+      "responseBodySize": 1780,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/invest_surplus.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 400,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/invest_surplus.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 399,
+      "responseBodySize": 6537,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/CorporateTax.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 398,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/CorporateTax.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 397,
+      "responseBodySize": 2933,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/corp_f.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 392,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/corp_f.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 391,
+      "responseBodySize": 8195,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/MedicalLink.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 397,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/stages/bank_cb/MedicalLink.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 396,
+      "responseBodySize": 1133,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/a2a1e5956041482a1c015b6623b063c78bd98061/handoff/rp024-b3-integration-20261215/Annual_BASE.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 472,
+      "responseBodySize": 0,
+      "responseHeadersSize": 189
+    },
+    {
+      "path": "/inputs/git-blobs/a2a1e5956041482a1c015b6623b063c78bd98061/handoff/rp024-b3-integration-20261215/Annual_BASE.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 471,
+      "responseBodySize": 571095,
+      "responseHeadersSize": 189
+    },
+    {
+      "path": "/inputs/git-blobs/a6387536959966f1e5a027286065fcb9355439e5/handoff/chatgpt-sq-common-fiscal-20261126/Diagnostics.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 476,
+      "responseBodySize": 0,
+      "responseHeadersSize": 188
+    },
+    {
+      "path": "/inputs/git-blobs/a6387536959966f1e5a027286065fcb9355439e5/handoff/chatgpt-sq-common-fiscal-20261126/Diagnostics.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 475,
+      "responseBodySize": 34527,
+      "responseHeadersSize": 188
+    },
+    {
+      "path": "/inputs/git-blobs/f6861604ce1107a42247b6407b877f704798c744/handoff/chatgpt-sq-fiscal-completion-20261126/Annual.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 475,
+      "responseBodySize": 0,
+      "responseHeadersSize": 189
+    },
+    {
+      "path": "/inputs/git-blobs/f6861604ce1107a42247b6407b877f704798c744/handoff/chatgpt-sq-fiscal-completion-20261126/Annual.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 474,
+      "responseBodySize": 318979,
+      "responseHeadersSize": 189
+    },
+    {
+      "path": "/inputs/git-blobs/a2a1e5956041482a1c015b6623b063c78bd98061/handoff/rp024-b3-integration-20261215/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 463,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/a2a1e5956041482a1c015b6623b063c78bd98061/handoff/rp024-b3-integration-20261215/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 462,
+      "responseBodySize": 7604,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 480,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 479,
+      "responseBodySize": 8676,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 487,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 486,
+      "responseBodySize": 880,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Schedule.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 485,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/afa4cfd7c39bb146fc405811a3d964af48404054/handoff/rp024-model-integration-recalculation-20261214/Schedule.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 484,
+      "responseBodySize": 2294,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/a913eda56263460b40940c3c0ee5445117642218/handoff/rp024-supply-capacity-transmission-20261215/Facility.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/a913eda56263460b40940c3c0ee5445117642218/handoff/rp024-supply-capacity-transmission-20261215/Facility.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 481,
+      "responseBodySize": 2484,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/aed2efb782cec396f2554efbd5286508449e2f1f/handoff/rp024-common-supply-feedback-20261215/Market.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 474,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/aed2efb782cec396f2554efbd5286508449e2f1f/handoff/rp024-common-supply-feedback-20261215/Market.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 473,
+      "responseBodySize": 2381,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/7b74465a4e6989ef6d1b29700f4bc13d69a399b2/handoff/rp024-policy-connection-completion-20261214/N3_Reviews.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 485,
+      "responseBodySize": 0,
+      "responseHeadersSize": 188
+    },
+    {
+      "path": "/inputs/git-blobs/7b74465a4e6989ef6d1b29700f4bc13d69a399b2/handoff/rp024-policy-connection-completion-20261214/N3_Reviews.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 484,
+      "responseBodySize": 99322,
+      "responseHeadersSize": 188
+    },
+    {
+      "path": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 475,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 474,
+      "responseBodySize": 27817,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 0,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 481,
+      "responseBodySize": 1255,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Export.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 478,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/9b687e8c56206df5f28eb7eb9b06651f74f46204/handoff/chatgpt-common-integrated-runner-20261211/Export.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 477,
+      "responseBodySize": 12731,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 470,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 469,
+      "responseBodySize": 8495,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Results.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 474,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Results.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 473,
+      "responseBodySize": 11876,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Config.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 475,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Config.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 474,
+      "responseBodySize": 456,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Capital.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 477,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Capital.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 476,
+      "responseBodySize": 7574,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Parameters.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Parameters.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 481,
+      "responseBodySize": 810,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Supply.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 478,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Supply.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 477,
+      "responseBodySize": 3263,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Scenarios.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 483,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Scenarios.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 680,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Household.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Household.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 481,
+      "responseBodySize": 6832,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Plan.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 477,
+      "responseBodySize": 0,
+      "responseHeadersSize": 191
+    },
+    {
+      "path": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Plan.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 476,
+      "responseBodySize": 530,
+      "responseHeadersSize": 191
+    },
+    {
+      "path": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Stage.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 478,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Stage.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 477,
+      "responseBodySize": 2773,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 483,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 674,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/e376d44ec88eafc4e4a1ca5184f2c6d2da184cc9/handoff/chatgpt-f-vat-transmission-addon-20261210/VAT.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 475,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/e376d44ec88eafc4e4a1ca5184f2c6d2da184cc9/handoff/chatgpt-f-vat-transmission-addon-20261210/VAT.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 474,
+      "responseBodySize": 3090,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/656fe2b9e686e22bab3de449dbafb20c69a61ca7/handoff/chatgpt-fiscal-dynamics-addon-20261209/Fiscal_Overlay.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 483,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/656fe2b9e686e22bab3de449dbafb20c69a61ca7/handoff/chatgpt-fiscal-dynamics-addon-20261209/Fiscal_Overlay.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 6827,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/8641866a9012ed76ba093542a41b0cc4a2e6009c/handoff/chatgpt-m20-formal-baseline-adoption-20261202/Report.md",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/8641866a9012ed76ba093542a41b0cc4a2e6009c/handoff/chatgpt-m20-formal-baseline-adoption-20261202/Report.md",
+      "requestBodySize": 0,
+      "requestHeadersSize": 481,
+      "responseBodySize": 4162,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/cd441e1c24d79ebd0ea9eb718081bf201deeed68/handoff/chatgpt-baseline-consolidation-20261130/Stages.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 478,
+      "responseBodySize": 0,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/cd441e1c24d79ebd0ea9eb718081bf201deeed68/handoff/chatgpt-baseline-consolidation-20261130/Stages.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 477,
+      "responseBodySize": 1150,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5_README.md",
+      "requestBodySize": 0,
+      "requestHeadersSize": 465,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5_README.md",
+      "requestBodySize": 0,
+      "requestHeadersSize": 464,
+      "responseBodySize": 4466,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Validation.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 476,
+      "responseBodySize": 0,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Validation.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 475,
+      "responseBodySize": 38811,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/cd7590c2c0de40004ffb61b87a5cb225a7f29020/handoff/chatgpt-c4-2-household-distribution-20261208/Custody.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 484,
+      "responseBodySize": 0,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/cd7590c2c0de40004ffb61b87a5cb225a7f29020/handoff/chatgpt-c4-2-household-distribution-20261208/Custody.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 483,
+      "responseBodySize": 26918,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Custody.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 482,
+      "responseBodySize": 0,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/ceb73d8ae8e2fc5bf5adb77492e9c1d0df74c714/handoff/chatgpt-c4-3-household-correction-20261209/Custody.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 481,
+      "responseBodySize": 14159,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Validation.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 479,
+      "responseBodySize": 0,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/e6419dff732f978af58eb4f2573fecd13c6c075b/handoff/chatgpt-compound-risk-addon-20261206/Validation.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 478,
+      "responseBodySize": 83821,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Capital_Validation.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 490,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/5fa8272deacc7adc14b9229e66a8e55cc3ec73d5/handoff/chatgpt-capital-recovery-addon-20261207/Capital_Validation.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 489,
+      "responseBodySize": 635,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Validation.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 484,
+      "responseBodySize": 0,
+      "responseHeadersSize": 197
+    },
+    {
+      "path": "/inputs/git-blobs/43113c6b486ab41c5e945948de29f9927ea12022/handoff/chatgpt-c6-c7-supply-calibration-20261208/Validation.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 483,
+      "responseBodySize": 124738,
+      "responseHeadersSize": 197
+    },
+    {
+      "path": "/inputs/git-blobs/656fe2b9e686e22bab3de449dbafb20c69a61ca7/handoff/chatgpt-fiscal-dynamics-addon-20261209/Custody.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 478,
+      "responseBodySize": 0,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/656fe2b9e686e22bab3de449dbafb20c69a61ca7/handoff/chatgpt-fiscal-dynamics-addon-20261209/Custody.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 477,
+      "responseBodySize": 11690,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/3403c001b93a50dad51160aa5b493fcc2430341d/handoff/chatgpt-f-fiscal-recovery-addon-20261210/Custody.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 480,
+      "responseBodySize": 0,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/3403c001b93a50dad51160aa5b493fcc2430341d/handoff/chatgpt-f-fiscal-recovery-addon-20261210/Custody.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 479,
+      "responseBodySize": 2711,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/e376d44ec88eafc4e4a1ca5184f2c6d2da184cc9/handoff/chatgpt-f-vat-transmission-addon-20261210/Custody.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 481,
+      "responseBodySize": 0,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/e376d44ec88eafc4e4a1ca5184f2c6d2da184cc9/handoff/chatgpt-f-vat-transmission-addon-20261210/Custody.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 480,
+      "responseBodySize": 3117,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/78572e9691dff59dedf901b4b3f4c7c598197099/handoff/claude-common-fiscal-issuance-audit-20261210/Work_Implementation_Handoff.md",
+      "requestBodySize": 0,
+      "requestHeadersSize": 502,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/78572e9691dff59dedf901b4b3f4c7c598197099/handoff/claude-common-fiscal-issuance-audit-20261210/Work_Implementation_Handoff.md",
+      "requestBodySize": 0,
+      "requestHeadersSize": 501,
+      "responseBodySize": 6085,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/baff8cfa1d2863fd3c87a90c5c242acf0e929a19/handoff/claude-fiscal-stock-flow-audit-20261209/Work_Implementation_Handoff.md",
+      "requestBodySize": 0,
+      "requestHeadersSize": 497,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/baff8cfa1d2863fd3c87a90c5c242acf0e929a19/handoff/claude-fiscal-stock-flow-audit-20261209/Work_Implementation_Handoff.md",
+      "requestBodySize": 0,
+      "requestHeadersSize": 496,
+      "responseBodySize": 6320,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Work_Implementation_Handoff.md",
+      "requestBodySize": 0,
+      "requestHeadersSize": 501,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Work_Implementation_Handoff.md",
+      "requestBodySize": 0,
+      "requestHeadersSize": 500,
+      "responseBodySize": 4153,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-aligned-labor-baseline-20261123/BASE_SQ_UNCHANGED/Component_Initialization.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 517,
+      "responseBodySize": 0,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-aligned-labor-baseline-20261123/BASE_SQ_UNCHANGED/Component_Initialization.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 516,
+      "responseBodySize": 63605,
+      "responseHeadersSize": 196
+    },
+    {
+      "path": "/inputs/git-blobs/78572e9691dff59dedf901b4b3f4c7c598197099/handoff/claude-common-fiscal-issuance-audit-20261210/Code/Frames_Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 497,
+      "responseBodySize": 0,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/78572e9691dff59dedf901b4b3f4c7c598197099/handoff/claude-common-fiscal-issuance-audit-20261210/Code/Frames_Settings.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 496,
+      "responseBodySize": 2824,
+      "responseHeadersSize": 195
+    },
+    {
+      "path": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Results/F_Transmission_Annual.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 504,
+      "responseBodySize": 0,
+      "responseHeadersSize": 188
+    },
+    {
+      "path": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Results/F_Transmission_Annual.csv",
+      "requestBodySize": 0,
+      "requestHeadersSize": 503,
+      "responseBodySize": 52668,
+      "responseHeadersSize": 188
+    },
+    {
+      "path": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Code/Recovery_Funding.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 495,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/addec5990b86b8180951de594f9c6f647bc65349/handoff/claude-f-policy-transmission-audit-20261209/Code/Recovery_Funding.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 494,
+      "responseBodySize": 13124,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 467,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 466,
+      "responseBodySize": 8777,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Config.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 472,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/58d837cafb248b66ddc77248a300972ded103236/handoff/chatgpt-c4-1-calibration-20261205/Config.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 471,
+      "responseBodySize": 490,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/10e49fdaf8970827918a57781a6d3bc75f896471/handoff/chatgpt-c4-economic-fiscal-addon-20261205/C4.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 474,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/10e49fdaf8970827918a57781a6d3bc75f896471/handoff/chatgpt-c4-economic-fiscal-addon-20261205/C4.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 473,
+      "responseBodySize": 7256,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/10e49fdaf8970827918a57781a6d3bc75f896471/handoff/chatgpt-c4-economic-fiscal-addon-20261205/C4_Fiscal.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 481,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/10e49fdaf8970827918a57781a6d3bc75f896471/handoff/chatgpt-c4-economic-fiscal-addon-20261205/C4_Fiscal.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 480,
+      "responseBodySize": 22210,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/0311d99ee2efe96591c2f592167d5f0c742a71b9/handoff/claude-supply-side-audit-n3-gap-20261203/Code/Runtime_Sens.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 488,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/0311d99ee2efe96591c2f592167d5f0c742a71b9/handoff/claude-supply-side-audit-n3-gap-20261203/Code/Runtime_Sens.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 487,
+      "responseBodySize": 17281,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/0311d99ee2efe96591c2f592167d5f0c742a71b9/handoff/claude-supply-side-audit-n3-gap-20261203/Code/Sens_Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 484,
+      "responseBodySize": 0,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/0311d99ee2efe96591c2f592167d5f0c742a71b9/handoff/claude-supply-side-audit-n3-gap-20261203/Code/Sens_Run.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 483,
+      "responseBodySize": 4250,
+      "responseHeadersSize": 192
+    },
+    {
+      "path": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 458,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 457,
+      "responseBodySize": 10400,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5_Config.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 467,
+      "responseBodySize": 0,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/e18b87ad32d9a70d8c7b061bffb7f98b193bcf30/handoff/chatgpt-c5-addon-20261203/C5_Config.json",
+      "requestBodySize": 0,
+      "requestHeadersSize": 466,
+      "responseBodySize": 857,
+      "responseHeadersSize": 194
+    },
+    {
+      "path": "/inputs/git-blobs/3c77eafc2073fdaba4c129164817d2f57c9421b9/handoff/claude-n3-model-draft-20261121/SPE_N3_Medical_On_CommonSQ_Draft_DRAFT_20261121.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 508,
+      "responseBodySize": 0,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/git-blobs/3c77eafc2073fdaba4c129164817d2f57c9421b9/handoff/claude-n3-model-draft-20261121/SPE_N3_Medical_On_CommonSQ_Draft_DRAFT_20261121.py",
+      "requestBodySize": 0,
+      "requestHeadersSize": 507,
+      "responseBodySize": 12405,
+      "responseHeadersSize": 193
+    },
+    {
+      "path": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-native-vs-diagnostic-separation-20261123/Resolved_Separation_Runtime.py.txt",
+      "requestBodySize": 0,
+      "requestHeadersSize": 527,
+      "responseBodySize": 0,
+      "responseHeadersSize": 190
+    },
+    {
+      "path": "/inputs/workspace/runtime/trees/6ffd83bb2ce4944ea59690b63e93aca1f6826c40/handoff/chatgpt-n3-native-vs-diagnostic-separation-20261123/Resolved_Separation_Runtime.py.txt",
+      "requestBodySize": 0,
+      "requestHeadersSize": 526,
+      "responseBodySize": 16403,
+      "responseHeadersSize": 190
+    }
+  ]
+}

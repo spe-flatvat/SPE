@@ -1,0 +1,2152 @@
+{
+  "case": "GM_PZ_P_N3",
+  "checks": {
+    "GDP nominal vs expenditure GDP": {
+      "maximum": 2.8768454285454936e-09,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "GDP volume times deflator vs nominal": {
+      "maximum": 1.1368683772161603e-13,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Consumption volume times price vs nominal": {
+      "maximum": 5.684341886080802e-14,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Government pool and SS cash movement": {
+      "maximum": 1.1901590823981678e-13,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 58,
+      "status": "PASS"
+    },
+    "HH settled nonpurchase cash vs consumption input": {
+      "maximum": 2.3234747459355276e-09,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "NFC principal beyond credit repayment funds": {
+      "maximum": 0.0,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "NFC principal beyond opening arrears and scheduled principal": {
+      "maximum": 2.842170943040401e-14,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "NFC principal exceeds settled funding": {
+      "maximum": 1.0991634269430506e-09,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "NFC principal final cash deficit": {
+      "maximum": 1.0991634269430506e-09,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "NFC principal cash subtraction": {
+      "maximum": 4.263256414560601e-14,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Opening loan continuity nfc": {
+      "maximum": 0.0,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Credit stock minus signed flows nfc": {
+      "maximum": 2.1316282072803006e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Opening loan continuity hh": {
+      "maximum": 0.0,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Credit stock minus signed flows hh": {
+      "maximum": 5.684341886080802e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Credit loan vs balance sheet HH": {
+      "maximum": 0.0,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Credit loan vs balance sheet NFC": {
+      "maximum": 3.706645657075569e-09,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Medical copay VAT output_tax": {
+      "maximum": 0.0,
+      "limit": 1e-12,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Medical copay VAT input_credit": {
+      "maximum": 0.0,
+      "limit": 1e-12,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Medical copay VAT net_payable": {
+      "maximum": 0.0,
+      "limit": 1e-12,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Reported bond holder total vs holder sum": {
+      "maximum": 2.2737367544323206e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Consolidated public debt vs GOV and SS bond liabilities": {
+      "maximum": 1.0700329511337259e-12,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Bond holder roll from signed transactions": {
+      "maximum": 6.181721801112872e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 116,
+      "status": "PASS"
+    },
+    "Deposit roll CLR": {
+      "maximum": 3.0656033267462135e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll FIN": {
+      "maximum": 1.573701169377273e-10,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll GOV": {
+      "maximum": 5.062616992290714e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll HH": {
+      "maximum": 5.782041512247815e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll NFC": {
+      "maximum": 1.5734258340671659e-10,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll NPISH": {
+      "maximum": 1.0658141036401503e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll ROW": {
+      "maximum": 1.2656542480726785e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll SS_LTC": {
+      "maximum": 2.6146893301433108e-15,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll SS_MED": {
+      "maximum": 2.2648549702353193e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll SS_OTH": {
+      "maximum": 3.4638958368304884e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll SS_PEN": {
+      "maximum": 4.085620730620576e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Deposit roll UNID": {
+      "maximum": 3.730349362740526e-14,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Unpaid stock roll NPISH": {
+      "maximum": 1.1102230246251565e-16,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Unpaid stock roll SS_PEN": {
+      "maximum": 0.0,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Unpaid stock roll SS_LTC": {
+      "maximum": 7.132518224111273e-16,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Unpaid stock roll FIN": {
+      "maximum": 6.809280771571171e-15,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 28,
+      "status": "PASS"
+    },
+    "Social fund cash": {
+      "maximum": 4.263256414560601e-14,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 120,
+      "status": "PASS"
+    },
+    "Social fund unpaid": {
+      "maximum": 8.881784197001252e-16,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 120,
+      "status": "PASS"
+    },
+    "LOAN system asset/liability gap drift": {
+      "maximum": 3.410605131648481e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "BOND system asset/liability gap drift": {
+      "maximum": 6.821210263296962e-13,
+      "limit": 1e-06,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Government bond funding need": {
+      "maximum": 3.552713678800501e-15,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Government bond bid above approved cash": {
+      "maximum": 1.490159107220279e-10,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "C13": {
+      "maximum": 114.0,
+      "limit": 1800,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "C13Y": {
+      "maximum": 114.0,
+      "limit": 1800,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Accepted annual original residual vector": {
+      "maximum": 8.923027125457172e-09,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Accepted annual expenditure residual": {
+      "maximum": 2.8768454285454932e-09,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Accepted annual price residual": {
+      "maximum": 0.0,
+      "limit": 1e-12,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    },
+    "Accepted annual cash delta": {
+      "maximum": 9.748340801252198e-09,
+      "limit": 1e-08,
+      "missing": 0,
+      "checked": 29,
+      "status": "PASS"
+    }
+  },
+  "hashes": [
+    {
+      "file": "Anchor_Formation.csv",
+      "actual": [
+        698,
+        "003df2e196ace238baa86cebcf012dd75edd69aa3d41f70b04b0767a92879751"
+      ],
+      "expected": [
+        698,
+        "003df2e196ace238baa86cebcf012dd75edd69aa3d41f70b04b0767a92879751"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "BOJ_Annual.csv",
+      "actual": [
+        11722,
+        "335eb5548d49e4b07e990a613750d1e92e5b984dcc27108755ad6e1fe3688d3f"
+      ],
+      "expected": [
+        11728,
+        "ae40ba2184ffd851ac2c02b06402df19a96c16c9fc65328a05129ba774701bb6"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "BOJ_Entries.csv",
+      "actual": [
+        52619,
+        "c58a655643cc4d51b18e8b9522f7726db459c78244988705d37b76d0ddb59223"
+      ],
+      "expected": [
+        52629,
+        "0689ed4ae7a78027db6826793a49616b6f912f298b2a0c1621b4c92f9fd89a81"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Balance_Sheets.csv",
+      "actual": [
+        75597,
+        "f66d9fd639291d80706fe4db161c886b8bb2c91adc3cb26333e1a11fe22ce758"
+      ],
+      "expected": [
+        75563,
+        "d77d739daa39bbfb854a54627ba2810d26432b152c08674c97365502053e0612"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Bank_Income_Annual.csv",
+      "actual": [
+        8621,
+        "370fe8b925c058000bb1ff34910b9a745384a5fe6ccd52d46f2660774f8b883e"
+      ],
+      "expected": [
+        8635,
+        "7fff41d70a6994ce9a1ba837c2c1e00dba117d90f91128604d110be4a9a44299"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Bank_Interest_Invoices.csv",
+      "actual": [
+        13709,
+        "773d95caf2218dadf7dfd18180e4e74d0df429670eef2f911fb230134ef512a3"
+      ],
+      "expected": [
+        13720,
+        "2b39791953f5cf67ea3dc43b57f330445979908df60f2045bf3664aeae3e40f7"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Bank_Reserve_Entries.csv",
+      "actual": [
+        69352,
+        "e9f1b2a2f09acd3a8f5f0e5abb171f479e08f9b5e6932f2100d20045b01d1659"
+      ],
+      "expected": [
+        68806,
+        "c2f5971d8b0656100b85a7a3463f4ca6b0f642cecb97db069c9cda13b39c186a"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Bilateral_Arrears.csv",
+      "actual": [
+        41,
+        "24ff867dc244e86d300bf8a60602afb026ac5e6cdc703b424ae01d6432e0352f"
+      ],
+      "expected": [
+        41,
+        "24ff867dc244e86d300bf8a60602afb026ac5e6cdc703b424ae01d6432e0352f"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "Bond_Sales.csv",
+      "actual": [
+        5443,
+        "2ffd9f372b17dee25f3f52daad764942a89ae946c8ed06f6099fabcb9fb4dceb"
+      ],
+      "expected": [
+        5442,
+        "d74d442a540848ac0d116ededa70fa87f78f404ab985353a583e591635996b7d"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Capacity_Choice.csv",
+      "actual": [
+        14599,
+        "f6d45c70715dc266e0c2556f1ba1819e89c9b38d4ef9c4256ee82bff13ab9647"
+      ],
+      "expected": [
+        14596,
+        "cd8bb56b644111be2ad61d4a1c0c348c799f235cf5fb8b4963de653662235aa4"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Cash_Annual.csv",
+      "actual": [
+        32595,
+        "593fcc1c6dc6dc6282e748882ba8b865665b201c84245dbd5e58a09d900115d6"
+      ],
+      "expected": [
+        32565,
+        "85c5d9c63751a6359bb567c555c66b1a07da886b2fbaadfb22c09f4a427d953b"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Claim_Roll.csv",
+      "actual": [
+        887595,
+        "175c42704abfa65b7fa3a90793aaea3ed365863b817850a2cc293f8dd7b71bb1"
+      ],
+      "expected": [
+        891158,
+        "f4147ed5ad93c947ac59ec199261e3a773585e3b4d6d92f2f48db587ef80f09e"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Common_Base_Annual.csv",
+      "actual": [
+        36608,
+        "43140e7739e7e9e90440ff691f1dec8274a3080f3c28bf47a90a1acb85cc125d"
+      ],
+      "expected": [
+        36620,
+        "f60293b99ec0db5f3bc2ac1e48951d7bdbf42688efd201c3bfd4dde6f009d9e9"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Corporate_Funding_Plan.csv",
+      "actual": [
+        14815,
+        "40708e5eec038b3708d95bcf9e877738336278ab1f06f271a21021d0bbce6dbb"
+      ],
+      "expected": [
+        14802,
+        "6862848247b44c632648d47ab92a1d326844a72db16d55526cbfc68ae7af2b14"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Corporate_Tax_Diagnostic.csv",
+      "actual": [
+        9881,
+        "18fd92e729930ec29cb9d56ad68b8eade115a7ffbe674bba0bbe010030847afd"
+      ],
+      "expected": [
+        9881,
+        "c0bfcccfb195b4ab45d2614dc2c01e20e6e91c41eaa2a0d12c400c1ae789a677"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Credit_Annual.csv",
+      "actual": [
+        47918,
+        "bc20496cb09a3be933ab313c929ca471c8e14b3e1303004e8396437549a43b29"
+      ],
+      "expected": [
+        47923,
+        "8c3ed3d9bae949f34ded2a22c77067f6993dc9e2352a12509019cb3d23c3e524"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Credit_Choice.csv",
+      "actual": [
+        16061,
+        "b9dc718f90ed4c67969e968e408b2bc1b712977009139148dd45b1e8c41eb0bd"
+      ],
+      "expected": [
+        16050,
+        "e5146ddfdabfd5c827d48a192b20c1eda690557dc43a517a3d95b92cf7262634"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Credit_Cohorts.csv",
+      "actual": [
+        18195,
+        "97925d6d53a2b4fe0a975dfb207674fb03cab111449c06b075cdf70a14312fcc"
+      ],
+      "expected": [
+        18072,
+        "08c218ba5d8c025f5c7360fb01e20642e643b114e97bc9ac7fd5ce0ba6eb078c"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Debt_Roll_Annual.csv",
+      "actual": [
+        21526,
+        "ba19d44d26991e547955469dd3581d56dae59673bb25b10d97c97a9fdf0b3a3a"
+      ],
+      "expected": [
+        21521,
+        "9605b147e2c24ac290f221313a78c14914d17f05fa5499d005571012eb4cf4a4"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Debt_Roll_Entries.csv",
+      "actual": [
+        39058,
+        "57fd22418a2145c35745683e8a765d324d84bf6f5f9ff4c5801dc95e18d10be5"
+      ],
+      "expected": [
+        39090,
+        "4311c876987291b2b80d4641ec7165f6af0e8da9f1079be60fa17e079e42243e"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Debt_Solver_2041.csv",
+      "actual": [
+        104855,
+        "6ab272a65981c5aab7001ae6a881f0e5291c0018fdd9a7b53759077958e36735"
+      ],
+      "expected": [
+        104856,
+        "94ad09c3afa2b883d7ae81766eb5cb9b78a70d1ea8a8d856d3bff4159bfe964a"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Direct_Interest_Basis.csv",
+      "actual": [
+        9374,
+        "d65473eeec0b6a02713d53a41114d2eab947f6424146dea52aa25871629c7ccd"
+      ],
+      "expected": [
+        9365,
+        "111f596c2f9eac41f7a0ddc515e4ebb0cd16ff8ee76d6dc2002d2cb0a91c37eb"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Equilibrium_Probe_2041.csv",
+      "actual": [
+        2565,
+        "3e036470904d033b8c93b632cb95beefa25c010adbd9de85fe6ec78910d7cf91"
+      ],
+      "expected": [
+        2572,
+        "9e2720b1bf58389c860b151e098513edcd8f489662001ef8fbe80b703f9a1cc4"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "External_Acquisitions.csv",
+      "actual": [
+        2485,
+        "a0643f79d7786e8f64808f405ab26c95afe729fbdaae69fcbe78dd739834e724"
+      ],
+      "expected": [
+        2103,
+        "736b2627fb08d2f1565f9e5b5e7ada27cd0867cfee93871a48c7bf2eb07efb7a"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "External_Annual.csv",
+      "actual": [
+        9354,
+        "46978844b69e9b08c0fa58081834756da6e6a82f131ebd201dc3474f1f06c2b6"
+      ],
+      "expected": [
+        9102,
+        "e259b74699e3f156422b4ac71d926e074b100bdb38bf9982c92c7ad792613e42"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "External_Books.csv",
+      "actual": [
+        7115,
+        "a52a4efe50b263be512db558bc43bccc2fc56f1eb419fdd08b35466d10b39d44"
+      ],
+      "expected": [
+        5148,
+        "7a04dd76202336e43fff2c51a07a603fa6f9dcb69adb9be3ae572663dd13328e"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "External_Entries.csv",
+      "actual": [
+        23437,
+        "1cef4e6447a006db9fbeea840d914f7ae6d88ea868d070dc3f52b391db2855af"
+      ],
+      "expected": [
+        19801,
+        "44580a934374a20651a04fd333b3553f504ed91bb2384a2a7cf94c01cfe12d35"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "External_Finance_Annual.csv",
+      "actual": [
+        4579,
+        "d8718fe3458eff184892a4f0faf428e7470bcd6b21f11dbe5fc49c608b5d8ede"
+      ],
+      "expected": [
+        4520,
+        "3250894e35ecc7c193de15239770c83770d8266df10e3ecf8b48b4f28c321e37"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "External_Finance_Journal.csv",
+      "actual": [
+        16849,
+        "68de4733ce32b04b01968a23ea1f31fcdff4fbd3f5504469d82f3476a0254ef3"
+      ],
+      "expected": [
+        15814,
+        "38f9133502e68f12a5041fa1940f8d4fd1991fd6d1007fede7376763508bc83d"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "F_Rebate_Annual.csv",
+      "actual": [
+        45,
+        "bb3b8264a60432178490d0fff38959340b2fdeb723228bb6ae9aa67a5ff37bfd"
+      ],
+      "expected": [
+        45,
+        "bb3b8264a60432178490d0fff38959340b2fdeb723228bb6ae9aa67a5ff37bfd"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "Finance_Gaps.csv",
+      "actual": [
+        34,
+        "1e0f6b362a1cece2a9065161b433e5b8c208fa4f3e9fea7535defd3f856d7838"
+      ],
+      "expected": [
+        34,
+        "1e0f6b362a1cece2a9065161b433e5b8c208fa4f3e9fea7535defd3f856d7838"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "Financial_Movements.csv",
+      "actual": [
+        9526,
+        "b10e6d4eca0f31656da5ce0ea1bbe3cc50107c9f227880363dbf35da3b18492a"
+      ],
+      "expected": [
+        9513,
+        "df2f4fc76c46c607fdeaf882f5398bab18a490b8121845875e978688cda0d72a"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Financial_Reproduction.csv",
+      "actual": [
+        15719,
+        "3ca9d0a6dfb721652fa59f9cc2d3e232c6f8b78c7a694699249f6160287afbbe"
+      ],
+      "expected": [
+        15660,
+        "112f0fda335cc6ce940f5967b54c575614a231d3b9305bead465e3997722bfd9"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Fiscal_Source_Components.csv",
+      "actual": [
+        28119,
+        "24d80fbef0c9a1dcb3611a2f8f44642b678db8f0d2c64c2fde349bbf7ea7bc1a"
+      ],
+      "expected": [
+        28110,
+        "4215f1ce8158f9ce65a1f67cc0f76c2faff6138fe86517cd9a8f008b116c086a"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Government_Bond_Entries.csv",
+      "actual": [
+        9911,
+        "4e918e4f3001aa349a728a0035faee99f859193784cd786327a7d553f46de7b8"
+      ],
+      "expected": [
+        9935,
+        "e596208b43385c0e7fc3af56e78e4fac979fc6dee9396034b35ec01d766847bd"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Government_Cash_Attribution.csv",
+      "actual": [
+        13169,
+        "88a6436b3c26b4201d7c5d15d07c79a3799e1aa3b6fe1b5a32455660ecfba133"
+      ],
+      "expected": [
+        13143,
+        "8a6e2be957ee4346c38b9de82d0b3b920914517fcd858b057052d42b19a6abf9"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Government_Market.csv",
+      "actual": [
+        12762,
+        "48333f837c03ba41bea74218a1bcf1aa30885aee17f11f439742833aebcef4cf"
+      ],
+      "expected": [
+        12738,
+        "18bfecfd26ba21e3249a87dc11a4ce811cb508c8bc44e28229da2ac9708b953e"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Government_Upstream.csv",
+      "actual": [
+        6172,
+        "594247fcb8b73af6a3f05f7ed61f27c5d0425a2634fa570bc44e60450fa21faf"
+      ],
+      "expected": [
+        6171,
+        "4cdc55c611440d29ba1e13b1b420ae7ac554a6df1d8f4f66c5397badf5e9e967"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "HH_Asset_Annual.csv",
+      "actual": [
+        19084,
+        "406b390c7b62bc8d51ed774454581f7e2cb6e94506293dadd7e3ce5341b06fc4"
+      ],
+      "expected": [
+        18994,
+        "efcbc27c159be5fd17e0b320c96e746e4087e4a59788023e9e41886745af2ff2"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Import_Tax_Annual.csv",
+      "actual": [
+        7818,
+        "13b955e51c751c5925afe30f9f620abda2937a00552edc050e541d1b6ff1c306"
+      ],
+      "expected": [
+        7814,
+        "5e0c7b216b4d3c7ce9f3997ed0ba903c749d71482b4d80faa63ace3d32b22386"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Import_Transactions_Annual.csv",
+      "actual": [
+        52655,
+        "eeddbc1b74c96f068a6ce4c6791d9fab697543f46e1ee4365a40aaf1c7b774a3"
+      ],
+      "expected": [
+        52662,
+        "d9040a7ff6dbadb121732174911f16b15f8b4106db8ade689831744c4cdeccd6"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Insurance_Annual.csv",
+      "actual": [
+        10137,
+        "563cb5b7e0cf50d9feb94c6c31c5cd43e13e89753d14c7831c20b0f0093d4765"
+      ],
+      "expected": [
+        10131,
+        "b4328ec4befee1de79ebfbc19e96fd36353afa986da059ae6b6833365f0ee54d"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Insurance_Entries.csv",
+      "actual": [
+        6806,
+        "9a4bced9faa665c7d13026c1b24c6b50de3d41c342426b30c99d59a6fcd6027d"
+      ],
+      "expected": [
+        6808,
+        "c8200d57287cc705662e3e447fba0c897f16256c406f37d3f6258dccbf41475b"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Intraperiod_Accepted.csv",
+      "actual": [
+        27043,
+        "472cc105d91489974b8cb31287c670a05a5f9fc5e4d78591d2748b7e8c52e469"
+      ],
+      "expected": [
+        26974,
+        "6bfe1d126088617cea93dddb0296d9e5683c033660c67f409fd1ac955b672ab5"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Intraperiod_NFC_Cash.csv",
+      "actual": [
+        133608,
+        "15c9456a786ca29ba4aa6d03b27b4adfc84dd67f8e9385d7e3ebff35d2a9da54"
+      ],
+      "expected": [
+        133603,
+        "ee375215bac6de62a2e514d955e8070954e88a5cc2b8e87b877947331050fb10"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Investment_Price_Annual.csv",
+      "actual": [
+        14241,
+        "94a3d8fd5e3b38a3c0804b51c00a4609e129decb02ae1d08e0c7ae0641052af6"
+      ],
+      "expected": [
+        14259,
+        "84d130294af16f1038318401ad84fb68db8be025ad45a8ff33dcfcce1406e4ab"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Iterations.csv",
+      "actual": [
+        2137370,
+        "24734389ea20ecb535a03e87d464f6e199142575e4a96a88abde1baa65a4fbde"
+      ],
+      "expected": [
+        2158234,
+        "1881cb6574ae713bc250668ddc3b8c5d765d994c4bcbc53a6ca54273e1513274"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Kernel_ON_Annual.csv",
+      "actual": [
+        162953,
+        "203d81ed6b7f50ea992536ae8236c26858bca3e4970a2ac0e57a38f119b3606f"
+      ],
+      "expected": [
+        163173,
+        "e22679d0111cd813d0a3d82faa879dcaf1815290db5757d8d3c8865322dfd0c5"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Kernel_ON_Fiscal.csv",
+      "actual": [
+        33198,
+        "e43c71ab7cea9101a5d15dd1b015fa5bda8ed76a2787ad98875b6f2423c27021"
+      ],
+      "expected": [
+        33171,
+        "3838ea58306d864d71ac759ce2a7a6f0de4cb68dcc7918f8ee57c11fbf98ccea"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Medical_Claims.csv",
+      "actual": [
+        36212,
+        "bad17b72df9758ecf27ad220e57ffd6661008a4623bac38c0c33481a1e2b5060"
+      ],
+      "expected": [
+        36336,
+        "f7ae3e58b285b0b77c390fb69e4d16b11c9aa698d03fc1fb5e806630cec09472"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Native_Government_Cash.csv",
+      "actual": [
+        15510,
+        "dea2860f35fe2d51db55e1e5fca70bcaa9ea439eeee5ada411d55ef1da59bc5b"
+      ],
+      "expected": [
+        15445,
+        "a1ebc044bb6bd4e1a0fb2435780d3d0196d70ed0259351a0519b81c629a671a4"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Native_Government_Scopes.csv",
+      "actual": [
+        34191,
+        "45c133f0ca03808dcad31c8e216f3809b83dc94c3b7029b8313a4bb7f022ad63"
+      ],
+      "expected": [
+        34188,
+        "8f2511d8074702c26601e1263d72d56a87ddfbc1a197ed27885460ff5a72b0c6"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Opening_BS_Native.csv",
+      "actual": [
+        10069,
+        "291affc266488789949cef26d4b45d3f10faf9405a665239ddeceb595fbd3f85"
+      ],
+      "expected": [
+        10069,
+        "291affc266488789949cef26d4b45d3f10faf9405a665239ddeceb595fbd3f85"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "Opening_Counterpart_Checks.csv",
+      "actual": [
+        4026,
+        "e9e50a6d671ce4949782d48533ed70dc5122f9284869cc474fd72797b70de63d"
+      ],
+      "expected": [
+        4026,
+        "e9e50a6d671ce4949782d48533ed70dc5122f9284869cc474fd72797b70de63d"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "Pension_Draw_Annual.csv",
+      "actual": [
+        2479,
+        "43bc12b7d1b99ec524948515745ea275f38862d182a44a84980b4532efa9d2e3"
+      ],
+      "expected": [
+        2480,
+        "18245dab8177b80bc4bbec3446560727898350539a7c26bca2ffb969a06a4705"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Personal_Income.csv",
+      "actual": [
+        2014,
+        "8c3c712582437d5b08a8ae7edf7a7c93cfac2d45661d8b01cbf67d4a72c6bcae"
+      ],
+      "expected": [
+        2015,
+        "1d49b12dc4ab00c9c8c246a11d0da6e15f1ef4e437524d6e61b974f9fdf83ca8"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Personal_Tax.csv",
+      "actual": [
+        7899,
+        "f0094731d9a975f9a09029eab9c4368e986e58883d4b83598761bd9d07887b9a"
+      ],
+      "expected": [
+        7907,
+        "0f9568cd7cd354908d21ed79f3c6926385386cbe0b8b4dd6607e23b8e6ade4a8"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Policy_Tax.csv",
+      "actual": [
+        6651,
+        "b2de0c2fa18bcd9c3a8afe61adb0a10b4f0a0c39f52b17d52d485230dea15afa"
+      ],
+      "expected": [
+        6655,
+        "019fc9dde323c4f3ed0d2c04a9a50d89d1d962f4b41ff583b99c193f3177bae9"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Price_Volume_Annual.csv",
+      "actual": [
+        7807,
+        "1a84e54dc952c485b2d5dfee2b02a4acd0531e0a69f8d1a425011d6011e97a49"
+      ],
+      "expected": [
+        7819,
+        "f4be741b289db47a0b8e7ad5976331ea4728cda69f1d318f90d86f055a74d892"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Public_SS_Annual.csv",
+      "actual": [
+        65829,
+        "14f62795645aa80032cbc99993166d24ddb2abce9b97b93b8037c1ad1a728fb2"
+      ],
+      "expected": [
+        65777,
+        "5c7f38c71bf18e00007f232336e3a88f9b3f50c7692de1444636ae3ee5f4a049"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Public_SS_Bilateral.csv",
+      "actual": [
+        52059,
+        "2356acce0ee1590e79bc9729606fe57bebbd4168a46b4799b60a786da9555445"
+      ],
+      "expected": [
+        52004,
+        "ce9a74307ede293a5ec33fb53a0f2960a86c198e2be12e81f92b192768e26a54"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "ROW_Bonds.csv",
+      "actual": [
+        106018,
+        "cd198f50af718c41041a4f2fd330bdeb699d23fcf08e7f094a6847d858c30ec4"
+      ],
+      "expected": [
+        100253,
+        "9565b64607940ad6a98884167412707891c4203832aa27d2c7c62115dfc2505d"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "ROW_Capacity.csv",
+      "actual": [
+        12590,
+        "9e9bce2af54e0dd603ef67dba6a13c32e95536757aedf493d493db0ea74b0a81"
+      ],
+      "expected": [
+        12521,
+        "3ac2b4a7152097bc567b6e3c6e5acb9335770009977eccc79a868728dd1260f3"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "ROW_Capacity_Transactions.csv",
+      "actual": [
+        317168,
+        "f6ff3a3b1282f7d771c7895295669f1fcebb05518db27c587f61470465894e40"
+      ],
+      "expected": [
+        310765,
+        "c5294510a1bc3bf9d6e82718fce74f0612a423cf0afd539619372be0c6f335cb"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "ROW_Export_Conversions.csv",
+      "actual": [
+        1076,
+        "9c03448511938dfa420d134d5e97636c3f4c1fe8d90f9d3656ebd6fc51558c26"
+      ],
+      "expected": [
+        1076,
+        "c23017dad9482f7383cb0811bf49e1b09b5d777ffabf45404d672ad24751e24f"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "ROW_Funding.csv",
+      "actual": [
+        14436,
+        "26c46f71b9ebb7514b63f0eaf00c2ce459c9ddb388fbb909c6e5d061bab3a5fe"
+      ],
+      "expected": [
+        14345,
+        "42465b9ab73fbb4a92b5f704462564d647dd235b907df5f1f24343cb8e2db3f0"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "SS_Basis_Annual.csv",
+      "actual": [
+        1287,
+        "99ec5b9cbc64646b8c3d0f4f2317da1a3e4fa095cac3aa1e2ac2f950d3fe2e21"
+      ],
+      "expected": [
+        1283,
+        "5d3542d7e5496fdf61d18357b59e834b0446b6a01ebe0207bf842591c900f543"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "SS_Burden_Annual.csv",
+      "actual": [
+        11588,
+        "98c14f502d9fd44abba8fd93a56e08b6ee81988dbd02ad31ec503c8ccd1e8599"
+      ],
+      "expected": [
+        11587,
+        "63d180225e9c280ad53475ee3b11033954995e28e5fce869560db0a1cc2e7611"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "SS_Policy_Annual.csv",
+      "actual": [
+        7524,
+        "6061de8077facc604836f57a6e14f266eebfc3eb41daa7296595fcb009a00f18"
+      ],
+      "expected": [
+        7523,
+        "1144ec579ee669e6bac54993b5813fa8b39c9b18c4ef36584fe021ec7adaf9af"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "SS_Trial_2040_2054.csv",
+      "actual": [
+        136158,
+        "87da782b198d26bd225728858437b6b5a2253c49a11046cbae78f0fa0edbe351"
+      ],
+      "expected": [
+        136141,
+        "fafaf82a6d1d82aecba1b02005ad4d57b90ffea546075ed5e5f8a568bfc93c5b"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "SS_Unallocated.csv",
+      "actual": [
+        4500,
+        "34d738e73915ed196a531a44af00dfc3c70fbd2f7a82bad1fbbb24fd1c582d22"
+      ],
+      "expected": [
+        4517,
+        "12069305e0487ede081beb7d79071061fdd9a212069299935687173d6235fa12"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Sector_Book.csv",
+      "actual": [
+        27443,
+        "ec44365c127843b387c5b1f1dce58a66f6cb619f15c2d5ef8b8e628be0b5bd8a"
+      ],
+      "expected": [
+        27425,
+        "f9aa1b072ded18c129dc87d4931547d8c30dc4d7804d563a5ede2867baff8589"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Sector_Coupon.csv",
+      "actual": [
+        2943,
+        "1113e954536ee6bb12ab0816755b92bf32d8a7a16c908af893803ced6ec1fe42"
+      ],
+      "expected": [
+        2943,
+        "ce7e3296386f0e99fd6944f00357f801ce6507bad35395c44c62cfe12b1de803"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Surplus_Redemption_Annual.csv",
+      "actual": [
+        8577,
+        "5e1758f4cad71ec0de291197bedb8a5718393a92a990386b461cfed37fe74e0d"
+      ],
+      "expected": [
+        8571,
+        "6d9f90211b43b3b1db57a1f8dfd0d8960dfe2d6ff1d7dc1aedb1dbad6d16dade"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Tax_Audit_Annual.csv",
+      "actual": [
+        6362,
+        "0f099f99aabfedaf26db10ba2745743b1563ba929e9c560e3f8e5e17ab076ad5"
+      ],
+      "expected": [
+        6369,
+        "04f19b1efdbc5043d62df3f761ab6b56d25e442eb459b0a4143ec764fa23b402"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Tax_Settlement_Annual.csv",
+      "actual": [
+        72075,
+        "bb7bcaff855642758f0a130458a80cc1f3af5b1d7d15990aafbc6f9c937945a4"
+      ],
+      "expected": [
+        72338,
+        "11e8c19116496106cae90e6e850695ae000a4f0bec7b6f773bba1d7a4b6569ae"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Tax_Sources.csv",
+      "actual": [
+        58716,
+        "98592781a4fe31f1e9e3b666816eb03a86536c143a456ba6d05ad94dcba21daf"
+      ],
+      "expected": [
+        58658,
+        "6152f3bbe2599904567150bcf4542db67d037c3d9e66d7cc577f69ac3a71bbd7"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Trade_Credit_Roll.csv",
+      "actual": [
+        2294,
+        "0f463d28155d06ccbdfd54f0417f7ab00b77b002f395e6bf9f4f66d2c0ddefd2"
+      ],
+      "expected": [
+        2641,
+        "88c6086c62a86fbd5578d504858682777e382b18cb567149ea8f4d49c436bf12"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Trade_Invoices.csv",
+      "actual": [
+        199520,
+        "39dd965f6a393b97a3874638d3687954e8e9c5d1da214de862019c22058a9586"
+      ],
+      "expected": [
+        199554,
+        "fe9b189058bdcce64e75d26b1cfce2b9d5c994da731ff155d6cd0c183c4fa6a1"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Transactions.csv",
+      "actual": [
+        132119,
+        "74b5766830a1cba890dee0ab8cc47cb82ba1d0a476e4b03028e051c8ecbadcf1"
+      ],
+      "expected": [
+        132120,
+        "58533e6db0cc0bf51627bf8193f7384fecf7fb63da8b4d73ae381499212472a0"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "UNID_Native_2026_Events.csv",
+      "actual": [
+        2704,
+        "11441a2ca0f4d6962253063276bd94fd98a69c798a690d32a3ca93d9820104b4"
+      ],
+      "expected": [
+        2704,
+        "11441a2ca0f4d6962253063276bd94fd98a69c798a690d32a3ca93d9820104b4"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "UNID_Native_Annual.csv",
+      "actual": [
+        5424,
+        "da232ef3c7449cc214d6269f6fc1a50983fe42284dd04caff4e79ed70f69ae0f"
+      ],
+      "expected": [
+        5423,
+        "7bd0ef0f6e0b3191eed1a28350a4cbe54e382e40c2dee594f4edb4dd3fec6446"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Underwriting_Accepted.csv",
+      "actual": [
+        10899,
+        "5a43c601617703b4a182f4683b7bdaf90647a60e2186f66122a0aee3a2b48629"
+      ],
+      "expected": [
+        10888,
+        "c83abb8a263d989c5a58677bb4dfeb06f7dd179201ae69465fc8e9edd0809dc5"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Underwriting_Candidates.csv",
+      "actual": [
+        35734,
+        "ee0fe7049c274657478a94b3ca4dba1aae2939f8c668a170fcc11375289a9965"
+      ],
+      "expected": [
+        35731,
+        "51f7fa8c2390ccdd5906d92db112e1985306dd8bb3fb99da9e9c424951d5b982"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Unfunded.csv",
+      "actual": [
+        1560,
+        "c8ac3d6367cd30e4fad81159ba1fb7222f26d32ce6d74d3b5ba4df8b3f22ab3d"
+      ],
+      "expected": [
+        1568,
+        "de69db40187f8718633a79db7268250b81891dca69faaee4ee3efb98ecce15d1"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "Volume_Measure_Annual.csv",
+      "actual": [
+        12520,
+        "2d55ee96d848118b64b72862e9d8a199e694f5308aecf2a9e6ecbbc68f941db1"
+      ],
+      "expected": [
+        12543,
+        "7b811a811d03ca5c956ae0c00d116b76b19087498ccc51b3584f28221323ed7c"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "WorkingCap_Bridge.csv",
+      "actual": [
+        5282,
+        "426ea1401fd49269f5fbc2430771858361a56227429d63e8a626d4068f61b27f"
+      ],
+      "expected": [
+        5275,
+        "10c9c70eb533489de7aee2fa8c53b8073bb6f1a7f1c0be65b55317a6e702c665"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "WorkingCap_Transactions.csv",
+      "actual": [
+        137826,
+        "f07fd09c29416fc2fb4e26daaabf356fbbf39900454deeb6de47b34b750d6820"
+      ],
+      "expected": [
+        137844,
+        "dda338d2fac05c98a1cb363786f2382b52cbf4eb9d2187fe3d5b0ba0df18bff5"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "accounting_journal.csv",
+      "actual": [
+        45003,
+        "481b0a56ca65526ab8dbbb1e0b1b18f450ef97bb0bb6085deec94746fb35ea0c"
+      ],
+      "expected": [
+        45076,
+        "aff56502448da87a0664174f40c1fa51cdf3817a323bb6a7564570a626caf73d"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "clearing_basis.csv",
+      "actual": [
+        43154,
+        "91b40903522add2385a8179fce9c236446fe97c6ae73b80a1fa629a327d613f9"
+      ],
+      "expected": [
+        43160,
+        "04fcf8fb22138b307bf9df432befb77272ed906e50ae5641645eb48741f7bf31"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "domestic_coupon_basis.csv",
+      "actual": [
+        4582,
+        "faa38a4aa23861b05faabeedd3e4916b47a69513742f2647468b9f92499e3210"
+      ],
+      "expected": [
+        4587,
+        "e574c0b09a1b209a7803a7df8dc3139b7f8e6dd950ebf670fcecabfed75ef56a"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "enterprise_profit.csv",
+      "actual": [
+        23886,
+        "0a33c3c05e458c56479fa267cae45604dba785a6531195a37fbddd6e4ee00b1f"
+      ],
+      "expected": [
+        23903,
+        "b3c9e5c19fc475a7d93827560074a583904418ea012b59aa192c16b52b244b8d"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "external_asset_income_basis.csv",
+      "actual": [
+        23295,
+        "5e57ec6f4ed84568f9894afb75980d52defffd42fcf712721ef368780692594c"
+      ],
+      "expected": [
+        23295,
+        "5e57ec6f4ed84568f9894afb75980d52defffd42fcf712721ef368780692594c"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "holder_equity.csv",
+      "actual": [
+        6910,
+        "b2e25d8980f6c4fa89ce44708c5b82524deb83adae6baf8346406d492edbaf94"
+      ],
+      "expected": [
+        6910,
+        "b2e25d8980f6c4fa89ce44708c5b82524deb83adae6baf8346406d492edbaf94"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "ledger.csv",
+      "actual": [
+        282542,
+        "5ebfe61aeae024357d1fd187442fc13c80bce608f835759e7293621ff4cd4545"
+      ],
+      "expected": [
+        282506,
+        "eab4f0f6895e193eda47068df508877bc6be1a3685c4c11061646dad8d19513e"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "memo_closure_residual.csv",
+      "actual": [
+        54518,
+        "cdb87839f677ca59d0254909c7e92a9c928faf811e731fe6b1b4b5b3e475e9b3"
+      ],
+      "expected": [
+        54536,
+        "d8455f2ea7cec5044a30437d1fefa3f3c199b8e3e24829793f409782c4e752a4"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "negative_funding.csv",
+      "actual": [
+        20,
+        "5d81127d83c4182a443fb8bcab879c03d0f353cdc209d3355c4a6aa08d6461cb"
+      ],
+      "expected": [
+        20,
+        "5d81127d83c4182a443fb8bcab879c03d0f353cdc209d3355c4a6aa08d6461cb"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "noncash.csv",
+      "actual": [
+        10694,
+        "4c9919c7cf608811e75c2b094b38bc7ce48bfb74dc4e9345a7505bf4fac977df"
+      ],
+      "expected": [
+        10696,
+        "bdf00de051a5068a7847b77a3aa3d6d6be481fac6696b463315179ae4b566627"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "principal_sequence.csv",
+      "actual": [
+        2872,
+        "9ee0b33bafd1fee1b9ae9132780ba9a8bbde515cdcee4daa61cc8fbfeadc90f3"
+      ],
+      "expected": [
+        2873,
+        "de9a8c17aa6c4ef2bdf33ecdf7ca466e9cd494be444121e86bc22eee484cd785"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "reinvest_equity.csv",
+      "actual": [
+        3527,
+        "bc8a5990941a4142d1a6ffcc621307d0da2131254c600ebd6d9e8dc68ac5edd9"
+      ],
+      "expected": [
+        3527,
+        "bc8a5990941a4142d1a6ffcc621307d0da2131254c600ebd6d9e8dc68ac5edd9"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "repayments.csv",
+      "actual": [
+        47738,
+        "e72a02515f87fbdc525f49540f7187590594b00fc3cf30bb70e589c0a7c6a147"
+      ],
+      "expected": [
+        46241,
+        "af409cf12fc4d7b180d435f0f1a58803b2d651c100dd795e985b0861b0975f38"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "reserve_drawn.csv",
+      "actual": [
+        19,
+        "706b1c3b7a25faf2e4821478c80909d1f460ae1718aea01d92839a8b76ff1c44"
+      ],
+      "expected": [
+        19,
+        "706b1c3b7a25faf2e4821478c80909d1f460ae1718aea01d92839a8b76ff1c44"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "row_servicing.csv",
+      "actual": [
+        206721,
+        "707a9413142b63aa4b7cf3fc754b8a45c42fadbb456502ba86cec3b71c298fee"
+      ],
+      "expected": [
+        206911,
+        "86bce688e7ced05e88f8bd7a89b7ed0d87e08b6afd0233c4f3bf4786baea43be"
+      ],
+      "status": "DIFFERENT"
+    },
+    {
+      "file": "trade_offset.csv",
+      "actual": [
+        1600,
+        "93cbade0f0471fc7cbd03f9938058b93cba6b09ed832e537ba011c515c195914"
+      ],
+      "expected": [
+        1600,
+        "93cbade0f0471fc7cbd03f9938058b93cba6b09ed832e537ba011c515c195914"
+      ],
+      "status": "MATCH"
+    },
+    {
+      "file": "unpaid_lines.csv",
+      "actual": [
+        39611,
+        "8e4726ed2a35d2dde45acbe8e80bab12aef1b4f7fa9279730678d062a19d9b7f"
+      ],
+      "expected": [
+        40439,
+        "ce59dcfc2466519e0c96dcfbf8f4cda36fa2cf9b82b3a5b9a09b18aa280a1676"
+      ],
+      "status": "DIFFERENT"
+    }
+  ],
+  "metrics": {
+    "real_gdp": {
+      "max_abs": 0.022981064170267018,
+      "max_allowed": 2.93552136648e-07,
+      "max_difference_year": 2053,
+      "missing": 0,
+      "outside_rounding": 13
+    },
+    "nominal_gdp": {
+      "max_abs": 0.03751295568702062,
+      "max_allowed": 3.61320975102e-07,
+      "max_difference_year": 2053,
+      "missing": 0,
+      "outside_rounding": 14
+    },
+    "consumption_volume": {
+      "max_abs": 0.005337074437193223,
+      "max_allowed": 1.13734252686e-07,
+      "max_difference_year": 2053,
+      "missing": 0,
+      "outside_rounding": 14
+    },
+    "consumption_nominal": {
+      "max_abs": 0.00920995226033483,
+      "max_allowed": 1.5083218512599998e-07,
+      "max_difference_year": 2053,
+      "missing": 0,
+      "outside_rounding": 14
+    },
+    "household_accrual_income": {
+      "max_abs": 0.006211106081764228,
+      "max_allowed": 1.48255325568e-07,
+      "max_difference_year": 2053,
+      "missing": 0,
+      "outside_rounding": 13
+    },
+    "household_consumption_cash_income": {
+      "max_abs": 0.021949987648099523,
+      "max_allowed": 1.42763539335e-07,
+      "max_difference_year": 2046,
+      "missing": 0,
+      "outside_rounding": 14
+    },
+    "firm_investment_nominal": {
+      "max_abs": 0.03028575863743299,
+      "max_allowed": 7.832774865900001e-08,
+      "max_difference_year": 2053,
+      "missing": 0,
+      "outside_rounding": 12
+    },
+    "tax_total": {
+      "max_abs": 0.01027218176199085,
+      "max_allowed": 1.0776913076100001e-07,
+      "max_difference_year": 2053,
+      "missing": 0,
+      "outside_rounding": 14
+    },
+    "social_contributions": {
+      "max_abs": 0.002589566465346138,
+      "max_allowed": 4.71932542413e-08,
+      "max_difference_year": 2053,
+      "missing": 0,
+      "outside_rounding": 13
+    },
+    "government_debt": {
+      "max_abs": 0.009042770319638294,
+      "max_allowed": 7.3587714615e-07,
+      "max_difference_year": 2051,
+      "missing": 0,
+      "outside_rounding": 14
+    },
+    "government_unpaid": {
+      "max_abs": 0.0,
+      "max_allowed": 5.1e-10,
+      "max_difference_year": 2027,
+      "missing": 0,
+      "outside_rounding": 0
+    },
+    "social_funds_unpaid": {
+      "max_abs": 0.00019984932623895446,
+      "max_allowed": 2.63129523879e-09,
+      "max_difference_year": 2053,
+      "missing": 0,
+      "outside_rounding": 14
+    },
+    "credit_new_nfc": {
+      "max_abs": 0.0289480106292217,
+      "max_allowed": 7.4867937627e-08,
+      "max_difference_year": 2053,
+      "missing": 0,
+      "outside_rounding": 12
+    },
+    "negative_funding_cases": {
+      "max_abs": 0.0,
+      "max_allowed": 5.1e-10,
+      "max_difference_year": 2027,
+      "missing": 0,
+      "outside_rounding": 0
+    }
+  },
+  "iterations": [
+    {
+      "year": 2027,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2028,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2029,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2030,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2031,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2032,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2033,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2034,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2035,
+      "C13": 60,
+      "C13Y": 60,
+      "plain_logged": 60,
+      "plain_index_max": 60,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2036,
+      "C13": 71,
+      "C13Y": 71,
+      "plain_logged": 71,
+      "plain_index_max": 71,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2037,
+      "C13": 71,
+      "C13Y": 71,
+      "plain_logged": 71,
+      "plain_index_max": 71,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2038,
+      "C13": 70,
+      "C13Y": 70,
+      "plain_logged": 70,
+      "plain_index_max": 70,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2039,
+      "C13": 70,
+      "C13Y": 70,
+      "plain_logged": 70,
+      "plain_index_max": 70,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2040,
+      "C13": 78,
+      "C13Y": 78,
+      "plain_logged": 78,
+      "plain_index_max": 78,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2041,
+      "C13": 79,
+      "C13Y": 79,
+      "plain_logged": 79,
+      "plain_index_max": 79,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2042,
+      "C13": 96,
+      "C13Y": 96,
+      "plain_logged": 96,
+      "plain_index_max": 96,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2043,
+      "C13": 97,
+      "C13Y": 97,
+      "plain_logged": 97,
+      "plain_index_max": 97,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2044,
+      "C13": 103,
+      "C13Y": 103,
+      "plain_logged": 103,
+      "plain_index_max": 103,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2045,
+      "C13": 96,
+      "C13Y": 96,
+      "plain_logged": 96,
+      "plain_index_max": 96,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2046,
+      "C13": 114,
+      "C13Y": 114,
+      "plain_logged": 114,
+      "plain_index_max": 114,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2047,
+      "C13": 96,
+      "C13Y": 96,
+      "plain_logged": 96,
+      "plain_index_max": 96,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2048,
+      "C13": 97,
+      "C13Y": 97,
+      "plain_logged": 97,
+      "plain_index_max": 97,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2049,
+      "C13": 98,
+      "C13Y": 98,
+      "plain_logged": 98,
+      "plain_index_max": 98,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2050,
+      "C13": 92,
+      "C13Y": 92,
+      "plain_logged": 92,
+      "plain_index_max": 92,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2051,
+      "C13": 93,
+      "C13Y": 93,
+      "plain_logged": 93,
+      "plain_index_max": 93,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2052,
+      "C13": 102,
+      "C13Y": 102,
+      "plain_logged": 102,
+      "plain_index_max": 102,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2053,
+      "C13": 102,
+      "C13Y": 102,
+      "plain_logged": 102,
+      "plain_index_max": 102,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2054,
+      "C13": 87,
+      "C13Y": 87,
+      "plain_logged": 87,
+      "plain_index_max": 87,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    },
+    {
+      "year": 2055,
+      "C13": 87,
+      "C13Y": 87,
+      "plain_logged": 87,
+      "plain_index_max": 87,
+      "plain_sequence_gaps": 0,
+      "logged_guard_rejections": 0,
+      "guard_index_mismatch": 0,
+      "wedge_logged": 0
+    }
+  ],
+  "last_year": 2055,
+  "observed_patient_shares": [
+    0.146,
+    0.205,
+    0.264,
+    0.3229999999999999,
+    0.382,
+    0.4409999999999999,
+    0.5
+  ],
+  "balance_sheet_net_by_instrument": {
+    "BOND": {
+      "closing_net_max": 4.547473508864641e-13,
+      "opening_to_closing_net_change_max": 6.821210263296962e-13
+    },
+    "DEP": {
+      "closing_net_max": 4.547473508864641e-13,
+      "opening_to_closing_net_change_max": 9.094947017729282e-13
+    },
+    "FUND": {
+      "closing_net_max": 0.0,
+      "opening_to_closing_net_change_max": 0.0
+    },
+    "LOAN": {
+      "closing_net_max": 2.2737367544323206e-13,
+      "opening_to_closing_net_change_max": 3.410605131648481e-13
+    },
+    "OTHER": {
+      "closing_net_max": 2684.7122999999997,
+      "opening_to_closing_net_change_max": 0.0
+    }
+  },
+  "ltc_cash_2026_27": {
+    "2026": {
+      "paid_receipts": 12.887219610809336,
+      "paid_outlays": 12.887219610809334
+    },
+    "2027": {
+      "paid_receipts": 13.162860927134775,
+      "paid_outlays": 13.162860927134776
+    }
+  },
+  "wedge_rejection_log_lines": 0,
+  "ordinary_evaluations_reconciled_with_guard_log": true,
+  "first_zero_investment": 2054,
+  "first_zero_nfc_credit": 2027,
+  "terminal_zero_nfc_credit_start": 2054,
+  "first_principal_arrears": 2046,
+  "investment_stop_window": {
+    "2052": {
+      "real_gdp": 430.34565794386185,
+      "firm_investment": 60.78951973598696,
+      "credit_demand": 149.63614565282063,
+      "new_credit": 58.1043889410224,
+      "principal_arrears": 279.83585026175376,
+      "bank_equity": 199.58072760084508,
+      "credit_liquidity_cap": 1475.9956336629018,
+      "credit_capital_cap": 3238.620150103069,
+      "bank_screen_reason": "APPROVED",
+      "debt_room": 58.104388941983416,
+      "debt_stock_at_screen": 1076.8607717076036,
+      "debt_limit": 1134.965160649587,
+      "operating_cash_at_screen": 39.53048290439206
+    },
+    "2053": {
+      "real_gdp": 408.4847433358297,
+      "firm_investment": 34.020218161362564,
+      "credit_demand": 147.42333379077576,
+      "new_credit": 32.51751282937078,
+      "principal_arrears": 321.38381785058067,
+      "bank_equity": 181.00251033286156,
+      "credit_liquidity_cap": 1494.5471446830093,
+      "credit_capital_cap": 2741.627682665452,
+      "bank_screen_reason": "APPROVED",
+      "debt_room": 32.51751283055955,
+      "debt_stock_at_screen": 1073.4041032546677,
+      "debt_limit": 1105.921616085227,
+      "operating_cash_at_screen": 23.79662097548397
+    },
+    "2054": {
+      "real_gdp": 377.3631365990712,
+      "firm_investment": 0.0,
+      "credit_demand": 145.00926308836046,
+      "new_credit": 0.0,
+      "principal_arrears": 348.91382532679904,
+      "bank_equity": 170.1720541191802,
+      "credit_liquidity_cap": 1519.323986558122,
+      "credit_capital_cap": 2455.1552713864667,
+      "bank_screen_reason": "REJECT_OVER_LIMIT",
+      "debt_room": -37.22266239403814,
+      "debt_stock_at_screen": 1053.1990694515728,
+      "debt_limit": 1015.9764070575346,
+      "operating_cash_at_screen": 6.123934246062106
+    },
+    "2055": {
+      "real_gdp": 370.46359916800105,
+      "firm_investment": 0.0,
+      "credit_demand": 141.45081166183897,
+      "new_credit": 0.0,
+      "principal_arrears": 384.87834420133873,
+      "bank_equity": 155.214675605825,
+      "credit_liquidity_cap": 1536.7671258325036,
+      "credit_capital_cap": 2067.67483836582,
+      "bank_screen_reason": "REJECT_OVER_LIMIT",
+      "debt_room": -157.42475222756775,
+      "debt_stock_at_screen": 1035.291306533586,
+      "debt_limit": 877.8665543060183,
+      "operating_cash_at_screen": -2.051905780872545
+    }
+  },
+  "largest_gdp_drop": {
+    "year": 2054,
+    "rate": -0.07618792927884788
+  }
+}

@@ -1,0 +1,17 @@
+policy,measure,classification,connected_effect,scope_or_open_item,evidence
+共通,成長と危機,接続済み,非労働成長二条件と四危機を全施策に適用,危機の強度と回復は固定シナリオ条件,Config/Jobs.txt;GDP_Levels.csv
+共通,信用倍率6と前年収益,接続済み,前年受理済み企業利益から発生法人税を引き固定資本減耗を加え非負化,倍率6自体の反実仮想は未識別,Credit_Reference_Checks.csv;Runtime/bank_cb/NativeCredit.py
+共通,企業借換え,未接続,本線で借換えOFF,延滞元本が残高に残る。借換えの便益を評価できない,Config/Jobs.txt;Runtime/bank_cb/NativeClosure.py
+共通,維持更新投資,限定接続,需要と資金・信用制約及び不足を記録,強制更新・外部のつなぎ資金は組み込まない,Kernel_ON_Annual.csv;Investment_Stop_Comparison.csv
+共通,税・給付・決済,接続済み,発生と現金及び未払を別集計,医療介護翌年料率のR100は法定改定手続きそのものを表さない,Case_Ledger.csv;Public_SS_Annual.csv
+SQ,税制と政府需要,接続済み,現行税率区分と共通の税・政府支出決済に接続,債務の規模とGDPの因果効果は比較から分離できない,Fiscal_Source_Components.csv;GDP_Contributions.csv
+SQ,国債・赤字・未払,接続済み,市場吸収と未払残・利払を記録,信用・資産配分への影響は内生であり独立寄与を推定していない,Government_Market.csv;Debt_Roll_Annual.csv;Policy_Differences.csv
+F,消費税5%・広基化,限定接続,2033年から減税。医療・教育・住宅賃貸・介護を段階的に広基化し接続範囲の仕入控除を記帳,土地中古建物・免税点・自動還元基金は未接続,Config/Jobs.txt;Common_Base_Annual.csv;Data/Noncreditable_Tax_Annual.csv
+F,保険料軽減・患者自己負担,限定接続,T40とF20を設定,本人保険料40%軽減と自己負担20%の候補設定で原提案の3割と区別,Config/Jobs.txt;SS_Burden_Annual.csv
+F,50対50の返済と還元,限定接続,本線はDEFERの予定・繰越・実払を識別,本線8条件の累計実払はゼロ。予算段階確保は別感度で未払, F_Allocation.csv;F_Rebate_Annual.csv
+F,法人税付加・超過償却等,未接続,感度・別経路の範囲を分離,本線の効果に算入しない,M24ar Data/Policy_Correspondence.csv
+N3,個人税置換と金融所得,限定接続,識別できる現行所得税の置換と配当等の特定範囲を実装,金融所得の未識別範囲・相続贈与・16%優遇は留保,M24ar Data/Policy_Correspondence.csv;Personal_Tax.csv
+N3,法人税,限定接続,本線は実効21.8%,20%の三解釈は別感度,Config/Jobs.txt;Data/Corporate_Tax_Decomposition.csv
+N3,医療自己負担,限定接続,窓口50%への段階移行と非課税,高額療養費軽減・55%限度額定義は本線未接続。固定N50CAPは別感度,SS_Burden_Annual.csv;Common_Base_Annual.csv
+N3,年金75歳移行,限定接続,SPE_N3_PENSION_AGE=75_2038を給付側で適用,労働供給の追加設定SPE_LABOR_SENSは本線OFF。就業行動の便益は未接続,Config/Jobs.txt;AgentYear.py;GDP_Contributions.csv
+N3,財政改善と資金配分,接続済み,政府利払・債務・未払と部門別資金を追跡,企業信用・労働反応の独立した因果効果は識別不能,Policy_Differences.csv;Credit_Annual.csv;Government_Market.csv

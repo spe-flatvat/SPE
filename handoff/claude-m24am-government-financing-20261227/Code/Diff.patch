@@ -1,0 +1,127 @@
+diff -ruN -x __pycache__ bank_cb/AgentYear.py ../../root/stages/bank_cb/AgentYear.py
+--- bank_cb/AgentYear.py	2026-12-27 08:44:09.915113425 +0900
++++ ../../root/stages/bank_cb/AgentYear.py	2026-12-27 08:43:22.294223125 +0900
+@@ -1083,6 +1083,17 @@
+                 if REB is not None and REB.active:
+                     state.adapter.amt[year]=reb_amt
+                 f_repay = REB.repay_due if REB is not None and REB.active and REB.repay_mode=="ON" else 0.
++                if f_repay:   # M24am: the M24q route gets the same cash, maturity and bank-holding limits as the M24ak route
++                    cash_room = float(state.cash_state["dep"]["GOV"])-math.fsum(x["out"] for x in state.cash_state["arrears"] if x["payer"]=="GOV")-reb_amt
++                    maturing = NativeDebtRoll.SHARE*(fin["CENTRAL"]["debt_close"]+fin["LOCAL"]["debt_close"])
++                    book = getattr(state,"fin_sector_book",None)
++                    if book is not None:
++                        _bonds = {h: state.led.A[h]["BOND"] for h in ("HH","NFC","FIN")}   # not `held`: that name is the SQ tax series
++                        if _bonds["FIN"] > 0:
++                            from NativeAsset import SALE_SHARE
++                            maturing = min(maturing, max(0.,book["BANK"]["BOND"]["A"]-SALE_SHARE*_bonds["FIN"])*math.fsum(_bonds.values())/_bonds["FIN"])
++                    f_repay = REB.repay_due = max(0., min(f_repay, cash_room, maturing))
++                    REB.rows[-1]["repayment_cash_limit"] = f_repay
+             red_quote = None
+             if surplus_months is not None:
+                 if not market_mode:
+@@ -1384,14 +1395,11 @@
+                             step["unallocated_cash"]-=af
+                             placement["arrears_financing"]=af
+                     if f_repay and s=="CENTRAL":
+-                        if REB.alloc:   # M24ak: paid from the opening cash stock, booked like the common surplus redemption
+-                            for name in ("debt_close","net_debt"):
+-                                step[name]-=f_repay
+-                            step["net_redemption"]+=f_repay
+-                        else:   # M24q: retained half of the F increase redeems debt from unallocated cash
+-                            for name in ("debt_close","net_debt","unallocated_cash"):
+-                                step[name]-=f_repay
+-                            step["redemption"]=step.get("redemption",0.)+f_repay
++                        # M24am: one booking for every additional repayment (M24q and M24ak routes): maturing bonds redeemed from the
++                        # opening cash stock, the same as the common surplus redemption.  Current-year flows are not touched.
++                        for name in ("debt_close","net_debt"):
++                            step[name]-=f_repay
++                        step["net_redemption"]+=f_repay
+                     if red_quote is not None and s in ("CENTRAL","LOCAL"):   # M24ag: stock redemption, not a current-year flow
+                         part=red_quote["redemption_central" if s=="CENTRAL" else "redemption_local"]
+                         for name in ("debt_close","net_debt"):
+@@ -2298,6 +2306,8 @@
+             pd.DataFrame(audit_rows,columns=list(TaxAudit.COLUMNS)).to_csv(eq/"Tax_Audit_Annual.csv",index=False)
+         if REB is not None:
+             pd.DataFrame(REB.rows if REB.active else [dict(year=0,basis=REB.basis,status="INERT_NOT_F")]).to_csv(eq/"F_Rebate_Annual.csv",index=False)
++            if REB.active and REB.alloc == "DEFER":
++                pd.DataFrame(REB.defer_rows).to_csv(eq/"F_Defer_Ledger.csv",index=False)
+         if trade_enabled:
+             pd.DataFrame(trade_rows).to_csv(eq/"Trade_Invoices.csv",index=False)
+             pd.DataFrame(trade_roll).to_csv(eq/"Trade_Credit_Roll.csv",index=False)
+diff -ruN -x __pycache__ bank_cb/NativeRebate.py ../../root/stages/bank_cb/NativeRebate.py
+--- bank_cb/NativeRebate.py	2026-12-27 08:44:09.914905755 +0900
++++ ../../root/stages/bank_cb/NativeRebate.py	2026-12-27 08:43:15.816355111 +0900
+@@ -57,7 +57,14 @@
+         # as a government obligation even without cash (unpaid part becomes a claim).  The repayment half always needs cash (maturing bonds not refunded).
+         self.alloc = os.getenv("SPE_F_ALLOC", "")
+         self.suspend = os.getenv("SPE_F_ALLOC_SUSPEND", "")
+-        if self.alloc not in ("", "CASH", "ACCRUAL"): raise ValueError("SPE_F_ALLOC must be CASH, ACCRUAL or unset")
++        if self.alloc not in ("", "CASH", "ACCRUAL", "DEFER"): raise ValueError("SPE_F_ALLOC must be CASH, ACCRUAL, DEFER or unset")
++        # M24am (default OFF): DEFER = CASH rules plus carry-forward of what cash did not allow (memo ledger only: no debt, no household claim).
++        # The execution order is an unsettled diagnostic condition.
++        self.order = os.getenv("SPE_F_ALLOC_ORDER", "")
++        if self.order not in ("", "BACKLOG_FIRST"): raise ValueError("SPE_F_ALLOC_ORDER must be BACKLOG_FIRST or unset")
++        if self.order and self.alloc != "DEFER": raise ValueError("SPE_F_ALLOC_ORDER needs SPE_F_ALLOC=DEFER")
++        self.defer = {}        # source year -> dict(cause, planned_rebate, planned_repay, rebate, repay) ; rebate/repay = still unexecuted
++        self.defer_rows = []   # one row per (year, source year) with any movement
+         if self.suspend not in ("", "BACKLOG_OPEN"): raise ValueError("SPE_F_ALLOC_SUSPEND must be BACKLOG_OPEN or unset")
+         if self.suspend and not self.alloc: raise ValueError("SPE_F_ALLOC_SUSPEND needs SPE_F_ALLOC")
+         if self.alloc:
+@@ -109,6 +116,8 @@
+             f, r, o = self.src[year - 1]
+         plan = self.ledger.plan(str(year - 1), year, f, r, o, False, {2: 1, 3: 1, 4: 1}, start_year=self.start)
+         rebate, repay = plan["rebate"], plan["repay"]
++        if self.alloc == "DEFER":
++            return self._amount_defer(year, plan, rebate, repay, available_cash, maturing, suspended)
+         added = released = 0.0
+         if suspended:
+             self.queue.append((year - 1, rebate, repay))
+@@ -129,6 +138,48 @@
+                               rebate_arrears_close=0.0, status="ACTIVE"))
+         return booked
+ 
++    def _amount_defer(self, year, plan, rebate, repay, available_cash, maturing, suspended):
++        """M24am: each source-year allocation lives in exactly one place (executed or unexecuted), so it is executed at most once.
++        Order (default): current year's repayment then rebate, then unexecuted source years oldest first (repayment then rebate).
++        Allocations deferred because of a crisis suspension keep the M24ak pace (at most one such source year per year)."""
++        source = year - 1
++        if source in self.defer: raise ValueError(f"source year {source} allocated twice")
++        avail, room = max(0.0, available_cash), max(0.0, maturing)
++        item = dict(cause="SUSPENDED" if suspended else "CASH", planned_rebate=rebate, planned_repay=repay, rebate=rebate, repay=repay)
++        self.defer[source] = item
++        done = {}
++        if not suspended:
++            old = [y for y in sorted(self.defer) if y != source and (self.defer[y]["rebate"] > 0 or self.defer[y]["repay"] > 0)]
++            held = [y for y in old if self.defer[y]["cause"] == "SUSPENDED"]
++            old = [y for y in old if y not in held[1:]]
++            for y in (old + [source] if self.order == "BACKLOG_FIRST" else [source] + old):
++                e = self.defer[y]
++                paid_rep = min(e["repay"], avail, room)
++                avail -= paid_rep; room -= paid_rep
++                paid_reb = min(e["rebate"], avail)
++                avail -= paid_reb
++                e["repay"] -= paid_rep; e["rebate"] -= paid_reb
++                done[y] = (paid_rep, paid_reb)
++        rep_now = sum(v[0] for v in done.values()); reb_now = sum(v[1] for v in done.values())
++        self.repay_due = rep_now
++        for y, e in sorted(self.defer.items()):
++            paid_rep, paid_reb = done.get(y, (0.0, 0.0))
++            if y == source or paid_rep or paid_reb:
++                self.defer_rows.append(dict(year=year, source_year=y, cause=e["cause"], planned_repayment=e["planned_repay"],
++                                            planned_rebate=e["planned_rebate"], executed_repayment=paid_rep, executed_rebate=paid_reb,
++                                            unexecuted_repayment=e["repay"], unexecuted_rebate=e["rebate"]))
++        now = self.defer[source]
++        cur_rep, cur_reb = done.get(source, (0.0, 0.0))
++        bal_rep = sum(e["repay"] for e in self.defer.values()); bal_reb = sum(e["rebate"] for e in self.defer.values())
++        self.rows.append(dict(year=year, basis=self.basis, mode=self.alloc, suspended=bool(suspended), source_year=source, pool=plan["pool"],
++                              planned_rebate=rebate, planned_repayment=repay, deferred_added=now["rebate"] + now["repay"],
++                              deferred_released=(rep_now - cur_rep) + (reb_now - cur_reb), deferred_balance=bal_rep + bal_reb,
++                              deferred_repayment_balance=bal_rep, deferred_rebate_balance=bal_reb,
++                              rebate_due=reb_now, repayment_due=rep_now, free_cash=max(0.0, available_cash), maturing=maturing,
++                              rebate_booked=reb_now, repayment_scheduled=rep_now, repayment_paid=0.0, rebate_cash_paid=0.0,
++                              rebate_old_arrears_paid=0.0, rebate_arrears_close=0.0, status="ACTIVE"))
++        return reb_now
++
+     def record(self, year, f_cash, ref_cash, overlap=0.0):
+         self.src[year] = (max(0.0, float(f_cash)), max(0.0, float(ref_cash)), max(0.0, float(overlap)))
+ 

@@ -1,0 +1,5 @@
+run,code,route,status,repayment_scheduled,repayment_paid,years_paid,max_abs_paid_minus_scheduled,max_debt_roll_identity_residual
+T_REPAY_Q,new,M24q (SPE_F_REPAY),completed to 2055,100,100,20,8.881784197e-16,3.390621117e-13
+T_REPAY_AK,new,M24ak (SPE_F_ALLOC=CASH),completed to 2055,100,100,20,8.881784197e-16,3.390621117e-13
+T_REPAY_DEF,new,M24am (SPE_F_ALLOC=DEFER),completed to 2055,100,100,20,8.881784197e-16,3.390621117e-13
+T_REPAY_Q,old (M24ak runtime),M24q (SPE_F_REPAY),STOP: government funds identity CENTRAL 0.0 vs -5.0,,,,,

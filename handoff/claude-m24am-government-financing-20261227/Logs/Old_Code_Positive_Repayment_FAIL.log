@@ -1,0 +1,9 @@
+# 旧コード（M24ak同一）で実払が正の試験が停止した記録（T_REPAY_Q、SPE_F_REPAY=ON、TEST_POOL 10）
+35-    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+36-  File "/dev/shm/m24am/oldroot/stages/bank_cb/NativeGovernmentFunds.py", line 81, in accept
+37-    require_close(position["unallocated"], f["unallocated_cash"], scope)
+38-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+39-  File "/dev/shm/m24am/oldroot/stages/bank_cb/NativeGovernmentFunds.py", line 18, in require_close
+40-    raise ValueError((label, actual, expected))
+41:ValueError: ('CENTRAL', np.float64(0.0), np.float64(-5.0))
+B113_reallocation__C_NEGATIVE_M05 exit=1 elapsed_sec=38.01

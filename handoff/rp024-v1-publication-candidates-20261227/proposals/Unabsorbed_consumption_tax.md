@@ -54,6 +54,7 @@ F（Freedom）施策における構想は、次の措置を一つの改革とし
 - **元本・資産の移転とサービス対価の区別**：貸付元本や金融資産の売買代金は、その全額が消費に当たるわけではない。これらの取引額に一律に課税すれば、金融サービスの付加価値とは異なる金額を課税対象としてしまう。
 - **明示されない手数料の把握**：預貸金の金利差や売買価格の差に含まれる仲介サービスの対価は、資金の時間価値、信用リスク等の要素から切り分ける必要がある。明示された手数料とは異なり、個々の利用者に帰属する対価を確定することが難しい。
 - **仕入税額控除との接続**：金融機関の仲介サービスに係る税額を取引相手ごとに確定できなければ、事業者側で適切に仕入税額を控除することも難しく、税の累積を防ぐ仕組みが複雑になる。
+- **高速・大量の株式取引への対応**：金融取引を一律に課税対象に含める場合、秒単位、さらにはミリ秒単位で大量の売買が行われる株式市場の高頻度取引（HFT）も対象範囲に入る。短時間に同じ金融資産が繰り返し売買される中で、個々の約定について取引額とサービス対価を区別し、課税額・控除の可否を清算・決済記録と整合させる必要がある。取引量だけで課税が不可能になるわけではないが、通常の消費税の仕組みを適用する場合には制度・システム双方の設計と運営に大きな負荷が生じ得る。
 
 一方、明示された手数料等はサービス対価として把握しやすく、消費税を課すことが技術的に不可能なわけではない。F施策における金融サービスの具体的な取扱いは、施策本文のとおり制度細目の設計に委ねる。
 
@@ -150,5 +151,7 @@ SPEの構想初期には、政策シミュレーター上で税制の変更を�
 - New Zealand Inland Revenue：[Exempt supplies](https://www.ird.govt.nz/gst/charging-gst/exempt-supplies)（ニュージーランドGSTの非課税取引）
 - IMF：[Towards a Sustainable Tax System（Financial Services, §44–45）](https://www.elibrary.imf.org/view/journals/002/2018/363/article-A001-en.xml)
 - OECD：[Choosing a Broad Base – Low Rate Approach to Taxation（§3.4）](https://www.oecd.org/content/dam/oecd/en/publications/reports/2010/10/choosing-a-broad-base-low-rate-approach-to-taxation_g1g114d4/9789264091320-en.pdf)
+- 米国証券取引委員会（SEC）：[Report to Congress on Algorithmic Trading（2020、High Frequency Trading）](https://www.sec.gov/divisions/marketreg/Algo_Trading_Report_2020.pdf)
+- 国際決済銀行（BIS）：[High-frequency trading（HFT）](https://data.bis.org/help/glossary?item=High-frequency+trading+%28HFT%29)
 
 [トップへ戻る](../README.md)

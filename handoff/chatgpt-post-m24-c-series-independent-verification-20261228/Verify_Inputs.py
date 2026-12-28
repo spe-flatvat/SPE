@@ -25,11 +25,15 @@ def verify(commit,path,expected=None,local=None):
         assert actual==expected,(commit,path,"manifest")
     out.append((commit,path,*actual,"MATCH"))
     return data
+comparators=("C3_GM_CP_P_F","C3_GM_NA_P_SQ","C3P_GM_CP_P_SQ","C3R_GM_CP_P_SQ",
+                 "C3_G0_PZ_P_N3","C3NF_GM_CP_P_N3","C3NF_GM_PZ_P_N3")
+wanted={f"Raw/{tag}/{name}.csv" for tag in comparators for name in
+            ("Iterations","Credit_Annual","Dividend_Rule_Annual","Corporate_Funding_Plan","Sector_Book","Volume_Measure_Annual")}
 for row in csv.DictReader((root/"Manifest.csv").open()):
     path=row["path"]
     local=root/path
-    if local.is_file():
-        verify(source,prefix+"/"+path,(int(row["bytes"]),row["sha256"]),local)
+    if local.is_file() or path in wanted:
+        verify(source,prefix+"/"+path,(int(row["bytes"]),row["sha256"]),local if local.is_file() else None)
 for fn in ("Candidate_Annual.csv","Case_Ledger.csv","Report.md","Independent_Checks.csv"):
     verify(prior,old+"/"+fn,local="post-bundle/post/"+fn)
 verify(baseline,base+"/Public_Baseline_Annual.csv",
@@ -49,8 +53,10 @@ for tag in sorted(Path(b3root).glob("X_B3*")):
         continue
     data=verify(prior,f"{old}/Raw/{label}/Independent_Raw_Hashes.csv",local=ledger)
     ref={r["file"]:r for r in csv.DictReader(data.decode().splitlines())}
-    for name in ("Sector_Book.csv","Credit_Annual.csv"):
+    for name in ("Sector_Book.csv","Credit_Annual.csv","enterprise_profit.csv","Corporate_Funding_Plan.csv","F_Rebate_Annual.csv","Native_Government_Cash.csv"):
         p=tag/name
+        if name not in ref or not p.is_file():
+            continue
         b=p.read_bytes()
         digest=hashlib.sha256(b).hexdigest()
         assert (int(ref[name]["bytes"]),ref[name]["sha256"])==(len(b),digest)

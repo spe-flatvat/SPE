@@ -9,14 +9,17 @@ expected={r["file"]:(int(r["bytes"]),r["sha256"]) for r in csv.DictReader(older.
 rows=[]
 def digest(data):
     return len(data),hashlib.sha256(data).hexdigest()
-for arm in ("OFF","OFF3"):
-    root=runs/("X_"+arm+"_GM_CP_P_SQ")
+for arm in ("OFF","OFF_PUBLISHED_ENV","OFF3"):
+    root=runs/("X_"+("OFF" if arm=="OFF_PUBLISHED_ENV" else arm)+"_GM_CP_P_SQ")
     files={p.name:p for p in root.glob("*.csv")}
     if not files:
         continue
     if arm=="OFF":
         names=subprocess.check_output(["git","-C","spe","ls-tree","--name-only",f"{base}:{base_dir}"],text=True).splitlines()
         ref={n:digest(subprocess.check_output(["git","-C","spe","cat-file","blob",f"{base}:{base_dir}/{n}"])) for n in names if n.endswith(".csv")}
+    elif arm=="OFF_PUBLISHED_ENV":
+        baseline=Path("post-notebook-test/runtime/runs/X_GM_CP_P_SQ")
+        ref={p.name:digest(p.read_bytes()) for p in baseline.glob("*.csv")}
     else:
         ref=expected
     for n in sorted(set(files)|set(ref)):

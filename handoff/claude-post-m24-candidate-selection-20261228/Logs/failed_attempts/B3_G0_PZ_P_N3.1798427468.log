@@ -1,0 +1,61 @@
+B3_G0_PZ_P_N3 exit=1 sec=299 last_year=2046
+GFS NEGATIVE_M05 COMMON_05 SQ
+GFS NEGATIVE_M05 COMMON_05 F
+GFS NEGATIVE_M05 COMMON_05 N3
+regenerated VAT residual C NEGATIVE_M05
+Entered M21 common execute(job) ('BASE', 'C', 'NEGATIVE_M05', 'BACKGROUND')
+Baseline and demand contracts linked 91
+STOP unaccepted year 2047: {'year': 2047, 'iteration': 1800, 'branch': 'CAPACITY', 'cash_fiscal_delta': np.float64(9.258108548237942e-06), 'price_identity_residual': 0.0, 'gdp_residual': np.float64(-1.0379721970821265e-08), 'consumption_residual': np.float64(-7.905782695161179e-09), 'income_residual': np.float64(9.648317700339248e-09), 'expenditure_residual': np.float64(-1.4313172869151458e-08), 'price_index': 1.3789495667741505, 'nominal_tax': np.float64(209.15308690054212), 'public_balance': np.float64(57.69168014987656), 'nfc_room': np.float64(86.00926309294775), 'household_cash_residual': np.float64(-1.843881936025582e-08), 'firm_cash_residual': np.float64(-1.7328503076896595e-08), 'hh_old_cash_residual': np.float64(2.2663228213047637e-25), 'enterprise_tax_residual': np.float64(2.483954375520625e-09), 'credit_controls_residual': 2.3665052140131593e-09, 'external_controls_residual': 2.3665052140131593e-09, 'government_market_residual': 2.3665052140131593e-09, 'insurance_market_residual': np.float64(6.850076061937216e-14), 'boj_receipt_residual': 2.3665052140131593e-09, 'cash_delivery_wedge_residual': np.float64(1.5532698163223623e-08), 'residual_vector': '[-1.0379721970821265e-08, -7.905782695161179e-09, 9.648317700339248e-09, -1.843881936025582e-08, -1.7328503076896595e-08, 2.2663228213047637e-25, 2.483954375520625e-09, 7.207896501881805e-10, 5.445333073339498e-10, 1.7351542425103617e-10, 0.0, 1.31834099192929e-10, 0.0, -7.465672524631373e-11, 0.0, 0.0, -1.848169216901491e-07, 0.0, 9.157386545244707e-14, 2.6365564187370714e-15, 0.0, 0.0, 0.0, 0.0, 0.0, 6.850076061937216e-14, -2.3665052140131593e-09, 1.5532698163223623e-08]'}
+Committed 21 years; trial rows 7689 elapsed=280.025s
+Traceback (most recent call last):
+  File "/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpxfncv9ka/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpxfncv9ka/B3.py", line 184, in run
+    subprocess.run(["python","-B",str(entry),"--repo",str(repo),"--scratch",str(scratch),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--output",str(out)]+(["--representative"] if choice=="BASE" else []),check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python', '-B', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpfl35ap0z/Run.py', '--repo', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job', '--scratch', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 2.
+Traceback (most recent call last):
+  File "/tmp/tmpajnl4jc2/Run.py", line 225, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.out.resolve(), "C")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpajnl4jc2/Run.py", line 211, in run
+    subprocess.run(["python","-B",str(temporary/"B3.py"),"--repo",str(repo),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--scratch",str(scratch),"--out",str(out)],check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python', '-B', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpxfncv9ka/B3.py', '--repo', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job', '--scratch', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmp54napixt/Run.py", line 108, in <module>
+    run(parser.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp54napixt/Run.py", line 98, in run
+    subprocess.run(["python3", "-B", str(entry), "--repo", str(args.repo.resolve()),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--scratch", str(args.scratch.resolve()), "--out", str(args.out.resolve()),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--mode", price], env=env, check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpajnl4jc2/Run.py', '--repo', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job', '--scratch', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 82, in <module>
+    main(parser.parse_args())
+    ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 72, in main
+    subprocess.run(command, check=True, env=dict(os.environ, SPE_B105_PATH=path))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmp54napixt/Run.py', '--repo', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job', '--scratch', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/w/root/runs/X_B3_G0_PZ_P_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.

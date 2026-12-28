@@ -1,0 +1,13 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -1269,6 +1269,10 @@
+                 credit_start = 6 + (4 if CORP_MODE else int(bool(diagnosis or trade_enabled)))
+                 guess[credit_start] = max(0.,guess[credit_start] + abs(seed))
+                 guess[credit_start + 1] = max(0.,guess[credit_start + 1] + abs(seed))
++            if year == 2047 and os.getenv("SPE_POST_DIAG_HH_SEED"):
++                perturbation = float(os.environ["SPE_POST_DIAG_HH_SEED"])
++                guess[3] += perturbation
++                guess[4] -= perturbation
+             if med_overlay:
+                 guess.append(0.)
+             if personal_mode:

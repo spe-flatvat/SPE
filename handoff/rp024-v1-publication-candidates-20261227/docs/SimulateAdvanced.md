@@ -4,7 +4,7 @@
 
 ## 1. Google Colabで開く
 
-[Google Colabを開く](https://colab.research.google.com/) の「ファイル → ノートブックを開く → アップロード」で、同じフォルダの [SPE_QuickStart.ipynb](../public/docs/SPE_QuickStart.ipynb) を指定します。GitHubの公開後は、ノートブックのGitHub URLを「GitHub」タブに貼るか、固定CommitのOpen in Colabリンクを使えます。未公開・限定公開の原本を使う場合は、GitHub上の閲覧・取得権限が必要です。アクセスできない原本があると取得セルで停止します。
+[固定版をColabで開く](https://colab.research.google.com/github/spe-flatvat/SPE/blob/c42185344fda5c9004b79df894cb1e5e113e1ae3/handoff/rp024-v1-publication-candidates-20261227/public/docs/SPE_QuickStart.ipynb) からノートブックを表示できます。アップロードする場合はColabの「ファイル → ノートブックを開く → アップロード」で、同じフォルダの [SPE_QuickStart.ipynb](../public/docs/SPE_QuickStart.ipynb) を指定します。GitHubの公開後は、ノートブックのGitHub URLを「GitHub」タブに貼るか、固定CommitのOpen in Colabリンクを使えます。未公開・限定公開の原本を使う場合は、GitHub上の閲覧・取得権限が必要です。アクセスできない原本があると取得セルで停止します。
 
 「ランタイム → すべてのセルを実行」で、固定版取得、環境確認、複合・−0.5%のSQ/F/N3、CSV比較、独自条件の順に動きます。GPUは不要です。初回はGit原本と環境を取得するため数GBの空き容量を確保してください。目安は数分から十数分で、ColabのCPUとネットワーク次第で延びます。実行が途切れたときはDriveなどへ保存済みの個別CSVとログを確認してください。Colabの一時ディスクだけではセッション終了後に残らない場合があります。
 
@@ -27,6 +27,8 @@ selected = [f"GM_CP_P_{policy}" for policy in ("SQ", "F", "N3")]
 paths = execute([JOBS[case] for case in selected], "public_baseline")
 print(paths["GM_CP_P_SQ"] / "Volume_Measure_Annual.csv")
 ```
+
+確認の目安として、2055年の名目GDPはSQ約831.61、F約799.69、N3約691.18兆円です。Linuxで3ケースの実計算を照合しました。
 
 GMは非労働成長−0.5%、CPは複合危機、Pは本線（M＝医療介護改定を含む）。実行された年次は2026年初期値を含む計算で、公開比較のフロー累計は2027〜2055年です。実際の固定入口は `Repro_Code/repro.sh PKG ROOT JOBS_FILE Config LANES` です。
 

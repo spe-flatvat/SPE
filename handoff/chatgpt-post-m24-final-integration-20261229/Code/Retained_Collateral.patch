@@ -1,0 +1,68 @@
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -288,7 +288,16 @@
+         import NativeCBOps
+         assert choice and liquidity_mode and "government_voluntary" in choice
+         probe, _ = step(dict(x, **choice), session.p, base)
+-        operations, cb = NativeCBOps.plan(x, choice, session.p, base, probe, trial.fin_sector_book)
++        disposals = 0.
++        if os.getenv("SPE_CB_COLLATERAL") == "RETAINED":
++            from NativeDebtRoll import SHARE, enabled
++            if enabled():
++                # Exclude all FIN maturities conservatively because the roll is consolidated.
++                disposals += SHARE * trial.led._open[("FIN", "BOND")][0]
++            disposals += choice["sold_actual"]
++            disposals += (getattr(trial, "f_repay_paid", {}) or {}).get("FIN", 0.)
++            disposals += (getattr(trial, "surplus_paid", {}) or {}).get("FIN", 0.)
++        operations, cb = NativeCBOps.plan(x, choice, session.p, base, probe, trial.fin_sector_book, disposals)
+         x["cash_net_fin"] += sum(value for _, value in operations)
+         x["retention_fin"] -= cb["cb_interest"]
+     import NativePayPolicy   # M24x (default OFF): no new NFC credit to a borrower in arrears
+--- a/NativeCBOps.py
++++ b/NativeCBOps.py
+@@ -22,7 +22,7 @@
+     return bool(facility), bool(purchase)
+ 
+ 
+-def plan(x, choice, p, base, probe, book):
++def plan(x, choice, p, base, probe, book, disposals=0.):
+     facility, purchase = modes()
+     cost = p["liq_min"] + p["leak"]
+     demand = (min(x["demand_hh"], probe["cap_borrower_hh"]) + min(x["demand_nfc"], probe["cap_borrower_nfc"])
+@@ -47,7 +47,9 @@
+         extra = dict(cb_solvent=int(solvent), cb_ceiling_rate=ceiling, cb_ceiling=limit,
+                      cb_need_private=private, cb_need_for_government=max(0., need - private))
+     holdings = max(0., F.get(book, "BANK", "BOND", "A"))
+-    collateral = HAIRCUT_RATIO * holdings
++    retained = os.getenv("SPE_CB_COLLATERAL") == "RETAINED"
++    eligible = max(0., holdings - disposals)
++    collateral = HAIRCUT_RATIO * eligible
+     draw = min(need, collateral) if facility else 0.
+     if conditional:
+         draw = min(draw, limit) if solvent else 0.
+@@ -65,6 +67,12 @@
+         reason = ("NO_SHORTAGE" if need <= 0 else "NOT_SOLVENT" if not solvent else "FULL" if draw >= need - 1e-9 else
+                   "CEILING" if limit <= collateral else "COLLATERAL_LIMIT")
+         extra["cb_collateral_cover"] = collateral - draw
++    if retained:
++        if not conditional or purchase:
++            raise ValueError("Retained collateral requires the conditional facility")
++        pledged = draw / HAIRCUT_RATIO
++        extra.update(cb_bond_disposals_excluded=disposals, cb_collateral_eligible_face=eligible,
++                     cb_collateral_pledged_face=pledged, cb_collateral_unpledged_face=eligible-pledged)
+     return operations, dict(**extra, cb_kind="FACILITY" if facility else "PURCHASE", cb_need=need, cb_eligible_demand=demand,
+                             cb_loan_open=repay, cb_repaid=repay, cb_interest=interest, cb_draw=draw, cb_loan_close=draw,
+                             cb_bought=bought, cb_bank_bonds_open=holdings, cb_collateral_capacity=collateral,
+@@ -81,6 +89,12 @@
+     """Symmetric entries for the accepted year."""
+     facility, purchase = modes()
+     if facility:
++        if "cb_collateral_pledged_face" in result:
++            pledged = result["cb_collateral_pledged_face"]
++            if pledged > F.get(book, "BANK", "BOND", "A") + 1e-8:
++                raise ValueError("Pledged face exceeds accepted closing bank holdings")
++            if abs(result["cb_repaid"] - F.get(book, "BANK", "BOJLOAN", "L")) > 1e-8:
++                raise ValueError("Prior pledge cannot be released without matching loan repayment")
+         change = result["cb_draw"] - result["cb_repaid"]
+         book = F.post(book, [("BANK", "RESERVES", "A", change), ("BANK", "BOJLOAN", "L", change),
+                              ("BOJ", "BOJLOAN", "A", change), ("BOJ", "RESERVES", "L", change)], allow_negative=True)

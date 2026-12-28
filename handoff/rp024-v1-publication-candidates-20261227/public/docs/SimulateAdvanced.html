@@ -1,0 +1,103 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIMULATE｜上級・原本利用型</title><style>*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:#f3f5f7;color:#18232d;font:16px/1.85 system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;overflow-wrap:anywhere}
+header{background:#17364e;color:#fff;padding:16px max(18px,calc((100vw - 900px)/2));font-size:.95rem}
+header a{color:#fff} nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+main{max-width:950px;margin:24px auto;padding:clamp(16px,4vw,44px);background:white;border:1px solid #d9e1e7;border-radius:12px}
+h1,h2,h3,h4{line-height:1.5;color:#17364e}h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-top:0}
+h2{font-size:1.35rem;border-bottom:1px solid #d9e1e7;padding-bottom:8px;margin-top:2.2rem}h3{font-size:1.12rem;margin-top:1.7rem}
+a{color:#075a8b;text-underline-offset:3px}a:focus-visible,.table-scroll:focus-visible{outline:3px solid #e59b18;outline-offset:2px}
+li{margin:.35em 0}p{margin:1em 0}
+.table-scroll{max-width:100%;overflow-x:auto;margin:1.2rem 0;border:1px solid #d9e1e7;border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem;line-height:1.55;margin:0}
+table.wide{min-width:760px}th,td{padding:10px;vertical-align:top;border:1px solid #d9e1e7;text-align:left;overflow-wrap:normal;word-break:normal}
+th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}
+img{max-width:100%;height:auto;display:block;border-radius:8px}figure{margin:0}
+footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}
+@media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.92rem}th,td{padding:8px}header{padding:14px}footer{padding-top:16px}}
+@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}
+.policy-matrix-scroll .policy-matrix{min-width:1050px;table-layout:fixed}
+.policy-matrix th:first-child,.policy-matrix td:first-child{position:sticky;left:0;width:118px;z-index:1;background:#e8eff5;color:#17364e;font-weight:600}
+.policy-matrix thead th:first-child{z-index:2}
+.policy-matrix th,.policy-matrix td{overflow-wrap:anywhere}
+@media screen and (max-width:600px){
+.profile-scroll{overflow:visible;border:0}
+.profile-scroll .policy-profile{display:block;min-width:0;width:100%}
+.policy-profile thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.policy-profile tbody,.policy-profile tr,.policy-profile td{display:block;width:100%;min-width:0}
+.policy-profile tr{margin:0 0 .8rem;border:1px solid #d9e1e7;border-radius:6px;background:#fff}
+.policy-profile tbody tr:nth-child(even){background:#fff}
+.policy-profile td{border:0;border-bottom:1px solid #e8eff5;padding:8px 12px;overflow-wrap:anywhere}
+.policy-profile td:first-child{font-weight:700;background:#e8eff5;color:#17364e;border-radius:5px 5px 0 0}
+.policy-profile td:last-child{border-bottom:0}
+.policy-profile td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#485769;font-size:.8rem}
+}
+@media print{.policy-matrix-scroll .policy-matrix{min-width:0;table-layout:auto}.policy-matrix th:first-child,.policy-matrix td:first-child{position:static;width:auto}}
+
+pre{overflow:auto;padding:14px;background:#edf2f6;border-radius:6px;line-height:1.5}code{font-size:.9em}</style><header>SPE｜初夢版</header><main><h1>SIMULATE｜上級・原本利用型</h1>
+<p>公開準備用。初夢版の比較は現行M24（B0）を使います。B3・B3CBPは診断候補です。金融制約、N3の後半の投資停止、医療の窓口50%近似、年金年齢変更の就業効果未接続などを、モデルの条件として読んでください。</p>
+<h2>1. Google Colabで開く</h2>
+<p><a href="https://colab.research.google.com/">Google Colabを開く</a> の「ファイル → ノートブックを開く → アップロード」で、同じフォルダの <a href="./SPE_QuickStart.ipynb">SPE_QuickStart.ipynb</a> を指定します。GitHubの公開後は、ノートブックのGitHub URLを「GitHub」タブに貼るか、固定CommitのOpen in Colabリンクを使えます。未公開・限定公開の原本を使う場合は、GitHub上の閲覧・取得権限が必要です。アクセスできない原本があると取得セルで停止します。</p>
+<p>「ランタイム → すべてのセルを実行」で、固定版取得、環境確認、複合・−0.5%のSQ/F/N3、CSV比較、独自条件の順に動きます。GPUは不要です。初回はGit原本と環境を取得するため数GBの空き容量を確保してください。目安は数分から十数分で、ColabのCPUとネットワーク次第で延びます。実行が途切れたときはDriveなどへ保存済みの個別CSVとログを確認してください。Colabの一時ディスクだけではセッション終了後に残らない場合があります。</p>
+<h2>2. 取得・環境</h2>
+<table>
+<thead>
+<tr>
+<th>原本</th>
+<th>固定Commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比較CSV・判定台帳</td>
+<td>41c9527c85c7afd6355f8e0b524db9d84d7c0643</td>
+</tr>
+<tr>
+<td>M24atジョブ・コード・入力</td>
+<td>9266075115c45552bc2f370f5f7e429e30007606</td>
+</tr>
+<tr>
+<td>M22実行入口・依存台帳</td>
+<td>9a96881749a195dc739e938c9da17b8ba026c015</td>
+</tr>
+</tbody>
+</table>
+<p>Python 3.12.16、NumPy 2.3.5、pandas 2.2.3、SciPy 1.17.0、openpyxl 3.1.5を確認します。Colabのカーネルが別のPython版なら、uvが固定版の実行用PythonとM22指定依存を別環境に用意します。取得できない場合、同一環境の再現としては進めません。CPUや数値ライブラリの違いで出力差があり得るため、実行した環境と数値差を一緒に記録します。</p>
+<h2>3. 公開条件を実計算する</h2>
+<p>ノートブックの原本取得セルと環境準備セルを実行すると、固定ジョブ行の辞書 <code>JOBS</code> と、固定入口を呼び出す <code>execute</code> が使えます。以下はそのセルと同じ呼び出し方です。</p>
+<pre><code class="language-python">selected = [f&quot;GM_CP_P_{policy}&quot; for policy in (&quot;SQ&quot;, &quot;F&quot;, &quot;N3&quot;)]
+paths = execute([JOBS[case] for case in selected], &quot;public_baseline&quot;)
+print(paths[&quot;GM_CP_P_SQ&quot;] / &quot;Volume_Measure_Annual.csv&quot;)
+</code></pre>
+<p>GMは非労働成長−0.5%、CPは複合危機、Pは本線（M＝医療介護改定を含む）。実行された年次は2026年初期値を含む計算で、公開比較のフロー累計は2027〜2055年です。実際の固定入口は <code>Repro_Code/repro.sh PKG ROOT JOBS_FILE Config LANES</code> です。</p>
+<h2>4. CSVを読み、比較・グラフ・保存する</h2>
+<pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+
+result = pd.concat([collect(case, path) for case, path in paths.items()])
+published = pd.read_csv(B / &quot;Public_Baseline_Annual.csv&quot;)
+for case, series in result.groupby(&quot;case&quot;):
+    official = published[published.case.eq(case)].set_index(&quot;year&quot;)
+    delta = series.nominal_gdp - official.nominal_gdp.reindex(series.index)
+    print(case, &quot;名目GDPの最大差（兆円）&quot;, delta.abs().max())
+    plt.plot(series.index, series.nominal_gdp, label=case)
+
+plt.legend()
+plt.ylabel(&quot;Nominal GDP (JPY trillion)&quot;)
+plt.savefig(WORK / &quot;Nominal_GDP.png&quot;, dpi=140)
+result.to_csv(WORK / &quot;My_Comparison.csv&quot;)
+</code></pre>
+<p>結果フォルダには年次GDP・信用・貸借・現金・反復のCSVが残ります。名目GDPは <code>Volume_Measure_Annual.csv</code> の <code>gdp_nominal</code>、実質GDPは <code>real_gdp_constant_price</code>、家計発生可処分所得は <code>Kernel_ON_Annual.csv</code> の <code>HH_disposable</code>。未払・債務は年末残高です。名目値と実質値、所得の発生と現金受取は区別してください。</p>
+<h2>5. 独自条件と独自検証</h2>
+<pre><code class="language-python">pieces = JOBS[&quot;GM_CP_P_SQ&quot;].split()
+pieces[0] = &quot;CUSTOM_GM025_CP_P_SQ&quot;
+i = next(i for i, token in enumerate(pieces) if token.startswith(&quot;SPE_AC_GROWTH=&quot;))
+pieces[i] = &quot;SPE_AC_GROWTH=-0.0025&quot;
+custom = execute([&quot; &quot;.join(pieces)], &quot;custom&quot;, lanes=1)
+print(collect(pieces[0], custom[pieces[0]]).tail())
+</code></pre>
+<p>ノートブックを最後まで実行すると、この条件も計算されます。独自条件は新規IDに変更し、公開CSVを上書きしません。停止時は <code>runtime/logs</code> とケースの生出力から停止年を確認します。不足年は補間しません。同一条件を比較するときは版、設定、環境、年次範囲を照合し、C13Yと残差は計算完走とは別に確認します。</p>
+<h2>6. ローカルで使う</h2>
+<p>Linuxで同じノートブック、またはコードセルを順に実行できます。Git、Bash、Pythonと数GBの空き容量が必要です。実行場所を固定するには <code>SPE_NOTEBOOK_WORK</code> を設定します。Termuxでのモデル実計算は未検証です。</p>
+<p>記述形式の参照：<a href="https://zenn.dev/daisuke_test/articles/8261d68dbda9f4">日本経済の財政政策シミュレーターをフルスクラッチで作ってみた、§4</a></p>
+</main></html>

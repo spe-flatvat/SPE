@@ -46,8 +46,13 @@ REINVEST_RATE = {k: MIX[k][0]*YIELD["DIRECT"][1] for k in HOLDERS}
 #                        the total limit is unchanged.
 HH_DEMAND = os.getenv("SPE_ROW_FA_HH", "")
 REALLOC = os.getenv("SPE_ROW_FA_REALLOC", "")
+# SPE_ROW_FA_HH_CAP=<share>  with DEMAND, the household purchase wish is bounded by this share of prior-year nominal GDP
+#                            (observed household outward securities investment); 0 or unset = no bound.
+HH_CAP = float(os.getenv("SPE_ROW_FA_HH_CAP", "0") or 0.)
 if HH_DEMAND not in ("", "DEMAND") or REALLOC not in ("", "ON"):
     raise ValueError("SPE_ROW_FA_HH takes DEMAND, SPE_ROW_FA_REALLOC takes ON")
+if not 0. <= HH_CAP <= 1. or (HH_CAP and (not HH_DEMAND or not FA.startswith("GDP:"))):
+    raise ValueError("SPE_ROW_FA_HH_CAP needs SPE_ROW_FA_HH=DEMAND, SPE_ROW_FA=GDP:<share> and a share in [0,1]")
 if (HH_DEMAND or REALLOC) and not ALLOC:
     raise ValueError("SPE_ROW_FA_HH / SPE_ROW_FA_REALLOC need SPE_ROW_FA_ALLOC=SECTOR")
 LEGACY_ITEMS = ("property_income_external_portfolio_equity", "property_income_external_other_investment",
@@ -150,6 +155,8 @@ def prepare(year, opening, settlement_open, financing, floor, nfc_floor=0., lega
         bids = {k: min(WEIGHT.get(k, 0.) * limit, free_by[k]) for k in HOLDERS}
         if HH_DEMAND:
             wish = max(0., opening.get("hh_foreign_demand_prior", 0.))
+            if HH_CAP:
+                wish = min(wish, HH_CAP * max(0., base))
             own = max(bids["HH"], min(wish, free_by["HH"]))
             limit += own - bids["HH"]
             bids["HH"] = own

@@ -86,14 +86,21 @@ def accrue(year, claims, basis, mode, noncash, nfc_cap=None, nfc_plan=None, pass
         targets = [i for i, (p, q, l, a) in enumerate(revised) if p == "CLR" and q in NativeClearing.DOMESTIC
                    and "transfer" not in l and l not in noncash]
         base = sum(revised[i][3] for i in targets)
-        if excess > 1e-12:
+        # D series (default OFF) SPE_DIV_SYMMETRIC=ON: a declaration below the envelope reduces the same recipients, pro rata,
+        # by the same rule as one above it (otherwise the cut is first absorbed by the unallocated clearing surplus).
+        symmetric = os.getenv("SPE_DIV_SYMMETRIC", "")
+        if symmetric not in ("", "ON"):
+            raise ValueError("SPE_DIV_SYMMETRIC must be ON or unset")
+        if symmetric and excess < -1e-12 and base + excess < -1e-9:
+            raise ValueError(("dividend cut above the recipients' claims", year, excess, base))
+        if excess > 1e-12 or (symmetric and excess < -1e-12):
             if base <= 0.:
                 raise ValueError(("no recipient for the dividend above the envelope", year))
             for i in targets:
                 p, q, l, a = revised[i]
                 revised[i] = (p, q, l, a + excess * a / base)
         if passed is not None:
-            passed["excess"] = max(0., excess)
+            passed["excess"] = excess if symmetric else max(0., excess)
     return [r for r in revised if r[-1] > 0.], prepared, max(0., diagnostic_base) * TAX_RATES.get(mode, 0.)
 
 

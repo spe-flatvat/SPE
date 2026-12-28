@@ -1,0 +1,11 @@
+--- /dev/shm/w/root/stages/bank_cb/NativeCBOps.py	2026-12-28 09:54:56.608148046 +0900
++++ handoff/claude-post-m24-candidate-selection-20261228/Runtime_CB_Rate/NativeCBOps.py	2026-12-28 10:01:48.936761066 +0900
+@@ -8,7 +8,7 @@
+ import fin_sector as F
+ from NativeSector import BOJ_PAIR
+ 
+-RATE = .015             # complementary deposit facility rate from 2026-12-21, held constant (assumption)
++RATE = float(os.environ.get("SPE_CB_RATE") or .015)   # default: complementary deposit facility rate 1.5% (assumption); override for sensitivity
+ HAIRCUT_RATIO = .93     # lowest value ratio for government bonds (over 30 years); the model has no maturities (assumption)
+ PURCHASE_CAP = 24.0     # 12 x about 2 trillion yen a month, the announced pace from April 2027, held constant (assumption)
+ 

@@ -1,0 +1,40 @@
+GFS NEGATIVE_M05 COMMON_05 SQ
+GFS NEGATIVE_M05 COMMON_05 F
+GFS NEGATIVE_M05 COMMON_05 N3
+regenerated VAT residual C NEGATIVE_M05
+Entered M21 common execute(job) ('BASE', 'C', 'NEGATIVE_M05', 'BACKGROUND')
+Baseline and demand contracts linked 91
+STOP unaccepted year 2047: {'year': 2047, 'iteration': 1800, 'branch': 'CAPACITY', 'cash_fiscal_delta': np.float64(1.1673268062395437e-05), 'price_identity_residual': 0.0, 'gdp_residual': np.float64(-7.60890088713495e-08), 'consumption_residual': np.float64(9.983466497942572e-09), 'income_residual': np.float64(-5.3608857797371456e-08), 'expenditure_residual': np.float64(-1.0492283308849437e-07), 'price_index': 1.3789493319338428, 'nominal_tax': np.float64(209.15302804422913), 'public_balance': np.float64(57.691632358088526), 'nfc_room': np.float64(86.00995129326003), 'household_cash_residual': np.float64(-1.4732818520712954e-08), 'firm_cash_residual': np.float64(-5.357203747280437e-08), 'hh_old_cash_residual': np.float64(2.1227185173935705e-26), 'enterprise_tax_residual': np.float64(6.614207848087972e-09), 'credit_controls_residual': 4.908400796921342e-09, 'external_controls_residual': 4.908400796921342e-09, 'government_market_residual': 4.908400796921342e-09, 'insurance_market_residual': np.float64(0.0), 'boj_receipt_residual': 4.908400796921342e-09, 'cash_delivery_wedge_residual': np.float64(-2.149440701226482e-08), 'residual_vector': '[-7.60890088713495e-08, 9.983466497942572e-09, -5.3608857797371456e-08, -1.4732818520712954e-08, -5.357203747280437e-08, 2.1227185173935705e-26, 6.614207848087972e-09, 2.0201005312969755e-09, 1.3817125221748938e-09, 4.2192072058355734e-10, 0.0, 0.0, 0.0, 5.044853423896711e-13, 0.0, 0.0, -2.3308814943077093e-07, 0.0, -4.504122246532254e-11, 5.307515486415402e-15, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -4.908400796921342e-09, -2.149440701226482e-08]'}
+Committed 21 years; trial rows 7765 elapsed=623.830s
+Traceback (most recent call last):
+  File "/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmprqp510v8/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+  File "/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmprqp510v8/B3.py", line 184, in run
+    subprocess.run(["python","-B",str(entry),"--repo",str(repo),"--scratch",str(scratch),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpxjcex29b/Run.py', '--repo', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job', '--scratch', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 2.
+Traceback (most recent call last):
+  File "/tmp/tmp2bp7ckjl/Run.py", line 225, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.out.resolve(), "C")
+  File "/tmp/tmp2bp7ckjl/Run.py", line 211, in run
+    subprocess.run(["python","-B",str(temporary/"B3.py"),"--repo",str(repo),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmprqp510v8/B3.py', '--repo', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job', '--scratch', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmp9edqf18u/Run.py", line 108, in <module>
+    run(parser.parse_args())
+  File "/tmp/tmp9edqf18u/Run.py", line 98, in run
+    subprocess.run(["python3", "-B", str(entry), "--repo", str(args.repo.resolve()),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmp2bp7ckjl/Run.py', '--repo', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job', '--scratch', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 82, in <module>
+    main(parser.parse_args())
+  File "/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 72, in main
+    subprocess.run(command, check=True, env=dict(os.environ, SPE_B105_PATH=path))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmp9edqf18u/Run.py', '--repo', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job', '--scratch', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/662fd27edf43/post-diag/runs/X_DIAG_SEED_G0_PZ_P_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.

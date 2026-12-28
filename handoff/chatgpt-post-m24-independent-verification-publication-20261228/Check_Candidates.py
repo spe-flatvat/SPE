@@ -52,7 +52,12 @@ for job in (out/"Jobs.txt").read_text().splitlines():
             cols=[x for x in ["iteration","phase","branch","cash_fiscal_delta","price_identity_residual",
                               "gdp_residual","household_cash_residual","firm_cash_residual","expenditure_residual",
                               "consumption_residual","income_residual","residual_vector"] if x in final]
-            trace.extend(final[cols].tail(120).assign(case=tag,year=int(final.year.iloc[0])).to_dict("records"))
+            tail=final[cols].tail(120).copy()
+            if "residual_vector" in tail:
+                values=tail.pop("residual_vector").map(ast.literal_eval)
+                tail["max_residual"]=values.map(lambda a:max(map(abs,a)))
+                tail["max_residual_position_0based"]=values.map(lambda a:max(range(len(a)),key=lambda j:abs(a[j])))
+            trace.extend(tail.assign(case=tag,year=int(final.year.iloc[0])).to_dict("records"))
         stops.append(dict(case=tag,detail=next((s for s in reversed(message.splitlines()) if "STOP" in s),"See solver logs")))
         continue
     k,v,c=(indexed(name) for name in ("Kernel_ON_Annual","Volume_Measure_Annual","Credit_Annual"))
@@ -108,13 +113,18 @@ for job in (out/"Jobs.txt").read_text().splitlines():
     if "SPE_NFC_DIV=OCF" in job:
         check("dividend_cap_from_prior_cash",div.dividend_declared-expected)
     max_cb=0
+    max_collateral_share=0.0
+    cb_interest_cum=0.0
     if "cb_draw" in c:
         max_cb=float(c.cb_loan_close.max())
+        max_collateral_share=float((c.cb_draw/c.cb_collateral_capacity.replace(0,math.nan)).fillna(0).max())
+        cb_interest_cum=float(c.cb_interest.sum())
         check("CB_loan_roll",c.cb_loan_close-c.cb_loan_open-c.cb_draw+c.cb_repaid)
         check("CB_maturity",c.cb_repaid-c.cb_loan_close.shift().fillna(0))
         check("CB_interest",c.cb_interest-.015*c.cb_loan_open)
         check("CB_ceiling",c.cb_draw-c.cb_ceiling,upper=True)
         check("CB_cap_collateral",c.cb_draw-.93*c.cb_bank_bonds_open,upper=True)
+        check("CB_collateral_end_of_year",c.cb_loan_close-.93*c.bonds_close,upper=True)
         check("CB_solvent",c.cb_draw.where(c.cb_solvent.ne(1),0))
         check("CB_reserve_loan_interest",c.reserves_close-c.reserves_open_proxy.at[2027]-c.cb_loan_close+c.cb_interest.cumsum())
         re_=read("Bank_Reserve_Entries")
@@ -153,7 +163,7 @@ for job in (out/"Jobs.txt").read_text().splitlines():
         return float((results[field]-pub[column].loc[start:end]).sum())
     rows.append(dict(case=tag,status="COMPLETE",last_year=end,C13Y=int(year_count.max()),C13=int(i.iteration.max()),
                      minimum_equity=c.equity_close.min(),max_cb=max_cb,
-                     facility_rate_parameter=c.liq_min_parameter.iloc[0],
+                     reserve_parameter=c.liq_min_parameter.iloc[0],max_cb_collateral_share=max_collateral_share,cb_interest_cum=cb_interest_cum,
                      gov_unpaid_2055=n.payables_close.at[end],social_unpaid_2055=ss.payables_close.at[end],gov_debt_2055=gg.debt_close.at[end],
                      gov_interest_cum=results.gov_interest.sum(),investment_half_years=int((inv<threshold).sum()),
                      investment_zero_years=int(inv.abs().le(1e-8).sum()),
@@ -161,6 +171,8 @@ for job in (out/"Jobs.txt").read_text().splitlines():
                      cash_consumption_reference_gap_B0=sum_gap("hh_consumption_cash_reference","household_consumption_cash_income"),
                      gdp_gap_B0=sum_gap("real_gdp","real_gdp"),dividend_2027=div.at[start,"dividend_declared"],
                      dividend_2055=div.at[end,"dividend_declared"],operating_cash_2026=ocf[2026],
+                     last_positive_dividend_year=next((y for y in reversed(div.index) if div.at[y,"dividend_declared"]>1e-8),None),
+                     capacity_branch_years=int(ordinary.branch.eq("CAPACITY").sum()),
                      f_rebate_and_repayment_paid=pay,f_deferred_2055=deferred))
 for data,name in [(checks,"Independent_Checks.csv"),(hashes,"Independent_Raw_Hashes.csv"),
                   (metrics,"Fixed_Environment_Differences.csv"),(stops,"Stop_Summary.csv"),

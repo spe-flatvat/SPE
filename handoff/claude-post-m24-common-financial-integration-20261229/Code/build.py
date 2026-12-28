@@ -106,6 +106,8 @@ for (arm, case), g in P.groupby(["arm", "case"], sort=False):
                   first_gov_arrears_over_10=first(y.gov_arrears > 10.), first_nfc_arrears_over_1=first(y.arrears_nfc > 1.),
                   first_export_claim_over_50=first(y.export_claim > 50.), first_investment_shortfall_over_1=first(y.inv_wanted - y.inv_financed > 1.)))
 S = pd.DataFrame(S); D = pd.DataFrame(D)
+# share of identified export claims collected in cash, 2027-55 (recovered / (recovered + still outstanding in 2055))
+S["export_recovery_share"] = S.export_recovered_cum / (S.export_recovered_cum + S.export_claim_2055)
 S.to_csv(out / "Case_Summary.csv", index=False); D.to_csv(out / "Drop_Ledger.csv", index=False)
 num = [c for c in S.columns if c not in ("arm", "case", "growth", "crisis", "policy")]
 b = S[S.arm == "B0"].set_index("case")[num]

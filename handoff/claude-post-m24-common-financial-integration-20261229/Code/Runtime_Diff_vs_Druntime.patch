@@ -1,0 +1,108 @@
+diff -ruN -x __pycache__ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/Enterprise.py handoff/claude-post-m24-common-financial-integration-20261229/Runtime/bank_cb/Enterprise.py
+--- handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/Enterprise.py	2026-12-29 01:58:39.201807023 +0900
++++ handoff/claude-post-m24-common-financial-integration-20261229/Runtime/bank_cb/Enterprise.py	2026-12-29 02:04:13.407702102 +0900
+@@ -77,7 +77,9 @@
+                 revised.extend([(payer, payee, label, amount - primary), (payer, payee, KEY, dividend)])
+                 continue
+         revised.append((payer, payee, label, amount))
+-    if nfc_plan is not None:
++    # Common-settlement series: with SPE_DIV_SYMMETRIC=ON the same pass-through also applies without the C1 smoothed plan,
++    # so the existing declaration rule's own changes reach the recipients in both directions.
++    if nfc_plan is not None or os.getenv("SPE_DIV_SYMMETRIC", ""):
+         # A declaration above the amount the clearing envelope was built on is new cash from NFC: it goes to the
+         # recipients of the clearing property income, pro rata (a lower one is handled by the existing final pass).
+         pool, modeled, declared = allocated["NFC"]
+diff -ruN -x __pycache__ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeCBOps.py handoff/claude-post-m24-common-financial-integration-20261229/Runtime/bank_cb/NativeCBOps.py
+--- handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeCBOps.py	2026-12-29 01:58:39.201807023 +0900
++++ handoff/claude-post-m24-common-financial-integration-20261229/Runtime/bank_cb/NativeCBOps.py	2026-12-29 02:04:13.407893302 +0900
+@@ -8,7 +8,9 @@
+ import fin_sector as F
+ from NativeSector import BOJ_PAIR
+ 
+-RATE = .015             # complementary deposit facility rate from 2026-12-21, held constant (assumption)
++RATE = float(os.getenv("SPE_CB_RATE", "") or .015)   # default: complementary deposit facility rate from 2026-12-21, held constant
++if not 0. <= RATE <= .2:                             # SPE_CB_RATE=.0175: basic loan rate (complementary lending facility) from 2026-12-21
++    raise ValueError("SPE_CB_RATE must be in [0,.2]")
+ HAIRCUT_RATIO = .93     # lowest value ratio for government bonds (over 30 years); the model has no maturities (assumption)
+ PURCHASE_CAP = 24.0     # 12 x about 2 trillion yen a month, the announced pace from April 2027, held constant (assumption)
+ 
+diff -ruN -x __pycache__ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeCredit.py handoff/claude-post-m24-common-financial-integration-20261229/Runtime/bank_cb/NativeCredit.py
+--- handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeCredit.py	2026-12-29 01:58:39.201807023 +0900
++++ handoff/claude-post-m24-common-financial-integration-20261229/Runtime/bank_cb/NativeCredit.py	2026-12-29 02:04:13.407954852 +0900
+@@ -196,7 +196,7 @@
+     import NativeBankLiquidity   # post-M24 C2 (default OFF)
+     if NativeBankLiquidity.hqla_on() or NativeBankLiquidity.irr_duration() is not None:
+         from fin_sector import get
+-        if not NativeClosure.on("SPE_BANK_BOOK") or os.getenv("SPE_CB_FACILITY") or os.getenv("SPE_CB_PURCHASE"):
++        if not NativeClosure.on("SPE_BANK_BOOK") or os.getenv("SPE_CB_PURCHASE") or (os.getenv("SPE_CB_FACILITY") and NativeBankLiquidity.hqla_on()):
+             raise ValueError("the bond liquidity basis needs the bank-only book and no central bank operation")
+         x["bank_bonds_open"] = max(0., get(trial.fin_sector_book, "BANK", "BOND", "A"))
+     choice_mode = os.getenv("SPE_CREDIT_CHOICE", "")
+diff -ruN -x __pycache__ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeROWFunding.py handoff/claude-post-m24-common-financial-integration-20261229/Runtime/bank_cb/NativeROWFunding.py
+--- handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeROWFunding.py	2026-12-29 01:58:39.201807023 +0900
++++ handoff/claude-post-m24-common-financial-integration-20261229/Runtime/bank_cb/NativeROWFunding.py	2026-12-29 02:04:13.408200510 +0900
+@@ -49,8 +49,14 @@
+ # SPE_ROW_FA_HH_CAP=<share>  with DEMAND, the household purchase wish is bounded by this share of prior-year nominal GDP
+ #                            (observed household outward securities investment); 0 or unset = no bound.
+ HH_CAP = float(os.getenv("SPE_ROW_FA_HH_CAP", "0") or 0.)
+-if HH_DEMAND not in ("", "DEMAND") or REALLOC not in ("", "ON"):
+-    raise ValueError("SPE_ROW_FA_HH takes DEMAND, SPE_ROW_FA_REALLOC takes ON")
++# Common-settlement series (default OFF) SPE_ROW_FA_HH=WITHIN: the same previous-year demand is bid inside the EXISTING total
++# limit.  What the household bids above its quota reduces the other buyers' bids pro rata, so the limit is never raised.
++# SPE_ROW_FA_HH_PASS=<share> (sensitivity): only this share of the household's extra bid is used to settle export claims.
++HH_PASS = float(os.getenv("SPE_ROW_FA_HH_PASS", "1") or 1.)
++if not 0. <= HH_PASS <= 1. or (HH_PASS != 1. and HH_DEMAND != "WITHIN"):
++    raise ValueError("SPE_ROW_FA_HH_PASS needs SPE_ROW_FA_HH=WITHIN and a share in [0,1]")
++if HH_DEMAND not in ("", "DEMAND", "WITHIN") or REALLOC not in ("", "ON"):
++    raise ValueError("SPE_ROW_FA_HH takes DEMAND or WITHIN, SPE_ROW_FA_REALLOC takes ON")
+ if not 0. <= HH_CAP <= 1. or (HH_CAP and (not HH_DEMAND or not FA.startswith("GDP:"))):
+     raise ValueError("SPE_ROW_FA_HH_CAP needs SPE_ROW_FA_HH=DEMAND, SPE_ROW_FA=GDP:<share> and a share in [0,1]")
+ if (HH_DEMAND or REALLOC) and not ALLOC:
+@@ -87,6 +93,7 @@
+     netting: tuple = ()
+     legacy: float = 0.
+     free: tuple = ()
++    within: tuple = None
+ 
+ 
+ def legacy_income(claims):
+@@ -153,7 +160,20 @@
+                    "NFC": max(0., opening["dep"]["NFC"] + min(0., financing["NFC"]) - max(0., nfc_floor)),
+                    "FIN": max(0., opening["dep"]["FIN"])}
+         bids = {k: min(WEIGHT.get(k, 0.) * limit, free_by[k]) for k in HOLDERS}
+-        if HH_DEMAND:
++        within = None
++        if HH_DEMAND == "WITHIN":
++            quota = dict(bids)
++            wish = max(0., opening.get("hh_foreign_demand_prior", 0.))
++            want = max(bids["HH"], min(wish, free_by["HH"], limit))
++            own = bids["HH"] + HH_PASS * (want - bids["HH"])
++            others = bids["NFC"] + bids["FIN"]
++            allowed = max(0., limit - own)
++            scale = allowed / others if others > allowed else 1.
++            bids = {"HH": own, "NFC": bids["NFC"] * scale, "FIN": bids["FIN"] * scale}
++            within = (("hh_demand_prior", wish), ("fa_limit", limit), ("hh_quota_bid", quota["HH"]), ("hh_bid", own),
++                      ("nfc_quota_bid", quota["NFC"]), ("nfc_bid", bids["NFC"]),
++                      ("fin_quota_bid", quota["FIN"]), ("fin_bid", bids["FIN"]))
++        if HH_DEMAND == "DEMAND":
+             wish = max(0., opening.get("hh_foreign_demand_prior", 0.))
+             if HH_CAP:
+                 wish = min(wish, HH_CAP * max(0., base))
+@@ -187,7 +207,7 @@
+         delta = legacy - opening.get("row_fa_legacy_base", legacy)
+         return dict(settlement_open, dep=deposits), Order(
+             mode, request["qty"], 0. if bid is None else bid["qty"], agreement, reserve, reason,
+-            reserves, netting_of(bonds, delta), legacy, tuple((k, free_by[k]) for k in HOLDERS))
++            reserves, netting_of(bonds, delta), legacy, tuple((k, free_by[k]) for k in HOLDERS), within)
+     if reserve:
+         deposits = dict(settlement_open["dep"])
+         deposits["HH"] -= reserve
+@@ -389,6 +409,8 @@
+             netted=fsum(order.netting), reinvested=fsum(c.get("reinvested", 0.) for c in cohort_rows),
+             legacy_income=order.legacy,
+             legacy_base=opening.get("row_fa_legacy_base", order.legacy))
++        if order.within:
++            result["row_funding"].update(dict(order.within))
+         closing["row_fa_legacy_base"] = opening.get("row_fa_legacy_base", order.legacy)
+ 
+ 

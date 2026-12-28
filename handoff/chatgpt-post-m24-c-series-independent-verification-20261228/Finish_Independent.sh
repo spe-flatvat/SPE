@@ -9,5 +9,7 @@ python "$E/Check_OFF.py" c-run/runs "$E"
 python "$E/Check_C_Series.py" "$D" c-run/runs "$B" "$E"
 python "$E/Compare_C_Series.py" "$E" "$B" post-bundle/post post-run/runs
 python "$E/Audit_Solver_Years.py" c-run/runs "$E"
+python "$E/Compare_Fixed_Solver.py" "$D" "$E"
+python "$E/Audit_Wedge_Endpoints.py" "$D" c-run/runs "$E"
 python "$E/Compare_Seed.py" "$E"
 python "$E/Build_Report.py" "$E"

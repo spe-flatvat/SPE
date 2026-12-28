@@ -149,6 +149,15 @@ for job in dict.fromkeys(line for name in job_names for line in (out/"Config"/na
     prior_nominal=read("Kernel_ON_Annual").set_index("year").gdp_nominal.shift().loc[start:end]
     check("corporate_working_capital_floor_prior_nominal_gdp",
           cf.operating_floor-0.30*367.9669/600*prior_nominal,1e-8)
+    check("corporate_discretionary_opening_deposits",
+          cf.opening_discretionary-(cf.opening-cf.restricted-cf.operating_floor).clip(lower=0),1e-8)
+    check("corporate_self_funds_operating_and_contract_bridge",
+          cf.investment_self_funds-(cf.opening_discretionary+cf.operating_cash-cf.contract_commitments).clip(lower=0),1e-8)
+    row_resource=path/"ROW_Capacity.csv"
+    if row_resource.is_file():
+        rc=indexed("ROW_Capacity")
+        if "cash_reconciliation_residual" in rc:
+            check("ROW_capacity_cash_bridge",rc.cash_reconciliation_residual,1e-8)
     dividend_file=path/"Dividend_Rule_Annual.csv"
     if dividend_file.is_file() and "SPE_NFC_DIV=LINTNER" in job:
         trace_d=indexed("Dividend_Rule_Annual")

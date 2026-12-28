@@ -15,6 +15,13 @@ differences=read("Fixed_Environment_Differences")
 off=read("OFF_Regression")
 boj=read("Prior_BOJLOAN_Correction")
 stats=ledger.status.value_counts().to_dict()
+required_a={f"C3_GM_{scenario}_P_{policy}" for scenario in ("PZ","CP") for policy in ("SQ","F","N3")}
+required_a.update(("C3_G0_PZ_P_N3","C3_GM_NA_P_SQ"))
+required_b={f"{arm}_GM_{scenario}_P_{policy}" for arm in ("C1","C2") for scenario in ("PZ","CP") for policy in ("SQ","F","N3")}
+required_b.update(("C3P_GM_CP_P_SQ","C3R_GM_CP_P_SQ","C1_G0_PZ_P_N3","C2_G0_PZ_P_N3"))
+completed=set(ledger[ledger.status.eq("COMPLETE")].case)
+sample_c=ledger[(ledger.case.str.startswith("C3_"))&~ledger.case.isin(required_a)]
+
 failed=checks[checks.result.eq("FAIL")]
 major=failed[failed.check.eq("C13Y")]
 def metric(arm,condition,name,period="2055"):
@@ -30,7 +37,7 @@ sections=[f"""# SPE C系列 独立検算報告書
 
 ## 実行と独立性
 
-完走 {stats.get("COMPLETE",0)}、STOP {stats.get("STOP",0)}、進行中 {stats.get("IN_PROGRESS",0)}、未実行 {stats.get("NOT_EXECUTED",0)}。OFF対照を含む。[ケース台帳](Case_Ledger.csv)に終了年と反復回数を収載した。未実行ケースは結果集計の対象外。
+完走 {stats.get("COMPLETE",0)}、STOP {stats.get("STOP",0)}、進行中 {stats.get("IN_PROGRESS",0)}、未実行 {stats.get("NOT_EXECUTED",0)}。OFF対照2件・初期値診断1件を含む。優先Aは{len(completed&required_a)}/8件、優先Bは{len(completed&required_b)}/16件が完走。優先Cの追加本線は{int(sample_c.status.eq("COMPLETE").sum())}件が完走した。[ケース台帳](Case_Ledger.csv)に終了年と反復回数を収載した。未実行ケースは結果集計の対象外。
 
 公開固定環境 Python 3.12.16、NumPy 2.3.5、pandas 2.2.3、SciPy 1.17.0を使用。Claude環境 Python 3.13.18、NumPy 2.5.3、pandas 3.0.5、SciPy 1.18.1の系列は差分比較に限った。B0本線24およびB3/B3CBPは先行検算を再利用。B0補足項目の先行CSVは固定納品原本と先行ワークスペース原本を台帳で区別した。後者はハッシュを記録しGDPを照合した。Claude自己検査は独立判定の集計に含めていない。
 
@@ -83,6 +90,18 @@ for t in ("C3_GM_PZ_P_N3","C3_GM_CP_P_N3"):
     z=dividends[dividends.case.eq(t)&dividends.declared.abs().le(1e-8)]
     if not z.empty:
         sections.append(f"- {t} の無配は{len(z)}年。前年税引後利益は{num(z.prior_after_tax.min())}～{num(z.prior_after_tax.max())}兆円、期首預金は{num(z.opening.min())}～{num(z.opening.max())}兆円、運転資金床は{num(z.floor.min())}～{num(z.floor.max())}兆円。同じ状態で床だけを引かなければ、支払上限は{num(z.cap_without_floor.min())}～{num(z.cap_without_floor.max())}兆円。")
+sections.append("")
+for arm in ("B0","B3","B3CBP","C1","C2","C3","C3P"):
+    case="GM_CP_P_F"
+    plan=metric(arm,case,"f_planned_rebate","2027–2055_sum")
+    if pd.notna(plan):
+        refund=metric(arm,case,"f_rebate_cash_paid","2027–2055_sum")
+        repay=metric(arm,case,"f_repayment_paid","2027–2055_sum")
+        deferred=metric(arm,case,"f_deferred_balance")
+        sections.append(f"- 複合Fの{arm}は累計還元予定{num(plan)}兆円、還元現金実払{num(refund)}兆円、返済実払{num(repay)}兆円、2055年度繰延残{num(deferred)}兆円。")
+debt_c3=metric("C3","GM_CP_P_N3","gov_debt")-metric("C3","GM_CP_P_SQ","gov_debt")
+gdp_c3=metric("C3","GM_CP_P_N3","real_gdp")-metric("C3","GM_CP_P_SQ","real_gdp")
+sections.append(f"\n複合C3のN3−SQの2055年度差は政府債務{num(debt_c3)}兆円、実質GDP{num(gdp_c3)}兆円。財政便益と産出の差を別個に評価する。")
 sections.append(f"""
 配当の名目額は前年の確定利益・現金と会社資金計画から独立再計算した。下限を外した感度でも、借入判断側の既存床は残る。投資ゼロと2030年度の半分未満は別集計。家計発生所得・現金受取・実質消費、政府債務・未払・利払、Fの50対50予定・実払・繰延は[対応年次系列](Matched_Annual.csv)、[累計・2055比較](Matched_Summary.csv)。N3とFの対SQ差は[政策差](Policy_Differences.csv)、比較平均は[同一ケース平均](Matched_Means.csv)。
 
@@ -98,7 +117,11 @@ for tag in ("C1_G0_PZ_P_N3","C2_G0_PZ_P_N3","C3_G0_PZ_P_N3","C3_GM_CP_P_F","C3_G
     sections.append(f"- {tag} は {k.status}。終了年 {num(k.last_year)}、C13Y {num(k.C13Y)}、旧C13 {num(k.C13)}。")
 years=read("Solver_Annual_Diagnostics")
 for r in years[(years.case.isin(["C3_GM_CP_P_F","C3_GM_NA_P_SQ"])) & (years.C13Y>1800)].itertuples():
-    sections.append(f"- {r.case} の{r.year}年度は通常{r.ordinary_evaluations}回と探索{r.wedge_evaluations}回。端点の資金・財政差 {r.terminal_cash_fiscal:.4g}、全残差最大 {r.terminal_vector_max:.4g}。")
+    sections.append(f"- {r.case} の{r.year}年度は通常{r.ordinary_evaluations}回と探索{r.wedge_evaluations}回（{r.wedge_phases}）。端点の資金・財政差 {r.terminal_cash_fiscal:.4g}、全残差最大 {r.terminal_vector_max:.4g}。")
+endpoints=read("Solver_Wedge_Endpoints")
+na=endpoints[(endpoints.case=="C3_GM_NA_P_SQ") & (endpoints.origin=="INDEPENDENT_PUBLIC_ENV") & (endpoints.year==2043)]
+if not na.empty:
+    sections.append(f"\n南海SQの2043年度は区間の{len(na)}端点すべてで内側の残差が許容値内だった。ウェッジの残差が許容値内の区間端点は{int(na.outer_wedge_tolerance_met.sum())}件で、その後に結合探索を使用した。内側の収束とウェッジを含む条件の成立を区別できる。[端点ログ](Solver_Wedge_Endpoints.csv)、[固定環境差](Fixed_Solver_Comparison.csv)")
 seed_path=root/"Seed_Diagnostic_Comparison.csv"
 if seed_path.is_file():
     seed=pd.read_csv(seed_path).set_index("year")

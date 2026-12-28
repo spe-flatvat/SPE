@@ -1,0 +1,105 @@
+B3_GM_CP_P_SQ exit=1 sec=119 last_year=2055
+GFS NEGATIVE_M05 COMMON_05 SQ
+GFS NEGATIVE_M05 COMMON_05 F
+GFS NEGATIVE_M05 COMMON_05 N3
+regenerated VAT residual C NEGATIVE_M05
+Entered M21 common execute(job) ('BASE', 'C', 'NEGATIVE_M05', 'BACKGROUND')
+Baseline and demand contracts linked 91
+Committed 30 years; trial rows 2322 elapsed=99.443s
+fatal: not a git repository (or any parent up to mount point /dev)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+Traceback (most recent call last):
+  File "/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpbxl89cns/Run.py", line 215, in run
+    groups.extend(pool.map(execute, pending))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpbxl89cns/Run.py", line 205, in execute
+    dispatch(model, job)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "/dev/shm/w/root/stages/bank_cb/NativeDispatch.py", line 45, in dispatch
+    raise SystemExit(0)
+SystemExit: 0
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpbxl89cns/Run.py", line 266, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.output.resolve(), args.representative)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpbxl89cns/Run.py", line 256, in run
+    integrated.git(repo, "worktree", "remove", "--force", str(root/name))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmphqzljg3r/Integrated.py", line 42, in git
+  File "/usr/local/lib/python3.13/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job', 'worktree', 'remove', '--force', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmphqzljg3r/tree']' returned non-zero exit status 128.
+Traceback (most recent call last):
+  File "/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpi26thg5v/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpi26thg5v/B3.py", line 184, in run
+    subprocess.run(["python","-B",str(entry),"--repo",str(repo),"--scratch",str(scratch),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--output",str(out)]+(["--representative"] if choice=="BASE" else []),check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python', '-B', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpbxl89cns/Run.py', '--repo', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job', '--scratch', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmpyi5i0c3n/Run.py", line 225, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.out.resolve(), "C")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpyi5i0c3n/Run.py", line 211, in run
+    subprocess.run(["python","-B",str(temporary/"B3.py"),"--repo",str(repo),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--scratch",str(scratch),"--out",str(out)],check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python', '-B', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpi26thg5v/B3.py', '--repo', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job', '--scratch', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmpva47bmi9/Run.py", line 108, in <module>
+    run(parser.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpva47bmi9/Run.py", line 98, in run
+    subprocess.run(["python3", "-B", str(entry), "--repo", str(args.repo.resolve()),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--scratch", str(args.scratch.resolve()), "--out", str(args.out.resolve()),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--mode", price], env=env, check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpyi5i0c3n/Run.py', '--repo', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job', '--scratch', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 82, in <module>
+    main(parser.parse_args())
+    ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 72, in main
+    subprocess.run(command, check=True, env=dict(os.environ, SPE_B105_PATH=path))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpva47bmi9/Run.py', '--repo', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job', '--scratch', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/w/root/runs/X_B3_GM_CP_P_SQ/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.

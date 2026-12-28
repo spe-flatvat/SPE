@@ -1,0 +1,601 @@
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/AgentYear.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/AgentYear.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/AgentYear.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/AgentYear.py	2026-12-28 18:59:14.391512172 +0900
+@@ -563,6 +563,8 @@
+         plan = getattr(trial, "gov_plan", None)
+         detail = quote(ledger, opening, trial.cash_state, trial.cash_result, row, plan)
+         trial.cash_result["hh_asset"] = detail
++        if os.getenv("SPE_ROW_FA_HH"):   # D series (default OFF): carried to next year's ROW funding bid
++            trial.cash_state["hh_foreign_demand_prior"] = detail["foreign_demand"]
+         if plan is not None:
+             market = trial.cash_result["government_market"]
+             market["hh_wish"] = detail["bond_approval"]
+@@ -1072,6 +1074,7 @@
+         ss_history, ss_policy_rows = {2026:(1.0,1.0)}, []
+         import NativeSSBurden
+         ss_revision_total, ss_burden_rows = {}, []
++        delivery_rows, dividend_rows = [], []
+         import NativeSSCompare   # M24ap (default OFF)
+         ss_cmp_state, ss_cmp_rows = NativeSSCompare.opening_state(), []
+         ss_basis = NativeSSFinance.Basis(CashBridge.ROOT, CashBridge.SHARES) if NativeSSFinance.enabled() else None
+@@ -1243,6 +1246,26 @@
+                 guess.append(pension_rows[-1]["ins_actual"] if pension_rows else 0.)
+             if cb_mode:
+                 guess.append(cb_rows[-1]["treasury_receipt"] if cb_rows else 0.)
++            import GovDelivery, NativePayPolicy   # post-M24 candidates (default OFF)
++            delivery = None
++            if os.getenv("SPE_NATIVE_FIN") and GovDelivery.on():
++                prior_lines = [r for r in state.cash_result["ledger"] if r[0] == year-1]
++                if not prior_lines:
++                    raise ValueError(("supplier credit needs the previous year's ledger", year))
++                delivery = GovDelivery.ratios(year, prior_lines, state.cash_state["arrears"])
++            dividend_trace = None
++            if NativePayPolicy.dividend_rule() == "FREE" and state.cash_state.get("nfc_ocf_prior") is not None \
++                    and "credit_paid_nfc" in state.rows[-1] and "CFP_maintenance_demand" in state.rows[-1]:
++                cap_free, dividend_trace = NativePayPolicy.free_cash_cap(
++                    state.cash_state["nfc_ocf_prior"], state.cash_state["nfc_capex_prior"], state.rows[-1],
++                    state.cash_state["dep"]["NFC"])
++                state.cash_state["nfc_ocf_prior"] = cap_free
++                dividend_trace.update(year=year, div_cap=cap_free)
++            if NativePayPolicy.dividend_rule() == "LINTNER" and year > 2026:
++                dividend_trace = NativePayPolicy.lintner_plan(
++                    year, state.cash_state["nfc_div_prior"],
++                    corporate_funding_rows[-1] if corporate_funding_rows else None, state.cash_state["dep"]["NFC"])
++                state.cash_state["nfc_div_plan"] = dict(dividend_trace)
+             converged=False
+             opening_receipt=(len(state.rows),len(state.led.flows),state.Kc)
+             hh_trial_restart = os.getenv("SPE_HOUSEHOLD") in ("H1","H3")
+@@ -1367,6 +1390,9 @@
+                     for v in rules.values():
+                         v["consumption_tax"] *= (cp_before+cp_delta)/cp_before
+                     base_adjust+=cp_delta; vat_total+=cp_delta
++                delivery_cut = None
++                if delivery is not None:   # post-M24 A-2 (default OFF): suppliers' delivery, from opening information only
++                    delivery_cut = GovDelivery.apply(rules, delivery)
+                 ss_comp = None
+                 if NativeSSBasis.ledger_on():
+                     if NativeSSFinance.benefit_link_on():
+@@ -1390,7 +1416,11 @@
+                     for v in rules.values():
+                         v["income_tax"] *= max(0., personal_guess) / old_income
+                 if recon_order:   # M24ai (default OFF)
+-                    rules["CENTRAL"]["net_fixed_capital"] += recon_order*(investment_quote if rplan else d)
++                    recon_add = recon_order*(investment_quote if rplan else d)
++                    if delivery is not None:
++                        delivery_cut["cut_capital"] += (1.-delivery["gov_delivery_ratio"])*recon_add
++                        recon_add *= delivery["gov_delivery_ratio"]
++                    rules["CENTRAL"]["net_fixed_capital"] += recon_add
+                 ratio=sum(v["transfer_out"] for v in rules.values())/sum(v["transfer_in"] for v in rules.values())
+                 fiscal={}
+                 taxes=("income_tax","consumption_tax","corporate_tax","other_tax")
+@@ -1906,6 +1936,12 @@
+                 trade_rows.extend(invoices)
+                 del trial.native_trade_trial
+                 trade_roll.extend(dict(entry,year=year) for entry in roll)
++            if delivery is not None:
++                delivery_rows.append(dict(delivery, **trial_values["delivery_cut"]))
++            if dividend_trace is not None:
++                if NativePayPolicy.dividend_rule() == "LINTNER":
++                    dividend_trace = dict(dividend_trace, div_excess_passed=trial.cash_result["dividend_excess_passed"])
++                dividend_rows.append(dividend_trace)
+             if personal_mode:
+                 personal = trial_values["personal"]
+                 settled = settlement(trial.cash_result)
+@@ -2173,7 +2209,7 @@
+                 if recon_order and row["I_gg"] > 0:   # the rebuilt stock is added by the schedule's repair, not twice
+                     gov_cut = math.fsum(v["identified_unfulfilled"]+v["supply_short"] for v in invoices
+                                         if v["payer"]=="GOV" and v["item"].startswith("capex_purchase"))
+-                    recon_nominal = min(recon_order*(investment_quote if rplan else d), row["I_gg"])*max(0., row["I_gg"]-gov_cut)/row["I_gg"]
++                    recon_nominal = min(recon_order*(investment_quote if rplan else d)*(delivery["gov_delivery_ratio"] if delivery is not None else 1.), row["I_gg"])*max(0., row["I_gg"]-gov_cut)/row["I_gg"]
+                     recon_delivered = min(recon_nominal/investment_quote, invest)
+                     invest -= recon_delivered
+                 recon_extra = None
+@@ -2473,6 +2509,11 @@
+             pd.DataFrame(ss_cmp_rows).to_csv(eq/"SS_Compare_Annual.csv",index=False)
+         if ss_burden_rows:
+             pd.DataFrame(ss_burden_rows).to_csv(eq/"SS_Burden_Annual.csv",index=False)
++        if delivery_rows:
++            pd.DataFrame(delivery_rows).to_csv(eq/"Gov_Delivery_Annual.csv",index=False)
++        if dividend_rows:
++            pd.DataFrame(dividend_rows).to_csv(
++                eq/("Dividend_Rule_Annual.csv" if "div_declared" in dividend_rows[0] else "Dividend_Cap_Annual.csv"),index=False)
+         if ss_policy_rows:
+             pd.DataFrame(ss_policy_rows).to_csv(eq/"SS_Policy_Annual.csv",index=False)
+         if ss_basis_rows:
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/CashBridge.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/CashBridge.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/CashBridge.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/CashBridge.py	2026-12-28 18:54:37.128275257 +0900
+@@ -149,9 +149,12 @@
+     if enterprise_mode:
+         from Enterprise import accrue, close
+         import NativePayPolicy   # M24x (default OFF)
+-        nfc_cap = opening.get("nfc_ocf_prior") if NativePayPolicy.dividend_rule() else None
++        nfc_cap = opening.get("nfc_ocf_prior") if NativePayPolicy.dividend_rule() in ("OCF", "FREE") else None
++        nfc_plan, div_passed = None, {}
++        if NativePayPolicy.dividend_rule() == "LINTNER" and year > 2026:
++            nfc_plan = opening["nfc_div_plan"]["div_declared"]
+         settlement_claims, enterprise_accrual, enterprise_tax = accrue(
+-            year, settlement_claims, enterprise_basis, enterprise_mode, noncash, nfc_cap)
++            year, settlement_claims, enterprise_basis, enterprise_mode, noncash, nfc_cap, nfc_plan, div_passed)
+     if clearing_records is not None and year > 2026:   # M24ab (default OFF)
+         settlement_claims, removed = NativeClearing.final(year, settlement_claims, noncash)
+         clearing_records = clearing_records + removed
+@@ -302,7 +305,22 @@
+         import NativePayPolicy
+         if NativePayPolicy.dividend_rule():
+             closing["nfc_ocf_prior"] = NativePayPolicy.operating_cash(result)
++            if NativePayPolicy.dividend_rule() == "FREE":
++                closing["nfc_capex_prior"] = NativePayPolicy.capex_cash(result)
+         result["enterprise_profit"] = close(year, enterprise_accrual, result, opening, closing)
++        if NativePayPolicy.dividend_rule() == "LINTNER":
++            from Enterprise import SCHEMA
++            nfc = [dict(zip(SCHEMA.split(), r)) for r in result["enterprise_profit"] if r[1] == "NFC"][0]
++            earned = nfc["entrepreneurial_profit"] - nfc["tax_accrued"]
++            # Accumulated surplus is a trace only; the opening stock is MOF FY2024 retained earnings (accounting basis).
++            prior = opening.get("nfc_div_prior", {}).get("surplus", 637.5316)
++            closing["nfc_div_prior"] = dict(
++                dividend=nfc["dividend_declared"], profit_after_tax=earned,
++                cash_before_dividend=nfc["deposits_close"] - nfc["deposits_open"]
++                + (nfc["explicit_dividend_paid"] + nfc["explicit_dividend_old_paid"] if year > 2026
++                   else nfc["dividend_declared"]),   # 2026 pays it inside property income
++                surplus=prior + (earned - nfc["dividend_declared"] if year > 2026 else 0.))
++            result["dividend_excess_passed"] = div_passed.get("excess", 0.)
+         result["enterprise_tax_target"] = enterprise_tax
+     if asset_mode:
+         result["domestic_coupon_basis"]=[(year,*r) for r in coupon_basis]
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/Enterprise.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/Enterprise.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/Enterprise.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/Enterprise.py	2026-12-28 19:49:35.408708082 +0900
+@@ -4,6 +4,7 @@
+ import os
+ from functools import lru_cache
+ 
++import NativeClearing
+ from profit_bridge import initial_state, step
+ 
+ SECTORS = ("NFC", "FIN")
+@@ -24,7 +25,7 @@
+                              "gg_interest_direct_holder", "gg_interest_paid"))
+ 
+ 
+-def accrue(year, claims, basis, mode, noncash, nfc_cap=None):
++def accrue(year, claims, basis, mode, noncash, nfc_cap=None, nfc_plan=None, passed=None):
+     """Use actual native claims and preserve the original envelope and counterparties."""
+     div_mode = mode in ("DIV", "JOINT", "WIDE") and year > 2026
+     allocated = {}
+@@ -58,6 +59,10 @@
+             cut = max(0., profile["dividends_declared"] - max(0., nfc_cap))
+             profile = dict(profile, dividends_declared=profile["dividends_declared"] - cut,
+                            retention_accrual=profile["retention_accrual"] + cut)
++        if div_mode and sector == "NFC" and nfc_plan is not None:   # C1 (default OFF): smoothed declaration
++            change = max(0., nfc_plan) - profile["dividends_declared"]
++            profile = dict(profile, dividends_declared=profile["dividends_declared"] + change,
++                           retention_accrual=profile["retention_accrual"] - change)
+         allocated[sector] = (income["dividend_pool"], div, profile["dividends_declared"])
+         prepared.append((sector, x, profile))
+     if not div_mode:
+@@ -72,6 +77,30 @@
+                 revised.extend([(payer, payee, label, amount - primary), (payer, payee, KEY, dividend)])
+                 continue
+         revised.append((payer, payee, label, amount))
++    if nfc_plan is not None:
++        # A declaration above the amount the clearing envelope was built on is new cash from NFC: it goes to the
++        # recipients of the clearing property income, pro rata (a lower one is handled by the existing final pass).
++        pool, modeled, declared = allocated["NFC"]
++        excess = sum(a for p, q, l, a in claims if p == "NFC" and q == "CLR" and l == "property_income_paid")
++        excess = excess * (declared - modeled) / pool if pool else 0.
++        targets = [i for i, (p, q, l, a) in enumerate(revised) if p == "CLR" and q in NativeClearing.DOMESTIC
++                   and "transfer" not in l and l not in noncash]
++        base = sum(revised[i][3] for i in targets)
++        # D series (default OFF) SPE_DIV_SYMMETRIC=ON: a declaration below the envelope reduces the same recipients, pro rata,
++        # by the same rule as one above it (otherwise the cut is first absorbed by the unallocated clearing surplus).
++        symmetric = os.getenv("SPE_DIV_SYMMETRIC", "")
++        if symmetric not in ("", "ON"):
++            raise ValueError("SPE_DIV_SYMMETRIC must be ON or unset")
++        if symmetric and excess < -1e-12 and base + excess < -1e-9:
++            raise ValueError(("dividend cut above the recipients' claims", year, excess, base))
++        if excess > 1e-12 or (symmetric and excess < -1e-12):
++            if base <= 0.:
++                raise ValueError(("no recipient for the dividend above the envelope", year))
++            for i in targets:
++                p, q, l, a = revised[i]
++                revised[i] = (p, q, l, a + excess * a / base)
++        if passed is not None:
++            passed["excess"] = excess if symmetric else max(0., excess)
+     return [r for r in revised if r[-1] > 0.], prepared, max(0., diagnostic_base) * TAX_RATES.get(mode, 0.)
+ 
+ 
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/GovDelivery.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/GovDelivery.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/GovDelivery.py	1970-01-01 09:00:00.000000000 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/GovDelivery.py	2026-12-28 18:54:37.128275257 +0900
+@@ -0,0 +1,75 @@
++"""Post-M24 improvement candidate A-2 (default OFF, not adopted): what suppliers actually deliver to a government that does not pay.
++
++SPE_GOV_DELIVERY=SUPPLIER_CREDIT   purchases of goods, services and capital by the government and the social-security funds are
++                                   delivered only up to what the supplier expects to be paid in the year plus a finite trade credit.
++SPE_GOV_SUPPLIER_CREDIT=<years>    trade-credit limit as a share of one year's orders (assumption, default 0.25).
++Only information of the previous accepted year and the opening unpaid stock is used.  Delivered amounts stay on an accrual basis;
++undelivered amounts are not ordered, not produced, not accrued and not paid.  Wages, transfers, subsidies and interest are not
++deliveries and are left unchanged.  The rule is common to all policies and reads no policy name.
++"""
++import math
++import os
++
++PURCHASES = ("capex_purchase", "gov_supplies_via_producer_aggregate", "ss_inkind_market_purchases",
++             "ss_inkind_nonmarket_provision_via_producer_aggregate")
++GROUPS = dict(gov=("GOV",), ss=("SS", "SS_PEN", "SS_MED", "SS_LTC", "SS_OTH"))
++
++
++def on():
++    v = os.getenv("SPE_GOV_DELIVERY", "")
++    if v not in ("", "SUPPLIER_CREDIT"):
++        raise ValueError("SPE_GOV_DELIVERY must be SUPPLIER_CREDIT or unset")
++    return bool(v)
++
++
++def limit():
++    k = float(os.getenv("SPE_GOV_SUPPLIER_CREDIT", "") or .25)
++    if not (math.isfinite(k) and 0. <= k <= 2.):
++        raise ValueError("SPE_GOV_SUPPLIER_CREDIT out of range")
++    return k
++
++
++def purchase(item):
++    return item.removesuffix("_import_content") in PURCHASES
++
++
++def ratios(year, ledger, arrears):
++    """ledger: previous year's (year, payer, payee, item, accrued, paid); arrears: opening claims with payer, item, out."""
++    out, kappa = dict(year=year), limit()
++    out["supplier_credit_years"] = kappa
++    for name, payers in GROUPS.items():
++        lines = [r for r in ledger if r[1] in payers and purchase(r[3])]
++        order = math.fsum(r[4] for r in lines)
++        paid = math.fsum(r[5] for r in lines)
++        unpaid = math.fsum(x["out"] for x in arrears if x["payer"] in payers and purchase(x["item"]))
++        if order <= 1e-9:
++            share, phi = 1., 1.
++        else:
++            share = min(1., max(0., paid / order))
++            phi = min(1., share + max(0., kappa - unpaid / order))
++        out.update({name + "_prior_orders": order, name + "_prior_paid_share": share,
++                    name + "_opening_unpaid_purchases": unpaid, name + "_delivery_ratio": phi})
++    return out
++
++
++def apply(rules, ratio):
++    """Scale the purchase items of the fiscal rows in place; return the planned amounts that are not ordered."""
++    cut = dict(cut_supplies=0., cut_capital=0., cut_inkind=0.)
++    for scope, v in rules.items():
++        social = scope == "SOCIAL_SECURITY"
++        phi = ratio["ss_delivery_ratio" if social else "gov_delivery_ratio"]
++        if phi >= 1.:
++            continue
++        if v["supplies"] > 0:
++            cut["cut_supplies"] += (1. - phi) * v["supplies"]
++            v["supplies"] *= phi
++        gross = v["depreciation"] + v["net_fixed_capital"]
++        if gross > 0:
++            cut["cut_capital"] += (1. - phi) * gross
++            v["net_fixed_capital"] = phi * gross - v["depreciation"]
++        if social:
++            for key in ("medical", "care"):
++                if v[key] > 0:
++                    cut["cut_inkind"] += (1. - phi) * v[key]
++                    v[key] *= phi
++    return cut
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeBankLiquidity.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeBankLiquidity.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeBankLiquidity.py	1970-01-01 09:00:00.000000000 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeBankLiquidity.py	2026-12-28 18:54:37.128275257 +0900
+@@ -0,0 +1,34 @@
++"""Post-M24 C2 (default OFF).  Which assets the bank liquidity screen counts, and two optional limits on government purchases.
++
++SPE_BANK_LIQ_BASIS=HQLA      liquid assets = reserve proxy + government bonds held by the BANK sector at the opening
++                             (Basel LCR Level 1, no haircut), less encumbrance.  The required ratio itself is unchanged.
++SPE_BANK_GOV_SCREEN=RESERVE  control: government purchases stay limited to what the reserve-only screen would allow
++SPE_BANK_IRR_LIMIT=<years>   sensitivity: bank-held government bonds x duration x 1% <= 20% of capital (domestic standard
++                             of the banking-book interest rate risk test); limits new voluntary government purchases
++"""
++import math
++import os
++
++
++def hqla_on():
++    v = os.getenv("SPE_BANK_LIQ_BASIS", "")
++    if v not in ("", "HQLA"):
++        raise ValueError("SPE_BANK_LIQ_BASIS must be HQLA or unset")
++    return bool(v)
++
++
++def gov_screen_reserve():
++    v = os.getenv("SPE_BANK_GOV_SCREEN", "")
++    if v not in ("", "RESERVE") or (v and not hqla_on()):
++        raise ValueError("SPE_BANK_GOV_SCREEN=RESERVE needs SPE_BANK_LIQ_BASIS=HQLA")
++    return bool(v)
++
++
++def irr_duration():
++    v = os.getenv("SPE_BANK_IRR_LIMIT", "")
++    if not v:
++        return None
++    d = float(v)
++    if not (math.isfinite(d) and 0 < d <= 30):
++        raise ValueError("SPE_BANK_IRR_LIMIT is a duration in years")
++    return d
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeCBOps.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeCBOps.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeCBOps.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeCBOps.py	2026-12-28 18:54:37.128275257 +0900
+@@ -15,7 +15,7 @@
+ 
+ def modes():
+     facility, purchase = os.getenv("SPE_CB_FACILITY", ""), os.getenv("SPE_CB_PURCHASE", "")
+-    if facility not in ("", "ON") or purchase not in ("", "ON") or (facility and purchase):
++    if facility not in ("", "ON", "COND") or purchase not in ("", "ON") or (facility and purchase):
+         raise ValueError("choose at most one central-bank candidate")
+     return bool(facility), bool(purchase)
+ 
+@@ -30,9 +30,25 @@
+     repay = base.get("cb_loan", 0.)
+     interest = RATE * repay
+     need = max(0., cost * demand - (available - repay - interest))
++    conditional = os.getenv("SPE_CB_FACILITY", "") == "COND"   # post-M24 A-1 (default OFF)
++    extra, limit, solvent = {}, None, True
++    if conditional:
++        ceiling = float(os.getenv("SPE_CB_CEILING", "") or .10)
++        scope = os.getenv("SPE_CB_DEMAND", "")
++        if scope not in ("", "PRIVATE") or not 0. <= ceiling <= 1.:
++            raise ValueError("SPE_CB_DEMAND must be PRIVATE or unset, SPE_CB_CEILING in [0,1]")
++        private = max(0., cost * (demand - choice["government_voluntary"]) - (available - repay - interest))
++        if scope:
++            need = private
++        solvent = base["equity"] > 0. and probe["signed_capital_at_screen"] >= -1e-9
++        limit = ceiling * max(0., base["deposits"])
++        extra = dict(cb_solvent=int(solvent), cb_ceiling_rate=ceiling, cb_ceiling=limit,
++                     cb_need_private=private, cb_need_for_government=max(0., need - private))
+     holdings = max(0., F.get(book, "BANK", "BOND", "A"))
+     collateral = HAIRCUT_RATIO * holdings
+     draw = min(need, collateral) if facility else 0.
++    if conditional:
++        draw = min(draw, limit) if solvent else 0.
+     bought = min(need, holdings, PURCHASE_CAP) if purchase else 0.
+     operations = []
+     if facility:
+@@ -43,7 +59,11 @@
+     supplied = draw if facility else bought
+     reason = ("NO_SHORTAGE" if need <= 0 else "FULL" if supplied >= need - 1e-9 else
+               "COLLATERAL_LIMIT" if facility else "ANNUAL_CAP" if bought >= PURCHASE_CAP - 1e-9 else "HOLDINGS_LIMIT")
+-    return operations, dict(cb_kind="FACILITY" if facility else "PURCHASE", cb_need=need, cb_eligible_demand=demand,
++    if conditional:
++        reason = ("NO_SHORTAGE" if need <= 0 else "NOT_SOLVENT" if not solvent else "FULL" if draw >= need - 1e-9 else
++                  "CEILING" if limit <= collateral else "COLLATERAL_LIMIT")
++        extra["cb_collateral_cover"] = collateral - draw
++    return operations, dict(**extra, cb_kind="FACILITY" if facility else "PURCHASE", cb_need=need, cb_eligible_demand=demand,
+                             cb_loan_open=repay, cb_repaid=repay, cb_interest=interest, cb_draw=draw, cb_loan_close=draw,
+                             cb_bought=bought, cb_bank_bonds_open=holdings, cb_collateral_capacity=collateral,
+                             cb_reason=reason)
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeChoice.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeChoice.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeChoice.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeChoice.py	2026-12-28 18:54:37.128275257 +0900
+@@ -97,6 +97,11 @@
+         return allocate([candidates[k] for k in demand], decisions, max(0., liq), max(0., cap),
+                         order=order, fixed_order=fixed, mode=standard)
+ 
++    if market and "gov_rate_risk_room" in x:   # post-M24 sensitivity (default OFF)
++        demand["GOV"] = min(demand["GOV"], x["gov_rate_risk_room"])
++    if market and "gov_reserve_liquidity" in x:   # post-M24 control (default OFF): no liquidity relief for government
++        narrow = plan(x["gov_reserve_liquidity"] + cost * (external+restored), capital)[0]
++        demand["GOV"] = min(demand["GOV"], sum(a["approved"] for a in narrow if a["id"] == "GOV"))
+     result, unused_liq, unused_cap = plan(liquid, capital)
+     alone, _, _ = plan(liquid - p["liq_min"] * sold, capital - p["k_min"]*sold)
+     no_sale = {a["id"]:a for a in alone}
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeCredit.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeCredit.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeCredit.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeCredit.py	2026-12-28 18:54:37.128275257 +0900
+@@ -193,6 +193,12 @@
+         x["cash_net_fin"] -= ext["bank_recovered"]
+         x["other_loans"] += ext["bank_close"]
+         x["foreign_bank_stock"] = ext["bank_close"]
++    import NativeBankLiquidity   # post-M24 C2 (default OFF)
++    if NativeBankLiquidity.hqla_on() or NativeBankLiquidity.irr_duration() is not None:
++        from fin_sector import get
++        if not NativeClosure.on("SPE_BANK_BOOK") or os.getenv("SPE_CB_FACILITY") or os.getenv("SPE_CB_PURCHASE"):
++            raise ValueError("the bond liquidity basis needs the bank-only book and no central bank operation")
++        x["bank_bonds_open"] = max(0., get(trial.fin_sector_book, "BANK", "BOND", "A"))
+     choice_mode = os.getenv("SPE_CREDIT_CHOICE", "")
+     choice = {}
+     if choice_mode:
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativePayPolicy.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativePayPolicy.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativePayPolicy.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativePayPolicy.py	2026-12-28 18:54:37.128275257 +0900
+@@ -71,11 +71,65 @@
+ 
+ def dividend_rule():
+     v = os.getenv("SPE_NFC_DIV", "")
+-    if v not in ("", "OCF"):
+-        raise ValueError("SPE_NFC_DIV must be OCF or unset")
++    if v not in ("", "OCF", "FREE", "LINTNER"):
++        raise ValueError("SPE_NFC_DIV must be OCF, FREE, LINTNER or unset")
+     return v
+ 
+ 
++def lintner_params():
++    """Post-M24 C1 (default OFF).  speed: BOJ WP 05-J-06 (listed firms, about 0.3).  target: FY2024 SNA NFC dividends and
++    withdrawals / (entrepreneurial income - taxes), 37.28 / 61.75 = 0.60, the definition the model itself uses."""
++    speed = _number("SPE_DIV_SPEED", 0.0, 1.0)
++    target = _number("SPE_DIV_TARGET", 0.0, 1.0)
++    floor = os.getenv("SPE_DIV_FLOOR", "")
++    if floor not in ("", "OFF"):
++        raise ValueError("SPE_DIV_FLOOR must be OFF or unset")
++    return (0.3 if speed is None else speed), (0.60 if target is None else target), floor != "OFF"
++
++
++def lintner_plan(year, prior, row, deposit_open):
++    """Dividend declaration of year t from accepted results up to t-1 only (no same-year feedback).
++    D = D(t-1) + speed * (target * max(0, E(t-1)) - D(t-1)), then limited by payable cash:
++    opening deposit + (t-1 cash change before dividends) - operating floor - unfunded maintenance of t-1.
++    2027 keeps D(2026): the 2026 profit of the base ledger is gross of capital consumption and not comparable."""
++    speed, target, use_floor = lintner_params()
++    before = prior["dividend"]
++    goal = target * max(0.0, prior["profit_after_tax"])
++    smooth = before if year <= 2027 else max(0.0, before + speed * (goal - before))
++    # row: corporate funding plan of t-1.  The 2026 base year has none (2027 then has no floor; the cap is far from binding).
++    floor = max(0.0, float(row["operating_floor"])) if use_floor and row else 0.0
++    unfunded = max(0.0, float(row["maintenance_demand"]) - float(row["investment_budget"])) if row else 0.0
++    if year > 2027 and not row:
++        raise ValueError(("dividend rule needs the previous funding plan", year))
++    cap = max(0.0, deposit_open + prior["cash_before_dividend"] - floor - unfunded)
++    declared = min(smooth, cap)
++    return dict(year=year, div_prior=before, profit_after_tax_prior=prior["profit_after_tax"], div_target=goal,
++                div_smoothed=smooth, deposit_open=deposit_open, cash_before_dividend_prior=prior["cash_before_dividend"],
++                operating_floor=floor, maintenance_unfunded_prior=unfunded, payable_cash_cap=cap, div_declared=declared,
++                cash_bound=int(cap < smooth - 1e-9), speed=speed, target_ratio=target,
++                retained_surplus_open=prior["surplus"])
++
++
++def free_cash_cap(operating, capex_cash, row, deposit_open):
++    """Post-M24 A-3 (default OFF).  Dividends of the year <= previous year's operating cash (which already bears the cost of
++    own-account investment) less capital goods actually paid to others, principal repaid, any shortfall of the opening deposit
++    below the operating floor, and replacement (capital maintenance) investment that could not be funded.  Flows only: deposits
++    accumulated earlier are not distributed."""
++    principal = max(0., float(row["credit_paid_nfc"]))
++    unfunded = max(0., float(row["CFP_maintenance_demand"]) - float(row["CFP_investment_budget"]))
++    shortfall = max(0., float(row["CFP_operating_floor"]) - deposit_open)
++    return max(0., operating - capex_cash - principal - shortfall - unfunded), dict(
++        div_operating_cash_prior=operating, div_capex_cash_prior=capex_cash, div_principal_prior=principal,
++        div_maintenance_unfunded_prior=unfunded, div_floor_shortfall=shortfall)
++
++
++def capex_cash(result):
++    """Cash the NFC sector paid to other sectors for capital goods in the settled year (imported content)."""
++    return math.fsum(rest[-1] for rows in (result["ledger"], result["repayments"])
++                     for _, payer, payee, item, *rest in rows
++                     if payer == "NFC" and payee != "NFC" and item.startswith("capex_purchase"))
++
++
+ def operating_cash(result):
+     """NFC cash receipts less cash payments of the settled year, without dividends, capital goods and loan principal."""
+     total = []
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeROWFunding.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeROWFunding.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeROWFunding.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeROWFunding.py	2026-12-28 19:49:35.407310469 +0900
+@@ -38,6 +38,23 @@
+ CASH_RATE = {k: MIX[k][0]*YIELD["DIRECT"][0] + NONDIRECT[k] for k in HOLDERS}
+ REINVEST_RATE = {k: MIX[k][0]*YIELD["DIRECT"][1] for k in HOLDERS}
+ # external property income that the base model already scales with nominal GDP
++# D series (default OFF): who finds the yen for ROW's identified export claims.  Neither creates money: every purchase is
++# paid from the buyer's own opening deposit above its floor.
++# SPE_ROW_FA_HH=DEMAND   the household's own foreign-asset demand of the previous accepted year (HH_Asset_Annual foreign_demand,
++#                        computed by the household asset rule but never executed) is used as its bid when above its quota.
++# SPE_ROW_FA_REALLOC=ON  quota that a holder cannot fill for lack of free cash is taken up by holders with spare free cash;
++#                        the total limit is unchanged.
++HH_DEMAND = os.getenv("SPE_ROW_FA_HH", "")
++REALLOC = os.getenv("SPE_ROW_FA_REALLOC", "")
++# SPE_ROW_FA_HH_CAP=<share>  with DEMAND, the household purchase wish is bounded by this share of prior-year nominal GDP
++#                            (observed household outward securities investment); 0 or unset = no bound.
++HH_CAP = float(os.getenv("SPE_ROW_FA_HH_CAP", "0") or 0.)
++if HH_DEMAND not in ("", "DEMAND") or REALLOC not in ("", "ON"):
++    raise ValueError("SPE_ROW_FA_HH takes DEMAND, SPE_ROW_FA_REALLOC takes ON")
++if not 0. <= HH_CAP <= 1. or (HH_CAP and (not HH_DEMAND or not FA.startswith("GDP:"))):
++    raise ValueError("SPE_ROW_FA_HH_CAP needs SPE_ROW_FA_HH=DEMAND, SPE_ROW_FA=GDP:<share> and a share in [0,1]")
++if (HH_DEMAND or REALLOC) and not ALLOC:
++    raise ValueError("SPE_ROW_FA_HH / SPE_ROW_FA_REALLOC need SPE_ROW_FA_ALLOC=SECTOR")
+ LEGACY_ITEMS = ("property_income_external_portfolio_equity", "property_income_external_other_investment",
+                 "property_income_external_definition_unidentified")
+ TOL = 1e-8
+@@ -136,6 +153,20 @@
+                    "NFC": max(0., opening["dep"]["NFC"] + min(0., financing["NFC"]) - max(0., nfc_floor)),
+                    "FIN": max(0., opening["dep"]["FIN"])}
+         bids = {k: min(WEIGHT.get(k, 0.) * limit, free_by[k]) for k in HOLDERS}
++        if HH_DEMAND:
++            wish = max(0., opening.get("hh_foreign_demand_prior", 0.))
++            if HH_CAP:
++                wish = min(wish, HH_CAP * max(0., base))
++            own = max(bids["HH"], min(wish, free_by["HH"]))
++            limit += own - bids["HH"]
++            bids["HH"] = own
++        if REALLOC:
++            spare = {k: max(0., free_by[k] - bids[k]) for k in HOLDERS}
++            short = max(0., min(need, limit) - fsum(bids.values()))
++            total_spare = fsum(spare.values())
++            if short > 0. and total_spare > 0.:
++                part = min(1., short / total_spare)
++                bids = {k: bids[k] + spare[k] * part for k in HOLDERS}
+         free = fsum(bids.values())
+     request = form_request({}, need, limit if FA else 30., RATE, CURRENCY, MATURITY)
+     holder_resource = need if mode == "IN_KIND" else free
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeReproduction.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeReproduction.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeReproduction.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeReproduction.py	2026-12-28 18:54:37.128275257 +0900
+@@ -22,7 +22,8 @@
+     def accept(self,year,credit,insurance,settlement,credit_params):
+         p=credit_params
+         k=credit
+-        fr=rules.free_liquidity_screen(k["proxy_at_screen"],k["proxy_encumbered"],p["liq_min"],k["deposits_at_screen"])
++        fr=rules.free_liquidity_screen(k["proxy_at_screen"]+k.get("bank_bonds_liquid_at_screen",0.),
++                                       k["proxy_encumbered"],p["liq_min"],k["deposits_at_screen"])
+         new=rules.loan_creation(k["deposits_created"],p["liq_min"],p["leak"])
+         repay=rules.loan_repayment(k["principal_repaid"],p["liq_min"])
+         reserve=rules.reserve_roll(k["reserves_open_proxy"],k["bank_cash_flow"],k["reserve_leak_memo"])
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeUnderwriting.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeUnderwriting.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/NativeUnderwriting.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeUnderwriting.py	2026-12-28 18:54:37.128275257 +0900
+@@ -42,7 +42,7 @@
+                              pure_capacity_approval=test["approved"],pure_capacity_reason=test["reason"],
+                              liquidity_cost=self.liq_cost,capital_cost=self.cap_cost))
+             liq,cap = after_liq,after_cap
+-        if "GOV" not in seen:
++        if "GOV" not in seen and abs(market["fin_actual"]) > TOL:   # zero request has no candidate line
+             raise ValueError("missing government portfolio candidate")
+         equal(liq,choice["meta"]["liquidity_after"])
+         equal(cap,choice["meta"]["capital_after"])
+diff -ruN -x __pycache__ handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/fin_credit.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/fin_credit.py
+--- handoff/claude-m24at-final-credit-closure-20261227/Runtime/bank_cb/fin_credit.py	2026-12-28 18:54:02.920180163 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/fin_credit.py	2026-12-28 18:54:37.128275257 +0900
+@@ -85,10 +85,14 @@
+     signed_liq = s["reserves"] - encumbered - p["liq_min"] * s["deposits"]
+     if ENABLED:
+         signed_liq = free_liquidity_screen(s["reserves"],encumbered,p["liq_min"],s["deposits"])
++    import NativeBankLiquidity   # post-M24 C2 (default OFF)
++    hqla = x.get("bank_bonds_open", 0.) if NativeBankLiquidity.hqla_on() else 0.
++    reserve_only_liq = signed_liq
++    signed_liq += hqla
+     free_liq = max(0.0, signed_liq)
+     if x.get("bank_cb_mode"):
+         from NativeLiquidity import liquidity
+-        free_liq = liquidity(s["reserves"],encumbered,p["liq_min"],s["deposits"],p["leak"])["free"]
++        free_liq = liquidity(s["reserves"]+hqla,encumbered,p["liq_min"],s["deposits"],p["leak"])["free"]
+     screening_reserves, screening_deposits = s["reserves"], s["deposits"]
+     # R - leak*q >= liq_min*(D + q) after executing new credit q.
+     liquidity_cost = p["leak"] + p["liq_min"]
+@@ -101,7 +105,12 @@
+     choice = None
+     if "choice_mode" in x:
+         from NativeChoice import portfolio
+-        raw_liquidity = s["reserves"] - encumbered - p["liq_min"] * s["deposits"]
++        raw_liquidity = s["reserves"] + hqla - encumbered - p["liq_min"] * s["deposits"]
++        if NativeBankLiquidity.gov_screen_reserve():
++            x = dict(x, gov_reserve_liquidity=raw_liquidity - hqla)
++        duration = NativeBankLiquidity.irr_duration()
++        if duration is not None:
++            x = dict(x, gov_rate_risk_room=max(0., 0.20 * max(0., equity_screen) / (duration * 0.01) - x["bank_bonds_open"]))
+         x = dict(x, signed_debt_room=(nfc_limit if partial else p["lev_nfc"] * x["nfc_base"]) - s["loans_nfc"],
+                  debt_nfc_at_screen=s["loans_nfc"], debt_nfc_limit=nfc_limit if partial else p["lev_nfc"] * x["nfc_base"])
+         approved, trace, meta = portfolio(x, p, assets_pre, equity_screen, raw_liquidity,
+@@ -136,7 +145,7 @@
+     if "settled_dividends" in x:
+         # On-us scope: the dividend never left reserves; only the requirement on the new deposit is restored.
+         cash_before_dividend = s["reserves"] + (p["liq_min"] * x["settled_dividends"] if x.get("onus") else x["settled_dividends"])
+-        dividend_liquidity = max(0., cash_before_dividend - encumbered - p["liq_min"] * s["deposits"])
++        dividend_liquidity = max(0., cash_before_dividend + hqla - encumbered - p["liq_min"] * s["deposits"])
+         div_limit = min(div_limit, dividend_liquidity)
+     div_paid = x.get("settled_dividends", div_limit)
+     s["div_payable"] = due_div - div_paid
+@@ -171,6 +180,8 @@
+                    proxy_at_screen=screening_reserves, deposits_at_screen=screening_deposits,
+                    proxy_encumbered=encumbered, liq_min_parameter=p["liq_min"],
+                    external_stock=x.get("foreign_bank_stock",0.),
++                   **({"bank_bonds_liquid_at_screen": hqla, "signed_reserve_only_liquidity": reserve_only_liq}
++                      if NativeBankLiquidity.hqla_on() else {}),
+                    liquidity_cost_parameter=liquidity_cost, leakage_parameter=p["leak"],
+                    retention_for_equity=x["retention_fin"], other_loans=s["other_loans"])
+     if "loss_other_target" in x:

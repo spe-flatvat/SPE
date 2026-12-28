@@ -1,0 +1,87 @@
+diff -ru -x __pycache__ handoff/claude-post-m24-dividend-financial-structure-20261228/Runtime/bank_cb/AgentYear.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/AgentYear.py
+--- handoff/claude-post-m24-dividend-financial-structure-20261228/Runtime/bank_cb/AgentYear.py	2026-12-28 18:54:37.128275257 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/AgentYear.py	2026-12-28 18:59:14.391512172 +0900
+@@ -563,6 +563,8 @@
+         plan = getattr(trial, "gov_plan", None)
+         detail = quote(ledger, opening, trial.cash_state, trial.cash_result, row, plan)
+         trial.cash_result["hh_asset"] = detail
++        if os.getenv("SPE_ROW_FA_HH"):   # D series (default OFF): carried to next year's ROW funding bid
++            trial.cash_state["hh_foreign_demand_prior"] = detail["foreign_demand"]
+         if plan is not None:
+             market = trial.cash_result["government_market"]
+             market["hh_wish"] = detail["bond_approval"]
+diff -ru -x __pycache__ handoff/claude-post-m24-dividend-financial-structure-20261228/Runtime/bank_cb/Enterprise.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/Enterprise.py
+--- handoff/claude-post-m24-dividend-financial-structure-20261228/Runtime/bank_cb/Enterprise.py	2026-12-28 18:54:37.128275257 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/Enterprise.py	2026-12-28 19:49:35.408708082 +0900
+@@ -86,14 +86,21 @@
+         targets = [i for i, (p, q, l, a) in enumerate(revised) if p == "CLR" and q in NativeClearing.DOMESTIC
+                    and "transfer" not in l and l not in noncash]
+         base = sum(revised[i][3] for i in targets)
+-        if excess > 1e-12:
++        # D series (default OFF) SPE_DIV_SYMMETRIC=ON: a declaration below the envelope reduces the same recipients, pro rata,
++        # by the same rule as one above it (otherwise the cut is first absorbed by the unallocated clearing surplus).
++        symmetric = os.getenv("SPE_DIV_SYMMETRIC", "")
++        if symmetric not in ("", "ON"):
++            raise ValueError("SPE_DIV_SYMMETRIC must be ON or unset")
++        if symmetric and excess < -1e-12 and base + excess < -1e-9:
++            raise ValueError(("dividend cut above the recipients' claims", year, excess, base))
++        if excess > 1e-12 or (symmetric and excess < -1e-12):
+             if base <= 0.:
+                 raise ValueError(("no recipient for the dividend above the envelope", year))
+             for i in targets:
+                 p, q, l, a = revised[i]
+                 revised[i] = (p, q, l, a + excess * a / base)
+         if passed is not None:
+-            passed["excess"] = max(0., excess)
++            passed["excess"] = excess if symmetric else max(0., excess)
+     return [r for r in revised if r[-1] > 0.], prepared, max(0., diagnostic_base) * TAX_RATES.get(mode, 0.)
+ 
+ 
+diff -ru -x __pycache__ handoff/claude-post-m24-dividend-financial-structure-20261228/Runtime/bank_cb/NativeROWFunding.py handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeROWFunding.py
+--- handoff/claude-post-m24-dividend-financial-structure-20261228/Runtime/bank_cb/NativeROWFunding.py	2026-12-28 18:54:37.128275257 +0900
++++ handoff/claude-post-m24-d-series-symmetry-20261228/Runtime/bank_cb/NativeROWFunding.py	2026-12-28 19:49:35.407310469 +0900
+@@ -38,6 +38,23 @@
+ CASH_RATE = {k: MIX[k][0]*YIELD["DIRECT"][0] + NONDIRECT[k] for k in HOLDERS}
+ REINVEST_RATE = {k: MIX[k][0]*YIELD["DIRECT"][1] for k in HOLDERS}
+ # external property income that the base model already scales with nominal GDP
++# D series (default OFF): who finds the yen for ROW's identified export claims.  Neither creates money: every purchase is
++# paid from the buyer's own opening deposit above its floor.
++# SPE_ROW_FA_HH=DEMAND   the household's own foreign-asset demand of the previous accepted year (HH_Asset_Annual foreign_demand,
++#                        computed by the household asset rule but never executed) is used as its bid when above its quota.
++# SPE_ROW_FA_REALLOC=ON  quota that a holder cannot fill for lack of free cash is taken up by holders with spare free cash;
++#                        the total limit is unchanged.
++HH_DEMAND = os.getenv("SPE_ROW_FA_HH", "")
++REALLOC = os.getenv("SPE_ROW_FA_REALLOC", "")
++# SPE_ROW_FA_HH_CAP=<share>  with DEMAND, the household purchase wish is bounded by this share of prior-year nominal GDP
++#                            (observed household outward securities investment); 0 or unset = no bound.
++HH_CAP = float(os.getenv("SPE_ROW_FA_HH_CAP", "0") or 0.)
++if HH_DEMAND not in ("", "DEMAND") or REALLOC not in ("", "ON"):
++    raise ValueError("SPE_ROW_FA_HH takes DEMAND, SPE_ROW_FA_REALLOC takes ON")
++if not 0. <= HH_CAP <= 1. or (HH_CAP and (not HH_DEMAND or not FA.startswith("GDP:"))):
++    raise ValueError("SPE_ROW_FA_HH_CAP needs SPE_ROW_FA_HH=DEMAND, SPE_ROW_FA=GDP:<share> and a share in [0,1]")
++if (HH_DEMAND or REALLOC) and not ALLOC:
++    raise ValueError("SPE_ROW_FA_HH / SPE_ROW_FA_REALLOC need SPE_ROW_FA_ALLOC=SECTOR")
+ LEGACY_ITEMS = ("property_income_external_portfolio_equity", "property_income_external_other_investment",
+                 "property_income_external_definition_unidentified")
+ TOL = 1e-8
+@@ -136,6 +153,20 @@
+                    "NFC": max(0., opening["dep"]["NFC"] + min(0., financing["NFC"]) - max(0., nfc_floor)),
+                    "FIN": max(0., opening["dep"]["FIN"])}
+         bids = {k: min(WEIGHT.get(k, 0.) * limit, free_by[k]) for k in HOLDERS}
++        if HH_DEMAND:
++            wish = max(0., opening.get("hh_foreign_demand_prior", 0.))
++            if HH_CAP:
++                wish = min(wish, HH_CAP * max(0., base))
++            own = max(bids["HH"], min(wish, free_by["HH"]))
++            limit += own - bids["HH"]
++            bids["HH"] = own
++        if REALLOC:
++            spare = {k: max(0., free_by[k] - bids[k]) for k in HOLDERS}
++            short = max(0., min(need, limit) - fsum(bids.values()))
++            total_spare = fsum(spare.values())
++            if short > 0. and total_spare > 0.:
++                part = min(1., short / total_spare)
++                bids = {k: bids[k] + spare[k] * part for k in HOLDERS}
+         free = fsum(bids.values())
+     request = form_request({}, need, limit if FA else 30., RATE, CURRENCY, MATURITY)
+     holder_resource = need if mode == "IN_KIND" else free

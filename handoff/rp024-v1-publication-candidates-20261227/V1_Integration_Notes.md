@@ -16,3 +16,7 @@
 
 - 比較JS：条件選択（24本線＋6感度）、26指標、年次表生成をNode.jsの模擬DOMで確認。Chromium実画面は実行ファイル不在で未確認。
 - Notebook：全コードセルの構文、固定台帳読取（代表3条件）、固定Configの起動経路を確認。現環境のPython・NumPy・pandas・SciPyは指定版一致。GitHubへの直接Git取得はTLS証明書エラーで停止したため、新版Notebookの全セル実行・実計算は未実施。Colab実環境も未確認。
+
+## 回収・中断作業再実行（追補）
+
+2026-12-29 09:55:06 JST：固定依存437原本照合、LinuxのNotebook標準実行（RUN_CALC=False）、同じ正式Configの代表3条件実計算が完了。生CSV319/319サイズ・SHA-256一致、GDP年次最大差0。比較HTML 23,400値独立照合PASS。詳細は[回収・再実行報告](receipts/V1_Recovery_Execution_Report_20261229.md)。Google Colab実環境、実ブラウザ表示、中級接続は未確認。

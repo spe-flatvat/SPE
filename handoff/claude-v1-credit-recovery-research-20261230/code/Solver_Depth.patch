@@ -1,0 +1,17 @@
+--- cr/stages/bank_cb/Finance.py	2026-12-29 20:01:51.000000000 +0900
++++ crx3/stages/bank_cb/Finance.py	2026-12-30 03:34:48.245207766 +0900
+@@ -84,8 +84,12 @@
+         x = np.asarray(guess,dtype=float)
+         r = np.asarray(error,dtype=float)
+         standard = x + .35*r
+-        self.x = (self.x + [x])[-5:]
+-        self.residual = (self.residual + [r])[-5:]
++        import os
++        depth = int(os.getenv("SPE_RESEARCH_ANDERSON", "5") or 5)
++        if not 5 <= depth <= 60:
++            raise ValueError("SPE_RESEARCH_ANDERSON must be 5..60")
++        self.x = (self.x + [x])[-depth:]
++        self.residual = (self.residual + [r])[-depth:]
+         if len(self.x) < 5:
+             return standard.tolist()
+         dr = np.diff(self.residual,axis=0).T

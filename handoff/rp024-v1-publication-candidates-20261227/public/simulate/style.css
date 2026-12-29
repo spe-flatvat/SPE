@@ -1,0 +1,27 @@
+:root{font:16px/1.6 system-ui,sans-serif;color:#182e2b;background:#f2f6f5}
+*{box-sizing:border-box}body{margin:0}
+main{max-width:970px;padding:clamp(1rem,5vw,3.5rem);margin:auto}
+header{border-bottom:3px solid #176256;padding-bottom:.6rem;margin-bottom:1.25rem}
+.brand{color:#176256;font-size:.85rem;font-weight:700;letter-spacing:.04em}
+h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.2;margin:.3rem 0}
+form,section{padding:1rem;background:white;border:1px solid #cedbd7;border-radius:12px;margin-bottom:1rem}
+form{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+form p,.actions{grid-column:1/-1;margin:0}
+label{display:grid;gap:.22rem;font-weight:650}
+select,button{font:inherit;min-height:44px;border:1px solid #9bb6ae;border-radius:7px;padding:.35rem .6rem;color:inherit;background:white;max-width:100%}
+button[type=submit],#run{background:#176256;color:white;border-color:#176256}
+button:disabled{opacity:.55}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e39740;outline-offset:2px}
+.note,#condition-note,.key{color:#3e5651;font-size:.9rem}
+summary{cursor:pointer;font-weight:650;padding:.45rem 0}
+pre{overflow:auto;max-height:18rem;background:#edf4f2;padding:.75rem}
+canvas{display:block;width:100%;height:240px} .key span:first-child{color:#13726a}.key span:last-child{color:#9c4f19}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:.38rem .65rem;border-bottom:1px solid #e0e9e6;text-align:right}
+#downloads{display:flex;gap:.4rem .8rem;flex-wrap:wrap}a{color:#176256;overflow-wrap:anywhere}
+@media(max-width:640px){form{grid-template-columns:1fr}canvas{height:210px}}
+
+.hypothesis{grid-column:1/-1;border:1px solid #94b6ac;border-radius:8px;background:#f4faf7;padding:.8rem;display:grid;grid-template-columns:1fr 1fr;gap:.65rem;min-width:0;margin:0}
+.hypothesis legend{font-weight:700;padding:0 .35rem}.hypothesis p{grid-column:1/-1}.hypothesis button{justify-self:start}.hypothesis input{width:100%;font:inherit;min-height:44px;padding:.35rem .6rem;border:1px solid #9bb6ae;border-radius:7px}.hypothesis input:focus-visible{outline:3px solid #e39740;outline-offset:2px}
+@media(max-width:640px){.hypothesis{grid-template-columns:1fr}}
+
+label[hidden] { display: none; }

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE 政策シミュレーション</title>
+<link href="style.css" rel="stylesheet">
+<script defer src="experiment.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><p class="brand">SUZUME PolicyCraft Engine Version 1.0</p><h1>政策シミュレーション</h1>
+<p>標準ケースを選び、仮説を加えて2026〜2055年をこのブラウザで実計算します。</p></header>
+<form id="controls">
+<label>施策<select id="policy" required aria-describedby="policy-note"><option value="SQ">SQ｜現行制度</option><option value="F">F｜FlatVAT</option><option value="N3">N3｜3LineTax</option></select></label>
+<p id="policy-note">SQは現行制度、Fは消費税の広い課税ベースと家計保険料軽減を組み合わせる案、N3は所得課税と年金開始年齢を見直す案です。</p>
+<p>固定経済条件：条件C。非労働技術の成長率を年−0.5%とする背景経路を初期条件に使い、2026年を共通起点とし、2055年までの年次計算には下で選んだ成長率を適用します。成長率は労働投入以外の技術寄与に対する仮定です。</p>
+<label>本線・限定感度<select id="group"><option value="FINAL50">本線｜家計の対外資産追加買付希望のうち輸出債権決済に使う割合50%</option><option value="FINAL100">限定感度｜同100%</option></select></label>
+<label>公開標準の非労働技術成長率<select id="condition"><option value="-0.005">年−0.5%</option><option value="0">年0%</option></select></label>
+<label>リスクイベント<select id="risk" aria-describedby="risk-note"><option value="NONE">平時</option><option value="TAIWAN">台湾有事</option><option value="NANKAI">南海トラフ地震</option><option value="COMPOUND">複合リスク</option></select></label>
+<p id="risk-note">平時は追加イベントなし。台湾有事は貿易・供給への影響、南海トラフ地震は被災と復旧需要、複合リスクは両方を扱います。</p>
+<fieldset class="hypothesis"><legend>利用者の仮説</legend>
+<label>非労働技術成長率（年率 %）<input id="growth" type="number" inputmode="decimal" min="-0.5" max="0.1" step="0.001" aria-describedby="growth-note"></label>
+<p id="growth-note">公開標準 <span id="growth-standard">—</span>。空欄で公開標準を使います。試行範囲は年−0.5〜0.1%。</p>
+<label>復旧費の公的負担配分<select id="share" aria-describedby="share-note"><option value="">公開標準（対象リスクで50%）</option><option value="75">75%</option></select></label>
+<p id="share-note">資金付き復旧の費用のうち公的部門が負担する割合です。平時には適用しません。</p>
+<div id="f-relief-label" hidden><label>Fの家計保険料軽減<select id="f-relief" aria-describedby="f-note"><option value="">公開標準（最大40%・国庫負担）</option><option value="T30">最大30%・国庫負担</option></select></label>
+<p id="f-note">2028年から家計負担分を軽減します。最大軽減率は所得ゼロで、所得500万円まで直線的に縮小します。計算では所得階級別の給与総額を使って集計します。</p></div>
+<div id="n3-corporate-label" hidden><label>N3の法人税率感度<select id="n3-corporate" aria-describedby="n3-note"><option value="">公開標準（モデル実効率21.8%）</option><option value="DIRECT20">モデル実効率20%</option><option value="STAT_RATIO">法定税率比で換算（約14.66%）</option></select></label>
+<p id="n3-note">SNAの企業所得を課税ベースに使うモデル上の実効率です。法定税率比の試算は21.8%に20÷29.74を掛けます。</p></div>
+<button type="button" id="restore">標準値に戻す</button>
+</fieldset>
+<p id="selection"></p>
+<div class="actions"><button id="run" disabled>実計算を開始</button><button type="button" id="stop" disabled>中断</button></div>
+</form>
+<section aria-label="実行状況"><p id="status" role="status">ケースを読み込み中</p><p id="elapsed"></p>
+<p class="note">検証環境の実行は約6〜17分かかりました。端末・通信・同時実行の負荷で変わります。実行開始後に約95 MBのPython・計算資産を読み込みます。通信と端末メモリを使うため、実行中はタブを開いたままにしてください。中断後は最初から再実行できます。実行結果は端末に留まり、必要なCSVを保存できます。同じ設定でも公開標準との数値差や台帳の違いが生じます。STOPや収束に関する記録は詳細診断で確認できます。</p>
+<details><summary>使用する設定とエンジン</summary><pre id="config"></pre></details></section>
+<section id="out" hidden><h2>ブラウザ実計算結果</h2><p id="final-value"></p><p id="comparison"></p>
+<details><summary>この結果の実効設定</summary><pre id="result-config"></pre><a id="config-download" hidden>実行設定を保存</a></details>
+<details><summary>標準との差（年次）</summary><div class="table-wrap"><table><thead><tr><th>年</th><th>実質GDP差</th><th>名目GDP差</th><th>家計所得差</th><th>政府債務差</th></tr></thead><tbody id="delta-rows"></tbody></table></div><p>単位は兆円。差は実計算結果から同じケースの固定標準を引いた値です。</p><a id="delta-download" hidden>年次差分CSVを保存</a></details>
+<p class="note">実質GDPは価格変動を除いた生産額、名目GDPは各年の価格で評価した生産額です。家計可処分所得は税・社会保険料と給付を反映した所得、政府債務は政府の債務残高です。</p>
+<canvas id="chart" aria-label="実質GDPと名目GDPの年次推移" role="img"></canvas><p class="key"><span>実質GDP</span>　<span>名目GDP</span>　（兆円）</p><p><a id="annual-download" hidden>年次要約CSVを保存</a></p>
+<details><summary>経済・家計・財政の年次データ（兆円）</summary><div class="table-wrap"><table>
+<thead><tr><th>年</th><th>実質GDP</th><th>名目GDP</th><th>家計可処分所得</th><th>政府債務</th></tr></thead><tbody id="rows"></tbody>
+</table></div></details><details><summary>詳細診断</summary><pre id="diagnostics"></pre></details><details><summary>個別の生CSV</summary><div id="downloads"></div></details>
+</section>
+</main>
+</body>
+</html>

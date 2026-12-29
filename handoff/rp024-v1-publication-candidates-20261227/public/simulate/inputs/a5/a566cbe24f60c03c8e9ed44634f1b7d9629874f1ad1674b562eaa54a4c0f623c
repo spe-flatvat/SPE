@@ -1,0 +1,23 @@
+{
+  "paths": [["C", "NEGATIVE_M05"], ["C", "BASE_1PCT"], ["A", "NEGATIVE_M05"]],
+  "risks": ["BACKGROUND", "TAIWAN", "NANKAI", "COMPOUND"],
+  "candidate": {
+    "household": true, "vat": 0.25, "supply": {}, "frame": "REGIME",
+    "room": "R2", "multiplier": 1.0, "timing": "ITERATE", "surplus": "OFF", "rate": 0.0
+  },
+  "stages": {
+    "smoke": {"smoke": {}},
+    "A": {"c43_replay": {"vat": 0, "frame": "OFF_FIXED"}, "candidate": {}, "physical_control": {"household": false, "vat": 0, "frame": "CAPOFF"},
+          "c43_vat_off": {"vat": 0, "frame": "CAPOFF"}},
+    "B": {"candidate": {}, "VAT_OFF": {"vat": 0}, "OFF_FIXED": {"frame": "OFF_FIXED"},
+          "REF_FY20": {"frame": "REF_FY20"}, "CAPOFF": {"frame": "CAPOFF"},
+          "GDP_LINK": {"frame": "GDP_LINK"}, "REF_FY19": {"frame": "REF_FY19"},
+          "REF_FY21": {"frame": "REF_FY21"}, "VAT10": {"vat": 0.10}, "VAT50": {"vat": 0.50},
+          "R1": {"room": "R1"}, "MULT17": {"multiplier": 1.7},
+          "LAG": {"timing": "LAG"}, "REDEEM": {"surplus": "REDEEM"},
+          "ASSETS": {"surplus": "ASSETS"}, "SPLIT": {"surplus": "SPLIT"},
+          "RATE1": {"rate": 0.01}, "RATE2": {"rate": 0.02},
+          "SUPPLY": {"supply": {"slack": 0.005, "capacity_absorption": 1.0}}
+    }
+  }
+}

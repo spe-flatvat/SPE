@@ -1,0 +1,50 @@
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -40,6 +40,12 @@
+     params = dict(leak=P0["leak"], k_min=equity_ratio * (1 if mode == "CAPITAL" else .5),
+                   liq_min=liquidity_ratio * (1 if mode == "LIQUIDITY" or os.getenv("SPE_LIQ_STRESS") == "ON" else .5),
+                   existing_credit_frame_on=mode == "FUND", rate_hh=0., rate_nfc=0., rate_dep=0.)
++    diagnostic = os.getenv("SPE_RESEARCH_CAPITAL_RATIO", "")
++    if diagnostic:
++        ratio = float(diagnostic)
++        if not 0.0 < ratio < params["k_min"]:
++            raise ValueError("Research capital ratio must be positive and below the fixed ratio")
++        params["k_min"] = ratio
+     import NativePayPolicy   # M24x (default OFF)
+     NativePayPolicy.bank_params(params)
+     loans = ledger.A["FIN"]["LOAN"]
+--- a/Enterprise.py
++++ b/Enterprise.py
+@@ -31,6 +31,7 @@
+     allocated = {}
+     prepared = []
+     diagnostic_base = 0.
++    fin_retained = 0.
+     for sector in SECTORS:
+         operating, cfc, capex = basis[sector]
+         income = defaultdict(float)
+@@ -63,6 +64,13 @@
+             change = max(0., nfc_plan) - profile["dividends_declared"]
+             profile = dict(profile, dividends_declared=profile["dividends_declared"] + change,
+                            retention_accrual=profile["retention_accrual"] - change)
++        if div_mode and sector == "FIN" and os.getenv("SPE_RESEARCH_FIN_RETAIN"):
++            share = float(os.environ["SPE_RESEARCH_FIN_RETAIN"])
++            if not 0.0 < share <= 1.0:
++                raise ValueError("Research retention share must be in (0, 1]")
++            fin_retained = share * profile["dividends_declared"]
++            profile = dict(profile, dividends_declared=profile["dividends_declared"] - fin_retained,
++                           retention_accrual=profile["retention_accrual"] + fin_retained)
+         allocated[sector] = (income["dividend_pool"], div, profile["dividends_declared"])
+         prepared.append((sector, x, profile))
+     if not div_mode:
+@@ -85,6 +93,10 @@
+         pool, modeled, declared = allocated["NFC"]
+         excess = sum(a for p, q, l, a in claims if p == "NFC" and q == "CLR" and l == "property_income_paid")
+         excess = excess * (declared - modeled) / pool if pool else 0.
++        if os.getenv("SPE_RESEARCH_FIN_RETAIN"):
++            if os.getenv("SPE_DIV_SYMMETRIC") != "ON":
++                raise ValueError("Research retention requires symmetric recipient attribution")
++            excess -= fin_retained
+         targets = [i for i, (p, q, l, a) in enumerate(revised) if p == "CLR" and q in NativeClearing.DOMESTIC
+                    and "transfer" not in l and l not in noncash]
+         base = sum(revised[i][3] for i in targets)

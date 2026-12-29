@@ -1,7 +1,7 @@
 # SPE 共通リスクイベント
 
-**Version:** 0.2  
-**Last Updated:** 2026-12-12
+**Version:** 1.0  
+**Last Updated:** 2026-12-27
 
 ## 1. 目的と適用範囲
 

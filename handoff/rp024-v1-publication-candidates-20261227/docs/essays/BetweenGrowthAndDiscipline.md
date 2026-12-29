@@ -2,8 +2,8 @@
 
 通常版
 
-**Version:** 0.3  
-**Last Updated:** 2026-12-12
+**Version:** 1.0  
+**Last Updated:** 2026-12-27
 
 ## 要旨
 

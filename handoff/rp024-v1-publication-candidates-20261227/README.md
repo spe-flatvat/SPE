@@ -10,6 +10,9 @@
 
 *公開準備中（Version 1.0確定計算・公開承認前）*
 
+**Version:** 1.0  
+**Last Updated:** 2026-12-27
+
 - **READ｜政策を読む** — [施策セット一覧へ](#施策セット)。5つの施策本文、[制度設計の比較](docs/PolicyComparison.md)、共通リスク、個別の制度提言などを読むことができます。
 - **COMPARE｜政策を比較する（初級）** — [確定計算済みの政策比較HTML](public/compare/index.html)。年次推移と累計を選んで比較できます。
 - **SIMULATE｜政策を試す（中級・実計算型）** — ブラウザのPyodide実計算は別担当が最終整備中です。入口は `public/simulate/index.html` に接続予定です。

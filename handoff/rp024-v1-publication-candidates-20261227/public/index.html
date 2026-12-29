@@ -70,10 +70,12 @@ a.entry-card:hover{background:#e2eef5;border-color:#075a8b}
   <span class="entry-key">SIMULATE</span>
   <h3>政策を試す</h3>
   <p>中級・実計算型：ブラウザで対応する条件を変更して計算。<br>上級・原本利用型：Python等で計算原本を利用し独自検証。</p>
-  <span class="entry-state">中級：Pyodide最終整備中</span>
+  <span class="entry-state">中級：検証用公開候補（公開承認前）</span>
+  <p><a href="simulate/index.html">中級・ブラウザ実計算へ</a></p>
   <p><a href="docs/SimulateAdvanced.html">上級・Python／Colab利用案内</a></p>
 </article>
 </div>
+<p class="entry-note"><strong>中級の利用上の注意：</strong>中級は検証用の公開候補です。最新のLinux Chromium代表2条件の計算時間は497.5秒（標準SQ）、538.4秒（改変F）、初期化・依存取得は各19.9秒でした。初回に読み込むリソース本体は約95MB（実際の総通信量とは異なります）。端末・通信環境によって時間や負荷が変わります。現時点ではPCのChromium系ブラウザを推奨し、Android・iPhone実機、最新配信構成によるWebKit完走、全30条件の実行、実際のGitHub Pages配備は未確認です。正式ネイティブ計算との数値・構造同等性は未達であり、中級の結果を確定計算値として扱いません。確定計算値の閲覧はCOMPAREをご利用ください。中級の正式公開可否は別途判断します。</p>
 <p class="entry-intro">SPEでは、政策の内容を読み、共通条件下で計算済みの結果を比較し、さらに自分の仮説に基づいて条件を変更・計算できる環境の整備を進めています。</p>
 <p class="entry-note"><a href="docs/PolicyComparison.html">制度設計の比較・モデルの限界</a>｜<a href="https://github.com/spe-flatvat/SPE/tree/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1">正式計算基盤</a>。公開承認前の確認用です。</p>
 </section>

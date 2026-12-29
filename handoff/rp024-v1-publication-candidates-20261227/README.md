@@ -15,10 +15,12 @@
 
 - **READ｜政策を読む** — [施策セット一覧へ](#施策セット)。5つの施策本文、[制度設計の比較](docs/PolicyComparison.md)、共通リスク、個別の制度提言などを読むことができます。
 - **COMPARE｜政策を比較する（初級）** — [確定計算済みの政策比較HTML](public/compare/index.html)。年次推移と累計を選んで比較できます。
-- **SIMULATE｜政策を試す（中級・実計算型）** — ブラウザのPyodide実計算は別担当が最終整備中です。入口は `public/simulate/index.html` に接続予定です。
+- **SIMULATE｜政策を試す（中級・実計算型）** — [ブラウザ実計算・確認用公開候補](public/simulate/index.html)。条件変更による計算を試せます（正式公開承認前）。
 - **SIMULATE｜上級・原本利用型** — [Python・Colab利用案内](docs/SimulateAdvanced.md)／[正式計算基盤](https://github.com/spe-flatvat/SPE/tree/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1)。
 
 公開承認前の確認用です。計算済みの結果、条件改変による実計算、原本の利用は区別します。
+
+**中級の利用上の注意：** 中級は検証用の公開候補です。最新のLinux Chromium代表2条件の計算時間は497.5秒（標準SQ）、538.4秒（改変F）、初期化・依存取得は各19.9秒でした。初回に読み込むリソース本体は約95MB（実際の総通信量とは異なります）。端末・通信環境によって時間や負荷が変わります。現時点ではPCのChromium系ブラウザを推奨し、Android・iPhone実機、最新配信構成によるWebKit完走、全30条件の実行、実際のGitHub Pages配備は未確認です。正式ネイティブ計算との数値・構造同等性は未達であり、中級の結果を確定計算値として扱いません。確定計算値の閲覧はCOMPAREをご利用ください。中級の正式公開可否は別途判断します。
 
 ## SPEとは
 

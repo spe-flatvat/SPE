@@ -32,3 +32,9 @@
 - [初回停止ログ](receipts/V1_Notebook_ON_First_Attempt.log)（上位実行終了判定）
 - [補完後全コードセル実行ログ](receipts/V1_Notebook_ON_Fixed.log)
 - [319件独立照合台帳](receipts/V1_Notebook_ON_SHA256_Verification.csv)
+
+## Pyodide中級入口接続（追補）
+
+2026-12-29 16:33:41 JST：担当Workの軽量配信候補固定Commit `b239de79a62f175cbaae57faf094a74dacd49ebd` を参照し、README・公開トップから `public/simulate/index.html` への相対リンクを接続。入口自体は固定Commitから取得し、Distribution_SHA256.csv記載のサイズ6590 B・SHA-256 `8d42bb53999c613734f8232c6b5ed95a7269fb0e56c7b62e42ff110489d9075f` と自己照合一致。担当報告の620ファイル全件CUSTODY PASSは担当側結果であり、本作業で全件を再取得・再検証したものではない。配信資産・計算アダプタ・正式モデル・入力・確定計算値は変更なし。
+
+担当報告：GitHub配信385ファイル51,903,956 B、実行時外部取得14ファイル43,227,830 B、初回リソース本体約95.2 MB（総通信量そのものではない）。最新Chromium代表2条件の計算497.5秒（標準SQ）／538.4秒（改変F）、初期化・依存取得各19.9秒。ネイティブとの数値・構造同等性未達、最新WebKit完走・実機・全30条件・GitHub Pages配備未確認。初級COMPAREの確定値閲覧導線・READ及び上級を維持した。中級の正式公開可否は別途Owner判断。RP-024 PENDING／RP-023・旧M19–25 HOLDを維持。

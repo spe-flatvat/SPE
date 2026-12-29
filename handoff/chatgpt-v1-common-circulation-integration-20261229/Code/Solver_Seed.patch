@@ -1,0 +1,9 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -1748,3 +1748,6 @@
+                 guess[0] *= eq_seed
+                 last_update = "SEED"
++            # One diagnostic for the unaccepted ROW-only SQ trial.
++            if os.getenv("SPE_RESEARCH_SEED_YEAR") == str(year):
++                guess[0] *= 0.98
+             initial_guess = guess[:]

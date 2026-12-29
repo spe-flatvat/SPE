@@ -1,74 +1,57 @@
 # SIMULATE｜上級・原本利用型
 
-公開準備用。初夢版の比較は現行M24（B0）を使います。B3・B3CBPは診断候補です。金融制約、N3の後半の投資停止、医療の窓口50%近似、年金年齢変更の就業効果未接続などを、モデルの条件として読んでください。
+Version 1.0（初夢版）公開準備用。正式計算基盤は [固定Commit 5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1](https://github.com/spe-flatvat/SPE/tree/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1) の `engine/m24_v1/` です。本線24条件・限定100%感度6条件が確定済みです。旧B0は研究用固定対照であり正式本線ではありません。
 
-## 1. Google Colabで開く
+## 1. Google Colabで試す
 
-[固定版をColabで開く](https://colab.research.google.com/github/spe-flatvat/SPE/blob/c42185344fda5c9004b79df894cb1e5e113e1ae3/handoff/rp024-v1-publication-candidates-20261227/public/docs/SPE_QuickStart.ipynb) からノートブックを表示できます。アップロードする場合はColabの「ファイル → ノートブックを開く → アップロード」で、同じフォルダの [SPE_QuickStart.ipynb](../public/docs/SPE_QuickStart.ipynb) を指定します。GitHubの公開後は、ノートブックのGitHub URLを「GitHub」タブに貼るか、固定CommitのOpen in Colabリンクを使えます。未公開・限定公開の原本を使う場合は、GitHub上の閲覧・取得権限が必要です。アクセスできない原本があると取得セルで停止します。
+[SPE_QuickStart.ipynb](../public/docs/SPE_QuickStart.ipynb) を取得し、[Google Colab](https://colab.research.google.com/) の「ファイル → ノートブックを開く → アップロード」で開きます。公開固定版確定後は、そのNotebookのGitHub URLをColabのGitHubタブに貼って開くこともできます。
 
-「ランタイム → すべてのセルを実行」で、固定版取得、環境確認、複合・−0.5%のSQ/F/N3、CSV比較、独自条件の順に動きます。GPUは不要です。初回はGit原本と環境を取得するため数GBの空き容量を確保してください。目安は数分から十数分で、ColabのCPUとネットワーク次第で延びます。実行が途切れたときはDriveなどへ保存済みの個別CSVとログを確認してください。Colabの一時ディスクだけではセッション終了後に残らない場合があります。
+Notebookは正式固定版を取得し、Python等の環境を隔離して、計算済み台帳から年次推移を確認した後、明示的に実行フラグを変更して本線の代表3条件を実計算できます。GPUは不要。固定Git依存の取得に読取アクセス、ネットワーク、十分なディスク容量が必要です。実計算には数分以上かかり、初回取得やCPU性能により大きく異なります。Colabの一時ディスクから必要なCSVとログをセッション終了前に保存してください。
 
-## 2. 取得・環境
+**検証状況**：旧B0 NotebookのLinux実行結果はこの改訂版の実行証明ではありません。今回のVersion 1.0 Notebookは構文・固定台帳読取・起動経路を確認する対象であり、Google Colab実環境での全セル実行は未確認です。固定依存環境が取得できない場合は停止し、代替版を固定環境とみなしません。
 
-| 原本 | 固定Commit |
+## 2. 固定環境と原本
+
+| 項目 | 固定版 |
 |---|---|
-| 比較CSV・判定台帳 | 41c9527c85c7afd6355f8e0b524db9d84d7c0643 |
-| M24atジョブ・コード・入力 | 9266075115c45552bc2f370f5f7e429e30007606 |
-| M22実行入口・依存台帳 | 9a96881749a195dc739e938c9da17b8ba026c015 |
+| Python | 3.12.16 |
+| NumPy | 2.3.5 |
+| pandas | 2.2.3 |
+| SciPy | 1.17.0 |
+| 正式基盤 | [5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1](https://github.com/spe-flatvat/SPE/tree/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1) |
+| 確定年次CSV | [Annual_Comparison.csv](https://github.com/spe-flatvat/SPE/blob/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1/Data/Annual_Comparison.csv) |
+| 確定生CSV | [Raw](https://github.com/spe-flatvat/SPE/tree/b89f42059660db3952b0901e191f758e4749a551/handoff/chatgpt-post-m24-final-integration-20261229/Raw) |
 
-Python 3.12.16、NumPy 2.3.5、pandas 2.2.3、SciPy 1.17.0、openpyxl 3.1.5を確認します。Colabのカーネルが別のPython版なら、uvが固定版の実行用PythonとM22指定依存を別環境に用意します。取得できない場合、同一環境の再現としては進めません。CPUや数値ライブラリの違いで出力差があり得るため、実行した環境と数値差を一緒に記録します。
+GNU Bash、Git、patch、tar、coreutils、findutilsを使用します。GitHub固定依存を取得できるLinux環境を前提とします。設定は `Config/Main.txt` と `Config/Sensitivity.txt` に固定され、依存の固定SHAは `M22/Pins.txt` に記載されています。
 
-## 3. 公開条件を実計算する
+## 3. Linuxから正式基盤を実行
 
-ノートブックの原本取得セルと環境準備セルを実行すると、固定ジョブ行の辞書 `JOBS` と、固定入口を呼び出す `execute` が使えます。以下はそのセルと同じ呼び出し方です。
+作業用の新規ディレクトリを使い、正式固定Commitを取得してengineのみ展開します。既存作業を上書きしません。
 
-```python
-selected = [f"GM_CP_P_{policy}" for policy in ("SQ", "F", "N3")]
-paths = execute([JOBS[case] for case in selected], "public_baseline")
-print(paths["GM_CP_P_SQ"] / "Volume_Measure_Annual.csv")
+```sh
+git init --bare spe-v1-source.git
+git -C spe-v1-source.git fetch --depth=1 https://github.com/spe-flatvat/SPE.git 5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1
+git -C spe-v1-source.git archive FETCH_HEAD engine/m24_v1 | tar -xf -
+python -m venv spe-v1-venv
+. spe-v1-venv/bin/activate
+python -m pip install -r engine/m24_v1/requirements.txt
+bash engine/m24_v1/run.sh setup "$PWD/v1-smoke"
+bash engine/m24_v1/run.sh main "$PWD/v1-main" 4
+bash engine/m24_v1/run.sh sensitivity "$PWD/v1-sensitivity" 2
 ```
 
-確認の目安として、2055年の名目GDPはSQ約831.61、F約799.69、N3約691.18兆円です。Linuxで3ケースの実計算を照合しました。
+Python 3.12.16を事前に用意してください。各実行先は未作成のディレクトリとします。mainは24条件、sensitivityは6条件を実行し、`runs/` と `logs/` に結果を出力します。代表実行はNotebook内で正式Configの3行を選び、新規runtimeへ `run.sh setup` を実施してから正式 `Run_Cases.sh` を使用します。
 
-GMは非労働成長−0.5%、CPは複合危機、Pは本線（M＝医療介護改定を含む）。実行された年次は2026年初期値を含む計算で、公開比較のフロー累計は2027〜2055年です。実際の固定入口は `Repro_Code/repro.sh PKG ROOT JOBS_FILE Config LANES` です。
+## 4. 出力の比較と独自条件
 
-## 4. CSVを読み、比較・グラフ・保存する
+固定台帳には本線50%の24系列、100%感度6系列、研究用B0対照24系列が収録されています。平時=PZ、台湾=TW、南海=NA、複合=CP。G0=非労働成長率0%、GM=−0.5%。2026年は共通基準年、比較ページの累計は2027〜2055年です。Notebookでは本線の複合・−0.5%の年次値を参照し、新規実行は固定設定の代表例とします。
 
-```python
-import pandas as pd
-import matplotlib.pyplot as plt
+独自条件の実験は正式Configのコピーを変更して別のruntimeに実行してください。公開固定値と改変値は区別し、設定・ログ・出力CSVを保存します。任意入力が有効とは限らず、非収束・中断・欠損を補完して結果とみなさないでください。符号・単位・実質／名目・発生／実払を区別し、政府債務と未払を混同しないこと。実質GDPの比較には `Volume_Measure_Annual.csv` の `real_gdp_constant_price` を用います。
 
-result = pd.concat([collect(case, path) for case, path in paths.items()])
-published = pd.read_csv(B / "Public_Baseline_Annual.csv")
-for case, series in result.groupby("case"):
-    official = published[published.case.eq(case)].set_index("year")
-    delta = series.nominal_gdp - official.nominal_gdp.reindex(series.index)
-    print(case, "名目GDPの最大差（兆円）", delta.abs().max())
-    plt.plot(series.index, series.nominal_gdp, label=case)
+## 5. 利用上の限界と参照
 
-plt.legend()
-plt.ylabel("Nominal GDP (JPY trillion)")
-plt.savefig(WORK / "Nominal_GDP.png", dpi=140)
-result.to_csv(WORK / "My_Comparison.csv")
-```
+A＋B＋民間信用向けC、追加需要対日支払比率50%は共通の仮定で実証的最適値ではありません。銀行制約による信用・投資停止や家計消費減少、N3の医療窓口50%近似、年金年齢変更の就業効果未接続等が残ります。Fの現金還付・実払追加償還0は自由資金不足による繰延の結果で、政策撤回ではありません。モデルは将来予測・政策効果保証ではありません。
 
-結果フォルダには年次GDP・信用・貸借・現金・反復のCSVが残ります。名目GDPは `Volume_Measure_Annual.csv` の `gdp_nominal`、実質GDPは `real_gdp_constant_price`、家計発生可処分所得は `Kernel_ON_Annual.csv` の `HH_disposable`。未払・債務は年末残高です。名目値と実質値、所得の発生と現金受取は区別してください。
-
-## 5. 独自条件と独自検証
-
-```python
-pieces = JOBS["GM_CP_P_SQ"].split()
-pieces[0] = "CUSTOM_GM025_CP_P_SQ"
-i = next(i for i, token in enumerate(pieces) if token.startswith("SPE_AC_GROWTH="))
-pieces[i] = "SPE_AC_GROWTH=-0.0025"
-custom = execute([" ".join(pieces)], "custom", lanes=1)
-print(collect(pieces[0], custom[pieces[0]]).tail())
-```
-
-ノートブックを最後まで実行すると、この条件も計算されます。独自条件は新規IDに変更し、公開CSVを上書きしません。停止時は `runtime/logs` とケースの生出力から停止年を確認します。不足年は補間しません。同一条件を比較するときは版、設定、環境、年次範囲を照合し、C13Yと残差は計算完走とは別に確認します。
-
-## 6. ローカルで使う
-
-Linuxで同じノートブック、またはコードセルを順に実行できます。Git、Bash、Pythonと数GBの空き容量が必要です。実行場所を固定するには `SPE_NOTEBOOK_WORK` を設定します。Termuxでのモデル実計算は未検証です。
-
-記述形式の参照：[日本経済の財政政策シミュレーターをフルスクラッチで作ってみた、§4](https://zenn.dev/daisuke_test/articles/8261d68dbda9f4)
+- [施策セットの比較・計算条件](PolicyComparison.md)
+- [正式計算基盤の説明](https://github.com/spe-flatvat/SPE/tree/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1)
+- [トップへ戻る](../README.md)

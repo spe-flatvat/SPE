@@ -1,0 +1,18 @@
+# RP-024 Version 1.0 公開候補統合記録
+
+2026-12-29 JST｜RP-024 PENDING / PUBLICATION PREPARATION
+
+- 正式main：`5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1`、`engine/m24_v1/`。
+- 確定計算：`21882d6961c67abf0a6af2b65a1ef1c31611d02d`、生CSV：`b89f42059660db3952b0901e191f758e4749a551`、保全：`f1520fc5b5185c7c0daf0a30d9ddcc26b72e6d38`。
+- 裁定：`de4b0200f1d6c2261f214e209b114692a9111ef5`。公開承認とは別。
+- 旧公開候補の構成・政策本文・バナーを維持。比較HTMLを正式本線と限定100%感度へ切替、旧B0表示を正式値として流用しない。
+- 公式年次CSV1,620行は最終候補年次CSVの対応行と全項目一致。本線・感度900行、B0対照720行。公開比較の名目GDPは固定生CSVのVolume_Measure_Annual.gdp_nominal（2027〜2055）、2026年はKernel_ON_Annual.gdp_nominal。30系列×29年について実質GDP、実質・名目市場消費も公式年次CSVと照合。社会保険料等の補足はKernel_ON_Annualの列による。カーネル内部real_gdpと固定価格real_gdp_constant_priceを混同しない。
+- 初級比較：`public/compare/index.html`。初期表示は仮置き。2027〜2055年累計、実質・名目、発生・現金、残高・フローを区分する。
+- 上級：`docs/SimulateAdvanced.md`、`public/docs/SimulateAdvanced.html`、`public/docs/SPE_QuickStart.ipynb` を正式engineへ切替。NotebookのColab実環境による全実行未確認。旧B0のLinux実行を新Notebookの実行証明にしない。
+- 中級：別担当 `public/simulate/index.html`。この更新ではその配下に変更を行わない。実ファイル接続は担当納品後確認。
+- この作業は文書・公開UIの切替であり、新規30条件実計算、全生CSVの独立検算、正式公開承認ではない。RP-023／旧M19–25 HOLD維持。
+
+## 今回の動作確認
+
+- 比較JS：条件選択（24本線＋6感度）、26指標、年次表生成をNode.jsの模擬DOMで確認。Chromium実画面は実行ファイル不在で未確認。
+- Notebook：全コードセルの構文、固定台帳読取（代表3条件）、固定Configの起動経路を確認。現環境のPython・NumPy・pandas・SciPyは指定版一致。GitHubへの直接Git取得はTLS証明書エラーで停止したため、新版Notebookの全セル実行・実計算は未実施。Colab実環境も未確認。

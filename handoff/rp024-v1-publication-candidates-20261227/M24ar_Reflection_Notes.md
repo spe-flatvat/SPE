@@ -1,3 +1,5 @@
+> 2026-12-29追記：本記録はM24ar候補段階の履歴。正式計算基盤・公開候補の現時点の説明は [V1_Integration_Notes.md](V1_Integration_Notes.md) を参照。以下の旧候補値・検査状態をVersion 1.0確定結果として使用しない。
+
 # SPE RP-024｜M24ar限定文書反映準備・引継ぎノート
 
 Status: LIMITED DOCUMENT PREPARATION / RP-024 PENDING / CANDIDATE ONLY / NO PUBLICATION OR FORMAL ACCEPTANCE

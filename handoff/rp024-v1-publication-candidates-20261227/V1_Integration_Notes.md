@@ -24,3 +24,11 @@
 ## Version 1.0文書表記・C3承認裁定反映（追補）
 
 2026-12-29 10:04:05 JST：C3贈与税40%のOwner裁定（2026-12-27 11:09:53 JST、RP-024-C3-GIFT-20261227-110953）及び指定更新日を反映。公開対象15文書（README／公開トップを含む）についてMarkdown・HTML各15件のVersion 1.0及びLast Updated: 2026-12-27を統一。C3概要・税率区分・本文及び施策比較の贈与税未定義記述を修正。相続税30%及び既に反映済みのC3消費税標準移行経路（2026-12-27 09:58:05 JST、RP-024-C3-TAX-20261227-095805）、その他の政策規則・計算データは変更していない。公開承認前の候補である。
+
+## 上級Notebook実計算ONの限定補完・実行（追補）
+
+2026-12-29 14:34:21 JST：初回の新規隔離環境では既定requirementsの導入及び固定437原本照合に成功したが、固定財政源のExcel読取時に `ModuleNotFoundError: No module named 'openpyxl'` を確認しSQ・F・N3全件exit=1。正式mainの依存定義は未改変のまま、利用者向けNotebook及びLinux案内に実績環境と同一の openpyxl 3.1.5／et-xmlfile 2.0.0 の導入を追加した。Python 3.12.16、NumPy 2.3.5、pandas 2.2.3、SciPy 1.17.0は指定版のまま。修正版のNotebook全コードセルをLinuxで順次実行（RUN_CALC指定のみTrueに切替、実行コードは他に変更なし）、437固定源照合、代表SQ/F/N3のexit=0（209/215/191秒）、最終GDP比較セルまでPASS。浮動小数の表示上の最大差5.684341886080802e-14兆円、生CSV319/319全件は固定台帳のSHA-256・サイズと完全一致。既存確定原本・政策規則・正式mainに変更なし。Colab実環境、ブラウザ実画面、中級接続は未確認。Chromium本体の追加取得もHTTP 403により失敗。
+
+- [初回停止ログ](receipts/V1_Notebook_ON_First_Attempt.log)（上位実行終了判定）
+- [補完後全コードセル実行ログ](receipts/V1_Notebook_ON_Fixed.log)
+- [319件独立照合台帳](receipts/V1_Notebook_ON_SHA256_Verification.csv)

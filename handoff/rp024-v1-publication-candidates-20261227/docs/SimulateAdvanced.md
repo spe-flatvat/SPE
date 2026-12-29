@@ -8,7 +8,7 @@ Version 1.0（初夢版）公開準備用。正式計算基盤は [固定Commit 
 
 Notebookは正式固定版を取得し、Python等の環境を隔離して、計算済み台帳から年次推移を確認した後、明示的に実行フラグを変更して本線の代表3条件を実計算できます。GPUは不要。固定Git依存の取得に読取アクセス、ネットワーク、十分なディスク容量が必要です。実計算には数分以上かかり、初回取得やCPU性能により大きく異なります。Colabの一時ディスクから必要なCSVとログをセッション終了前に保存してください。
 
-**検証状況**：Version 1.0 NotebookのLinux標準実行（RUN_CALC=False、正式版取得・固定台帳読取）は成功しました。同じ固定環境・公式入口で代表3条件を別途実計算し、生CSV319/319件が固定照合台帳と実バイトSHA-256一致しました。Notebookの実計算ONセルによる新規隔離環境構築およびGoogle Colab実環境の全セル実行は未確認です。固定依存環境が取得できない場合は停止し、代替版を固定環境とみなしません。
+**検証状況**：Version 1.0 NotebookのLinux標準実行（RUN_CALC=False）と、Excel読取依存補完後の実計算ON（RUN_CALC=True）の全コードセル順次実行に成功しました。指定4版と追加Excel読取依存を新規隔離環境へ導入して、代表3条件を正式入口で実計算し、生CSV319/319件が固定照合台帳と実バイトSHA-256・サイズ一致しました。Google Colab実環境の全セル実行は未確認です。固定依存環境が取得できない場合は停止し、代替版を固定環境とみなしません。
 
 ## 2. 固定環境と原本
 
@@ -18,6 +18,7 @@ Notebookは正式固定版を取得し、Python等の環境を隔離して、計
 | NumPy | 2.3.5 |
 | pandas | 2.2.3 |
 | SciPy | 1.17.0 |
+| Excel読取用追加依存 | openpyxl 3.1.5、et-xmlfile 2.0.0 |
 | 正式基盤 | [5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1](https://github.com/spe-flatvat/SPE/tree/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1) |
 | 確定年次CSV | [Annual_Comparison.csv](https://github.com/spe-flatvat/SPE/blob/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1/Data/Annual_Comparison.csv) |
 | 確定生CSV | [Raw](https://github.com/spe-flatvat/SPE/tree/b89f42059660db3952b0901e191f758e4749a551/handoff/chatgpt-post-m24-final-integration-20261229/Raw) |
@@ -35,6 +36,7 @@ git -C spe-v1-source.git archive FETCH_HEAD engine/m24_v1 | tar -xf -
 python -m venv spe-v1-venv
 . spe-v1-venv/bin/activate
 python -m pip install -r engine/m24_v1/requirements.txt
+python -m pip install openpyxl==3.1.5 et-xmlfile==2.0.0
 bash engine/m24_v1/run.sh setup "$PWD/v1-smoke"
 bash engine/m24_v1/run.sh main "$PWD/v1-main" 4
 bash engine/m24_v1/run.sh sensitivity "$PWD/v1-sensitivity" 2

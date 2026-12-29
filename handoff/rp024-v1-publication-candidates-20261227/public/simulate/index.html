@@ -7,21 +7,32 @@
 <link href="style.css" rel="stylesheet">
 <script defer src="experiment.js"></script>
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="../assets/site-ui-v1.css">
 </head>
-<body>
+<body class="spe-simulate">
+<header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="../compare/index.html">COMPARE</a><a href="index.html" aria-current="page">SIMULATE</a><a href="../docs/SimulateAdvanced.html">上級</a></nav></header>
 <main>
-<header><p class="brand">SUZUME PolicyCraft Engine Version 1.0</p><h1>政策シミュレーション</h1>
-<p>標準ケースを選び、仮説を加えて2026〜2055年をこのブラウザで実計算します。</p></header>
+<div class="spe-page-intro"><p class="brand">SUZUME PolicyCraft Engine Version 1.0</p><h1>政策シミュレーション</h1>
+<p>標準ケースを選び、仮説を加えて2026〜2055年をこのブラウザで実計算します。公開候補です。</p></div>
+<section id="usage" class="spe-usage"><h2>利用上の注意</h2>
+<p>初回は約95 MBの計算資産を取得し、計算には数分以上かかります。端末・通信環境によって異なります。計算済みの確定値は <a href="../compare/index.html">COMPARE</a> で確認できます。中級の結果は確定計算値とは区別します。</p>
+<details><summary>計算時間・対応環境・検証範囲</summary>
+<p>担当Workの最新Linux Chromium代表2条件：標準SQ 497.5秒、改変F 538.4秒（先行ブラウザ原本との一致105/105件・107/107件）。初期化・依存取得は各19.9秒。初回の取得リソース本体約95.2 MB（実際の総通信量とは異なります）。PCのChromium系ブラウザを推奨します。</p>
+<p>Owner実機確認（2026-12-29）：Android Chrome／TermuxローカルHTTP、F・複合リスク・標準設定、2026〜2055年の1条件が587秒（9分47秒）で完走し、結果画面を表示。2055年実質GDPは421.474兆円。標準との差は2055年の実質GDP・名目GDP・家計可処分所得・政府債務で画面上いずれも0でした。これはOwner報告であり、年次・生CSV・表示精度以下の差異・会計・構造同等性の詳細検証ではありません。</p>
+<p>iPhone実機、他のAndroid端末・条件、最新配信構成でのWebKit実計算完走（開始・取消は担当Work確認済み）、全30条件、実際のGitHub Pages配備は未確認です。正式ネイティブ計算との数値・構造同等性は未達です。全端末・全条件の動作保証ではなく、中級の正式公開可否は別途Owner判断です。</p>
+<p>Version 1.0は、就業者負担軽減支援金を独立した給付項目として表示していません。集計給付に含まれる額は識別できず、本制度単独の所得・消費・財政への影響はこの比較から読み取れません。Fの還元は別の政策規則です。<a href="../docs/PolicyComparison.html">制度反映上の限界</a></p>
+</details></section>
 <form id="controls">
-<label>施策<select id="policy" required aria-describedby="policy-note"><option value="SQ">SQ｜現行制度</option><option value="F">F｜FlatVAT</option><option value="N3">N3｜3LineTax</option></select></label>
-<p id="policy-note">SQは現行制度、Fは消費税の広い課税ベースと家計保険料軽減を組み合わせる案、N3は所得課税と年金開始年齢を見直す案です。</p>
-<p>固定経済条件：条件C。非労働技術の成長率を年−0.5%とする背景経路を初期条件に使い、2026年を共通起点とし、2055年までの年次計算には下で選んだ成長率を適用します。成長率は労働投入以外の技術寄与に対する仮定です。</p>
-<label>本線・限定感度<select id="group"><option value="FINAL50">本線｜家計の対外資産追加買付希望のうち輸出債権決済に使う割合50%</option><option value="FINAL100">限定感度｜同100%</option></select></label>
-<label>公開標準の非労働技術成長率<select id="condition"><option value="-0.005">年−0.5%</option><option value="0">年0%</option></select></label>
-<label>リスクイベント<select id="risk" aria-describedby="risk-note"><option value="NONE">平時</option><option value="TAIWAN">台湾有事</option><option value="NANKAI">南海トラフ地震</option><option value="COMPOUND">複合リスク</option></select></label>
+<label>施策<select id="policy" required aria-describedby="policy-note"><option value="SQ">SQ｜現状維持（Status Quo）</option><option value="F">F｜Freedom</option><option value="N3">N3｜New 3 Lines</option></select></label>
+<p id="policy-note">SQは現状維持（共通の比較基準）、Fは消費税の広い課税ベースと家計保険料軽減を組み合わせる案、N3は所得課税と年金開始年齢を見直す案です。</p>
+<details><summary>共通の経済条件（詳細）</summary><p>固定経済条件：条件C。非労働技術の成長率を年−0.5%とする背景経路を初期条件に使い、2026年を共通起点とし、2055年までの年次計算には下で選んだ成長率を適用します。成長率は労働投入以外の技術寄与に対する仮定です。</p></details>
+<label>本線・限定感度<select id="group"><option value="FINAL50">本線｜追加需要対日支払50%</option><option value="FINAL100">限定感度｜追加需要対日支払100%</option></select></label>
+<p>追加需要対日支払比率は、家計の対外資産追加買付希望のうち輸出債権決済に使う割合です。50%は暫定シナリオ仮定で、実証的最適値ではありません。</p>
+<label>非労働成長（年率）<select id="condition"><option value="-0.005">年−0.5%</option><option value="0">年0%</option></select></label>
+<label>危機条件（リスクイベント）<select id="risk" aria-describedby="risk-note"><option value="NONE">平時</option><option value="TAIWAN">台湾有事</option><option value="NANKAI">南海トラフ地震</option><option value="COMPOUND">複合リスク</option></select></label>
 <p id="risk-note">平時は追加イベントなし。台湾有事は貿易・供給への影響、南海トラフ地震は被災と復旧需要、複合リスクは両方を扱います。</p>
 <fieldset class="hypothesis"><legend>利用者の仮説</legend>
-<label>非労働技術成長率（年率 %）<input id="growth" type="number" inputmode="decimal" min="-0.5" max="0.1" step="0.001" aria-describedby="growth-note"></label>
+<label>非労働成長（年率 %）<input id="growth" type="number" inputmode="decimal" min="-0.5" max="0.1" step="0.001" aria-describedby="growth-note"></label>
 <p id="growth-note">公開標準 <span id="growth-standard">—</span>。空欄で公開標準を使います。試行範囲は年−0.5〜0.1%。</p>
 <label>復旧費の公的負担配分<select id="share" aria-describedby="share-note"><option value="">公開標準（対象リスクで50%）</option><option value="75">75%</option></select></label>
 <p id="share-note">資金付き復旧の費用のうち公的部門が負担する割合です。平時には適用しません。</p>

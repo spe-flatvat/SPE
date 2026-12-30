@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE 実体経済比較</title>
+<style>
+body{margin:2rem auto;max-width:69rem;padding:0 1rem;font:16px system-ui;color:#172b4d}
+p{max-width:76ch;line-height:1.6}label{display:inline-flex;gap:.5rem;align-items:center;margin:0 1.25rem .75rem 0}
+select{padding:.4rem;background:white;color:inherit;border:1px solid #8191a3;border-radius:.25rem;font:inherit}
+canvas{display:block;width:100%;max-width:860px;height:auto;border:1px solid #d6dfe8;border-radius:.3rem}
+ul{display:flex;gap:1rem;flex-wrap:wrap;list-style:none;padding:0;font-weight:600}
+figure{margin:1rem 0}summary{cursor:pointer;font-weight:650}.scroll{overflow:auto}
+table{border-collapse:collapse;margin-top:.6rem}td,th{padding:.3rem .6rem;text-align:right;border-bottom:1px solid #dbe2ea;white-space:nowrap}
+thead{background:#eef3fa}caption{text-align:left;padding:.3rem 0}
+</style>
+</head>
+<body>
+<h1>SPE 実体経済比較</h1>
+<p>複合リスク・対日支払50%・R100・非労働成長−0.5%。2026年度は固定アンカーです。旧V1の延長年は研究試算です。欠測は「—」で示します。</p>
+<label>政策 <select id="policy"></select></label>
+<label>指標 <select id="metric"></select></label>
+<figure>
+<canvas id="chart" width="860" height="330" role="img"></canvas>
+<ul id="legend"></ul>
+</figure>
+<details open><summary>年次値</summary><div class="scroll"><table id="annual"></table></div></details>
+<script type="application/json" id="comparison-data">__COMPARISON_DATA__</script>
+<script>
+"use strict";
+const payload = JSON.parse(document.getElementById("comparison-data").textContent);
+const policy = document.getElementById("policy");
+const metric = document.getElementById("metric");
+const chart = document.getElementById("chart");
+const legend = document.getElementById("legend");
+const table = document.getElementById("annual");
+const colors = ["#475569","#6245a0","#00727e","#935030","#85456a","#18439a","#366524","#92551a"];
+const num = new Intl.NumberFormat("ja-JP", {maximumFractionDigits: 4});
+for (const key of Object.keys(payload.series)) policy.add(new Option(key, key));
+for (const [key, label] of Object.entries(payload.metrics)) metric.add(new Option(label, key));
+policy.value = "SQ";
+metric.value = "real_gdp";
+
+function render() {
+  const rows = payload.series[policy.value][metric.value];
+  const years = rows.years;
+  const keys = Object.keys(rows.values);
+  const ctx = chart.getContext("2d");
+  const name = payload.metrics[metric.value];
+  chart.setAttribute("aria-label", policy.value + " " + name + " の推移");
+  legend.replaceChildren();
+  table.replaceChildren();
+  table.createCaption().textContent = policy.value + " " + name;
+  const head = table.createTHead().insertRow();
+  for (const label of ["年度", ...keys.map(key => payload.versions[key])]) {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.textContent = label;
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const [i, year] of years.entries()) {
+    const row = body.insertRow();
+    row.insertCell().textContent = year;
+    for (const key of keys) {
+      const value = rows.values[key][i];
+      row.insertCell().textContent = value === null ? "—" : num.format(value);
+    }
+  }
+  ctx.clearRect(0, 0, chart.width, chart.height);
+  const observed = Object.values(rows.values).flat().filter(value => value !== null);
+  if (!observed.length) return;
+  const floor = Math.min(...observed), ceiling = Math.max(...observed);
+  const scale = Math.max(ceiling - floor, 1e-9);
+  const x = year => 84 + (year - 2027) * 15.6;
+  const y = value => 281 - 245 * (value - floor) / scale;
+  ctx.font = "14px system-ui";
+  ctx.fillStyle = "#243750";
+  ctx.strokeStyle = "#cbd5e1";
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = floor + (ceiling - floor) * tick / 4;
+    const level = ceiling === floor ? 281 - 245 * tick / 4 : y(value);
+    ctx.beginPath(); ctx.moveTo(83, level); ctx.lineTo(837, level); ctx.stroke();
+    ctx.fillText(num.format(value), 5, level + 4);
+  }
+  for (const year of [2027, 2035, 2045, 2055, 2065, 2075]) {
+    ctx.fillText(year, x(year) - 17, 305);
+  }
+  for (const key of keys) {
+    const index = Object.keys(payload.versions).indexOf(key);
+    const color = colors[index];
+    const item = document.createElement("li");
+    item.style.color = color;
+    item.textContent = payload.versions[key];
+    legend.append(item);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = key === "NEW50" ? 3 : 1.6;
+    ctx.beginPath();
+    let drawing = false;
+    for (const [i, year] of years.entries()) {
+      const value = rows.values[key][i];
+      if (value === null) {
+        drawing = false;
+      } else {
+        if (drawing) ctx.lineTo(x(year), y(value));
+        else ctx.moveTo(x(year), y(value));
+        drawing = true;
+      }
+    }
+    ctx.stroke();
+  }
+}
+
+policy.addEventListener("change", render);
+metric.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

@@ -7,14 +7,24 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRIT
 bash "$pkg/run.sh" setup "$root"
 patch --batch --forward -d "$root/stages/bank_cb" -p1 < "$delivery/code/Work_Stage.patch"
 python "$delivery/code/Structural_Patch.py" "$root/stages/bank_cb"
-bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/Reference.txt" "$pkg/Inputs" 2
+bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/Reference.txt" "$delivery/inputs" 2
 cp "$delivery/code/InvestmentResponse.py" "$root/stages/bank_cb/"
 python "$delivery/code/Investment_Patch.py" "$root/stages/bank_cb"
 for cfg in Primary50 Primary30 Response Sensitivity; do
-  bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/$cfg.txt" "$pkg/Inputs" 2
+  bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/$cfg.txt" "$delivery/inputs" 2
 done
 ```
 
 Work_Stage.patch は正式V1の研究複製に対する差分で、先行Workの routed ステージと適用後の全ファイルが一致した。複製から実行後にルートを変更する場合、実行済みケースは固有名を維持する。Slack_Patch.py は診断専用の別複製で使う。個別ドライバの終了コードと受理年、残差を確認する。Run_Cases.sh 自体の終了コードだけでケースの成功を判定しない。
 
 Claudeの固定元は d47e0edbc5d2e85ae29d96f9c313032442d0ba11 の handoff/claude-v1-real-economy-structural-improvement-20261231/final。32点を取得し、同梱マニフェストとサイズ・SHA-256が一致した。Claudeの生CSV原本索引を取得済みだが、索引が指す生CSVはこの照合の対象外。
+
+## 固定入力と集計
+
+共通ベース入力は正式V1と同一。輸出入力はClaude先行研究の d47e0edbc5d2e85ae29d96f9c313032442d0ba11 にある handoff/claude-v1-upstream-financial-research-20261229/inputs の50年研究用ファイル。2055年度までは正式V1と実バイトで一致し、2056–2075年度は2055年度の実質輸出発注108.203410086を据え置く。実績への予測値ではない。輸出入力の最終年を起動前に確認する。初回に正式V1の30年入力を渡した長期ジョブは2056年度の入力欠落で停止したため、固定済み50年入力で起動し直した。元の停止ログも保持した。
+
+```bash
+python "$delivery/code/Analyze.py" "$delivery" "$claude_final" "$root" "$slack_root"
+```
+
+余剰診断は改善版ステージの別複製に Slack_Patch.py を適用して Slack.txt を実行する。通常の能力上限を1.4倍にした非採用試験。集計の <2026年度固定アンカー> は年次の政策応答比較から除外。30年単独試験の終点2056年度はアンカーの翌年度から30期。正式V1の年次表の2026–2055年度（アンカーを含む30行）も比較表から参照できる。

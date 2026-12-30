@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPE 金融循環・実質成長比較</title>
+<style>
+body{font:16px system-ui;color:#142b38;background:#f3f6f7;margin:0} main{max-width:1050px;margin:auto;padding:24px} h1{font-size:clamp(1.4rem,4vw,2rem)} .panel{background:white;padding:18px;border:1px solid #d5dfe2;border-radius:12px} label{display:inline-flex;gap:8px;align-items:center;margin:4px 14px 6px 0} select{font:inherit;max-width:100%;padding:6px} canvas{width:100%;height:390px} ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px} table{border-collapse:collapse;width:100%} td,th{padding:6px 10px;text-align:left;border-bottom:1px solid #dce5e8} td:last-child,th:last-child{text-align:right} p{font-size:.91rem;color:#34505f}
+</style>
+<main>
+<h1>金融循環と実質成長</h1>
+<p>非労働成長 −0.5%・複合リスク・対日支払50%・R100。金額は兆円、稼働率は比率。欠測は「—」。</p>
+<section class="panel">
+<label>政策 <select id="policy"><option>SQ</option><option>F</option><option>N3</option></select></label>
+<label>指標 <select id="metric"></select></label>
+<label>比較 <select id="view"><option value="base">旧版・先行版・統合版</option><option value="test">資本・財政応答</option></select></label>
+<label>年度 <select id="year"></select></label>
+<canvas id="chart" aria-label="各ケースの年次推移"></canvas>
+<ul id="legend"></ul>
+<table><thead><tr><th>ケース</th><th id="valueLabel">選択年度</th></tr></thead><tbody id="values"></tbody></table>
+</section>
+</main>
+<script>
+const metrics = __METRICS__;
+const rows = __DATA__;
+const byId = id => document.getElementById(id);
+const fields = ["case", "year", ...Object.keys(metrics)];
+const index = Object.fromEntries(fields.map((f, i) => [f, i]));
+const colors = ["#086568","#9b351c","#4257a7","#875a08","#197945","#a13170","#344758","#6750a4","#bf5c18"];
+for (const [key, label] of Object.entries(metrics)) byId("metric").add(new Option(label, key));
+for (let year = 2026; year <= 2075; year++) byId("year").add(new Option(year, year));
+byId("year").value = "2055";
+const names = {
+  V1:"正式V1", V1EXT:"旧V1研究延長", JOIN:"先行金融循環", RC30:"統合30年", RC50:"統合50年",
+  RCTIMING:"外貨還流順序感度", RCEXACT:"円資金拘束照合30年", RCEXACT50:"円資金拘束照合50年",
+  PLUS_CONTROL:"Plus固定対照", PLUS_SHORT_STOCK:"Plus固定資本診断30年", PLUS_STOCK:"先行金融・資本診断",
+  PLUS_ORDER20:"先行金融・政府投資", PLUS_INCOME20:"先行金融・受取先未特定",
+  INT_ORDER30:"統合金融・政府投資", INT_INCOME30:"統合金融・受取先未特定", INT_ROUTED30:"統合金融・家計給付（受取先指定）"
+};
+function draw() {
+  const policy = byId("policy").value;
+  const key = byId("metric").value;
+  const year = Number(byId("year").value);
+  const view = byId("view").value;
+  const cases = new Map();
+  for (const row of rows) {
+    const [id, t] = row;
+    if (!id.endsWith("_" + policy)) continue;
+    const version = id.slice(0, -(policy.length + 1));
+    const diagnostic = version.startsWith("PLUS_") || version.startsWith("INT_");
+    if (view === "base" && diagnostic) continue;
+    if (view === "test" && !diagnostic && !["JOIN","RC30"].includes(version)) continue;
+    if (!cases.has(id)) cases.set(id, {name:names[version] || id, points:[]});
+    cases.get(id).points.push([t, row[index[key]]]);
+  }
+  const canvas = byId("chart");
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  const series = [...cases.values()];
+  const numbers = series.flatMap(s => s.points.map(p => p[1]).filter(Number.isFinite));
+  const low = Math.min(...numbers), high = Math.max(...numbers);
+  const pad = Math.max((high-low)*.09, Math.abs(high)*.003, .000001);
+  const left=72, right=width-22, top=16, bottom=height-35;
+  const x = t => left + (t-2026)/49*(right-left);
+  const y = v => bottom - (v-low+pad)/(high-low+2*pad)*(bottom-top);
+  ctx.font = "12px system-ui";
+  ctx.fillStyle = "#34505f";
+  const format = v => Number.isFinite(v) ? v.toLocaleString("ja-JP", {maximumSignificantDigits:8}) : "—";
+  if (numbers.length) {
+    for (let k=0;k<=5;k++) {
+      const v = low-pad + (high-low+2*pad)*k/5;
+      ctx.strokeStyle="#dce5e8"; ctx.beginPath(); ctx.moveTo(left,y(v)); ctx.lineTo(right,y(v)); ctx.stroke();
+      ctx.fillText(format(v),3,y(v)+4);
+    }
+    ctx.strokeStyle="#707e85";ctx.beginPath();ctx.moveTo(x(year),top);ctx.lineTo(x(year),bottom);ctx.stroke();
+  } else ctx.fillText("この指標のデータはありません", left, top+20);
+  for (const t of [2026,2035,2045,2055,2065,2075]) ctx.fillText(t,x(t)-16,bottom+20);
+  byId("legend").replaceChildren();
+  byId("values").replaceChildren();
+  byId("valueLabel").textContent = year + "年度";
+  series.forEach((s,i) => {
+    const color = colors[i % colors.length];
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.setLineDash(i >= colors.length || s.name.includes("30年") ? [5,4] : []);
+    ctx.beginPath();
+    let connected = false, prior = 0;
+    for (const [t,v] of s.points) {
+      if (!Number.isFinite(v)) { connected = false; continue; }
+      if (connected && t === prior+1) ctx.lineTo(x(t),y(v)); else ctx.moveTo(x(t),y(v));
+      connected = true; prior=t;
+    }
+    ctx.stroke();
+    const item=document.createElement("li");item.textContent=s.name;item.style.color=color;byId("legend").append(item);
+    const tr=document.createElement("tr");
+    for (const value of [s.name, format(s.points.find(p=>p[0]===year)?.[1])]) {
+      const td=document.createElement("td");td.textContent=value;tr.append(td);
+    }
+    byId("values").append(tr);
+  });
+}
+for (const id of ["policy","metric","view","year"]) byId(id).addEventListener("change",draw);
+window.addEventListener("resize",draw);
+draw();
+</script>

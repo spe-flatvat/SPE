@@ -1,0 +1,998 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -118,7 +118,7 @@
+                         'avail_h = max(0., avail_h - iv["cash_hold_hh"]); fund_h = avail_h + room_h')
+         src=exact_patch(src, 'fund_n = avail_n + room_n',
+                         'avail_n = max(0., avail_n - iv["cash_hold_nfc"]); fund_n = avail_n + room_n')
+-    if os.getenv("SPE_F_REBATE") == "ON" and (os.getenv("SPE_NATIVE_TAX_POLICY") == "F" or os.getenv("SPE_F_REBATE_TEST_ANY_POLICY") == "ON"):
++    if os.getenv("SPE_REAL_INCOME_PROBE") or (os.getenv("SPE_F_REBATE") == "ON" and (os.getenv("SPE_NATIVE_TAX_POLICY") == "F" or os.getenv("SPE_F_REBATE_TEST_ANY_POLICY") == "ON")):
+         # the rebate is a GOV->HH cash benefit booked through the engine's adapter hook; it is not part of the identified/unidentified outlay plug
+         src=exact_patch(src, 'gov_ext = float(gg["primary_expenditure"]) - ben',
+                         'gov_ext = float(gg["primary_expenditure"]) - ben - (self.adapter.rebate_total(t) if self.adapter is not None and hasattr(self.adapter, "rebate_total") else 0.0)')
+@@ -381,7 +381,8 @@
+     cells=pd.read_csv(io.BytesIO(pinned(repo,DEM,DX+"/SQ_Age_Sex_Employment_Cells_2026_2055.csv")))
+     out=demo[["population","L_used","elderly","japanese","foreign","under15","working_age"]].copy()
+     out["age75"]=cells.loc[cells.age_lower>=75].groupby("year").persons.sum()
+-    return out,cells
++    import Extend
++    return Extend.demography(out,cells)
+ 
+ 
+ def supply_basis():
+@@ -519,6 +520,8 @@
+         pension_drawn = trial.pension_quote["drawn_cumulative"] - pension_draw
+         NativePensionDraw.post(ledger, pension_draw)
+         pension_forgone = trial.pension_quote["income_forgone"]
++    # research fix (latent in the fixed code): a year without redemption must not inherit the previous year's paid amounts
++    trial.f_repay_paid, trial.surplus_paid = {}, {}
+     if getattr(trial,"f_repay",0.):
+         from NativeDebtRoll import post_redemption
+         trial.f_repay_paid = post_redemption(ledger, trial.f_repay)
+@@ -655,7 +658,7 @@
+         assert len(opts["b10_technology_growth"]) == 29
+     if os.getenv("SPE_AC_GROWTH"):  # M24 limited candidate (default OFF): constant non-labour technology growth rate for the whole horizon; only this scalar is replaced
+         opts = deepcopy(opts); opts["b10_technology_growth"] = float(os.environ["SPE_AC_GROWTH"])
+-    assert len(opts["capital"]) == 30
++    assert len(opts["capital"]) == a.through - 2025 or a.through < 2055
+     os.environ["SPE_RISK_OPTIONS"]=json.dumps(opts)
+     if os.getenv("SPE_AC_TRACE"):  # diagnostic only, default OFF
+         try:
+@@ -942,6 +945,9 @@
+                 if state.adapter is not None:
+                     raise ValueError("adapter already in use")
+                 state.adapter=NativeRebate.Adapter()
++        if os.getenv("SPE_REAL_INCOME_PROBE"):
++            from IncomeProbe import HouseholdBenefit
++            state.adapter = HouseholdBenefit(state.adapter, float(os.environ["SPE_REAL_INCOME_PROBE"]))
+         food_share=.25
+         FBI=None
+         if os.getenv("SPE_F_BASE_CSV"):
+@@ -973,6 +979,8 @@
+             reference_tax=pd.read_csv(os.environ["SPE_TAX_FIXED_DIAGNOSTIC"])
+             held=reference_tax.loc[(reference_tax.policy=="SQ") &
+                 (reference_tax.food_share_diag==food_share)].set_index("year").vat_remainder_unidentified_held
++            import Extend
++            held=Extend.held(held)
+         from PersonalTax import MODES as personal_modes, income_sources, profile, settlement, total_base
+         import PersonalTax
+         n3_lines = PersonalTax.extra_lines()   # M24ah (default OFF)
+@@ -1081,6 +1089,12 @@
+         pension_drawn_total = 0.
+         recovery = NativeRisk.Recovery() if NativeRisk.settings()["recon"] == "FUNDED" else None   # M24aj
+         for year in range(2027,a.through+1):
++            if os.getenv("SPE_RESEARCH_DIV_RULE"):   # research only (default OFF): fixed before the year is solved
++                if bank_income_audit is None:
++                    raise ValueError("the dividend rule needs the bank income route")
++                import Enterprise
++                prior_bank = getattr(bank_income_audit, "last", None)
++                Enterprise.rule_share(year, prior_bank, credit_session.p["k_min"])
+             f_reserved = 0.
+             if REB is not None and REB.alloc:   # M24ak (default OFF)
+                 reb_amt = 0.
+@@ -1265,6 +1279,16 @@
+                 dividend_trace = NativePayPolicy.lintner_plan(
+                     year, state.cash_state["nfc_div_prior"],
+                     corporate_funding_rows[-1] if corporate_funding_rows else None, state.cash_state["dep"]["NFC"])
++                if os.getenv("SPE_RESEARCH_NFC_COVENANT") == "ON":
++                    before_cov = dividend_trace["div_declared"]
++                    cap_cov = before_cov
++                    if credit_session is not None and credit_session.s.get("arrears_nfc", 0.) > 1e-8:
++                        cap_cov = 0.
++                    elif corporate_funding_rows and credit_rows:
++                        cap_cov = max(0., float(corporate_funding_rows[-1]["operating_cash"])
++                                      - float(credit_rows[-1].get("scheduled_nfc", 0.)))
++                    dividend_trace["div_declared"] = min(before_cov, cap_cov)
++                    dividend_trace["research_covenant_withheld"] = before_cov - dividend_trace["div_declared"]
+                 state.cash_state["nfc_div_plan"] = dict(dividend_trace)
+             converged=False
+             opening_receipt=(len(state.rows),len(state.led.flows),state.Kc)
+@@ -1336,6 +1360,9 @@
+                          population=scale.population,age65=scale.elderly,age75=scale.age75,
+                          medical=med_index)
+                 rules={s:fq["components"](fa.loc[s],idx,"CENTRAL_ESTIMATE") for s in SCOPES}
++                if year == 2035:
++                    rules["CENTRAL"]["other_benefits"] += state.adapter.income_amount(year) if hasattr(state.adapter, "income_amount") else 0.
++                    rules["CENTRAL"]["net_fixed_capital"] += float(os.getenv("SPE_REAL_ORDER_PROBE", "0"))
+                 if policy!="OFF":
+                     gross=max(0.,c-p["owner_service_ratio"]*real*d)
+                     vat=tp.vat_year(policy,year,bases(gross),executed)
+@@ -1432,6 +1459,9 @@
+                     exp=sum(v[k] for k in ("pension","medical","care","other_benefits","payroll","supplies","depreciation","net_fixed_capital","other_expense","transfer_out"))+max(v["other_nonfinancial"],0.)
+                     debt=fin[s]["debt_close"]; assets=fin[s]["assets_close"]
+                     r=float(fa.loc[s,"borrowing_rate"]); y=float(fa.loc[s,"asset_yield"])
++                    if s in ("CENTRAL","LOCAL"):
++                        from Research_Closure import effective_rate
++                        r=effective_rate(r,year)
+                     gov_frame=os.getenv("SPE_GOV_FRAME","")   # M24p limited sensitivity of the common convenience frame
+                     if gov_frame not in ("","REF_FY19","REF_FY21","OFF_FIXED","GDP_LINK","CAPOFF"):
+                         raise ValueError("SPE_GOV_FRAME")
+@@ -2262,6 +2292,10 @@
+                 expbank.record_return(year, row.get("os_nfc"), opening.capital)
+             annual.append(dict(**row,real_gdp=real,capital_open=prod.capital,capital_close=opening.capital,
+                                capacity=cap,formation_real=invest,depreciation_real=dep,labor=labor,
++                               capacity_effective_labor=caprow["labor"],
++                               capacity_labor_index=caprow["labor_index"],
++                               capacity_technology=caprow["technology"],
++                               capacity_disruption=caprow["disruption"],
+                                desired_real=latent/d,nominal_tax=gg["tax"],contributions=contribution,
+                                gg_pb=gg["pb"],gg_debt=gg["debt_close"],ss_uncovered=fiscal["SOCIAL_SECURITY"]["uncovered_need"],
+                                interpretation="M21_NATIVE_STAGE_AGENT_ON",
+@@ -2376,6 +2410,16 @@
+                             rebate_cash_paid=math.fsum(x[5] for x in trial.cash_result["ledger"] if x[0]==year and x[3]==KEY_R),
+                             rebate_old_arrears_paid=math.fsum(x[5] for x in trial.cash_result.get("repayments",()) if x[0]==year and x[3]==KEY_R),
+                             rebate_arrears_close=math.fsum(x["out"] for x in trial.cash_state["arrears"] if x["item"]==KEY_R))
++            if native_credit and bank_income_audit:
++                import Research_Recovery as RR
++                written = RR.year_end(year, trial, credit_session, bank_income_audit, research_equity_demand=(hh_asset_rows[-1].get("equity_demand", 0.) if hh_asset_rows and hh_asset_rows[-1].get("year") == year else 0.), others=
++                                      (reproduction_audit, underwriting_audit if underwriting_audit and hasattr(underwriting_audit, "book") else None))
++                credit_rows[-1]["research_writeoff_nfc"] = written
++                credit_rows[-1]["research_bank_issue"] = getattr(credit_session, "research_bank_issue", 0.)
++                if credit_rows[-1]["research_bank_issue"] and hh_asset_rows:   # the household deposit book carries the subscription
++                    hh_asset_rows[-1]["research_bank_share_purchase"] = credit_rows[-1]["research_bank_issue"]
++                    hh_asset_rows[-1]["deposit_close"] -= credit_rows[-1]["research_bank_issue"]
++                credit_rows[-1]["research_hh_bank_shares"] = trial.cash_state.get("research_hh_bank_shares", 0.)
+             state,prod,price,fin,medical=trial,opening,pp,fiscal,next_medical
+         if diagnostic.mode:
+             pd.DataFrame(diagnostic_rows).to_csv(eq/"Transmission_Diagnostic.csv",index=False)
+@@ -2495,6 +2539,9 @@
+             if bank_income_audit:
+                 pd.DataFrame(bank_income_audit.claims).to_csv(eq/"Bank_Interest_Invoices.csv",index=False)
+                 pd.DataFrame(bank_income_audit.years).to_csv(eq/"Bank_Income_Annual.csv",index=False)
++                if os.getenv("SPE_RESEARCH_DIV_RULE"):
++                    import Enterprise
++                    pd.DataFrame(list(Enterprise.RULE_LOG.values())).to_csv(eq/"Research_Div_Rule.csv",index=False)
+             pd.DataFrame(reproduction_audit.rows).to_csv(eq/"Financial_Reproduction.csv",index=False)
+         if underwriting_audit:
+             pd.DataFrame(underwriting_audit.candidate_rows).to_csv(eq/"Underwriting_Candidates.csv",index=False)
+--- a/CashBridge.py
++++ b/CashBridge.py
+@@ -258,8 +258,25 @@
+             # Add back only the same trial's primary debit. No new lending is used for securities.
+             hh_cash = max(0.,min(opening["dep"]["HH"],
+                                 closing["dep"]["HH"] + primary_purchase - external_config["hh_draw"]))
++            if os.getenv("SPE_RESEARCH_GOV_HH_YIELD") == "ON":
++                import NativeHousehold
++                from Research_Closure import effective_rate
++                NativeHousehold.P["bond_model_coupon"] = effective_rate(.00698, year)
+             choice = primary(hh_cash, external_config["hh_target"], ledger._open[("HH","BOND")][0],
+                              plan["offer"], hh_cash)
++            if os.getenv("SPE_RESEARCH_GOV_HH_RISK", "") == "ON":
++                from household import bond_purchase
++                from math import fsum
++                unpaid = fsum(c["out"] for c in opening["arrears"] if c["payer"] == "GOV")
++                risk = unpaid / max(nominal, 1.)
++                quote = float(os.getenv("SPE_RESEARCH_GOV_QUOTE", ".00698"))
++                if not 0. <= quote <= .2:
++                    raise ValueError("invalid government demand quote")
++                multiplier = min(1., quote / (.00698 * (1. + risk)))
++                wish = choice["wish"] * multiplier
++                choice.update(bond_purchase(wish, plan["offer"], hh_cash, choice["investable"]),
++                              research_gov_risk=risk, research_gov_quote=quote,
++                              research_gov_multiplier=multiplier)
+             result["household_choice"] = choice
+             willingness = combined_wish = choice["executed"]
+             external_config["sale_room"] = 0.
+--- a/Enterprise.py
++++ b/Enterprise.py
+@@ -23,6 +23,52 @@
+ def _property(label):
+     return label.startswith(("property_income_", "direct_deposit_interest", "direct_loan_interest",
+                              "gg_interest_direct_holder", "gg_interest_paid"))
++
++
++# Research only (default OFF) SPE_RESEARCH_DIV_RULE=CCB | CCB2 | NOARREAR: conditional restraint of FIN dividend declarations.
++# NOARREAR: no new declaration while an earlier declared dividend is still unpaid at the opening of the year.
++# The retention share of a year is fixed before the year is solved, from the previous accepted year (RETAIN is set by AgentYear).
++RETAIN = {}
++RULE_LOG = {}
++# Basel III capital conservation: buffer = 2.5/4.5 of the minimum, restricted by quartile of the buffer (100/80/60/40 %).
++BUFFER = {"CCB": 2.5 / 4.5, "CCB2": 1.0}
++TIERS = ((.25, 1.0), (.50, .8), (.75, .6), (1.0, .4))
++
++
++def rule_share(year, prior, k_min):
++    mode = os.environ["SPE_RESEARCH_DIV_RULE"]
++    if mode == "CAPACITY":
++        cap = 0.0
++        if prior is not None and prior["year"] == year - 1:
++            # Provision already entered accepted equity. Legacy payables use cash
++            # first, without charging equity a second time.
++            cap = max(0., min(prior["earnings"],
++                              prior["equity"] - k_min * prior["assets"],
++                              min(prior["cash"], prior["liquidity"]) - prior["payable"]))
++        RETAIN[year] = 0.
++        RULE_LOG[year] = dict(year=year, rule=mode, declaration_cap=cap, retained=0.)
++        return 0.
++    if mode == "NOARREAR":
++        payable = 0.0 if prior is None or prior["year"] != year - 1 else prior["payable"]
++        share = 1.0 if payable > 1e-8 else 0.0
++        RETAIN[year] = share
++        RULE_LOG[year] = dict(year=year, rule=mode, prior_unpaid_dividends=payable, retention_share=share, retained=0.0)
++        return share
++    if mode not in BUFFER:
++        raise ValueError("SPE_RESEARCH_DIV_RULE must be CCB, CCB2 or NOARREAR")
++    buffer = BUFFER[mode] * k_min
++    if prior is None or prior["year"] != year - 1:
++        share, adjusted = 0.0, None
++    else:
++        adjusted = (prior["equity"] - max(0.0, prior["provision"])) / prior["assets"]
++        position = (adjusted - k_min) / buffer
++        share = next((s for limit, s in TIERS if position < limit), 0.0)
++    RETAIN[year] = share
++    RULE_LOG[year] = dict(year=year, rule=mode, k_min=k_min, buffer=buffer, trigger_ratio=k_min + buffer,
++                          prior_ratio=None if prior is None else prior["equity"] / prior["assets"],
++                          prior_provision=None if prior is None else prior["provision"],
++                          adjusted_ratio=adjusted, retention_share=share, retained=0.0)
++    return share
+ 
+ 
+ def accrue(year, claims, basis, mode, noncash, nfc_cap=None, nfc_plan=None, passed=None):
+@@ -31,6 +77,7 @@
+     allocated = {}
+     prepared = []
+     diagnostic_base = 0.
++    fin_retained = 0.
+     for sector in SECTORS:
+         operating, cfc, capex = basis[sector]
+         income = defaultdict(float)
+@@ -63,6 +110,21 @@
+             change = max(0., nfc_plan) - profile["dividends_declared"]
+             profile = dict(profile, dividends_declared=profile["dividends_declared"] + change,
+                            retention_accrual=profile["retention_accrual"] - change)
++        if div_mode and sector == "FIN" and (os.getenv("SPE_RESEARCH_FIN_RETAIN") or os.getenv("SPE_RESEARCH_DIV_RULE")):
++            if os.getenv("SPE_RESEARCH_DIV_RULE"):
++                share = RETAIN.get(year, 0.0)
++            else:
++                share = float(os.environ["SPE_RESEARCH_FIN_RETAIN"])
++                if not 0.0 < share <= 1.0:
++                    raise ValueError("Research retention share must be in (0, 1]")
++            if os.getenv("SPE_RESEARCH_DIV_RULE") == "CAPACITY":
++                fin_retained = max(0., profile["dividends_declared"] - RULE_LOG[year]["declaration_cap"])
++            else:
++                fin_retained = share * profile["dividends_declared"]
++            if year in RULE_LOG:
++                RULE_LOG[year]["retained"] = fin_retained
++            profile = dict(profile, dividends_declared=profile["dividends_declared"] - fin_retained,
++                           retention_accrual=profile["retention_accrual"] + fin_retained)
+         allocated[sector] = (income["dividend_pool"], div, profile["dividends_declared"])
+         prepared.append((sector, x, profile))
+     if not div_mode:
+@@ -85,6 +147,10 @@
+         pool, modeled, declared = allocated["NFC"]
+         excess = sum(a for p, q, l, a in claims if p == "NFC" and q == "CLR" and l == "property_income_paid")
+         excess = excess * (declared - modeled) / pool if pool else 0.
++        if os.getenv("SPE_RESEARCH_FIN_RETAIN") or os.getenv("SPE_RESEARCH_DIV_RULE"):
++            if os.getenv("SPE_DIV_SYMMETRIC") != "ON":
++                raise ValueError("Research retention requires symmetric recipient attribution")
++            excess -= fin_retained
+         targets = [i for i, (p, q, l, a) in enumerate(revised) if p == "CLR" and q in NativeClearing.DOMESTIC
+                    and "transfer" not in l and l not in noncash]
+         base = sum(revised[i][3] for i in targets)
+--- /dev/null
++++ b/Extend.py
+@@ -0,0 +1,121 @@
++"""Research only (default OFF): extend the exogenous schedules beyond FY2055 for boundary sensitivity.
++
++SPE_RESEARCH_END   last year (2056-2075). Unset or 2055: nothing is changed.
++SPE_RESEARCH_DEMOG TREND (default): each demography column and age/sex/nationality cell keeps its 2045-2055 average annual log change.
++                   HOLD: 2055 values are kept.
++Years up to 2055 are never modified. This is not a forecast: it only continues the existing schedules by the stated rules.
++"""
++import math
++import os
++from copy import deepcopy
++
++BASE_END = 2055
++END = int(os.getenv("SPE_RESEARCH_END", "") or BASE_END)
++if not BASE_END <= END <= 2075:
++    raise ValueError("SPE_RESEARCH_END must be 2055-2075")
++DEMOG = os.getenv("SPE_RESEARCH_DEMOG", "") or "TREND"
++if DEMOG not in ("TREND", "HOLD"):
++    raise ValueError("SPE_RESEARCH_DEMOG must be TREND or HOLD")
++EXTRA = range(BASE_END + 1, END + 1)
++TREND_FROM = 2045
++RENEWAL_CYCLE = 6
++
++
++def _growth(a, b, years):
++    return (b / a) ** (1. / years) - 1. if a > 0 and b > 0 else 0.
++
++
++def options(opts):
++    """Extend the 30-year route options (index 0 = 2026) to END."""
++    if END == BASE_END:
++        return opts
++    o = deepcopy(dict(opts))
++    n = len(EXTRA)
++    assert len(o["capital"]) == 30
++    for key in ("combined", "tw", "na", "inflation"):        # event schedules: no new events after 2055
++        assert abs(o[key][-1]) < 1e-12, (key, o[key][-1])
++        o[key] = list(o[key]) + [0.] * n
++    for key in ("multipliers", "m24ai_event_multiplier"):
++        if key in o:
++            o[key] = list(o[key]) + [1.] * n
++    g = _growth(o["prices"][-11], o["prices"][-1], 10)       # domestic price path keeps its last 10-year average growth
++    o["prices"] = list(o["prices"]) + [o["prices"][-1] * (1. + g) ** (i + 1) for i in range(n)]
++    residual = o["household"]["fixed_residual"]
++    o["household"] = dict(o["household"], fixed_residual=list(residual) + [residual[-1]] * n)
++    last = o["capital"][-1]
++    assert last["year"] == BASE_END and abs(last["backlog_real_trn"]) < 1e-9, last
++    o["capital"] = list(o["capital"]) + [dict(last, year=y) for y in EXTRA]
++    rates = dict(o["b3_rates"])
++    for y in EXTRA:
++        rates[type(next(iter(rates)))(y)] = o["b3_rates"][max(o["b3_rates"], key=int)]
++    o["b3_rates"] = rates
++    b4 = deepcopy(o["b4_inputs"])
++    for block in (b4["annual"], b4["b6"]["renewal"]):
++        last_key = max(block, key=int)
++        assert int(last_key) == BASE_END
++    for y in EXTRA:
++        k = type(last_key)(y)
++        b4["annual"][k] = deepcopy(b4["annual"][type(last_key)(BASE_END)])
++        b4["b6"]["renewal"][k] = b4["b6"]["renewal"][type(last_key)(y - RENEWAL_CYCLE)]
++    o["b4_inputs"] = b4
++    return o
++
++
++def demography(out, cells):
++    """Trend the age groups and the Japanese population; total = sum of age groups, foreign = total - Japanese."""
++    if END == BASE_END:
++        return out, cells
++    import pandas as pd
++    span = BASE_END - TREND_FROM
++    for y in (TREND_FROM, BASE_END):
++        r = out.loc[y]
++        assert abs(r.under15 + r.working_age + r.elderly - r.population) < 1e-3 * r.population
++        assert abs(r.japanese + r.foreign - r.population) < 1e-3 * r.population
++    keys = ["nationality", "sex", "age_lower"]
++    last = cells[cells.year == BASE_END].reset_index(drop=True)
++    first = cells[cells.year == TREND_FROM].set_index(keys).persons
++    parts = [cells]
++    for y in EXTRA:
++        part = last.copy()
++        part["year"] = y
++        if DEMOG == "TREND":
++            part["persons"] = [p * (1. + _growth(first.loc[k], p, span)) ** (y - BASE_END)
++                               for k, p in zip(zip(*(last[c] for c in keys)), last.persons)]
++        parts.append(part)
++    cells = pd.concat(parts, ignore_index=True)
++    rows = {}
++    for y in EXTRA:
++        row = {}
++        for c in ("under15", "working_age", "elderly", "japanese", "L_used"):
++            g = _growth(out.loc[TREND_FROM, c], out.loc[BASE_END, c], span) if DEMOG == "TREND" else 0.
++            row[c] = out.loc[BASE_END, c] * (1. + g) ** (y - BASE_END)
++        row["population"] = row["under15"] + row["working_age"] + row["elderly"]
++        row["foreign"] = row["population"] - row["japanese"]
++        assert row["foreign"] >= 0
++        row["age75"] = float(cells[(cells.year == y) & (cells.age_lower >= 75)].persons.sum())
++        rows[y] = row
++    ext = pd.DataFrame.from_dict(rows, orient="index")[list(out.columns)]
++    ext.index.name = out.index.name
++    return pd.concat([out, ext]), cells
++
++
++def medical_reference(config, trajectory):
++    """Hold the 2055 Japanese age composition and scale it with the extended Japanese population."""
++    if END == BASE_END:
++        return config
++    ref = dict(config["population_reference"])
++    base = ref[str(BASE_END)]
++    for y in EXTRA:
++        k = trajectory[y - 2026]["japanese"] / trajectory[BASE_END - 2026]["japanese"]
++        ref[str(y)] = dict(base, **{c: base[c] * k for c in ("japanese_under15", "japanese_working_age", "japanese_elderly")})
++    return dict(config, population_reference=ref)
++
++
++def held(series):
++    """The unidentified VAT remainder of the fixed SQ reference: keeps its 2045-2055 average growth."""
++    if END == BASE_END:
++        return series
++    import pandas as pd
++    g = _growth(series.loc[TREND_FROM], series.loc[BASE_END], BASE_END - TREND_FROM)
++    return pd.concat([series, pd.Series({y: series.loc[BASE_END] * (1. + g) ** (y - BASE_END) for y in EXTRA},
++                                        name=series.name)])
+--- a/ExternalFinance.py
++++ b/ExternalFinance.py
+@@ -44,7 +44,8 @@
+             transferred[year, v["owner"]] += v["acquired"]
+             transferred[year, "NFC"] -= v["acquired"]
+     extinguished = dict()
+-    for vintage, amount in result.get("row_funding_extinguished", ()):
++    fx = [(v, a) for p, i, v, a in result.get("fx_converted", ()) if (p, i) == ("NFC", "exports")]
++    for vintage, amount in [*result.get("row_funding_extinguished", ()), *fx]:
+         key = vintage, "NFC"
+         extinguished[key] = extinguished.get(key,0.) + amount
+     new_claim = fsum(v[-2] - v[-1] for v in exports)
+--- a/Finance.py
++++ b/Finance.py
+@@ -84,8 +84,12 @@
+         x = np.asarray(guess,dtype=float)
+         r = np.asarray(error,dtype=float)
+         standard = x + .35*r
+-        self.x = (self.x + [x])[-5:]
+-        self.residual = (self.residual + [r])[-5:]
++        import os
++        depth = int(os.getenv("SPE_RESEARCH_ANDERSON", "5") or 5)
++        if not 5 <= depth <= 60:
++            raise ValueError("SPE_RESEARCH_ANDERSON must be 5..60")
++        self.x = (self.x + [x])[-depth:]
++        self.residual = (self.residual + [r])[-depth:]
+         if len(self.x) < 5:
+             return standard.tolist()
+         dr = np.diff(self.residual,axis=0).T
+--- /dev/null
++++ b/IncomeProbe.py
+@@ -0,0 +1,28 @@
++"""Identified transfer through the existing engine transaction adapter."""
++from math import isfinite
++
++from NativeRebate import Txn
++
++
++class HouseholdBenefit:
++    def __init__(self, prior, appropriation):
++        if not isfinite(appropriation) or appropriation <= 0:
++            raise ValueError("Income probe requires a positive appropriation")
++        self.prior = prior
++        self.appropriation = appropriation
++        self.amt = prior.amt if prior is not None and hasattr(prior, "amt") else {}
++
++    def income_amount(self, year):
++        return self.appropriation if year == 2035 else 0.
++
++    def rebate_total(self, year):
++        # The engine subtracts identified adapter benefits from the unidentified outlay.
++        rebate = self.prior.rebate_total(year) if hasattr(self.prior, "rebate_total") else 0.
++        return rebate + self.income_amount(year)
++
++    def extra_transfers(self, year, context):
++        transfers = list(self.prior.extra_transfers(year, context)) if self.prior else []
++        amount = self.income_amount(year)
++        if amount:
++            transfers.append(Txn("GOV", "HH", "research_income_probe", amount))
++        return transfers
+--- a/MedicalLink.py
++++ b/MedicalLink.py
+@@ -10,10 +10,12 @@
+     from FMedical import Medical
+     config=json.loads((folder/"Inputs.json").read_bytes())
+     settings=dict(id="SQ_COMMON_ON",common=True,copay=False,provider=False)
+-    years=range(2026,2056)
++    import Extend
++    years=range(2026,Extend.END+1)
+     population=demography["population"].tolist()
+     model=Medical(config,settings,[anchor for _ in years],population)
+     model.trajectory=demography[["population","japanese","foreign","under15","working_age","elderly"]].to_dict("records")
++    model.c=Extend.medical_reference(model.c,model.trajectory)
+     older={}
+     for group,start,end in (("65_69",65,70),("70_74",70,75),("75plus",75,200)):
+         subset=cells[cells.age_lower.ge(start)&cells.age_lower.lt(end)]
+--- a/NativeBankIncome.py
++++ b/NativeBankIncome.py
+@@ -70,6 +70,17 @@
+         raise ValueError((label, actual, expected))
+ 
+ 
++def _research_hqla(trial, k):
++    """Unencumbered bank-held government bonds at the close (research switch, else zero)."""
++    import Research_Closure as RC
++    if not RC.HQLA or getattr(trial, "fin_sector_book", None) is None:
++        return 0.
++    from fin_sector import get
++    from NativeCBOps import HAIRCUT_RATIO
++    return RC.HQLA_REALIZABLE_SHARE * max(0., get(trial.fin_sector_book, "BANK", "BOND", "A")
++                                         - k.get("cb_loan_close", 0.) / HAIRCUT_RATIO)
++
++
+ class Audit:
+     def __init__(self):
+         self.book = BankIncomeLedger(enabled=True)
+@@ -112,6 +123,10 @@
+         net_direct = signed_cash(result["ledger"]) + signed_cash(result["repayments"])
+         release = required_reserve_release(net_direct, parameters["liq_min"])
+         room = capital_status(k["equity_close"], k["assets_close"], parameters["k_min"], k["rejected"])
++        self.last = dict(year=year, equity=k["equity_close"], assets=k["assets_close"], provision=k["provision"], payable=k["dividends_payable_close"], k_min=parameters["k_min"])
++        self.last.update(earnings=k["retention_for_equity"] + k["dividends_declared"],
++                         cash=k.get("fin_cash_before_dividend", 0.),
++                         liquidity=max(0., k["reserves_close"] + _research_hqla(trial, k) - parameters["liq_min"] * k["deposits_close"]))
+         self.years.append(dict(year=year, fin_profit=fin["entrepreneurial_profit"],
+             fin_tax=fin["tax_accrued"], fin_retention=fin["retention_accrual"],
+             fin_dividend_declared=fin["dividend_declared"], fin_dividend_cash=k["dividends_paid"],
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -40,6 +40,12 @@
+     params = dict(leak=P0["leak"], k_min=equity_ratio * (1 if mode == "CAPITAL" else .5),
+                   liq_min=liquidity_ratio * (1 if mode == "LIQUIDITY" or os.getenv("SPE_LIQ_STRESS") == "ON" else .5),
+                   existing_credit_frame_on=mode == "FUND", rate_hh=0., rate_nfc=0., rate_dep=0.)
++    diagnostic = os.getenv("SPE_RESEARCH_CAPITAL_RATIO", "")
++    if diagnostic:
++        ratio = float(diagnostic)
++        if not 0.0 < ratio < params["k_min"]:
++            raise ValueError("Research capital ratio must be positive and below the fixed ratio")
++        params["k_min"] = ratio
+     import NativePayPolicy   # M24x (default OFF)
+     NativePayPolicy.bank_params(params)
+     loans = ledger.A["FIN"]["LOAN"]
+@@ -172,6 +178,10 @@
+     if "fin_coupon" in funding:   # M24ad: bank-held ROW securities earn income and use capital
+         x["retention_fin"] += funding["fin_coupon"]
+         x["book_adjust"] = x.get("book_adjust", 0.) + funding["fin_bond_face"]
++    if funding.get("fx_face"):   # research: open FX position needs FX_CHARGE of capital, not only k_min
++        import Research_Recovery as RR
++        k_min = session.p.get("k_min", .0371)
++        x["book_adjust"] = x.get("book_adjust", 0.) + funding["fx_face"] * max(0., RR.FX_CHARGE / k_min - 1.)
+     if NativeClosure.on("SPE_BANK_PARTIAL"):
+         x["partial_cap"] = max(0., row["CFP_maintenance_demand"])
+     allocation=trial.cash_result.get("sector_coupon")
+@@ -196,9 +206,14 @@
+     import NativeBankLiquidity   # post-M24 C2 (default OFF)
+     if NativeBankLiquidity.hqla_on() or NativeBankLiquidity.irr_duration() is not None:
+         from fin_sector import get
+-        if not NativeClosure.on("SPE_BANK_BOOK") or os.getenv("SPE_CB_PURCHASE") or (os.getenv("SPE_CB_FACILITY") and NativeBankLiquidity.hqla_on()):
++        import Research_Closure as RC
++        if not NativeClosure.on("SPE_BANK_BOOK") or os.getenv("SPE_CB_PURCHASE") or (os.getenv("SPE_CB_FACILITY") and NativeBankLiquidity.hqla_on() and not RC.HQLA):
+             raise ValueError("the bond liquidity basis needs the bank-only book and no central bank operation")
+         x["bank_bonds_open"] = max(0., get(trial.fin_sector_book, "BANK", "BOND", "A"))
++        if RC.HQLA:   # face pledged for the loan outstanding at the opening is not liquid
++            from NativeCBOps import HAIRCUT_RATIO
++            x["research_pledged_open"] = min(x["bank_bonds_open"], max(0., session.s.get("cb_loan", 0.)) / HAIRCUT_RATIO)
++            x["bank_bonds_open"] -= x["research_pledged_open"]
+     choice_mode = os.getenv("SPE_CREDIT_CHOICE", "")
+     choice = {}
+     if choice_mode:
+@@ -219,7 +234,7 @@
+                       external_demand=min(ext["due_eligible"], envelope(row["gdp_nominal"])),
+                       sold_actual=sale["sold"], hh_headroom=max(0.,sale["hh_available"]-sale["hh_floor"]),
+                       sale_limit=(sale["fin_bonds_before"] if choice_mode=="C4" else base["bonds"] * SALE_SHARE),
+-                      government_purchase=govt_purchase, bond_coupon=.00698,
++                      government_purchase=govt_purchase, bond_coupon=__import__("Research_Closure").effective_rate(.00698, year),
+                       nfc_arrears_open=float(session.s.get("arrears_nfc", 0.)),
+                       nfc_incremental_open=float(session.s.get("inc_nfc", 0.)))
+         if market is not None:
+--- a/NativeLoss.py
++++ b/NativeLoss.py
+@@ -69,6 +69,8 @@
+         transferred[debtor,seller,item,int(origin),"invoice"] += row["acquired"]
+     for vintage, amount in result.get("row_funding_extinguished", ()):
+         transferred["ROW","NFC","exports",vintage,"invoice"] += amount
++    for payee, item, vintage, amount in result.get("fx_converted", ()):
++        transferred["ROW",payee,item,vintage,"invoice"] += amount
+     routed = defaultdict(float)
+     for debtor,holder,item,origin,amount in result.get("loss_assigned_recovery", []):
+         paid[debtor,holder,item,origin,"assigned"] += amount
+--- a/NativeROWFunding.py
++++ b/NativeROWFunding.py
+@@ -61,6 +61,15 @@
+     raise ValueError("SPE_ROW_FA_HH_CAP needs SPE_ROW_FA_HH=DEMAND, SPE_ROW_FA=GDP:<share> and a share in [0,1]")
+ if (HH_DEMAND or REALLOC) and not ALLOC:
+     raise ValueError("SPE_ROW_FA_HH / SPE_ROW_FA_REALLOC need SPE_ROW_FA_ALLOC=SECTOR")
++# Research only (default OFF) SPE_RESEARCH_ROW_FA=CA: the limit on residents' net acquisition of ROW securities is not lower
++# than the previous accepted year's current-account surplus on the accrual ledger.  Who buys, how much of the household wish
++# is used, and the opening-cash constraint are unchanged; nobody is forced to buy and no money is created.
++RESEARCH_FA = os.getenv("SPE_RESEARCH_ROW_FA", "")
++if RESEARCH_FA not in ("", "CA", "ORDERS", "CASH_BIDS") or (RESEARCH_FA and not FA):
++    raise ValueError("research ROW bids require FA funding mode")
++CASH_BID_SHARE = float(os.getenv("SPE_RESEARCH_ROW_CASH_BID_SHARE", ".02"))
++if not 0. <= CASH_BID_SHARE <= 1.:
++    raise ValueError("ROW cash bid share outside [0,1]")
+ LEGACY_ITEMS = ("property_income_external_portfolio_equity", "property_income_external_other_investment",
+                 "property_income_external_definition_unidentified")
+ TOL = 1e-8
+@@ -75,10 +84,11 @@
+     arrears: float = 0.
+     rate: float = RATE
+     currency: str = CURRENCY
++    tenor: int = MATURITY
+ 
+     @property
+     def maturity(self):
+-        return self.origin + MATURITY
++        return self.origin + self.tenor
+ 
+ 
+ @dataclass(frozen=True)
+@@ -102,7 +112,7 @@
+ 
+ def netting_of(bonds, delta):
+     """Income of new holdings already inside the GDP-linked base flow is not paid twice."""
+-    part = [b.face * NONDIRECT[b.holder] for b in bonds]
++    part = [0. if b.currency == "FX" else b.face * NONDIRECT[b.holder] for b in bonds]
+     total = fsum(part)
+     amount = min(total, max(0., delta)) if NET == "ON" else 0.
+     return tuple(amount * p / total if total else 0. for p in part)
+@@ -142,6 +152,8 @@
+             raise ValueError("SPE_ROW_FA share out of range")
+         base = opening.get("row_fa_base_" + kind, FA_FIRST[kind])
+         limit = share * max(0., base)
++        if RESEARCH_FA == "CA":
++            limit = max(limit, opening.get("row_ca_prior", 0.))
+     else:
+         limit = float(os.getenv("SPE_ROW_FUNDING_WISH", "15"))
+         if not isfinite(limit) or limit not in (5., 15., 30.):
+@@ -161,7 +173,27 @@
+                    "FIN": max(0., opening["dep"]["FIN"])}
+         bids = {k: min(WEIGHT.get(k, 0.) * limit, free_by[k]) for k in HOLDERS}
+         within = None
+-        if HH_DEMAND == "WITHIN":
++        if RESEARCH_FA == "CASH_BIDS":
++            wish = max(0., opening.get("hh_foreign_demand_prior", 0.))
++            bids = {k: free_by[k] * CASH_BID_SHARE for k in HOLDERS}
++            bids["HH"] = min(wish, free_by["HH"])
++            limit = fsum(bids.values())
++            within = (("hh_demand_prior", wish), ("fa_limit", limit),
++                      ("hh_bid", bids["HH"]), ("nfc_bid", bids["NFC"]), ("fin_bid", bids["FIN"]))
++        elif RESEARCH_FA == "ORDERS":
++            if HH_DEMAND != "WITHIN":
++                raise ValueError("ORDERS requires separately observed household intent")
++            quota = dict(bids)
++            wish = max(0., opening.get("hh_foreign_demand_prior", 0.))
++            # Retain the calibrated institutional bid as an order proxy. The additional
++            # household order competes for actual settlement cash, not a GDP quota.
++            bids["HH"] += HH_PASS * max(0., min(wish, free_by["HH"]) - bids["HH"])
++            limit = fsum(bids.values())
++            within = (("hh_demand_prior", wish), ("fa_limit", limit),
++                      ("hh_quota_bid", quota["HH"]), ("hh_bid", bids["HH"]),
++                      ("nfc_quota_bid", quota["NFC"]), ("nfc_bid", bids["NFC"]),
++                      ("fin_quota_bid", quota["FIN"]), ("fin_bid", bids["FIN"]))
++        elif HH_DEMAND == "WITHIN":
+             quota = dict(bids)
+             wish = max(0., opening.get("hh_foreign_demand_prior", 0.))
+             want = max(bids["HH"], min(wish, free_by["HH"], limit))
+@@ -239,7 +271,7 @@
+     for i, bond in enumerate(bonds):
+         netted = order.netting[i] if order.netting else 0.
+         accrued = coupon_due(bond.face, bond.rate) - netted
+-        reinvested = bond.face * REINVEST_RATE[bond.holder] if ALLOC else 0.
++        reinvested = bond.face * REINVEST_RATE[bond.holder] if ALLOC and bond.currency != "FX" else 0.
+         interest = paid.get(f"__ROW_OLD:BOND:coupon:{i}", 0.)
+         principal = paid.get(f"__ROW_OLD:BOND:principal:{i}", 0.)
+         due = bond.face if year >= bond.maturity else 0.
+@@ -332,6 +364,43 @@
+                                         coupon_arrears_open=0.,coupon_paid=0.,coupon_arrears_close=0.,
+                                         principal_due=0.,principal_paid=0.,principal_overdue=0.,
+                                         closing=amount,valuation=0.,netted=0.,reinvested=0.))
++        import Research_Recovery as RR
++        if RR.FX or RR.FX_INCOME:
++            stock = fsum(b.face for b in successor if b.currency == "FX")
++            done, wanted_fx, cap_fx = RR.convert(year, opening, closing, stock)
++            for payee, item, vintage, amount in done:   # bank buys the currency: new deposit, no one else pays
++                deps[payee] += amount
++                financing[payee] = financing.get(payee, 0.) + amount
++            bought_fx = fsum(v for *_, v in done)
++            if bought_fx:
++                import Research_Closure as RC
++                contract = Bond(year, "FIN", bought_fx, rate=RC.FX_ASSET_RATE, currency="FX")
++                if RC.FX_ASSET_TENOR:
++                    contract = replace(contract, tenor=RC.FX_ASSET_TENOR)
++                successor.append(contract)
++                cohort_rows.append(dict(year=year,origin=year,holder="FIN",currency="FX",
++                                        maturity=contract.maturity,opening=0.,issue=bought_fx,coupon_accrued=0.,
++                                        coupon_arrears_open=0.,coupon_paid=0.,coupon_arrears_close=0.,
++                                        principal_due=0.,principal_paid=0.,principal_overdue=0.,
++                                        closing=bought_fx,valuation=0.,netted=0.,reinvested=0.))
++            import Research_Closure as RC
++            sold_fx, imports_paid = (RC.import_settlement(result, deps, financing, successor, cohort_rows,
++                                                          opening.get("research_row_fx_cash", RR.FX_BUDGET))
++                                     if RC.IMPORT_FX and RR.FX_BUDGET is not None else (0., 0.))
++            if RR.FX_BUDGET is not None:
++                fx_open = opening.get("research_row_fx_cash", RR.FX_BUDGET)
++                fx_close = fx_open - bought_fx + sold_fx
++                if fx_close < -TOL:
++                    raise ValueError(("ROW foreign settlement above liquid stock", fx_open, bought_fx))
++                closing["research_row_fx_cash"] = max(0., fx_close)
++                result["fx_foreign_cash"] = dict(row_fx_cash_open=fx_open,
++                    row_fx_cash_paid=bought_fx, row_fx_cash_close=closing["research_row_fx_cash"],
++                    row_fx_import_received=sold_fx, row_fx_imports_paid=imports_paid,
++                    row_fx_cash_gap=fx_open-bought_fx+sold_fx-closing["research_row_fx_cash"])
++            result["fx_converted"] = done
++            result["fx_report"] = dict(fx_wanted=wanted_fx, fx_capacity=cap_fx, fx_converted=bought_fx,
++                                       fx_face=fsum(b.face for b in successor if b.currency == "FX"),
++                                       fx_converted_exports=fsum(v for _, i, _, v in done if i == "exports"))
+     else:
+         # Current-year cash is never used to fund the purchase. The unused opening
+         # reservation is returned after existing clearing/asset choices have run.
+@@ -394,6 +463,8 @@
+         hh_bond_face=fsum(c.face for c in successor if c.holder=="HH"),
+         nfc_bond_face=fsum(c.face for c in successor if c.holder=="NFC"),
+         row_bond_face=fsum(c.face for c in successor),valuation=0.)
++    result["row_funding"].update(result.get("fx_report", {}))
++    result["row_funding"].update(result.get("fx_foreign_cash", {}))
+     if ALLOC:
+         own = dict(order.reserves)
+         got = {k: fsum(v for h, _, v in issues if h == k) for k in HOLDERS}
+@@ -424,5 +495,9 @@
+     for _, payer, payee, item, _, cash in result["repayments"]:
+         if item.startswith("property") and "ROW" in (payer, payee):
+             net += cash if payer == "ROW" else -cash
++    if RESEARCH_FA == "CA":
++        surplus = sum(line[4] if line[1] == "ROW" else -line[4] for line in result["ledger"] if "ROW" in (line[1], line[2]))
++        surplus += fsum(c["coupon_accrued"] for c in result.get("row_funding_cohorts", ()))
++        closing["row_ca_prior"] = max(0., surplus)
+     closing["row_fa_base_GDP"] = nominal
+     closing["row_fa_base_INCOME"] = max(0., net)
+--- a/NativeRisk.py
++++ b/NativeRisk.py
+@@ -33,11 +33,13 @@
+ import math
+ import os
+ 
+-YEARS = range(2026, 2056)
++import Extend
++
++YEARS = range(2026, Extend.END + 1)
+ CASES = ("", "BACKGROUND", "TAIWAN", "NANKAI", "COMPOUND")
+ ONSET = {"TAIWAN": (2027,), "NANKAI": (2031,), "COMPOUND": (2027, 2031)}
+-BACKGROUND_EVENTS = [(y, "disaster", .01) for y in range(2029, 2056, 3)] + \
+-                    [(y, "climate", .005) for y in range(2028, 2056, 2)]
++BACKGROUND_EVENTS = [(y, "disaster", .01) for y in range(2029, Extend.END + 1, 3)] + \
++                    [(y, "climate", .005) for y in range(2028, Extend.END + 1, 2)]
+ 
+ 
+ def settings():
+@@ -75,10 +77,10 @@
+     """The native route options; unchanged object path when no case is set."""
+     case = settings()["case"]
+     if not case:
+-        return model.options(condition, route, risk, mode)
+-    unit = [dict(Y=1., coreY=1.) for _ in YEARS]
++        return Extend.options(model.options(condition, route, risk, mode))
++    unit = [dict(Y=1., coreY=1.) for _ in range(30)]
+     opts = model.options(condition, route, case, mode, unit)
+-    opts = dict(opts)
++    opts = dict(Extend.options(opts))
+     event_only = list(opts["multipliers"])
+     opts["multipliers"] = [m * background_factor(y) for y, m in zip(YEARS, event_only, strict=True)]
+     opts["m24ai_event_multiplier"] = event_only
+--- a/NativeSector.py
++++ b/NativeSector.py
+@@ -35,6 +35,18 @@
+     hh=hh_securities_purchase(max(0.,opening["dep"]["HH"]-hh_floor),.05,.00698,0.)
+     nfc=min(NFC_FLOW*nominal/600., .05*max(0.,opening["dep"]["NFC"]),
+             max(0.,opening["dep"]["NFC"]-nfc_floor))
++    if os.getenv("SPE_RESEARCH_GOV_DEMAND", "") == "ON":
++        # The accepted opening unpaid position reduces the willingness to hold
++        # government paper. These are scenario parameters in annual units.
++        arrears = sum(claim["out"] for claim in opening["arrears"]
++                      if claim["payer"] == "GOV")
++        risk = arrears / max(nominal, 1.)
++        coupon = float(os.getenv("SPE_RESEARCH_GOV_QUOTE", ".00698"))
++        if not 0. <= coupon <= .2:
++            raise ValueError("invalid government demand quote")
++        preference = min(1., coupon / (.00698 * (1. + risk)))
++        hh = min(max(0., opening["dep"]["HH"] - hh_floor) * .05, hh * preference)
++        nfc *= preference
+     return hh,nfc
+ 
+ 
+--- /dev/null
++++ b/Research_Closure.py
+@@ -0,0 +1,60 @@
++"""Research only (default OFF).  Parameters of Closure_Patch."""
++import math
++import os
++
++HQLA = os.getenv("SPE_RESEARCH_HQLA_UNENCUMBERED", "") == "ON"
++GOV_RATE = os.getenv("SPE_RESEARCH_GOV_RATE", "")
++GOV_RATE = float(GOV_RATE) if GOV_RATE else None
++HQLA_REALIZABLE_SHARE = float(os.getenv("SPE_RESEARCH_HQLA_REALIZABLE", "1"))
++FX_ASSET_RATE = float(os.getenv("SPE_RESEARCH_FX_ASSET_RATE", "0"))
++FX_ASSET_TENOR = int(os.getenv("SPE_RESEARCH_FX_ASSET_TENOR", "0"))
++if not (0 <= HQLA_REALIZABLE_SHARE <= 1 and 0 <= FX_ASSET_RATE <= .1
++        and 0 <= FX_ASSET_TENOR <= 100):
++    raise ValueError("invalid liquidity or FX contract assumption")
++IMPORT_FX = float(os.getenv("SPE_RESEARCH_IMPORT_FX", "0") or 0.)
++if (GOV_RATE is not None and not 0. <= GOV_RATE <= .1) or not 0. <= IMPORT_FX <= 1.:
++    raise ValueError("research closure switches out of range")
++
++
++def effective_rate(base, year):
++    if GOV_RATE is None:
++        return base
++    from NativeDebtRoll import SHARE
++    return GOV_RATE - (GOV_RATE - base) * (1. - SHARE) ** max(0, year - 2026)
++
++
++def import_settlement(result, deps, financing, successor, cohort_rows, fx_cash):
++    """Banks sell FX claims to importers; returns (amount, imports paid)."""
++    imports = math.fsum(row[5] for key in ("ledger", "repayments") for row in result.get(key, ())
++                        if row[2] == "ROW" and "import_content" in row[3])
++    held = [i for i, b in enumerate(successor) if b.currency == "FX" and b.holder == "FIN" and b.face > 0.]
++    face = math.fsum(successor[i].face for i in held)
++    cap = result.get("rowcap_clearing") or {}
++    # ROW deposits that the capacity rule restricts are not available (upper bound of what finalize will restrict)
++    held_back = (cap.get("restriction_open", 0.) + cap.get("excluded_cash", 0.)
++                 + math.fsum(row[5] for row in result.get("repayments", ()) if row[2] == "ROW" and row[1] != "ROW"))
++    q = max(0., min(IMPORT_FX * imports, face, deps["ROW"] - held_back - 1e-9))
++    if q <= 1e-10:
++        return 0., imports
++    from dataclasses import replace
++    left = q
++    for i in held:
++        a = min(left, successor[i].face)
++        if a <= 0.:
++            break
++        bond = successor[i]
++        successor[i] = replace(bond, face=bond.face - a)
++        rest = a
++        for row in cohort_rows:
++            if row["currency"] == "FX" and row["holder"] == "FIN" and row["origin"] == bond.origin and row["closing"] > 0.:
++                b = min(rest, row["closing"])
++                row["principal_due"] += b
++                row["principal_paid"] += b
++                row["closing"] -= b
++                rest -= b
++        if rest > 1e-8:
++            raise ValueError(("FX claim sale without a matching cohort", rest))
++        left -= a
++    deps["ROW"] -= q
++    financing["ROW"] = financing.get("ROW", 0.) - q
++    return q, imports
+--- /dev/null
++++ b/Research_Recovery.py
+@@ -0,0 +1,135 @@
++"""Research only (default OFF): FX receipts bought by banks, and write-off of aged NFC arrears."""
++import math
++import os
++
++FX = float(os.getenv("SPE_RESEARCH_FX", "0") or 0.)
++FX_INCOME = float(os.getenv("SPE_RESEARCH_FX_INCOME", "0") or 0.)
++FX_CHARGE = float(os.getenv("SPE_RESEARCH_FX_CHARGE", ".08") or .08)
++YEARS = int(os.getenv("SPE_RESEARCH_WRITEOFF", "0") or 0)
++if not (0. <= FX <= 1. and 0. <= FX_INCOME <= 1. and 0. < FX_CHARGE <= 1. and 0 <= YEARS <= 20):
++    raise ValueError("research recovery switches out of range")
++FX_BUDGET = os.getenv("SPE_RESEARCH_ROW_FX_STOCK", "")
++FX_BUDGET = float(FX_BUDGET) if FX_BUDGET else None
++if FX_BUDGET is not None and (not math.isfinite(FX_BUDGET) or FX_BUDGET < 0.):
++    raise ValueError("SPE_RESEARCH_ROW_FX_STOCK must be a finite nonnegative stock")
++BANK = {}      # accepted bank position of a year, used only by the following year
++HIST = {}      # year -> past-due NFC principal left at the year end
++
++
++def capacity(year, stock):
++    b = BANK.get(year - 1)
++    if not b:
++        return 0.
++    spare = b["equity"] - b["k_min"] * b["assets"] - FX_CHARGE * stock
++    return max(0., min(spare / FX_CHARGE, b["free_liq"] / b["liq_min"]))
++
++
++def share_of(item):
++    if item == "exports":
++        return FX
++    return FX_INCOME if item.startswith("property_income_external") else 0.
++
++
++def convert(year, opening, closing, stock):
++    """Return [(payee, item, vintage, amount)] and reduce the claims.  Only invoices first due this year."""
++    billed = {}
++    for c in opening["arrears"]:
++        if c["payer"] == "ROW" and c["year"] == year - 1:
++            key = c["payee"], c["item"]
++            billed[key] = billed.get(key, 0.) + c["out"]
++    wanted, left = [], {k: share_of(k[1]) * v for k, v in billed.items()}
++    for c in closing["arrears"]:
++        if c["payer"] != "ROW" or c["year"] != year - 1:
++            continue
++        key = c["payee"], c["item"]
++        q = min(c["out"], left.get(key, 0.))
++        if q > 1e-10:
++            left[key] -= q
++            wanted.append((c, q))
++    total = math.fsum(q for _, q in wanted)
++    cap = capacity(year, stock)
++    if FX_BUDGET is not None:
++        cap = min(cap, max(0., opening.get("research_row_fx_cash", FX_BUDGET)))
++    scale = min(1., cap / total) if total else 0.
++    done = []
++    for c, q in wanted:
++        q *= scale
++        if q > 1e-10:
++            c["out"] -= q
++            done.append((c["payee"], c["item"], c["year"], q))
++    return done, total, cap
++
++
++def year_end(year, trial, session, audit, others=(), research_equity_demand=0.):
++    """Write off aged past-due principal, then record the accepted bank position."""
++    s = session.s
++    written = 0.
++    last = audit.last
++    session.research_bank_issue = 0.
++    if YEARS and os.getenv("SPE_RESEARCH_BANK_ISSUE") == "ON" and last["earnings"] > 0.:
++        # Households subscribe new bank shares with deposits, up to their own unmet equity demand of the year, and only as far as
++        # the aged arrears cannot be written off without using the capital buffer.  Nothing is created: deposits become equity.
++        aged = max(0., min(s.get("arrears_nfc", 0.), HIST.get(year - YEARS, 0.)))
++        need = max(0., last["k_min"] * (1. + 2.5 / 4.5) * last["assets"] + aged - last["equity"]) if aged > 1e-9 else 0.
++        raised = max(0., min(need, research_equity_demand, trial.cash_state["dep"]["HH"], trial.led.A["HH"]["DEP"]))
++        if raised > 1e-9:
++            trial.led.A["HH"]["DEP"] -= raised
++            trial.led.fin_sync()
++            trial.cash_state["dep"]["HH"] -= raised
++            trial.cash_state["research_hh_bank_shares"] = trial.cash_state.get("research_hh_bank_shares", 0.) + raised
++            for sector in ("HH", "FIN"):
++                trial.nw_prev[sector] = trial._nw(sector)
++            s["equity"] += raised
++            s["deposits"] -= raised
++            for other in (audit, *others):
++                if other is None:
++                    continue
++                for key, closing_book in getattr(other.book, "closing", {}).items():
++                    if key[1] == year:
++                        if closing_book.get("equity") is not None:
++                            closing_book["equity"] += raised
++                        if closing_book.get("deposits") is not None:
++                            closing_book["deposits"] -= raised
++            last["equity"] += raised
++            session.research_bank_issue = raised
++    if YEARS:
++        arrears = s.get("arrears_nfc", 0.)
++        written = max(0., min(arrears, HIST.get(year - YEARS, 0.)))
++        # never write off into the capital conservation buffer (Basel III: 2.5 on top of the 4.5 minimum)
++        headroom = max(0., last["equity"] - last["k_min"] * (1. + 2.5 / 4.5) * last["assets"])
++        # The inherited treatment subtracts the full face from equity.
++        # Bound that same debit by full headroom when the revised rule is selected.
++        safe = os.getenv("SPE_RESEARCH_WRITEOFF_FULL_CAP", "") == "ON"
++        written = min(written, headroom if safe else headroom / .5)
++        if written > 1e-9:
++            left = written
++            for c in sorted(s["cohorts_nfc"]["cohorts"], key=lambda c: c["year"]):
++                past = max(0., c.get("due_cum", 0.) - c["paid"])
++                a = min(past, left)
++                c["paid"] += a
++                left -= a
++            written -= left
++            s["arrears_nfc"] -= written
++            s["inc_nfc"] -= written
++            s["loans_nfc"] -= written
++            s["equity"] -= written
++            s["cohorts_nfc"]["arrears_prev"] = max(0., s["cohorts_nfc"].get("arrears_prev", 0.) - written)
++            trial.led.L["NFC"]["LOAN"] -= written
++            trial.led.fin_sync()
++            for sector in ("NFC", "FIN"):
++                trial.nw_prev[sector] = trial._nw(sector)
++            for other in (audit, *others):          # every equity continuity book of this accepted year
++                if other is None:
++                    continue
++                for key, closing_book in getattr(other.book, "closing", {}).items():
++                    if key[1] == year and closing_book.get("equity") is not None:
++                        closing_book["equity"] -= written
++            last["equity"] -= written
++            for y in HIST:
++                HIST[y] = max(0., HIST[y] - written)
++        else:
++            written = 0.
++        HIST[year] = s.get("arrears_nfc", 0.)
++    BANK[year] = dict(equity=last["equity"], assets=last["assets"], k_min=last["k_min"],
++                      free_liq=last["liquidity"], liq_min=session.p["liq_min"])
++    return written
+--- a/fin_credit.py
++++ b/fin_credit.py
+@@ -87,6 +87,9 @@
+         signed_liq = free_liquidity_screen(s["reserves"],encumbered,p["liq_min"],s["deposits"])
+     import NativeBankLiquidity   # post-M24 C2 (default OFF)
+     hqla = x.get("bank_bonds_open", 0.) if NativeBankLiquidity.hqla_on() else 0.
++    from Research_Closure import HQLA_REALIZABLE_SHARE
++    hqla_eligible_face = hqla
++    hqla *= HQLA_REALIZABLE_SHARE
+     reserve_only_liq = signed_liq
+     signed_liq += hqla
+     free_liq = max(0.0, signed_liq)
+@@ -110,7 +113,7 @@
+             x = dict(x, gov_reserve_liquidity=raw_liquidity - hqla)
+         duration = NativeBankLiquidity.irr_duration()
+         if duration is not None:
+-            x = dict(x, gov_rate_risk_room=max(0., 0.20 * max(0., equity_screen) / (duration * 0.01) - x["bank_bonds_open"]))
++            x = dict(x, gov_rate_risk_room=max(0., 0.20 * max(0., equity_screen) / (duration * 0.01) - x["bank_bonds_open"] - x.get("research_pledged_open", 0.)))
+         x = dict(x, signed_debt_room=(nfc_limit if partial else p["lev_nfc"] * x["nfc_base"]) - s["loans_nfc"],
+                  debt_nfc_at_screen=s["loans_nfc"], debt_nfc_limit=nfc_limit if partial else p["lev_nfc"] * x["nfc_base"])
+         approved, trace, meta = portfolio(x, p, assets_pre, equity_screen, raw_liquidity,
+@@ -180,7 +183,7 @@
+                    proxy_at_screen=screening_reserves, deposits_at_screen=screening_deposits,
+                    proxy_encumbered=encumbered, liq_min_parameter=p["liq_min"],
+                    external_stock=x.get("foreign_bank_stock",0.),
+-                   **({"bank_bonds_liquid_at_screen": hqla, "signed_reserve_only_liquidity": reserve_only_liq}
++                   **({"bank_bonds_liquid_at_screen": hqla, "bank_bonds_eligible_face": hqla_eligible_face, "signed_reserve_only_liquidity": reserve_only_liq}
+                       if NativeBankLiquidity.hqla_on() else {}),
+                    liquidity_cost_parameter=liquidity_cost, leakage_parameter=p["leak"],
+                    retention_for_equity=x["retention_fin"], other_loans=s["other_loans"])

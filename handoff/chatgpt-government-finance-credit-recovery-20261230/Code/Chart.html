@@ -19,7 +19,8 @@ canvas{width:100%;height:420px;display:block}
 <label>年 <input id="year" type="range" min="2026" max="2075" value="2055"></label>
 <output id="sample" aria-live="polite"></output></section></main>
 <script>
-const metrics=__METRICS__, points=__POINTS__;
+const metrics=__METRICS__, columns=__COLUMNS__;
+const points=__POINTS__.map(values=>Object.fromEntries(columns.map((key,i)=>[key,values[i]])));
 const names={V1:"正式V1",OLD_EXT:"旧版非公式延長",WORK:"先行Work統合",CLAUDE:"Claude無制約外貨",GFCR_BASE75:"新規機構OFF",GFCR_JOIN55:"新候補30年",GFCR_JOIN75:"接続・旧償却50年",GFCR_SAFE75:"資本保全修正50年",GFCR_GOV75:"国債需要のみ",GFCR_FX75:"有限外貨のみ",GFCR_REC75:"信用回復のみ"};
 const colors=["#20252a","#008b76","#0062bc","#d27c00","#9a43a5","#76838a","#a33b20","#456860"];
 const $=id=>document.getElementById(id), ctx=$("chart").getContext("2d");

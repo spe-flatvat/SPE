@@ -30,8 +30,7 @@ baseline = pd.read_csv(work / "Annual.csv")
 baseline = baseline[baseline.case.str.startswith(("V1_", "JOIN50_", "Claude_L50_"))].copy()
 baseline["case"] = (baseline.case.str.replace("JOIN50_", "WORK_", regex=False)
                     .str.replace("Claude_L50_", "OLD_EXT_", regex=False))
-baseline.loc[baseline.case.str.startswith("OLD_EXT_") & (baseline.year <= 2055), "case"] = "EXCLUDE"
-series.append(baseline[baseline.case.ne("EXCLUDE")])
+series.append(baseline)
 case_root = claude / "raw/crx2/runs"
 candidates = [(f"CLAUDE_{p}", case_root / f"X_ALL75_{p}") for p in ("SQ", "F", "N3")]
 candidates.extend((path.name.removeprefix("X_"), path) for path in sorted(runs.glob("X_GFCR_*")))
@@ -143,8 +142,10 @@ if differences:
 arms = ("V1", "OLD_EXT", "WORK", "CLAUDE", "GFCR_BASE75", "GFCR_JOIN55",
         "GFCR_JOIN75", "GFCR_SAFE75", "GFCR_GOV75", "GFCR_FX75", "GFCR_REC75")
 plotted = all_rows.case.str.rsplit("_", n=1).str[0].isin(arms)
+plotted &= ~((all_rows.year <= 2055) & all_rows.case.str.startswith("OLD_EXT_"))
 chart = all_rows.loc[plotted].reindex(columns=["case", "year", *metrics]).round(3)
 template = Path(__file__).with_name("Chart.html").read_text()
 (output / "Comparison.html").write_text(
-    template.replace("__POINTS__", chart.to_json(orient="records", force_ascii=False))
+    template.replace("__COLUMNS__", json.dumps(list(chart.columns)))
+            .replace("__POINTS__", chart.to_json(orient="values", force_ascii=False))
             .replace("__METRICS__", json.dumps(metrics, ensure_ascii=False)))

@@ -1,0 +1,15 @@
+diff bank_cb/AgentYear.py
+--- bank_cb/AgentYear.py
++++ bank_cb/AgentYear.py
+@@ -1974,6 +1974,11 @@
+                                             credit_session.s.get("cohorts_nfc", {}).get("cohorts", []))
+                     expbank.record_quote(year, expbank.NOW, approved["approved_nfc"])
+                 for sector in ("hh","nfc"):
++                    for a_key, b_value in (("approved_"+sector, row["credit_draw_"+sector]), ("principal_"+sector, row["credit_paid_"+sector]),
++                                           ("loans_"+sector+"_close", trial.led.L[sector.upper()]["LOAN"])):
++                        if abs(approved[a_key] - b_value) > TOL:   # diagnostic print only; the assertion is unchanged
++                            print("RESEARCH_DIAG_MISMATCH", year, a_key, repr(float(approved[a_key])), repr(float(b_value)),
++                                  repr(float(approved[a_key] - b_value)), "tol", TOL, flush=True)
+                     assert abs(approved["approved_"+sector] - row["credit_draw_"+sector]) <= TOL
+                     assert abs(approved["principal_"+sector] - row["credit_paid_"+sector]) <= TOL
+                     assert abs(approved["loans_"+sector+"_close"] - trial.led.L[sector.upper()]["LOAN"]) <= TOL

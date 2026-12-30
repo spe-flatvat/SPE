@@ -1,0 +1,19 @@
+diff bank_cb/NativeCredit.py
+--- bank_cb/NativeCredit.py
++++ bank_cb/NativeCredit.py
+@@ -206,9 +206,14 @@
+     import NativeBankLiquidity   # post-M24 C2 (default OFF)
+     if NativeBankLiquidity.hqla_on() or NativeBankLiquidity.irr_duration() is not None:
+         from fin_sector import get
+-        if not NativeClosure.on("SPE_BANK_BOOK") or os.getenv("SPE_CB_PURCHASE") or (os.getenv("SPE_CB_FACILITY") and NativeBankLiquidity.hqla_on()):
++        research_hqla = os.getenv("SPE_RESEARCH_HQLA_UNENCUMBERED") == "ON"
++        if not NativeClosure.on("SPE_BANK_BOOK") or os.getenv("SPE_CB_PURCHASE") or (os.getenv("SPE_CB_FACILITY") and NativeBankLiquidity.hqla_on() and not research_hqla):
+             raise ValueError("the bond liquidity basis needs the bank-only book and no central bank operation")
+         x["bank_bonds_open"] = max(0., get(trial.fin_sector_book, "BANK", "BOND", "A"))
++        if research_hqla:   # face pledged for the loan outstanding at the opening is not liquid
++            from NativeCBOps import HAIRCUT_RATIO
++            x["research_pledged_open"] = max(0., session.s.get("cb_loan", 0.)) / HAIRCUT_RATIO
++            x["bank_bonds_open"] = max(0., x["bank_bonds_open"] - x["research_pledged_open"])
+     choice_mode = os.getenv("SPE_CREDIT_CHOICE", "")
+     choice = {}
+     if choice_mode:

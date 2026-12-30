@@ -73,6 +73,16 @@ for policy in policies:
     for name in ("LIQ", "FX", "JOIN"):
         diff = endpoint(f"{name}_{policy}", 2075) - base
         out.append(row([policy, name, *(fmt(diff.get(k)) for k in contrast)]))
+fx_n3 = endpoint("FX_N3", 2075)
+if not fx_n3.empty:
+    liq_n3 = endpoint("LIQ_N3", 2075)
+    joined_n3 = endpoint("JOIN_N3", 2075)
+    out += ["", "2075年度のN3の実質企業投資は"
+            f"資金化率のみ {fmt(liq_n3.get('real_firm_formation'))}、"
+            f"外貨契約のみ {fmt(fx_n3.get('real_firm_formation'))}、"
+            f"統合 {fmt(joined_n3.get('real_firm_formation'))}。輸出未収は同順に"
+            f"{fmt(liq_n3.get('export_claim_close'))}、{fmt(fx_n3.get('export_claim_close'))}、"
+            f"{fmt(joined_n3.get('export_claim_close'))}兆円。"]
 out += ["", "## 国債・国際決済・信用の年次経路", "",
         *header("年", "政策", "HQLA適格額", "審査資金化額", "政府未払（内部移転控除）", "外貨債権",
                 "満期超過外貨元本", "企業信用需要", "承認", "実行", "企業延滞")]
@@ -103,6 +113,10 @@ for policy in policies:
 n3 = endpoint("JOIN30_N3", 2055)
 old_n3 = endpoint("CLAUDE_N3", 2055)
 out += ["", "### 国債市場", "",
+        *header("2075年度", "銀行国債期首残高", "政府債務", "市場発行実行"),
+        *(row([policy, *(fmt(endpoint(f"JOIN_{policy}", 2075).get(key)) for key in (
+            "bank_gov_bonds_open", "government_debt", "government_market_issued"))]) for policy in policies),
+        "",
         "担保差引後の国債額面と、審査に算入する資金化可能額を分けた。50%の資金化率は年次モデルの感度設定。"
         "現金は既存の決済経路で移動する。レポ市場での資金調達は未実装。"
         "バーゼルLCR30.14–17は、担保設定の有無に加え、売却・レポによる実際の資金化能力を要件とする。",
@@ -111,7 +125,9 @@ out += ["", "### 国債市場", "",
         "財務省によれば2025年度末の普通国債の平均残存期間は9年5か月、2025年9月末の海外投資家保有割合は12%。"
         "個別銀行の資産・負債の金利感応度には別途データが必要で、Claudeの3年・5年は感度設定として扱う。"
         "国内金融機関・家計の既存注文を使用した。非居住者の新規注文、市場清算利回り、銀行資産負債の金利リスク、"
-        "満期償還不払い処理は未実装。",
+        "満期償還不払い処理は未実装。NativeDebtRoll.py の通常借換は同一保有者が同額を買い直す設計。"
+        "追加償還は政府預金の範囲で支払うが、予定と実績の差は AgentYear.py の照合で停止する。"
+        "この研究の未払低下だけから、巨額保有の市場吸収可能性は確定できない。",
         "[財務省 債務管理リポート2026](https://www.mof.go.jp/jgbs/publication/debt_management_report/2026/saimu2026.pdf)",
         "",
         "先行Claudeの5年金利リスク感度では、2075年度の政府未払がSQ 2,614.83兆円、F 3,107.49兆円となり、"
@@ -125,7 +141,9 @@ out += ["", "### 国債市場", "",
         "外貨債権の新規契約に年1%・15年を設定し、既存の相手勘定付き支払順序に契約利息と元本を載せた。"
         "この条件は較正前の感度設定で、支払いはモデル既存の円換算決済帳簿を通る。"
         "外貨現金枠の補充、輸入支払い順序の再構築、満期資金の外貨再投資、為替・輸入物価連動、"
-        "対外資産注文の2.3%ルールの置換は未実装。輸出請求の発生年を追跡した。契約期限は不明。",
+        "制度保有者の対外資産注文に残るGDP比2.3%由来の配分枠の置換は未実装。先行WorkのORDERSは、"
+        "2.3%由来の注文代理額に家計の預金制約付き追加注文を加える。"
+        "輸出請求の発生年を追跡した。契約期限は不明。",
         "", f"2055年度のN3では外貨債権の元本返済が{fmt(n3.get('fx_principal_paid'))}兆円実行され、"
         f"外貨現金の期末残高は{fmt(n3.get('row_fx_cash_close'))}兆円、当年の外貨換金は{fmt(n3.get('fx_converted'))}兆円だった。"
         f"過年度輸出の現金回収は{fmt(old_n3.get('export_old_cash_recovery'))}兆円から"
@@ -140,6 +158,19 @@ out += ["", "### 国債市場", "",
         "企業増資・株式化・退出による設備毀損の追加実装は未達。"
         "投資と減耗から期末資本に至る経路、生産能力と希望需要を年次表に収録した。"
         "実質消費差には既存の供給制約下での需要配分が含まれる。",
+        "", "N3の信用停止と再開は、同じ承認・実行基準で年度ごとに追跡した。"
+        "信用需要が正で承認がほぼゼロの年度を停止として記録した。",
+        "",
+        *header("年度", "営業資金収支", "元本現金返済", "信用需要", "承認", "実行", "企業延滞", "実質企業投資"),
+        *(row([year, *(fmt(endpoint("JOIN_N3", year).get(key)) for key in (
+            "nfc_cash_operating", "nfc_principal_cash", "nfc_credit_demand", "nfc_credit_approval",
+            "nfc_credit_execution", "nfc_loan_arrears", "real_firm_formation"))])
+          for year in (2065, 2066, 2067, 2072, 2073, 2075)),
+        "",
+        "2066・2073・2075年度は既存の返済能力審査が否決し、営業資金収支も負。2067年度は営業収支が正に戻り、"
+        "承認と実行が再開した。2075年度には借り手枠が残っていたが実行はゼロで、正の希望需要がある中で生産能力も低下した。"
+        "この経路は NativeChoice.py が呼ぶ bank_credit.py の返済能力審査、Corporate_Funding_Plan.csv の投資資金、"
+        "AgentYear.py の期末資本・翌年度生産能力と照合した。",
         "", "### 解釈の範囲", "",
         "資金化率と外貨債権の契約条件を変えたシナリオ内の比較。政策順位の確定と経済的妥当性の検証は未達。"
         "国債利回り1.047%での先行SQ停止とN3償還不払いは、今回の条件では原因修正を実証していない。",

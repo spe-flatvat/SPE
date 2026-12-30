@@ -31,9 +31,9 @@ for (const policy of ["SQ", "F", "N3"]) {
   byId("metric").value = "real_firm_formation";
   byId("year").value = "2055";
   byId("year").oninput();
-  assert.match(byId("sample").textContent, /2055年.*正式V1.*先行Work SAFE.*先行Claude/);
+  assert.match(byId("sample").textContent, /2055年.*正式V1.*先行Work SAFE.*先行Claude.*今回統合50年.*今回統合30年/);
   byId("year").value = "2075";
   byId("year").oninput();
-  assert.match(byId("sample").textContent, /2075年.*旧V1研究延長.*先行Claude/);
+  assert.match(byId("sample").textContent, /2075年.*旧V1研究延長.*先行Claude.*今回統合50年.*資金化制約のみ.*外貨資産条件のみ/);
 }
 console.log("Chart JS, DOM controls and all three policies verified.");

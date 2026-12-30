@@ -16,6 +16,8 @@ bash "$delivery/code/Prepare.sh" "$pkg" "$work" "$safe" "$claude" "$runtime" "$i
 python -B "$delivery/code/Build_Jobs.py" "$claude/config/s6_bi.txt" "$delivery/config"
 bash "$pkg/Run_Cases.sh" "$pkg/M22" "$runtime" "$delivery/config/Batch.txt" "$inputs" 6
 python -B "$delivery/code/Compare_Market.py" "$work" "$safe" "$claude" "$runtime" "$delivery"
+python -B "$delivery/code/Build_Report.py" "$delivery"
+node "$delivery/code/Check_Chart.cjs" "$delivery/Comparison.html"
 ```
 
 `JOIN30` は2055年度まで、他の研究ケースは2075年度までです。両期間とも2026年度は固定基準年です。短縮起動試験の終了年は2027年度でした。本計算は先行Work固定版の輸出入力を優先します。

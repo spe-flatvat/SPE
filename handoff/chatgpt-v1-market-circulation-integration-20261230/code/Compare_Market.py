@@ -33,7 +33,7 @@ metrics = {
     "government_market_issued": "市場発行実行", "government_bank_purchase": "金融部門の国債取得",
     "bank_gov_bonds_open": "銀行国債期首残高", "hh_bonds_close": "家計国債期末残高",
     "nfc_bonds_close": "企業国債期末残高", "fin_bonds_close": "金融部門国債期末残高",
-    "gov_bond_liability": "国債台帳上の政府債務", "gov_effective_coupon_pct": "中央・地方実効利払率（%）",
+    "gov_bond_liability": "国債台帳上の政府債務", "gov_effective_coupon_pct": "中央・地方の発生利息／期首債務（%）",
     "export_claim_close": "輸出未収", "export_new_unpaid": "当年発生輸出未収",
     "opening_export_claim": "輸出未収期首", "export_assigned_face": "輸出債権譲渡額",
     "fx_converted_exports": "輸出債権の外貨換金額",
@@ -212,6 +212,16 @@ for policy in policies:
                             exact_common_values=exact_values, short_only_columns=" ".join(left_only),
                             long_only_columns=" ".join(right_only)))
 
+trace_cols = ["nfc_bank_screen_reason", "nfc_credit_choice_reason", "nfc_credit_demand",
+              "nfc_credit_approval", "nfc_credit_execution", "nfc_borrower_room",
+              "nfc_cash_operating", "nfc_principal_due_current", "nfc_principal_cash",
+              "nfc_loan_arrears", "research_writeoff_nfc", "research_bank_issue",
+              "real_firm_formation", "capital_depreciation", "capital_damage", "capital_repair",
+              "real_capital_close", "real_capacity", "real_desired", "capacity_use_pct"]
+traces = {case: frame.reindex(columns=trace_cols) for case, frame in data.items()
+          if case.startswith(("JOIN_", "JOIN30_", "LIQ_", "FX_"))}
+if traces:
+    write(pd.concat(traces, names=["case", "year"]).reset_index(), "Causal_Annual.csv")
 keys = list(metrics)
 for case, frame in data.items():
     assert frame.index.is_unique, case

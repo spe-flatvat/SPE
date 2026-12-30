@@ -76,15 +76,18 @@ def check(run, k, v, c):
     iterations = pd.read_csv(run / "Iterations.csv")
     if "phase" in iterations:
         iterations = iterations[iterations.phase.isna()]
-    accepted = iterations.groupby("year").tail(1)
-    residual = accepted.residual_vector.map(lambda s: max(map(abs, json.loads(s)))).max()
+    last = iterations.groupby("year").tail(1)
+    residuals = last.residual_vector.map(lambda s: max(map(abs, json.loads(s))))
+    accepted = residuals[last.year.le(k.index.max())]
+    failed = residuals[last.year.gt(k.index.max())]
     capital_roll = k.capital_close - (
         k.capital_open - k.depreciation_real + k.formation_real - k.b10_damage + k.b10_repair
     )
     opening = pd.read_csv(run / "Opening_Counterpart_Checks.csv")
     claims = pd.read_csv(run / "Claim_Roll.csv")
     return {
-        "accepted_residual": residual,
+        "accepted_residual": accepted.max(),
+        "unaccepted_last_trial_residual": failed.max(),
         "opening_counterpart": opening.loc[opening.type.eq("INSTRUMENT"), "value"].abs().max(),
         "claim_roll": claims.residual.abs().max(),
         "gdp_price_reconciliation": (v.gdp_nominal - v.price_wedge_in_gdp
@@ -112,7 +115,8 @@ def maximum_difference(left, right):
 def page(annual, output):
     versions = {"V1": "旧V1", "WORK": "先行Work", "STRUCT": "Claude構造改善",
                 "INT_REPRO": "Claude再現", "CFC_REPRO": "減耗時価評価単独",
-                "NEW50": "今回研究版", "INV_ONLY": "投資反応のみ追加", "PRICE_EXPORT_LOW": "価格・輸出反応ゼロ"}
+                "NEW50": "今回研究版", "RETRY50": "今回研究版（数値手順再試行）",
+                "INV_ONLY": "投資反応のみ追加", "PRICE_EXPORT_LOW": "価格・輸出反応ゼロ"}
     metrics = {"real_gdp": "実質GDP", "nominal_gdp": "名目GDP", "household_income": "家計発生可処分所得",
                "market_consumption": "実質市場消費", "firm_investment": "実質企業資本形成",
                "replacement_real": "企業の実質更新投資（配賦推計）", "expansion_real": "企業の実質拡張投資（配賦推計）",
@@ -150,7 +154,8 @@ def main():
     out = args.output / "data"
     out.mkdir(exist_ok=True)
     old = pd.read_csv(args.claude / "data/Annual.csv")
-    rows = [old.loc[old.version.isin(["V1", "WORK", "STRUCT", "D_CFC"])]]
+    rows = [old.loc[old.version.isin(["V1", "WORK", "STRUCT", "D_CFC", "D_PRICE", "D_EXP",
+                                     "S_NOPRICE", "S_PRICE25", "S_EXP10"])]]
     tables, checks, raw, statuses = {}, [], [], []
     for root in args.roots:
         for log in sorted((root / "logs").glob("driver_*.log")):
@@ -185,7 +190,7 @@ def main():
         writer.writerows(raw)
     comparisons = []
     for policy in ("SQ", "F", "N3"):
-        for left, right in (("NEW30", "NEW50"), ("INT_REPRO", "STRUCT"), ("CFC_REPRO", "D_CFC"), ("OFF_REPRO", "WORK")):
+        for left, right in (("NEW30", "NEW50"), ("CTL20", "NEW50"), ("RETRY50", "NEW50"), ("INT_REPRO", "STRUCT"), ("CFC_REPRO", "D_CFC"), ("OFF_REPRO", "WORK")):
             a = tables.get((left, policy))
             b = tables.get((right, policy))
             if b is None:
@@ -196,7 +201,8 @@ def main():
                                     "cells": cells, "max_absolute_difference": error})
     responses = [pd.read_csv(args.claude / "data/Response_Annual.csv")]
     for policy in ("SQ", "F", "N3"):
-        for label, control in (("NEW", "NEW50"), ("SLACK", "SLACK_CTL")):
+        response_control = "CTL20" if ("CTL20", policy) in tables else "NEW50"
+        for label, control in (("NEW", response_control), ("SLACK", "SLACK_CTL")):
             for shock, name in (("GOV_INVEST_+1", "ORD"), ("HH_BENEFIT_+1", "INC")):
                 a, b = tables.get((label + "_" + name, policy)), tables.get((control, policy))
                 if a is not None and b is not None:

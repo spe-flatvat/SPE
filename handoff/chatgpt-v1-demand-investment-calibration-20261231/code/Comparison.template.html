@@ -34,7 +34,7 @@ const metric = document.getElementById("metric");
 const chart = document.getElementById("chart");
 const legend = document.getElementById("legend");
 const table = document.getElementById("annual");
-const colors = ["#475569","#6245a0","#00727e","#935030","#85456a","#18439a","#366524","#92551a"];
+const colors = ["#475569","#6245a0","#00727e","#935030","#85456a","#18439a","#366524","#92551a","#8e5670"];
 const num = new Intl.NumberFormat("ja-JP", {maximumFractionDigits: 4});
 for (const key of Object.keys(payload.series)) policy.add(new Option(key, key));
 for (const [key, label] of Object.entries(payload.metrics)) metric.add(new Option(label, key));

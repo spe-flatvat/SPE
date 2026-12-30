@@ -10,7 +10,7 @@ python "$delivery/code/Structural_Patch.py" "$root/stages/bank_cb"
 bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/Reference.txt" "$delivery/inputs" 2
 cp "$delivery/code/InvestmentResponse.py" "$root/stages/bank_cb/"
 python "$delivery/code/Investment_Patch.py" "$root/stages/bank_cb"
-for cfg in Primary50 Primary30 Response Sensitivity; do
+for cfg in Primary50 Primary30 Response Response_Controls Sensitivity; do
   bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/$cfg.txt" "$delivery/inputs" 2
 done
 ```
@@ -28,3 +28,5 @@ python "$delivery/code/Analyze.py" "$delivery" "$claude_final" "$root" "$slack_r
 ```
 
 余剰診断は改善版ステージの別複製に Slack_Patch.py を適用して Slack.txt を実行する。通常の能力上限を1.4倍にした非採用試験。2026年度固定アンカーは年次の政策応答比較から除外。30年単独試験の終点2056年度はアンカーの翌年度から30期。正式V1の年次表の2026–2055年度（アンカーを含む30行）も比較表から参照できる。
+
+Solver_Retry.txt は N3の50年ケースの数値解法の感度。Anderson履歴長だけを5から12に変更し、受理条件は同一。進捗表示を有効にしている。2045年度までの別計算対照を Response_Controls.txt に収録し、50年ケースと重なる年次を照合する。

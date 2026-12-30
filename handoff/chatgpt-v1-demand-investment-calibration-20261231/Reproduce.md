@@ -10,7 +10,7 @@ python "$delivery/code/Structural_Patch.py" "$root/stages/bank_cb"
 bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/Reference.txt" "$delivery/inputs" 2
 cp "$delivery/code/InvestmentResponse.py" "$root/stages/bank_cb/"
 python "$delivery/code/Investment_Patch.py" "$root/stages/bank_cb"
-for cfg in Primary50 Primary30 Response Response_Controls Sensitivity; do
+for cfg in Primary50 Primary30 Response Response_Controls Sensitivity N3_Sensitivity Solver_Retry; do
   bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/$cfg.txt" "$delivery/inputs" 2
 done
 ```

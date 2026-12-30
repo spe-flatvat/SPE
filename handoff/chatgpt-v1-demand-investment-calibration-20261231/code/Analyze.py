@@ -48,6 +48,10 @@ def load(run):
         "credit_approval": c.approved_nfc,
         "credit_demand": c.demand_nfc,
         "principal_paid": c.principal_nfc,
+        "nfc_arrears_close": c.arrears_nfc_close,
+        "nfc_bank_screen_amount": c.bank_nfc_screened,
+        "nfc_bank_screen_reason": c.bank_nfc_screen_reason,
+        "nfc_debt_headroom": c.signed_debt_room,
         "credit_liquidity_limit": c.cap_liquidity,
         "credit_borrower_limit": c.cap_borrower_nfc,
         "nfc_operating_cash": k.CFP_operating_cash,
@@ -210,7 +214,8 @@ def main():
                     comparisons.append({"policy": policy, "left": label + "_" + name, "right": control,
                                         "years": years, "cells": cells, "max_absolute_difference": error,
                                         "scope": "2027–2034 pre-shock"})
-                    d = (a - b).loc[[2035, 2036, 2040, 2045]]
+                    numeric = a.select_dtypes("number").columns.intersection(b.select_dtypes("number").columns)
+                    d = (a[numeric] - b[numeric]).loc[[2035, 2036, 2040, 2045]]
                     responses.append(d.reset_index().assign(policy=policy, shock=shock, set=label))
     pd.DataFrame(comparisons).to_csv(out / "Comparison_Checks.csv", index=False)
     pd.concat(responses).to_csv(out / "Response_Annual.csv", index=False)

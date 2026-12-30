@@ -1,0 +1,43 @@
+<!doctype html><html lang="ja"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE 実質成長の応答試験</title>
+<style>body{font:16px system-ui;margin:2rem auto;padding:0 1rem;max-width:62rem;color:#14312a}select{font:inherit;margin:.5rem}svg{width:100%;height:auto;background:#f5faf7}table{width:100%;border-collapse:collapse}th,td{padding:.5rem;border-bottom:1px solid #c8dad4;text-align:right}caption{text-align:left}</style>
+<h1>実質成長の応答試験</h1>
+<p>2026〜2075年。JOINは固定対照。STOCKは2035年の期首資本を実質1兆円増やす診断。ORDERは政府投資、INCOMEは家計給付の発生額を2035年のみ名目1兆円増やす試験。</p>
+<label>指標 <select id="metric"></select></label>
+<label>比較 <select id="policy"><option>SQ</option><option>F</option><option>N3</option></select></label>
+<label>期間 <select id="end"><option value="2075">50年</option><option value="2055">30年</option></select></label>
+<label>表示 <select id="view"><option value="level">水準</option><option value="delta">対照との差</option></select></label>
+<svg id="chart" viewBox="0 0 780 240" role="img" aria-label="選択した年次指標"></svg><p id="legend"></p>
+<table><caption>主要年の値。金額は兆円。デフレーターは指数。</caption><thead id="head"></thead><tbody id="rows"></tbody></table>
+<script>
+const metrics=/* METRICS */, packed=/* DATA */;
+const data=packed.data.map(row=>Object.fromEntries(packed.columns.map((k,i)=>[k,row[i]])));
+const metric=document.querySelector('#metric'), policy=document.querySelector('#policy');
+for(const [key,label] of Object.entries(metrics)) metric.add(new Option(label,key));
+const end=document.querySelector('#end'), view=document.querySelector('#view');
+const names={JOIN:'固定JOIN対照',CONTROL:'同環境対照',STOCK:'期首資本診断',INCOME:'給付予算試験',ORDER:'投資予算試験',ORDER30:'投資予算試験（30年）',ORDER20:'投資予算試験（2045年まで）',INCOME20:'給付予算試験（2045年まで）',SHORT:'期首資本診断（30年）'};
+const name=key=>names[key.split('_')[0]]??key;
+const fmt=x=>x==null?'—':Number(x).toLocaleString('ja',{maximumFractionDigits:5});
+const colors=['#087758','#b05a18','#6370c9','#b53170','#187291'];
+function plot(){
+ const cutoff=Number(end.value), v=metric.value;
+ const selected=data.filter(r=>r.case.endsWith('_'+policy.value)&&r.year<=cutoff);
+ const base=selected.filter(r=>r.case===((policy.value==='SQ'&&selected.some(x=>x.case==='CONTROL_SQ'))?'CONTROL_SQ':'JOIN_'+policy.value));
+ const byYear=new Map(base.map(r=>[r.year,r[v]]));
+ const displayed=view.value==='level'?selected:selected.map(r=>({...r,[v]:r[v]==null||byYear.get(r.year)==null?null:r[v]-byYear.get(r.year)}));
+ const pairs=Object.entries(Object.groupBy(displayed,r=>r.case));
+ const scaleX=year=>65+(year-2026)*680/(cutoff-2026);
+ const values=pairs.flatMap(([,a])=>a.map(r=>r[v])).filter(x=>x!=null);
+ const low=Math.min(...values), h=Math.max(...values)-low||1;
+ const svg=document.querySelector('#chart'); svg.replaceChildren();
+ const add=(tag,attrs,label)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,val] of Object.entries(attrs))el.setAttribute(k,val);if(label)el.textContent=label;svg.append(el)};
+ for(const year of [2026,2035,2045,2055,2075].filter(y=>y<=cutoff))add('text',{x:scaleX(year)-15,y:226},year);
+ if(values.length){add('text',{x:6,y:18},fmt(low+h));add('text',{x:6,y:207},fmt(low))}
+ pairs.forEach(([,a],i)=>{const points=a.filter(r=>r[v]!=null).map(r=>[scaleX(r.year),200-175*(r[v]-low)/h].join(',')).join(' ');add('polyline',{points,fill:'none',stroke:colors[i], 'stroke-width':2})});
+ const legend=document.querySelector('#legend'); legend.replaceChildren(...pairs.map(([k],i)=>{const e=document.createElement('span');e.textContent=name(k)+'　';e.style.color=colors[i];return e}));
+ document.querySelector('#head').replaceChildren(line(['年',...pairs.map(([k])=>name(k))],'th'));
+ document.querySelector('#rows').replaceChildren(...[2026,2035,2036,2040,2045,2055,2075].filter(y=>y<=cutoff).map(y=>line([y,...pairs.map(([,a])=>fmt(a.find(r=>r.year===y)?.[v]))],'td')));
+}
+function line(values,tag){const tr=document.createElement('tr');for(const v of values){const cell=document.createElement(tag);cell.textContent=v;tr.append(cell)}return tr;}
+metric.onchange=policy.onchange=end.onchange=view.onchange=plot;plot();
+</script></html>

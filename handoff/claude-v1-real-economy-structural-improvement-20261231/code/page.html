@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPE 実体経済エンジン構造改善 比較 2026–2075</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#191919;--sub:#666666;--grid:#e7e6e2;--axis:#b9b7b0;--c0:#257de0;--c1:#f47230;--c2:#00b894;--c3:#f2a600;--c4:#ee7fac;--c5:#8a63d2;--c6:#7a8a99;--c7:#d6455d}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--sub:#9c9c9c;--grid:#2e2e2c;--axis:#55544f;--c0:#338ced;--c1:#e76624;--c2:#00a888;--c3:#d28e05;--c4:#e24d8b;--c5:#9d7be0;--c6:#8c9bab;--c7:#e0607a}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,-apple-system,"Noto Sans JP",sans-serif}
+main{max-width:1100px;margin:0 auto}h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 4px}h3{font-size:13.5px;margin:0}p{margin:6px 0;color:var(--sub)}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--grid)}
+button{font:inherit;padding:4px 16px;border:1px solid var(--axis);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;margin:6px 0}
+.key{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;border:0;padding:2px 0}
+.key[aria-pressed=false]{opacity:.35}.key[aria-pressed=true]{background:transparent;color:var(--ink)}.key svg{width:22px;height:8px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12.5px}th,td{white-space:nowrap;padding:3px 8px;border-bottom:1px solid var(--grid);text-align:right}th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto;max-height:280px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:10px}
+.card{min-width:0}.card svg.plot{width:100%;height:auto;display:block;touch-action:pan-y}
+.tick{font-size:10px;fill:var(--sub)}.read{min-height:40px;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font-size:12px;color:var(--sub)}
+</style></head><body><main>
+<h1>実体経済エンジン構造改善 比較（2026–2075年度）</h1>
+<p>条件：非労働成長−0.5%・複合リスク・対日支払50%・R100。すべて研究計算で、正式結果ではありません。価格係数と輸出弾性は推定値ではなく設定値です。単位は兆円（実質値はモデル単位）。グラフをなぞると年度ごとの値が出ます。凡例を押すと線を隠せます。</p>
+<p>構造改善版でも全年度で生産能力が上限です。政策の順位の判断には使わないでください。</p>
+<div class="bar"><span id="tabs"></span></div>
+<h2>版の比較</h2><p>旧V1の2056年度以降は研究用の延長値です。線がない箇所は記録がありません。</p>
+<div class="scroll"><table id="end"></table></div>
+<div class="legend" id="lg-main"></div><div class="grid" id="main-charts"></div>
+<h2>変更ごとの効き方（SQのみ）</h2><p>各線は、その変更だけをWork統合に加えた計算です（②は①と一緒）。効果は足し算になりません。</p>
+<div class="scroll"><table id="end-dec"></table></div>
+<div class="legend" id="lg-dec"></div><div class="grid" id="dec-charts"></div>
+<h2>設定値を変えた場合（SQのみ）</h2>
+<div class="scroll"><table id="end-sens"></table></div>
+<div class="legend" id="lg-sens"></div><div class="grid" id="sens-charts"></div>
+<h2>2035年度に1兆円を1回追加した場合（対照との差）</h2>
+<p>「余剰能力」は能力を1.4倍にした診断条件で、予測でも改善案でもありません。</p>
+<div id="resp"></div>
+</main>
+<script>
+const D=__DATA__;
+const Y=Array.from({length:50},(_,i)=>2026+i);
+let P="SQ";const hidden={main:new Set(),dec:new Set(),sens:new Set()};
+const el=(t,a={},p)=>{const n=document.createElementNS(t[0]==="~"?"http://www.w3.org/2000/svg":"http://www.w3.org/1999/xhtml",t.replace("~",""));for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n};
+const f=v=>v==null?"—":v.toLocaleString("ja-JP",{maximumFractionDigits:Math.abs(v)<1?3:Math.abs(v)<10?2:Math.abs(v)<100?1:0});
+function nice(span){const e=Math.pow(10,Math.floor(Math.log10(span/4)));const m=span/4/e;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e}
+function chart(box,title,key,vers,set,group,pol){const P=pol;
+  const card=el("div",{class:"card"},box);el("h3",{},card).textContent=title;
+  const shown=vers.map((v,i)=>[v[0],v[1],i]).filter(v=>set[P][v[0]]&&!(hidden[group]&&hidden[group].has(v[0])));
+  const all=shown.flatMap(v=>set[P][v[0]][key]).filter(x=>x!=null);
+  if(!all.length){el("p",{},card).textContent="この指標の記録がありません";return}
+  let lo=Math.min(0,...all),hi=Math.max(0,...all);if(hi===lo)hi=lo+1;const st=nice(hi-lo);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
+  const W=360,H=200,L=46,R=8,T=8,B=20,X=y=>L+(y-2026)/49*(W-L-R),Yv=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  const s=el("~svg",{viewBox:`0 0 ${W} ${H}`,class:"plot",role:"img","aria-label":title},card);
+  for(let v=lo;v<=hi+st/2;v+=st){el("~line",{x1:L,x2:W-R,y1:Yv(v),y2:Yv(v),stroke:Math.abs(v)<st/2?"var(--axis)":"var(--grid)"},s);el("~text",{x:L-5,y:Yv(v)+3,"text-anchor":"end",class:"tick"},s).textContent=f(Math.round(v*100)/100)}
+  [2026,2035,2045,2055,2065,2075].forEach(y=>el("~text",{x:X(y),y:H-5,"text-anchor":y===2075?"end":"middle",class:"tick"},s).textContent=y);
+  shown.forEach(([v,name,i])=>{const a=set[P][v][key];const draw=(from,to,dash)=>{let d="",pen=false;for(let j=from;j<=to;j++){if(a[j]==null){pen=false;continue}d+=(pen?"L":"M")+X(Y[j]).toFixed(1)+" "+Yv(a[j]).toFixed(1);pen=true}if(d)el("~path",{d,fill:"none",stroke:`var(--c${i%8})`,"stroke-width":2,"stroke-linejoin":"round","stroke-dasharray":dash},s)};
+    if(v==="V1"){draw(0,29,"");draw(29,49,"4 3")}else draw(0,49,"")});
+  const cur=el("~line",{y1:T,y2:H-B,stroke:"var(--sub)","stroke-dasharray":"2 2",visibility:"hidden"},s);
+  const read=el("div",{class:"read"},card);
+  const show=e=>{const r=s.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;const j=Math.max(0,Math.min(49,Math.round((x-L)/(W-L-R)*49)));cur.setAttribute("x1",X(Y[j]));cur.setAttribute("x2",X(Y[j]));cur.setAttribute("visibility","visible");read.textContent=Y[j]+"年度　"+shown.map(([v,n])=>n+" "+f(set[P][v][key][j])).join(" ／ ")};
+  s.addEventListener("pointermove",show);s.addEventListener("pointerdown",show);
+  const det=el("details",{},card);el("summary",{},det).textContent="表で見る";
+  det.addEventListener("toggle",()=>{if(!det.open||det.querySelector("table"))return;const w=el("div",{class:"scroll"},det),t=el("table",{},w),h=el("tr",{},t);el("th",{},h).textContent="年度";shown.forEach(v=>el("th",{},h).textContent=v[1]);Y.forEach((y,j)=>{const r=el("tr",{},t);el("td",{},r).textContent=y;shown.forEach(v=>el("td",{},r).textContent=f(set[P][v[0]][key][j]))})});
+}
+function legend(id,vers,set,group){const box=document.getElementById(id);box.textContent="";vers.forEach((v,i)=>{const b=el("button",{class:"key","aria-pressed":!hidden[group].has(v[0])},box);const s=el("~svg",{viewBox:"0 0 22 8"},b);el("~line",{x1:0,x2:22,y1:4,y2:4,stroke:`var(--c${i%8})`,"stroke-width":3},s);b.appendChild(document.createTextNode(v[1]));b.onclick=()=>{hidden[group].has(v[0])?hidden[group].delete(v[0]):hidden[group].add(v[0]);draw()}})}
+function table(box,head,rows){const w=el("div",{class:"scroll"},box),t=el("table",{},w),h=el("tr",{},t);head.forEach(x=>el("th",{},h).textContent=x);rows.forEach(c=>{const r=el("tr",{},t);c.forEach(x=>el("td",{},r).textContent=x)})}
+const DK=["real_gdp","market_consumption","firm_investment","capital_close","capacity","desired_over_capacity","price_level","operating_surplus_share","cfc_share","government_orders","exports_real"];
+const DM=D.m.filter(x=>DK.includes(x[0]));
+const EK=[["real_gdp","実質GDP"],["market_consumption","実質消費"],["firm_investment","実質企業投資"],["capital_close","実質資本"],["desired_over_capacity","需要／能力"],["price_level","物価"],["operating_surplus_share","営業余剰／GDP"],["cfc_share","減耗／GDP"]];
+const RN={"STRUCT":"構造改善版","WORK":"Work統合","STRUCT_SLACK":"構造改善版・余剰能力","WORK_SLACK":"Work統合・余剰能力"};
+const SH={"GOV_INVEST_+1":"政府投資予算 +1兆円","HH_BENEFIT_+1":"家計給付 +1兆円"};
+const MK=[["real_gdp","実質GDP"],["market_consumption","実質消費"],["firm_investment","実質企業投資"],["government_orders","政府の実需"],["exports_real","実質輸出"],["capital_close","実質資本"],["price_level","物価水準"],["hh_saving_nominal","家計貯蓄（名目）"],["government_debt","政府債務（名目）"]];
+const g3=v=>v==null?"—":Math.abs(v)<10?v.toFixed(3):f(v);
+function rows(id,list,set,p){const t=document.getElementById(id);t.textContent="";const h=el("tr",{},t);["版（2075年度）",...EK.map(x=>x[1])].forEach(x=>el("th",{},h).textContent=x);list.forEach(([v,n])=>{const c=set[p]&&set[p][v];if(!c)return;const r=el("tr",{},t);[n,...EK.map(([k])=>g3(c[k][49]))].forEach(x=>el("td",{},r).textContent=x)})}
+function section(group,vers,set,p,metrics){legend("lg-"+group,vers,set,group);const a=document.getElementById(group+"-charts");a.textContent="";metrics.forEach(([k,t])=>chart(a,t,k,vers,set,group,p))}
+function draw(){
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===P));
+  rows("end",D.mv,D.main,P);section("main",D.mv,D.main,P,D.m);
+  rows("end-dec",D.dv,D.dec,"SQ");section("dec",D.dv,D.dec,"SQ",DM);
+  rows("end-sens",D.sv,D.sens,"SQ");section("sens",D.sv,D.sens,"SQ",DM);
+  const r=document.getElementById("resp");r.textContent="";
+  Object.keys(SH).forEach(sh=>Object.keys(RN).forEach(st=>{const x=D.resp[sh]&&D.resp[sh][st+"|"+P];if(!x)return;el("h3",{},r).textContent=SH[sh]+"："+RN[st]+"（"+P+"）";table(r,["指標","2035","2036","2040","2045"],MK.filter(([k])=>x[k].some(v=>v!=null)).map(([k,n])=>[n,...x[k].map(v=>v==null?"—":(v>0?"+":"")+v.toFixed(3))]))}));
+}
+["SQ","F","N3"].forEach(p=>{const b=el("button",{},document.getElementById("tabs"));b.textContent=p;b.onclick=()=>{P=p;draw()}});
+draw();
+</script></body></html>

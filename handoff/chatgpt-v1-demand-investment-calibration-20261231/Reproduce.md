@@ -25,6 +25,7 @@ Claudeの固定元は d47e0edbc5d2e85ae29d96f9c313032442d0ba11 の handoff/claud
 
 ```bash
 python "$delivery/code/Analyze.py" "$delivery" "$claude_final" "$root" "$slack_root"
+python "$delivery/code/Period_Check.py" "$root" "$delivery/data/Period_Raw_Checks.csv"
 ```
 
 余剰診断は改善版ステージの別複製に Slack_Patch.py を適用して Slack.txt を実行する。通常の能力上限を1.4倍にした非採用試験。2026年度固定アンカーは年次の政策応答比較から除外。30年単独試験の終点2056年度はアンカーの翌年度から30期。正式V1の年次表の2026–2055年度（アンカーを含む30行）も比較表から参照できる。

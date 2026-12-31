@@ -1,0 +1,200 @@
+--- 2d168a8b:engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py
++++ public/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py
+@@ -22,10 +22,10 @@
+     from Run import configure,run_job
+     import Run as engine
+     import csv,hashlib
++    PINNED={'Run.py': (7365, 'c34ce7378b028ccd80bb59f8ac125290dc45cae68eeb692b4039320ebff7a2e3'), 'Allocation.py': (652, '721713e0f44058eaf87e366586e691dd100816643f35ea6b3e0744ba70f21603'), 'Fetch.py': (2919, '62cfeab5e0885fabb8905f905820bfb4b5fc017fea2be7e67f76c4e4590ecb51'), 'git': (2069, '275637a9004060e1e12131a1c65a2ff3d7f8939530136361e92f5f1565a8cfab'), 'Analyze.py': (22375, 'f1f28abd07605f3bd1916c782ceed49d639f9379206d2ba06c06759015df4185'), 'ON_Patches.json': (10321, 'cb12254594eb11057c18b490b7221bd61ebb9814f00d6c0a58b107f7375ff09f')}
+     def verify(root,name):
+-        row=next(r for r in csv.DictReader((root/'Manifest.csv').read_text().splitlines()) if r['path']==name)
+         raw=(root/name).read_bytes()
+-        assert len(raw)==int(row['bytes']) and hashlib.sha256(raw).hexdigest()==row['sha256']
++        assert (len(raw),hashlib.sha256(raw).hexdigest())==PINNED[name]
+         return raw
+     for name in ('Run.py','Allocation.py','Fetch.py','git','Analyze.py'):
+         verify(a.engine,name)
+--- 9b687e8c:handoff/chatgpt-common-integrated-runner-20261211/Run.py
++++ public/handoff/chatgpt-common-integrated-runner-20261211/Run.py
+@@ -78,6 +78,21 @@
+         self.inputs[location] = dict(commit=pin, bytes=len(data), sha256=digest(data))
+         return data
+ 
++
++    def collect_development_evidence(self):
++        manifest = {
++            "M20": "Report.md", "baseline": "Stages.json", "C5": "C5_README.md",
++            "C41": "Validation.json", "C42": "Custody.json", "C43": "Custody.json",
++            "risk": "Validation.json", "capital": "Capital_Validation.json",
++            "supply": "Validation.json", "fiscal": "Custody.json",
++            "F_recovery": "Custody.json", "VAT": "Custody.json",
++            "frames": "Work_Implementation_Handoff.md",
++            "audit_fiscal": "Work_Implementation_Handoff.md",
++            "audit_F": "Work_Implementation_Handoff.md",
++        }
++        for name, file in manifest.items():
++            self.blob(name, file)
++
+     def __init__(self, repo, root, checkpoint):
+         self.repo, self.root, self.checkpoint = repo, root, checkpoint
+         self.inputs = {}
+@@ -94,18 +109,7 @@
+         for name, files in components.items():
+             for file in files:
+                 (fixed / file).write_bytes(self.blob(name, file))
+-        manifest = {
+-            "M20": "Report.md", "baseline": "Stages.json", "C5": "C5_README.md",
+-            "C41": "Validation.json", "C42": "Custody.json", "C43": "Custody.json",
+-            "risk": "Validation.json", "capital": "Capital_Validation.json",
+-            "supply": "Validation.json", "fiscal": "Custody.json",
+-            "F_recovery": "Custody.json", "VAT": "Custody.json",
+-            "frames": "Work_Implementation_Handoff.md",
+-            "audit_fiscal": "Work_Implementation_Handoff.md",
+-            "audit_F": "Work_Implementation_Handoff.md",
+-        }
+-        for name, file in manifest.items():
+-            self.blob(name, file)
++        self.collect_development_evidence()
+         grid_pin = "6ffd83bb2ce4944ea59690b63e93aca1f6826c40"
+         loc = DIR + "chatgpt-n3-aligned-labor-baseline-20261123/BASE_SQ_UNCHANGED/Component_Initialization.json"
+         grid = git(repo, "cat-file", "blob", f"{grid_pin}:{loc}")
+@@ -470,3 +474,36 @@
+ if __name__ == "__main__":
+     sys.modules["Integrated"] = sys.modules["__main__"]
+     main()
++
++
++class PublicExecutionModel(Model):
++    """Explicit entry for a caller supplying a verified public asset contract."""
++    def __init__(self, repo, root, checkpoint, *, asset_root, manifest_path, manifest_sha256):
++        from hashlib import sha256
++        raw = manifest_path.read_bytes()
++        if sha256(raw).hexdigest() != manifest_sha256:
++            raise ValueError("Public release manifest digest differs")
++        manifest = json.loads(raw)
++        if manifest["engine"] != "d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74":
++            raise ValueError("Public release engine differs")
++        checked = {}
++        asset_root = asset_root.resolve(strict=True)
++        for name, entry in manifest["files"].items():
++            path = (asset_root / name).resolve(strict=True)
++            if not path.is_relative_to(asset_root) or not path.is_file():
++                raise ValueError("Invalid public asset path")
++            data = path.read_bytes()
++            actual = {"bytes": len(data), "sha256": sha256(data).hexdigest()}
++            if actual != entry:
++                raise ValueError("Public asset integrity failure: " + name)
++            checked[name] = actual
++        if not checked:
++            raise ValueError("Public release has no assets")
++        self.public_execution_evidence = checked
++        super().__init__(repo, root, checkpoint)
++
++    def collect_development_evidence(self):
++        # The explicit public entry records only the release assets it verified.
++        if not self.public_execution_evidence:
++            raise ValueError("Missing public release evidence")
++
+--- afa4cfd7:handoff/rp024-model-integration-recalculation-20261214/Run.py
++++ public/handoff/rp024-model-integration-recalculation-20261214/Run.py
+@@ -45,11 +45,14 @@
+         integrated, blob = load_integrated(repo, root, config)
+         from Export import publish, write_csv
+         fixed = integrated.read(root/"Settings.json")
+-        class Model(integrated.Model):
++        class Model(integrated.PublicExecutionModel):
+             def __init__(self):
+                 checkpoint = scratch/"checkpoints"
+                 checkpoint.mkdir(exist_ok=True)
+-                super().__init__(repo, root, checkpoint)
++                from js import spePublicManifestDigest
++                super().__init__(repo, root, checkpoint, asset_root=Path("/spe"),
++                                 manifest_path=Path("/spe/public-assets.json"),
++                                 manifest_sha256=str(spePublicManifestDigest))
+                 support = root/"support"
+                 shutil.copyfile(HERE/"Schedule.py", support/"Schedule.py")
+                 runtime = support/"Runtime_Sens.py"
+--- d8ccf8cd:engine/m24_v7_candidate/Runtime/bank_cb/AgentYear.py
++++ public/engine/m24_v7_candidate/Runtime/bank_cb/AgentYear.py
+@@ -710,7 +710,7 @@
+     os.environ["SPE_RISK_OPTIONS"]=json.dumps(opts)
+     if os.getenv("SPE_AC_TRACE"):  # diagnostic only, default OFF
+         try:
+-            sys.path.insert(0, str(Path("/home/claude/m22w/run-x/stages/bank_cb")))
++            sys.path.insert(0, str(Path(__file__).resolve().parent))
+             import AcTrace; AcTrace.install(os.environ["SPE_AC_TRACE"])
+         except BaseException:
+             import traceback; Path("/tmp/ac_err.txt").write_text(traceback.format_exc()); raise
+--- f6861604:handoff/chatgpt-sq-fiscal-completion-20261126/Run.py
++++ public/handoff/chatgpt-sq-fiscal-completion-20261126/Run.py
+@@ -71,6 +71,30 @@
+ 
+     def csv(self, commit, path):
+         return list(csv.DictReader(io.StringIO(self.raw(commit, path).decode("utf-8-sig"))))
++
++
++
++class PublicCalculationInputs(Inputs):
++    def __init__(self, root):
++        super().__init__(root)
++        from js import spePublicManifestDigest
++        contract = Path("/spe/public-assets.json").read_bytes()
++        if hashlib.sha256(contract).hexdigest() != str(spePublicManifestDigest):
++            raise ValueError("Fiscal public contract digest differs")
++        release = json.loads(contract)
++        if release["engine"] != "d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74":
++            raise ValueError("Fiscal public contract engine differs")
++        self.assets = release["files"]
++
++    def raw(self, commit, path):
++        expected = self.assets.get(f"git-blobs/{commit}/{path}")
++        if expected is None:
++            raise ValueError("Undeclared fiscal calculation input: " + path)
++        data = super().raw(commit, path)
++        observed = self.receipts[commit, path]
++        actual = {key: observed[key] for key in ("bytes", "sha256")}
++        self.verify("public_calculation_input_bytes", actual == expected)
++        return data
+ 
+ 
+ def write_csv(path, rows):
+@@ -227,20 +251,27 @@
+     return row["primary_revenue"], row["primary_expense"], gross_capital, audit
+ 
+ 
++def load_public_fiscal_code():
++    import types
++    path = Path("/spe/public-code/fiscal-kernel.py")
++    raw = path.read_bytes()
++    if len(raw) != 7640 or hashlib.sha256(raw).hexdigest() != "b39252ba0eb4e51faccf1496eaec77953053629abfa8b2101a4eba71e6345472":
++        raise ValueError("Fixed public fiscal code identity differs")
++    name = "sq_prior_fiscal_runtime"
++    module = types.ModuleType(name)
++    module.__file__ = str(path)
++    sys.modules[name] = module
++    try:
++        exec(compile(raw, str(path), "exec"), module.__dict__)
++    except BaseException:
++        sys.modules.pop(name, None)
++        raise
++    return module
++
++
+ def run(root, out):
+-    src = Inputs(root)
+-    prior_receipt = json.loads(src.raw(PREV, P+"Custody.json"))
+-    for item in prior_receipt["files"]:
+-        src.raw(PREV,item["path"])
+-        r = src.receipts[PREV,item["path"]]
+-        src.verify("prior_payload_bytes", (r["bytes"],r["sha256"])==(item["bytes"],item["sha256"]))
+-    for p in ("policies/StatusQuo.md", "specifications/SimulationSpecification_v6_Annex.md"):
+-        src.raw(PIN,p)
+-    spec = importlib.util.spec_from_file_location("sq_prior_fiscal_runtime",root/P/"Runtime.py")
+-    rt = importlib.util.module_from_spec(spec)
+-    sys.modules[spec.name] = rt
+-    src.verify("runtime_checkout_matches_pin", (root/P/"Runtime.py").read_bytes()==src.raw(PREV,P+"Runtime.py"))
+-    spec.loader.exec_module(rt)
++    src = PublicCalculationInputs(root)
++    rt = load_public_fiscal_code()
+     gfs, bridge = read_gfs(src)
+     macro, diag = read_macros(src)
+     old = {(r["condition"],int(r["year"]),r["scope"]):r for r in src.csv(PREV,P+"Annual.csv")}

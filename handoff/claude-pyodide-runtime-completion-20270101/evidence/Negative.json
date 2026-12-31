@@ -1,0 +1,57 @@
+[
+ {
+  "case": "corrupt",
+  "stopped": true,
+  "status": "実行停止（固定入力を取得・検証中 125/313）。再試行できます。 Error: 固定入力の版または内容が一致しません git-blobs/a6387536959966f1e5a027286065fcb9355439e5/handoff/chatgpt-sq-common-fiscal-20261126/Diagnostics.csv"
+ },
+ {
+  "case": "missing",
+  "stopped": true,
+  "status": "実行停止（固定入力を取得・検証中 125/313）。再試行できます。 Error: 固定入力を取得できません HTTP 404 git-blobs/a6387536959966f1e5a027286065fcb9355439e5/handoff/chatgpt-sq-common-fiscal-20261126/Diagnostics.csv"
+ },
+ {
+  "case": "truncated",
+  "stopped": true,
+  "status": "実行停止（固定入力を取得・検証中 125/313）。再試行できます。 Error: 固定入力の版または内容が一致しません git-blobs/a6387536959966f1e5a027286065fcb9355439e5/handoff/chatgpt-sq-common-fiscal-20261126/Diagnostics.csv"
+ },
+ {
+  "case": "unregistered",
+  "stopped": true,
+  "status": "STOP FileNotFoundError: [Errno 44] No such file or directory: '/spe/git-blobs/a6387536959966f1e5a027286065fcb9355439e5/handoff/chatgpt-sq-common-fiscal-20261126/Diagnostics.csv'"
+ },
+ {
+  "case": "ledger_mix",
+  "stopped": true,
+  "status": "実行停止（配信台帳の検証）。再試行できます。 Error: 配信資産の版または内容が一致しません public-assets.json"
+ },
+ {
+  "case": "derived_mix",
+  "stopped": true,
+  "status": "実行停止（固定入力を取得・検証中 150/313）。再試行できます。 Error: 固定入力の版または内容が一致しません git-blobs/d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74/engine/m24_v7_candidate/Runtime/bank_cb/AgentYear.py"
+ },
+ {
+  "case": "engine_mix",
+  "stopped": true,
+  "status": "実行停止（配信台帳の検証）。再試行できます。 Error: エンジンと配信台帳の固定版が一致しません"
+ },
+ {
+  "case": "release_mix",
+  "stopped": true,
+  "status": "実行停止（配信台帳の検証）。再試行できます。 Error: 配信版が一致しません。ページを再読込してください。"
+ },
+ {
+  "case": "runtime_corrupt",
+  "stopped": true,
+  "status": "実行停止（固定Python実行環境を取得・検証し初期化中）。再試行できます。 固定資産の取得または検証に失敗しました"
+ },
+ {
+  "case": "settings",
+  "stopped": true,
+  "status": "実行停止（配信台帳の検証）。再試行できます。 Error: 実行設定が標準SQと一致しません"
+ },
+ {
+  "case": "cancel",
+  "stopped": true,
+  "status": "中断しました。最初から再実行できます。"
+ }
+]

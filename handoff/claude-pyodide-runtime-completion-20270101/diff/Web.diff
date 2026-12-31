@@ -1,0 +1,587 @@
+--- v7-browser-package/Browser.py
++++ public/simulate/Browser.py
+@@ -1,4 +1,4 @@
+-"""Execute the frozen Version 1.0 launcher in the worker's virtual filesystem."""
++"""Execute the fixed standard-SQ launcher in the worker's virtual filesystem (public release)."""
+ import contextlib
+ import csv
+ import concurrent.futures
+@@ -115,9 +115,11 @@
+         pin, source = args[-1].split(':', 1)
+         return (blobs / pin / source).read_bytes()
+     if args[:3] == ['worktree', 'add', '--detach']:
+-        destination, pin = map(Path, args[3:])
+-        from js import speCopyTree
+-        speCopyTree(str(pin), str(destination))
++        destination, pin = Path(args[3]), args[4]
++        source = blobs / pin
++        if not source.is_dir():
++            raise ValueError(f'Missing fixed worktree: {pin}')
++        shutil.copytree(source, destination, dirs_exist_ok=True)
+         return b''
+     if args[:3] == ['worktree', 'remove', '--force']:
+         shutil.rmtree(args[3])
+--- v7-browser-package/worker.js
++++ public/simulate/worker.js
+@@ -1,128 +1,133 @@
+ "use strict";
+ importScripts("release.js");
+-const url=name=>new URL(name,self.location.href).href;
++const CASE = "G0_CP_FINAL50_SQ";
++const url = name => new URL(name, self.location.href).href;
+ let stage = "配信台帳の検証";
+-function progress(message){postMessage({type:"progress",message});}
+-function phase(message){stage=message;progress(message);}
+-async function get(name){
+-  const response=await fetch(url(name), {signal: AbortSignal.timeout(130000)});
+-  if(!response.ok)throw new Error(name+" HTTP "+response.status);
+-  return response;
++function progress(message) { postMessage({type: "progress", message}); }
++function phase(message) { stage = message; progress(message); }
++function safeName(name) {
++  return typeof name === "string" && !name.startsWith("/") &&
++    name.split("/").every(part => part && part !== "." && part !== "..");
+ }
+-self.onmessage=async function ({data}){
+-  if(data.type!=="run")return;
+-  const started=performance.now(), phases={}, memory={}, log=[];
+-  performance.setResourceTimingBufferSize(3000);
++const sourceUrl = (key, derived) =>
++  url((Object.hasOwn(derived, key) ? "derived/" : "sources/") + key.slice("git-blobs/".length));
++
++async function download(release, key, entry, derived) {
++  const response = await fetch(sourceUrl(key, derived) + "?release=" + release.id,
++    {cache: "no-cache", signal: AbortSignal.timeout(180000)});
++  if (!response.ok) throw Error("固定入力を取得できません HTTP " + response.status + " " + key);
++  const bytes = await response.arrayBuffer();
++  if (bytes.byteLength !== entry.bytes || await SPERelease.digest(bytes) !== entry.sha256) {
++    throw Error("固定入力の版または内容が一致しません " + key);
++  }
++  return new Uint8Array(bytes);
++}
++
++self.onmessage = async function ({data}) {
++  if (data.type !== "run") return;
++  const started = performance.now(), phases = {}, memory = {}, log = [], fetched = [];
+   let py;
+-  function sample(label){
+-    const bytes=py?._module?.HEAPU8?.buffer?.byteLength;
+-    memory[label]=Number.isFinite(bytes)?bytes:null;
++  function sample(label) {
++    const bytes = py?._module?.HEAPU8?.buffer?.byteLength;
++    memory[label] = Number.isFinite(bytes) ? bytes : null;
+   }
+   try {
+-    const release=await SPERelease.open(data.releaseId);
+-    const [catalog, manifest, packages, adapter, experiment] = await Promise.all([
+-      SPERelease.json(release, "cases.json"), SPERelease.json(release, "inputs.json"),
+-      SPERelease.json(release, "packages.json"), SPERelease.read(release, "Browser.py"),
+-      SPERelease.read(release, "experiment.js")
++    const release = await SPERelease.open(data.releaseId);
++    const [ledger, derivedRaw, layout, launch, packages, adapter] = await Promise.all([
++      SPERelease.read(release, "public-assets.json"), SPERelease.json(release, "derived.json"),
++      SPERelease.json(release, "layout.json"), SPERelease.json(release, "launch-sq.json"),
++      SPERelease.json(release, "packages.json"), SPERelease.read(release, "Browser.py")
+     ]);
+-    if (catalog.engine !== release.engine || manifest.engine !== release.engine ||
+-        manifest.storage !== "sha256") throw Error("エンジンと入力台帳の固定版が一致しません");
+-    const script = URL.createObjectURL(new Blob([experiment], {type:"application/javascript"}));
+-    try { importScripts(script); } finally { URL.revokeObjectURL(script); }
++    const contract = JSON.parse(new TextDecoder().decode(ledger));
++    const derived = derivedRaw.files;
++    if (contract.engine !== release.engine || derivedRaw.engine !== release.engine ||
++        layout.engine !== release.engine) throw Error("エンジンと配信台帳の固定版が一致しません");
++    if (data.caseId !== CASE) throw Error("この公開版の対象外の条件です");
++    if (launch.env.SPE_NATIVE_TAX_POLICY !== "SQ" || launch.env.SPE_AC_GROWTH !== "0" ||
++        launch.env.SPE_AC_ROUTE !== "C_NEGATIVE_M05" || launch.env.SPE_RISK_CASE !== "COMPOUND" ||
++        launch.env.SPE_SS_PREMIUM_REVISION !== "R100") throw Error("実行設定が標準SQと一致しません");
++
++    const names = Object.keys(contract.files);
++    if (!names.length || !names.every(n => n.startsWith("git-blobs/") && safeName(n)) ||
++        !Object.keys(derived).every(n => Object.hasOwn(contract.files, n))) throw Error("配信台帳の形式が不正です");
++    phase("固定入力を取得・検証中 0/" + names.length);
++    const fetchStart = performance.now();
++    const contents = new Map();
++    let next = 0, failed;
++    await Promise.all(Array.from({length: 6}, async () => {
++      while (next < names.length && !failed) {
++        const key = names[next++];
++        try {
++          contents.set(key, await download(release, key, contract.files[key], derived));
++          fetched.push({key, bytes: contract.files[key].bytes, sha256: contract.files[key].sha256,
++            from: Object.hasOwn(derived, key) ? "derived" : "sources"});
++          if (contents.size % 25 === 0 || contents.size === names.length) {
++            phase("固定入力を取得・検証中 " + contents.size + "/" + names.length);
++          }
++        } catch (error) { failed ||= error; }
++      }
++    }));
++    if (failed) throw failed;
++    phases.inputs_ms = performance.now() - fetchStart;
++
+     const runtime = "runtime/" + release.files["runtime-lock.json"].sha256 + "/";
+-    const chosen=catalog.cases.find(item=>item.id===data.caseId);
+-    if(!chosen)throw new Error("固定ケースに存在しない選択です");
+-    const base=await SPERelease.json(release,"specs/"+chosen.id+".json");
+-    if(base.env.SPE_NATIVE_TAX_POLICY!==chosen.policy || base.env.SPE_AC_ROUTE!==chosen.condition ||
+-       (base.env.SPE_RISK_CASE || "NONE")!==chosen.risk)throw new Error("ケース台帳と実行設定が一致しません");
+-    const {launch,overrides,altered}=Experiment.apply(chosen,base,data.inputs);
+-    phase("固定Python資産を取得・検証し初期化中");
+-    importScripts(url(runtime+"pyodide.js"));
+-    py=await loadPyodide({indexURL:url(runtime),
+-      stdout:(line)=>{log.push(line);sample("latest_stdout");progress(line);},
+-      stderr:(line)=>{log.push(line);}});
+-    phases.bootstrap_ms=performance.now()-started;
+-    sample("after_bootstrap");
+-    phase("固定依存を取得・検証中");
+-    const packageStart=performance.now();
++    phase("固定Python実行環境を取得・検証し初期化中");
++    const bootStart = performance.now();
++    importScripts(url(runtime + "pyodide.js"));
++    py = await loadPyodide({indexURL: url(runtime),
++      stdout: line => { log.push(line); sample("latest_stdout"); progress(line); },
++      stderr: line => { log.push(line); }});
+     await py.loadPackage(packages.locked);
+-    for(const wheel of packages.pure){
+-      const response=await get(runtime+wheel);
+-      py.FS.writeFile("/tmp/"+wheel,new Uint8Array(await response.arrayBuffer()));
+-      py.globals.set("wheel_name",wheel);
++    for (const wheel of packages.pure) {
++      const response = await fetch(url(runtime + wheel), {signal: AbortSignal.timeout(130000)});
++      if (!response.ok) throw Error(wheel + " HTTP " + response.status);
++      py.FS.writeFile("/tmp/" + wheel, new Uint8Array(await response.arrayBuffer()));
++      py.globals.set("wheel_name", wheel);
+       py.runPython("import site, zipfile\nwith zipfile.ZipFile('/tmp/'+wheel_name) as z: z.extractall(site.getsitepackages()[0])");
+-      py.FS.unlink("/tmp/"+wheel);
++      py.FS.unlink("/tmp/" + wheel);
+     }
+-    phases.packages_ms=performance.now()-packageStart;
++    phases.bootstrap_ms = performance.now() - bootStart;
+     sample("after_packages");
+-    phase("固定モデル入力を配置中");
+-    const bundleStart=performance.now();
+-    const payloads = new Map(manifest.files.map(([name, , digest])=>[name,digest]));
+-    const lazy = new Map();
+-    const treeFiles = new Map();
+-    for (const [name] of manifest.files) {
+-      const match = /^workspace\/runtime\/trees\/([^/]+)\/(.+)$/.exec(name);
+-      if (!match) continue;
+-      const [, pin, relative] = match;
+-      if (!treeFiles.has(pin)) treeFiles.set(pin, []);
+-      treeFiles.get(pin).push([name, relative]);
++
++    phase("固定入力を配置中");
++    const placeStart = performance.now();
++    const made = new Set();
++    function write(path, bytes) {
++      const dir = path.slice(0, path.lastIndexOf("/"));
++      if (!made.has(dir)) { py.FS.mkdirTree(dir); made.add(dir); }
++      py.FS.writeFile(path, bytes);
+     }
+-    function place(source,destination){
+-      const dir=destination.slice(0,destination.lastIndexOf("/"));
+-      py.FS.mkdirTree(dir);
+-      const digest = payloads.get(source);
+-      if(!/^[a-f0-9]{64}$/.test(digest))throw Error("Invalid asset digest: "+source);
+-      py.FS.createLazyFile(dir,destination.slice(dir.length+1),
+-        url("inputs/"+digest.slice(0,2)+"/"+digest+"?release="+release.id),true,true);
+-      lazy.set(destination,source);
++    for (const [name, bytes] of contents) write("/spe/" + name, bytes);
++    for (const [from, to] of layout.copies) {
++      if (!safeName(to.replace(/\/$/, ""))) throw Error("配置規則が不正です " + to);
++      const matched = from.endsWith("/") ? names.filter(n => n.startsWith(from)) : names.filter(n => n === from);
++      if (!matched.length) throw Error("配置元が配信台帳にありません " + from);
++      for (const name of matched) write("/spe/" + (from.endsWith("/") ? to + name.slice(from.length) : to), contents.get(name));
+     }
+-    for(const [name] of manifest.files)place(name,"/spe/"+name);
+-    const open=py.FS.open.bind(py.FS);
+-    py.FS.open=(path,flags,...rest)=>{
+-      const reading=typeof flags==="number" ? (flags & 3)===0 : flags==="r";
+-      if(!reading && typeof path==="string"){
+-        let resolved;
+-        try {resolved=py.FS.lookupPath(path,{follow:true}).path;} catch {}
+-        if(lazy.has(resolved)){
+-          const original=py.FS.readFile(resolved);
+-          py.FS.unlink(resolved);
+-          lazy.delete(resolved);
+-          py.FS.writeFile(resolved,original);
+-        }
+-      }
+-      return open(path,flags,...rest);
+-    };
+-    self.speCopyTree=(pin,destination)=>{
+-      const files=treeFiles.get(pin);
+-      if(!files)throw Error("Missing fixed worktree "+pin);
+-      for(const [name,relative] of files)place(name,destination+"/"+relative);
+-    };
+-    for(const [name,target] of manifest.links)py.FS.symlink(target,"/spe/"+name);
+-    py.FS.writeFile("/spe/Browser.py",new Uint8Array(adapter));
+-    py.FS.writeFile("/spe/launch.json",new TextEncoder().encode(JSON.stringify(launch)));
+-    phases.model_upload_ms=performance.now()-bundleStart;
++    for (const [name, target] of layout.links) py.FS.symlink(target, "/spe/" + name);
++    write("/spe/public-assets.json", new Uint8Array(ledger));
++    self.spePublicManifestDigest = release.files["public-assets.json"].sha256;
++    write("/spe/Browser.py", new Uint8Array(adapter));
++    write("/spe/launch.json", new TextEncoder().encode(JSON.stringify(launch)));
++    contents.clear();
++    phases.placement_ms = performance.now() - placeStart;
+     sample("before_computation");
+-    const calculationStart=performance.now();
+-    phase("年次計算を実行中");
+-    const raw=py.runPython("import sys, json\nsys.dont_write_bytecode=True\nsys.path.insert(0,'/spe')\nfrom Browser import run\njson.dumps(run(),allow_nan=False)");
+-    phases.computation_ms=performance.now()-calculationStart;
++
++    const calculationStart = performance.now();
++    phase("30年の年次計算を実行中（数分かかります）");
++    const raw = py.runPython("import sys, json\nsys.dont_write_bytecode=True\nsys.path.insert(0,'/spe')\nfrom Browser import run\njson.dumps(run(),allow_nan=False)");
++    phases.computation_ms = performance.now() - calculationStart;
+     sample("after_computation");
+-    const resources=performance.getEntriesByType("resource").map(r=>({
+-      name:new URL(r.name).pathname,transfer_bytes:r.transferSize,encoded_bytes:r.encodedBodySize,
+-      decoded_bytes:r.decodedBodySize,duration_ms:r.duration
+-    }));
+-    phase("年次結果とCSVを取り出し中");
+-    const outputStart=performance.now();
+-    const result=JSON.parse(raw);
+-    const files={};
+-    for(const name of result.files){
+-      const bytes=py.FS.readFile("/spe/"+name);
+-      files[name]=bytes;
+-    }
+-    phases.output_read_ms=performance.now()-outputStart;
+-    postMessage({type:"result",caseId:chosen.id,engine:catalog.engine,overrides,altered,launch,result,files,phases,memory,log,resources,
+-      worker_total_ms:performance.now()-started},Object.values(files).map(bytes=>bytes.buffer));
+-  } catch(error){
+-    postMessage({type:"error",stage,message:String(error),phases,memory,log});
++
++    phase("年次結果を取り出し中");
++    const result = JSON.parse(raw);
++    const files = {};
++    for (const name of result.files) files[name] = py.FS.readFile("/spe/" + name);
++    postMessage({type: "result", caseId: CASE, engine: release.engine, release: release.id, launch,
++      result, files, fetched, phases, memory, log, worker_total_ms: performance.now() - started},
++      Object.values(files).map(bytes => bytes.buffer));
++  } catch (error) {
++    const message = error instanceof Error ? String(error) : "固定資産の取得または検証に失敗しました";
++    postMessage({type: "error", stage, message, phases, memory, log, fetched});
+   }
+ };
+--- v7-browser-package/verified-runtime.js
++++ public/simulate/verified-runtime.js
+@@ -4,7 +4,6 @@
+ const scope = new URL(self.registration.scope);
+ const prefix = scope.pathname + "runtime/";
+ const locks = new Map();
+-const releases = new Map();
+ const pending = new Map();
+ const types = {js: "application/javascript", wasm: "application/wasm", json: "application/json"};
+ 
+@@ -16,8 +15,6 @@
+   if (request.origin !== scope.origin) return;
+   if (request.pathname.startsWith(prefix)) {
+     event.respondWith(serve(request.pathname.slice(prefix.length)));
+-  } else if (request.pathname.startsWith(scope.pathname + "inputs/")) {
+-    event.respondWith(serveInput(request, event.request.method));
+   }
+ });
+ 
+@@ -85,36 +82,3 @@
+     return new Response("Verified runtime unavailable: " + error.message, {status: 502});
+   }
+ }
+-
+-async function serveInput(request, method) {
+-  try {
+-    const path = request.pathname.slice(scope.pathname.length);
+-    const match = /^inputs\/([a-f0-9]{2})\/([a-f0-9]{64})$/.exec(path);
+-    const id = request.searchParams.get("release");
+-    if (!match || match[1] !== match[2].slice(0, 2) || !/^[a-f0-9]{64}$/.test(id)) {
+-      throw Error("versioned input path required");
+-    }
+-    if (!releases.has(id)) {
+-      const task = SPERelease.open(id);
+-      releases.set(id, task);
+-      task.catch(() => releases.delete(id));
+-    }
+-    const release = await releases.get(id);
+-    const digest = match[2];
+-    const bytes = release.inputPayloads[digest];
+-    if (!Number.isSafeInteger(bytes) || bytes < 0) throw Error("input missing from delivery " + digest);
+-    const headers = {"Content-Length": String(bytes), "Content-Type": "application/octet-stream",
+-                     "Cache-Control": "no-store"};
+-    if (method === "HEAD") return new Response(null, {headers});
+-    if (method !== "GET") return new Response(null, {status: 405});
+-    const response = await fetch(new URL(path, scope), {
+-      cache: "no-cache", signal: AbortSignal.timeout(120000)
+-    });
+-    if (!response.ok) throw Error("input HTTP " + response.status);
+-    const body = await response.arrayBuffer();
+-    if (!await check(body, {bytes, sha256: digest})) throw Error("input size or SHA-256 mismatch");
+-    return new Response(body, {headers});
+-  } catch (error) {
+-    return new Response("Verified input unavailable: " + error.message, {status: 502});
+-  }
+-}
+--- v7-browser-package/index.html
++++ public/simulate/index.html
+@@ -1,25 +1,23 @@
+ <!doctype html>
+ <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>SPE Version 1.0（初夢版）｜Engine v7.0</title>
++<title>SPE Version 1.0（初夢版）｜ブラウザ実計算 Engine v7.0</title>
+ <style>
+-body{margin:0;color:#17364e;background:#f3f5f7;font:16px/1.6 system-ui}main,nav{max-width:900px;margin:auto;padding:1rem}nav{display:flex;gap:1rem;flex-wrap:wrap}section{background:#fff;padding:1rem;margin:1rem 0;border-radius:8px}canvas{width:100%;height:250px}select,button{font:inherit;min-height:44px}a{color:#075a8b}h1{font-size:clamp(1.5rem,5vw,2.4rem)}
++body{margin:0;color:#17364e;background:#f3f5f7;font:16px/1.6 system-ui}main,nav{max-width:900px;margin:auto;padding:1rem}nav{display:flex;gap:1rem;flex-wrap:wrap}section{background:#fff;padding:1rem;margin:1rem 0;border-radius:8px}canvas{width:100%;height:260px;touch-action:pan-y}button{font:inherit;min-height:44px;padding:0 1rem}a{color:#075a8b}h1{font-size:clamp(1.5rem,5vw,2.4rem)}.legend span{margin-right:1rem;white-space:nowrap}.legend i{display:inline-block;width:1.6rem;margin-right:.3rem;vertical-align:middle}.formal{border-top:3px dashed #aa4e21}.computed{border-top:3px solid #164b70}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border-bottom:1px solid #d6e2e8;padding:.15rem .3rem;text-align:right}.wrap{overflow-x:auto}
+ </style>
+ <nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="../compare/index.html">COMPARE</a><a href="../docs/SimulateAdvanced.html">上級</a></nav>
+-<main><h1>SPE Version 1.0（初夢版）</h1><p>Engine v7.0 公開候補。複合リスク、対日支払50%、R100。</p>
+-<label>非労働成長率 <select id="rate"><option value="0">0%</option><option value="-0.005">−0.5%</option></select></label>
+-<button id="reset">初期値に戻す</button>
+-<p>固定された公開基準6ケースの年次値です。ブラウザ実計算の接続対象は標準SQ・成長0%の1条件です。</p>
+-<p>N3の国債純発行ゼロは政策目標です。−0.5%の2053〜2055年度は未達です。</p>
+-<p id="status" role="status">固定年次値を検証中</p>
+-<section><h2>実質GDP</h2><canvas id="gdp" aria-label="実質GDPの年次推移" role="img"></canvas></section>
+-<section><h2>実質家計可処分所得</h2><canvas id="income" aria-label="実質家計可処分所得の年次推移" role="img"></canvas><p>所得は発生主義の名目年度フローをモデル物価指数で除した固定価格兆円です。</p></section>
+-<p id="values"></p>
++<main><h1>SPE Version 1.0（初夢版）</h1>
++<p>Engine v7.0基準の分離候補（正式採用前）。標準SQ・非労働成長0%・複合リスク・対日支払50%・R100、2026〜2055年度の中級ブラウザ実計算です。ほかの条件は対象外で、結果を保証しません。</p>
++<p>この画面はF・N3を扱いません。N3の国債純発行ゼロは政策目標であり、必達制約ではありません。</p>
++<p class="legend" aria-hidden="true"><span><i class="formal"></i>固定公開値（正式版）</span><span><i class="computed"></i>この端末の実計算値</span></p>
++<section><h2>実質GDP</h2><canvas id="gdp" role="img" aria-label="実質GDPの年次推移。数値は下の年次表にあります"></canvas></section>
++<section><h2>実質家計可処分所得</h2><canvas id="income" role="img" aria-label="実質家計可処分所得の年次推移。数値は下の年次表にあります"></canvas><p>所得は発生主義の名目年度フローをモデル物価指数で除した固定価格の兆円です。</p></section>
+ <section><h2>ブラウザ実計算</h2>
+-<p>標準SQ・複合リスク・成長0%・対日支払50%・R100。比較表示の成長率を切り替えても実行条件は固定です。</p>
++<p>初回は固定入力約50MBとPython実行環境を取得し、計算に数分かかります。画面を開いたままお待ちください。</p>
+ <button id="run" disabled>標準SQを実計算</button> <button id="stop" disabled>中断</button>
+ <p id="execution" role="status">固定配信台帳を確認中</p><p id="elapsed"></p>
+-<a id="export" hidden>実計算の年次CSVを保存</a>
+-<p id="observed"></p></section></main>
+-<script src="release.js" defer></script><script src="execution.js" defer></script>
+-<script src="preview.js" defer></script>
++<p id="observed"></p>
++<a id="export" hidden>実計算の年次CSVを保存</a></section>
++<section><details><summary>年次表（兆円、固定価格）</summary><div class="wrap"><table id="table"></table></div></details></section>
++</main>
++<script src="release.js" defer></script><script src="app.js" defer></script>
+ </html>
+--- v7-browser-package/app.js
++++ public/simulate/app.js
+@@ -1,119 +1,112 @@
+ "use strict";
+ (() => {
++  const ENGINE = "d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74";
+   const get = id => document.getElementById(id);
+-  const run=get("run"), stop=get("stop"), status=get("execution"), link=get("export");
+-  let worker, resultURL, timer, busy=false;
+-  function clearResult(){
+-    if(resultURL)URL.revokeObjectURL(resultURL);
+-    resultURL=undefined;link.hidden=true;link.removeAttribute("href");get("observed").textContent="";
++  const run = get("run"), stop = get("stop"), status = get("execution"), link = get("export");
++  let worker, resultURL, timer, busy = false, formal = [], computed = [];
++
++  function draw(id, column) {
++    const canvas = get(id), width = canvas.clientWidth, height = canvas.clientHeight, scale = devicePixelRatio || 1;
++    canvas.width = width * scale; canvas.height = height * scale;
++    const ctx = canvas.getContext("2d");
++    ctx.scale(scale, scale); ctx.font = "11px system-ui";
++    const values = [...formal, ...computed].map(row => row[column]).filter(Number.isFinite);
++    if (!values.length) return;
++    const lower = Math.floor(Math.min(...values) / 25) * 25, upper = Math.ceil(Math.max(...values) / 25) * 25;
++    const x = year => 44 + (year - 2026) * (width - 57) / 29;
++    const y = value => height - 24 - (value - lower) * (height - 50) / (upper - lower || 1);
++    ctx.fillStyle = "#17364e"; ctx.fillText("兆円（固定価格）", 4, 12);
++    for (let step = 0; step <= 4; step++) {
++      const tick = lower + (upper - lower) * step / 4;
++      ctx.fillStyle = "#17364e"; ctx.fillText(tick.toFixed(0), 4, y(tick) + 4);
++      ctx.strokeStyle = "#d6e2e8"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(44, y(tick)); ctx.lineTo(width - 13, y(tick)); ctx.stroke();
++    }
++    ctx.fillText("2026", 44, height - 8); ctx.fillText("2055", width - 36, height - 8);
++    function line(rows, color, dash, thickness) {
++      ctx.strokeStyle = color; ctx.lineWidth = thickness; ctx.setLineDash(dash); ctx.beginPath();
++      rows.forEach((row, i) => i ? ctx.lineTo(x(row.year), y(row[column])) : ctx.moveTo(x(row.year), y(row[column])));
++      ctx.stroke(); ctx.setLineDash([]);
++    }
++    line(computed, "#164b70", [], 3);
++    line(formal, "#aa4e21", [6, 5], 2);
+   }
+-  function finish(message){
+-    worker?.terminate();worker=undefined;clearInterval(timer);
+-    busy=false;stop.disabled=true;run.disabled=false;status.textContent=message;
++  function render() {
++    draw("gdp", "real"); draw("income", "disposable");
++    const text = v => Number.isFinite(v) ? v.toFixed(2) : "—";
++    const by = new Map(computed.map(row => [row.year, row]));
++    get("table").innerHTML = "<tr><th>年度</th><th>GDP 公開値</th><th>GDP 実計算</th><th>所得 公開値</th><th>所得 実計算</th></tr>" +
++      formal.map(row => "<tr><td>" + [row.year, text(row.real), text(by.get(row.year)?.real),
++        text(row.disposable), text(by.get(row.year)?.disposable)].join("</td><td>") + "</td></tr>").join("");
+   }
+-  stop.onclick=()=>{finish("中断しました。最初から再実行できます。");clearResult();};
+-  addEventListener("pagehide",()=>{if(worker)finish("終了");clearResult();});
+-  async function controlled(){
+-    if(!navigator.serviceWorker)throw Error("HTTPSまたはlocalhostで開いてください");
+-    await navigator.serviceWorker.register("verified-runtime.js",{updateViaCache:"none"});
++  function clearResult() {
++    if (resultURL) URL.revokeObjectURL(resultURL);
++    resultURL = undefined; link.hidden = true; link.removeAttribute("href"); get("observed").textContent = "";
++    computed = []; render();
++  }
++  function finish(message) {
++    worker?.terminate(); worker = undefined; clearInterval(timer);
++    busy = false; stop.disabled = true; run.disabled = false; status.textContent = message;
++  }
++  stop.onclick = () => { finish("中断しました。最初から再実行できます。"); clearResult(); };
++  addEventListener("pagehide", () => { if (worker) finish("終了"); });
++  addEventListener("resize", render);
++
++  async function controlled() {
++    if (!navigator.serviceWorker) throw Error("HTTPSまたはlocalhostで開いてください");
++    await navigator.serviceWorker.register("verified-runtime.js", {updateViaCache: "none"});
+     await navigator.serviceWorker.ready;
+-    if(navigator.serviceWorker.controller)return;
+-    await new Promise((resolve,reject)=>{
+-      const listener=()=>{if(navigator.serviceWorker.controller){clearTimeout(timeout);resolve();return true;}return false;};
+-      const onChange=()=>{if(listener())navigator.serviceWorker.removeEventListener("controllerchange",onChange);};
+-      const timeout=setTimeout(()=>{navigator.serviceWorker.removeEventListener("controllerchange",onChange);reject(Error("配信初期化がタイムアウトしました"));},15000);
+-      navigator.serviceWorker.addEventListener("controllerchange",onChange);onChange();
++    if (navigator.serviceWorker.controller) return;
++    await new Promise((resolve, reject) => {
++      const done = () => { if (navigator.serviceWorker.controller) { clearTimeout(timeout); navigator.serviceWorker.removeEventListener("controllerchange", done); resolve(); } };
++      const timeout = setTimeout(() => { navigator.serviceWorker.removeEventListener("controllerchange", done); reject(Error("配信初期化がタイムアウトしました。再読込してください")); }, 15000);
++      navigator.serviceWorker.addEventListener("controllerchange", done); done();
+     });
+   }
+-  run.onclick=async()=>{
+-    if(busy)return;
+-    busy=true;run.disabled=true;clearResult();
+-    const started=performance.now();
+-    status.textContent="固定資産の取得を準備中";
+-    try{
+-      const release=await SPERelease.open();
+-      if(release.engine!=="d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74")throw Error("Engine v7.0の固定版が一致しません");
++  function show(result) {
++    computed = result.rows.map(row => ({year: row.year, real: Number(row.real), disposable: Number(row.disposable)}));
++    render();
++    const gap = column => Math.max(...formal.map((row, i) => Math.abs(row[column] - computed[i][column])));
++    const last = computed.at(-1);
++    get("observed").textContent = "2055年度、実質GDP " + last.real.toFixed(3) + "兆円、実質家計可処分所得 " +
++      last.disposable.toFixed(3) + "兆円。固定公開値との30年の最大差: GDP " + gap("real").toExponential(2) +
++      "兆円、所得 " + gap("disposable").toExponential(2) + "兆円。";
++    const csv = ["year,real_gdp,household_income_real", ...result.rows.map(row => [row.year, row.real, row.disposable].join(","))].join("\n") + "\n";
++    resultURL = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
++    link.href = resultURL; link.download = "SPE_SQ_browser_annual.csv"; link.hidden = false;
++  }
++  run.onclick = async () => {
++    if (busy) return;
++    busy = true; run.disabled = true; clearResult();
++    const started = performance.now();
++    status.textContent = "固定資産の取得を準備中";
++    try {
++      const release = await SPERelease.open();
++      if (release.engine !== ENGINE) throw Error("Engine v7.0の固定版が一致しません");
+       await controlled();
+-      worker=new Worker("worker.js?release="+release.id);
+-      const active=worker;
+-      stop.disabled=false;
+-      timer=setInterval(()=>{get("elapsed").textContent="経過 "+Math.floor((performance.now()-started)/1000)+"秒";},500);
+-      worker.onerror=event=>finish("Worker開始エラー。再試行できます。 "+event.message);
+-      worker.onmessage=({data})=>{
+-        if(worker!==active)return;
+-        if(data.type==="progress"){status.textContent=data.message;return;}
+-        if(data.type==="error"){finish("実行停止（"+data.stage+"）。再試行できます。 "+data.message);return;}
+-        if(data.type!=="result")return;
+-        const result=data.result;
+-        if(!result.complete){finish("STOP "+(result.stop||result.error||"年次出力不足"));return;}
++      worker = new Worker("worker.js?release=" + release.id);
++      const active = worker;
++      stop.disabled = false;
++      timer = setInterval(() => { get("elapsed").textContent = "経過 " + Math.floor((performance.now() - started) / 1000) + "秒"; }, 500);
++      worker.onerror = event => finish("Worker開始エラー。再試行できます。 " + event.message);
++      worker.onmessage = ({data}) => {
++        if (worker !== active) return;
++        if (data.type === "progress") { status.textContent = data.message; return; }
++        if (data.type === "error") { finish("実行停止（" + data.stage + "）。再試行できます。 " + data.message); return; }
++        if (data.type !== "result") return;
++        const result = data.result;
++        if (!result.complete) { finish("STOP " + (result.stop || result.error || "年次出力不足")); return; }
++        show(result);
+         finish("標準SQの30年実計算が完了しました");
+-        const row=result.rows.at(-1);
+-        get("observed").textContent="2055年度、実質GDP "+Number(row.real).toFixed(3)+"兆円、実質家計可処分所得 "+Number(row.disposable).toFixed(3)+"兆円";
+-        const csv=["year,real_gdp,household_income_real",...result.rows.map(row=>[row.year,row.real,row.disposable].join(","))].join("\n")+"\n";
+-        resultURL=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+-        link.href=resultURL;link.download="G0_CP_FINAL50_SQ-browser.csv";link.hidden=false;
+       };
+-      worker.postMessage({type:"run",caseId:"G0_CP_FINAL50_SQ",releaseId:release.id,inputs:{}});
+-    }catch(error){finish("実行停止。再試行できます。 "+error.message);}
++      worker.postMessage({type: "run", caseId: "G0_CP_FINAL50_SQ", releaseId: release.id});
++    } catch (error) { finish("実行停止。再試行できます。 " + error.message); }
+   };
+-  SPERelease.open().then(()=>{run.disabled=false;status.textContent="待機中";}).catch(error=>{
+-    status.textContent="配信情報を取得できません。ページを再読込してください。 "+error.message;
+-  });
++  (async () => {
++    const release = await SPERelease.open();
++    const reference = await SPERelease.json(release, "reference-sq.json");
++    if (release.engine !== ENGINE || reference.engine !== ENGINE) throw Error("Engine v7.0の固定版が一致しません");
++    formal = reference.rows.map(([year, real, disposable]) => ({year, real, disposable}));
++    render();
++    run.disabled = false; status.textContent = "待機中";
++  })().catch(error => { status.textContent = "配信情報を取得できません。ページを再読込してください。 " + error.message; });
+ })();
+-"use strict";
+-const byId = id => document.getElementById(id);
+-const colors = {SQ:"#164b70",F:"#aa4e21",N3:"#28744e"};
+-let release;
+-function draw(id, column, series) {
+-  const canvas = byId(id);
+-  const width = canvas.clientWidth, height = canvas.clientHeight, scale = devicePixelRatio || 1;
+-  canvas.width = width * scale;
+-  canvas.height = height * scale;
+-  const ctx = canvas.getContext("2d");
+-  ctx.scale(scale, scale);
+-  const values = Object.values(series).flatMap(rows => rows.map(row => row[column])).filter(Number.isFinite);
+-  const lower = Math.floor(Math.min(...values)/25)*25, upper = Math.ceil(Math.max(...values)/25)*25;
+-  const x = year => 44 + (year-2026)*(width-57)/29;
+-  const y = value => height-38-(value-lower)*(height-65)/(upper-lower || 1);
+-  ctx.font = "11px system-ui";
+-  ctx.fillText("兆円（固定価格）", 4, 12);
+-  for(let step=0;step<=4;step++){
+-    const tick=lower+(upper-lower)*step/4;
+-    ctx.fillStyle="#17364e";ctx.fillText(tick.toFixed(1),0,y(tick)+4);
+-    ctx.strokeStyle="#d6e2e8";ctx.beginPath();ctx.moveTo(44,y(tick));ctx.lineTo(width-13,y(tick));ctx.stroke();
+-  }
+-  ctx.fillText("2026",44,height-21);ctx.fillText("2055",width-42,height-21);
+-  Object.entries(colors).forEach(([policy,color],index)=>{
+-    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.fillText(policy,48+index*40,height-4);
+-    ctx.lineWidth=2;ctx.beginPath();
+-    let connected=false;
+-    for(const [year,...row] of series[policy]){
+-      const value=row[column-1];
+-      if(value===null){connected=false;continue;}
+-      if(connected)ctx.lineTo(x(year),y(value));else ctx.moveTo(x(year),y(value));
+-      connected=true;
+-    }
+-    ctx.stroke();
+-  });
+-}
+-function render(){
+-  if(!release)return;
+-  const series=release.annual[byId("rate").value];
+-  draw("gdp",1,series);draw("income",2,series);
+-  const display=value=>value==null?"欠測":value.toFixed(2);
+-  byId("values").textContent="2055年度（実質GDP／実質家計可処分所得、兆円） "+
+-    Object.entries(series).map(([policy,rows])=>policy+" "+rows.at(-1).slice(1).map(display).join("／")).join("、");
+-}
+-byId("rate").onchange=render;
+-byId("reset").onclick=()=>{byId("rate").value="0";render();};
+-window.addEventListener("resize",render);
+-(async()=>{
+-  const response=await fetch("annual-v7.json",{cache:"no-cache",signal:AbortSignal.timeout(15000)});
+-  if(!response.ok)throw Error("HTTP "+response.status);
+-  const bytes=await response.arrayBuffer();
+-  const digest=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(byte=>byte.toString(16).padStart(2,"0")).join("");
+-  if(digest!=="39f55aec1a23f459a40a933dedbcc193b92a352b55a403ee3455382f3849e9ca")throw Error("固定台帳のSHA-256不一致");
+-  release=JSON.parse(new TextDecoder().decode(bytes));
+-  byId("status").textContent="固定年次値を表示中";
+-  render();
+-})().catch(error=>{byId("status").textContent="表示停止。HTTPSまたはlocalhostで再読込してください。 "+error.message;});

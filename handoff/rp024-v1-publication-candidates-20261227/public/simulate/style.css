@@ -25,3 +25,13 @@ th,td{padding:.38rem .65rem;border-bottom:1px solid #e0e9e6;text-align:right}
 @media(max-width:640px){.hypothesis{grid-template-columns:1fr}}
 
 label[hidden] { display: none; }
+
+form{grid-template-columns:repeat(3,minmax(0,1fr))}
+label,select,details,.table-wrap{min-width:0}
+#status,#downloads button{overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.table-wrap:focus-visible{outline:3px solid #e39740;outline-offset:2px}
+@media(max-width:640px){
+  form,.hypothesis{grid-template-columns:minmax(0,1fr)}
+  .actions button{flex:1 1 9rem}
+}

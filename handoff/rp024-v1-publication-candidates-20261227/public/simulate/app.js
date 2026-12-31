@@ -3,7 +3,7 @@ const byId = id => document.getElementById(id);
 const form=byId("controls"), policy=byId("policy"), condition=byId("condition"), risk=byId("risk");
 const run=byId("run"), stop=byId("stop"), status=byId("status"), elapsed=byId("elapsed");
 const config=byId("config"), configDownload=byId("config-download");
-let catalog, standards, current, preview, lastRows=[], generation=0;
+let release, catalog, standards, current, preview, lastRows=[], generation=0;
 const growth=byId("growth"),share=byId("share"),restore=byId("restore");
 const fRelief=byId("f-relief"),n3Corporate=byId("n3-corporate");
 const controls=[policy,condition,risk,byId("group"),growth,share,fRelief,n3Corporate,restore];
@@ -28,10 +28,14 @@ const urls=[];
 const format=new Intl.NumberFormat("ja-JP",{maximumFractionDigits:3});
 const display=value=>value!==null&&value!==undefined&&value!==""&&Number.isFinite(Number(value))?format.format(Number(value)):"—";
 const selected=()=>catalog?.cases.find(item=>item.policy===policy.value && item.growth===condition.value && item.risk===risk.value && item.group===byId("group").value);
-async function load(path) {
-  const response=await fetch(path);
-  if(!response.ok)throw Error(path+" HTTP "+response.status);
-  return response.json();
+const specs = new Map();
+function specFor(id) {
+  if (!specs.has(id)) {
+    const task = SPERelease.json(release, "specs/" + id + ".json");
+    specs.set(id, task);
+    task.catch(() => specs.delete(id));
+  }
+  return specs.get(id);
 }
 async function refresh() {
   const seq=++generation,item=selected();
@@ -50,14 +54,14 @@ async function refresh() {
   share.disabled=!["TAIWAN","NANKAI","COMPOUND"].includes(item.risk);
   if(share.disabled)share.value="";
   try {
-    const spec=await load("specs/"+item.id+".json");
+    const spec=await specFor(item.id);
     if(seq!==generation||current)return;
     preview=Experiment.apply(item,spec,inputs());
     byId("selection").textContent=preview.altered?"利用者改変ケース。選択した公開標準と比較します。":"公開標準設定";
     config.textContent=JSON.stringify({engine:catalog.engine,caseId:item.id,overrides:preview.overrides,...preview.launch},null,2);
     run.disabled=false;
   }catch(error){
-    if(seq===generation&&!current){byId("selection").textContent=error.message;config.textContent="";}
+    if(seq===generation&&!current){byId("selection").textContent="設定を読み込めません。入力を選び直すか、再読込してください。 "+error.message;config.textContent="";}
   }
 }
 function rawDownload(name,bytes) {
@@ -141,29 +145,43 @@ stop.onclick=()=>{if(current){finish(current,"中断しました。");discard();
 restore.onclick=()=>{growth.value="";share.value="";fRelief.value="";n3Corporate.value="";refresh();};
 growth.oninput=refresh;
 form.onchange=event=>{if(event.target!==growth)refresh();};
-const delivery = (() => {
-  if (!navigator.serviceWorker) return Promise.resolve("HTTPSまたはlocalhostで開いてください");
-  return navigator.serviceWorker.register("verified-runtime.js").then(async () => {
-    await navigator.serviceWorker.ready;
-    if (navigator.serviceWorker.controller) return null;
-    return new Promise(resolve => {
-      const timeout = setTimeout(() => resolve("配信の初期化がタイムアウトしました"), 15000);
-      navigator.serviceWorker.addEventListener("controllerchange", () => {
-        clearTimeout(timeout);
-        resolve(null);
-      }, {once: true});
-    });
-  }).catch(error => error.message);
-})();
+async function delivery() {
+  if (!navigator.serviceWorker) throw Error("HTTPSまたはlocalhostで開いてください");
+  const service = navigator.serviceWorker;
+  let timer, listener;
+  try {
+    await Promise.race([
+      (async () => {
+        await service.register("verified-runtime.js", {updateViaCache: "none"});
+        await service.ready;
+        if (service.controller) return;
+        await new Promise(resolve => {
+          listener = () => { if (service.controller) resolve(); };
+          service.addEventListener("controllerchange", listener);
+          listener();
+        });
+      })(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(Error("配信の初期化がタイムアウトしました")), 15000);
+      })
+    ]);
+  } finally {
+    clearTimeout(timer);
+    if (listener) service.removeEventListener("controllerchange", listener);
+  }
+}
 let starting = false;
 form.onsubmit=async event=>{
   event.preventDefault();
   const item=selected();
   if(!item||current||starting||!preview)return;
   starting=true;
-  const problem=await delivery;
-  starting=false;
-  if(problem){status.textContent="実行停止 "+problem;return;}
+  status.textContent="配信の初期化中";
+  try { await delivery(); }
+  catch(error) {
+    status.textContent="実行停止。再試行できます。 " + error.message;
+    return;
+  } finally { starting=false; }
   if(item!==selected()||current||!preview)return;
   const requested=inputs();
   const started=performance.now();
@@ -172,7 +190,7 @@ form.onsubmit=async event=>{
   for(const input of controls)input.disabled=true;
   status.textContent="実計算を準備中";elapsed.textContent="経過 0秒";
   let worker;
-  try { worker=new Worker("worker.js"); }
+  try { worker=new Worker("worker.js?release="+release.id); }
   catch(error) {
     for(const input of controls)input.disabled=false;
     stop.disabled=true;status.textContent="実行エラー "+error.message;
@@ -180,7 +198,7 @@ form.onsubmit=async event=>{
   }
   const job={worker,timer:setInterval(()=>{elapsed.textContent=`経過 ${Math.floor((performance.now()-started)/1000)}秒`;},500)};
   current=job;
-  worker.onerror=event=>finish(job,"実行エラー "+event.message);
+  worker.onerror=event=>finish(job,"Workerを開始できません。ページを再読込して再試行してください。 "+event.message);
   worker.onmessage=({data})=>{
     if(current!==job)return;
     if(data.type==="progress"){
@@ -191,10 +209,10 @@ form.onsubmit=async event=>{
         message.startsWith("実行中 ")? "固定エンジンを実行中":message;
       return;
     }
-    if(data.type==="error"){finish(job,"実行エラー "+data.message);return;}
+    if(data.type==="error"){finish(job,"実行停止（"+data.stage+"）。通信と配信状態を確認し、再試行してください。 "+data.message);return;}
     const result=data.result;
     finish(job,result.complete?"30年の実計算が完了しました":result.stop?"未収束・STOP "+result.stop:"STOP "+(result.error||"30年の年次結果が揃いませんでした"));
-    const used={caseId:data.caseId,engine:data.engine,comparisonSource:standards?.cases[data.caseId]?.source,altered:data.altered,overrides:data.overrides,...data.launch};
+    const used={caseId:data.caseId,engine:data.engine,release:release.id,comparisonCommit:release.comparisonCommit,comparisonSource:standards?.cases[data.caseId]?.source,altered:data.altered,overrides:data.overrides,...data.launch};
     const resultConfig=byId("result-config");
     resultConfig.textContent=JSON.stringify(used,null,2);
     save(configDownload,data.caseId+"-settings.json",resultConfig.textContent,"application/json");
@@ -222,10 +240,38 @@ form.onsubmit=async event=>{
       graph(lastRows);
     }
   };
-  try { worker.postMessage({type:"run",caseId:item.id,inputs:requested}); }
+  try { worker.postMessage({type:"run",caseId:item.id,releaseId:release.id,inputs:requested}); }
   catch(error) {finish(job,"実行エラー "+error.message);discard();}
 };
 window.addEventListener("resize",()=>graph(lastRows));
 window.addEventListener("pagehide",()=>{if(current)finish(current,"終了");discard();});
-Promise.all([load("cases.json"),load("Standards.json")]).then(([value,reference])=>{catalog=value;standards=reference;status.textContent="待機中";return refresh();})
-  .catch(error=>{status.textContent="ケース取得エラー "+error.message;});
+async function initialize() {
+  const retry = byId("reload-release");
+  retry.hidden = true;
+  run.disabled = true;
+  status.textContent = "配信台帳・比較結果を取得して検証中";
+  try {
+    release = await SPERelease.open();
+    const [nextCatalog, nextStandards] = await Promise.all([
+      SPERelease.json(release, "cases.json"), SPERelease.json(release, "Standards.json")
+    ]);
+    if (nextCatalog.engine !== release.engine || nextStandards.engine !== release.engine ||
+        nextCatalog.cases.some(item => {
+          const standard = nextStandards.cases[item.id];
+          return item.source !== release.rawCommit || standard?.source !== release.rawCommit ||
+            standard.comparisonEngine !== release.engine;
+        })) throw Error("比較結果と実行ケースの固定版が一致しません");
+    specs.clear();
+    catalog = nextCatalog;
+    standards = nextStandards;
+    status.textContent = "待機中";
+    await refresh();
+  } catch(error) {
+    catalog = undefined;
+    standards = undefined;
+    status.textContent = "配信確認で停止しました。通信または配備された固定版を確認してください。 " + error.message;
+    retry.hidden = false;
+  }
+}
+byId("reload-release").onclick = initialize;
+initialize();

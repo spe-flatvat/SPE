@@ -1,9 +1,11 @@
 "use strict";
-importScripts("experiment.js");
+importScripts("release.js");
 const url=name=>new URL(name,self.location.href).href;
+let stage = "配信台帳の検証";
 function progress(message){postMessage({type:"progress",message});}
+function phase(message){stage=message;progress(message);}
 async function get(name){
-  const response=await fetch(url(name));
+  const response=await fetch(url(name), {signal: AbortSignal.timeout(130000)});
   if(!response.ok)throw new Error(name+" HTTP "+response.status);
   return response;
 }
@@ -17,38 +19,44 @@ self.onmessage=async function ({data}){
     memory[label]=Number.isFinite(bytes)?bytes:null;
   }
   try {
-    const catalog=await (await get("cases.json")).json();
+    const release=await SPERelease.open(data.releaseId);
+    const [catalog, manifest, packages, adapter, experiment] = await Promise.all([
+      SPERelease.json(release, "cases.json"), SPERelease.json(release, "inputs.json"),
+      SPERelease.json(release, "packages.json"), SPERelease.read(release, "Browser.py"),
+      SPERelease.read(release, "experiment.js")
+    ]);
+    if (catalog.engine !== release.engine || manifest.engine !== release.engine ||
+        manifest.storage !== "sha256") throw Error("エンジンと入力台帳の固定版が一致しません");
+    const script = URL.createObjectURL(new Blob([experiment], {type:"application/javascript"}));
+    try { importScripts(script); } finally { URL.revokeObjectURL(script); }
+    const runtime = "runtime/" + release.files["runtime-lock.json"].sha256 + "/";
     const chosen=catalog.cases.find(item=>item.id===data.caseId);
     if(!chosen)throw new Error("固定ケースに存在しない選択です");
-    const base=await (await get("specs/"+chosen.id+".json")).json();
+    const base=await SPERelease.json(release,"specs/"+chosen.id+".json");
     if(base.env.SPE_NATIVE_TAX_POLICY!==chosen.policy || base.env.SPE_AC_ROUTE!==chosen.condition ||
        (base.env.SPE_RISK_CASE || "NONE")!==chosen.risk)throw new Error("ケース台帳と実行設定が一致しません");
     const {launch,overrides,altered}=Experiment.apply(chosen,base,data.inputs);
-    progress("Pythonランタイムを読み込み中");
-    importScripts(url("runtime/pyodide.js"));
-    py=await loadPyodide({indexURL:url("runtime/"),
+    phase("固定Python資産を取得・検証し初期化中");
+    importScripts(url(runtime+"pyodide.js"));
+    py=await loadPyodide({indexURL:url(runtime),
       stdout:(line)=>{log.push(line);sample("latest_stdout");progress(line);},
       stderr:(line)=>{log.push(line);}});
     phases.bootstrap_ms=performance.now()-started;
     sample("after_bootstrap");
-    progress("Python依存ライブラリを読み込み中");
-    const packages=await (await get("packages.json")).json();
+    phase("固定依存を取得・検証中");
     const packageStart=performance.now();
     await py.loadPackage(packages.locked);
     for(const wheel of packages.pure){
-      const response=await get("runtime/"+wheel);
+      const response=await get(runtime+wheel);
       py.FS.writeFile("/tmp/"+wheel,new Uint8Array(await response.arrayBuffer()));
       py.globals.set("wheel_name",wheel);
       py.runPython("import site, zipfile\nwith zipfile.ZipFile('/tmp/'+wheel_name) as z: z.extractall(site.getsitepackages()[0])");
+      py.FS.unlink("/tmp/"+wheel);
     }
     phases.packages_ms=performance.now()-packageStart;
     sample("after_packages");
-    progress("固定モデル入力を配置中");
+    phase("固定モデル入力を配置中");
     const bundleStart=performance.now();
-    const manifest=await (await get("inputs.json")).json();
-    if(manifest.engine!==catalog.engine||manifest.storage!=="sha256"){
-      throw Error("固定モデル資産台帳が実行ケースと一致しません");
-    }
     const payloads = new Map(manifest.files.map(([name, , digest])=>[name,digest]));
     const lazy = new Map();
     const treeFiles = new Map();
@@ -65,7 +73,7 @@ self.onmessage=async function ({data}){
       const digest = payloads.get(source);
       if(!/^[a-f0-9]{64}$/.test(digest))throw Error("Invalid asset digest: "+source);
       py.FS.createLazyFile(dir,destination.slice(dir.length+1),
-        url("inputs/"+digest.slice(0,2)+"/"+digest),true,true);
+        url("inputs/"+digest.slice(0,2)+"/"+digest+"?release="+release.id),true,true);
       lazy.set(destination,source);
     }
     for(const [name] of manifest.files)place(name,"/spe/"+name);
@@ -90,14 +98,12 @@ self.onmessage=async function ({data}){
       for(const [name,relative] of files)place(name,destination+"/"+relative);
     };
     for(const [name,target] of manifest.links)py.FS.symlink(target,"/spe/"+name);
-    for(const name of ["Browser.py"]){
-      const response=await get(name);
-      py.FS.writeFile("/spe/"+name,new Uint8Array(await response.arrayBuffer()));
-    }
+    py.FS.writeFile("/spe/Browser.py",new Uint8Array(adapter));
     py.FS.writeFile("/spe/launch.json",new TextEncoder().encode(JSON.stringify(launch)));
     phases.model_upload_ms=performance.now()-bundleStart;
     sample("before_computation");
     const calculationStart=performance.now();
+    phase("年次計算を実行中");
     const raw=py.runPython("import sys, json\nsys.dont_write_bytecode=True\nsys.path.insert(0,'/spe')\nfrom Browser import run\njson.dumps(run(),allow_nan=False)");
     phases.computation_ms=performance.now()-calculationStart;
     sample("after_computation");
@@ -105,6 +111,7 @@ self.onmessage=async function ({data}){
       name:new URL(r.name).pathname,transfer_bytes:r.transferSize,encoded_bytes:r.encodedBodySize,
       decoded_bytes:r.decodedBodySize,duration_ms:r.duration
     }));
+    phase("年次結果とCSVを取り出し中");
     const outputStart=performance.now();
     const result=JSON.parse(raw);
     const files={};
@@ -116,6 +123,6 @@ self.onmessage=async function ({data}){
     postMessage({type:"result",caseId:chosen.id,engine:catalog.engine,overrides,altered,launch,result,files,phases,memory,log,resources,
       worker_total_ms:performance.now()-started},Object.values(files).map(bytes=>bytes.buffer));
   } catch(error){
-    postMessage({type:"error",message:String(error),phases,memory,log});
+    postMessage({type:"error",stage,message:String(error),phases,memory,log});
   }
 };

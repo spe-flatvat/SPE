@@ -1,0 +1,40 @@
+--- a/stages/bank_cb/AgentYear.py
++++ b/stages/bank_cb/AgentYear.py
+@@ -399,6 +399,10 @@
+             v = v0 * st_ratio * (rel0 / rel) ** sigma
+         ks = K * (v * cap / K) ** (1.0 / (1.0 - .35))
+         kd = v * yexp / bp["u_star"]
++        import WageScarcity
++        ws_ks, ws_kd = WageScarcity.capital_factors()
++        if ws_ks != 1.0:
++            ks, kd = ks * ws_ks, kd * ws_kd
+         legacy_target = min(ks, kd)
+         capital_target, trace = response_target(
+             signal, demand_weight, legacy_target, K, cap, yexp, v, bp["u_star"], ks
+@@ -1320,6 +1324,8 @@
+             import PriceWage
+             from NativeDebtRoll import SHARE as PW_SHARE
+             pw = PriceWage.begin(year, ps, annual, PW_SHARE) if PriceWage.ACTIVE else None
++            import WageScarcity
++            ws_trace = WageScarcity.begin(year, annual[-1])
+             grow_rel=1.0
+             if grow_sigma:
+                 grow_ref=float(json.loads(os.environ["SPE_RISK_OPTIONS"])["b103_external_reference"])
+@@ -1493,6 +1499,8 @@
+                     pw_core = real-wedge_share*max(0.,c-p["owner_service_ratio"]*real*d)/d
+                     pw_prod = pw_core/580./(caprow["labor"]/labor0)
+                     pw_reset = pw["PW_omega"]/pw_prod**pw_alpha
++                if ws_trace:
++                    pw_reset = pw_reset * ws_trace["WS_premium"]
+                 income_state=formation(dict(alpha=pw_alpha,wage_reset_factor=pw_reset),
+                                        year,real-wedge_share*max(0.,c-p["owner_service_ratio"]*real*d)/d,caprow["labor"],labor0,d,0.,0.)
+                 comp=wage_scale*income_state["wage_bill"]
+@@ -2496,7 +2504,7 @@
+             if os.getenv("SPE_XD_WORLD") or os.getenv("SPE_FX_PPP") or os.getenv("SPE_FX_BOP") or os.getenv("SPE_PUBCAP"):
+                 import ExternalGov as EG
+                 row.update(EG.row(year))
+-            row.update(cap_trace); row.update(align_apc_trace); row.update(align_import_trace)
++            row.update(ws_trace); row.update(cap_trace); row.update(align_apc_trace); row.update(align_import_trace)
+             opening.close(caprow,(),max(real_volume,desired_volume),real_volume,native_trace)
+             row.update(native_trace)
+             if NativeRisk.settings()["case"]:

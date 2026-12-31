@@ -32,6 +32,7 @@ def main():
     parser.add_argument("runtime", type=Path)
     parser.add_argument("delivery", type=Path)
     parser.add_argument("--import-runtime", type=Path)
+    parser.add_argument("--prior-checkpoint-data", type=Path)
     args = parser.parse_args()
     out = args.delivery / "data"
     out.mkdir(exist_ok=True)
@@ -68,7 +69,17 @@ def main():
             ]
         ]
     annual, checks, original_checks, raw_index = {}, [], [], []
+    checkpoint = args.prior_checkpoint_data
+    if checkpoint:
+        prior_status = pd.read_csv(checkpoint / "Checks.csv").set_index("case")
+        prior_audit = pd.read_csv(checkpoint / "Reused_Originals.csv")
+        original_checks = list(prior_audit.itertuples(index=False, name=None))
     for runtime, case, policy, end, reused in all_cases:
+        if reused and checkpoint:
+            previous = pd.read_csv(checkpoint / f"Annual_{policy}.csv")
+            annual[case] = previous.loc[previous.case.eq(case)].set_index("year")
+            checks.append({"case": case, **prior_status.loc[case].to_dict()})
+            continue
         run = rows_for(runtime, case)
         if not all((run / (file + ".csv")).is_file() for file in FILES):
             checks.append({"case": case, "expected_end": end, "status": "NO_COMPLETE_TABLES"})
@@ -174,6 +185,11 @@ def main():
         "ledger_production_and_import_taxes_accrued", "ledger_production_and_import_taxes_paid",
     ]
     n3 = combined.loc[combined.policy.eq("N3"), n3_columns].copy()
+    if checkpoint:
+        previous = pd.read_csv(checkpoint / "N3_Credit_Transmission.csv")
+        controls = ["NEW50_N3", "INV_ONLY_N3"]
+        n3 = pd.concat([previous.loc[previous.case.isin(controls), n3_columns],
+                        n3.loc[~n3.case.isin(controls)]], ignore_index=True)
     changes = ("underwriting_operating_cash", "os_nfc", "other_accrual_cash_bridge",
                "D_nfc_cash_gap", "screening_cash_bridge_residual")
     for field in changes:
@@ -188,7 +204,7 @@ def main():
     )
 
     factors = ["NEW50_N3", "PRICE_ONLY_N3", "EXPORT_ONLY_N3", "INV_ONLY_N3"]
-    if set(factors) <= annual.keys():
+    if not checkpoint and set(factors) <= annual.keys():
         key_years = [2057, 2058, 2059, 2060, 2075]
         n3.loc[n3.case.isin(factors) & n3.year.isin(key_years)].to_csv(
             out / "N3_Key_Years.csv", index=False, float_format="%.12g"
@@ -247,7 +263,7 @@ def main():
             out / "Solver_Retry_Checks.csv", index=False
         )
 
-    if "IMPORT_OFF_SQ" in annual:
+    if not checkpoint and "IMPORT_OFF_SQ" in annual:
         control = rows_for(args.prior_runtime_root / "finalrun", "NEW50_SQ")
         off = rows_for(args.import_runtime, "IMPORT_OFF_SQ")
         results = []

@@ -45,3 +45,5 @@ SPEの輸入含有率は、実証研究の非燃料実質輸入量とは定義�
 統合側で既存ジョブ定義を利用する場合は `config/Calibration_Overlay.env` の3項目を最後に重ねる。価格のみ・貿易のみの診断では `config/N3_Factorial.txt` と `config/Trade_Only_N3.txt` の作業条件を参照する。輸入OFFの比較は、Growth_Patch適用後に `SPE_IMPORT_ELAST=0` としたSQの2026–2030年度を、先行Workの固定SQと照合する。
 
 `Price_Trade_Retry.txt` と `Integrated_Retry.txt` は、N3の試行で負の企業預金が続いた際の数値診断。対応する `base` と `trade` でそれぞれ起動する。Anderson履歴長だけを5から12へ変更した。残差・資金制約・受理条件は同じ。別の結果に到達した場合は受理範囲の値を照合し、同一経路であるかを確認してから比較表を読む。
+
+実行環境が切り替わり先行対照原本の作業コピーが消失した場合は、照合済みの固定チェックポイント 6d45536b225852ef889c94777f34ac6185079743 の data を `--prior-checkpoint-data` に渡す。先行対照と既存の要因分解・輸入OFF照合を再計算せず引き継ぎ、新規原本から最新結果を取り込む。

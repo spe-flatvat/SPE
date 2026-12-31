@@ -1,0 +1,82 @@
+[trial/Execution.log]
+EXPORT_ONLY_N3 exit=0 sec=738
+PRICE_ONLY_N3 exit=0 sec=761
+
+[trial/Price_Trade30.log]
+PRICE_TRADE30_N3 exit=0 sec=304
+PRICE_TRADE30_SQ exit=0 sec=322
+PRICE_TRADE30_F exit=0 sec=350
+
+[trial/Price_Trade50.log]
+PRICE_TRADE_SQ exit=0 sec=756
+PRICE_TRADE_F exit=0 sec=787
+PRICE_TRADE_N3 exit=0 sec=2017
+
+[trial/Retry.log]
+
+[import_trial/Execution.log]
+TRADE_ONLY_N3 exit=0 sec=754
+INTEGRATED_N3 exit=0 sec=876
+INTEGRATED_F exit=0 sec=925
+INTEGRATED30_SQ exit=0 sec=333
+INTEGRATED30_F exit=0 sec=309
+INTEGRATED30_N3 exit=0 sec=266
+INTEGRATED_SQ exit=0 sec=1439
+
+[import_trial/Import_Off.log]
+IMPORT_OFF_SQ exit=0 sec=139
+
+[import_trial/Retry.log]
+INTEGRATED_RETRY_N3 exit=0 sec=659
+
+[trial/X_EXPORT_ONLY_N3]
+Committed 50 years; trial rows 3066 elapsed=655.735s
+[trial/X_PRICE_ONLY_N3]
+Committed 50 years; trial rows 3106 elapsed=678.974s
+[trial/X_PRICE_TRADE30_F]
+Committed 31 years; trial rows 1824 elapsed=272.810s
+[trial/X_PRICE_TRADE30_N3]
+Committed 31 years; trial rows 1835 elapsed=228.829s
+[trial/X_PRICE_TRADE30_SQ]
+Committed 31 years; trial rows 1823 elapsed=254.050s
+[trial/X_PRICE_TRADE_F]
+Committed 50 years; trial rows 3004 elapsed=707.148s
+[trial/X_PRICE_TRADE_N3]
+Feasibility guard messages: 758
+SOLVER_GUARD year 2064 iteration 4: NFC deposit -1.751; step halved
+SOLVER_GUARD year 2074 iteration 400: NFC deposit -1.001; step halved
+Committed 50 years; trial rows 6485 elapsed=1940.810s
+[trial/X_PRICE_TRADE_RETRY_N3]
+Feasibility guard messages: 758
+SOLVER_GUARD year 2064 iteration 4: NFC deposit -1.751; step halved
+SOLVER_GUARD year 2074 iteration 400: NFC deposit -1.000; step halved
+SOLVER_GUARD year 2074 iteration 397: NFC deposit -1.000; step halved
+SOLVER_GUARD year 2074 iteration 398: NFC deposit -1.000; step halved
+SOLVER_GUARD year 2074 iteration 399: NFC deposit -1.000; step halved
+SOLVER_GUARD year 2074 iteration 400: NFC deposit -1.000; step halved
+[trial/X_PRICE_TRADE_SQ]
+Committed 50 years; trial rows 3004 elapsed=678.379s
+[import_trial/X_IMPORT_OFF_SQ]
+Committed 5 years; trial rows 245 elapsed=23.845s
+[import_trial/X_INTEGRATED30_F]
+Committed 31 years; trial rows 1823 elapsed=220.287s
+[import_trial/X_INTEGRATED30_N3]
+Committed 31 years; trial rows 1834 elapsed=181.091s
+[import_trial/X_INTEGRATED30_SQ]
+Committed 31 years; trial rows 1822 elapsed=258.387s
+[import_trial/X_INTEGRATED_F]
+Committed 50 years; trial rows 3457 elapsed=778.536s
+[import_trial/X_INTEGRATED_N3]
+Feasibility guard messages: 375
+SOLVER_GUARD year 2065 iteration 4: NFC deposit -2.152; step halved
+SOLVER_GUARD year 2065 iteration 400: NFC deposit -2.122; step halved
+Committed 50 years; trial rows 3201 elapsed=728.777s
+[import_trial/X_INTEGRATED_RETRY_N3]
+Feasibility guard messages: 375
+SOLVER_GUARD year 2065 iteration 4: NFC deposit -2.152; step halved
+SOLVER_GUARD year 2065 iteration 400: NFC deposit -2.122; step halved
+Committed 50 years; trial rows 3209 elapsed=574.883s
+[import_trial/X_INTEGRATED_SQ]
+Committed 50 years; trial rows 5352 elapsed=1304.068s
+[import_trial/X_TRADE_ONLY_N3]
+Committed 50 years; trial rows 3057 elapsed=616.968s

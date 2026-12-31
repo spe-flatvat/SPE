@@ -1,0 +1,51 @@
+--- a/stages/bank_cb/AgentYear.py
++++ b/stages/bank_cb/AgentYear.py
+@@ -244,10 +244,12 @@
+     if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
+         src=exact_patch(src, "            hh_c_ok = min(hh_c_des, max(0., fund_h));",
+                         """            from NativeHousehold import consumption
++            from InitialAlign import propensity
++            ALIGN_APC = lambda a0, P_: propensity(a0, P_)[0]
+             hh_cash_current = hh_disp + iv["household_cash_gap"] - iv["hh_old_cash"] - owner_os
+             hh_committed = repay + iv["credit_repay_hh"] + max(0.,iv.get("external_hh_spend",0.))
+             hh_c_des, hh_c_limit, hh_available_cash, hh_trace = consumption(
+-                st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, self.apc0, L.A["HH"]["BOND"])
++                st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, ALIGN_APC(self.apc0, P), L.A["HH"]["BOND"])
+             price_factor = iv.get("policy_merchant_price_factor",1.)
+             hh_c_des *= price_factor
+             pw_c_base = hh_c_des
+@@ -885,6 +887,10 @@
+         grow_sigma=float(os.getenv("SPE_IMPORT_ELAST","0") or 0)
+         if not 0.0<=grow_sigma<=2.0:
+             raise ValueError("SPE_IMPORT_ELAST outside [0,2]")
++        import InitialAlign
++        align_payroll = float(fa.loc[list(SCOPES),"payroll"].sum())/600.
++        state.m_ratio, align_import_trace = InitialAlign.import_share(state.m_ratio, state.P, align_payroll)
++        align_apc_trace = InitialAlign.propensity(state.apc0, state.P)[1]
+         grow_m0=state.m_ratio
+         if CAPITAL_SCOPE:
+             state.Kc = prod.capital
+@@ -1320,6 +1326,15 @@
+             if _link:
+                 investment_quote = d
+                 capital_contract = dict(capital_contract, contract_price=d)
++            cap_trace = {}
++            import CapitalPrice
++            if CapitalPrice.MODE:
++                if investment_prices.growth is None or _link:
++                    raise ValueError("SPE_CAPITAL_PRICE replaces the SNA trend path; do not combine with the diagnostic link")
++                import ExternalGov as EG
++                investment_quote, cap_trace = CapitalPrice.quote(year, ANCHOR, d, state.m_ratio,
++                    float(json.loads(os.environ["SPE_RISK_OPTIONS"])["b103_external_reference"]), EG.fx(year), shock_price_level)
++                capital_contract = dict(capital_contract, contract_price=investment_quote)
+             opening.reprice(caprow,capital_contract)
+             if os.getenv("SPE_S1_INTERVENTION") == "INVESTMENT" and year == 2027:
+                 caprow["ordinary_authorized"] *= 0.5
+@@ -2453,6 +2468,7 @@
+             if os.getenv("SPE_XD_WORLD") or os.getenv("SPE_FX_PPP") or os.getenv("SPE_FX_BOP") or os.getenv("SPE_PUBCAP"):
+                 import ExternalGov as EG
+                 row.update(EG.row(year))
++            row.update(cap_trace); row.update(align_apc_trace); row.update(align_import_trace)
+             opening.close(caprow,(),max(real_volume,desired_volume),real_volume,native_trace)
+             row.update(native_trace)
+             if NativeRisk.settings()["case"]:

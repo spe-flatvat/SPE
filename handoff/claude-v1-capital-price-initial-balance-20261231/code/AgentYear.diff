@@ -1,0 +1,104 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -244,10 +244,12 @@
+     if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
+         src=exact_patch(src, "            hh_c_ok = min(hh_c_des, max(0., fund_h));",
+                         """            from NativeHousehold import consumption
++            from InitialAlign import propensity
++            ALIGN_APC = lambda a0, P_: propensity(a0, P_)[0]
+             hh_cash_current = hh_disp + iv["household_cash_gap"] - iv["hh_old_cash"] - owner_os
+             hh_committed = repay + iv["credit_repay_hh"] + max(0.,iv.get("external_hh_spend",0.))
+             hh_c_des, hh_c_limit, hh_available_cash, hh_trace = consumption(
+-                st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, self.apc0, L.A["HH"]["BOND"])
++                st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, ALIGN_APC(self.apc0, P), L.A["HH"]["BOND"])
+             price_factor = iv.get("policy_merchant_price_factor",1.)
+             hh_c_des *= price_factor
+             pw_c_base = hh_c_des
+@@ -492,6 +494,7 @@
+     trial.pension_quote = iv.get("pension_quote")
+     trial.ss_fund_quote = iv.get("ss_fund_quote")
+     trial.f_repay = iv.get("f_repay",0.)
++    trial.f_repay_cash = iv.get("f_repay_cash")
+     trial.surplus_redeem = iv.get("surplus_redeem",0.)
+     trial.ss_finance = iv.get("ss_finance")
+     trial.ss_link_row = iv.get("ss_link_row") or {}
+@@ -576,7 +579,7 @@
+     trial.f_repay_paid, trial.surplus_paid = {}, {}
+     if getattr(trial,"f_repay",0.):
+         from NativeDebtRoll import post_redemption
+-        trial.f_repay_paid = post_redemption(ledger, trial.f_repay)
++        trial.f_repay_paid = post_redemption(ledger, trial.f_repay, getattr(trial,"f_repay_cash",None))
+     if getattr(trial,"surplus_redeem",0.):   # M24ag (default OFF): refunding reduced by accumulated government cash
+         from NativeDebtRoll import post_redemption
+         trial.surplus_paid = post_redemption(ledger, trial.surplus_redeem)
+@@ -885,6 +888,10 @@
+         grow_sigma=float(os.getenv("SPE_IMPORT_ELAST","0") or 0)
+         if not 0.0<=grow_sigma<=2.0:
+             raise ValueError("SPE_IMPORT_ELAST outside [0,2]")
++        import InitialAlign
++        align_payroll = float(fa.loc[list(SCOPES),"payroll"].sum())/600.
++        state.m_ratio, align_import_trace = InitialAlign.import_share(state.m_ratio, state.P, align_payroll)
++        align_apc_trace = InitialAlign.propensity(state.apc0, state.P)[1]
+         grow_m0=state.m_ratio
+         if CAPITAL_SCOPE:
+             state.Kc = prod.capital
+@@ -1196,6 +1203,12 @@
+                             maturing = min(maturing, max(0.,book["BANK"]["BOND"]["A"]-SALE_SHARE*_bonds["FIN"])*math.fsum(_bonds.values())/_bonds["FIN"])
+                     f_repay = REB.repay_due = max(0., min(f_repay, cash_room, maturing))
+                     REB.rows[-1]["repayment_cash_limit"] = f_repay
++            # research switch (default OFF): an extra redemption is due only if free cash also exists on the accrual ledger
++            if os.getenv("SPE_F_REPAY_FUNDABLE") and f_repay:
++                if os.getenv("SPE_F_REPAY_FUNDABLE") != "LEDGER":
++                    raise ValueError("SPE_F_REPAY_FUNDABLE must be LEDGER or unset")
++                f_repay_cash = max(0., float(state.led.A["GOV"]["DEP"]))
++                f_repay = REB.repay_due = max(0., min(f_repay, f_repay_cash))
+             red_quote = None
+             if surplus_months is not None:
+                 if not market_mode:
+@@ -1320,6 +1333,15 @@
+             if _link:
+                 investment_quote = d
+                 capital_contract = dict(capital_contract, contract_price=d)
++            cap_trace = {}
++            import CapitalPrice
++            if CapitalPrice.MODE:
++                if investment_prices.growth is None or _link:
++                    raise ValueError("SPE_CAPITAL_PRICE replaces the SNA trend path; do not combine with the diagnostic link")
++                import ExternalGov as EG
++                investment_quote, cap_trace = CapitalPrice.quote(year, ANCHOR, d, state.m_ratio,
++                    float(json.loads(os.environ["SPE_RISK_OPTIONS"])["b103_external_reference"]), EG.fx(year), shock_price_level)
++                capital_contract = dict(capital_contract, contract_price=investment_quote)
+             opening.reprice(caprow,capital_contract)
+             if os.getenv("SPE_S1_INTERVENTION") == "INVESTMENT" and year == 2027:
+                 caprow["ordinary_authorized"] *= 0.5
+@@ -1703,6 +1725,8 @@
+                     iv["ss_fund_quote"]=dict(draw=cmp_quote["fund_draw"],forgone=cmp_quote["fund_forgone"])
+                 if f_repay:
+                     iv["f_repay"]=f_repay
++                    if os.getenv("SPE_F_REPAY_FUNDABLE"):
++                        iv["f_repay_cash"]=f_repay_cash
+                 if red_quote is not None and red_quote["redemption"]>0.:
+                     iv["surplus_redeem"]=red_quote["redemption"]
+                 if ss_quote is not None:
+@@ -2262,8 +2286,12 @@
+                 market_payments.extend((year,*line) for line in market["cash_comparison"])
+             if f_repay:
+                 paid_extra = getattr(trial,"f_repay_paid",{})
+-                assert abs(math.fsum(paid_extra.values())-f_repay) <= TOL
++                assert abs(math.fsum(paid_extra.values())-f_repay) <= TOL, ("F_REPAY", year, f_repay, dict(paid_extra), REB.rows[-1].get("repayment_cash_limit"), trial.cash_state["dep"].get("GOV"), float(trial.led.A["GOV"]["DEP"]))
+                 REB.rows[-1]["repayment_paid"] = math.fsum(paid_extra.values())
++                if os.getenv("SPE_F_REPAY_FUNDABLE"):
++                    year_end_cash = float(trial.led.A["GOV"]["DEP"])
++                    REB.rows[-1].update(repayment_opening_cash=f_repay_cash, repayment_year_end_cash=year_end_cash)
++                    assert year_end_cash >= -TOL, ("F_REPAY_YEAR_END_CASH", year, year_end_cash)
+             if NativeSSBasis.ledger_on() or NativeSSBasis.transfer_on() or NativeSSBasis.coverage_on() or NativeSSBasis.bridge_on():
+                 ss_basis_rows.append(dict(year=year,ledger_cash_share=trial.cash_share,ledger_market_share=trial.mk_share))
+             if NativeSSPolicy.enabled():
+@@ -2453,6 +2481,7 @@
+             if os.getenv("SPE_XD_WORLD") or os.getenv("SPE_FX_PPP") or os.getenv("SPE_FX_BOP") or os.getenv("SPE_PUBCAP"):
+                 import ExternalGov as EG
+                 row.update(EG.row(year))
++            row.update(cap_trace); row.update(align_apc_trace); row.update(align_import_trace)
+             opening.close(caprow,(),max(real_volume,desired_volume),real_volume,native_trace)
+             row.update(native_trace)
+             if NativeRisk.settings()["case"]:

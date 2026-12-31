@@ -1,0 +1,22 @@
+--- a/NativeDebtRoll.py
++++ b/NativeDebtRoll.py
+@@ -52,7 +52,7 @@
+     return rows, entries
+ 
+ 
+-def post_redemption(ledger, q):
++def post_redemption(ledger, q, opening_cash=None):
+     """Extra (non-refunded) redemption of q from government deposits, pro rata to holders' current stock.
+     Never more than the government's deposits or the outstanding stock; no forced payment."""
+     if q <= 0.:
+@@ -60,7 +60,9 @@
+     holders = {h: ledger.A[h]["BOND"] for h in HOLDERS[1:]}
+     holders["FIN"] = ledger.L["GOV"]["BOND"] - fsum(ledger.A[s]["BOND"] for s in ledger.A if s != "FIN")
+     q = min(q, fsum(holders.values()))
+-    plan = redeem(holders, q, ledger.A["GOV"]["DEP"])
++    # opening_cash (research switch): the redemption is from the opening cash stock, so a transient negative
++    # balance from current-year flows posted earlier does not limit it; the caller checks the year-end balance.
++    plan = redeem(holders, q, ledger.A["GOV"]["DEP"] if opening_cash is None else opening_cash)
+     paid = plan["paid"]
+     if paid <= 0.:
+         return {}

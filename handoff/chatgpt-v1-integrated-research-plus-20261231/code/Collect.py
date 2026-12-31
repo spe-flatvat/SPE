@@ -74,6 +74,19 @@ def collect(run):
     return annual.reset_index(), checks
 
 
+def supply_decomposition(k, case):
+    pieces = pd.DataFrame({
+        "labor": .65 * np.log(k.capacity_labor_index),
+        "technology": np.log(k.capacity_technology),
+        "capital_after_damage": .35 * np.log(k.capital_open - k.b10_damage),
+        "disruption": np.log(k.capacity_disruption),
+    })
+    decomposition = pieces.diff()
+    decomposition["log_capacity_change"] = np.log(k.capacity).diff()
+    decomposition["unexplained"] = decomposition.log_capacity_change - decomposition[list(pieces)].sum(axis=1)
+    return decomposition.reset_index().assign(case=case)
+
+
 def overlap_matches(short, long):
     if not short.index.equals(long.index) or not short.columns.equals(long.columns):
         return False
@@ -136,16 +149,7 @@ def main():
                     k[["capital_firm_real", "os_nfc", "defl", "capacity"]]).join(
                     external[["closing_export_claim", "export_new_unpaid", "export_old_recovery"]]
                 ).to_csv(data / "N3_Credit_Trace.csv")
-            pieces = pd.DataFrame({
-                "labor": .65 * np.log(k.capacity_labor_index),
-                "technology": np.log(k.capacity_technology),
-                "capital_after_damage": .35 * np.log(k.capital_open - k.b10_damage),
-                "disruption": np.log(k.capacity_disruption),
-            })
-            decomposition = pieces.diff()
-            decomposition["log_capacity_change"] = np.log(k.capacity).diff()
-            decomposition["unexplained"] = decomposition.log_capacity_change - decomposition[list(pieces)].sum(axis=1)
-            supply.append(decomposition.reset_index().assign(case=case))
+            supply.append(supply_decomposition(k, case))
             observed = annual.year.to_list()
             checks.append((case, "requested_end_year", observed[-1] if observed else None, end,
                            "PASS" if observed == list(range(2027, end + 1)) else "FAIL"))
@@ -189,6 +193,7 @@ def main():
                                "PASS" if len(trace) == 2 and trace.notna().any().any() else "FAIL"))
             if tag in ("F_LEDGER30", "F_LEDGER50"):
                 tables.append(annual.assign(version=tag, policy="F"))
+                supply.append(supply_decomposition(read(run, "Kernel_ON_Annual").loc[2027:], tag))
                 rebate = read(run, "F_Rebate_Annual")
                 deferred = pd.read_csv(run / "F_Defer_Ledger.csv")
                 selected = deferred.groupby("year").executed_repayment.sum().reindex(rebate.index, fill_value=0.)

@@ -52,7 +52,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <h2 id="1-比較の目的">1. 比較の目的</h2>
 <p>SPE（SUZUME PolicyCraft Engine）は、異なる政策思想に基づく施策セットを共通の経済・人口・危機条件の下で比較し、その成立条件、強靱性及び限界を検証するための政策シミュレーション基盤である。</p>
 <p>政策の思想、制度としての設計、実施経路、モデルへの実装、計算結果は異なるものである。計算結果を見て特定の施策を勝たせるために、その施策又は比較対象の基本思想を変更することはしない。</p>
-<p>本資料では、五施策の設計の比較と共通条件で検証する論点を紹介する。正式公開の実計算結果は検証済みの成果に限り、計算条件・実装範囲を明示して提示する。4.1〜4.2節はVersion 1.0確定計算結果と実装上の限界を扱う。R4は構想紹介にとどめる。</p>
+<p>本資料では、五施策の設計の比較と共通条件で検証する論点を紹介する。初夢版の実計算結果は検証済みの成果に限り、計算条件・実装範囲を明示して提示する。4.1〜4.2節はVersion 1.0確定計算結果と実装上の限界を扱う。R4は構想紹介にとどめる。</p>
 <h2 id="2-施策セットの性格">2. 施策セットの性格</h2>
 <div class="table-scroll profile-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table class="wide policy-profile">
 <thead>
@@ -194,7 +194,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <p>計算期間・基準値・評価指標は <a href="../policies/StatusQuo.html">SQ施策の共通経済条件</a> に、危機の設定は <a href="CommonRiskEvents.html">SPE 共通リスクイベント</a> にまとめる。</p>
 <p>2026〜2055年を基本期間とし、異なる基礎成長経路、背景条件及び危機条件を組み合わせて評価する。基礎成長率は外生の前提であり、実現GDPの成長率ではない。成長経路による水準差と政策差を混同せず、同一条件の下で比較する。</p>
 <p>家計所得、消費、投資、供給能力及び財政を接続し、危機時の復旧資金と物理的な復旧制約も考慮する。税率等の政策設計値、計算上の仮定、未較正の係数及び計算結果を区別する。</p>
-<h3>4.1 Engine v7.0の確定計算結果</h3><p>Engine v7.0：SQ・F・N3、非労働成長率0%／−0.5%、複合リスク、対日支払50%、R100の正式6ケース。N・C3は実計算対象外、R4は構想のみ。</p><p><a href="../compare/index.html">正式6ケースの年次比較</a></p><h3>4.2 結果と限界</h3><p>N3国債純発行ゼロは政策目標であり、−0.5%の2053〜2055年度は約0.40、0.67、1.08兆円の純発行で未達。Fの0%では還付実払いゼロ、2055年度末政府債務はSQより0%で約222.5兆円、−0.5%で約208.7兆円多い。実質消費比較は物価指数と系列範囲に依存。海外期首流動外貨600兆円は未較正仮定、還流OFF。実質家計可処分所得は発生主義名目所得÷GDP系物価指数 price_level、2026年度基準、初期指数600÷580。就業者負担軽減支援金は個別識別不能で、F還元とは別。</p><p><a href="https://github.com/spe-flatvat/SPE/tree/d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74/engine/m24_v7_candidate">正式計算基盤（GitHub直接リンク）</a></p>
+<h3>4.1 Engine v7.0の確定計算結果</h3><p>Engine v7.0：SQ・F・N3、非労働成長率0%／−0.5%、複合リスク、対日支払50%、R100の正式6ケース。N・C3は実計算対象外、R4は構想のみ。</p><p><a href="../compare/index.html">正式6ケースの年次比較</a></p><h3>4.2 結果と限界</h3><p>N3国債純発行ゼロは政策目標であり、−0.5%の2053〜2055年度は約0.40、0.67、1.08兆円の純発行で未達。Fの0%では還付実払いゼロ、2055年度末政府債務はSQより0%で約222.5兆円、−0.5%で約208.7兆円多い。実質消費比較は物価指数と系列範囲に依存。海外期首流動外貨600兆円は未較正仮定、還流OFF。実質家計可処分所得は発生主義名目所得÷GDP系物価指数 price_level、2026年度基準、初期指数600÷580。就業者負担軽減支援金は個別識別不能で、F還元とは別。 <a href="https://github.com/spe-flatvat/SPE/blob/2ddf1e6ad587e7333b620993155012ef0c1bc5e6/handoff/chatgpt-m24-employment-support-owner-ruling-20261229/Owner_Ruling_Receipt.md">就業者負担軽減支援金の公開注記・Owner裁定（GitHub直接リンク）</a>。</p><p><a href="https://github.com/spe-flatvat/SPE/tree/d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74/engine/m24_v7_candidate">正式計算基盤（GitHub直接リンク）</a></p>
 <h2 id="5-経済成長と財政の比較論点">5. 経済成長と財政の比較論点</h2>
 <div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table>
 <thead>

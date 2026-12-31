@@ -134,7 +134,7 @@ Engine v7.0：SQ・F・N3、非労働成長率0%／−0.5%、複合リスク、�
 
 医療・介護保険料の翌年改定を含むM本線は法定改定方式と異なる。S0は料率・公費割合固定ケースで、現行制度そのものではない。正式6ケースの数値、検査及び限界は[施策比較](../docs/PolicyComparison.md)を参照する。政策本文の制度設計を計算都合で変更しない。
 
-Version 1.0は、就業者負担軽減支援金を独立した給付項目として表示していません。集計給付に含まれる額は識別できず、本制度単独の所得・消費・財政への影響はこの比較から読み取れません。Fの還元は別の政策規則です。 [施策比較](../docs/PolicyComparison.md)。
+Version 1.0は、就業者負担軽減支援金を独立した給付項目として表示していません。集計給付に含まれる額は識別できず、本制度単独の所得・消費・財政への影響はこの比較から読み取れません。Fの還元は別の政策規則です。 [施策比較](../docs/PolicyComparison.md)。 [公開注記のOwner裁定（GitHub直接リンク）](https://github.com/spe-flatvat/SPE/blob/2ddf1e6ad587e7333b620993155012ef0c1bc5e6/handoff/chatgpt-m24-employment-support-owner-ruling-20261229/Owner_Ruling_Receipt.md)。
 
 ### 8.3 共通評価指標
 

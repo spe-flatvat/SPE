@@ -151,7 +151,9 @@ def main():
     pd.DataFrame(checks, columns=["case", "check", "value", "limit_or_expected", "status"]).to_csv(
         data / "Checks.csv", index=False)
     pd.DataFrame(index, columns=["case", "filename", "bytes", "sha256"]).to_csv(data / "Raw_Index.csv", index=False)
-    primary = rows[rows.version.eq("INT2075")].set_index(["policy", "year"])
+    primary = (rows[rows.version.isin(["INT2056", "INT2075"])]
+               .sort_values("version").drop_duplicates(["policy", "year"], keep="last")
+               .set_index(["policy", "year"]))
     differences = []
     for version in ("V1", "V1EXT", "BOTH", "WORK"):
         prior = rows[rows.version.eq(version)].set_index(["policy", "year"])

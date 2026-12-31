@@ -1,0 +1,15 @@
+--- a/stages/bank_cb/AgentYear.py
++++ b/stages/bank_cb/AgentYear.py
+@@ -391,6 +391,12 @@
+             raise ValueError(("unexpected capital reference", v0))
+         rel0 = st.setdefault("struct_rel0", rel)
+         v = v0 * st_ratio * rel0 / rel
++        sigma = os.getenv("SPE_INVEST_SUBSTITUTION", "")
++        if sigma:   # research: desired capital-output ratio responds to the relative capital price with elasticity sigma
++            sigma = float(sigma)
++            if not 0.0 < sigma <= 1.5:
++                raise ValueError("SPE_INVEST_SUBSTITUTION out of range (0, 1.5]")
++            v = v0 * st_ratio * (rel0 / rel) ** sigma
+         ks = K * (v * cap / K) ** (1.0 / (1.0 - .35))
+         kd = v * yexp / bp["u_star"]
+         legacy_target = min(ks, kd)

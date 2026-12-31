@@ -1,0 +1,79 @@
+--- h9/st/stages/bank_cb/AgentYear.py	2026-12-31 09:52:25.447318621 +0900
++++ h10/st2/stages/bank_cb/AgentYear.py	2026-12-31 12:34:02.349923955 +0900
+@@ -400,9 +400,10 @@
+     def struct_export(t, price):
+         import json
+         ref = float(json.loads(os.environ["SPE_RISK_OPTIONS"])["b103_external_reference"])
+-        return (price / ((600.0 / 580.0) * (1.0 + ref) ** (t - 2026))) ** (-st_eps)
++        import ExternalGov as EG
++        return (price / ((600.0 / 580.0) * (1.0 + ref) ** (t - 2026) * EG.fx(t))) ** (-st_eps)
+     DIAG_EXPORT=bool(os.getenv("SPE_DIAG_EXPORT_SCALE"))
+-    ns=dict(vars(behavior_run),DIAG_EXPORT=DIAG_EXPORT,DIAG_BANK=0.0 if os.getenv("SPE_DIAG_CREDIT")=="OFF" else 1.0,DIAG_RESTRICT=(lambda o,f: max(0.,o-f)) if os.getenv("SPE_DIAG_LIQUIDITY") else (lambda o,f: 0.),STRUCT_ORDERS=struct_orders,STRUCT_EXPORT=struct_export,CREDIT_LIMITED=RowSettlement.credit_limited,INV_ROOM=InvestFunds.room,INV_ORDERS=InvestFunds.orders,EXPORT_REAL=XD.real_orders,EXPORT_SHARE=XD.share,NPISH_VOLUME=XD.npish_volume,IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate,ROUTE_TAX=ImportTax.route_tax,ROUTE_SHARES=ImportTax.route_shares())
++    ns=dict(vars(behavior_run),DIAG_EXPORT=DIAG_EXPORT,DIAG_BANK=0.0 if os.getenv("SPE_DIAG_CREDIT")=="OFF" else 1.0,DIAG_RESTRICT=(lambda o,f: max(0.,o-f)) if os.getenv("SPE_DIAG_LIQUIDITY") else (lambda o,f: 0.),STRUCT_ORDERS=struct_orders,STRUCT_EXPORT=struct_export,CREDIT_LIMITED=RowSettlement.credit_limited,INV_ROOM=InvestFunds.room,INV_ORDERS=InvestFunds.orders,EXPORT_REAL=(__import__('ExternalGov').real_orders if os.getenv('SPE_XD_WORLD') else XD.real_orders),EXPORT_SHARE=XD.share,NPISH_VOLUME=XD.npish_volume,IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate,ROUTE_TAX=ImportTax.route_tax,ROUTE_SHARES=ImportTax.route_shares())
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+     return ns["BehRun"](str(anchor),str(opening),p,
+         {"hh_beh":True,"firm_beh":True,"gov_id":True}, label="M21_AGENT_ON")
+@@ -1264,6 +1265,10 @@
+                 labor+=labor_extra
+             wedge_share=(1.0-1.0/price_factor) if supply_basis() else 0.0
+             caprow=opening.open(year,labor,math.nan)
++            review_scale=float(os.getenv("SPE_REVIEW_CAPACITY_SCALE","1"))   # diagnostic only (slack-capacity comparison)
++            if not 0.5 <= review_scale <= 2.0:
++                raise ValueError("SPE_REVIEW_CAPACITY_SCALE outside [0.5,2]")
++            caprow["capacity"] *= review_scale
+             recon_order = NativeRisk.public_reconstruction_real(opts,year); recon_delivered = 0.
+             rplan = recovery.plan(opts,year) if recovery else None; recon_private = 0.
+             if rplan:
+@@ -1283,6 +1288,9 @@
+                     (annual[0]["os_nfc"] + annual[0]["os_fin"]) /
+                     (annual[0]["capital_open"] * annual[0]["defl"]),
+                 )
++            if os.getenv("SPE_FX_BOP"):
++                import ExternalGov as EG
++                EG.set_prior(year, annual[-1])
+             pp=deepcopy(price)
+             ps=pp.begin(year,ANCHOR); d=ps["adjusted_deflator"]
+             import PriceWage
+@@ -1291,7 +1299,8 @@
+             grow_rel=1.0
+             if grow_sigma:
+                 grow_ref=float(json.loads(os.environ["SPE_RISK_OPTIONS"])["b103_external_reference"])
+-                grow_rel=d/((600.0/580.0)*(1.0+grow_ref)**(year-2026))
++                import ExternalGov as EG
++                grow_rel=d/((600.0/580.0)*(1.0+grow_ref)**(year-2026)*EG.fx(year))
+                 state.m_ratio=min(0.6,grow_m0*grow_rel**grow_sigma)
+             investment_quote = investment_prices.quote(year,d)
+             capital_contract = investment_prices.contract(year,ps)
+@@ -1305,6 +1314,12 @@
+                 struct_level *= math.exp(ps["struct_extra_log"])
+                 investment_quote *= struct_level
+                 capital_contract = dict(capital_contract, contract_price=capital_contract["contract_price"]*struct_level)
++            _link = os.getenv("SPE_INVEST_PRICE_LINK","")   # diagnostic: capital goods priced like output
++            if _link not in ("","GENERAL"):
++                raise ValueError("SPE_INVEST_PRICE_LINK must be GENERAL or unset")
++            if _link:
++                investment_quote = d
++                capital_contract = dict(capital_contract, contract_price=d)
+             opening.reprice(caprow,capital_contract)
+             if os.getenv("SPE_S1_INTERVENTION") == "INVESTMENT" and year == 2027:
+                 caprow["ordinary_authorized"] *= 0.5
+@@ -1457,6 +1472,9 @@
+                          population=scale.population,age65=scale.elderly,age75=scale.age75,
+                          medical=med_index)
+                 rules={s:fq["components"](fa.loc[s],idx,"CENTRAL_ESTIMATE") for s in SCOPES}
++                if os.getenv("SPE_PUBCAP"):
++                    import ExternalGov as EG
++                    rules = EG.public_capital(rules, year, annual, float(scale.population), float(d))
+                 pw_gov_cut = 0.
+                 if pw and pw["PW_gov_factor"] < 1.:
+                     for v in rules.values():
+@@ -2432,6 +2450,9 @@
+                 row.update(pw_row)
+             if grow_sigma:
+                 row.update(GROW_relative_price=grow_rel, GROW_import_share=trial.m_ratio)
++            if os.getenv("SPE_XD_WORLD") or os.getenv("SPE_FX_PPP") or os.getenv("SPE_FX_BOP") or os.getenv("SPE_PUBCAP"):
++                import ExternalGov as EG
++                row.update(EG.row(year))
+             opening.close(caprow,(),max(real_volume,desired_volume),real_volume,native_trace)
+             row.update(native_trace)
+             if NativeRisk.settings()["case"]:

@@ -121,6 +121,8 @@ def page(annual, output):
                 "INT_REPRO": "Claude再現", "CFC_REPRO": "減耗時価評価単独",
                 "NEW50": "今回研究版", "RETRY50": "今回研究版（数値手順再試行）",
                 "INV_ONLY": "投資反応のみ追加", "PRICE_EXPORT_LOW": "価格・輸出反応ゼロ"}
+    if not annual.version.eq("CFC_REPRO").any():
+        versions["D_CFC"] = versions.pop("CFC_REPRO")
     metrics = {"real_gdp": "実質GDP", "nominal_gdp": "名目GDP", "household_income": "家計発生可処分所得",
                "market_consumption": "実質市場消費", "firm_investment": "実質企業資本形成",
                "replacement_real": "企業の実質更新投資（配賦推計）", "expansion_real": "企業の実質拡張投資（配賦推計）",
@@ -194,7 +196,9 @@ def main():
         writer.writerows(raw)
     comparisons = []
     for policy in ("SQ", "F", "N3"):
-        for left, right in (("NEW30", "NEW50"), ("CTL20", "NEW50"), ("RETRY50", "NEW50"), ("INT_REPRO", "STRUCT"), ("CFC_REPRO", "D_CFC"), ("OFF_REPRO", "WORK")):
+        for left, right in (("NEW30", "NEW50"), ("CTL20", "NEW50"), ("RETRY50", "NEW50"), ("INT_REPRO", "STRUCT"), ("INT_SHORT", "STRUCT"),
+                            ("INV_OFF", "INT_SHORT"),
+                            ("CFC_REPRO", "D_CFC"), ("OFF_REPRO", "WORK"), ("OFF_SHORT", "NEUTRAL")):
             a = tables.get((left, policy))
             b = tables.get((right, policy))
             if b is None:

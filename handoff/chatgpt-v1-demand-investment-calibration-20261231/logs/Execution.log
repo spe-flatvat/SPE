@@ -1,0 +1,49 @@
+[workrun]
+INT_REPRO_SQ exit=1 sec=271
+CFC_REPRO_SQ exit=1 sec=290
+OFF_REPRO_SQ exit=1 sec=1378
+[improved]
+NEW50_N3 exit=1 sec=286
+NEW50_F exit=1 sec=300
+NEW30_SQ exit=1 sec=302
+NEW50_SQ exit=1 sec=304
+NEW_INC_SQ exit=0 sec=273
+NEW_ORD_SQ exit=0 sec=304
+NEW30_N3 exit=1 sec=479
+NEW30_F exit=1 sec=544
+NEW_ORD_F exit=0 sec=412
+NEW_INC_F exit=0 sec=417
+NEW_ORD_N3 exit=0 sec=341
+NEW_INC_N3 exit=0 sec=349
+INV_ONLY_SQ exit=1 sec=496
+PRICE_EXPORT_LOW_SQ exit=1 sec=520
+[slack]
+SLACK_CTL_SQ exit=0 sec=193
+SLACK_ORD_SQ exit=0 sec=209
+SLACK_INC_SQ exit=0 sec=345
+[finalrun]
+NEW50_F exit=0 sec=1019
+NEW50_SQ exit=0 sec=1030
+NEW50_N3 exit=0 sec=1188
+NEW30_SQ exit=0 sec=396
+NEW30_F exit=0 sec=403
+NEW30_N3 exit=0 sec=333
+PRICE_EXPORT_LOW_SQ exit=0 sec=629
+INV_ONLY_SQ exit=0 sec=1013
+[finalref]
+INT_REPRO_SQ exit=0 sec=1976
+OFF_REPRO_SQ exit=0 sec=2269
+CFC_REPRO_SQ exit=0 sec=534
+[solverretry]
+RETRY50_N3 exit=0 sec=978
+[controls]
+CTL20_F exit=0 sec=339
+CTL20_SQ exit=0 sec=344
+CTL20_N3 exit=0 sec=189
+[n3sens]
+INV_ONLY_N3 exit=0 sec=693
+[refshort]
+INT_SHORT_SQ exit=0 sec=212
+OFF_SHORT_SQ exit=0 sec=753
+[neutralrun]
+INV_OFF_SQ exit=0 sec=173

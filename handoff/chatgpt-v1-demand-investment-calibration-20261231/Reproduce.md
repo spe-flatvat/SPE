@@ -7,10 +7,12 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRIT
 bash "$pkg/run.sh" setup "$root"
 patch --batch --forward -d "$root/stages/bank_cb" -p1 < "$delivery/code/Work_Stage.patch"
 python "$delivery/code/Structural_Patch.py" "$root/stages/bank_cb"
-bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/Reference.txt" "$delivery/inputs" 2
+for cfg in Reference_Short Reference; do
+  bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/$cfg.txt" "$delivery/inputs" 2
+done
 cp "$delivery/code/InvestmentResponse.py" "$root/stages/bank_cb/"
 python "$delivery/code/Investment_Patch.py" "$root/stages/bank_cb"
-for cfg in Primary50 Primary30 Response Response_Controls Sensitivity N3_Sensitivity Solver_Retry; do
+for cfg in Primary50 Primary30 Response Response_Controls Sensitivity N3_Sensitivity Solver_Retry Investment_Off; do
   bash "$pkg/Run_Cases.sh" "$pkg/M22" "$root" "$delivery/config/$cfg.txt" "$delivery/inputs" 2
 done
 ```
@@ -31,3 +33,5 @@ python "$delivery/code/Period_Check.py" "$root" "$delivery/data/Period_Raw_Check
 余剰診断は改善版ステージの別複製に Slack_Patch.py を適用して Slack.txt を実行する。通常の能力上限を1.4倍にした非採用試験。2026年度固定アンカーは年次の政策応答比較から除外。30年単独試験の終点2056年度はアンカーの翌年度から30期。正式V1の年次表の2026–2055年度（アンカーを含む30行）も比較表から参照できる。
 
 Solver_Retry.txt は N3の50年ケースの数値解法の感度。Anderson履歴長だけを5から12に変更し、受理条件は同一。進捗表示を有効にしている。2045年度までの別計算対照を Response_Controls.txt に収録し、50年ケースと重なる年次を照合する。
+
+Reference_Short.txt はアンカー後2027–2045年度の独立再実行。Reference.txt はCFC単独と長期比較の参照ジョブ。Sensitivity.txt のSQの投資単独ケースでは、Claudeの価格・輸出係数を使い、今回の投資反応だけを追加する。N3_Sensitivity.txt は同じ切り分けをN3で試す。価格・輸出ゼロのSQ感度は二係数を同時に変更する。

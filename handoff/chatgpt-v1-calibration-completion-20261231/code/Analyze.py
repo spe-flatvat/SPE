@@ -1,0 +1,190 @@
+"""Read accepted SPE outputs, verify reused originals, and summarize calibration cases."""
+
+import argparse
+import hashlib
+import importlib.util
+from pathlib import Path
+
+import pandas as pd
+
+
+FILES = (
+    "Kernel_ON_Annual", "Volume_Measure_Annual", "Credit_Annual",
+    "External_Finance_Annual", "Price_Volume_Annual", "Government_Market",
+    "Iterations", "Opening_Counterpart_Checks", "Opening_BS_Native",
+    "Claim_Roll", "enterprise_profit",
+)
+
+
+def digest(path):
+    data = path.read_bytes()
+    return len(data), hashlib.sha256(data).hexdigest()
+
+
+def rows_for(runtime, run):
+    return runtime / "runs" / ("X_" + run)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("prior_delivery", type=Path)
+    parser.add_argument("prior_runtime_root", type=Path)
+    parser.add_argument("runtime", type=Path)
+    parser.add_argument("delivery", type=Path)
+    parser.add_argument("--import-runtime", type=Path)
+    args = parser.parse_args()
+    out = args.delivery / "data"
+    out.mkdir(exist_ok=True)
+
+    spec = importlib.util.spec_from_file_location(
+        "prior_analysis", args.prior_delivery / "code/Analyze.py"
+    )
+    prior = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(prior)
+    index = pd.read_csv(args.prior_delivery / "data/Raw_Index.csv")
+    index = index.set_index(["runtime", "path_under_runtime_root"], verify_integrity=True)
+    all_cases = [
+        (args.prior_runtime_root / "finalrun", f"NEW50_{policy}", policy, 2075, True)
+        for policy in ("SQ", "F", "N3")
+    ]
+    all_cases.append((args.prior_runtime_root / "n3sens", "INV_ONLY_N3", "N3", 2075, True))
+    all_cases += [
+        (args.runtime, case, policy, end, False)
+        for case, policy, end in [
+            ("PRICE_ONLY_N3", "N3", 2075), ("EXPORT_ONLY_N3", "N3", 2075),
+            *((f"PRICE_TRADE_{p}", p, 2075) for p in ("SQ", "F", "N3")),
+            *((f"PRICE_TRADE30_{p}", p, 2056) for p in ("SQ", "F", "N3")),
+        ]
+    ]
+    if args.import_runtime:
+        all_cases += [
+            (args.import_runtime, case, policy, end, False)
+            for case, policy, end in [
+                ("TRADE_ONLY_N3", "N3", 2075),
+                *((f"INTEGRATED_{p}", p, 2075) for p in ("SQ", "F", "N3")),
+                *((f"INTEGRATED30_{p}", p, 2056) for p in ("SQ", "F", "N3")),
+            ]
+        ]
+    annual, checks, original_checks, raw_index = {}, [], [], []
+    for runtime, case, policy, end, reused in all_cases:
+        run = rows_for(runtime, case)
+        if not all((run / (file + ".csv")).is_file() for file in FILES):
+            checks.append({"case": case, "expected_end": end, "status": "NO_COMPLETE_TABLES"})
+            continue
+        if reused:
+            for table in FILES:
+                path = run / (table + ".csv")
+                rel = path.relative_to(runtime).as_posix()
+                expected = index.loc[(runtime.name, rel)]
+                size, sha = digest(path)
+                if (size, sha) != (expected.bytes, expected.sha256):
+                    raise ValueError(f"Original index mismatch: {path}")
+                original_checks.append((runtime.name, rel, size, sha))
+        data, kernel, volume, credit = prior.load(run)
+        if list(data.index) != list(range(2027, int(data.index.max()) + 1)):
+            raise ValueError(f"Accepted years missing or duplicated: {case}")
+
+        profit = prior.read(run, "enterprise_profit")
+        profit = profit.loc[profit.sector.eq("NFC")]
+        for column in ("entrepreneurial_profit", "property_cash_received", "property_cash_paid",
+                       "tax_current_paid", "deposits_open", "deposits_close"):
+            data[column] = profit[column]
+        for column in ("wage_cash", "employer_contrib", "os_nfc", "capital_open",
+                       "depreciation_real", "EX_order_nominal"):
+            data[column] = kernel[column]
+        data["import_share"] = volume.import_share
+        if "GROW_relative_price" in kernel:
+            data["domestic_over_reference_price"] = kernel.GROW_relative_price
+        data["exports_nominal"] = kernel.X
+        data["imports_nominal"] = kernel.M
+        data["imports_model_volume"] = kernel.M / kernel.defl
+        data["underwriting_operating_cash"] = credit.signed_operating_cash
+        data["screening_reason"] = credit.bank_nfc_screen_reason
+        data["screening_debt"] = credit.debt_nfc_at_screen
+        data["screening_limit"] = credit.debt_nfc_limit
+        data["scheduled_principal"] = credit.scheduled_nfc
+        data["case"], data["policy"] = case, policy
+        annual[case] = data
+        findings = prior.check(run, kernel, volume, credit)
+        checks.append({"case": case, "expected_end": end, "accepted_end": int(data.index.max()),
+                       "status": "END_REACHED" if data.index.max() == end else "STOPPED",
+                       **findings})
+        if not reused:
+            for path in sorted(run.glob("*.csv")):
+                size, sha = digest(path)
+                raw_index.append((runtime.name, case, path.relative_to(runtime).as_posix(), size, sha))
+
+    combined = pd.concat(annual.values()).reset_index()
+    combined.to_csv(out / "Annual.csv", index=False)
+    pd.DataFrame(checks).to_csv(out / "Checks.csv", index=False)
+    pd.DataFrame(original_checks, columns=["runtime", "path", "bytes", "sha256"]).to_csv(
+        out / "Reused_Originals.csv", index=False
+    )
+    pd.DataFrame(raw_index, columns=["runtime", "case", "path", "bytes", "sha256"]).to_csv(
+        out / "Raw_Index.csv", index=False
+    )
+
+    factors = ["NEW50_N3", "PRICE_ONLY_N3", "EXPORT_ONLY_N3", "INV_ONLY_N3"]
+    if set(factors) <= annual.keys():
+        control, price, export, both = (annual[case].select_dtypes("number") for case in factors)
+        effect = {
+            "price_at_base_export": price - control,
+            "export_at_base_price": export - control,
+            "interaction": both - price - export + control,
+            "combined": both - control,
+        }
+        pd.concat(effect, names=["effect", "year"]).reset_index().to_csv(
+            out / "N3_Factorial.csv", index=False
+        )
+
+    period = []
+    for runtime, family in [(args.runtime, "PRICE_TRADE"), (args.import_runtime, "INTEGRATED")]:
+        if runtime is None:
+            continue
+        for policy in ("SQ", "F", "N3"):
+            short, long = f"{family}30_{policy}", f"{family}_{policy}"
+            if not {short, long} <= annual.keys():
+                continue
+            for table in FILES[:6]:
+                a = prior.read(rows_for(runtime, short), table)
+                b = prior.read(rows_for(runtime, long), table)
+                status = "MATCH"
+                try:
+                    pd.testing.assert_frame_equal(a, b.loc[a.index], check_dtype=False, check_exact=True)
+                except (AssertionError, KeyError):
+                    status = "DIFFER"
+                period.append((family, policy, table, len(a), len(a.columns), status))
+    pd.DataFrame(period, columns=["family", "policy", "table", "rows", "columns", "status"]).to_csv(
+        out / "Period_Checks.csv", index=False
+    )
+
+    deltas = []
+    for policy in ("SQ", "F", "N3"):
+        baseline = annual[f"NEW50_{policy}"].select_dtypes("number")
+        for family in ("PRICE_TRADE", "INTEGRATED"):
+            case = f"{family}_{policy}"
+            if case in annual:
+                delta = annual[case].select_dtypes("number") - baseline
+                deltas.append(delta.assign(case=case, policy=policy))
+    if deltas:
+        pd.concat(deltas).reset_index().to_csv(out / "Annual_Differences.csv", index=False)
+
+    fields = ["case", "policy", "year", "real_gdp", "price_level", "exports_real",
+              "credit_demand", "credit_approval", "credit_execution", "firm_investment", "capacity"]
+    points = combined.loc[combined.year.isin([2055, 2056, 2058, 2059, 2075]), fields]
+    body = points.to_html(index=False, float_format=lambda value: f"{value:,.3f}", border=0)
+    (args.delivery / "Comparison.html").write_text(
+        '<!doctype html><html lang="ja"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>SPE 価格・輸出係数感度</title><style>'
+        'body{font:16px system-ui;margin:2rem;color:#17243b} table{border-collapse:collapse}'
+        'td,th{padding:.35rem .65rem;border-bottom:1px solid #cdd6e3;text-align:right}'
+        '</style><h1>SPE 価格・輸出係数感度</h1>'
+        '<p>実質・名目の金額はモデルの兆円単位。2026年度は固定アンカー。'
+        '2055年度はアンカー込み30行の終点、2056年度はアンカー後30期の終点。</p>'
+        + body + "</html>\n", encoding="utf-8"
+    )
+
+
+if __name__ == "__main__":
+    main()

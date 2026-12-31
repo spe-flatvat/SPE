@@ -1,0 +1,86 @@
+"""Generate the observed-target table, opening account audit and import price response."""
+
+import argparse
+import math
+from pathlib import Path
+
+import pandas as pd
+
+
+ESRI = "https://www.esri.cao.go.jp/jp/esri/archive/e_rnote/e_rnote080/e_rnote072.pdf"
+SNA = "https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/gaiyou/pdf/point_20261208.pdf"
+QE = "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/pdf/jikei_1.pdf"
+BOJ = "https://www.stat-search.boj.or.jp/ssi/mtshtml/ff_q_1.html"
+
+
+def import_response():
+    # Isolated permanent 10% relative price increase. GDP and domestic demand are held fixed.
+    shock = math.log1p(0.10)
+    fuels = ("mineral_fuel", 0.171986, -0.002409, (0.172695, -0.175121, 0.116953, -0.036201))
+    other = ("nonfuel_goods_services", 0.000380, 0.196224, (0.0, -0.109475))
+    rows = []
+    for product, speed, long_run, direct in [fuels, other]:
+        quantity = 0.0
+        for quarter in range(1, 21):
+            short = direct[quarter - 1] if quarter <= len(direct) else 0.0
+            quantity += -speed * (quantity - long_run * shock) + short * shock
+            rows.append((product, quarter, 10.0, 100 * math.expm1(quantity),
+                         100 * math.expm1(long_run * shock), ESRI))
+    return pd.DataFrame(rows, columns=["scope", "quarter", "relative_price_change_pct",
+                                       "quantity_change_pct", "equilibrium_change_pct", "source"])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("verified_sq_run", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    args.output.mkdir(exist_ok=True)
+    ledger = pd.read_csv(args.verified_sq_run / "Opening_BS_Native.csv")
+    totals = ledger.groupby(["stage", "instrument"], as_index=False)[
+        ["model_asset", "model_liability", "attributed_liability", "observation_added"]
+    ].sum()
+    totals["asset_less_attributed_liability"] = totals.model_asset - totals.attributed_liability
+    totals["status"] = "COUNTERPART_SCOPE"
+    totals.loc[totals.instrument.eq("OTHER"), "status"] = "OTHER_COMPOSITE_UNMAPPED"
+    totals.to_csv(args.output / "Opening_Accounts.csv", index=False)
+
+    kernel = pd.read_csv(args.verified_sq_run / "Kernel_ON_Annual.csv").set_index("year")
+    a = kernel.loc[2026]
+    source = "https://www.esri.cao.go.jp/jp/sna/menu.html"
+    stock = ("https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/"
+             "2024/sankou/pdf/point_stock20260120.pdf")
+    real_q2, real_q3 = 605.5555, 604.3830
+    nominal_q2, nominal_q3 = 697.0943, 698.8748
+    rows = [
+        ("real_gdp", "FY2026 illustration", (real_q2 + 3 * real_q3) / 4, "chain 2020",
+         a.real_gdp, "Q4 and next Q1 held at Q3 SAAR", QE),
+        ("nominal_gdp", "FY2026 illustration", (nominal_q2 + 3 * nominal_q3) / 4, "nominal",
+         a.gdp_nominal, "Q4 and next Q1 held at Q3 SAAR", QE),
+        ("potential_gdp", "2026Q2 illustration", real_q2 / 1.0055, "chain 2020 annualised",
+         None, "BOJ Q2 gap estimate expressed as a ratio; comparison only", QE),
+        ("nominal_gdp", "FY2025", 679.4595, "nominal", a.gdp_nominal, "FY2026 model anchor", SNA),
+        ("real_gdp", "FY2025", 599.7398, "chain 2020", a.real_gdp, "FY2026 model anchor", SNA),
+        ("nominal_gdp", "2026Q3", 698.9, "seasonally adjusted annual rate", None, "quarterly reference", source),
+        ("real_gdp", "2026Q3", 604.4, "chain 2020 seasonally adjusted annual rate", None, "quarterly reference", source),
+        ("household_consumption", "FY2025", 299.9884, "chain 2020", None, "anchor consumption is nominal", SNA),
+        ("private_residential_investment", "FY2025", 22.8275, "chain 2020", None, "anchor has no modeled formation", SNA),
+        ("private_nonresidential_investment", "FY2025", 110.049, "chain 2020", None, "anchor has no modeled formation", SNA),
+        ("government_consumption", "FY2025", 122.6682, "chain 2020", None, "anchor outlays require reclassification", SNA),
+        ("public_investment", "FY2025", 28.8695, "chain 2020", None, "anchor has no modeled formation", SNA),
+        ("exports", "FY2025", 107.4081, "chain 2020", None, "no anchor realized exports series", SNA),
+        ("imports", "FY2025", 101.7399, "chain 2020", None, "no anchor realized imports series", SNA),
+        ("net_fixed_assets", "CY2024 end", 2065.6, "chain 2020", a.capital_open, "model stock scope differs", stock),
+        ("net_fixed_assets", "CY2024 end", 2397.3, "nominal", None, "market valuation", stock),
+        ("household_financial_assets", "2026Q1 end", 2406.3427, "nominal", None, "counterpart mapping required", BOJ),
+        ("household_financial_assets", "2026Q3 end", 2522.1927, "nominal", None, "after anchor opening", BOJ),
+    ]
+    pd.DataFrame(rows, columns=["item", "observed_period", "observed_trillion_yen",
+                                "valuation", "model_value", "comparison_limit", "source"]).to_csv(
+        args.output / "Anchor_Targets.csv", index=False
+    )
+    import_response().to_csv(args.output / "Import_Price_Response.csv", index=False)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,42 @@
+--- a/NativeROWFunding.py
++++ b/NativeROWFunding.py
+@@ -389,14 +389,21 @@
+                                      if RC.IMPORT_FX and RR.FX_BUDGET is not None else (0., 0.))
+             if RR.FX_BUDGET is not None:
+                 fx_open = opening.get("research_row_fx_cash", RR.FX_BUDGET)
+-                fx_close = fx_open - bought_fx + sold_fx
++                recycled = bought_fx if RC.FX_RECYCLE else 0.
++                if RC.FX_RECYCLE:      # a resold security is paid for out of ROW's own redemption: no net change in its liquid stock
++                    sold_fx_cash = 0.
++                else:
++                    sold_fx_cash = sold_fx
++                fx_close = fx_open - bought_fx + recycled + sold_fx_cash
+                 if fx_close < -TOL:
+                     raise ValueError(("ROW foreign settlement above liquid stock", fx_open, bought_fx))
+                 closing["research_row_fx_cash"] = max(0., fx_close)
+                 result["fx_foreign_cash"] = dict(row_fx_cash_open=fx_open,
+                     row_fx_cash_paid=bought_fx, row_fx_cash_close=closing["research_row_fx_cash"],
+                     row_fx_import_received=sold_fx, row_fx_imports_paid=imports_paid,
+-                    row_fx_cash_gap=fx_open-bought_fx+sold_fx-closing["research_row_fx_cash"])
++                    row_fx_cash_gap=fx_open-bought_fx+recycled+sold_fx_cash-closing["research_row_fx_cash"])
++                if RC.FX_RECYCLE:
++                    result["fx_foreign_cash"]["row_fx_recycled"] = recycled
+             result["fx_converted"] = done
+             result["fx_report"] = dict(fx_wanted=wanted_fx, fx_capacity=cap_fx, fx_converted=bought_fx,
+                                        fx_face=fsum(b.face for b in successor if b.currency == "FX"),
+--- a/Research_Closure.py
++++ b/Research_Closure.py
+@@ -15,6 +15,13 @@
+ if (GOV_RATE is not None and not 0. <= GOV_RATE <= .1) or not 0. <= IMPORT_FX <= 1.:
+     raise ValueError("research closure switches out of range")
+ 
++# The bank pays for its foreign-currency security with the currency it bought from the exporter, so that currency
++# goes back to the security's issuer (ROW).  OFF keeps the inherited path, where it leaves ROW's liquid stock and no one holds it.
++_recycle = os.getenv("SPE_RESEARCH_FX_RECYCLE", "")
++if _recycle not in ("", "ON"):
++    raise ValueError("SPE_RESEARCH_FX_RECYCLE must be ON or unset")
++FX_RECYCLE = _recycle == "ON"
++
+ 
+ def effective_rate(base, year):
+     if GOV_RATE is None:

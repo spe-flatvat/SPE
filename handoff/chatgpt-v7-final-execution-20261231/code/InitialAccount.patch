@@ -1,0 +1,21 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -56,6 +56,8 @@
+ def build_agent(claude, opening, anchor, p):
+     sys.path.insert(0,str(claude/"Code"))
+     import behavior_run
++    import run_income, BaseAccount
++    BaseAccount.apply(run_income)
+     src=(claude/"Code/behavior_run.py").read_text()
+     if CORP_MODE:
+         src=exact_patch(src, 'ctx_n = ctx * P["NFC_tax"] / (P["NFC_tax"] + P["FIN_tax"])',
+@@ -990,7 +992,8 @@
+         if CORP_MODE and (not trade_enabled or (CORP_MODE != "COMMON" and os.getenv("SPE_NATIVE_TAX_POLICY") != "F")):
+             raise ValueError("Corporate diagnostic requires native trade and F-specific cases require F")
+         annual.append(dict(**state.rows[-1],real_gdp=580,capital_open=prod.capital,
+-                           capital_close=prod.capital,capacity=580,formation_real=0,depreciation_real=0,
++                           capital_close=prod.capital,capacity=580,formation_real=state.rows[-1].get("BASE_formation_real",0),
++                           depreciation_real=state.rows[-1].get("BASE_depreciation_real",0),
+                            labor=labor0,interpretation="2026_FIXED_ANCHOR"))
+         fin={s:state.F[s].loc[2026].to_dict() for s in (*SCOPES,"GENERAL_GOVERNMENT")}
+         fiscal_out.extend(dict(row,year=2026,scope=s) for s,row in fin.items())

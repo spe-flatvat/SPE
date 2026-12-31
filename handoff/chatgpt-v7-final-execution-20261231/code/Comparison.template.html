@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE 政策比較 | Engine v7 統合候補</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#182733;background:#f2f5f7;color-scheme:light}
+body{margin:0} main{margin:auto;padding:clamp(1rem,4vw,2rem);max-width:64rem} h1{margin:.3rem 0}
+section{background:white;padding:1rem;margin:1rem 0;border:1px solid #dce3e8;border-radius:.65rem}
+select{font:inherit;margin:.35rem;padding:.4rem;color:inherit;background:white;border:1px solid #75828d;border-radius:.35rem}
+svg{display:block;width:100%;height:auto} p{line-height:1.55} small{color:#435767}
+.legend{display:flex;gap:1rem;flex-wrap:wrap} table{border-collapse:collapse;width:100%}td,th{text-align:right;padding:.5rem;border-bottom:1px solid #dce3e8}th:first-child,td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>SPE 政策比較</h1>
+<p>Engine v7 統合候補 · 2026–2055年度 · 複合リスク · 追加需要の対日支払50% · R100</p>
+<label>非労働成長率 <select id="growth"><option value="0">0%</option><option value="-0.005">−0.5%</option></select></label>
+<p id="coverage" role="status"></p>
+<div class="legend"><span style="color:#155da4">● SQ</span><span style="color:#a7431b">● F</span><span style="color:#137264">● N3</span></div>
+<section><label for="metric1">グラフ1</label><select id="metric1"></select><svg id="chart1" viewBox="0 0 640 280" role="img"></svg></section>
+<section><label for="metric2">グラフ2</label><select id="metric2"></select><svg id="chart2" viewBox="0 0 640 280" role="img"></svg></section>
+<section><h2>2055年度のGDP</h2><p>金額は兆円。順位は同じ条件で完走し検査を通過した政策内で表示します。</p>
+<table><thead><tr><th>政策</th><th>名目（順位）</th><th>実質（順位）</th></tr></thead><tbody id="ranking"></tbody></table></section>
+<p><small>2026年度はFY2024のSNAフロー比率から再構成したモデル起点です。人口はM22の固定人口系列。生産能力は供給側の上限、実質GDPは実現した産出の支出側集計です。</small></p>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const payload = JSON.parse(document.getElementById("payload").textContent);
+const growth = document.getElementById("growth");
+const policies = {SQ:"#155da4", F:"#a7431b", N3:"#137264"};
+const metrics = {
+ nominal_gdp:["名目GDP","兆円"], household_income:["家計可処分所得（発生主義・名目）","兆円"],
+ real_gdp:["実質GDP","兆円"], consumption_real:["実質家計消費","兆円"],
+ real_gdp_per_person_yen:["一人当たり実質GDP","円"], firm_investment_real:["企業実質投資","兆円"],
+ capacity:["生産能力","兆円"], utilization_pct:["稼働率","%"], government_debt:["政府債務","兆円"],
+ tax_accrual:["税収（発生額）","兆円"], social_contributions:["社会保険料","兆円"],
+ credit_execution:["企業融資実行額","兆円"], export_claim:["輸出未収残高","兆円"],
+ nfc_credit_arrears_close:["企業融資期末延滞残高","兆円"], nfc_writeoff:["企業融資貸倒処理額","兆円"]
+};
+const fmt = new Intl.NumberFormat("ja-JP", {maximumFractionDigits:1});
+const views = ["metric1","metric2"].map(id => document.getElementById(id));
+views.forEach((select, i) => {
+ for (const [key,[label]] of Object.entries(metrics)) select.add(new Option(label,key));
+ select.value = i ? "household_income" : "nominal_gdp";
+ select.addEventListener("change", render);
+});
+for (const option of growth.options) {
+ option.disabled = !payload.cases.some(c => c.available && c.growth === Number(option.value));
+}
+growth.value = [...growth.options].find(o => !o.disabled).value;
+growth.addEventListener("change", render);
+function element(parent, type, attributes, content) {
+ const node = document.createElementNS("http://www.w3.org/2000/svg", type);
+ for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+ if (content !== undefined) node.textContent = content;
+ parent.append(node);
+}
+function chart(svg, key, rows) {
+ svg.replaceChildren();
+ const [label,unit] = metrics[key];
+ svg.setAttribute("aria-label", label + "の年次推移");
+ const values = rows.map(r => r[key]).filter(Number.isFinite);
+ if (!values.length) {
+  element(svg,"text",{x:65,y:70},"表示できる数値がありません");
+  return;
+ }
+ const low = Math.min(0,...values);
+ const high = Math.max(low + 1,...values);
+ const x = year => 80 + (year - 2026) * 530 / 29;
+ const y = value => 235 - (value - low) * 200 / (high - low);
+ element(svg,"text",{x:12,y:18,"font-size":14},unit);
+ for (let i=0;i<=4;i++) {
+  const value = low + (high-low)*i/4;
+  element(svg,"line",{x1:80,x2:610,y1:y(value),y2:y(value),stroke:"#dce3e8"});
+  element(svg,"text",{x:72,y:y(value)+5,"text-anchor":"end","font-size":14},fmt.format(value));
+ }
+ for (const year of [2026,2035,2045,2055]) {
+  element(svg,"text",{x:x(year),y:262,"text-anchor":"middle","font-size":14},year);
+ }
+ for (const [policy,color] of Object.entries(policies)) {
+  let path = "";
+  let previous = null;
+  for (const row of rows.filter(r => r.policy === policy)) {
+   if (!Number.isFinite(row[key])) { previous = null; continue; }
+   path += (row.year === previous + 1 ? " L" : " M") + x(row.year) + " " + y(row[key]);
+   previous = row.year;
+  }
+  if (path) element(svg,"path",{d:path,fill:"none",stroke:color,"stroke-width":3});
+ }
+}
+function render() {
+ const selected = Number(growth.value);
+ const rows = payload.annual.filter(r => r.growth === selected);
+ const missing = payload.cases.filter(c => c.growth === selected && !c.available);
+ document.getElementById("coverage").textContent = (missing.length ?
+  missing.map(c => c.policy + (c.reason === "F_REPAY" ? "は" + c.stop_year + "年度の追加償還照合で停止" : "は比較対象外（計算停止または検査未完了）")).join("。") + "。" : "") +
+  "他のリスク・支払条件および未計算の成長率は選択できません。";
+ views.forEach((select,i) => chart(document.getElementById("chart"+(i+1)),select.value,rows));
+ const ranking = document.getElementById("ranking");
+ ranking.replaceChildren();
+ for (const policy of Object.keys(policies)) {
+  const match = rows.find(r => r.year === 2055 && r.policy === policy);
+  const tr = ranking.insertRow();
+  tr.insertCell().textContent = policy;
+  for (const key of ["nominal_gdp","real_gdp"])
+   tr.insertCell().textContent = match ? fmt.format(match[key]) + "（" + match[key+"_rank"] + "位）" : "—";
+ }
+}
+render();
+</script>
+</body>
+</html>

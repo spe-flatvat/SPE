@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE 研究エンジン比較</title>
+<style>
+:root{color-scheme:light;--ink:#172724;--muted:#48615b;--line:#cfddd7;--page:#f3f7f4}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:clamp(16px,4vw,44px)}
+h1{font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.25;margin:0}h2{font-size:1.15rem}
+p,legend{color:var(--muted)}fieldset{border:1px solid var(--line);padding:12px;border-radius:8px}
+.options{display:flex;flex-wrap:wrap;gap:8px 18px} label{display:inline-flex;gap:6px;align-items:center}
+select,input,summary{font:inherit}select{max-width:100%;padding:6px;background:white;border:1px solid var(--line);border-radius:6px}
+.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:clamp(10px,2.4vw,24px);margin:16px 0}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+canvas{width:100%;height:clamp(260px,42vw,410px);display:block}
+#legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.88rem}.dot{font-weight:bold}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:5px 9px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}summary{cursor:pointer}
+</style>
+<main>
+<h1>SPE 研究エンジン比較</h1>
+<p>非労働成長 −0.5%・複合リスク・本線対日支払50%・R100。研究結果の公開適否は保留。収録年と指標は版ごとに異なります。</p>
+<div class="controls">
+<label>政策 <select id="policy"><option>SQ</option><option>F</option><option>N3</option></select></label>
+<label>指標 <select id="metric"></select></label>
+</div>
+<fieldset><legend>比較する版</legend><div class="options" id="versions"></div></fieldset>
+<section class="panel" aria-label="年次推移">
+<div id="legend"></div>
+<canvas id="chart" role="img" aria-label="選択した指標の年次推移。数値は下の表で確認できます。"></canvas>
+<p id="coverage" aria-live="polite"></p>
+<details><summary>年次値の表</summary><div class="scroll"><table id="table"></table></div></details>
+</section>
+<p>正式V1の2056年度以降は研究延長として別表示。家計総消費と市場消費は別系列です。長期版は2026年度の固定点を含む50行相当で、計算期間は2027–2075年度です。</p>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const records = JSON.parse(document.querySelector('#data').textContent);
+const versions = {
+ V1:['正式V1系列','#4b586a'], V1EXT:['V1研究延長','#758398'],
+ BOTH:['Claude 資本財価格・初期需給','#a34c22'], WORK:['Business Work 最新較正','#7e4796'],
+ INT2056:['統合 30期','#4e778e'], INT2075:['統合 長期','#00705b']
+};
+const metrics = {
+ real_gdp:'実質GDP（兆円）', nominal_gdp:'名目GDP（兆円）',
+ consumption_real:'実質家計消費（GDP価格換算・兆円）', market_consumption_real:'実質市場消費（兆円）',
+ household_income:'家計可処分所得（名目兆円）', real_gdp_per_capita:'一人当たり実質GDP（円）',
+ capacity:'生産能力（実質兆円）', utilization_pct:'稼働率（%）',
+ desired_over_capacity:'希望需要／能力（先行集計の定義を含む）', executable_demand_over_capacity:'執行可能な数量需要／能力', firm_investment_real:'実質企業投資（兆円）',
+ depreciation_real:'実質減耗（兆円）', operating_surplus:'企業・金融営業余剰（名目兆円）',
+ credit_execution:'企業信用実行（名目兆円）', credit_approval:'企業信用承認（名目兆円）',
+ export_claim:'輸出未収（名目兆円）', price_level:'GDPデフレーター',
+ capital_price:'資本財価格指数', capital_close:'期末実質資本（兆円）'
+};
+const el = id => document.getElementById(id);
+const num = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 3});
+for (const [key,label] of Object.entries(metrics)) el('metric').add(new Option(label,key));
+for (const [key,[label]] of Object.entries(versions)) {
+ const box=document.createElement('input');
+ box.type='checkbox'; box.value=key; box.checked=['V1','BOTH','WORK','INT2075'].includes(key);
+ const item=document.createElement('label'); item.append(box,label); el('versions').append(item);
+ box.addEventListener('change',render);
+}
+function render() {
+ const metric=el('metric').value, policy=el('policy').value;
+ const active=[...el('versions').querySelectorAll(':checked')].map(box=>box.value);
+ const series=active.map(key=>({key, points:records.filter(row=>row.version===key && row.policy===policy && Number.isFinite(row[metric]))}));
+ const points=series.flatMap(s=>s.points);
+ const canvas=el('chart'), bounds=canvas.getBoundingClientRect(), ratio=devicePixelRatio||1;
+ canvas.width=bounds.width*ratio; canvas.height=bounds.height*ratio;
+ const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
+ el('legend').replaceChildren(...series.filter(s=>s.points.length).map(s=>{
+  const item=document.createElement('span'); item.style.color=versions[s.key][1];
+  item.textContent='● '+versions[s.key][0]; return item;
+ }));
+ el('coverage').textContent=series.length ? series.map(s=>versions[s.key][0]+' '+(
+  s.points.length ? s.points[0].year+'–'+s.points.at(-1).year : '収録なし')).join(' ／ ') : '表示する版を選択してください。';
+ const table=el('table'); table.replaceChildren();
+ if (!points.length) return;
+ const minYear=Math.min(...points.map(r=>r.year)),maxYear=Math.max(...points.map(r=>r.year));
+ const min=Math.min(...points.map(r=>r[metric])),max=Math.max(...points.map(r=>r[metric]));
+ const pad=(max-min)*.08 || Math.max(Math.abs(max)*.05, .01), low=min-pad, high=max+pad;
+ const left=72,right=bounds.width-18,top=16,bottom=bounds.height-31;
+ const x=y=>left+(y-minYear)*(right-left)/Math.max(1,maxYear-minYear);
+ const y=v=>bottom-(v-low)*(bottom-top)/(high-low);
+ ctx.font='11px system-ui'; ctx.lineWidth=1;ctx.fillStyle='#405751';ctx.textAlign='right';
+ for(let i=0;i<=4;i++){
+  const v=low+(high-low)*i/4;
+  ctx.strokeStyle='#dbe6e0';ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();
+  ctx.fillText(num.format(v),left-7,y(v)+4);
+ }
+ const ticks=Math.min(4,maxYear-minYear);
+ ctx.textAlign='center';
+ for(let i=0;i<=ticks;i++){const t=Math.round(minYear+(maxYear-minYear)*i/Math.max(1,ticks));ctx.fillText(String(t),x(t),bottom+18);}
+ for(const s of series){
+  ctx.strokeStyle=versions[s.key][1];ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2;
+  ctx.beginPath(); let previous=null;
+  for(const r of s.points){
+   const fn=previous===r.year-1?'lineTo':'moveTo';
+   ctx[fn](x(r.year),y(r[metric])); previous=r.year;
+  }
+  ctx.stroke();
+  for(const r of s.points){ctx.beginPath();ctx.arc(x(r.year),y(r[metric]),1.8,0,Math.PI*2);ctx.fill();}
+ }
+ const head=table.createTHead().insertRow();
+ for(const label of ['年度',...series.map(s=>versions[s.key][0])]){
+  const th=document.createElement('th'); th.scope='col';th.textContent=label;head.append(th);
+ }
+ const index=series.map(s=>new Map(s.points.map(r=>[r.year,r[metric]])));
+ const body=table.createTBody();
+ for(let year=minYear;year<=maxYear;year++){
+  const row=body.insertRow();row.insertCell().textContent=year;
+  for(const map of index)row.insertCell().textContent=map.has(year)?num.format(map.get(year)):'—';
+ }
+}
+el('policy').addEventListener('change',render);el('metric').addEventListener('change',render);
+new ResizeObserver(render).observe(el('chart'));render();
+</script>

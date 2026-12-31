@@ -1,0 +1,29 @@
+--- a/stages/bank_cb/AgentYear.py
++++ b/stages/bank_cb/AgentYear.py
+@@ -1319,6 +1319,8 @@
+             if os.getenv("SPE_FX_BOP"):
+                 import ExternalGov as EG
+                 EG.set_prior(year, annual[-1])
++            import PriceCost
++            pc_trace = PriceCost.begin(year, annual[-1])
+             pp=deepcopy(price)
+             ps=pp.begin(year,ANCHOR); d=ps["adjusted_deflator"]
+             import PriceWage
+@@ -1501,6 +1503,8 @@
+                     pw_reset = pw["PW_omega"]/pw_prod**pw_alpha
+                 if ws_trace:
+                     pw_reset = pw_reset * ws_trace["WS_premium"]
++                if pc_trace:
++                    pw_reset = pw_reset * pc_trace["PC_wage_factor"]
+                 income_state=formation(dict(alpha=pw_alpha,wage_reset_factor=pw_reset),
+                                        year,real-wedge_share*max(0.,c-p["owner_service_ratio"]*real*d)/d,caprow["labor"],labor0,d,0.,0.)
+                 comp=wage_scale*income_state["wage_bill"]
+@@ -2504,7 +2508,7 @@
+             if os.getenv("SPE_XD_WORLD") or os.getenv("SPE_FX_PPP") or os.getenv("SPE_FX_BOP") or os.getenv("SPE_PUBCAP"):
+                 import ExternalGov as EG
+                 row.update(EG.row(year))
+-            row.update(ws_trace); row.update(cap_trace); row.update(align_apc_trace); row.update(align_import_trace)
++            row.update(ws_trace); row.update(pc_trace or {}); row.update(cap_trace); row.update(align_apc_trace); row.update(align_import_trace)
+             opening.close(caprow,(),max(real_volume,desired_volume),real_volume,native_trace)
+             row.update(native_trace)
+             if NativeRisk.settings()["case"]:

@@ -1,0 +1,11 @@
+--- a/stages/bank_cb/StructPrice.py
++++ b/stages/bank_cb/StructPrice.py
+@@ -31,6 +31,8 @@
+         probe = os.getenv("SPE_PRICE_SHOCK", "")
+         if probe and year == int(probe.split(":")[0]):
+             shock_log += float(probe.split(":")[1])
++        import PriceCost   # research: cost pass-through (default OFF, zero)
++        domestic += PriceCost.dq(year)
+         rate = domestic + shock_log
+         current = prev * math.exp(rate)
+         relative = state["contract_price"] / current

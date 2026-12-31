@@ -1,0 +1,85 @@
+GFS NEGATIVE_M05 COMMON_05 SQ
+GFS NEGATIVE_M05 COMMON_05 F
+GFS NEGATIVE_M05 COMMON_05 N3
+regenerated VAT residual C NEGATIVE_M05
+Entered M21 common execute(job) ('BASE', 'C', 'NEGATIVE_M05', 'BACKGROUND')
+Baseline and demand contracts linked 91
+ROW converged on trial 2027 iteration 64
+ROW converged on trial 2028 iteration 60
+ROW converged on trial 2029 iteration 60
+ROW converged on trial 2030 iteration 60
+ROW converged on trial 2031 iteration 61
+ROW converged on trial 2032 iteration 60
+ROW converged on trial 2033 iteration 60
+ROW converged on trial 2034 iteration 61
+ROW converged on trial 2035 iteration 60
+ROW converged on trial 2036 iteration 60
+ROW converged on trial 2037 iteration 60
+ROW converged on trial 2038 iteration 63
+ROW converged on trial 2039 iteration 60
+ROW converged on trial 2040 iteration 62
+ROW converged on trial 2041 iteration 61
+ROW converged on trial 2042 iteration 60
+ROW converged on trial 2043 iteration 61
+ROW converged on trial 2044 iteration 63
+ROW converged on trial 2045 iteration 61
+ROW converged on trial 2046 iteration 61
+Traceback (most recent call last):
+  File "/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmps1b6afgj/Run.py", line 266, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.output.resolve(), args.representative)
+  File "/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmps1b6afgj/Run.py", line 215, in run
+    groups.extend(pool.map(execute, pending))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmps1b6afgj/Run.py", line 205, in execute
+    dispatch(model, job)
+  File "/workspace/scratch/377086ef0147/runtime2/stages/bank_cb/NativeDispatch.py", line 41, in dispatch
+    main(args)
+  File "/workspace/scratch/377086ef0147/runtime2/stages/bank_cb/AgentYear.py", line 2262, in main
+    assert abs(math.fsum(paid_extra.values())-f_repay) <= TOL, ("F_REPAY", year, f_repay, dict(paid_extra), REB.rows[-1].get("repayment_cash_limit"), trial.cash_state["dep"].get("GOV"), float(trial.led.A["GOV"]["DEP"]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('F_REPAY', 2046, 0.3565349935945456, {}, None, np.float64(0.09440060073977641), 0.09440060073977641)
+Traceback (most recent call last):
+  File "/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmprtsrh22p/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+  File "/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmprtsrh22p/B3.py", line 184, in run
+    subprocess.run(["python","-B",str(entry),"--repo",str(repo),"--scratch",str(scratch),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmps1b6afgj/Run.py', '--repo', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job', '--scratch', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmp5vvgb3z_/Run.py", line 225, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.out.resolve(), "C")
+  File "/tmp/tmp5vvgb3z_/Run.py", line 211, in run
+    subprocess.run(["python","-B",str(temporary/"B3.py"),"--repo",str(repo),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmprtsrh22p/B3.py', '--repo', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job', '--scratch', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmpvc87ohby/Run.py", line 108, in <module>
+    run(parser.parse_args())
+  File "/tmp/tmpvc87ohby/Run.py", line 98, in run
+    subprocess.run(["python3", "-B", str(entry), "--repo", str(args.repo.resolve()),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmp5vvgb3z_/Run.py', '--repo', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job', '--scratch', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 82, in <module>
+    main(parser.parse_args())
+  File "/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 72, in main
+    subprocess.run(command, check=True, env=dict(os.environ, SPE_B105_PATH=path))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpvc87ohby/Run.py', '--repo', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job', '--scratch', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/tmp/spe-v7-runs.35QSxj9q/X_ZERO_F/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.

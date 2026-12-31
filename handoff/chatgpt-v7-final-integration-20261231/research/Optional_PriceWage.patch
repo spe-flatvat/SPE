@@ -1,0 +1,262 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -184,13 +184,16 @@
+                         """from Finance import match_property
+         self.interest_claims = match_property(L, prop, gdp, self.gdpO, P["interest_limits"],
+                                               par["r_dep"], par["r_loan"])""")
++        if not BANK_INCOME and os.getenv("SPE_PW_RULE"):
++            raise ValueError("SPE_PW_RULE needs the bank income route")
+         if BANK_INCOME:
+             src=exact_patch(src, '        ben = float(ss["primary_expenditure"]);', """        from NativeBankIncome import replacement, post
+         envelope = {"HH": (ph_rec + di, ph_pay + dlh),
+                     "NFC": (pr("NFC_prop_rec") + dn, pr("NFC_prop_pay") + dl),
+                     "FIN": (pr("FIN_prop_rec") + dl + dlh, pr("FIN_prop_pay") + di + dn),
+                     "NPISH": (pr("NPISH_prop_rec"), pr("NPISH_prop_pay"))}
+-        plan = replacement(L, envelope, k, P["interest_limits"], par["r_dep"], par["r_loan"])
++        plan = replacement(L, envelope, k, P["interest_limits"], par["r_dep"], par["r_loan"],
++                           (iv.get("pw_dep_add", 0.), iv.get("pw_loan_add", 0.)))
+         interest_delta = plan[2]
+         ben = float(ss["primary_expenditure"]);""")
+             src=exact_patch(src, '(ph_rec + di - ph_pay - dlh) - itx',
+@@ -248,6 +251,11 @@
+                 st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, propensity(self.apc0, P)[0], L.A["HH"]["BOND"])
+             price_factor = iv.get("policy_merchant_price_factor",1.)
+             hh_c_des *= price_factor
++            pw_c_base = hh_c_des
++            hh_c_des = max(0., hh_c_des*iv.get("pw_c_factor",1.) + iv.get("pw_wealth_add_nominal",0.)*price_factor)
++            i_hh_des *= iv.get("pw_inv_factor",1.)
++            d.update(PW_C_before=pw_c_base, PW_C_after=hh_c_des, HH_I_desired=i_hh_des)
++            hh_c_limit = max(0., hh_c_limit + (hh_c_des - pw_c_base)/price_factor)
+             hh_c_limit = min(hh_available_cash, hh_c_limit * price_factor)
+             # The enlarged withdrawal pool covers consumption only. Housing retains its legacy funding envelope.
+             avail_h = max(hh_c_limit, min(max(0.,avail_h), hh_available_cash))
+@@ -367,7 +375,7 @@
+         src=exact_patch(src, 'r_e = (os_nfc + os_fin) / (float(iv["capital_open"]) * defl)', 'r_e = (os_nfc + os_fin) / (float(iv["capital_open"]) * float(iv.get("native_investment_quote", defl)))')
+     if st_cap:
+         src=exact_patch(src, 'repl_w = dep_real * (cs["NFC"] + cs["FIN"]); exp_w = bp["phi_e"] * self.vK * max(0.0, Yexp - bp["u_star"] * defl_cap) * psi',
+-                        'repl_w, exp_w, ks_, kd_, v_, itrace = STRUCT_ORDERS(st, iv.get("research_investment_signal"), self.vK, float(iv["capital_open"]), defl_cap, Yexp, dep_real, cs["NFC"] + cs["FIN"], float(iv.get("native_investment_quote", defl)) / defl, bp); d.update(STRUCT_k_supply=ks_, STRUCT_k_demand=kd_, STRUCT_ratio=v_); d.update(itrace)')
++                        'repl_w, exp_w, ks_, kd_, v_, itrace = STRUCT_ORDERS(st, iv.get("research_investment_signal"), self.vK, float(iv["capital_open"]), defl_cap, Yexp, dep_real, cs["NFC"] + cs["FIN"], float(iv.get("native_investment_quote", defl)) / defl, bp); d.update(STRUCT_k_supply=ks_, STRUCT_k_demand=kd_, STRUCT_ratio=v_); d.update(itrace); repl_w *= iv.get("pw_inv_factor",1.); exp_w *= iv.get("pw_inv_factor",1.)')
+         src=exact_patch(src, 'dep_real*iv.get("native_investment_quote",defl),', 'd["F_repl_wanted"],')
+     if st_eps:
+         src=exact_patch(src, "X = EXPORT_REAL(t, self.x_ratio)*defl", "X = EXPORT_REAL(t, self.x_ratio)*STRUCT_EXPORT(t, defl)*((float(iv['capacity'])/580.0) if DIAG_EXPORT else 1.0)*defl")
+@@ -1297,6 +1305,9 @@
+                 EG.set_prior(year, annual[-1])
+             pp=deepcopy(price)
+             ps=pp.begin(year,ANCHOR); d=ps["adjusted_deflator"]
++            import PriceWage
++            from NativeDebtRoll import SHARE as PW_SHARE
++            pw = PriceWage.begin(year, ps, annual, PW_SHARE) if PriceWage.ACTIVE else None
+             grow_rel=1.0
+             if grow_sigma:
+                 grow_ref=float(json.loads(os.environ["SPE_RISK_OPTIONS"])["b103_external_reference"])
+@@ -1463,7 +1474,14 @@
+                 core_guess = base_guess[:-(3 if buyers else 2)] if market_mode else base_guess
+                 real,c,inc=guess[:3]
+                 # Existing nominal wage contract factor; starting compensation is observed-share based.
+-                income_state=formation(dict(alpha=.5,wage_reset_factor=ps["wage_reset_factor"]),
++                pw_alpha = float(os.getenv("SPE_WAGE_PRODUCTIVITY_ELAST") or .5)
++                pw_reset = ps["wage_reset_factor"]
++                if pw and PriceWage.WAGE:
++                    pw_alpha = PriceWage.WAGE["alpha"]
++                    pw_core = real-wedge_share*max(0.,c-p["owner_service_ratio"]*real*d)/d
++                    pw_prod = pw_core/580./(caprow["labor"]/labor0)
++                    pw_reset = pw["PW_omega"]/pw_prod**pw_alpha
++                income_state=formation(dict(alpha=pw_alpha,wage_reset_factor=pw_reset),
+                                        year,real-wedge_share*max(0.,c-p["owner_service_ratio"]*real*d)/d,caprow["labor"],labor0,d,0.,0.)
+                 comp=wage_scale*income_state["wage_bill"]
+                 scale=demo.loc[year]/demo.loc[2026]
+@@ -1478,6 +1496,14 @@
+                 if os.getenv("SPE_PUBCAP"):
+                     import ExternalGov as EG
+                     rules = EG.public_capital(rules, year, annual, float(scale.population), float(d))
++                pw_gov_cut = 0.
++                if pw and pw["PW_gov_factor"] < 1.:
++                    for v in rules.values():
++                        gross_ = v["depreciation"] + v["net_fixed_capital"]
++                        cut_ = (1. - pw["PW_gov_factor"]) * (max(0., v["supplies"]) + max(0., gross_))
++                        pw_gov_cut += cut_
++                        v["supplies"] -= (1. - pw["PW_gov_factor"]) * max(0., v["supplies"])
++                        v["net_fixed_capital"] -= (1. - pw["PW_gov_factor"]) * max(0., gross_)
+                 if year == 2035:
+                     rules["CENTRAL"]["other_benefits"] += state.adapter.income_amount(year) if hasattr(state.adapter, "income_amount") else 0.
+                     rules["CENTRAL"]["net_fixed_capital"] += float(os.getenv("SPE_REAL_ORDER_PROBE", "0"))
+@@ -1742,6 +1768,9 @@
+                 if investment_signal is not None:
+                     iv["research_investment_signal"] = investment_signal
+                 iv["policy_merchant_price_factor"]=HouseholdPrice.budget_factor(price_factor)
++                if pw:
++                    for key_ in ("PW_c_factor","PW_inv_factor","PW_wealth_add_nominal","PW_dep_add","PW_loan_add"):
++                        iv[key_.lower()] = pw[key_]
+                 import RowSettlement
+                 if RowSettlement.credit_years() is not None:   # M24l: opening information only
+                     iv["export_exposure_open"] = RowSettlement.exposure(state.cash_state)
+@@ -2442,6 +2471,10 @@
+                 row.update(STRUCT_gov_fill=float(trial.I.loc[year,"struct_fill"]), STRUCT_gov_unexecuted=struct_done)
+             if investment_signal is not None:
+                 row.update(research_realized_volume=real_volume, research_desired_volume=desired_volume)
++            if pw:
++                pw_row = dict(pw)
++                pw_row["PW_prod"] = real_volume/580./(caprow["labor"]/labor0)
++                row.update(pw_row)
+             if grow_sigma:
+                 row.update(GROW_relative_price=grow_rel, GROW_import_share=trial.m_ratio)
+             if os.getenv("SPE_XD_WORLD") or os.getenv("SPE_FX_PPP") or os.getenv("SPE_FX_BOP") or os.getenv("SPE_PUBCAP"):
+--- a/NativeBankIncome.py
++++ b/NativeBankIncome.py
+@@ -14,7 +14,7 @@
+ ITEMS = {"direct_loan_interest", "direct_deposit_interest"}
+ 
+ 
+-def replacement(ledger, envelope, scale, caps, deposit_rate, loan_rate):
++def replacement(ledger, envelope, scale, caps, deposit_rate, loan_rate, extra=(0., 0.)):
+     """Extract the existing bilateral amounts from the unmodified envelope."""
+     remainder = {sector: list(values) for sector, values in envelope.items()}
+     fin_capacity = [value * scale for value in caps["FIN"]]
+@@ -45,6 +45,11 @@
+                     prem = expbank.premium_interest()
+                     if prem > 0. and stock > 0.:
+                         new, potential, new_rate = new + prem, potential + prem, new_rate + prem / stock
++            add = extra[0] if kind == "deposit" else extra[1]
++            if add:   # rate change on the whole opening stock; a cut lowers the booked amount, never below zero
++                new = max(0., new + stock * add)
++                new_rate += add
++                potential = max(new, potential + stock * add)
+             claims.append((payer, payee, kind, stock, new_rate, potential, new))
+             borrower_delta[sector] = borrower_delta.get(sector, 0.) + (new - old) * (1 if payee == sector else -1)
+     return remainder, claims, borrower_delta
+--- /dev/null
++++ b/PriceWage.py
+@@ -0,0 +1,110 @@
++"""Research switches for price, wage, wealth and interest channels.  Every switch is OFF unless set.
++
++All inputs are the accepted rows of earlier years plus the current-year price, which the price rule
++itself forms from lagged states (and an explicit shock).  No later year is read.
++"""
++import math
++import os
++
++ANCHOR_INFLATION = math.log(1.02)   # 2% price target used as the neutral reference
++BASE_POLICY = .015                  # policy rate behind the model's booked rates (Dec 2026 level)
++BASE_DEPOSIT, BASE_LOAN = .0056, .0061
++PASS_DEPOSIT, PASS_LOAN, PASS_GOV = .4, .7, 1.0   # pass-through of a policy-rate change
++GOV_ADD = {}
++
++
++def _num(name, lo, hi):
++    raw = os.getenv(name, "")
++    if not raw:
++        return None
++    value = float(raw)
++    if not lo <= value <= hi:
++        raise ValueError(f"{name} must be in [{lo},{hi}]")
++    return value
++
++
++RULE = _num("SPE_PW_RULE", 0., 4.)          # reaction coefficient on inflation (common to every policy)
++SMOOTH = _num("SPE_PW_SMOOTH", 0., .95)
++SMOOTH = .5 if SMOOTH is None else SMOOTH
++RSTAR = _num("SPE_PW_RSTAR", -.02, .02) or 0.
++SIGMA_C = _num("SPE_PW_RATE_C", 0., 3.) or 0.   # % consumption per 1pp real-rate gap
++ETA_I = _num("SPE_PW_RATE_I", 0., 6.) or 0.     # % firm and housing investment per 1pp real-rate gap
++THETA = _num("SPE_PW_WEALTH", 0., .1) or 0.     # spending out of a change in real deposits net of loans
++EROSION = _num("SPE_PW_GOV_EROSION", 0., 1.) or 0.
++ANCHOR = _num("SPE_PW_GOV_ANCHOR", 0., 1.) or 0.   # diagnostic: budgets fixed on the 2% price path (cumulative)
++_wage = os.getenv("SPE_PW_WAGE", "")
++WAGE = None
++if _wage:
++    beta, lam, gamma, alpha = (float(x) for x in _wage.split(","))
++    if not (0 <= beta <= 1 and 0 <= lam <= 1 and 0 <= gamma <= .5 and 0 <= alpha <= 1):
++        raise ValueError("SPE_PW_WAGE=beta,lambda,gamma,alpha out of range")
++    WAGE = dict(beta=beta, lam=lam, gamma=gamma, alpha=alpha)
++ACTIVE = any((RULE is not None, SIGMA_C, ETA_I, THETA, EROSION, ANCHOR, WAGE))
++
++
++def gov_add(year):
++    return GOV_ADD.get(year, 0.)
++
++
++def begin(year, price_state, annual, share):
++    """Parameters of year `year` from the accepted rows (annual[0] is 2026, annual[-1] the previous year)."""
++    prior = annual[-1]
++    lag = (math.log(prior["defl"] / annual[-2]["defl"]) if len(annual) >= 2 else ANCHOR_INFLATION)
++    now = price_state["log_inflation"]
++    out = dict(PW_infl_lag=lag, PW_infl=now)
++    # ---- policy rate and booked rates
++    delta = 0.
++    if RULE is not None:
++        target = max(0., RSTAR + ANCHOR_INFLATION + RULE * (lag - ANCHOR_INFLATION)) - BASE_POLICY
++        delta = SMOOTH * prior.get("PW_delta", 0.) + (1. - SMOOTH) * target
++        delta = max(-BASE_POLICY, min(.08, delta))
++    out["PW_delta"] = delta
++    out["PW_policy_rate"] = BASE_POLICY + delta
++    out["PW_dep_add"] = max(-BASE_DEPOSIT, PASS_DEPOSIT * delta)
++    out["PW_loan_add"] = max(-BASE_LOAN, PASS_LOAN * delta)
++    previous = prior.get("PW_gov_add", 0.)
++    out["PW_gov_add"] = previous + share * (PASS_GOV * delta - previous)
++    GOV_ADD[year] = out["PW_gov_add"]
++    # ---- real policy rate relative to the neutral rate: the interest channel
++    gap = max(-.03, min(.03, out["PW_policy_rate"] - lag - RSTAR))
++    out["PW_rate_gap"] = gap
++    out["PW_c_factor"] = 1. - SIGMA_C * gap
++    out["PW_inv_factor"] = 1. - ETA_I * gap
++    # ---- real value of deposits net of loans (purchasing power of liquid wealth)
++    ref = annual[0]
++    wealth_ref = (ref.get("DEP_HH", prior.get("DEP_HH", 0.)) - ref.get("LOAN_L_HH", prior.get("LOAN_L_HH", 0.))) / ref["defl"]
++    if "PW_wealth_ref" in prior:
++        wealth_ref = prior["PW_wealth_ref"]
++    elif "DEP_HH" not in ref:
++        wealth_ref = None
++    real_wealth = ((prior["DEP_HH"] - prior["LOAN_L_HH"]) / price_state["adjusted_deflator"]) if "DEP_HH" in prior else None
++    if wealth_ref is None and real_wealth is not None:
++        wealth_ref = real_wealth
++    if wealth_ref is not None:
++        out["PW_wealth_ref"] = wealth_ref
++    add_real = THETA * (real_wealth - wealth_ref) if real_wealth is not None else 0.
++    out["PW_wealth_add_real"] = add_real
++    out["PW_wealth_add_nominal"] = add_real * price_state["adjusted_deflator"]
++    # ---- wage: error correction towards a productivity target, partial current-year price pass-through
++    if WAGE:
++        w = WAGE
++        omega_prev = prior.get("PW_omega", 1.)
++        prod_1 = prior.get("PW_prod", 1.)
++        prod_2 = annual[-2].get("PW_prod", 1.) if len(annual) >= 2 else 1.
++        slack = 0.
++        if "research_desired_volume" in prior or "desired_real" in prior:
++            slack = prior.get("research_desired_volume", prior.get("desired_real")) / prior["capacity"] - 1.
++        slack = max(-.10, min(.10, slack))
++        step = (w["alpha"] * math.log(prod_1 / prod_2) + w["lam"] * (w["alpha"] * math.log(prod_1) - math.log(omega_prev))
++                - (1. - w["beta"]) * (now - ANCHOR_INFLATION) + w["gamma"] * slack)
++        out["PW_omega"] = omega_prev * math.exp(step)
++        out["PW_labour_gap_lag"] = slack
++    # ---- nominal budgets set at the target price rise: surprise inflation lowers real public purchases
++    factor = 1.
++    if EROSION and now > ANCHOR_INFLATION:
++        factor = math.exp(-EROSION * (now - ANCHOR_INFLATION))
++    if ANCHOR:
++        path = (600. / 580.) * 1.02 ** (year - 2026)
++        factor *= min(1., path / price_state["adjusted_deflator"]) ** ANCHOR
++    out["PW_gov_factor"] = factor
++    return out
+--- a/Research_Closure.py
++++ b/Research_Closure.py
+@@ -17,6 +17,8 @@
+ 
+ 
+ def effective_rate(base, year):
++    import PriceWage
++    base += PriceWage.gov_add(year)
+     if GOV_RATE is None:
+         return base
+     from NativeDebtRoll import SHARE
+--- a/StructPrice.py
++++ b/StructPrice.py
+@@ -28,6 +28,9 @@
+             domestic += .5 * change
+             state.update(fx_log_change=change, external_log_inflation=state["external_log_inflation"] + .5 * change)
+         shock_log = math.log1p(state["shock_pp"] / math.exp(domestic))
++        probe = os.getenv("SPE_PRICE_SHOCK", "")
++        if probe and year == int(probe.split(":")[0]):
++            shock_log += float(probe.split(":")[1])
+         rate = domestic + shock_log
+         current = prev * math.exp(rate)
+         relative = state["contract_price"] / current

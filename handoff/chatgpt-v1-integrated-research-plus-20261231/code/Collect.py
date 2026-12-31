@@ -74,6 +74,12 @@ def collect(run):
     return annual.reset_index(), checks
 
 
+def overlap_matches(short, long):
+    if not short.index.equals(long.index) or not short.columns.equals(long.columns):
+        return False
+    return bool((short.eq(long) | (short.isna() & long.isna())).all().all())
+
+
 def main():
     parser = argparse.ArgumentParser()
     for name in ("runtime", "claude", "work", "official_annual", "delivery"):
@@ -144,7 +150,7 @@ def main():
                           "External_Finance_Annual", "Investment_Price_Annual"):
                 short = read(paths[policy, 2056], table).loc[2027:]
                 long = read(paths[policy, 2075], table).reindex(short.index)
-                same = short.equals(long)
+                same = overlap_matches(short, long)
                 checks.append((policy, f"overlap_{table}", len(short), 30,
                                "PASS" if same and len(short) == 30 else "FAIL"))
     off = args.runtime / "runs/X_OFF_SQ"
@@ -184,7 +190,7 @@ def main():
             short = read(short_f, table).loc[2027:]
             long = read(long_f, table).reindex(short.index)
             checks.append(("F_LEDGER", f"overlap_{table}", len(short), 30,
-                           "PASS" if short.equals(long) and len(short) == 30 else "FAIL"))
+                           "PASS" if overlap_matches(short, long) and len(short) == 30 else "FAIL"))
     if supply:
         pd.concat(supply, ignore_index=True).to_csv(data / "Supply_Decomposition.csv", index=False)
     metadata = ["version", "policy", "year"]
@@ -208,7 +214,8 @@ def main():
         prior = rows[rows.version.eq(version)].set_index(["policy", "year"])
         columns = [c for c in measures if c != "screening_reason"]
         left, right = primary[columns].align(prior[columns], join="inner", axis=0)
-        differences.append((left - right).assign(reference=version).reset_index())
+        differences.append((left - right).assign(reference=version,
+                                                 integrated_version=primary.version.reindex(left.index)).reset_index())
     pd.concat(differences, ignore_index=True).to_csv(data / "Annual_Differences.csv", index=False)
 
 

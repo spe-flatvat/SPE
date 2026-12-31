@@ -90,7 +90,8 @@ def main():
                        "tax_current_paid", "deposits_open", "deposits_close"):
             data[column] = profit[column]
         for column in ("wage_cash", "employer_contrib", "os_nfc", "capital_open",
-                       "depreciation_real", "EX_order_nominal"):
+                       "depreciation_real", "EX_order_nominal", "F_IF", "D_nfc_cash_gap",
+                       "D_nfc_operating_cash_raw", "NFC_CFC_cash"):
             data[column] = kernel[column]
         data["import_share"] = volume.import_share
         if "GROW_relative_price" in kernel:
@@ -103,6 +104,10 @@ def main():
         data["screening_debt"] = credit.debt_nfc_at_screen
         data["screening_limit"] = credit.debt_nfc_limit
         data["scheduled_principal"] = credit.scheduled_nfc
+        data["other_accrual_cash_bridge"] = kernel.F_IF - kernel.os_nfc
+        data["screening_cash_bridge_residual"] = (
+            credit.signed_operating_cash - kernel.F_IF - kernel.D_nfc_cash_gap
+        )
         data["case"], data["policy"] = case, policy
         annual[case] = data
         findings = prior.check(run, kernel, volume, credit)
@@ -115,7 +120,13 @@ def main():
                 raw_index.append((runtime.name, case, path.relative_to(runtime).as_posix(), size, sha))
 
     combined = pd.concat(annual.values()).reset_index()
-    combined.to_csv(out / "Annual.csv", index=False)
+    combined.to_csv(out / "Annual.csv", index=False, float_format="%.12g")
+    n3 = combined.loc[combined.policy.eq("N3")].copy()
+    changes = ("underwriting_operating_cash", "os_nfc", "other_accrual_cash_bridge",
+               "D_nfc_cash_gap", "screening_cash_bridge_residual")
+    for field in changes:
+        n3["change_" + field] = n3.groupby("case")[field].diff()
+    n3.to_csv(out / "N3_Credit_Transmission.csv", index=False, float_format="%.12g")
     pd.DataFrame(checks).to_csv(out / "Checks.csv", index=False)
     pd.DataFrame(original_checks, columns=["runtime", "path", "bytes", "sha256"]).to_csv(
         out / "Reused_Originals.csv", index=False
@@ -134,7 +145,7 @@ def main():
             "combined": both - control,
         }
         pd.concat(effect, names=["effect", "year"]).reset_index().to_csv(
-            out / "N3_Factorial.csv", index=False
+            out / "N3_Factorial.csv", index=False, float_format="%.12g"
         )
 
     period = []
@@ -167,7 +178,7 @@ def main():
                 delta = annual[case].select_dtypes("number") - baseline
                 deltas.append(delta.assign(case=case, policy=policy))
     if deltas:
-        pd.concat(deltas).reset_index().to_csv(out / "Annual_Differences.csv", index=False)
+        pd.concat(deltas).reset_index().to_csv(out / "Annual_Differences.csv", index=False, float_format="%.12g")
 
     fields = ["case", "policy", "year", "real_gdp", "price_level", "exports_real",
               "credit_demand", "credit_approval", "credit_execution", "firm_investment", "capacity"]

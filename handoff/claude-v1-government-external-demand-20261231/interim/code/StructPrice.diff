@@ -1,0 +1,14 @@
+--- h9/st/stages/bank_cb/StructPrice.py	2026-12-31 09:52:25.447762494 +0900
++++ h10/st/stages/bank_cb/StructPrice.py	2026-12-31 11:13:59.414557071 +0900
+@@ -22,6 +22,11 @@
+         gap = max(0.0, self.signed_gap)
+         demand = self.kappa * min(.30, gap)
+         domestic = state["domestic_log_inflation"] - state["demand_log_inflation"] + demand
++        if os.getenv("SPE_FX_PPP"):   # research: partial PPP exchange rate, predetermined by last year's inflation
++            import ExternalGov as EG
++            change = EG.fx_step(year, inertia_prev, math.log1p(self.reference))
++            domestic += .5 * change
++            state.update(fx_log_change=change, external_log_inflation=state["external_log_inflation"] + .5 * change)
+         shock_log = math.log1p(state["shock_pp"] / math.exp(domestic))
+         probe = os.getenv("SPE_PRICE_SHOCK", "")
+         if probe and year == int(probe.split(":")[0]):

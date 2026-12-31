@@ -60,7 +60,7 @@ def main():
         all_cases += [
             (args.import_runtime, case, policy, end, False)
             for case, policy, end in [
-                ("TRADE_ONLY_N3", "N3", 2075),
+                ("TRADE_ONLY_N3", "N3", 2075), ("IMPORT_OFF_SQ", "SQ", 2030),
                 *((f"INTEGRATED_{p}", p, 2075) for p in ("SQ", "F", "N3")),
                 *((f"INTEGRATED30_{p}", p, 2056) for p in ("SQ", "F", "N3")),
             ]
@@ -84,12 +84,16 @@ def main():
         if list(data.index) != list(range(2027, int(data.index.max()) + 1)):
             raise ValueError(f"Accepted years missing or duplicated: {case}")
 
+        external = prior.read(run, "External_Finance_Annual")
+        for column in ("current_export_cash", "export_new_unpaid", "export_old_recovery",
+                       "opening_export_claim", "closing_export_claim"):
+            data[column] = external[column]
         profit = prior.read(run, "enterprise_profit")
         profit = profit.loc[profit.sector.eq("NFC")]
         for column in ("entrepreneurial_profit", "property_cash_received", "property_cash_paid",
                        "tax_current_paid", "deposits_open", "deposits_close"):
             data[column] = profit[column]
-        for column in ("wage_cash", "employer_contrib", "os_nfc", "capital_open",
+        for column in ("private_wage", "private_employer", "comp_total", "os_nfc", "capital_open",
                        "depreciation_real", "EX_order_nominal", "F_IF", "D_nfc_cash_gap",
                        "D_nfc_operating_cash_raw", "NFC_CFC_cash"):
             data[column] = kernel[column]
@@ -104,6 +108,8 @@ def main():
         data["screening_debt"] = credit.debt_nfc_at_screen
         data["screening_limit"] = credit.debt_nfc_limit
         data["scheduled_principal"] = credit.scheduled_nfc
+        data["loan_arrears"] = credit.arrears_nfc_close
+        data["loan_balance_close"] = credit.loans_nfc_close
         data["other_accrual_cash_bridge"] = kernel.F_IF - kernel.os_nfc
         data["screening_cash_bridge_residual"] = (
             credit.signed_operating_cash - kernel.F_IF - kernel.D_nfc_cash_gap
@@ -169,6 +175,22 @@ def main():
         out / "Period_Checks.csv", index=False
     )
 
+    if "IMPORT_OFF_SQ" in annual:
+        control = rows_for(args.prior_runtime_root / "finalrun", "NEW50_SQ")
+        off = rows_for(args.import_runtime, "IMPORT_OFF_SQ")
+        results = []
+        for table in FILES[:6]:
+            a, b = prior.read(off, table), prior.read(control, table)
+            status = "MATCH"
+            try:
+                pd.testing.assert_frame_equal(a, b.loc[a.index], check_dtype=False, check_exact=True)
+            except (AssertionError, KeyError):
+                status = "DIFFER"
+            results.append((table, len(a), len(a.columns), status))
+        pd.DataFrame(results, columns=["table", "rows", "columns", "status"]).to_csv(
+            out / "Import_Off_Checks.csv", index=False
+        )
+
     deltas = []
     for policy in ("SQ", "F", "N3"):
         baseline = annual[f"NEW50_{policy}"].select_dtypes("number")
@@ -184,16 +206,11 @@ def main():
               "credit_demand", "credit_approval", "credit_execution", "firm_investment", "capacity"]
     points = combined.loc[combined.year.isin([2055, 2056, 2058, 2059, 2075]), fields]
     body = points.to_html(index=False, float_format=lambda value: f"{value:,.3f}", border=0)
+    chart_fields = ["real_gdp", "price_level", "credit_execution", "firm_investment", "capacity"]
+    chart = combined[["policy", "case", "year", *chart_fields]].to_json(orient="records")
+    template = Path(__file__).with_name("Comparison.template.html").read_text(encoding="utf-8")
     (args.delivery / "Comparison.html").write_text(
-        '<!doctype html><html lang="ja"><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<title>SPE 価格・輸出係数感度</title><style>'
-        'body{font:16px system-ui;margin:2rem;color:#17243b} table{border-collapse:collapse}'
-        'td,th{padding:.35rem .65rem;border-bottom:1px solid #cdd6e3;text-align:right}'
-        '</style><h1>SPE 価格・輸出係数感度</h1>'
-        '<p>実質・名目の金額はモデルの兆円単位。2026年度は固定アンカー。'
-        '2055年度はアンカー込み30行の終点、2056年度はアンカー後30期の終点。</p>'
-        + body + "</html>\n", encoding="utf-8"
+        template.replace("__DATA__", chart).replace("__TABLE__", body), encoding="utf-8"
     )
 
 

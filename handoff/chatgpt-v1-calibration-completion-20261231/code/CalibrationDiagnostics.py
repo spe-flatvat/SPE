@@ -10,6 +10,7 @@ import pandas as pd
 ESRI = "https://www.esri.cao.go.jp/jp/esri/archive/e_rnote/e_rnote080/e_rnote072.pdf"
 SNA = "https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/gaiyou/pdf/point_20261208.pdf"
 QE = "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/pdf/jikei_1.pdf"
+YEARBOOK = "https://www.stat.go.jp/data/nenkan/76nenkan/pdf/03.pdf"
 BOJ = "https://www.stat-search.boj.or.jp/ssi/mtshtml/ff_q_1.html"
 
 
@@ -79,6 +80,26 @@ def main():
                                 "valuation", "model_value", "comparison_limit", "source"]).to_csv(
         args.output / "Anchor_Targets.csv", index=False
     )
+    capital_open, capital_close = 2316.6, 2397.3
+    investment, depreciation = 176.4012, 172.9005
+    asset_bridge = {
+        "nominal_open": capital_open,
+        "nominal_close": capital_close,
+        "gross_formation": investment,
+        "consumption_of_fixed_capital": depreciation,
+        "net_formation": investment - depreciation,
+        "holding_other_volume_and_rounding_combined": (
+            capital_close - capital_open - investment + depreciation
+        ),
+        "depreciation_over_opening_pct": 100 * depreciation / capital_open,
+        "depreciation_over_average_pct": 200 * depreciation / (capital_open + capital_close),
+        "model_2027_first_depreciation_over_opening_pct": (
+            100 * kernel.loc[2027, "depreciation_real"] / kernel.loc[2027, "capital_open"]
+        ),
+        "stock_source": stock,
+        "flow_source": YEARBOOK,
+    }
+    pd.DataFrame([asset_bridge]).to_csv(args.output / "Capital_Bridge.csv", index=False)
     import_response().to_csv(args.output / "Import_Price_Response.csv", index=False)
 
 

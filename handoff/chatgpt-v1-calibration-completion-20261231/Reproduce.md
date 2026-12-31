@@ -19,7 +19,7 @@ done
 
 # trade は先行Workステージの別複製
 python "$claude/code/Growth_Patch.py" "$trade/stages/bank_cb"
-for cfg in Integrated50 Trade_Only_N3 Integrated30; do
+for cfg in Integrated50 Trade_Only_N3 Integrated30 Import_Off; do
   bash "$pkg/Run_Cases.sh" "$pkg/M22" "$trade" "$out/config/$cfg.txt" "$work/inputs" 2
 done
 

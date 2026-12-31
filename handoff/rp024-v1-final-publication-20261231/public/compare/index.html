@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE 政策比較 | Engine v7.0</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#182733;background:#f2f5f7;color-scheme:light}
+body{margin:0} main{margin:auto;padding:clamp(1rem,4vw,2rem);max-width:64rem} h1{margin:.3rem 0}
+section{background:white;padding:1rem;margin:1rem 0;border:1px solid #dce3e8;border-radius:.65rem}
+select{font:inherit;margin:.35rem;padding:.4rem;color:inherit;background:white;border:1px solid #75828d;border-radius:.35rem}
+svg{display:block;width:100%;height:auto} p{line-height:1.55} small{color:#435767}
+.legend{display:flex;gap:1rem;flex-wrap:wrap} table{border-collapse:collapse;width:100%}td,th{text-align:right;padding:.5rem;border-bottom:1px solid #dce3e8}th:first-child,td:first-child{text-align:left}
+</style>
+<link rel="stylesheet" href="../assets/site-ui-v1.css"></head>
+<body><header class="spe-site-header"><nav><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="index.html">COMPARE</a><a href="../simulate/index.html">SIMULATE</a><a href="../docs/SimulateAdvanced.html">上級</a></nav></header>
+<main>
+<h1>SPE 政策比較｜Version 1.0（初夢版）</h1><p>Last Updated: 2026-12-31</p>
+<p>Engine v7.0 · 2026–2055年度 · 複合リスク · 追加需要の対日支払50% · R100</p>
+<label>非労働成長率 <select id="growth"><option value="0">0%</option><option value="-0.005">−0.5%</option></select></label>
+<p id="coverage" role="status"></p>
+<div class="legend"><span style="color:#155da4">● SQ</span><span style="color:#a7431b">● F</span><span style="color:#137264">● N3</span></div>
+<section><h2>実質GDP</h2><svg id="chart1" viewBox="0 0 640 280" role="img"></svg></section>
+<section><h2>実質家計可処分所得</h2><p>発生主義の名目家計可処分所得をモデルのGDP系物価指数（price_level）で割った年度フローです。両グラフとも兆円（モデル固定価格）。モデルの基準年度は2026年度で、基準年度の物価指数は600÷580です。</p><svg id="chart2" viewBox="0 0 640 280" role="img"></svg></section>
+<section><h2>比較条件と結果の注記</h2>
+<ul>
+<li>N3の国債純発行ゼロは政策目標です。−0.5%では2053〜2055年度に純発行がそれぞれ約0.40、0.67、1.08兆円となり、目標未達です。</li>
+<li>Fの0%では還付の実払いは全期間でゼロです。2055年度末の政府債務は、FがSQより0%で約222.5兆円、−0.5%で約208.7兆円多くなります。</li>
+<li>海外部門の期首流動外貨600兆円は無較正の研究仮定です。外貨還流はOFFです。</li>
+<li>家計消費のFとSQの比較は物価指数の選択に依存します。GDP系物価で実質化した家計消費と、市場消費物価で実質化した家計市場消費は、対象範囲も異なります。</li>
+<li>就業者負担軽減支援金は独立した給付項目として表示していません。集計給付に含まれる額は識別できず、本制度単独の所得・消費・財政への影響は読み取れません。Fの還元は別の政策規則です。</li></ul></section>
+<p><small>2026年度はFY2024のSNAフロー比率から再構成したモデル起点です。人口はM22の固定人口系列。生産能力は供給側の上限、実質GDPは実現した産出の支出側集計です。</small></p>
+<p><a href="https://github.com/spe-flatvat/SPE/tree/d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74/engine/m24_v7_candidate">正式計算基盤（GitHub直接リンク）</a> ／ <a href="../index.html">トップへ戻る</a></p></main>
+<script src="comparison-data.js"></script>
+<script>
+"use strict";
+const payload = {"cases":[{"case":"ZERO_SQ","growth":0,"policy":"SQ","exit_code":0,"last_year":2055,"available":true},{"case":"ZERO_F","growth":0,"policy":"F","exit_code":0,"last_year":2055,"available":true},{"case":"ZERO_N3","growth":0,"policy":"N3","exit_code":0,"last_year":2055,"available":true},{"case":"M05_SQ","growth":-0.005,"policy":"SQ","exit_code":0,"last_year":2055,"available":true},{"case":"M05_F","growth":-0.005,"policy":"F","exit_code":0,"last_year":2055,"available":true},{"case":"M05_N3","growth":-0.005,"policy":"N3","exit_code":0,"last_year":2055,"available":true}]};
+payload.annual = Object.entries(D.runs).flatMap(([id,r])=>D.years.map((year,i)=>({year,growth:id.startsWith("G0")?0:-0.005,policy:id.split("_").at(-1),real_gdp:r.values.real_gdp[i],household_income_real:r.values.household_income_real[i]})));
+const growth = document.getElementById("growth");
+const policies = {SQ:"#155da4", F:"#a7431b", N3:"#137264"};
+const metrics = {
+ real_gdp:["実質GDP","兆円"],
+ household_income_real:["実質家計可処分所得","兆円"]
+};
+const fmt = new Intl.NumberFormat("ja-JP", {maximumFractionDigits:1});
+for (const option of growth.options) {
+ option.disabled = !payload.cases.some(c => c.available && c.growth === Number(option.value));
+}
+growth.value = [...growth.options].find(o => !o.disabled).value;
+growth.addEventListener("change", render);
+function element(parent, type, attributes, content) {
+ const node = document.createElementNS("http://www.w3.org/2000/svg", type);
+ for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+ if (content !== undefined) node.textContent = content;
+ parent.append(node);
+}
+function chart(svg, key, rows) {
+ svg.replaceChildren();
+ const [label,unit] = metrics[key];
+ svg.setAttribute("aria-label", label + "の年次推移");
+ const values = rows.map(r => r[key]).filter(Number.isFinite);
+ if (!values.length) {
+  element(svg,"text",{x:65,y:70},"表示できる数値がありません");
+  return;
+ }
+ const low = Math.min(0,...values);
+ const high = Math.max(low + 1,...values);
+ const x = year => 80 + (year - 2026) * 530 / 29;
+ const y = value => 235 - (value - low) * 200 / (high - low);
+ element(svg,"text",{x:12,y:18,"font-size":14},unit);
+ for (let i=0;i<=4;i++) {
+  const value = low + (high-low)*i/4;
+  element(svg,"line",{x1:80,x2:610,y1:y(value),y2:y(value),stroke:"#dce3e8"});
+  element(svg,"text",{x:72,y:y(value)+5,"text-anchor":"end","font-size":14},fmt.format(value));
+ }
+ for (const year of [2026,2035,2045,2055]) {
+  element(svg,"text",{x:x(year),y:262,"text-anchor":"middle","font-size":14},year);
+ }
+ for (const [policy,color] of Object.entries(policies)) {
+  let path = "";
+  let previous = null;
+  for (const row of rows.filter(r => r.policy === policy)) {
+   if (!Number.isFinite(row[key])) { previous = null; continue; }
+   path += (row.year === previous + 1 ? " L" : " M") + x(row.year) + " " + y(row[key]);
+   previous = row.year;
+  }
+  if (path) element(svg,"path",{d:path,fill:"none",stroke:color,"stroke-width":3});
+ }
+}
+function render() {
+ const selected = Number(growth.value);
+ const rows = payload.annual.filter(r => r.growth === selected);
+ const missing = payload.cases.filter(c => c.growth === selected && !c.available);
+ document.getElementById("coverage").textContent = (missing.length ?
+  missing.map(c => c.policy + (c.reason === "F_REPAY" ? "は" + c.stop_year + "年度の追加償還照合で停止" : "は比較対象外（計算停止または検査未完了）")).join("。") + "。" : "") +
+  "他のリスク・支払条件および未計算の成長率は選択できません。";
+ chart(document.getElementById("chart1"), "real_gdp", rows);
+ chart(document.getElementById("chart2"), "household_income_real", rows);
+}
+render();
+</script>
+</body>
+</html>

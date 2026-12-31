@@ -21,15 +21,95 @@ th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}
 img{max-width:100%;height:auto;display:block;border-radius:8px}figure{margin:0}
 footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}
 @media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.92rem}th,td{padding:8px}header{padding:14px}footer{padding-top:16px}}
-@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}</style>
+@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}
+.policy-overview{margin:1.5rem 0 2rem;padding:clamp(12px,2.5vw,22px);background:#f7f9fb;border:1px solid #d9e1e7;border-radius:8px}
+.policy-overview h2{margin-top:0}
+.policy-overview .overview-table{table-layout:fixed;width:100%;min-width:0;font-size:.94rem;background:#fff}
+.overview-table th,.overview-table td{overflow-wrap:anywhere;word-break:normal}
+.overview-table th:first-child{width:27%;min-width:0}
+.overview-table tbody th{background:#e8eff5}
+.overview-flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0}
+.overview-flow li{position:relative;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center;background:white;border:1px solid #9aaebf;border-radius:6px;padding:10px 8px;margin:0;line-height:1.5;font-size:.92rem}
+.overview-flow li:not(:last-child)::after{content:"→";position:absolute;right:-20px;width:20px;color:#48647a}
+.mechanism-figure{margin:.8rem auto 1rem;max-width:440px}
+.policy-mechanism{display:block;width:100%;height:auto}
+@media(max-width:600px){.overview-flow{grid-template-columns:1fr;gap:19px}.overview-flow li:not(:last-child)::after{content:"↓";right:auto;bottom:-20px;width:auto}.overview-table th:first-child{width:30%}.policy-overview .overview-table{font-size:.88rem}}
+</style>
+<link rel="stylesheet" href="../assets/site-ui-v1.css">
 </head>
 <body>
-<header><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../docs/PolicyComparison.html">施策比較</a><a href="StatusQuo.html">共通経済条件（SQ）</a></nav></header>
+<header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="../compare/index.html">COMPARE</a><a href="../simulate/index.html">SIMULATE</a><a href="../docs/SimulateAdvanced.html">上級</a></nav></header>
 <main>
 <h1 id="ffreedom施策">F（Freedom）施策</h1>
 <p>成長と中間層重視の持続可能な国家システム再設計 ― 短期の消費刺激と長期の投資促進を組み合わせる ―</p>
-<p><strong>Version:</strong> 0.3<br />
-<strong>Last Updated:</strong> 2026-12-12</p>
+<p><strong>Version:</strong> 1.0<br />
+<strong>Last Updated:</strong> 2026-12-31</p>
+<section class="policy-overview" aria-labelledby="施策の全体像">
+<h2 id="施策の全体像">施策の全体像</h2>
+<table class="overview-table">
+<thead><tr><th scope="col">項目</th><th scope="col">基本方針</th></tr></thead>
+<tbody>
+<tr><th scope="row">政策の軸</th><td>自由と責任を基礎に、可処分所得の最大化と持続可能な経済・財政を目指す。</td></tr>
+<tr><th scope="row">税制・財政</th><td>低率単一消費税・広基化・損税解消を進め、移行期の財政負担と増収配分を一体で評価する。</td></tr>
+<tr><th scope="row">社会保障・労働</th><td>所得連動型保険料軽減・現物給付、予防医療、高齢者の就業支援、外国人材受入れと地域共生を組み合わせる。</td></tr>
+<tr><th scope="row">成長・投資</th><td>設備・人材投資の税制優遇、企業の資金活用の透明化、教育国債・給付型奨学金を組み合わせる。</td></tr>
+<tr><th scope="row">移行と見直し</th><td>2035年までの広基化、2036年以降の増収配分開始、2040年のデジタル徴税基盤完成を目標とし、中間評価・危機対応を行う。</td></tr>
+<tr><th scope="row">主な検証論点</th><td>家計負担と所得、供給能力・投資、事業者の純便益、社会保障及び財政の持続性を比較する。</td></tr>
+</tbody>
+</table>
+<h3 id="消費税制の標準移行経路">消費税制の標準移行経路</h3>
+<ol class="overview-flow">
+<li><strong>2027年</strong><span>食料品1%・標準10%</span></li>
+<li><strong>2030年</strong><span>全既存課税品目8%</span></li>
+<li><strong>2033年</strong><span>全既存課税品目5%・広基化開始</span></li>
+<li><strong>2035年</strong><span>広基化完了・5%単一税率</span></li>
+</ol>
+<p>医療・教育・土地・不動産等へ段階的に課税範囲を拡大し、金融取引を除く対象取引を5%に統一する。部門別の施行時期や進捗率は後続の制度設計で定める。2027年の食料品1%は本施策の政策・計算条件として示す。</p>
+<h3 id="広基化後の資源循環と増収配分">広基化後の資源循環と増収配分</h3>
+<figure class="mechanism-figure">
+<svg class="policy-mechanism" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 422" role="img" aria-labelledby="f-mechanism-title f-mechanism-desc">
+<title id="f-mechanism-title">広基化後の事業者側の資源循環と財政側の増収配分</title>
+<desc id="f-mechanism-desc">事業者側では広基化と仕入税額控除整備により損税解消を目指し、純便益と再投資・賃上げ等への活用を検証する。割合は固定しない。財政側では2036年以降を開始目標とし、配分対象増収を追加債務返済50%、中間層還元50%に配分する。両者は同じ財源ではない。</desc>
+<defs><marker id="f-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#48647a"/></marker></defs>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif" fill="#17364e">
+<rect x="1" y="1" width="338" height="202" rx="8" fill="#f2f6f9" stroke="#d9e1e7"/>
+<text x="15" y="24" font-size="14" font-weight="700">事業者側｜資源循環</text>
+<g fill="#fff" stroke="#9aaebf">
+<rect x="16" y="36" width="308" height="35" rx="5"/>
+<rect x="16" y="87" width="308" height="35" rx="5"/>
+<rect x="16" y="138" width="308" height="51" rx="5"/>
+</g>
+<g text-anchor="middle" font-size="13">
+<text x="170" y="58">広基化・仕入税額控除の整備</text>
+<text x="170" y="109">損税解消・税の累積低減を目指す</text>
+<text x="170" y="158">純便益・再投資・賃上げ等を検証</text>
+<text x="170" y="177" font-size="12">活用割合は固定しない</text>
+</g>
+<g stroke="#48647a" stroke-width="1.4" fill="none" marker-end="url(#f-arrow)">
+<path d="M170 71 V84"/><path d="M170 122 V135"/>
+</g>
+<rect x="1" y="215" width="338" height="206" rx="8" fill="#f2f6f9" stroke="#d9e1e7"/>
+<text x="15" y="238" font-size="14" font-weight="700">財政側｜増収配分</text>
+<rect x="16" y="250" width="308" height="53" rx="5" fill="#fff" stroke="#9aaebf"/>
+<text x="170" y="270" text-anchor="middle" font-size="14" font-weight="700">配分対象となる増収</text>
+<text x="170" y="290" text-anchor="middle" font-size="12">2036年以降の配分開始目標</text>
+<g stroke="#48647a" fill="none" stroke-width="1.4">
+<path d="M170 303 V315 H89 V329" marker-end="url(#f-arrow)"/>
+<path d="M170 315 H251 V329" marker-end="url(#f-arrow)"/>
+</g>
+<rect x="16" y="332" width="146" height="66" rx="5" fill="#fff" stroke="#9aaebf"/>
+<rect x="178" y="332" width="146" height="66" rx="5" fill="#fff" stroke="#9aaebf"/>
+<g text-anchor="middle">
+<text x="89" y="358" font-size="19" font-weight="700">50%</text>
+<text x="251" y="358" font-size="19" font-weight="700">50%</text>
+<text x="89" y="379" font-size="13">追加債務返済</text>
+<text x="251" y="379" font-size="13">中間層還元</text>
+</g>
+</g>
+</svg>
+</figure>
+<p>事業者の純便益と政府の配分対象増収は別の概念であり、同一の財源として扱わない。予測超過分との二重還元を防ぎ、重大な危機時は配分の停止・延期を可能とする。返済完了後の移行方針及び配分対象の算定は本文8.2節・9.3節に従う。</p>
+</section>
 <h2 id="1-基本理念">1. 基本理念</h2>
 <p>Freedomとは、自由と責任である。個人の自由と選択を尊重しつつ、社会全体として責任を果たす仕組みを構築する。</p>
 <p>個人の自由を持続的に保障するためには、国家と社会保障制度も持続可能でなければならない。成長の果実を中間層を中心に広く還元し、将来世代の自由を損なわない経済・財政・人口構造を目指す。</p>
@@ -120,7 +200,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 </tr>
 </tbody>
 </table></div>
-<p>2027年の食料品1%は将来の制度変更を想定した政策・計算条件であり、法令成立の事実を示すものではない。部門別の施行時期・進捗率及び具体的な経過措置は後続の制度設計で定める。初期構想の別経路は来歴として区別し、標準実施経路に混在させない。恒久的な複数税率制を最終形とはしない。</p>
+<p>令和8年法律第102号による飲食料品の1%は2027年4月1日〜2029年3月31日に適用されます。Fの正式計算では2027〜2029年度の食料品を1%とします。2027年1〜3月と2029年4〜12月の1%はF独自の計算条件で、法定措置による引下げは重ねて適用しません。 <a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm">国税庁の制度説明</a>。部門別の施行時期・進捗率及び具体的な経過措置は後続の制度設計で定める。初期構想の別経路は来歴として区別し、標準実施経路に混在させない。恒久的な複数税率制を最終形とはしない。</p>
 <h3 id="42-損税解消と資源循環">4.2 損税解消と資源循環</h3>
 <p>事業者が負担してきた控除不能消費税相当額（損税）を、制度によって固定化された経済資源、すなわち「経済的埋蔵金」と位置づける。</p>
 <p>課税ベース拡大と仕入税額控除の整備によって、税の累積や資源配分の歪みを減らし、医療、教育、不動産等の事業活動に活用できる資源を増やすことを目指す。詳細な考え方は <a href="../proposals/Unabsorbed_consumption_tax.html">損税（控除不能消費税相当額）の解消</a> を参照する。</p>
@@ -353,6 +433,9 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <h3 id="93-消費税収の超過分による自動還元">9.3 消費税収の超過分による自動還元</h3>
 <p>消費税収が予想を上回った場合、その超過分の50%を「中間層還元基金」に充当し、社会保険料の軽減に用いる自動還元の仕組みを設ける。</p>
 <p>基準となる予測値、超過分の算定及び確定時点、還元の対象、適用年度を制度化する。通常の税収増を直ちに予測超過とは扱わない。8.2節の増収配分に含まれる超過分は重複して還元せず、同節の配分・危機時の例外・返済完了後の移行方針に従う。</p>
+<h3>Version 1.0実装注記</h3>
+<p>政策本文の税率・給付・配分方針は維持する。比較本線では法定の食料品時限減税との二重減税を避け、2033年5%・2035年までの医療保険給付、教育、住宅賃貸、介護の段階広基化と対象仕入税額控除を接続する。土地・中古建物、免税点240万円の定量接続、法人税付加・超過償却・内部留保、超過分自動還元基金は未接続。保険料軽減T40は本文の最大30〜40%のうち40%の仮定で、窓口3割構想と計算の実効2割近似F20は区別する。</p>
+<p>配分対象増収は広基化分を基礎とする計算上の仮定。現金不足時は50:50の還元・追加償還を繰延べる。Engine v7.0の0%では還付実払いゼロ。2055年度末政府債務はSQより0%で約222.5兆円、−0.5%で約208.7兆円多い。通常起債・借換・追加償還は区別する。危機時停止・延期・再開の政策原則は維持し、具体的な発動条件は後続の制度設計に委ねる。数値及び未接続範囲は<a href="../docs/PolicyComparison.html">施策比較</a>を参照する。</p>
 <h2 id="10-共通計算条件とf施策の評価">10. 共通計算条件とF施策の評価</h2>
 <p>計算期間、初期条件、成長経路、税収の定義、共通経済・財政指標は <a href="StatusQuo.html">Status Quo（SQ）施策</a> を参照する。危機比較には <a href="../docs/CommonRiskEvents.html">SPE 共通リスクイベント</a> を使用し、同一条件でSQその他の施策との差を検証する。</p>
 <p>F施策固有の評価では、低率フラット化と広基化の実施順序、家計還元、年金・医療・教育、設備・人材投資、外国人材受入れ及び移行期の財政負担を識別する。実質GDP、可処分所得・賃金・所得の中央値、ジニ係数、人口維持、財政・危機対応能力を重視し、需要拡大と供給能力の双方を検証する。</p>

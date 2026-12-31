@@ -21,15 +21,24 @@ th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}
 img{max-width:100%;height:auto;display:block;border-radius:8px}figure{margin:0}
 footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}
 @media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.92rem}th,td{padding:8px}header{padding:14px}footer{padding-top:16px}}
-@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}</style>
+@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}
+.ticket-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;counter-reset:ticket-step;padding:0;margin:1.2rem 0}
+.ticket-flow li{counter-increment:ticket-step;position:relative;background:#f2f6f9;border:1px solid #d9e1e7;border-radius:8px;padding:14px;margin:0}
+.ticket-flow strong{display:block;color:#17364e;margin-bottom:.45rem}
+.ticket-flow strong:before{content:counter(ticket-step) ". ";color:#48647a}
+.ticket-flow span{display:block;line-height:1.65}
+.ticket-caution{background:#f2f6f9;border-left:3px solid #9aaebf;padding:12px 16px;color:#17364e}
+@media(max-width:600px){.ticket-flow{grid-template-columns:1fr;gap:8px}.ticket-flow li{padding:12px}}
+</style>
+<link rel="stylesheet" href="../../assets/site-ui-v1.css">
 </head>
 <body>
-<header><nav aria-label="共通ナビゲーション"><a href="../../index.html">SPE トップ</a><a href="../PolicyComparison.html">施策比較</a><a href="../../policies/StatusQuo.html">共通経済条件（SQ）</a></nav></header>
+<header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="../../index.html">SPE トップ</a><a href="../../index.html#施策セット">READ</a><a href="../../compare/index.html">COMPARE</a><a href="../../simulate/index.html">SIMULATE</a><a href="../SimulateAdvanced.html">上級</a></nav></header>
 <main>
 <h1 id="税と円のはなし続き国の借金ってなに">税と円のはなし（続き）―「国の借金」って、なに？</h1>
 <p>小学校高学年〜中学生向けの入口説明です。大人向けの補足は最後にあります。</p>
-<p><strong>Version:</strong> 0.2<br />
-<strong>Last Updated:</strong> 2026-12-12</p>
+<p><strong>Version:</strong> 1.0<br />
+<strong>Last Updated:</strong> 2026-12-27</p>
 <h2 id="前回のおさらい">前回のおさらい</h2>
 <p><a href="TaxCollateral_Otetsudai.html">「お手伝い券で考えてみよう」</a> の続きです。</p>
 <p>先生はお手伝いのお礼に券を配り、学期末に「掃除当番1回のお休み」として、その券を受け取ると約束しました。</p>
@@ -49,7 +58,12 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <p>「1年たったら、借りた券に、お礼の券を少し足して返します」</p>
 </blockquote>
 <p>先生は借りた券を約束した仕事に使い、子はその借用証を持ちます。同じ券を保管してもらうのではありません。ここでは翌年に返された券も次の学期で使えると仮定します。</p>
-<p>国がお金を借りるために発行するしくみが <strong>国債（こくさい）</strong> です。この証に似ています。「お礼の券」にあたるものを <strong>利子（りし）</strong> といいます。</p>
+<ol class="ticket-flow" aria-label="券を借りるときの約束">
+<li><strong>貸す</strong><span>子が先生に券を貸す。</span></li>
+<li><strong>証を受け取る</strong><span>先生が子に借用証を渡す。</span></li>
+<li><strong>返す約束</strong><span>1年後に、借りた券とお礼の券を返す約束。</span></li>
+</ol>
+<p>国がお金を借りるために発行するのが <strong>国債（こくさい）</strong> です。この証に似ています。「お礼の券」にあたるものを <strong>利子（りし）</strong> といいます。</p>
 <h2 id="3-借金と呼ばれる理由">3. 「借金」と呼ばれる理由</h2>
 <p>先生は、借りた券を「あとで返す」と約束しています。</p>
 <p>券を貸した子にとっては、返してもらえるという権利があります。先生にとっては、返す責任があります。</p>
@@ -57,7 +71,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <h2 id="4-先生はどうやって返すの">4. 先生は、どうやって返すの？</h2>
 <p>この教室では、先生は券を作ることができます。返すための券を用意する方法には、券を集めること、新たに借りること、新しい券を作ることなどが考えられます。</p>
 <p>借りる場合は、いま使われていない券を仕事に回し、後で返す約束が生まれます。新しい券を作る場合は、最初から券の数が増えます。これは教室のたとえであり、実際の国の財政・金融の仕組みをすべて説明するものではありません。</p>
-<p>ただし、券を用意できることと、どれだけ作っても問題ないことは別です。</p>
+<p class="ticket-caution"><strong>ただし、券を用意できることと、どれだけ作っても問題ないことは別です。</strong></p>
 <p>お願いできる仕事や交換できるものが増えないのに、券ばかり増えれば、券の価値が下がり、同じものを手に入れるのに必要な券が増えるかもしれません。</p>
 <p>前回の「インフレ」のお話を思い出してください。</p>
 <p>また、現実の国では、政府、日本銀行、銀行などがそれぞれの役割を担っています。政府が先生のように好きなだけお金を作って返せる、という意味ではありません。</p>
@@ -89,7 +103,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <hr />
 <p><strong>前のお話：</strong> <a href="TaxCollateral_Otetsudai.html">税と円のはなし ― お手伝い券で考えてみよう</a></p>
 <p><strong>大人向けの解説：</strong> <a href="TaxCollateral.html">税担保主義の短い説明</a></p>
-<p><strong>財政と経済を比較する論考：</strong> <a href="BetweenGrowthAndDiscipline.html">成長と規律の間で（通常版）</a></p>
+<p><strong>財政と経済を比較する論考：</strong> <a href="BetweenGrowthAndDiscipline_Compact.html">成長と規律の間で（コンパクト版）</a> ／ <a href="BetweenGrowthAndDiscipline.html">通常版</a></p>
 <p><a href="../../index.html">トップへ戻る</a></p>
 </main>
 <footer>SUZUME PolicyCraft Engine</footer>

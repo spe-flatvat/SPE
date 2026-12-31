@@ -21,19 +21,41 @@ th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}
 img{max-width:100%;height:auto;display:block;border-radius:8px}figure{margin:0}
 footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}
 @media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.92rem}th,td{padding:8px}header{padding:14px}footer{padding-top:16px}}
-@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}</style>
+@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}
+.essay-toc{display:block;background:#f2f6f9;border:1px solid #d9e1e7;border-radius:6px;padding:14px 18px;margin:1.25rem 0;line-height:1.65}
+.essay-toc ul{margin:.5rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.essay-toc li{margin:0}
+.essay-related{font-size:.93rem;line-height:1.8}
+.essay-principle{background:#f2f6f9;border-left:3px solid #9aaebf;padding:14px 16px;margin:1.2rem 0;color:#17364e}
+@media(max-width:600px){.essay-toc ul{grid-template-columns:1fr}.essay-toc{padding:12px 14px}.essay-principle{padding:12px}}
+@media print{.essay-toc{display:none}}
+</style>
+<link rel="stylesheet" href="../../assets/site-ui-v1.css">
 </head>
 <body>
-<header><nav aria-label="共通ナビゲーション"><a href="../../index.html">SPE トップ</a><a href="../PolicyComparison.html">施策比較</a><a href="../../policies/StatusQuo.html">共通経済条件（SQ）</a></nav></header>
+<header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="../../index.html">SPE トップ</a><a href="../../index.html#施策セット">READ</a><a href="../../compare/index.html">COMPARE</a><a href="../../simulate/index.html">SIMULATE</a><a href="../SimulateAdvanced.html">上級</a></nav></header>
 <main>
 <h1 id="成長と規律の間で--日本の長期国家設計における政策思想の比較考察">成長と規律の間で ― 日本の長期国家設計における政策思想の比較考察</h1>
 <p>通常版</p>
-<p><strong>Version:</strong> 0.3<br />
-<strong>Last Updated:</strong> 2026-12-12</p>
+<p><strong>Version:</strong> 1.0<br />
+<strong>Last Updated:</strong> 2026-12-27</p>
 <h2 id="要旨">要旨</h2>
 <p>人口減少・高齢化・累積債務という構造的制約の下で、日本の国家の長期的持続を「成長」と「規律」のいずれを軸に設計すべきかを考える。</p>
 <p>本稿では、中下層を受益者に据える設計の可能性と、消費税の性格を主な視角とする。財政の改善が生活基盤の持続を保証するとは限らず、成長を志向する政策にも財政、供給力、制度移行及び政治的実現可能性の問題がある。税を通貨への需要と国家信用を支える「担保に相当する仕組み」として捉える比喩も、取りすぎを戒めつつ必要な信用を維持するための議論の手掛かりとなる。</p>
 <p>この論考の目的は、結論を計算によって追認することではない。異なる政策思想に基づく施策セットを同じ条件に置き、各々の成立条件、強靱性及び限界を検証することにある。</p>
+<nav class="essay-toc" aria-label="目次"><strong>目次</strong>
+<ul>
+<li><a href="#1-国家の持続とは何か">1. 国家の持続とは何か</a></li>
+<li><a href="#2-マクロ指標と生活実感の乖離">2. マクロ指標と生活実感の乖離</a></li>
+<li><a href="#3-異なる国家持続の設計">3. 異なる国家持続の設計</a></li>
+<li><a href="#4-消費税の本質をどう捉えるか">4. 消費税の本質をどう捉えるか</a></li>
+<li><a href="#5-なぜ長期包括的な設計は政策空間に現れにくいのか">5. なぜ長期包括的な設計は政策空間に現れにくいのか</a></li>
+<li><a href="#6-中下層に利益が届く設計と社会的負荷">6. 中下層に利益が届く設計と社会的負荷</a></li>
+<li><a href="#7-比較によって何を確かめるのか">7. 比較によって何を確かめるのか</a></li>
+<li><a href="#8-ではあなた自身はどう考えるのか--成長と規律の均衡を求めて">8. では、あなた自身はどう考えるのか ― 成長と規律の均衡を求めて</a></li>
+<li><a href="#9-終章">9. 終章</a></li>
+</ul>
+</nav>
 <h2 id="1-国家の持続とは何か">1. 国家の持続とは何か</h2>
 <p>人口減少と高齢化が進む社会において、国家をどのように持続させるかという問いは、単なる財政技術の問題ではなく、何を守り、誰の負担を許容するかという政策思想の問題でもある。</p>
 <p>大きく分ければ、低成長や人口減少への対応として、財政規律と負担・給付の調整によって基幹機能を維持しようとする方向と、実体経済の成長なくして生活や財政の持続は成り立たないと考え、広い層の活力と所得の向上を目指す方向がある。前者は将来に引き継ぐ制度の安定性を、後者は制度を支える経済の再生産能力を重視する。</p>
@@ -56,7 +78,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <p>財政規律が需要を過度に抑え、家計の生活基盤に負荷をかける危険はある。しかし「規律型であるから受益が上層に限られる」と設計段階で断定してはならない。負担の変化と緩衝策の効果の双方を検証する必要がある。</p>
 <h3 id="33-f--成長なくして持続なし">3.3 F ― 成長なくして持続なし</h3>
 <p><a href="../../policies/FreedomPolicies.html">F（Freedom）</a> は、自由と責任を基礎に、実体経済の成長と国民の可処分所得の最大化を重視する。</p>
-<p>消費税を5%の単一税率へ引き下げるとともに、医療、教育、不動産等を含む広い課税ベースを形成し、控除不能消費税相当額の問題を解消する構想である。社会保険料の所得連動型軽減、現物給付、教育・人材投資、民間投資の促進を組み合わせる。中間層を中心として幅広い層へ成長の果実を還元することを目指す。</p>
+<p>消費税を5%の単一税率へ引き下げるとともに、医療、教育、不動産等を含み、金融取引を除く広い課税ベースを形成し、控除不能消費税相当額の問題を解消する構想である。社会保険料の所得連動型軽減、現物給付、教育・人材投資、民間投資の促進を組み合わせる。中間層を中心として幅広い層へ成長の果実を還元することを目指す。</p>
 <p>広基化は従来の非課税分野の負担構造を変える。低率化による消費拡大が供給能力を上回る場合や、税収の変化と社会保障・成長投資の支出が財政を圧迫する場合もある。費用や副作用を無視して成長への期待だけで評価することはできない。</p>
 <h3 id="34-nとc3--極端な設計の帰結を探る">3.4 NとC3 ― 極端な設計の帰結を探る</h3>
 <p><a href="../../policies/NobleShiftPolicies.html">N（NobleShift）</a> は、政治的な個別判断に依存しない数値トリガーによる自動調整、資本集中及び自助努力を組み合わせ、2050年の国債新規純発行ゼロを目指す設計である。財政の調整を制度化する合理性と並んで、受益・負担の偏り、行政的な自動処理による責任所在の希薄化、生活基盤や需要の縮小を検証する。</p>
@@ -78,6 +100,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <p>税は政府の財政運営を支えるとともに、納税に用いる通貨への需要を支える仕組みでもある。ここから、税を通貨への需要と国家信用を支える「担保に相当する仕組み」として捉える視点が得られる。</p>
 <p>この考え方は表券主義や現代貨幣理論と接点を持つ。ただし、SPEの税担保という比喩は、特定の学説全体をそのまま採用することを意味しない。法的な担保権、担保資産の差入れ、国債の返済保証を意味するものでもない。国民を国家債務の連帯保証人と位置づける議論とも区別する。</p>
 <p>通貨の信認は税だけで決まるものではない。生産能力、物価、金融政策、期待、対外関係、制度の信頼性など、多くの要素によって支えられる。</p>
+<p class="essay-related">この比喩については <a href="TaxCollateral.html">租税担保構想</a>、<a href="TaxCollateral_Otetsudai.html">お手伝い券</a>、<a href="TaxCollateral_Otetsudai_Kokusai.html">お手伝い券・国債編</a> も参照。</p>
 <h3 id="43-取りすぎも少なすぎも問題となる">4.3 取りすぎも少なすぎも問題となる</h3>
 <p>担保という比喩の実践的な意義は、税が必要十分な水準で機能することを求め、過剰と過少の双方を問題にできる点である。</p>
 <p>税負担が必要以上に大きければ、民間の所得、投資、経済活動を圧迫し、国家の持続を支える基盤を損なう。一方で、税収が著しく不足する場合や制度への信認が低下する場合にも、財政運営、危機対応、通貨の安定に問題が生じ得る。</p>
@@ -132,7 +155,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <p>SPEでは2026〜2055年を基本期間として、共通の経済条件と外部ショックを置き、実質・名目GDP、税収、財政、消費、投資、家計、人口、分配等の指標で比較する。詳しい条件は <a href="../../policies/StatusQuo.html">SQ施策</a> と <a href="../CommonRiskEvents.html">SPE 共通リスクイベント</a> に示す。</p>
 <p>比較の主な論点は、異なる成長経路の下での経済規模と財政の持続性、税・社会保障の変更に伴う家計負担と受益の分布、需要と供給の均衡、過酷な危機からの復旧と資金調達である。成長を重視する政策が供給力を十分に引き出せるか、財政規律を重視する政策が生活保障と経済活力を維持できるかを、各々の政策思想に沿って確かめる。</p>
 <p>独立検算は計算の整合性を確認するものであり、各政策の完全な実装や政策効果の実証とは異なる。モデルの接続範囲、未評価の指標、感度条件及び未収束系列の扱いを明らかにする。</p>
-<p>評価論点は <a href="../PolicyComparison.html">SPE｜施策セットの比較</a> にまとめる。具体的な実計算の数値及び比較上の考察は施策比較文書に2027年1月1日から収載する予定であり、本稿では政策思想と比較論点を扱う。本稿の立場は、計算結果によって唯一の解を宣言することではない。</p>
+<p>評価論点は <a href="../PolicyComparison.html">SPE｜施策セットの比較</a> にまとめる。実計算の数値及び比較上の考察は、検証を経た公開結果を施策比較文書に収載する。本稿では政策思想と比較論点を扱う。本稿の立場は、計算結果によって唯一の解を宣言することではない。</p>
 <p>外部モデルとの相互チェックや専門的な検証も、数値の一致そのものを目的とせず、モデル構造、初期条件、パラメータ、適用範囲の違いを明らかにするために行う。例えば、外部モデルjpfsは、小さな消費税率変更（±2ポイント程度を想定）や政府支出ショックへのマクロ反応を比較する候補と位置づけてきた。人口動態や所得分配の扱い、近似方法、有効な変化幅等が異なる場合は、同じ数値になることを前提としない。大きな制度変更や長期の動学を、小さなショックに対する反応だけで判断しない。この相互チェックの結果は本稿の実計算比較には含めない。</p>
 <p>終末期医療の本人意思など費用に還元できない価値もあり、災害や地政学的リスクの実際の被害・発生時点を計算によって確定することもできない。</p>
 <h2 id="8-ではあなた自身はどう考えるのか--成長と規律の均衡を求めて">8. では、あなた自身はどう考えるのか ― 成長と規律の均衡を求めて</h2>
@@ -159,7 +182,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <p>重要なのは、失敗を常に「想定外」として処理するのではなく、あらかじめ限界と見直し条件を考え、検証可能な形で公開することである。</p>
 <h3 id="85-答えを持つことと答えを固定することは違う">8.5 答えを持つことと、答えを固定することは違う</h3>
 <p>著者自身の選好はある。しかし、その選好は、異なる政策思想を比較から排除する理由にはならない。対立する政策思想も、それぞれの合理性に沿って設計する必要がある。</p>
-<p><strong>自分の答えはある。しかし、自分の答えだけを勝たせる比較にはしない。</strong></p>
+<p class="essay-principle"><strong>自分の答えはある。しかし、自分の答えだけを勝たせる比較にはしない。</strong></p>
 <p>これが、本稿の政策思想上の立場である。</p>
 <h2 id="9-終章">9. 終章</h2>
 <p>成長を軽視した持続策の限界を直視しつつ、成長を軸にした設計の財政、供給、負担、政治的・実務的困難をも冷静に認識する。税負担を通貨・経済・財政の関係から問い直し、制度運営の社会的負荷と受益を比較し、誰を受益者に据えるのかを明確にする。</p>

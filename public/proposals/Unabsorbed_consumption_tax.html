@@ -21,15 +21,24 @@ th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}
 img{max-width:100%;height:auto;display:block;border-radius:8px}figure{margin:0}
 footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}
 @media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.92rem}th,td{padding:8px}header{padding:14px}footer{padding-top:16px}}
-@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}</style>
+@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}
+.tax-flow-figure{margin:1.3rem 0 1.5rem}
+.tax-flow-heading{font-weight:700;color:#17364e;margin-bottom:.5rem}
+.tax-flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px;margin:0 auto}
+.tax-flow{display:block;width:100%;height:auto}
+.tax-flow-figure figcaption{font-size:.9rem;color:#485769;margin:.55rem 0 0;line-height:1.65}
+@media(max-width:600px){.tax-flow-grid{grid-template-columns:minmax(0,1fr);max-width:380px}}
+@media print{.tax-flow-figure{break-inside:avoid}.tax-flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<link rel="stylesheet" href="../assets/site-ui-v1.css">
 </head>
 <body>
-<header><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../docs/PolicyComparison.html">施策比較</a><a href="../policies/StatusQuo.html">共通経済条件（SQ）</a></nav></header>
+<header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="../compare/index.html">COMPARE</a><a href="../simulate/index.html">SIMULATE</a><a href="../docs/SimulateAdvanced.html">上級</a></nav></header>
 <main>
 <h1 id="損税控除不能消費税相当額の解消">損税（控除不能消費税相当額）の解消</h1>
 <p>制度に固定化された経済資源の再循環 ― SPEにおける「経済的埋蔵金」という着想 ―</p>
-<p><strong>Version:</strong> 0.3<br />
-<strong>Last Updated:</strong> 2026-12-12</p>
+<p><strong>Version:</strong> 1.0<br />
+<strong>Last Updated:</strong> 2026-12-27</p>
 <h2 id="1-損税への着目">1. 損税への着目</h2>
 <p>SPE（SUZUME PolicyCraft Engine）では、当初からニュージーランド型のGST（Goods and Services Tax）を参考に、消費税の低率化、税率の統一、課税ベースの拡大を組み合わせる税制改革を構想していた。出発点は消費税5%への減税だけではなく、複雑な税率・非課税区分やインボイス制度に伴う事務負担を軽減することにあった。</p>
 <p>しかし、初期のシミュレーションでは、制度改革による経済効果を十分に説明できなかった。AIとの対話でモデルの前提を再検討する過程で、医療・教育・不動産等における控除不能消費税相当額が、事業活動や経済循環に与える影響に着目した。</p>
@@ -55,12 +64,86 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 </ul>
 <p>低い税率と広い課税ベースは、別々の政策ではなく、税の累積や税制に起因する資源配分の歪みを減らすという設計思想の下で組み合わせる。単一税率を採用するだけでは、残された非課税取引に対応する控除不能額は自動的には解消しない。金融等の非課税取引を残すため、全経済における控除不能額の完全消滅を意味しない。</p>
 <p>ニュージーランドのGSTは広い取引を課税対象とする税制の参考である。ただし、同国にも金融サービスや住宅賃貸等の非課税取引がある。SPEの金融取引を除く広域課税と5%という設計は、同国現行制度をそのまま採用するものではなく、SPE独自の政策構想である。</p>
+<h3 id="金融取引を広基化の対象外とする技術的理由">金融取引を広基化の対象外とする技術的理由</h3>
+<p>金融取引を消費税の広基化において区別する理由は、金融活動に経済的価値がないからではなく、消費税の課税標準となるサービスの対価を個々の取引から切り分けることが難しい場合があるためである。</p>
+<ul>
+<li><strong>元本・資産の移転とサービス対価の区別</strong>：貸付元本や金融資産の売買代金は、その全額が消費に当たるわけではない。これらの取引額に一律に課税すれば、金融サービスの付加価値とは異なる金額を課税対象としてしまう。</li>
+<li><strong>明示されない手数料の把握</strong>：預貸金の金利差や売買価格の差に含まれる仲介サービスの対価は、資金の時間価値、信用リスク等の要素から切り分ける必要がある。明示された手数料とは異なり、個々の利用者に帰属する対価を確定することが難しい。</li>
+<li><strong>仕入税額控除との接続</strong>：金融機関の仲介サービスに係る税額を取引相手ごとに確定できなければ、事業者側で適切に仕入税額を控除することも難しく、税の累積を防ぐ仕組みが複雑になる。</li>
+<li><strong>高速・大量の株式取引への対応</strong>：金融取引を一律に課税対象に含める場合、秒単位、さらにはミリ秒単位で大量の売買が行われる株式市場の高頻度取引（HFT）も対象範囲に入る。短時間に同じ金融資産が繰り返し売買される中で、個々の約定について取引額とサービス対価を区別し、課税額・控除の可否を清算・決済記録と整合させる必要がある。取引量だけで課税が不可能になるわけではないが、通常の消費税の仕組みを適用する場合には制度・システム双方の設計と運営に大きな負荷が生じ得る。</li>
+</ul>
+<p>一方、明示された手数料等はサービス対価として把握しやすく、消費税を課すことが技術的に不可能なわけではない。F施策における金融サービスの具体的な取扱いは、施策本文のとおり制度細目の設計に委ねる。</p>
+<p>金融取引そのものへの課税とは別に、利子・配当・譲渡益等の金融所得を課税対象とする方法がある。これは取引の元本や売買代金ではなく所得に着目する税制であり、消費税による課税とは目的・仕組みが異なる。金融取引を広基化から除外することは、金融所得課税の新設・強化を自動的に意味しない。具体的な金融所得の課税方針は各施策本文に委ねる。</p>
 <h2 id="5-経済循環への伝達経路">5. 経済循環への伝達経路</h2>
 <h3 id="51-税制変更と事業者の負担">5.1 税制変更と事業者の負担</h3>
 <p>従来非課税だった取引を課税対象とすることで、対応する課税仕入れの税額のうち制度上控除可能となる部分が生じる。税率の低率化による仕入れ価格への影響も考慮する。</p>
 <p>例えば、税抜100万円の課税仕入れに10%の消費税がかかり、全額が非課税売上げに対応する場合、その仕入税額10万円は原則として控除できない。税率を5%に変更し、売上げを課税取引とする制度へ移行した場合、所定の要件を満たす仕入税額5万円は控除の対象となり得る。</p>
 <p>ただし、改革後には売上げにも消費税が課される。実際の利益、利用者の負担及び国庫の税収は、価格設定、売上構成、診療報酬・授業料等の制度、仕入れ及び税額控除の条件などにも依存する。この例は仕入税額控除の違いを示すもので、10万円がそのまま企業に還流するという試算ではない。</p>
 <p>同じ税抜仕入100万円について、旧非課税売上150万円と仮定した単純例を比較する（単位：万円、他の費用・補てん・控除調整等なし、全額控除可能と仮定）。</p>
+<figure class="tax-flow-figure">
+<div class="tax-flow-heading">利用者価格を据え置いた場合の資金の流れ</div>
+<div class="tax-flow-grid">
+<svg class="tax-flow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 354" role="img" aria-labelledby="tax-old-title tax-old-desc">
+<title id="tax-old-title">旧｜非課税売上</title>
+<desc id="tax-old-desc">利用者支払150万円、税込仕入110万円（仕入税額10万円）、仕入税額控除0万円、当該事業者の納付額0万円、残る差額40万円。他の費用控除前。</desc>
+<defs><marker id="tax-old-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#48647a"/></marker></defs>
+<rect x="1" y="1" width="338" height="352" rx="8" fill="#f2f6f9" stroke="#d9e1e7"/>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif" fill="#17364e" text-anchor="middle">
+<text x="170" y="25" font-size="15" font-weight="700">旧｜非課税売上</text>
+<rect x="90" y="39" width="160" height="35" rx="5" fill="#fff" stroke="#9aaebf"/>
+<text x="170" y="61" font-size="14" font-weight="600">利用者</text>
+<path d="M170 75 V110" fill="none" stroke="#48647a" stroke-width="1.5" marker-end="url(#tax-old-arrow)"/>
+<text x="181" y="96" font-size="13" text-anchor="start">支払 150万円</text>
+<rect x="18" y="115" width="304" height="72" rx="5" fill="#fff" stroke="#9aaebf"/>
+<text x="170" y="135" font-size="14" font-weight="700">事業者</text>
+<text x="170" y="155" font-size="13">売上げは非課税</text>
+<text x="170" y="175" font-size="13" font-weight="600">仕入税額控除 0万円</text>
+<path d="M91 187 V213" fill="none" stroke="#48647a" stroke-width="1.5" marker-end="url(#tax-old-arrow)"/>
+<path d="M249 187 V215" fill="none" stroke="#9aaebf" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="12" y="218" width="158" height="68" rx="5" fill="#fff" stroke="#9aaebf"/>
+<rect x="178" y="218" width="150" height="68" rx="5" fill="#fff" stroke="#9aaebf"/>
+<text x="91" y="238" font-size="13" font-weight="700">仕入先</text>
+<text x="91" y="257" font-size="13">税込仕入 110万円</text>
+<text x="91" y="275" font-size="12">うち税額 10万円</text>
+<text x="253" y="238" font-size="13" font-weight="700">税の納付</text>
+<text x="253" y="257" font-size="12">当該事業者</text>
+<text x="253" y="275" font-size="13">0万円</text>
+<rect x="12" y="300" width="316" height="41" rx="5" fill="#e8eff5" stroke="#9aaebf"/>
+<text x="170" y="316" font-size="12">事業者の差額（他の費用控除前）</text>
+<text x="170" y="333" font-size="15" font-weight="700">40万円</text>
+</g></svg>
+<svg class="tax-flow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 354" role="img" aria-labelledby="tax-new-title tax-new-desc">
+<title id="tax-new-title">新｜5%課税・価格据置</title>
+<desc id="tax-new-desc">利用者支払150万円、税込仕入105万円（仕入税額5万円）、仕入税額控除5万円、当該事業者の納付額約2.14万円、残る差額約42.86万円。他の費用控除前。</desc>
+<defs><marker id="tax-new-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#48647a"/></marker></defs>
+<rect x="1" y="1" width="338" height="352" rx="8" fill="#f2f6f9" stroke="#d9e1e7"/>
+<g font-family="system-ui,-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif" fill="#17364e" text-anchor="middle">
+<text x="170" y="25" font-size="15" font-weight="700">新｜5%課税・価格据置</text>
+<rect x="90" y="39" width="160" height="35" rx="5" fill="#fff" stroke="#9aaebf"/>
+<text x="170" y="61" font-size="14" font-weight="600">利用者</text>
+<path d="M170 75 V110" fill="none" stroke="#48647a" stroke-width="1.5" marker-end="url(#tax-new-arrow)"/>
+<text x="181" y="96" font-size="13" text-anchor="start">支払 150万円</text>
+<rect x="18" y="115" width="304" height="72" rx="5" fill="#fff" stroke="#9aaebf"/>
+<text x="170" y="135" font-size="14" font-weight="700">事業者</text>
+<text x="170" y="155" font-size="13">売上げは5%課税</text>
+<text x="170" y="175" font-size="13" font-weight="600">仕入税額控除 5万円</text>
+<path d="M91 187 V213" fill="none" stroke="#48647a" stroke-width="1.5" marker-end="url(#tax-new-arrow)"/>
+<path d="M249 187 V213" fill="none" stroke="#48647a" stroke-width="1.5" marker-end="url(#tax-new-arrow)"/>
+<rect x="12" y="218" width="158" height="68" rx="5" fill="#fff" stroke="#9aaebf"/>
+<rect x="178" y="218" width="150" height="68" rx="5" fill="#fff" stroke="#9aaebf"/>
+<text x="91" y="238" font-size="13" font-weight="700">仕入先</text>
+<text x="91" y="257" font-size="13">税込仕入 105万円</text>
+<text x="91" y="275" font-size="12">うち税額 5万円</text>
+<text x="253" y="238" font-size="13" font-weight="700">税の納付</text>
+<text x="253" y="257" font-size="12">当該事業者</text>
+<text x="253" y="275" font-size="13">約2.14万円</text>
+<rect x="12" y="300" width="316" height="41" rx="5" fill="#e8eff5" stroke="#9aaebf"/>
+<text x="170" y="316" font-size="12">事業者の差額（他の費用控除前）</text>
+<text x="170" y="333" font-size="15" font-weight="700">約42.86万円</text>
+</g></svg>
+</div>
+<figcaption>本文の単純例に基づく概念図。青い矢印は支払の向き、点線は納付額0を示す。地域・分野別の実測値やシミュレーション結果ではない。表示する差額は純利益・再投資額ではない。</figcaption>
+</figure>
 <div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table class="wide">
 <thead>
 <tr class="header">
@@ -109,6 +192,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 </tr>
 </tbody>
 </table></div>
+<p>利用者価格を150万円に据え置くケースでは、事業者の売上と仕入・納付の差額は、旧制度の150－110－0＝40万円から、新制度の150－105－約2.14＝約42.86万円となる。</p>
 <p>価格設定によって利用者負担と事業者の差額が変わる。差額は他の費用控除前であり純利益・再投資額ではない。取引連鎖の税額も全国税収ではない。</p>
 <h3 id="52-再投資賃上げへの活用">5.2 再投資・賃上げへの活用</h3>
 <p>負担構造の改善によって新たに利用可能となる資金を、例えば以下の用途へ再配分することを想定する。</p>
@@ -191,6 +275,10 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <li>国税庁：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6209.htm">非課税と不課税の違い</a></li>
 <li>国税庁：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6451.htm">仕入税額控除の対象となるもの</a></li>
 <li>New Zealand Inland Revenue：<a href="https://www.ird.govt.nz/gst/charging-gst/exempt-supplies">Exempt supplies</a>（ニュージーランドGSTの非課税取引）</li>
+<li>IMF：<a href="https://www.elibrary.imf.org/view/journals/002/2018/363/article-A001-en.xml">Towards a Sustainable Tax System（Financial Services, §44–45）</a></li>
+<li>OECD：<a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2010/10/choosing-a-broad-base-low-rate-approach-to-taxation_g1g114d4/9789264091320-en.pdf">Choosing a Broad Base – Low Rate Approach to Taxation（§3.4）</a></li>
+<li>米国証券取引委員会（SEC）：<a href="https://www.sec.gov/divisions/marketreg/Algo_Trading_Report_2020.pdf">Report to Congress on Algorithmic Trading（2020、High Frequency Trading）</a></li>
+<li>国際決済銀行（BIS）：<a href="https://data.bis.org/help/glossary?item=High-frequency+trading+%28HFT%29">High-frequency trading（HFT）</a></li>
 </ul>
 <p><a href="../index.html">トップへ戻る</a></p>
 </main>

@@ -21,15 +21,23 @@ th{background:#e8eff5;color:#17364e}tbody tr:nth-child(even){background:#f8fafb}
 img{max-width:100%;height:auto;display:block;border-radius:8px}figure{margin:0}
 footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:#485769}
 @media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:18px 14px}table{font-size:.92rem}th,td{padding:8px}header{padding:14px}footer{padding-top:16px}}
-@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}</style>
+@media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}
+.essay-policy-table table{min-width:0;width:100%;table-layout:fixed}
+.essay-policy-table th:first-child{width:29%}
+.essay-policy-table th,.essay-policy-table td{overflow-wrap:anywhere}
+.essay-related{font-size:.93rem;line-height:1.8}
+.essay-principle{background:#f2f6f9;border-left:3px solid #9aaebf;padding:14px 16px;margin:1.2rem 0;color:#17364e}
+@media(max-width:600px){.essay-policy-table th:first-child{width:34%}.essay-policy-table th,.essay-policy-table td{padding:8px}.essay-principle{padding:12px}}
+</style>
+<link rel="stylesheet" href="../../assets/site-ui-v1.css">
 </head>
 <body>
-<header><nav aria-label="共通ナビゲーション"><a href="../../index.html">SPE トップ</a><a href="../PolicyComparison.html">施策比較</a><a href="../../policies/StatusQuo.html">共通経済条件（SQ）</a></nav></header>
+<header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="../../index.html">SPE トップ</a><a href="../../index.html#施策セット">READ</a><a href="../../compare/index.html">COMPARE</a><a href="../../simulate/index.html">SIMULATE</a><a href="../SimulateAdvanced.html">上級</a></nav></header>
 <main>
 <h1 id="成長と規律の間で--コンパクト版">成長と規律の間で ― コンパクト版</h1>
 <p>日本の長期国家設計における政策思想の比較考察</p>
-<p><strong>Version:</strong> 0.3<br />
-<strong>Last Updated:</strong> 2026-12-12</p>
+<p><strong>Version:</strong> 1.0<br />
+<strong>Last Updated:</strong> 2026-12-27</p>
 <h2 id="要旨">要旨</h2>
 <p>人口減少・高齢化・財政制約の下で、日本の国家の持続を「成長」と「規律」のどちらを軸に設計するのか。SPE（SUZUME PolicyCraft Engine）は、異なる政策思想を共通条件で比較し、その成立条件と限界を確かめるための政策シミュレーション基盤である。</p>
 <p>誰に受益が届くのか、税をどのように捉えるのか、社会全体でどのような制度運営負荷を引き受けるのかを、数値と価値判断に分けて考える。本稿は政策の優劣を一つの数字で断定しない。</p>
@@ -37,7 +45,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <p>企業収益や平均所得の改善が、幅広い生活者の購買力の改善と一致するとは限らない。物価と所得の関係、資産と労働所得、所得分布によって同じ経済変化の受け止めは異なる。</p>
 <p>SPEではGDPや財政収支に加えて、実質賃金・所得中央値、階層別の可処分所得、分配、社会保障、人口の持続性を評価する。平均値だけで好況・停滞を判断しない。</p>
 <h2 id="2-異なる政策セット">2. 異なる政策セット</h2>
-<div class="table-scroll" role="region" aria-label="表（横にスクロールできます）" tabindex="0"><table>
+<div class="table-scroll essay-policy-table" role="region" aria-label="施策の主な思想と制度" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>施策</th>
@@ -71,10 +79,11 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <p>R4はN3が行き詰まった場合の条件付き再生構想である。N3→R4→C3の転換経路を含め、具体的な出口条件・移行年次には検討が必要であり、現段階の制度比較・計算対象には加えない。</p>
 <p>各施策の思想を安易に折衷しない。例えば、N3の消費税20%目標を計算結果の都合で12%に変更すれば、規律型の制度経路そのものが失われかねない。政策目的と実施経路を区別する。</p>
 <h2 id="3-消費税と担保に相当するという比喩">3. 消費税と「担保に相当する」という比喩</h2>
-<p>消費税は各取引段階で課税し、仕入税額を控除する「控除付き取引税」と捉えることができる。税率だけでなく課税ベース、非課税、控除の設計が経済資源の配分と負担に影響する。</p>
+<p>消費税は各取引段階で課税し、仕入税額を控除する「控除付き取引税」と捉えることができる。税率だけでなく課税ベース、非課税、控除の設計が経済資源の配分と負担に影響する。 控除不能額の仕組みは<a href="../../proposals/Unabsorbed_consumption_tax.html">損税解消</a>で詳しく扱う。</p>
 <p>通貨の側から見れば、税をその通貨で納めるという仕組みは通貨への需要を支える一つの要因である。税を通貨と国家信用を支える「担保に相当する仕組み」として考えることは、税の取りすぎも少なすぎも問題となり得るという議論につながる。</p>
 <p>たとえば、先生が配る券を後で掃除当番の代わりに受け取ると約束する教室を考える。その券には受け取ってもらえる用途がある。配る量、回収する量、交換できる財やサービスの関係を考える必要がある。</p>
 <p>ただし、これは通貨への需要の一側面を説明する比喩であり、法的な担保権や国債の返済保証ではない。通貨価値は税だけでは決まらず、供給力、物価、金利、金融政策、対外関係、信認等にも依存する。</p>
+<p class="essay-related">関連論考：<a href="TaxCollateral.html">租税担保構想</a> ／ <a href="TaxCollateral_Otetsudai.html">お手伝い券</a> ／ <a href="TaxCollateral_Otetsudai_Kokusai.html">お手伝い券・国債編</a>。</p>
 <p>低率・広ベースの改革は有力な設計方向となり得るが、逆進性や非課税分野の負担変化を考慮しなければならない。税収の対名目GDP比30%はSPE共通の政策再検討基準（<a href="../../policies/StatusQuo.html">SQ施策</a>）であり、税収や税率を機械的に制限する上限ではない。</p>
 <h2 id="4-制度の負荷と中下層への還元">4. 制度の負荷と中下層への還元</h2>
 <p>中下層の生活を支えるには、所得連動型の社会保険料軽減、現物給付、人材投資等を組み合わせ、負担と受益の関係を明らかにする必要がある。</p>
@@ -89,12 +98,12 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 <h2 id="6-同じ条件で比較する">6. 同じ条件で比較する</h2>
 <p><a href="../../policies/StatusQuo.html">共通経済条件</a> と <a href="../CommonRiskEvents.html">共通リスクイベント</a> に基づき、2026〜2055年を基本期間として各政策を比較する。</p>
 <p>経済成長と財政の持続性、所得階層別の受益・負担、需要と供給能力、危機時の復旧・資金調達を比較する。政策の意図する効果がどこまで実現し、どのような条件で限界に達するかを確かめる。</p>
-<p>評価論点は <a href="../PolicyComparison.html">施策セットの比較</a> にまとめる。具体的な実計算の数値及び比較上の考察は施策比較文書に2027年1月1日から収載する予定であり、本稿では政策思想と比較論点を扱う。モデルの実装範囲、前提及び評価不能な指標を明確にし、計算結果を政策の完全な実証と混同しない。</p>
+<p>評価論点は <a href="../PolicyComparison.html">施策セットの比較</a> にまとめる。実計算の数値及び比較上の考察は、検証を経た公開結果を施策比較文書に収載する。本稿では政策思想と比較論点を扱う。モデルの実装範囲、前提及び評価不能な指標を明確にし、計算結果を政策の完全な実証と混同しない。</p>
 <p>外部モデル（例：jpfs）は小さな税率・政府支出ショックへのマクロ反応を相互チェックする候補であり、長期の大幅な制度改革の妥当性をそのまま保証するものではない。相互チェックの結果は今回の比較に含めない。災害の発生・被害規模や、人生の最終段階における本人意思のような価値を、数値だけで決めることはできない。</p>
 <h2 id="7-著者の暫定解--均衡政策主義">7. 著者の暫定解 ― 均衡政策主義</h2>
 <p>著者は、成長を主軸に中下層を含む幅広い層の生活基盤を持続させる方向（F）を第一に考える。ただし財政規律を否定しない。財政均衡を絶対化することも、財政赤字を無条件に容認することもせず、税負担、政府支出、財政収支、通貨の信認の間に条件に応じた均衡を求める。これを便宜的に「均衡政策主義」と呼ぶ。</p>
 <p>成長型にも移行期の財政負担、供給制約や逆進性への対応という代償がある。所得や実質賃金が持続的に改善しない、分配が悪化する、物価や金利が不安定化するなら、考えを改めなければならない。</p>
-<p><strong>自分の答えはある。しかし、自分の答えだけを勝たせる比較にはしない。</strong></p>
+<p class="essay-principle"><strong>自分の答えはある。しかし、自分の答えだけを勝たせる比較にはしない。</strong></p>
 <p>異なる政策思想を、それぞれの合理性に沿って設計し、同じ条件で成立条件と破綻条件を検証する。これがSPEの目的である。</p>
 <hr />
 <p>本資料は思考実験に基づく論考であり、計算結果は将来予測や政策の採用を保証するものではない。</p>

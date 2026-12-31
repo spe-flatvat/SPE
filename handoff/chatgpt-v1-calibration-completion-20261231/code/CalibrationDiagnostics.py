@@ -40,14 +40,41 @@ def main():
     ledger = pd.read_csv(args.verified_sq_run / "Opening_BS_Native.csv")
     totals = ledger.groupby(["stage", "instrument"], as_index=False)[
         ["model_asset", "model_liability", "attributed_liability", "observation_added"]
-    ].sum()
+    ].sum(min_count=1)
     totals["asset_less_attributed_liability"] = totals.model_asset - totals.attributed_liability
     totals["status"] = "COUNTERPART_SCOPE"
     totals.loc[totals.instrument.eq("OTHER"), "status"] = "OTHER_COMPOSITE_UNMAPPED"
     totals.to_csv(args.output / "Opening_Accounts.csv", index=False)
+    stock_columns = ["model_asset", "model_liability", "attributed_liability"]
+    snapshots = ledger.set_index(["stage", "sector", "instrument"])[stock_columns]
+    base_close = snapshots.loc["2026_CLOSE_SETTLED"].sort_index()
+    next_open = snapshots.loc["2027_OPENING_COMMITTED"].sort_index()
+    pd.testing.assert_frame_equal(base_close, next_open, check_exact=True)
+    (next_open - base_close).reset_index().to_csv(
+        args.output / "Anchor_Roll_Residuals.csv", index=False
+    )
 
     kernel = pd.read_csv(args.verified_sq_run / "Kernel_ON_Annual.csv").set_index("year")
     a = kernel.loc[2026]
+    scopes = {
+        "HH": "households incl. unincorporated enterprises; verify SNA split",
+        "NFC": "nonfinancial corporations; verify intra-sector consolidation",
+        "FIN": "financial corporations; map BOJ banks, insurers and other finance",
+        "GOV": "government model scope; remove intragovernmental items when consolidating",
+        "SS": "social security funds; sub-sector of SNA general government",
+        "NPISH": "nonprofit institutions serving households",
+        "ROW": "rest of world; reverse perspective for resident external accounts",
+        "UNID": "model balancing scope; no SNA institutional-sector equivalent",
+        "CLR": "model clearing scope; no SNA institutional-sector equivalent",
+    }
+    sector_rows = [
+        (sector, scope, a[f"NL_{sector}"], a[f"NW_{sector}"], a[f"DEP_{sector}"])
+        for sector, scope in scopes.items()
+    ]
+    pd.DataFrame(sector_rows, columns=[
+        "sector", "statistical_mapping_limit", "anchor_net_lending",
+        "anchor_net_worth", "anchor_close_deposits"
+    ]).to_csv(args.output / "Anchor_Sector_Flows.csv", index=False)
     source = "https://www.esri.cao.go.jp/jp/sna/menu.html"
     stock = ("https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/"
              "2024/sankou/pdf/point_stock20260120.pdf")

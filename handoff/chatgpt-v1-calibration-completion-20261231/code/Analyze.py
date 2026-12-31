@@ -52,6 +52,7 @@ def main():
         (args.runtime, case, policy, end, False)
         for case, policy, end in [
             ("PRICE_ONLY_N3", "N3", 2075), ("EXPORT_ONLY_N3", "N3", 2075),
+            ("PRICE_TRADE_RETRY_N3", "N3", 2075),
             *((f"PRICE_TRADE_{p}", p, 2075) for p in ("SQ", "F", "N3")),
             *((f"PRICE_TRADE30_{p}", p, 2056) for p in ("SQ", "F", "N3")),
         ]
@@ -61,6 +62,7 @@ def main():
             (args.import_runtime, case, policy, end, False)
             for case, policy, end in [
                 ("TRADE_ONLY_N3", "N3", 2075), ("IMPORT_OFF_SQ", "SQ", 2030),
+                ("INTEGRATED_RETRY_N3", "N3", 2075),
                 *((f"INTEGRATED_{p}", p, 2075) for p in ("SQ", "F", "N3")),
                 *((f"INTEGRATED30_{p}", p, 2056) for p in ("SQ", "F", "N3")),
             ]
@@ -126,8 +128,19 @@ def main():
                 raw_index.append((runtime.name, case, path.relative_to(runtime).as_posix(), size, sha))
 
     combined = pd.concat(annual.values()).reset_index()
-    combined.to_csv(out / "Annual.csv", index=False, float_format="%.12g")
-    n3 = combined.loc[combined.policy.eq("N3")].copy()
+    for policy, rows in combined.groupby("policy"):
+        rows.to_csv(out / f"Annual_{policy}.csv", index=False, float_format="%.12g")
+    n3_columns = [
+        "case", "year", "real_gdp", "price_level", "EX_order_nominal", "exports_nominal",
+        "imports_nominal", "current_export_cash", "export_old_recovery", "export_new_unpaid",
+        "private_wage", "private_employer", "NFC_CFC_cash", "os_nfc", "entrepreneurial_profit",
+        "tax_current_paid", "property_cash_paid", "deposits_open", "deposits_close",
+        "F_IF", "other_accrual_cash_bridge", "D_nfc_cash_gap", "underwriting_operating_cash",
+        "screening_cash_bridge_residual", "screening_reason", "screening_debt", "screening_limit",
+        "credit_demand", "credit_approval", "credit_execution", "scheduled_principal",
+        "principal_paid", "firm_investment", "capital_open", "capital_close", "capacity",
+    ]
+    n3 = combined.loc[combined.policy.eq("N3"), n3_columns].copy()
     changes = ("underwriting_operating_cash", "os_nfc", "other_accrual_cash_bridge",
                "D_nfc_cash_gap", "screening_cash_bridge_residual")
     for field in changes:
@@ -143,7 +156,18 @@ def main():
 
     factors = ["NEW50_N3", "PRICE_ONLY_N3", "EXPORT_ONLY_N3", "INV_ONLY_N3"]
     if set(factors) <= annual.keys():
-        control, price, export, both = (annual[case].select_dtypes("number") for case in factors)
+        key_years = [2057, 2058, 2059, 2060, 2075]
+        n3.loc[n3.case.isin(factors) & n3.year.isin(key_years)].to_csv(
+            out / "N3_Key_Years.csv", index=False, float_format="%.12g"
+        )
+        fields = [
+            "real_gdp", "price_level", "exports_real", "exports_nominal", "current_export_cash",
+            "export_old_recovery", "export_new_unpaid", "private_wage", "private_employer",
+            "os_nfc", "entrepreneurial_profit", "F_IF", "D_nfc_cash_gap", "nfc_operating_cash",
+            "credit_demand", "credit_approval", "credit_execution", "principal_paid",
+            "firm_investment", "capital_close", "capacity",
+        ]
+        control, price, export, both = (annual[case][fields] for case in factors)
         effect = {
             "price_at_base_export": price - control,
             "export_at_base_price": export - control,
@@ -175,6 +199,20 @@ def main():
         out / "Period_Checks.csv", index=False
     )
 
+    retries = []
+    for case in ("PRICE_TRADE", "INTEGRATED"):
+        original, retry = f"{case}_N3", f"{case}_RETRY_N3"
+        if not {original, retry} <= annual.keys():
+            continue
+        for field in ("real_gdp", "price_level", "credit_execution", "nfc_operating_cash",
+                      "firm_investment", "capital_close"):
+            a, b = annual[original][field].align(annual[retry][field], join="inner")
+            retries.append((case, field, len(a), (a - b).abs().max()))
+    if retries:
+        pd.DataFrame(retries, columns=["family", "field", "rows", "max_abs_difference"]).to_csv(
+            out / "Solver_Retry_Checks.csv", index=False
+        )
+
     if "IMPORT_OFF_SQ" in annual:
         control = rows_for(args.prior_runtime_root / "finalrun", "NEW50_SQ")
         off = rows_for(args.import_runtime, "IMPORT_OFF_SQ")
@@ -191,13 +229,19 @@ def main():
             out / "Import_Off_Checks.csv", index=False
         )
 
+    comparison_columns = [
+        "real_gdp", "nominal_gdp", "price_level", "market_consumption", "exports_real",
+        "imports_model_volume", "import_share", "firm_investment", "credit_demand",
+        "credit_approval", "credit_execution", "capital_close", "capacity",
+        "utilization_pct", "desired_over_capacity", "nfc_operating_cash",
+    ]
     deltas = []
     for policy in ("SQ", "F", "N3"):
-        baseline = annual[f"NEW50_{policy}"].select_dtypes("number")
+        baseline = annual[f"NEW50_{policy}"][comparison_columns]
         for family in ("PRICE_TRADE", "INTEGRATED"):
             case = f"{family}_{policy}"
             if case in annual:
-                delta = annual[case].select_dtypes("number") - baseline
+                delta = annual[case][comparison_columns] - baseline
                 deltas.append(delta.assign(case=case, policy=policy))
     if deltas:
         pd.concat(deltas).reset_index().to_csv(out / "Annual_Differences.csv", index=False, float_format="%.12g")

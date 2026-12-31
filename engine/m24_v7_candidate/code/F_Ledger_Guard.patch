@@ -1,0 +1,12 @@
+--- a/AgentYear.py
++++ b/AgentYear.py
+@@ -1202,6 +1202,9 @@
+                 if os.getenv("SPE_F_REPAY_FUNDABLE") != "LEDGER":
+                     raise ValueError("SPE_F_REPAY_FUNDABLE must be LEDGER or unset")
+                 f_repay_cash = max(0., float(state.led.A["GOV"]["DEP"]))
++                # The memo ledger already contains the scheduled amount.
++                if f_repay > f_repay_cash + TOL:
++                    raise ValueError(("F_REPAY_MEMO_REALLOCATION_REQUIRED", year, f_repay, f_repay_cash))
+                 f_repay = REB.repay_due = max(0., min(f_repay, f_repay_cash))
+             red_quote = None
+             if surplus_months is not None:

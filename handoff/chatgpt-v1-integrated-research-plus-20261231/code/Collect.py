@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
@@ -48,7 +49,11 @@ def collect(run):
     claims = pd.read_csv(run / "Claim_Roll.csv")
     opening = pd.read_csv(run / "Opening_Counterpart_Checks.csv")
     journal = pd.read_csv(run / "External_Finance_Journal.csv")
+    balances = pd.read_csv(run / "Balance_Sheets.csv")
+    deposits = balances[balances.instrument.eq("DEP") & balances.year.isin(k.index)]
     checks = {
+        "nonnegative_deposits": ((-deposits.close_asset).clip(lower=0).max(), 1e-8),
+        "bank_reserve_residual": (c.bank_reserve_close_residual.abs().max(), 1e-8),
         "quantity_identity": ((k.real_volume - desired_executable.clip(upper=k.capacity)).abs().max(), 1e-8),
         "external_journal_residual": (journal.residual.abs().max(), 1e-8),
         "solver_residual": (residual.max(), 1e-8),
@@ -71,7 +76,7 @@ def collect(run):
 
 def main():
     parser = argparse.ArgumentParser()
-    for name in ("runtime", "claude", "work", "delivery"):
+    for name in ("runtime", "claude", "work", "official_annual", "delivery"):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
     data = args.delivery / "data"
@@ -80,10 +85,29 @@ def main():
     historical = claude[claude.version.isin(["V1", "BOTH"])].copy()
     historical.loc[historical.version.eq("V1") & historical.year.gt(2055), "version"] = "V1EXT"
     historical = historical.rename(columns={"borrow_executed": "credit_execution"})
-    tables = [historical]
+    v1 = pd.read_csv(args.official_annual)
+    v1 = v1[v1.arm.eq("FINAL50") & v1.case.str.startswith("GM_CP_P_")].copy()
+    v1["policy"] = v1.case.str.removeprefix("GM_CP_P_")
+    assert set(v1.policy) == {"SQ", "F", "N3"} and len(v1) == 90
+    v1["version"] = "OFFICIAL"
+    v1["real_gdp"] = v1.gdp
+    v1["utilization_pct"] = 100 * v1.gdp / v1.capacity
+    v1["firm_investment_real"] = v1.firm_formation
+    official = v1[["version", "policy", "year", "real_gdp", "capacity", "utilization_pct",
+                   "firm_investment_real", "export_claim"]]
+    tables = [official, historical]
     checks = []
     index = []
+    for run in sorted((args.runtime / "runs").glob("X_*")):
+        for p in sorted(run.glob("*.csv")):
+            b = p.read_bytes()
+            stored = args.delivery / "raw" / run.name / p.name
+            if stored.exists() and stored.read_bytes() != b:
+                raise ValueError(f"Raw delivery mismatch: {stored}")
+            custody = "staged_for_GitHub" if stored.exists() else "runtime_only"
+            index.append((run.name, p.name, len(b), hashlib.sha256(b).hexdigest(), custody))
     paths = {}
+    supply = []
     for policy in ("SQ", "F", "N3"):
         work = pd.read_csv(args.work / f"data/Annual_{policy}.csv")
         work = work[work.case.eq(f"INTEGRATED_{policy}")].assign(version="WORK")
@@ -92,14 +116,22 @@ def main():
         for end in (2056, 2075):
             case = f"X_INT{end}_{policy}"
             run = args.runtime / "runs" / case
-            for path in sorted(run.glob("*.csv")):
-                b = path.read_bytes()
-                index.append((case, path.name, len(b), hashlib.sha256(b).hexdigest()))
             if not (run / "Kernel_ON_Annual.csv").exists():
                 checks.append((case, "requested_end_year", None, end, "NO_ANNUAL_TABLE"))
                 continue
             annual, metrics = collect(run)
             paths[policy, end] = run
+            k = read(run, "Kernel_ON_Annual").loc[2027:]
+            pieces = pd.DataFrame({
+                "labor": .65 * np.log(k.capacity_labor_index),
+                "technology": np.log(k.capacity_technology),
+                "capital_after_damage": .35 * np.log(k.capital_open - k.b10_damage),
+                "disruption": np.log(k.capacity_disruption),
+            })
+            decomposition = pieces.diff()
+            decomposition["log_capacity_change"] = np.log(k.capacity).diff()
+            decomposition["unexplained"] = decomposition.log_capacity_change - decomposition[list(pieces)].sum(axis=1)
+            supply.append(decomposition.reset_index().assign(case=case))
             observed = annual.year.to_list()
             checks.append((case, "requested_end_year", observed[-1] if observed else None, end,
                            "PASS" if observed == list(range(2027, end + 1)) else "FAIL"))
@@ -135,9 +167,26 @@ def main():
         if (run / "Kernel_ON_Annual.csv").exists():
             annual, metrics = collect(run)
             annual.to_csv(data / f"{tag}_Annual.csv", index=False)
+            if tag in ("F_LEDGER30", "F_LEDGER50"):
+                tables.append(annual.assign(version=tag, policy="F"))
+                end = 2056 if tag == "F_LEDGER30" else 2075
+                observed = annual.year.to_list()
+                checks.append((tag, "requested_end_year", observed[-1] if observed else None, end,
+                               "PASS" if observed == list(range(2027, end + 1)) else "FAIL"))
             for metric, (value, tolerance) in metrics.items():
                 checks.append((tag, metric, value, tolerance,
                                "PASS" if value <= tolerance else "FAIL" if pd.notna(value) else "NO_DATA"))
+    short_f = args.runtime / "runs/X_F_LEDGER30"
+    long_f = args.runtime / "runs/X_F_LEDGER50"
+    if all((run / "Kernel_ON_Annual.csv").exists() for run in (short_f, long_f)):
+        for table in ("Kernel_ON_Annual", "Volume_Measure_Annual", "Credit_Annual",
+                      "External_Finance_Annual", "Investment_Price_Annual"):
+            short = read(short_f, table).loc[2027:]
+            long = read(long_f, table).reindex(short.index)
+            checks.append(("F_LEDGER", f"overlap_{table}", len(short), 30,
+                           "PASS" if short.equals(long) and len(short) == 30 else "FAIL"))
+    if supply:
+        pd.concat(supply, ignore_index=True).to_csv(data / "Supply_Decomposition.csv", index=False)
     metadata = ["version", "policy", "year"]
     measures = ["real_gdp", "nominal_gdp", "consumption_real", "market_consumption_real",
                 "household_income", "real_gdp_per_capita", "capacity", "utilization_pct",
@@ -150,12 +199,12 @@ def main():
     rows.sort_values(metadata).to_csv(data / "Annual.csv", index=False, float_format="%.12g")
     pd.DataFrame(checks, columns=["case", "check", "value", "limit_or_expected", "status"]).to_csv(
         data / "Checks.csv", index=False)
-    pd.DataFrame(index, columns=["case", "filename", "bytes", "sha256"]).to_csv(data / "Raw_Index.csv", index=False)
-    primary = (rows[rows.version.isin(["INT2056", "INT2075"])]
+    pd.DataFrame(index, columns=["case", "filename", "bytes", "sha256", "delivery_scope"]).to_csv(data / "Raw_Index.csv", index=False)
+    primary = (rows[rows.version.isin(["INT2056", "INT2075", "F_LEDGER30", "F_LEDGER50"])]
                .sort_values("version").drop_duplicates(["policy", "year"], keep="last")
                .set_index(["policy", "year"]))
     differences = []
-    for version in ("V1", "V1EXT", "BOTH", "WORK"):
+    for version in ("OFFICIAL", "V1", "V1EXT", "BOTH", "WORK"):
         prior = rows[rows.version.eq(version)].set_index(["policy", "year"])
         columns = [c for c in measures if c != "screening_reason"]
         left, right = primary[columns].align(prior[columns], join="inner", axis=0)

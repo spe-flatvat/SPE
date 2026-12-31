@@ -13,7 +13,7 @@ bash "$pkg/Run_Cases.sh" "$pkg/M22" "$runtime" "$delivery/config/Representative.
 
 ## 集計と差し替え
 
-- `Collect.py RUNTIME CLAUDE_DELIVERY WORK_CALIBRATION_DELIVERY DELIVERY` に実行ルートと固定納品のディレクトリを渡す。Claudeは `299e0905417a972cbbdf9a5da5510d0ba7506654` の資本財価格・初期需給納品、Workは `b52afc20e089cc6d0e5ad81cc261aefca70141de` の較正補完納品。
-- 年次表のキーは `version,policy,year`。名目・実質の金額はモデルの兆円、一人当たり実質GDPは円、稼働率は百分率。比較先に存在しない系列は空欄。人口はM22固定依存の人口実績経路を使い、2056年度以降を先行研究のTREND規則で延長。
+- `Collect.py RUNTIME CLAUDE_DELIVERY WORK_CALIBRATION_DELIVERY OFFICIAL_ANNUAL DELIVERY` に実行ルートと固定納品のディレクトリを渡す。Claudeは `299e0905417a972cbbdf9a5da5510d0ba7506654` の資本財価格・初期需給納品、Workは `b52afc20e089cc6d0e5ad81cc261aefca70141de` の較正補完納品。OFFICIAL_ANNUAL は正式V1の Data/Annual_Comparison.csv。
+- 年次表のキーは `version,policy,year`。名目・実質の金額はモデルの兆円、一人当たり実質GDPは円、稼働率は百分率。比較先に存在しない系列は空欄。人口はM22固定依存の人口経路を使い、2056年度以降を先行研究のTREND規則で延長。
 - `python "$delivery/code/Render.py"` で年次表からオフライン比較HTMLを生成する。版を差し替える場合は固定入力とケース設定を取り替え、同じ出力スキーマで集計・描画を再実行する。
 - 賃金・金利の研究経路を試す場合のみ、作業複製に `Optional_PriceWage.patch` を追加適用する。代表計算の差分とは別管理。

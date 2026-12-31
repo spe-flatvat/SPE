@@ -65,10 +65,10 @@
                                         year,real-wedge_share*max(0.,c-p["owner_service_ratio"]*real*d)/d,caprow["labor"],labor0,d,0.,0.)
                  comp=wage_scale*income_state["wage_bill"]
                  scale=demo.loc[year]/demo.loc[2026]
-@@ -1475,6 +1493,14 @@
-                          population=scale.population,age65=scale.elderly,age75=scale.age75,
-                          medical=med_index)
-                 rules={s:fq["components"](fa.loc[s],idx,"CENTRAL_ESTIMATE") for s in SCOPES}
+@@ -1478,6 +1496,14 @@
+                 if os.getenv("SPE_PUBCAP"):
+                     import ExternalGov as EG
+                     rules = EG.public_capital(rules, year, annual, float(scale.population), float(d))
 +                pw_gov_cut = 0.
 +                if pw and pw["PW_gov_factor"] < 1.:
 +                    for v in rules.values():
@@ -77,9 +77,9 @@
 +                        pw_gov_cut += cut_
 +                        v["supplies"] -= (1. - pw["PW_gov_factor"]) * max(0., v["supplies"])
 +                        v["net_fixed_capital"] -= (1. - pw["PW_gov_factor"]) * max(0., gross_)
-                 if os.getenv("SPE_PUBCAP"):
-                     import ExternalGov as EG
-                     rules = EG.public_capital(rules, year, annual, float(scale.population), float(d))
+                 if year == 2035:
+                     rules["CENTRAL"]["other_benefits"] += state.adapter.income_amount(year) if hasattr(state.adapter, "income_amount") else 0.
+                     rules["CENTRAL"]["net_fixed_capital"] += float(os.getenv("SPE_REAL_ORDER_PROBE", "0"))
 @@ -1742,6 +1768,9 @@
                  if investment_signal is not None:
                      iv["research_investment_signal"] = investment_signal

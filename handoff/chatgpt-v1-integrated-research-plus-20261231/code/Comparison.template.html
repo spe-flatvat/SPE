@@ -33,15 +33,17 @@ th:first-child,td:first-child{text-align:left}summary{cursor:pointer}
 <p id="coverage" aria-live="polite"></p>
 <details><summary>年次値の表</summary><div class="scroll"><table id="table"></table></div></details>
 </section>
-<p>正式V1の2056年度以降は研究延長として別表示。家計総消費と市場消費は別系列です。長期版は2026年度の固定点を含む50行相当で、計算期間は2027–2075年度です。</p>
+<p>Fの資金上限修正はOwner未裁定の研究条件。正式固定集計と先行研究のV1再実行を別系列で表示。2056年度以降は研究延長です。家計総消費と市場消費は別系列です。長期版は2026年度の固定点を含む50行相当で、計算期間は2027–2075年度です。</p>
 </main>
 <script type="application/json" id="data">__DATA__</script>
 <script>
-const records = JSON.parse(document.querySelector('#data').textContent);
+const payload = JSON.parse(document.querySelector('#data').textContent);
+const records = payload.data.map(row => Object.fromEntries(payload.columns.map((name,i)=>[name,row[i]])));
 const versions = {
- V1:['正式V1系列','#4b586a'], V1EXT:['V1研究延長','#758398'],
+ OFFICIAL:['正式V1 固定集計','#38435a'], V1:['先行研究のV1再実行','#6a7785'], V1EXT:['V1研究延長','#758398'],
  BOTH:['Claude 資本財価格・初期需給','#a34c22'], WORK:['Business Work 最新較正','#7e4796'],
- INT2056:['統合 30期','#4e778e'], INT2075:['統合 長期','#00705b']
+ INT2056:['統合 30期','#4e778e'], INT2075:['統合 長期','#00705b'],
+ F_LEDGER30:['F 資金上限修正・30期','#916000'], F_LEDGER50:['F 資金上限修正・長期','#674500']
 };
 const metrics = {
  real_gdp:'実質GDP（兆円）', nominal_gdp:'名目GDP（兆円）',
@@ -56,10 +58,11 @@ const metrics = {
 };
 const el = id => document.getElementById(id);
 const num = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 3});
+const axisNum = new Intl.NumberFormat('ja-JP', {notation:'compact',maximumFractionDigits:2});
 for (const [key,label] of Object.entries(metrics)) el('metric').add(new Option(label,key));
 for (const [key,[label]] of Object.entries(versions)) {
  const box=document.createElement('input');
- box.type='checkbox'; box.value=key; box.checked=['V1','BOTH','WORK', records.some(row=>row.version==='INT2075')?'INT2075':'INT2056'].includes(key);
+ box.type='checkbox'; box.value=key; box.checked=['OFFICIAL','V1','BOTH','WORK', records.some(row=>row.version==='INT2075')?'INT2075':'INT2056','F_LEDGER50'].includes(key);
  const item=document.createElement('label'); item.append(box,label); el('versions').append(item);
  box.addEventListener('change',render);
 }
@@ -89,7 +92,7 @@ function render() {
  for(let i=0;i<=4;i++){
   const v=low+(high-low)*i/4;
   ctx.strokeStyle='#dbe6e0';ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();
-  ctx.fillText(num.format(v),left-7,y(v)+4);
+  ctx.fillText(axisNum.format(v),left-7,y(v)+4);
  }
  const ticks=Math.min(4,maxYear-minYear);
  ctx.textAlign='center';

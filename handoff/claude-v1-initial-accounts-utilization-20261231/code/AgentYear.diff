@@ -1,0 +1,48 @@
+--- /home/claude/h11/st3/stages/bank_cb/AgentYear.py	2026-12-31 13:25:05.822837905 +0900
++++ /home/claude/h12/st4/stages/bank_cb/AgentYear.py	2026-12-31 15:23:35.706618827 +0900
+@@ -56,6 +56,8 @@
+ def build_agent(claude, opening, anchor, p):
+     sys.path.insert(0,str(claude/"Code"))
+     import behavior_run
++    import run_income, BaseAccount
++    BaseAccount.apply(run_income)
+     src=(claude/"Code/behavior_run.py").read_text()
+     if CORP_MODE:
+         src=exact_patch(src, 'ctx_n = ctx * P["NFC_tax"] / (P["NFC_tax"] + P["FIN_tax"])',
+@@ -376,11 +378,13 @@
+         src=exact_patch(src, 'r_e = (os_nfc + os_fin) / (float(iv["capital_open"]) * defl)', 'r_e = (os_nfc + os_fin) / (float(iv["capital_open"]) * float(iv.get("native_investment_quote", defl)))')
+     if st_cap:
+         src=exact_patch(src, 'repl_w = dep_real * (cs["NFC"] + cs["FIN"]); exp_w = bp["phi_e"] * self.vK * max(0.0, Yexp - bp["u_star"] * defl_cap) * psi',
+-                        'repl_w, exp_w, ks_, kd_, v_, itrace = STRUCT_ORDERS(st, iv.get("research_investment_signal"), self.vK, float(iv["capital_open"]), defl_cap, Yexp, dep_real, cs["NFC"] + cs["FIN"], float(iv.get("native_investment_quote", defl)) / defl, bp); d.update(STRUCT_k_supply=ks_, STRUCT_k_demand=kd_, STRUCT_ratio=v_); d.update(itrace); repl_w *= iv.get("pw_inv_factor",1.); exp_w *= iv.get("pw_inv_factor",1.)')
++                        'repl_w, exp_w, ks_, kd_, v_, itrace = STRUCT_ORDERS(st, iv.get("research_investment_signal"), self.vK, float(iv["capital_open"]), defl_cap, Yexp, dep_real, cs["NFC"] + cs["FIN"], float(iv.get("native_investment_quote", defl)) / defl, bp, float(iv.get("research_capacity_disruption", 1.0))); d.update(STRUCT_k_supply=ks_, STRUCT_k_demand=kd_, STRUCT_ratio=v_); d.update(itrace); repl_w *= iv.get("pw_inv_factor",1.); exp_w *= iv.get("pw_inv_factor",1.)')
+         src=exact_patch(src, 'dep_real*iv.get("native_investment_quote",defl),', 'd["F_repl_wanted"],')
+     if st_eps:
+         src=exact_patch(src, "X = EXPORT_REAL(t, self.x_ratio)*defl", "X = EXPORT_REAL(t, self.x_ratio)*STRUCT_EXPORT(t, defl)*((float(iv['capacity'])/580.0) if DIAG_EXPORT else 1.0)*defl")
+-    def struct_orders(st, signal, vk, K, cap, yexp, dep, share, rel, bp):
++    def struct_orders(st, signal, vk, K, cap, yexp, dep, share, rel, bp, disruption=1.0):
++        # SPE_TARGET_CAPACITY=EX_DISRUPTION: the long-run capital target ignores the temporary, scheduled event loss.
++        cap, yexp = cap / disruption, yexp / disruption
+         import Growth  # capital scope reference: the capital at which the production function gives 580
+         v0 = Growth.INITIAL_CAPITAL / 580.0
+         if not 3.0 < v0 < 4.5:
+@@ -999,7 +1003,8 @@
+         if CORP_MODE and (not trade_enabled or (CORP_MODE != "COMMON" and os.getenv("SPE_NATIVE_TAX_POLICY") != "F")):
+             raise ValueError("Corporate diagnostic requires native trade and F-specific cases require F")
+         annual.append(dict(**state.rows[-1],real_gdp=580,capital_open=prod.capital,
+-                           capital_close=prod.capital,capacity=580,formation_real=0,depreciation_real=0,
++                           capital_close=prod.capital,capacity=580,formation_real=state.rows[-1].get("BASE_formation_real",0),
++                           depreciation_real=state.rows[-1].get("BASE_depreciation_real",0),
+                            labor=labor0,interpretation="2026_FIXED_ANCHOR"))
+         fin={s:state.F[s].loc[2026].to_dict() for s in (*SCOPES,"GENERAL_GOVERNMENT")}
+         fiscal_out.extend(dict(row,year=2026,scope=s) for s,row in fin.items())
+@@ -1717,6 +1722,10 @@
+                         capital_close=opening.capital,delivery_ratio=1.,native_authorized=caprow["ordinary_authorized"],nominal_realized_formation_at_output_price=0.)
+                 if os.getenv("SPE_STRUCT_ALLOC"):
+                     iv["struct_cut"],iv["struct_fill"]=struct_box
++                if os.getenv("SPE_TARGET_CAPACITY"):   # default OFF
++                    if os.getenv("SPE_TARGET_CAPACITY") != "EX_DISRUPTION" or os.getenv("SPE_STRUCT_CAPITAL") != "USER_COST":
++                        raise ValueError("SPE_TARGET_CAPACITY=EX_DISRUPTION requires SPE_STRUCT_CAPITAL=USER_COST")
++                    iv["research_capacity_disruption"]=float(caprow["disruption"])
+                 if recon_private:   # M24aj (default OFF)
+                     iv["native_private_recon"]=recon_private
+                 if pen_quote is not None:

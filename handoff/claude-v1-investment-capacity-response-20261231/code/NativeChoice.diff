@@ -1,0 +1,18 @@
+--- a/NativeChoice.py
++++ b/NativeChoice.py
+@@ -78,12 +78,14 @@
+         reason = "EXISTING_BORROWER_LIMIT"
+         if bank_mode in ("L1", "L3"):
+             screened_limits["NFC"], reason = credit_screen(
+-                min(demand["NFC"], limits["NFC"]), x["signed_operating_cash"], p["maturity"],
++                min(demand["NFC"], limits["NFC"]), x.get("screen_cash", x["signed_operating_cash"]), p["maturity"],
+                 x["debt_nfc_at_screen"], x["debt_nfc_limit"])
+         bank_screen = dict(bank_mode=bank_mode, signed_operating_cash=x["signed_operating_cash"],
+                            signed_debt_room=x["signed_debt_room"], debt_nfc_at_screen=x["debt_nfc_at_screen"],
+                            debt_nfc_limit=x["debt_nfc_limit"], bank_nfc_screened=min(demand["NFC"], screened_limits["NFC"]),
+                            bank_nfc_screen_reason=reason)
++        if "screen_cash" in x:
++            bank_screen["screen_cash_prior"] = x["screen_cash"]
+ 
+     def plan(liq, cap):
+         if bank_mode:

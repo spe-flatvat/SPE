@@ -1,0 +1,20 @@
+--- a/NativeCredit.py
++++ b/NativeCredit.py
+@@ -260,6 +260,17 @@
+     if bank_mode:
+         assert choice and bank_mode in ("L1", "L2A", "L2B", "L3")
+         choice.update(bank_mode=bank_mode, signed_operating_cash=row["D_nfc_operating_cash_raw"])
++        # SPE_SCREEN_CASH=PRIOR (default unset): repayment capacity is screened on the previous accepted year's operating
++        # cash, not on the current trial value, which itself depends on whether the loan is approved.
++        screen_mode = os.getenv("SPE_SCREEN_CASH", "")
++        if screen_mode not in ("", "PRIOR"):
++            raise ValueError("SPE_SCREEN_CASH must be PRIOR or unset")
++        if screen_mode == "PRIOR":
++            prior_cash = row.get("CFP_expected_operating_cash_lagged")
++            if prior_cash is not None and math.isfinite(float(prior_cash)):
++                choice["screen_cash"] = float(prior_cash)
++            elif year > 2027:   # 2027 has no accepted operating-cash line yet; it keeps the current value
++                raise ValueError(("SPE_SCREEN_CASH=PRIOR needs the previous year's operating cash", year))
+     if os.getenv("SPE_CROSS_LOSS") == "D2":
+         from NativeLoss import finance_provision
+         x["loss_other_target"] = finance_provision(trial.cash_state)

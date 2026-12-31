@@ -34,20 +34,33 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 }
 @media print{.policy-matrix-scroll .policy-matrix{min-width:0;table-layout:auto}.policy-matrix th:first-child,.policy-matrix td:first-child{position:static;width:auto}}
 
-pre{overflow:auto;padding:14px;background:#edf2f6;border-radius:6px;line-height:1.5}code{font-size:.9em}</style><link rel="stylesheet" href="../assets/site-ui-v1.css"></head><body class="spe-advanced"><header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="../compare/index.html">COMPARE</a><a href="../simulate/index.html">SIMULATE</a><a href="SimulateAdvanced.html" aria-current="page">上級</a></nav></header><main>
+pre{overflow:auto;padding:14px;background:#edf2f6;border-radius:6px;line-height:1.5}code{font-size:.9em}
+.notebook-links{display:flex;flex-wrap:wrap;gap:10px}
+.notebook-links a{display:inline-flex;align-items:center;padding:8px 14px;min-height:44px;border:1px solid #075a8b;border-radius:6px;font-weight:650}
+.notebook-links a:first-child{background:#075a8b;color:white}
+details{margin-top:1.6rem}
+summary{cursor:pointer;font-weight:650;color:#17364e}
+summary:focus-visible,pre:focus-visible{outline:3px solid #e59b18;outline-offset:2px}
+.table-scroll td a{overflow-wrap:anywhere}
+pre{max-width:100%;white-space:pre}
+</style><link rel="stylesheet" href="../assets/site-ui-v1.css"></head><body class="spe-advanced"><header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="../compare/index.html">COMPARE</a><a href="../simulate/index.html">SIMULATE</a><a href="SimulateAdvanced.html" aria-current="page">上級</a></nav></header><main>
 <h1>SIMULATE｜上級・原本利用型</h1>
-<p>Version 1.0（初夢版）公開候補。原本取得・再現手順を重視したベストエフォートの利用案内です。正式計算基盤は <a href="https://github.com/spe-flatvat/SPE/tree/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1">固定Commit 5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1</a> の `engine/m24_v1/` です。本線24条件・限定100%感度6条件が確定済みです。旧B0は研究用固定対照であり正式本線ではありません。</p>
-<h2>1. Google Colabで試す</h2>
-<p><a href="../docs/SPE_QuickStart.ipynb">SPE_QuickStart.ipynb</a> を取得し、<a href="https://colab.research.google.com/">Google Colab</a> の「ファイル → ノートブックを開く → アップロード」で開きます。公開固定版確定後は、そのNotebookのGitHub URLをColabのGitHubタブに貼って開くこともできます。</p>
-<p>Notebookは正式固定版を取得し、Python等の環境を隔離して、計算済み台帳から年次推移を確認した後、明示的に実行フラグを変更して本線の代表3条件を実計算できます。GPUは不要。固定Git依存の取得に読取アクセス、ネットワーク、十分なディスク容量が必要です。実計算には数分以上かかり、初回取得やCPU性能により大きく異なります。Colabの一時ディスクから必要なCSVとログをセッション終了前に保存してください。</p>
-<p><strong>検証状況</strong>：Version 1.0 NotebookのLinux標準実行（RUN_CALC=False）と、Excel読取依存補完後の実計算ON（RUN_CALC=True）の全コードセル順次実行に成功しました。指定4版と追加Excel読取依存を新規隔離環境へ導入し、固定依存437原本を照合して、代表3条件を正式入口で実計算し、生CSV319/319件が固定照合台帳と実バイトSHA-256・サイズ一致しました。Google Colab実環境の全セル実行は未確認です。固定依存環境が取得できない場合は停止し、代替版を固定環境とみなしません。</p>
+<p>Version 1.0（初夢版）公開候補。原本取得・再現手順を重視したベストエフォートの利用案内です。正式計算基盤は <a href="https://github.com/spe-flatvat/SPE/tree/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1">固定Commit 5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1</a> の <code>engine/m24_v1/</code> です。本線24条件・限定100%感度6条件が確定済みです。旧B0は研究用固定対照であり正式本線ではありません。</p>
+<h2>1. Notebookで閲覧・実行</h2>
+<div class="notebook-links"><a href="https://colab.research.google.com/github/spe-flatvat/SPE/blob/work/chatgpt-handoff/handoff/rp024-v1-publication-candidates-20261227/public/docs/SPE_QuickStart.ipynb">Colabで開く</a><a href="SPE_QuickStart.ipynb" download>Notebookを取得</a></div>
+<ol><li>ColabでNotebookを開き、CPUランタイムを使用します。GitHubから開けない場合はNotebookを取得し、Colabの「ファイル → ノートブックを開く → アップロード」で開いてください。</li>
+<li>設定・取得・閲覧のセルを順に実行します。既定値は実計算オフです。固定年次台帳から2055年の実質GDPと2027〜2055年の累計を確認できます。</li>
+<li>実計算する場合は設定セルで <code>RUN_CALC</code> を <code>True</code> にし、必要に応じて <code>RUN_CASES</code> で代表条件を選んで、設定セルから再実行します。固定版を取得できない場合は停止します。</li>
+<li>終了前に出力先から必要なCSV・ログ・設定を保存します。失敗時は表示された作業先とログを確認し、原因を解消して取得セルから再実行してください。</li></ol>
+<p>先行版のLinux検証では実計算ONの全コードセルが成功し、固定依存437原本と代表3条件の生CSV319点が照合済みです。Colab実環境での実行は未確認です。</p>
+<details><summary>技術資料とLinux手順</summary>
 <h2>2. 固定環境と原本</h2>
 <div class="policy-matrix-scroll table-scroll" role="region" aria-label="固定環境と原本（横スクロール可）" tabindex="0"><table><thead><tr><th>項目</th><th>固定版</th></tr></thead><tbody><tr><td>Python</td><td>3.12.16</td></tr><tr><td>NumPy</td><td>2.3.5</td></tr><tr><td>pandas</td><td>2.2.3</td></tr><tr><td>SciPy</td><td>1.17.0</td></tr>
 <tr><td>Excel読取用追加依存</td><td>openpyxl 3.1.5、et-xmlfile 2.0.0</td></tr><tr><td>正式基盤</td><td><a href="https://github.com/spe-flatvat/SPE/tree/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1">5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1</a></td></tr><tr><td>確定年次CSV</td><td><a href="https://github.com/spe-flatvat/SPE/blob/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1/Data/Annual_Comparison.csv">Annual_Comparison.csv</a></td></tr><tr><td>確定生CSV</td><td><a href="https://github.com/spe-flatvat/SPE/tree/b89f42059660db3952b0901e191f758e4749a551/handoff/chatgpt-post-m24-final-integration-20261229/Raw">Raw</a></td></tr></tbody></table></div>
-<p>GNU Bash、Git、patch、tar、coreutils、findutilsを使用します。GitHub固定依存を取得できるLinux環境を前提とします。設定は `Config/Main.txt` と `Config/Sensitivity.txt` に固定され、依存の固定SHAは `M22/Pins.txt` に記載されています。</p>
+<p>GNU Bash、Git、patch、tar、coreutils、findutilsを使用します。GitHub固定依存を取得できるLinux環境を前提とします。設定は <code>Config/Main.txt</code> と <code>Config/Sensitivity.txt</code> に固定され、依存の固定SHAは <code>M22/Pins.txt</code> に記載されています。</p>
 <h2>3. Linuxから正式基盤を実行</h2>
 <p>作業用の新規ディレクトリを使い、正式固定Commitを取得してengineのみ展開します。既存作業を上書きしません。</p>
-<pre><code>git init --bare spe-v1-source.git
+<pre tabindex="0" role="region" aria-label="Linuxコマンド（横スクロール可）"><code>git init --bare spe-v1-source.git
 git -C spe-v1-source.git fetch --depth=1 https://github.com/spe-flatvat/SPE.git 5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1
 git -C spe-v1-source.git archive FETCH_HEAD engine/m24_v1 | tar -xf -
 python -m venv spe-v1-venv
@@ -58,11 +71,15 @@ bash engine/m24_v1/run.sh setup &quot;$PWD/v1-smoke&quot;
 bash engine/m24_v1/run.sh main &quot;$PWD/v1-main&quot; 4
 bash engine/m24_v1/run.sh sensitivity &quot;$PWD/v1-sensitivity&quot; 2
 </code></pre>
-<p>Python 3.12.16を事前に用意してください。各実行先は未作成のディレクトリとします。mainは24条件、sensitivityは6条件を実行し、`runs/` と `logs/` に結果を出力します。代表実行はNotebook内で正式Configの3行を選び、新規runtimeへ `run.sh setup` を実施してから正式 `Run_Cases.sh` を使用します。</p>
+<p>Python 3.12.16を事前に用意してください。各実行先は未作成のディレクトリとします。mainは24条件、sensitivityは6条件を実行し、<code>runs/</code> と <code>logs/</code> に結果を出力します。代表実行はNotebook内で正式Configの3行を選び、新規runtimeへ <code>run.sh setup</code> を実施してから正式 <code>Run_Cases.sh</code> を使用します。</p>
 <h2>4. 出力の比較と独自条件</h2>
 <p>固定台帳には本線50%の24系列、100%感度6系列、研究用B0対照24系列が収録されています。平時=PZ、台湾=TW、南海=NA、複合=CP。G0=非労働成長率0%、GM=−0.5%。2026年は共通基準年、比較ページの累計は2027〜2055年です。Notebookでは本線の複合・−0.5%の年次値を参照し、新規実行は固定設定の代表例とします。</p>
-<p>独自条件の実験は正式Configのコピーを変更して別のruntimeに実行してください。公開固定値と改変値は区別し、設定・ログ・出力CSVを保存します。任意入力が有効とは限らず、非収束・中断・欠損を補完して結果とみなさないでください。符号・単位・実質／名目・発生／実払を区別し、政府債務と未払を混同しないこと。実質GDPの比較には `Volume_Measure_Annual.csv` の `real_gdp_constant_price` を用います。</p>
-<h2>5. 利用上の限界と参照</h2>
+<p>独自条件の実験は正式Configのコピーを変更して別のruntimeに実行してください。公開固定値と改変値は区別し、設定・ログ・出力CSVを保存します。任意入力が有効とは限らず、非収束・中断・欠損を補完して結果とみなさないでください。符号・単位・実質／名目・発生／実払を区別し、政府債務と未払を混同しないこと。実質GDPの比較には <code>Volume_Measure_Annual.csv</code> の <code>real_gdp_constant_price</code> を用います。</p>
+<h2>5. 最終版への差替え</h2>
+<p>最終版が確定したら、Notebook冒頭の固定版設定、当ページの固定参照とColab導線を更新します。正式入口や出力仕様が変わる場合は対応するセルとLinux手順も合わせ、新しい作業先で固定台帳閲覧、代表1条件の実計算、出力照合を確認してください。</p>
+</details>
+<h2>6. 利用上の限界と参照</h2>
 <p>A＋B＋民間信用向けC、追加需要対日支払比率50%は共通の仮定で実証的最適値ではありません。銀行制約による信用・投資停止や家計消費減少、N3の医療窓口50%近似、年金年齢変更の就業効果未接続等が残ります。Fの現金還付・実払追加償還0は自由資金不足による繰延の結果で、政策撤回ではありません。モデルは将来予測・政策効果保証ではありません。</p>
 <ul><li><a href="PolicyComparison.html">施策セットの比較・計算条件</a></li><li><a href="https://github.com/spe-flatvat/SPE/tree/5b03c4e0ce8d91f8cb943c479c719f6fe1f8e1f1/engine/m24_v1">正式計算基盤の説明</a></li><li><a href="../index.html">トップへ戻る</a></li></ul>
 </main></body></html>
+

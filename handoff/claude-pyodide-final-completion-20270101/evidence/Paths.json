@@ -1,0 +1,337 @@
+[
+ {
+  "path": "/spe/Code/Fixed_Tax_Diagnostic.csv",
+  "kind": "file",
+  "used_as": [
+   "env:SPE_TAX_FIXED_DIAGNOSTIC"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/cb/Data/SNA_FY2024_Corporate.csv",
+  "kind": "file",
+  "used_as": [
+   "env:SPE_PROFIT_SNA"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/fiscal-source.git",
+  "kind": "absent",
+  "used_as": [
+   "env:SHIM_REPO",
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/inputs/handoff/claude-financial-agent-credit-supply-20261220/Data/BOJ_Heterogeneity_2026Q1.csv",
+  "kind": "file",
+  "used_as": [
+   "env:SPE_FIN_BOJ"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/official-inputs/Common_Base_Input_IO2020_M24ao.csv",
+  "kind": "file",
+  "used_as": [
+   "env:SPE_COMMON_BASE_CSV"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/official-inputs/Export_Path_M24j_SQ.csv",
+  "kind": "file",
+  "used_as": [
+   "env:SPE_EXPORT_PATH_CSV"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/runs/X_M05_F",
+  "kind": "absent",
+  "used_as": [
+   "argv",
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_M05_F/Shim.log",
+  "kind": "absent",
+  "used_as": [
+   "env:SHIM_LOG"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_M05_F/stage",
+  "kind": "absent",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_M05_N3",
+  "kind": "absent",
+  "used_as": [
+   "argv",
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_M05_N3/Shim.log",
+  "kind": "absent",
+  "used_as": [
+   "env:SHIM_LOG"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_M05_N3/stage",
+  "kind": "absent",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_M05_SQ",
+  "kind": "absent",
+  "used_as": [
+   "argv",
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_M05_SQ/Shim.log",
+  "kind": "absent",
+  "used_as": [
+   "env:SHIM_LOG"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_M05_SQ/stage",
+  "kind": "absent",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_ZERO_F",
+  "kind": "absent",
+  "used_as": [
+   "argv",
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_ZERO_F/Shim.log",
+  "kind": "absent",
+  "used_as": [
+   "env:SHIM_LOG"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_ZERO_F/stage",
+  "kind": "absent",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_ZERO_N3",
+  "kind": "absent",
+  "used_as": [
+   "argv",
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_ZERO_N3/Shim.log",
+  "kind": "absent",
+  "used_as": [
+   "env:SHIM_LOG"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_ZERO_N3/stage",
+  "kind": "absent",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_ZERO_SQ",
+  "kind": "absent",
+  "used_as": [
+   "argv",
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_ZERO_SQ/Shim.log",
+  "kind": "absent",
+  "used_as": [
+   "env:SHIM_LOG"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/runs/X_ZERO_SQ/stage",
+  "kind": "absent",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 1
+ },
+ {
+  "path": "/spe/source/handoff/chatgpt-asset-linked-property-income-20261220/Data/External_Yields.csv",
+  "kind": "file",
+  "used_as": [
+   "env:SPE_ASSET_TABLE"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/source/handoff/chatgpt-common-investment-price-surplus-native-20261221/Sources/SNA_Investment.csv",
+  "kind": "file",
+  "used_as": [
+   "env:SPE_INVESTMENT_SNA"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/source/handoff/chatgpt-primary-income-formation-20261220/Data/BOP_Primary_FY.csv",
+  "kind": "file",
+  "used_as": [
+   "env:SPE_PRIMARY_TABLE"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/stages/bank_cb",
+  "kind": "dir",
+  "used_as": [
+   "env:PYTHONPATH"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/stages/bank_cb/RunSelected.py",
+  "kind": "file",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace",
+  "kind": "dir",
+  "used_as": [
+   "cwd"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/handoff/chatgpt-native-agent-integration-foundation-20261219",
+  "kind": "dir",
+  "used_as": [
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/handoff/chatgpt-primary-statistics-acquisition-20261219/Data/Extracted",
+  "kind": "dir",
+  "used_as": [
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/handoff/claude-agent-behavior-demand-formation-20261220",
+  "kind": "dir",
+  "used_as": [
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/handoff/claude-fiscal-agent-funds-circulation-20261220",
+  "kind": "dir",
+  "used_as": [
+   "env:SPE_FCE_ROOT"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/handoff/claude-income-formation-redistribution-20261219",
+  "kind": "dir",
+  "used_as": [
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/handoff/rp024-b12-12-integrated-full-series-20261219",
+  "kind": "dir",
+  "used_as": [
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/main/engine/rp024/b11-4-engine",
+  "kind": "dir",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/main/engine/rp024/b12-12-policy-compliant-off/code/Run_Full.py",
+  "kind": "file",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/runtime",
+  "kind": "dir",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/runtime/cache",
+  "kind": "dir",
+  "used_as": [
+   "env:SPE_AGENT_INPUTS"
+  ],
+  "cases": 6
+ },
+ {
+  "path": "/spe/workspace/runtime/cache/f27714111eef85defac5b4d70aa8950ed2642849/handoff/rp024-b12-11-investment-self-induction-20261219",
+  "kind": "dir",
+  "used_as": [
+   "argv"
+  ],
+  "cases": 6
+ }
+]

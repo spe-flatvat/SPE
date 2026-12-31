@@ -1,0 +1,94 @@
+--- base/build/Build.py
++++ final/build/Build.py
+@@ -36,6 +36,45 @@
+                "packages.json": "5be966b21f585e0cd16b6c8678e18e820cb9515e1b857d9409db425d4a25e705"}
+ RELEASE_JS = "ebbe286fc10ee6ba"
+ WEB = ("index.html", "app.js", "worker.js", "Browser.py", "verified-runtime.js", "layout.json", "launch-sq.json")
++# Six official cases. Job lines are the official v7 ones; the stage settings come from the earlier published
++# browser specification; ZERO_SQ must reproduce web/launch-sq.json exactly.
++JOBS = ("engine/m24_v7_candidate/config/Representative.txt", "95cbbc57cf3b4c23")
++OLD_JOBS = ("engine/m24_v1/Config/Main.txt", "5acdad5d0101c893")
++PRIOR_SPEC = ("specs/FINAL50_GM_PZ_P_SQ.json", "1ef2235ddcb7907c")
++RAW_INDEX = ("engine/m24_v7_candidate/data/Raw_Index.csv", "fafed01799c26193")
++CASES = ("ZERO_SQ", "ZERO_F", "ZERO_N3", "M05_SQ", "M05_F", "M05_N3")
++
++
++def spec_file(case):
++    return "launch-sq.json" if case == "ZERO_SQ" else "launch-" + case.lower().replace("_", "-") + ".json"
++
++
++def launch_specs(repo):
++    """Settings of the six cases from fixed public sources."""
++    def words(line):
++        return dict(w.replace("{INPUT}", "/spe/official-inputs").split("=", 1) for w in line.split()[2:])
++    prior = json.loads(repo.blob(PRIOR, PRIOR_DIR + PRIOR_SPEC[0], PRIOR_SPEC[1]))
++    [old] = [l for l in repo.blob(ENGINE, *OLD_JOBS).decode().splitlines() if l.startswith("FINAL50_GM_PZ_P_SQ ")]
++    specs = {}
++    for line in repo.blob(ENGINE, *JOBS).decode().splitlines():
++        if not line.strip():
++            continue
++        case, policy = line.split()[:2]
++        env = {k: v for k, v in prior["env"].items() if k not in words(old)}
++        env.pop("SPE_F_REPAY_FUNDABLE", None)
++        env.pop("SPE_RESEARCH_FX_RECYCLE", None)
++        env.update(words(line))
++        env["SPE_NATIVE_TAX_POLICY"] = policy
++        env["SPE_PERSONAL_TAX"] = "BOTH" if policy == "N3" else "COMMON"  # TAXCOL column of the official runner
++        if policy == "F":  # set by the official Native_Launch.sh for policy F only
++            env.update(SPE_F_MED_DIAGNOSTIC="ON", SPE_MED_INPUT_SHARE=".46")
++        text = json.dumps({**prior, "env": env}).replace("X_FINAL50_GM_PZ_P_SQ", "X_" + case)
++        specs[case] = json.loads(text)
++    if tuple(specs) != CASES:
++        raise SystemExit("STOP: official case list changed")
++    if specs["ZERO_SQ"] != json.loads((HERE / "web/launch-sq.json").read_text()):
++        raise SystemExit("STOP: ZERO_SQ settings differ from the verified launch-sq.json")
++    return specs
+ ENGINE_RUN = "2d168a8bc17e6879d3fa1614e0159568514729c6"
+ FIXED_RUN = "f27714111eef85defac5b4d70aa8950ed2642849"
+ FIXED_DIR = "handoff/rp024-b12-11-investment-self-induction-20261219/"
+@@ -169,20 +208,36 @@
+ 
+     write("public-assets.json", {"engine": ENGINE, "files": files})
+     write("derived.json", {"engine": ENGINE, "files": derived})
++    specs = launch_specs(repo)
+     commit, path, digest = REFERENCE
+-    table = csv.DictReader(io.StringIO(repo.blob(commit, path, digest).decode("utf-8-sig")))
+-    rows = [[int(r["year"]), float(r["real_gdp"]), float(r["household_income_real"])]
+-            for r in table if r["policy"] == "SQ" and float(r["growth"]) == 0]
+-    if [r[0] for r in rows] != list(range(2026, 2056)):
+-        raise SystemExit("STOP: reference years")
+-    write("reference-sq.json", {"engine": ENGINE, "source": {"commit": commit, "path": path, "sha256": digest},
+-                                "columns": ["year", "real_gdp", "household_income_real"], "rows": rows})
++    table = list(csv.DictReader(io.StringIO(repo.blob(commit, path, digest).decode("utf-8-sig"))))
++    index = list(csv.DictReader(io.StringIO(repo.blob(ENGINE, *RAW_INDEX).decode("utf-8-sig"))))
++    observed = json.loads((HERE / "observed.json").read_text())
++    reference, cases = {}, []
++    for case in CASES:
++        policy = specs[case]["env"]["SPE_NATIVE_TAX_POLICY"]
++        growth = specs[case]["env"]["SPE_AC_GROWTH"]
++        rows = [[int(r["year"]), float(r["real_gdp"]), float(r["household_income_real"])]
++                for r in table if r["policy"] == policy and float(r["growth"]) == float(growth)]
++        if [r[0] for r in rows] != list(range(2026, 2056)):
++            raise SystemExit("STOP: reference years " + case)
++        outputs = {r["path"].split("/", 2)[2]: r["sha256"] for r in index
++                   if r["case"] == case and not r["path"].split("/", 2)[2].startswith("stage/")}
++        reference[case] = {"rows": rows, "csv": outputs}
++        cases.append({"id": case, "policy": policy, "growth": growth, "spec": spec_file(case),
++                      "observed": observed.get(case)})
++    write("reference.json", {"engine": ENGINE, "source": {"commit": commit, "path": path, "sha256": digest},
++                             "index": {"commit": ENGINE, "path": RAW_INDEX[0]},
++                             "columns": ["year", "real_gdp", "household_income_real"], "cases": reference})
++    write("cases.json", {"engine": ENGINE, "cases": cases})
++    for case in CASES[1:]:
++        write(spec_file(case), specs[case])
+     for name, expected in PRIOR_FILES.items():
+         (out / name).write_bytes(repo.blob(PRIOR, PRIOR_DIR + name, expected or RELEASE_JS))
+     for name in WEB:
+         shutil.copyfile(HERE / "web" / name, out / name)
+-    listed = ("public-assets.json", "derived.json", "layout.json", "launch-sq.json", "packages.json",
+-              "runtime-lock.json", "Browser.py", "reference-sq.json")
++    listed = ("public-assets.json", "derived.json", "layout.json", "packages.json", "runtime-lock.json",
++              "Browser.py", "reference.json", "cases.json", *map(spec_file, CASES))
+     write("release.json", {"schema": 1, "version": "1.0-hatsuyume-candidate", "engine": ENGINE,
+                            "files": {n: {"bytes": (out / n).stat().st_size, "sha256": sha((out / n).read_bytes())}
+                                      for n in listed}})

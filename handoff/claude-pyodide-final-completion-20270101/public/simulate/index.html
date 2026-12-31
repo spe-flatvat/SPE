@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPE Version 1.0（初夢版）｜ブラウザ実計算 Engine v7.0</title>
+<style>
+body{margin:0;color:#17364e;background:#f3f5f7;font:16px/1.6 system-ui}main,nav{max-width:900px;margin:auto;padding:1rem}nav{display:flex;gap:1rem;flex-wrap:wrap}section{background:#fff;padding:1rem;margin:1rem 0;border-radius:8px}canvas{width:100%;height:260px;touch-action:pan-y}button,select{font:inherit;min-height:44px;padding:0 1rem}select{padding:0 .5rem}a{color:#075a8b}h1{font-size:clamp(1.5rem,5vw,2.4rem)}.legend span{margin-right:1rem;white-space:nowrap}.legend i{display:inline-block;width:1.6rem;margin-right:.3rem;vertical-align:middle}.formal{border-top:3px dashed #aa4e21}.computed{border-top:3px solid #164b70}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border-bottom:1px solid #d6e2e8;padding:.15rem .3rem;text-align:right}.wrap{overflow-x:auto}
+</style>
+<nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="../compare/index.html">COMPARE</a><a href="../docs/SimulateAdvanced.html">上級</a></nav>
+<main><h1>SPE Version 1.0（初夢版）</h1>
+<p>Engine v7.0基準の分離候補（正式採用前）。施策（SQ・F・N3）と非労働成長率（0%・−0.5%）の正式6条件を、複合リスク・対日支払50%・R100、2026〜2055年度で実計算します。ほかの条件は対象外で、結果を保証しません。</p>
+<p>ブラウザの計算環境は正式版と異なるため、条件によって正式値と差が出ます。N3の国債純発行ゼロは政策目標であり、必達制約ではありません。</p>
+<p class="legend" aria-hidden="true"><span><i class="formal"></i>固定公開値（正式版）</span><span><i class="computed"></i>この端末の実計算値</span></p>
+<section><h2>実質GDP</h2><canvas id="gdp" role="img" aria-label="実質GDPの年次推移。数値は下の年次表にあります"></canvas></section>
+<section><h2>実質家計可処分所得</h2><canvas id="income" role="img" aria-label="実質家計可処分所得の年次推移。数値は下の年次表にあります"></canvas><p>所得は発生主義の名目年度フローをモデル物価指数で除した固定価格の兆円です。</p></section>
+<section><h2>ブラウザ実計算</h2>
+<p>初回は固定入力約50MBとPython実行環境約43MB（合計約93MB）を取得し、計算に数分かかります。画面を開いたままお待ちください。Android、iPhone（Safari）、GitHub Pages上の動作は未確認です。</p>
+<p><label>施策 <select id="policy" disabled><option value="SQ">現行制度（SQ）</option><option value="F">F</option><option value="N3">N3</option></select></label>
+<label>非労働成長率 <select id="growth" disabled><option value="0">0%</option><option value="-0.005">−0.5%</option></select></label></p>
+<p id="note"></p>
+<button id="run" disabled>実計算</button> <button id="stop" disabled>中断</button>
+<p id="execution" role="status">固定配信台帳を確認中</p><p id="elapsed"></p>
+<p id="observed"></p>
+<p><a id="export" hidden>実計算の年次CSVを保存</a></p><p><a id="record" hidden>照合記録（JSON）を保存</a></p></section>
+<section><details><summary>年次表（兆円、固定価格）</summary><div class="wrap"><table id="table"></table></div></details></section>
+</main>
+<script src="release.js" defer></script><script src="app.js" defer></script>
+</html>

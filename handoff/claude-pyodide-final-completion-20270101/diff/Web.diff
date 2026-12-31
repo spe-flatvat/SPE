@@ -1,0 +1,233 @@
+--- base/build/web/app.js
++++ final/build/web/app.js
+@@ -2,8 +2,13 @@
+ (() => {
+   const ENGINE = "d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74";
+   const get = id => document.getElementById(id);
+-  const run = get("run"), stop = get("stop"), status = get("execution"), link = get("export");
+-  let worker, resultURL, timer, busy = false, formal = [], computed = [];
++  const run = get("run"), stop = get("stop"), status = get("execution"), link = get("export"), record = get("record");
++  const POLICY = {SQ: "現行制度（SQ）", F: "F", N3: "N3"};
++  const GROWTH = {"0": "0%", "-0.005": "−0.5%"};
++  let worker, timer, busy = false, urls = [], cases = [], reference, selected, formal = [], computed = [];
++
++  const nameOf = item => POLICY[item.policy] + "・非労働成長" + GROWTH[item.growth];
++  const amount = v => v === 0 ? "0" : v < 0.001 ? v.toExponential(1) : v.toFixed(5);
+ 
+   function draw(id, column) {
+     const canvas = get(id), width = canvas.clientWidth, height = canvas.clientHeight, scale = devicePixelRatio || 1;
+@@ -38,16 +43,38 @@
+       formal.map(row => "<tr><td>" + [row.year, text(row.real), text(by.get(row.year)?.real),
+         text(row.disposable), text(by.get(row.year)?.disposable)].join("</td><td>") + "</td></tr>").join("");
+   }
++  function note(item) {
++    const seen = item.observed;
++    if (!seen) return "この条件は試験環境で未検証です。";
++    const files = "内部CSV " + seen.csv_identical + "/" + seen.csv_total + " 一致";
++    if (seen.csv_identical === seen.csv_total) return "試験環境の実測: 正式値と一致（" + files + "）。";
++    const gap = "30年の最大差 GDP " + amount(seen.max_gap_gdp) + "兆円・所得 " + amount(seen.max_gap_income) + "兆円";
++    if (Math.max(seen.max_gap_gdp, seen.max_gap_income) <= 1e-6) {
++      return "試験環境の実測: 年次値は正式値と一致（" + gap + "）。" + files + "（残りは数値の末尾などに差）。";
++    }
++    const oku = v => (v * 10000).toFixed(1) + "億円";
++    return "試験環境の実測: 正式値と差があります。30年の最大差は GDP 約" + oku(seen.max_gap_gdp) + "、所得 約" +
++      oku(seen.max_gap_income) + "。" + files + "。この端末の結果は正式値ではなく参考値です。";
++  }
+   function clearResult() {
+-    if (resultURL) URL.revokeObjectURL(resultURL);
+-    resultURL = undefined; link.hidden = true; link.removeAttribute("href"); get("observed").textContent = "";
+-    computed = []; render();
++    urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
++    for (const a of [link, record]) { a.hidden = true; a.removeAttribute("href"); }
++    get("observed").textContent = ""; computed = []; render();
++  }
++  function select() {
++    selected = cases.find(c => c.policy === get("policy").value && c.growth === get("growth").value);
++    formal = reference.cases[selected.id].rows.map(([year, real, disposable]) => ({year, real, disposable}));
++    get("note").textContent = note(selected);
++    run.textContent = nameOf(selected) + "を実計算";
++    clearResult();
+   }
++  function lock(on) { busy = on; run.disabled = on; get("policy").disabled = on; get("growth").disabled = on; }
+   function finish(message) {
+     worker?.terminate(); worker = undefined; clearInterval(timer);
+-    busy = false; stop.disabled = true; run.disabled = false; status.textContent = message;
++    lock(false); stop.disabled = true; status.textContent = message;
+   }
+   stop.onclick = () => { finish("中断しました。最初から再実行できます。"); clearResult(); };
++  get("policy").onchange = get("growth").onchange = () => { select(); status.textContent = "待機中"; };
+   addEventListener("pagehide", () => { if (worker) finish("終了"); });
+   addEventListener("resize", render);
+ 
+@@ -62,21 +89,45 @@
+       navigator.serviceWorker.addEventListener("controllerchange", done); done();
+     });
+   }
+-  function show(result) {
+-    computed = result.rows.map(row => ({year: row.year, real: Number(row.real), disposable: Number(row.disposable)}));
++  function offer(anchor, name, text, type) {
++    const href = URL.createObjectURL(new Blob([text], {type}));
++    urls.push(href); anchor.href = href; anchor.download = name; anchor.hidden = false;
++  }
++  async function compare(item, data) {
++    const expected = reference.cases[item.id].csv, differ = [], missing = new Set(Object.keys(expected));
++    let identical = 0;
++    for (const [path, bytes] of Object.entries(data.files)) {
++      const name = path.slice(path.lastIndexOf("/") + 1);
++      missing.delete(name);
++      if (expected[name] === await SPERelease.digest(bytes)) identical++; else differ.push(name);
++    }
++    return {csv_total: Object.keys(expected).length, csv_identical: identical,
++      csv_differ: differ.sort(), csv_missing: [...missing].sort()};
++  }
++  async function show(item, data, seconds) {
++    const rows = data.result.rows;
++    computed = rows.map(row => ({year: row.year, real: Number(row.real), disposable: Number(row.disposable)}));
+     render();
+     const gap = column => Math.max(...formal.map((row, i) => Math.abs(row[column] - computed[i][column])));
++    const gdp = gap("real"), income = gap("disposable"), files = await compare(item, data);
+     const last = computed.at(-1);
+-    get("observed").textContent = "2055年度、実質GDP " + last.real.toFixed(3) + "兆円、実質家計可処分所得 " +
+-      last.disposable.toFixed(3) + "兆円。固定公開値との30年の最大差: GDP " + gap("real").toExponential(2) +
+-      "兆円、所得 " + gap("disposable").toExponential(2) + "兆円。";
+-    const csv = ["year,real_gdp,household_income_real", ...result.rows.map(row => [row.year, row.real, row.disposable].join(","))].join("\n") + "\n";
+-    resultURL = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+-    link.href = resultURL; link.download = "SPE_SQ_browser_annual.csv"; link.hidden = false;
++    get("observed").textContent = "この端末の結果: 2055年度の実質GDP " + last.real.toFixed(3) + "兆円、実質家計可処分所得 " +
++      last.disposable.toFixed(3) + "兆円。正式値との30年の最大差: GDP " + gdp.toExponential(2) +
++      "兆円、所得 " + income.toExponential(2) + "兆円。内部CSV " + files.csv_identical + "/" + files.csv_total + " 一致。";
++    const csv = ["year,real_gdp,household_income_real", ...rows.map(row => [row.year, row.real, row.disposable].join(","))].join("\n") + "\n";
++    offer(link, "SPE_" + item.id + "_browser_annual.csv", csv, "text/csv");
++    offer(record, "SPE_" + item.id + "_verification.json", JSON.stringify({
++      schema: 1, case: item.id, release: data.release, engine: data.engine, finished_at: new Date().toISOString(),
++      user_agent: navigator.userAgent, seconds, max_gap_gdp: gdp, max_gap_income: income, ...files,
++      wasm_heap_bytes: data.memory?.after_computation ?? null, formal_source: reference.source,
++      columns: ["year", "real_gdp", "household_income_real"],
++      rows: computed.map(row => [row.year, row.real, row.disposable])
++    }, null, 1) + "\n", "application/json");
+   }
+   run.onclick = async () => {
+     if (busy) return;
+-    busy = true; run.disabled = true; clearResult();
++    const item = selected;
++    lock(true); clearResult();
+     const started = performance.now();
+     status.textContent = "固定資産の取得を準備中";
+     try {
+@@ -88,25 +139,31 @@
+       stop.disabled = false;
+       timer = setInterval(() => { get("elapsed").textContent = "経過 " + Math.floor((performance.now() - started) / 1000) + "秒"; }, 500);
+       worker.onerror = event => finish("Worker開始エラー。再試行できます。 " + event.message);
+-      worker.onmessage = ({data}) => {
++      worker.onmessage = async ({data}) => {
+         if (worker !== active) return;
+         if (data.type === "progress") { status.textContent = data.message; return; }
+         if (data.type === "error") { finish("実行停止（" + data.stage + "）。再試行できます。 " + data.message); return; }
+         if (data.type !== "result") return;
+         const result = data.result;
+         if (!result.complete) { finish("STOP " + (result.stop || result.error || "年次出力不足")); return; }
+-        show(result);
+-        finish("標準SQの30年実計算が完了しました");
++        stop.disabled = true; status.textContent = "正式値と照合中";
++        try {
++          await show(item, data, Math.round((performance.now() - started) / 1000));
++          finish("30年の実計算が完了しました（" + nameOf(item) + "）");
++        } catch (error) { finish("実行停止（照合）。再試行できます。 " + error.message); }
+       };
+-      worker.postMessage({type: "run", caseId: "G0_CP_FINAL50_SQ", releaseId: release.id});
++      worker.postMessage({type: "run", caseId: item.id, releaseId: release.id});
+     } catch (error) { finish("実行停止。再試行できます。 " + error.message); }
+   };
+   (async () => {
+     const release = await SPERelease.open();
+-    const reference = await SPERelease.json(release, "reference-sq.json");
+-    if (release.engine !== ENGINE || reference.engine !== ENGINE) throw Error("Engine v7.0の固定版が一致しません");
+-    formal = reference.rows.map(([year, real, disposable]) => ({year, real, disposable}));
+-    render();
+-    run.disabled = false; status.textContent = "待機中";
++    const [listed, table] = await Promise.all([
++      SPERelease.json(release, "cases.json"), SPERelease.json(release, "reference.json")]);
++    if (release.engine !== ENGINE || listed.engine !== ENGINE || table.engine !== ENGINE) {
++      throw Error("Engine v7.0の固定版が一致しません");
++    }
++    cases = listed.cases; reference = table;
++    select();
++    lock(false); status.textContent = "待機中";
+   })().catch(error => { status.textContent = "配信情報を取得できません。ページを再読込してください。 " + error.message; });
+ })();
+--- base/build/web/worker.js
++++ final/build/web/worker.js
+@@ -1,6 +1,5 @@
+ "use strict";
+ importScripts("release.js");
+-const CASE = "G0_CP_FINAL50_SQ";
+ const url = name => new URL(name, self.location.href).href;
+ let stage = "配信台帳の検証";
+ function progress(message) { postMessage({type: "progress", message}); }
+@@ -33,19 +32,20 @@
+   }
+   try {
+     const release = await SPERelease.open(data.releaseId);
++    const listed = (await SPERelease.json(release, "cases.json")).cases.find(c => c.id === data.caseId);
++    if (!listed) throw Error("この公開版の対象外の条件です");
+     const [ledger, derivedRaw, layout, launch, packages, adapter] = await Promise.all([
+       SPERelease.read(release, "public-assets.json"), SPERelease.json(release, "derived.json"),
+-      SPERelease.json(release, "layout.json"), SPERelease.json(release, "launch-sq.json"),
++      SPERelease.json(release, "layout.json"), SPERelease.json(release, listed.spec),
+       SPERelease.json(release, "packages.json"), SPERelease.read(release, "Browser.py")
+     ]);
+     const contract = JSON.parse(new TextDecoder().decode(ledger));
+     const derived = derivedRaw.files;
+     if (contract.engine !== release.engine || derivedRaw.engine !== release.engine ||
+         layout.engine !== release.engine) throw Error("エンジンと配信台帳の固定版が一致しません");
+-    if (data.caseId !== CASE) throw Error("この公開版の対象外の条件です");
+-    if (launch.env.SPE_NATIVE_TAX_POLICY !== "SQ" || launch.env.SPE_AC_GROWTH !== "0" ||
++    if (launch.env.SPE_NATIVE_TAX_POLICY !== listed.policy || launch.env.SPE_AC_GROWTH !== listed.growth ||
+         launch.env.SPE_AC_ROUTE !== "C_NEGATIVE_M05" || launch.env.SPE_RISK_CASE !== "COMPOUND" ||
+-        launch.env.SPE_SS_PREMIUM_REVISION !== "R100") throw Error("実行設定が標準SQと一致しません");
++        launch.env.SPE_SS_PREMIUM_REVISION !== "R100") throw Error("実行設定が選択した条件と一致しません");
+ 
+     const names = Object.keys(contract.files);
+     if (!names.length || !names.every(n => n.startsWith("git-blobs/") && safeName(n)) ||
+@@ -123,7 +123,7 @@
+     const result = JSON.parse(raw);
+     const files = {};
+     for (const name of result.files) files[name] = py.FS.readFile("/spe/" + name);
+-    postMessage({type: "result", caseId: CASE, engine: release.engine, release: release.id, launch,
++    postMessage({type: "result", caseId: listed.id, engine: release.engine, release: release.id, launch,
+       result, files, fetched, phases, memory, log, worker_total_ms: performance.now() - started},
+       Object.values(files).map(bytes => bytes.buffer));
+   } catch (error) {
+--- base/build/web/index.html
++++ final/build/web/index.html
+@@ -2,21 +2,24 @@
+ <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>SPE Version 1.0（初夢版）｜ブラウザ実計算 Engine v7.0</title>
+ <style>
+-body{margin:0;color:#17364e;background:#f3f5f7;font:16px/1.6 system-ui}main,nav{max-width:900px;margin:auto;padding:1rem}nav{display:flex;gap:1rem;flex-wrap:wrap}section{background:#fff;padding:1rem;margin:1rem 0;border-radius:8px}canvas{width:100%;height:260px;touch-action:pan-y}button{font:inherit;min-height:44px;padding:0 1rem}a{color:#075a8b}h1{font-size:clamp(1.5rem,5vw,2.4rem)}.legend span{margin-right:1rem;white-space:nowrap}.legend i{display:inline-block;width:1.6rem;margin-right:.3rem;vertical-align:middle}.formal{border-top:3px dashed #aa4e21}.computed{border-top:3px solid #164b70}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border-bottom:1px solid #d6e2e8;padding:.15rem .3rem;text-align:right}.wrap{overflow-x:auto}
++body{margin:0;color:#17364e;background:#f3f5f7;font:16px/1.6 system-ui}main,nav{max-width:900px;margin:auto;padding:1rem}nav{display:flex;gap:1rem;flex-wrap:wrap}section{background:#fff;padding:1rem;margin:1rem 0;border-radius:8px}canvas{width:100%;height:260px;touch-action:pan-y}button,select{font:inherit;min-height:44px;padding:0 1rem}select{padding:0 .5rem}a{color:#075a8b}h1{font-size:clamp(1.5rem,5vw,2.4rem)}.legend span{margin-right:1rem;white-space:nowrap}.legend i{display:inline-block;width:1.6rem;margin-right:.3rem;vertical-align:middle}.formal{border-top:3px dashed #aa4e21}.computed{border-top:3px solid #164b70}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border-bottom:1px solid #d6e2e8;padding:.15rem .3rem;text-align:right}.wrap{overflow-x:auto}
+ </style>
+ <nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="../compare/index.html">COMPARE</a><a href="../docs/SimulateAdvanced.html">上級</a></nav>
+ <main><h1>SPE Version 1.0（初夢版）</h1>
+-<p>Engine v7.0基準の分離候補（正式採用前）。標準SQ・非労働成長0%・複合リスク・対日支払50%・R100、2026〜2055年度の中級ブラウザ実計算です。ほかの条件は対象外で、結果を保証しません。</p>
+-<p>この画面はF・N3を扱いません。N3の国債純発行ゼロは政策目標であり、必達制約ではありません。</p>
++<p>Engine v7.0基準の分離候補（正式採用前）。施策（SQ・F・N3）と非労働成長率（0%・−0.5%）の正式6条件を、複合リスク・対日支払50%・R100、2026〜2055年度で実計算します。ほかの条件は対象外で、結果を保証しません。</p>
++<p>ブラウザの計算環境は正式版と異なるため、条件によって正式値と差が出ます。N3の国債純発行ゼロは政策目標であり、必達制約ではありません。</p>
+ <p class="legend" aria-hidden="true"><span><i class="formal"></i>固定公開値（正式版）</span><span><i class="computed"></i>この端末の実計算値</span></p>
+ <section><h2>実質GDP</h2><canvas id="gdp" role="img" aria-label="実質GDPの年次推移。数値は下の年次表にあります"></canvas></section>
+ <section><h2>実質家計可処分所得</h2><canvas id="income" role="img" aria-label="実質家計可処分所得の年次推移。数値は下の年次表にあります"></canvas><p>所得は発生主義の名目年度フローをモデル物価指数で除した固定価格の兆円です。</p></section>
+ <section><h2>ブラウザ実計算</h2>
+-<p>初回は固定入力約50MBとPython実行環境を取得し、計算に数分かかります。画面を開いたままお待ちください。</p>
+-<button id="run" disabled>標準SQを実計算</button> <button id="stop" disabled>中断</button>
++<p>初回は固定入力約50MBとPython実行環境約43MB（合計約93MB）を取得し、計算に数分かかります。画面を開いたままお待ちください。Android、iPhone（Safari）、GitHub Pages上の動作は未確認です。</p>
++<p><label>施策 <select id="policy" disabled><option value="SQ">現行制度（SQ）</option><option value="F">F</option><option value="N3">N3</option></select></label>
++<label>非労働成長率 <select id="growth" disabled><option value="0">0%</option><option value="-0.005">−0.5%</option></select></label></p>
++<p id="note"></p>
++<button id="run" disabled>実計算</button> <button id="stop" disabled>中断</button>
+ <p id="execution" role="status">固定配信台帳を確認中</p><p id="elapsed"></p>
+ <p id="observed"></p>
+-<a id="export" hidden>実計算の年次CSVを保存</a></section>
++<p><a id="export" hidden>実計算の年次CSVを保存</a></p><p><a id="record" hidden>照合記録（JSON）を保存</a></p></section>
+ <section><details><summary>年次表（兆円、固定価格）</summary><div class="wrap"><table id="table"></table></div></details></section>
+ </main>
+ <script src="release.js" defer></script><script src="app.js" defer></script>

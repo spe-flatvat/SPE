@@ -12,7 +12,7 @@ FILES = (
     "Kernel_ON_Annual", "Volume_Measure_Annual", "Credit_Annual",
     "External_Finance_Annual", "Price_Volume_Annual", "Government_Market",
     "Iterations", "Opening_Counterpart_Checks", "Opening_BS_Native",
-    "Claim_Roll", "enterprise_profit",
+    "Claim_Roll", "enterprise_profit", "ledger",
 )
 
 
@@ -116,6 +116,25 @@ def main():
         data["screening_cash_bridge_residual"] = (
             credit.signed_operating_cash - kernel.F_IF - kernel.D_nfc_cash_gap
         )
+        if policy == "N3":
+            ledger = prior.read(run, "ledger")
+            channel_items = {
+                "domestic_sales": ("payee", {
+                    "capex_purchase", "consumption", "consumption_incl_vat",
+                    "patient_charge_within_consumption", "gov_supplies_via_producer_aggregate",
+                    "ss_inkind_market_purchases", "ss_inkind_nonmarket_provision_via_producer_aggregate",
+                }),
+                "payroll": ("payer", {"wage", "employer_contribution"}),
+                "imported_export_inputs": ("payer", {"import_content_of_exports"}),
+                "production_and_import_taxes": ("payer", {
+                    "consumption_tax", "import_consumption_tax", "other_production_tax",
+                }),
+            }
+            for channel, (side, items) in channel_items.items():
+                lines = ledger.loc[ledger[side].eq("NFC") & ledger.item.isin(items)]
+                book = lines.groupby("year")[["accrued", "paid"]].sum()
+                for measure in ("accrued", "paid"):
+                    data[f"ledger_{channel}_{measure}"] = book[measure].reindex(data.index, fill_value=0.0)
         data["case"], data["policy"] = case, policy
         annual[case] = data
         findings = prior.check(run, kernel, volume, credit)
@@ -128,8 +147,18 @@ def main():
                 raw_index.append((runtime.name, case, path.relative_to(runtime).as_posix(), size, sha))
 
     combined = pd.concat(annual.values()).reset_index()
+    annual_columns = [
+        "case", "policy", "year", "nominal_gdp", "real_gdp", "price_level", "household_income",
+        "market_consumption", "household_saving", "exports_real", "imports_model_volume",
+        "import_share", "operating_surplus", "firm_investment", "replacement_real",
+        "expansion_real", "total_formation", "depreciation_real", "capital_open", "capital_close",
+        "capacity", "utilization_pct", "desired_real", "realised_real", "desired_over_capacity",
+        "government_orders", "gov_unexecuted", "government_unpaid", "export_claim",
+        "credit_demand", "credit_approval", "credit_execution", "screening_reason",
+        "nfc_operating_cash", "private_wage", "private_employer",
+    ]
     for policy, rows in combined.groupby("policy"):
-        rows.to_csv(out / f"Annual_{policy}.csv", index=False, float_format="%.12g")
+        rows[annual_columns].to_csv(out / f"Annual_{policy}.csv", index=False, float_format="%.12g")
     n3_columns = [
         "case", "year", "real_gdp", "price_level", "EX_order_nominal", "exports_nominal",
         "imports_nominal", "current_export_cash", "export_old_recovery", "export_new_unpaid",
@@ -139,6 +168,10 @@ def main():
         "screening_cash_bridge_residual", "screening_reason", "screening_debt", "screening_limit",
         "credit_demand", "credit_approval", "credit_execution", "scheduled_principal",
         "principal_paid", "firm_investment", "capital_open", "capital_close", "capacity",
+        "ledger_domestic_sales_accrued", "ledger_domestic_sales_paid",
+        "ledger_payroll_accrued", "ledger_payroll_paid",
+        "ledger_imported_export_inputs_accrued", "ledger_imported_export_inputs_paid",
+        "ledger_production_and_import_taxes_accrued", "ledger_production_and_import_taxes_paid",
     ]
     n3 = combined.loc[combined.policy.eq("N3"), n3_columns].copy()
     changes = ("underwriting_operating_cash", "os_nfc", "other_accrual_cash_bridge",
@@ -194,8 +227,9 @@ def main():
                     pd.testing.assert_frame_equal(a, b.loc[a.index], check_dtype=False, check_exact=True)
                 except (AssertionError, KeyError):
                     status = "DIFFER"
-                period.append((family, policy, table, len(a), len(a.columns), status))
-    pd.DataFrame(period, columns=["family", "policy", "table", "rows", "columns", "status"]).to_csv(
+                numeric_cells = int(a.select_dtypes("number").notna().sum().sum())
+                period.append((family, policy, table, len(a), len(a.columns), numeric_cells, status))
+    pd.DataFrame(period, columns=["family", "policy", "table", "rows", "columns", "numeric_cells", "status"]).to_csv(
         out / "Period_Checks.csv", index=False
     )
 
@@ -224,8 +258,9 @@ def main():
                 pd.testing.assert_frame_equal(a, b.loc[a.index], check_dtype=False, check_exact=True)
             except (AssertionError, KeyError):
                 status = "DIFFER"
-            results.append((table, len(a), len(a.columns), status))
-        pd.DataFrame(results, columns=["table", "rows", "columns", "status"]).to_csv(
+            numeric_cells = int(a.select_dtypes("number").notna().sum().sum())
+            results.append((table, len(a), len(a.columns), numeric_cells, status))
+        pd.DataFrame(results, columns=["table", "rows", "columns", "numeric_cells", "status"]).to_csv(
             out / "Import_Off_Checks.csv", index=False
         )
 
@@ -236,13 +271,22 @@ def main():
         "utilization_pct", "desired_over_capacity", "nfc_operating_cash",
     ]
     deltas = []
+    comparisons = []
     for policy in ("SQ", "F", "N3"):
-        baseline = annual[f"NEW50_{policy}"][comparison_columns]
-        for family in ("PRICE_TRADE", "INTEGRATED"):
-            case = f"{family}_{policy}"
-            if case in annual:
-                delta = annual[case][comparison_columns] - baseline
-                deltas.append(delta.assign(case=case, policy=policy))
+        comparisons += [
+            (f"PRICE_TRADE_{policy}", f"NEW50_{policy}"),
+            (f"INTEGRATED_{policy}", f"NEW50_{policy}"),
+            (f"INTEGRATED_{policy}", f"PRICE_TRADE_{policy}"),
+        ]
+    comparisons.append(("TRADE_ONLY_N3", "NEW50_N3"))
+    for case, control in comparisons:
+        if case in annual and control in annual:
+            treated, baseline = annual[case][comparison_columns].align(
+                annual[control][comparison_columns], join="inner"
+            )
+            deltas.append((treated - baseline).assign(
+                case=case, control=control, policy=annual[case].policy.iloc[0]
+            ))
     if deltas:
         pd.concat(deltas).reset_index().to_csv(out / "Annual_Differences.csv", index=False, float_format="%.12g")
 

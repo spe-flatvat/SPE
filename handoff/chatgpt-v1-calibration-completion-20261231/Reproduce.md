@@ -9,7 +9,7 @@
 
 ## 実計算
 
-`pkg` は正式V1パッケージ、`work` は先行Work納品フォルダ、`out` は今回納品、`base` と `trade` は別の新規実行ルート。Pythonの要件は先行Workの手順に従う。初期会計、投資・融資条件、外生経路の変更は加えていない。輸出注文入力期間は2075年度まで必要。
+`pkg` は正式V1パッケージ、`work` は先行Work納品フォルダ、`out` は今回納品、`base` と `trade` は別の新規実行ルート。`claude` は固定Claude納品フォルダ、`prior_runtime_root` は照合する先行原本の親ディレクトリ。Pythonの要件は先行Workの手順に従う。初期会計、投資・融資条件、外生経路の変更は加えていない。輸出注文入力期間は2075年度まで必要。
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
@@ -40,7 +40,7 @@ python "$out/code/CalibrationDiagnostics.py" "$prior_runtime_root/finalrun/runs/
 
 SPEの輸入含有率は、実証研究の非燃料実質輸入量とは定義が異なる。既存の外貨決済比率 SPE_RESEARCH_IMPORT_FX は別経路。価格比に既に為替や転嫁を織り込む構造をClaudeが納品した場合には、国内デフレーター／基準経路から実際の相対価格の定義に合わせ、同じ価格変動を重ねて適用しない。賃金・実質所得・需要の係数はClaude側の固定成果に従い、今回の設定は価格・貿易の入力欄だけを上書きする。Growth_Patchが統合先に入っている場合、再適用せず設定だけを読み込む。
 
-統合先でも各スイッチOFFの対照、三政策の共通条件、30年・50年の重複区間、受理残差・GDP・相手勘定・信用実行を照合する。基準年の新しい会計入力が作成された場合、価格・貿易係数のみを変えた試験と基準年だけを変えた試験を別々に評価する。
+集計結果は政策別の Annual_SQ.csv、Annual_F.csv、Annual_N3.csv、差分は Annual_Differences.csv に記録する。統合先でも各スイッチOFFの対照、三政策の共通条件、30年・50年の重複区間、受理残差・GDP・相手勘定・信用実行を照合する。基準年の新しい会計入力が作成された場合、価格・貿易係数のみを変えた試験と基準年だけを変えた試験を別々に評価する。
 
 統合側で既存ジョブ定義を利用する場合は `config/Calibration_Overlay.env` の3項目を最後に重ねる。価格のみ・貿易のみの診断では `config/N3_Factorial.txt` と `config/Trade_Only_N3.txt` の作業条件を参照する。輸入OFFの比較は、Growth_Patch適用後に `SPE_IMPORT_ELAST=0` としたSQの2026–2030年度を、先行Workの固定SQと照合する。
 

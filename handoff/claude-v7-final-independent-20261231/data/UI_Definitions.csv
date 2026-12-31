@@ -1,0 +1,17 @@
+key,label,unit,kind,basis,definition
+real_gdp,実質GDP,兆円(固定価格),flow,生産,Volume_Measure.real_gdp_constant_price
+income_nominal,家計可処分所得(名目),兆円(名目),flow,発生,Kernel.HH_disposable
+income_real_defl,家計可処分所得(実質・price_level),兆円(固定価格),flow,発生,HH_disposable / defl
+income_real_consumer,家計可処分所得(実質・市場消費物価),兆円(固定価格),flow,発生,HH_disposable / market_price_index
+income_cash_nominal,家計現金収入(当期・参考),兆円(名目),flow,現金,Kernel.HH_native_cash_current
+consumption_nominal,家計消費(名目),兆円(名目),flow,発生,Kernel.HH_consumption
+consumption_real_defl,家計消費(実質・price_level),兆円(固定価格),flow,発生,HH_consumption / defl
+market_consumption_nominal,家計市場消費(名目),兆円(名目),flow,発生,Kernel.HH_market_consumption
+market_consumption_volume,家計市場消費(実質・現行UI系列),兆円(固定価格),flow,発生,Volume_Measure.market_volume_constant_price
+saving_nominal,家計貯蓄(名目),兆円(名目),flow,発生,HH_disposable - HH_consumption
+saving_real_defl,家計貯蓄(実質・price_level),兆円(固定価格),flow,発生,HH_saving / defl
+deposits,家計預金残高,兆円(名目),stock,残高,Kernel.DEP_HH
+net_financial_assets,家計純金融資産,兆円(名目),stock,残高,Balance_Sheets HH close_asset - close_liability
+government_debt,政府債務(参考),兆円(名目),stock,残高,Kernel.gg_debt
+price_level,price_level,指数,index,-,Kernel.defl
+market_price_index,市場消費物価指数,指数,index,-,Volume_Measure.market_price_index

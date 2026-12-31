@@ -128,6 +128,14 @@ def main():
             annual, metrics = collect(run)
             paths[policy, end] = run
             k = read(run, "Kernel_ON_Annual").loc[2027:]
+            if policy == "N3" and end == 2075:
+                credit = read(run, "Credit_Annual").reindex(k.index)
+                external = read(run, "External_Finance_Annual").reindex(k.index)
+                credit[["demand_nfc", "approved_nfc", "executed_nfc", "cap_capital", "cap_liquidity",
+                        "signed_operating_cash", "signed_debt_room", "bank_nfc_screen_reason"]].join(
+                    k[["capital_firm_real", "os_nfc", "defl", "capacity"]]).join(
+                    external[["closing_export_claim", "export_new_unpaid", "export_old_recovery"]]
+                ).to_csv(data / "N3_Credit_Trace.csv")
             pieces = pd.DataFrame({
                 "labor": .65 * np.log(k.capacity_labor_index),
                 "technology": np.log(k.capacity_technology),
@@ -168,13 +176,40 @@ def main():
             checks.append(("X_OFF_SQ", metric, value, tolerance,
                            "PASS" if value <= tolerance else "FAIL" if pd.notna(value) else "NO_DATA"))
         off_annual.to_csv(data / "OFF_SQ_Annual.csv", index=False)
-    for tag in ("PRICE_ONLY_SQ", "INIT_ONLY_SQ", "CLAUDE_COEF_N3", "F_LEDGER30", "F_LEDGER50"):
+    for tag in ("PRICE_ONLY_SQ", "INIT_ONLY_SQ", "CLAUDE_COEF_N3", "F_LEDGER30", "F_LEDGER50",
+                "WAGE_SMOKE", "TRADE_GOV_SMOKE"):
         run = args.runtime / "runs" / f"X_{tag}"
         if (run / "Kernel_ON_Annual.csv").exists():
             annual, metrics = collect(run)
             annual.to_csv(data / f"{tag}_Annual.csv", index=False)
+            if tag in ("WAGE_SMOKE", "TRADE_GOV_SMOKE"):
+                trace = read(run, "Kernel_ON_Annual").loc[2027:].filter(regex="^(PW_|EG_)")
+                trace.to_csv(data / f"{tag}_Trace.csv")
+                checks.append((tag, "activation_and_requested_years", len(trace), 2,
+                               "PASS" if len(trace) == 2 and trace.notna().any().any() else "FAIL"))
             if tag in ("F_LEDGER30", "F_LEDGER50"):
                 tables.append(annual.assign(version=tag, policy="F"))
+                rebate = read(run, "F_Rebate_Annual")
+                deferred = pd.read_csv(run / "F_Defer_Ledger.csv")
+                selected = deferred.groupby("year").executed_repayment.sum().reindex(rebate.index, fill_value=0.)
+                trace = rebate.reindex(columns=["repayment_scheduled", "repayment_opening_cash",
+                                               "repayment_paid", "repayment_year_end_cash",
+                                               "deferred_repayment_balance"]).copy()
+                trace["defer_ledger_executed"] = selected
+                trace["defer_minus_booked"] = selected - trace.repayment_paid
+                trace.to_csv(data / f"{tag}_Redemption.csv")
+                gap = trace.defer_minus_booked.abs().max()
+                checks.append((tag, "defer_ledger_vs_payment", gap, 1e-8,
+                               "PASS" if gap <= 1e-8 else "RULE_OPEN"))
+                capped = trace.dropna(subset=["repayment_opening_cash"])
+                if len(capped):
+                    limits = capped.repayment_scheduled.clip(upper=capped.repayment_opening_cash)
+                    max_gap = (limits - capped.repayment_paid).abs().max()
+                    min_cash = (-capped.repayment_year_end_cash).clip(lower=0).max()
+                    checks.append((tag, "repayment_cash_cap", max_gap, 1e-8,
+                                   "PASS" if max_gap <= 1e-8 else "FAIL"))
+                    checks.append((tag, "repayment_nonnegative_year_end_cash", min_cash, 1e-8,
+                                   "PASS" if min_cash <= 1e-8 else "FAIL"))
                 end = 2056 if tag == "F_LEDGER30" else 2075
                 observed = annual.year.to_list()
                 checks.append((tag, "requested_end_year", observed[-1] if observed else None, end,

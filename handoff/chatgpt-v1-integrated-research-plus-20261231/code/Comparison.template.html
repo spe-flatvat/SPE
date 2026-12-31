@@ -62,7 +62,7 @@ const axisNum = new Intl.NumberFormat('ja-JP', {notation:'compact',maximumFracti
 for (const [key,label] of Object.entries(metrics)) el('metric').add(new Option(label,key));
 for (const [key,[label]] of Object.entries(versions)) {
  const box=document.createElement('input');
- box.type='checkbox'; box.value=key; box.checked=['OFFICIAL','V1','BOTH','WORK', records.some(row=>row.version==='INT2075')?'INT2075':'INT2056','F_LEDGER50'].includes(key);
+ box.type='checkbox'; box.value=key; box.checked=['OFFICIAL','V1','BOTH','WORK', records.some(row=>row.version==='INT2075')?'INT2075':'INT2056',records.some(row=>row.version==='F_LEDGER50')?'F_LEDGER50':'F_LEDGER30'].includes(key);
  const item=document.createElement('label'); item.append(box,label); el('versions').append(item);
  box.addEventListener('change',render);
 }

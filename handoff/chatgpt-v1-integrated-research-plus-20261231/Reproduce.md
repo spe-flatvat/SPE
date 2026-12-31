@@ -17,3 +17,7 @@ bash "$pkg/Run_Cases.sh" "$pkg/M22" "$runtime" "$delivery/config/Representative.
 - 年次表のキーは `version,policy,year`。名目・実質の金額はモデルの兆円、一人当たり実質GDPは円、稼働率は百分率。比較先に存在しない系列は空欄。人口はM22固定依存の人口経路を使い、2056年度以降を先行研究のTREND規則で延長。
 - `python "$delivery/code/Render.py"` で年次表からオフライン比較HTMLを生成する。版を差し替える場合は固定入力とケース設定を取り替え、同じ出力スキーマで集計・描画を再実行する。
 - 賃金・金利の研究経路を試す場合のみ、作業複製に `Optional_PriceWage.patch` を追加適用する。代表計算の差分とは別管理。
+
+任意経路の起動確認を再現する場合は、賃金・金利パッチを適用した作業複製を用意し、Workの入力2表と `config/World_Growth_GS2022.csv` を同じ新規入力ディレクトリに置く。そのディレクトリと `config/Optional_Smoke.txt` をランナーに渡す。`WAGE_SMOKE` は賃金・資産・金利経路、`TRADE_GOV_SMOKE` は海外需要・為替・公共資本の接続確認。期間は2027〜2028年度。
+
+Fの主設定が追加償還の照合で止まる場合は、研究条件の `F_LEDGER30`／`F_LEDGER50` を `config/Diagnostics.txt` から抽出し、代表設定と同じ入力・ランナーで実行する。出力の `F_Rebate_Annual.csv` と `F_Defer_Ledger.csv` を照合する。政策採用の判断には修正の適用条件と繰延の整合を確認する。

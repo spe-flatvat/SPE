@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE 政策比較 | Engine v7.0</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#182733;background:#f2f5f7;color-scheme:light}
+body{margin:0} main{margin:auto;padding:clamp(1rem,4vw,2rem);max-width:64rem} h1{margin:.3rem 0}
+section{background:white;padding:1rem;margin:1rem 0;border:1px solid #dce3e8;border-radius:.65rem}
+select{font:inherit;margin:.35rem;padding:.4rem;color:inherit;background:white;border:1px solid #75828d;border-radius:.35rem}
+svg{display:block;width:100%;height:auto} p{line-height:1.55} small{color:#435767}
+.legend{display:flex;gap:1rem;flex-wrap:wrap} table{border-collapse:collapse;width:100%}td,th{text-align:right;padding:.5rem;border-bottom:1px solid #dce3e8}th:first-child,td:first-child{text-align:left}
+.numeric-table{max-width:100%;overflow-x:auto}.numeric-table td,.numeric-table th{white-space:nowrap}
+.risk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.75rem}.risk-cards article{border:1px solid #dce3e8;border-radius:.5rem;padding:.75rem}.risk-cards h3{margin-top:0}.common-conditions{margin-block:1rem}.common-conditions td{text-align:left}.common-conditions th{width:30%}.common-conditions caption{text-align:left;font-weight:bold}
+</style>
+<link rel="stylesheet" href="../assets/site-ui-v1.css"></head>
+<body><header class="spe-site-header"><nav><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="index.html">COMPARE</a><a href="../simulate/index.html">SIMULATE</a><a href="../docs/SimulateAdvanced.html">上級</a></nav></header>
+<main>
+<h1>SPE 政策比較</h1><p>Version: 1.01<br>Last Updated: 2027-01-01<br>Engine v7.0</p>
+<section><h2>比較できる条件</h2>
+<div class="risk-cards">
+<article><h3>複合リスク · 6ケース</h3><p>初夢版の正式値です。2027年度の台湾有事と2031年度の南海トラフ巨大地震を組み合わせ、投資財価格ショックと資金制約付き復旧を設定します。仮想条件であり、発生時期・確率・被害を予測するものではありません。</p></article>
+<article><h3>平時 · 6ケース</h3><p>公開後の追加値です。背景災害、台湾有事、南海トラフ巨大地震を入れない条件です。</p></article>
+</div>
+<table class="common-conditions"><caption>12ケースの共通条件</caption><tbody>
+<tr><th scope="row">施策</th><td>SQ・F・N3。N・C3は実計算対象外、R4は構想のみ。</td></tr>
+<tr><th scope="row">非労働成長率</th><td>0%／−0.5%</td></tr>
+<tr><th scope="row">対象年度</th><td>2026〜2055年度</td></tr>
+<tr><th scope="row">医療・介護</th><td>R100。前年の発生主義不足を翌年度の保険料に全額反映。追加不足の国費分担は0%、保険料増分は家計と雇用主で折半。</td></tr>
+</tbody></table>
+<p>「追加需要の対日支払50%」は、旧設計で国内家計の対外債券の追加購入希望のうち、資金と総枠で認められる増額分の半分を、日本企業の輸出代金の決済に使う入札に反映する設定です。正式Engine v7.0は手元資金に基づく別の入札方式を使い、この50%を実際の支払率には適用しません。決済できなかった輸出代金は輸出未収として残ります。</p>
+<details><summary>技術詳細・計算環境の違い</summary>
+<p>平時は <code>SPE_RISK_CASE</code>、<code>SPE_RISK_INVEST_PRICE</code>、<code>SPE_RISK_RECON</code> を指定しません。内部経路名 <code>BACKGROUND</code> と、明示的に指定する先行BACKGROUND危機条件は別です。復旧費の官民配分は未較正、労働被害係数は未接続です。</p>
+<p>追加平時6ケースは正式Engine v7.0を指定版とは異なるPython環境で実行した検証済み結果です。既存の正式複合リスク値は変更していません。同環境での複合リスク再実行の比較指標の最大相対差は0.00048%でしたが、平時の誤差上限ではありません。指定版はPython 3.12.16／NumPy 2.3.5／pandas 2.2.3／SciPy 1.17.0、平時の実行版は3.13.18／2.5.3／3.0.5／1.18.1です。平時の確認は固定検査によります。</p>
+</details></section>
+<label>リスク条件 <select id="risk"><option value="COMPOUND">複合リスク</option><option value="NONE_PZ">平時</option></select></label>
+<label>非労働成長率 <select id="growth"><option value="0">0%</option><option value="-0.005">−0.5%</option></select></label>
+<p id="coverage" role="status"></p><section><h2>選択条件の比較結果</h2><p id="overview"></p><div class="table-scroll numeric-table" tabindex="0" role="region" aria-label="主要結果"><table id="totals"></table></div><p>2055年度の実質GDPと実質家計可処分所得はモデル固定価格の兆円、政府債務残高は名目・年度末ストックの兆円です。累計は2027〜2055年度の29年間、フローの対SQ差を合計した兆円です。</p></section>
+<div class="legend"><span style="color:#155da4">● SQ（Status Quo）</span><span style="color:#a7431b">● F（Freedom）</span><span style="color:#137264">● N3（New 3 Lines）</span></div>
+<section><label>第1グラフの指標 <select id="metric1"></select></label><p id="definition1"></p><svg id="chart1" viewBox="0 0 640 280" role="img"></svg></section>
+<section><label>第2グラフの指標 <select id="metric2"></select></label><p id="definition2"></p><p>2026年度は計算の起点です。実質値はモデルの物価指数が1に相当する固定価格で表示します。起点の物価指数は名目GDP600兆円÷実質GDP580兆円で、2026年度を指数1に再基準化していません。実質家計可処分所得は発生主義の名目家計可処分所得をGDP系物価指数 price_level で割った年次フローです。 </p><svg id="chart2" viewBox="0 0 640 280" role="img"></svg></section>
+<section><h2>詳細数値表</h2>
+<p>選択した2指標の2026〜2055年度の値。欠損はN/A。</p>
+<div class="table-scroll numeric-table" tabindex="0" role="region" aria-label="年次数値表">
+<table><thead id="annual-head"></thead><tbody id="annual-values"></tbody></table>
+</div></section>
+<section><h2>比較条件と結果の注記</h2><p>以下のN3税率経路・外貨枯渇・国債純発行、およびFの計画・実行・繰延べの数値は、初夢版の正式複合リスク6ケースに限ります。</p>
+<ul>
+<li>N3の国債純発行ゼロは政策目標であり、計算上の必達制約ではありません。−0.5%では2053〜2055年度に純発行がそれぞれ約0.40、0.67、1.08兆円となり、目標未達です。</li>
+<li>Fの0%では還付の実払いは全期間でゼロです。2055年度末の政府債務は、FがSQより0%で約222.5兆円、−0.5%で約208.7兆円多くなります。</li>
+<li>N3の海外部門の期首流動外貨600兆円は未較正の研究仮定です。残高は0%で2052年度、−0.5%で2051年度に実質ゼロになります。外貨還流はOFFです。結果は期首残高と決済・運用の仮定に依存します。枯渇後の為替・資金調達・貿易への追加波及は未計上で、現実の外貨不足やその影響を推計した値ではありません。</li>
+<li>Fは配分対象増収を還付・追加償還に50:50で計画配分します。資金制約で当年に執行できない分は繰り延べ、同年の使える財源では追加償還を優先します。リンク先の表で2036〜2055年度の計画・実行累計と2055年度末の繰延べ残高を確認できます。 <a href="../docs/PolicyComparison.html">Fの執行額・繰延べとN3の税率経路（制度比較）</a>。</li>
+<li>N3の標準政策経路は2040年に20%を目標とします。正式計算で20%に到達したのは0%が2048年度、−0.5%が2050年度です。</li>
+<li>比較は共通の仮定の下でのモデル試算です。例えばFのVAT関連投資連結は近似係数を使い、N3の半官営保険や医療アクセスなどの制度細目は十分に実装していません。結果だけで政策効果や優劣を確定できません。 <a href="../docs/PolicyComparison.html">制度比較・実装範囲</a>。</li>
+<li>家計消費のFとSQの比較は物価指数の選択に依存します。GDP系物価で実質化した家計消費と、市場消費物価で実質化した家計市場消費は、対象範囲も異なります。</li>
+<li>就業者負担軽減支援金は独立した給付項目として表示していません。集計給付に含まれる額は識別できず、本制度単独の所得・消費・財政への影響は読み取れません。Fの還元は別の政策規則です。 <a href="https://github.com/spe-flatvat/SPE/blob/2ddf1e6ad587e7333b620993155012ef0c1bc5e6/handoff/chatgpt-m24-employment-support-owner-ruling-20261229/Owner_Ruling_Receipt.md">就業者負担軽減支援金の公開注記・Owner裁定（GitHub直接リンク）</a>。</li></ul></section>
+<p><small>2026年度はFY2024のSNAフロー比率から再構成したモデル起点です。人口はM22の固定人口系列。生産能力は供給側の上限、実質GDPは実現した産出の支出側集計です。</small></p>
+<p><a href="https://github.com/spe-flatvat/SPE/tree/d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74/engine/m24_v7_candidate">正式計算基盤（GitHub直接リンク）</a> ／ <a href="../index.html">トップへ戻る</a></p></main>
+<script src="scenarios.js"></script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const policies = {SQ:"#155da4", F:"#a7431b", N3:"#137264"};
+const {rows: annual, metrics} = SCENARIOS;
+const fmt = new Intl.NumberFormat("ja-JP", {maximumFractionDigits:3});
+const selectors = [get("metric1"), get("metric2")];
+for (const select of selectors) {
+ for (const [key, meta] of Object.entries(metrics)) select.add(new Option(meta.label, key));
+}
+selectors[0].value = "real_gdp";
+selectors[1].value = "household_income_real";
+for (const node of [get("risk"), get("growth"), ...selectors]) node.addEventListener("change", render);
+function element(parent, type, attributes, content) {
+ const node = document.createElementNS("http://www.w3.org/2000/svg", type);
+ for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+ if (content !== undefined) node.textContent = content;
+ parent.append(node);
+}
+function chart(svg, key, rows) {
+ svg.replaceChildren();
+ const {label,unit} = metrics[key];
+ svg.setAttribute("aria-label", label + "の年次推移");
+ const values = rows.map(r => r[key]).filter(Number.isFinite);
+ if (!values.length) {
+  element(svg,"text",{x:65,y:70},"表示できる数値がありません");
+  return;
+ }
+ const low = Math.min(0,...values);
+ const high = Math.max(low + 1,...values);
+ const x = year => 80 + (year - 2026) * 530 / 29;
+ const y = value => 235 - (value - low) * 200 / (high - low);
+ element(svg,"text",{x:12,y:18,"font-size":14},unit);
+ for (let i=0;i<=4;i++) {
+  const value = low + (high-low)*i/4;
+  element(svg,"line",{x1:80,x2:610,y1:y(value),y2:y(value),stroke:"#dce3e8"});
+  element(svg,"text",{x:72,y:y(value)+5,"text-anchor":"end","font-size":14},fmt.format(value));
+ }
+ for (const year of [2026,2035,2045,2055]) {
+  element(svg,"text",{x:x(year),y:262,"text-anchor":"middle","font-size":14},year);
+ }
+ for (const [policy,color] of Object.entries(policies)) {
+  let path = "";
+  let previous = null;
+  for (const row of rows.filter(r => r.policy === policy)) {
+   if (!Number.isFinite(row[key])) { previous = null; continue; }
+   path += (row.year === previous + 1 ? " L" : " M") + x(row.year) + " " + y(row[key]);
+   previous = row.year;
+  }
+  if (path) element(svg,"path",{d:path,fill:"none",stroke:color,"stroke-width":3});
+ }
+}
+const conditionNotes = {
+ "COMPOUND/0": "FはSQに比べ実質GDPがほぼ同水準、実質所得が約1.6%高く、政府債務が約7%多い。N3は政府債務が約56%少なく、実質GDPが約5%、実質所得が約22%低い。",
+ "COMPOUND/-0.005": "FはSQに比べ実質GDPがほぼ同水準で、実質所得と政府債務が多い。N3は実質GDPがわずかに高く、政府債務と実質所得が少ない。N3の29年累計実質GDPはSQ比+76.7兆円。",
+ "NONE_PZ/0": "FはSQに比べ実質GDPがほぼ同水準で、実質所得と政府債務が多い。N3は政府債務が少なく、実質GDPと実質所得が低い。",
+ "NONE_PZ/-0.005": "FはSQに比べ実質GDPがほぼ同水準で、実質所得と政府債務が多い。N3は実質GDPがわずかに高く、政府債務と実質所得が少ない。N3の29年累計実質GDPはSQ比−246.6兆円。"
+};
+const display = v => Number.isFinite(v) ? fmt.format(v) : "N/A";
+function fill(tr, values, headings = false) {
+ for (const value of values) {
+  const cell = document.createElement(headings ? "th" : "td");
+  if (headings) cell.scope = "col";
+  cell.textContent = value;
+  tr.append(cell);
+ }
+}
+function render() {
+ const risk = get("risk").value, growth = Number(get("growth").value);
+ const series = Object.fromEntries(Object.keys(policies).map(p => [p,
+  annual.filter(r => r.risk === risk && r.growth === growth && r.policy === p)]));
+ const rows = Object.values(series).flat();
+ const keys = selectors.map(s => s.value);
+ get("coverage").textContent = risk === "COMPOUND" ? "初夢版の正式複合リスク値" : "公開後追加の平時値（別実行環境）";
+ get("overview").textContent = "2055年度のSQとの比較。"+conditionNotes[risk+"/"+growth];
+ keys.forEach((key,i) => {
+  const m=metrics[key], category={stock:"年度末残高",flow:"年度フロー",index:"指数",ratio:"比率"};
+  get("definition"+(i+1)).textContent = [m.label,m.unit,m.price_basis,category[m.stock_flow],m.status].join(" · ");
+  chart(get("chart"+(i+1)),key,rows);
+ });
+ const totals=get("totals"); totals.replaceChildren();
+ fill(totals.createTHead().insertRow(),["施策","実質GDP","実質所得","政府債務","累計GDP対SQ差","累計所得対SQ差"],true);
+ const tbody=totals.createTBody();
+ for (const [policy,values] of Object.entries(series)) {
+  const last=values.at(-1);
+  const diff=key=>values.slice(1).reduce((s,r,i)=>s+r[key]-series.SQ[i+1][key],0);
+  fill(tbody.insertRow(),[policy,...["real_gdp","household_income_real","government_debt"].map(k=>display(last[k])),
+   ...["real_gdp","household_income_real"].map(k=>policy==="SQ"?"基準":display(diff(k)))]);
+ }
+ const head=get("annual-head"); head.replaceChildren();
+ fill(head.insertRow(),["年度",...keys.flatMap(k=>Object.keys(series).map(p=>metrics[k].label+" "+p))],true);
+ const body=get("annual-values"); body.replaceChildren();
+ series.SQ.forEach((row,i)=>fill(body.insertRow(),[row.year,...keys.flatMap(k=>Object.values(series).map(p=>display(p[i][k])))]));
+}
+render();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e02bbe66c88948cba3da2e7e4b188e2a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

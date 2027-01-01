@@ -1,0 +1,155 @@
+{
+ "schema": "spe-demand-formation-v1",
+ "model_year_range": [
+  2026,
+  2055
+ ],
+ "units": "JPY_TRN_NOMINAL unless suffix _real (2026 prices); price unit = fixed implicit GDP deflator for all demand components (consumption/investment price indices not separated)",
+ "inputs": {
+  "baseline_intake": "spe-agent-baseline-v1 (Data/Baseline_Intake_2026.json of f8cd50ca, unchanged)",
+  "fixed_real_path": "B12-12 SQ C-0.5 BACKGROUND: capacity, deflator, delivery_ratio, depreciation, capital_open (fixed diagnostic inputs)",
+  "fixed_fiscal": "Native_Fiscal (not re-solved)"
+ },
+ "demand_components": [
+  {
+   "name": "C_hh",
+   "columns": [
+    "HH_C_desired",
+    "HH_C_financed",
+    "HH_consumption"
+   ],
+   "phases": "desired -> financed (cash + drawdown + credit room) -> realised (supply ceiling)"
+  },
+  {
+   "name": "I_housing",
+   "columns": [
+    "HH_I_desired",
+    "HH_I_financed",
+    "HH_housing_inv"
+   ]
+  },
+  {
+   "name": "I_business",
+   "columns": [
+    "F_repl_wanted",
+    "F_exp_wanted",
+    "F_fin_repl",
+    "F_fin_exp",
+    "F_delivered",
+    "I_firm"
+   ],
+   "phases": "wanted -> approved/financed -> delivered(x delivery_ratio) -> realised (supply ceiling); undelivered orders unpaid"
+  },
+  {
+   "name": "G",
+   "columns": [
+    "G_np",
+    "ss_inkind_market",
+    "G_noncash_cfc"
+   ]
+  },
+  {
+   "name": "I_public",
+   "columns": [
+    "I_gg"
+   ]
+  },
+  {
+   "name": "X",
+   "columns": [
+    "X"
+   ]
+  },
+  {
+   "name": "M",
+   "columns": [
+    "M"
+   ]
+  },
+  {
+   "name": "C_npish",
+   "columns": [
+    "C_npish"
+   ]
+  },
+  {
+   "name": "gap",
+   "columns": [
+    "demand_gap_vs_fixed_gdp",
+    "RAT_scale",
+    "RAT_unrealised_C_hh",
+    "RAT_unrealised_I_hh",
+    "RAT_unrealised_I_firm"
+   ]
+  }
+ ],
+ "funding_constraints": {
+  "household": [
+   "HH_fund",
+   "HH_room",
+   "HH_floor",
+   "HH_repay",
+   "HH_borrow_plan"
+  ],
+  "business": [
+   "F_IF",
+   "F_fund",
+   "F_room",
+   "F_floor",
+   "F_borrow_plan"
+  ]
+ },
+ "investment_candidates": {
+  "columns": [
+   "K_cand"
+  ],
+  "note": "derived capital candidate (K(1-delta)+delivered formation); NOT fed into capacity/GDP"
+ },
+ "replaced_old_forms": [
+  {
+   "old_core_item_replaced": "fixed household consumption (consumption_real x deflator x observed HH share)",
+   "new_formation": "income, liquid assets, credit room, expectations -> desired -> financed -> realised",
+   "output_column": "HH_consumption (Results)",
+   "note": "Old fixed C stays as column C_hh_old_fixed for comparison only"
+  },
+  {
+   "old_core_item_replaced": "fixed realised formation I_nom split by observed sector shares",
+   "new_formation": "business investment from replacement priority + expansion, internal funds, cash, credit room, delivery ratio; HH housing from income; GG/NPISH investment = observed ratio x GDP",
+   "output_column": "I_firm, HH_housing_inv, I_gg, I_npish",
+   "note": "I_old_fixed kept as comparison; B12 delivery ratio and depreciation reused (not re-derived)"
+  },
+  {
+   "old_core_item_replaced": "unidentified demand remainder (UNID -> NFC)",
+   "new_formation": "G, X, M identified from SNA originals; remainder is reported as demand_gap_vs_fixed_gdp and not paid",
+   "output_column": "demand_gap_vs_fixed_gdp",
+   "note": "gap = fixed nominal GDP - expenditure side; positive = demand shortfall vs fixed supply path"
+  },
+  {
+   "old_core_item_replaced": "fixed fiscal GG cash outlay payee UNID",
+   "new_formation": "identified operating purchases -> producer aggregate; remainder stays UNID (not demand)",
+   "output_column": "G_unid_outlay",
+   "note": "payee unidentified; not added to GDP"
+  }
+ ],
+ "double_count_guards": [
+  "replacement and expansion are one investment flow counted once in K_cand and in the expenditure side",
+  "in-kind benefits are in G (market purchases + identified operating purchases) and never in HH cash income or HH consumption",
+  "non-cash GG/NPISH CFC is in G/C but not paid",
+  "imports are paid to ROW and subtracted once; export import-content paid by producers",
+  "undelivered/unrealised amounts are never paid"
+ ],
+ "state_protocol": {
+  "opening": "ledger balances at year start",
+  "trial": "trial(t): deep copy incl. behaviour state and capital candidate; discard restores all",
+  "commit": "year(t)",
+  "carry_forward": "closing balances, permanent income, last consumption, expected growth, last demand gap",
+  "native_solver_commit_condition": "commit only after the solver's fixed-point (demand, income, price, fiscal) converges; every iteration must use trial(); this build never claims convergence"
+ },
+ "adapters": {
+  "supplies": [
+   "extra_transfers(t, ctx) -> Transfer(payer,payee,item,amount)",
+   "behavior_overrides(t, ctx) -> dict of behaviour parameters"
+  ],
+  "forbids": "policy-specific tax/benefit rates in the common side"
+ }
+}

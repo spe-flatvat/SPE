@@ -1,0 +1,24 @@
+{
+  "price_basis":"固定エンジンの2026年実質GDP基準、兆円。全係数は実験仮定。",
+  "productive_pool":1160,
+  "depreciation":0.04,
+  "capacity_elasticity":0.4,
+  "damage":{"tw":0.025,"na":0.09},
+  "noncapital_share":{"tw":0.70,"na":0.55},
+  "workforce_annual":10,
+  "material_annual":7,
+  "mobilization_delay":1,
+  "public_share":0.5,
+  "cost_per_repair":1.2,
+  "efficiency":0.85,
+  "import_share":0.20,
+  "displacement_share":0.25,
+  "sensitivities":{
+    "DAMAGE_LOW":{"damage":{"tw":0.0125,"na":0.045}},
+    "DAMAGE_HIGH":{"damage":{"tw":0.05,"na":0.135}},
+    "CAP_LOW":{"workforce_annual":5,"material_annual":4.5},
+    "PUBLIC_HIGH":{"public_share":0.75},
+    "COST_HIGH":{"cost_per_repair":1.6},
+    "STALL":{"workforce_annual":2,"material_annual":1.5,"mobilization_delay":3}
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPE Version 1.01｜ブラウザ実計算 Engine v7.0</title>
+<style>
+body{margin:0;color:#17364e;background:#f3f5f7;font:16px/1.6 system-ui}main,nav{max-width:900px;margin:auto;padding:1rem}nav{display:flex;gap:1rem;flex-wrap:wrap}section{background:#fff;padding:1rem;margin:1rem 0;border-radius:8px}canvas{width:100%;height:260px;touch-action:pan-y}button,select{font:inherit;min-height:44px;padding:0 1rem}select{padding:0 .5rem}a{color:#075a8b}h1{font-size:clamp(1.5rem,5vw,2.4rem)}.legend span{margin-right:1rem;white-space:nowrap}.legend i{display:inline-block;width:1.6rem;margin-right:.3rem;vertical-align:middle}.formal{border-top:3px dashed #aa4e21}.computed{border-top:3px solid #164b70}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border-bottom:1px solid #d6e2e8;padding:.15rem .3rem;text-align:right}.wrap{overflow-x:auto}
+#usage button:not(:disabled){background:#075682;color:#fff;border:2px solid #075682;cursor:pointer}
+#usage button:disabled{background:#eef1f4;color:#475569;border:2px solid #9aa7b5;opacity:1;cursor:not-allowed}
+#usage button:focus-visible{outline:3px solid #b75b00;outline-offset:3px}
+#results[hidden]{display:none}.run-controls{display:grid;gap:.75rem;margin-block:1rem}.run-controls label{display:grid;gap:.3rem}.run-controls select{width:100%;max-width:24rem}
+.fixed-conditions th,.fixed-conditions td{text-align:left}.headline-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+.headline-values div{padding:.75rem;background:#edf5fa;border-radius:.5rem}.headline-values dd{margin:.25rem 0;font-size:1.35rem;font-weight:bold}
+.legend span{display:inline-block} #diagnostic{overflow-wrap:anywhere;white-space:pre-wrap}table td,table th{white-space:nowrap}
+</style>
+<link rel="stylesheet" href="../assets/site-ui-v1.css"></head><body>
+<header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="../compare/index.html">COMPARE</a><a href="index.html" aria-current="page">SIMULATE</a><a href="../docs/SimulateAdvanced.html">上級</a></nav></header>
+<main><h1>中級・ブラウザ実計算</h1><p>Version: 1.01<br>Last Updated: 2027-01-01<br>Engine v7.0</p>
+<p>Engine v7.0をブラウザ内で実行します。初級COMPAREは固定計算結果の閲覧、中級は利用者が選択した条件での実計算です。選択できるのはSQ・F・N3、非労働成長率0%／−0.5%の正式複合6条件です。ブラウザのPython・数値ライブラリは正式計算環境と異なるため、同一入力でも完全な数値一致を保証しません。複合リスクのF −0.5%とN3 0%の検証では主要指標の最大相対差は0.00012%以下でした。内部CSVの小さい項目では相対差が最大約0.13%となり、丸め後の表示が異なる場合があります。これらは全設定の誤差上限ではありません。初期の末尾桁差の原因は未特定ですが、反復回数の分岐に伴う差の拡大を確認しています。画面にはこのブラウザで計算した値を表示します。</p>
+<p>ブラウザの計算環境は正式版と異なるため、条件によって正式値と差が出ます。N3の国債純発行ゼロは政策目標であり、必達制約ではありません。</p>
+<section id="usage"><h2>ブラウザ実計算</h2>
+<p>初回は固定入力約50MBとPython実行環境約43MB（合計約93MB）を取得し、計算に数分かかります。画面を開いたままお待ちください。Android Chromeの統合画面でF・−0.5%・複合リスクの30年計算が完走しました。iPhoneのSafariなど他ブラウザでの動作は未確認です。</p>
+<div class="run-controls"><label>施策 <select id="policy" disabled><option value="SQ">現行制度（SQ）</option><option value="F">F</option><option value="N3">N3</option></select></label>
+<label>非労働成長率 <select id="growth" disabled><option value="0">0%</option><option value="-0.005">−0.5%</option></select></label></div>
+<fieldset><legend>公開ランナーの固定条件</legend>
+<table class="fixed-conditions"><tbody>
+<tr><th scope="row">リスク</th><td>複合リスク</td></tr>
+<tr><th scope="row">対外決済</th><td>手元資金に基づく入札</td></tr>
+<tr><th scope="row">医療・介護</th><td>R100</td></tr>
+<tr><th scope="row">対象年度</th><td>2026〜2055年度</td></tr>
+</tbody></table>
+<p>「追加需要の対日支払50%」は、旧設計で国内家計の対外債券の追加購入希望のうち、資金と総枠で認められる増額分の半分を、日本企業の輸出代金の決済に使う入札に反映する設定です。正式Engine v7.0は手元資金に基づく別の入札方式を使い、この50%を実際の支払率には適用しません。決済できなかった輸出代金は輸出未収として残ります。</p>
+<details><summary>現在利用できない設定</summary>
+<p>平時・単独危機、対日支払100%、自由成長率、復旧費の公的負担75%、Fの保険料軽減30%、N3法人税率の感度設定はこの公開計算構成にありません。</p>
+</details></fieldset>
+<p id="note"></p>
+<button id="run" disabled>実計算</button> <button id="stop" disabled>中断</button>
+<p id="execution" role="status">固定配信台帳を確認中</p><p id="elapsed"></p>
+<details><summary>実行の技術詳細</summary><p id="diagnostic"></p></details>
+</section>
+<section id="results" hidden aria-labelledby="results-heading">
+<h2 id="results-heading">実計算結果</h2>
+<dl class="headline-values"><div><dt>2055年度 実質GDP</dt><dd id="result-gdp"></dd></div>
+<div><dt>2055年度 実質家計可処分所得</dt><dd id="result-income"></dd></div></dl>
+<p class="legend"><span><i class="computed"></i>この端末の実計算値</span><span><i class="formal"></i>正式固定値</span></p>
+<h3>実質GDP</h3><canvas id="gdp" role="img" aria-label="実質GDPの年次推移"></canvas>
+<h3>実質家計可処分所得</h3><canvas id="income" role="img" aria-label="実質家計可処分所得の年次推移"></canvas>
+<p>所得は発生主義の名目年度フローをモデル物価指数で除した固定価格の兆円です。</p>
+<details><summary>年次表（兆円、固定価格）</summary><div class="wrap" tabindex="0" role="region" aria-label="年次表"><table id="table"></table></div></details>
+<details><summary>正式値との差・内部CSV照合</summary><p id="observed"></p></details>
+<p><a id="export" hidden>実計算の年次CSVを保存</a></p><p><a id="record" hidden>照合記録（JSON）を保存</a></p>
+</section>
+<section><h2>第三者ライセンス</h2><ul>
+<li><a href="https://github.com/pyodide/pyodide/blob/main/LICENSE">Pyodide（MPL 2.0）</a></li>
+<li><a href="https://docs.python.org/3/license.html">Python（PSF License）</a></li>
+<li><a href="https://numpy.org/doc/stable/license.html">NumPy</a>、<a href="https://github.com/pandas-dev/pandas/blob/main/LICENSE">pandas</a>、<a href="https://github.com/scipy/scipy/blob/main/LICENSE.txt">SciPy</a>（BSD 3-Clause）</li>
+<li><a href="https://openpyxl.readthedocs.io/en/stable/">openpyxl（MIT）</a>、<a href="https://pypi.org/project/et-xmlfile/">et_xmlfile（MIT）</a></li></ul></section></main>
+<script src="release.js" defer></script><script src="app.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e02bbe66c88948cba3da2e7e4b188e2a"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

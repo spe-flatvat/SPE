@@ -1,0 +1,15 @@
+{
+  "conditions": ["A", "C"],
+  "paths": ["BASE_1PCT", "DECLINE_1_06_03", "STAGNATION_0", "NEGATIVE_M05"],
+  "reference_path": "BASE_1PCT",
+  "representative": ["C", "NEGATIVE_M05"],
+  "primary": "COMMON_05",
+  "common_modes": {
+    "COMMON_05": [0.5, true, true],
+    "COMMON_00": [0.0, true, true],
+    "COMMON_10": [1.0, true, true],
+    "COMMON_05_TAX_OFF": [0.5, false, true],
+    "COMMON_05_PREMIUM_OFF": [0.5, true, false],
+    "COMMON_05_TAX_PREMIUM_OFF": [0.5, false, false]
+  }
+}

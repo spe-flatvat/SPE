@@ -32,7 +32,7 @@ def annual(path, name):
     return result
 
 
-def inspect(path, tag, checks):
+def inspect(path, tag, checks, expected=YEARS):
     def check(name, values, limit=TOL):
         arr = np.asarray(values, dtype=float)
         value = float(np.max(np.abs(arr))) if arr.size and np.isfinite(arr).all() else float("inf")
@@ -42,7 +42,6 @@ def inspect(path, tag, checks):
     full = annual(path, "Kernel_ON_Annual")
     k = full.loc[2027:]
     years = k.index
-    expected = pd.Index(range(2027, 2037), name="year") if tag == "HBX_M05_N3" else YEARS
     check("accepted_year_sequence", int(not years.equals(expected)), 0)
     volume = annual(path, "Volume_Measure_Annual").reindex(years)
     credit = annual(path, "Credit_Annual").reindex(years)
@@ -241,11 +240,23 @@ def main():
     out=Path("delivery")
     status={s.split()[0]:int(s.split()[1].split("=")[1]) for s in (out/"Execution.log").read_text().splitlines() if " exit=" in s}
     checks, tables=[],[]
+    partial_tables=[]
     for tag,exit_code in sorted(status.items()):
         if exit_code==0 and tag.startswith(("DF_","DFC_")):
             tables.append(inspect(one_raw(Path("run/runs")/("X_"+tag)),tag,checks))
     if not tables:
         raise SystemExit("No finished DF runs")
+    for tag,exit_code in sorted(status.items()):
+        if exit_code!=0 and tag=="DF_M05_F":
+            partial=one_raw(Path("run/runs")/("X_"+tag))
+            prefix=inspect(partial,tag,checks,pd.Index(range(2027,2038),name="year"))
+            prefix.to_csv(out/"DF_Partial_Annual.csv",index=False)
+            partial_tables.append(prefix)
+            trace=pd.read_csv(partial/"Iterations.csv")
+            failed=trace[(trace.year==2038)&trace.phase.isna()].iloc[-1]
+            maximum=max(abs(x) for x in json.loads(failed.residual_vector))
+            checks.append(dict(tag=tag,check="2038_solver_acceptance",maximum=maximum,limit=SOLVER_TOL,
+                               status="FAIL" if maximum>SOLVER_TOL else "PASS"))
     df=pd.concat(tables,ignore_index=True)
     df.to_csv(out/"DF_Annual.csv",index=False)
     pd.DataFrame(checks).to_csv(out/"Checks.csv",index=False)
@@ -255,7 +266,7 @@ def main():
     summary=[]
     metrics=[*FLOWS,"government_debt","household_deposit_close","household_loan_close",
              "reported_household_income_real"]
-    for tag,d in df.groupby("tag"):
+    for tag,d in pd.concat([df,*partial_tables],ignore_index=True).groupby("tag"):
         case=tag.split("_",1)[1]
         calm=tag.startswith("DFC_")
         for model,t in (("DF",d),("CAL",cal[cal.tag.eq(("CALC_" if calm else "CAL_")+case)]),
@@ -268,8 +279,11 @@ def main():
                 t["household_deposit_close"]=t.year.map(annual(root,"HH_Asset_Annual").deposit_close)
                 t["household_loan_close"]=t.year.map(k0.LOAN_L_HH)
                 t["reported_household_income_real"]=t.household_income_real
-            assert t.year.tolist()==YEARS.tolist(),(tag,model)
-            annual_compare.append(t.reindex(columns=["year",*metrics]).assign(tag=tag,model=model))
+            complete=t.year.tolist()==YEARS.tolist()
+            assert complete or (tag=="DF_M05_F" and model=="DF" and t.year.tolist()==list(range(2027,2038))),(tag,model)
+            annual_compare.append(t.reindex(columns=["year",*metrics]).assign(tag=tag,model=model,status="complete" if complete else "accepted_prefix"))
+            if not complete:
+                continue
             for key in metrics:
                 if key in t:
                     summary.append(dict(tag=tag,model=model,metric=key,last=t[key].iloc[-1],

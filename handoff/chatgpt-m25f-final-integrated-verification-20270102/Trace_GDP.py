@@ -16,7 +16,7 @@ for p in sorted(src.rglob("*")):
     files.append((name,len(b),h))
 pd.DataFrame(files,columns=["path","bytes","sha256"]).to_csv("delivery/Input_Proof.csv",index=False)
 r=[]
-for folder in sorted((src/"raw").iterdir()):
+for folder in [src/"raw"/"DW_M05_N3",src/"raw"/"DWC_M05_N3"]:
     k=pd.read_csv(folder/"Kernel_ON_Annual.csv").set_index("year").loc[2027:]
     invoices=pd.read_csv(folder/"Trade_Invoices.csv")
     p=pd.read_csv(folder/"Investment_Price_Annual.csv").set_index("year")

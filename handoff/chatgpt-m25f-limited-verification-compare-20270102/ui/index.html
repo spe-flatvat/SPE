@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPE M-25f 政策比較</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#182733;background:#f2f5f7;color-scheme:light}
+body{margin:0} main{margin:auto;padding:clamp(1rem,4vw,2rem);max-width:64rem} h1{margin:.3rem 0}
+section{background:white;padding:1rem;margin:1rem 0;border:1px solid #dce3e8;border-radius:.65rem}
+select{font:inherit;margin:.35rem;padding:.4rem;color:inherit;background:white;border:1px solid #75828d;border-radius:.35rem}
+svg{display:block;width:100%;height:auto} p{line-height:1.55} small{color:#435767}
+.legend{display:flex;gap:1rem;flex-wrap:wrap} table{border-collapse:collapse;width:100%}td,th{text-align:right;padding:.5rem;border-bottom:1px solid #dce3e8}th:first-child,td:first-child{text-align:left}
+.numeric-table{max-width:100%;overflow-x:auto}.numeric-table td,.numeric-table th{white-space:nowrap}
+.risk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.75rem}.risk-cards article{border:1px solid #dce3e8;border-radius:.5rem;padding:.75rem}.risk-cards h3{margin-top:0}.common-conditions{margin-block:1rem}.common-conditions td{text-align:left}.common-conditions th{width:30%}.common-conditions caption{text-align:left;font-weight:bold}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem 1rem}.filters label{display:grid;gap:.15rem}select{max-width:100%} th,td{font-variant-numeric:tabular-nums}.numeric-table:focus-visible{outline:2px solid #155da4}section{min-width:0}.legend{margin-block:1rem}
+</style>
+</head><body><main>
+<h1>SPE 政策比較</h1>
+<p>Owner裁定用。Engine v7.5候補は未採用です。</p>
+<div class="filters">
+<label>表示 <select id="edition"><option value="v75">v7.5候補</option><option value="v70">v7.0公開値</option><option value="delta">版間差（候補−v7.0）</option></select></label>
+<label>リスク条件 <select id="risk"><option value="COMPOUND">複合リスク</option><option value="NONE_PZ">平穏</option></select></label>
+<label>非労働成長率 <select id="growth"><option value="0">0%</option><option value="-0.005">−0.5%</option></select></label>
+</div>
+<p id="coverage" role="status"></p>
+<section><h2>2055年度値・29年度累計</h2>
+<p>累計は2027〜2055年度の実質GDPと実質所得の対SQ差です。版間差モードでは、各版の対SQ差を取ってから候補−v7.0を計算します。政府債務は名目の年度末残高です。</p>
+<div class="numeric-table" tabindex="0" role="region" aria-label="2055年度値と累計"><table id="totals"></table></div></section>
+<div class="legend"><span style="color:#155da4">● SQ</span><span style="color:#a7431b">● F</span><span style="color:#137264">● N3</span></div>
+<section><h2>年次推移 1</h2><label>指標 <select id="metric1"></select></label><p id="definition1"></p><svg id="chart1" viewBox="0 0 640 280" role="img"></svg></section>
+<section><h2>年次推移 2</h2><label>指標 <select id="metric2"></select></label><p id="definition2"></p><svg id="chart2" viewBox="0 0 640 280" role="img"></svg></section>
+<section><h2>年次数値</h2><p>欠測・対象外・検算待ちはN/Aです。欠測を含む累計もN/Aです。</p>
+<div class="numeric-table" tabindex="0" role="region" aria-label="年次数値"><table id="annual"></table></div></section>
+<section><h2>固定出典と検算状態</h2>
+<div id="sources"></div>
+<p>v7.0公開の平穏6ケースは、正式複合ケースと異なるPython環境（Python 3.13.18／NumPy 2.5.3／pandas 3.0.5／SciPy 1.18.1）で実行した追加値です。候補と公開値は固定価格基準の系列を比較しますが、持ち家サービスの費用・資本区分などのモデル定義や実行環境が異なります。版間差にはこうした変更も含まれます。実質所得は年次表の発生主義可処分所得を物価指数で割った系列です。候補の別掲の帰属営業余剰込み総額は使用していません。一人当たり実質GDPは両版を同じv7.0固定人口で標準化しています。</p>
+</section></main>
+<script src="formal.js"></script><script src="candidate.js"></script><script src="compare.js"></script>
+</body></html>

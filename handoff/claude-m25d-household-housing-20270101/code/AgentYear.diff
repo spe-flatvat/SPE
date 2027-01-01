@@ -1,0 +1,82 @@
+--- official/AgentYear.py
++++ m25d/AgentYear.py
+@@ -397,8 +397,38 @@
+         ref = float(json.loads(os.environ["SPE_RISK_OPTIONS"])["b103_external_reference"])
+         import ExternalGov as EG
+         return (price / ((600.0 / 580.0) * (1.0 + ref) ** (t - 2026) * EG.fx(t))) ** (-st_eps)
++    # --- M-25a research switches (default OFF; src is unchanged when unset) ---
++    m25_theta = float(os.getenv("SPE_M25A_HH_MORTGAGE", "0") or 0)
++    m25_lam = float(os.getenv("SPE_M25A_NFC_CASH_TARGET", "0") or 0)
++    if not (0 <= m25_theta <= 1 and 0 <= m25_lam <= 1):
++        raise ValueError("M25A switch out of range")
++    if m25_theta:
++        src=exact_patch(src, "d.update(hh_trace, credit_request_hh=max(0.,hh_c_limit+i_hh_des-avail_h-old_room_h))",
++            "d.update(hh_trace, credit_request_hh=max(0.,hh_c_limit+i_hh_des-avail_h-old_room_h)+M25_THETA*i_hh_des, M25A_mortgage_request=M25_THETA*i_hh_des)")
++        src=exact_patch(src, """                new_draw = max(0., draw-legacy_room)
++""", """                new_draw = max(0., draw-legacy_room)
++                if sector == "HH":
++                    m25_mort = min(max(0., iv["credit_approve_hh"]-new_draw), M25_THETA*i_hh_r)
++                    new_draw += m25_mort
++                    d["M25A_mortgage_draw"] = m25_mort
++""")
++        src=exact_patch(src, "        pay = L.pay; frac_dom = 1 - m\n",
++            "        pay = L.pay; frac_dom = 1 - m\n        if active_credit: hh_borrow = hh_borrow + d[\"M25A_mortgage_draw\"]\n")
++    if m25_lam:
++        src=exact_patch(src, 'floor_open = bp["floor_n"] * (P["NFC_dep_obs"] if "NFC_dep_obs" in P else 367.9669) / 600.0 * iv["funding_prior_nominal"]',
++            'floor_open = bp["floor_n"] * (P["NFC_dep_obs"] if "NFC_dep_obs" in P else 367.9669) / 600.0 * iv["funding_prior_nominal"]\n'
++            '                m25_ratio = st.setdefault("m25a_nfc_ratio", max(0.,old[("NFC","DEP")][0]) / iv["funding_prior_nominal"])\n'
++            '                floor_open = (1.0-M25_LAM)*floor_open + M25_LAM*m25_ratio*iv["funding_prior_nominal"]\n'
++            '                d["M25A_nfc_cash_ratio"] = m25_ratio')
++    # --- M-25d research switch (default OFF; src is unchanged when unset) ---
++    if os.getenv("SPE_M25D_DEMAND"):
++        src=exact_patch(src, "i_hh_des = self.hous_ratio * Yp", "i_hh_des = M25D_DEMAND(self, t, Yp, defl, iv, d, self.hous_ratio * Yp)")
+     DIAG_EXPORT=bool(os.getenv("SPE_DIAG_EXPORT_SCALE"))
+     ns=dict(vars(behavior_run),DIAG_EXPORT=DIAG_EXPORT,DIAG_BANK=0.0 if os.getenv("SPE_DIAG_CREDIT")=="OFF" else 1.0,DIAG_RESTRICT=(lambda o,f: max(0.,o-f)) if os.getenv("SPE_DIAG_LIQUIDITY") else (lambda o,f: 0.),STRUCT_ORDERS=struct_orders,STRUCT_EXPORT=struct_export,CREDIT_LIMITED=RowSettlement.credit_limited,INV_ROOM=InvestFunds.room,INV_ORDERS=InvestFunds.orders,EXPORT_REAL=(__import__('ExternalGov').real_orders if os.getenv('SPE_XD_WORLD') else XD.real_orders),EXPORT_SHARE=XD.share,NPISH_VOLUME=XD.npish_volume,IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate,ROUTE_TAX=ImportTax.route_tax,ROUTE_SHARES=ImportTax.route_shares())
++    ns.update(M25_THETA=m25_theta, M25_LAM=m25_lam)
++    if os.getenv("SPE_M25D_DEMAND"):
++        import M25D
++        ns.update(M25D_DEMAND=M25D.demand)
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+     return ns["BehRun"](str(anchor),str(opening),p,
+         {"hh_beh":True,"firm_beh":True,"gov_id":True}, label="M21_AGENT_ON")
+@@ -1451,7 +1481,7 @@
+                 from fin_credit import P0 as credit_defaults
+                 scheduled, _ = cohort_step(
+                     credit_session.s.get("cohorts_hh", cohort_new()), year, 0., 0.,
+-                    term=credit_session.p.get("maturity", credit_defaults["maturity"]))
++                    term=__import__("fin_credit").m25a_term("hh", {"maturity": credit_session.p.get("maturity", credit_defaults["maturity"])}))
+                 hh_scheduled_principal = scheduled["due_total"]
+             def evaluate(guess, delivery_wedge):
+                 personal_guess = guess[-1] if personal_mode else None
+@@ -2180,7 +2210,7 @@
+                 for sector in ("hh","nfc"):
+                     for cohort in credit_session.s.get("cohorts_"+sector,{}).get("cohorts",[]):
+                         cohort_rows.append(dict(year=year, borrower=sector.upper(),
+-                            origin=cohort["year"], maturity_year=cohort["year"]+5,
++                            origin=cohort["year"], maturity_year=cohort["year"]+__import__("fin_credit").m25a_term(sector, credit_session.p if "maturity" in credit_session.p else {"maturity":5}),
+                             original=cohort["principal"], paid_to_date=cohort["paid"],
+                             scheduled_to_date=cohort["due_cum"],
+                             normal=cohort["principal"]-cohort["due_cum"],
+--- official/fin_credit.py
++++ m25d/fin_credit.py
+@@ -45,7 +45,7 @@
+             from credit_engine import cohort_new, cohort_step
+             contractual, state = cohort_step(
+                 s.get("cohorts_" + sector, cohort_new()), x["cohort_year"], 0.,
+-                x[sector + "_funds"], int(p["maturity"]), p["loss_given_arrears"])
++                x[sector + "_funds"], m25a_term(sector, p), p["loss_given_arrears"])
+             s["cohorts_" + sector] = state
+             contracts[sector] = contractual["paid"], contractual["arrears_close"], contractual["instalment_due"]
+         else:
+@@ -220,3 +220,11 @@
+         if y in self.hist: raise RuntimeError("duplicate commit year %s" % y)
+         self.hist[y] = o; self.s = s2; self._t = None; return o
+     def discard(self): self._t = None
++
++
++def m25a_term(sector, p):
++    """M-25a: new household mortgages repay over SPE_M25A_HH_TERM years; unchanged when the switch is unset."""
++    import os
++    if sector == "hh" and float(os.getenv("SPE_M25A_HH_MORTGAGE", "0") or 0):
++        return int(os.getenv("SPE_M25A_HH_TERM", "25"))
++    return int(p["maturity"])

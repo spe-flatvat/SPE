@@ -1,0 +1,49 @@
+{
+  "main": {
+    "NONE": {},
+    "REPORT_ONLY": {
+      "common": true,
+      "mpc_mode": "cell"
+    },
+    "AC01_AC07": {
+      "common": true,
+      "mpc_mode": "cell",
+      "alloc": [
+        "inkind"
+      ],
+      "vatnet": true
+    }
+  },
+  "paths": [
+    [
+      "CN",
+      "C",
+      "NEGATIVE_M05"
+    ],
+    [
+      "CB",
+      "C",
+      "BASE_1PCT"
+    ],
+    [
+      "AN",
+      "A",
+      "NEGATIVE_M05"
+    ]
+  ],
+  "sensitivity": {
+    "AC01": {
+      "common": true,
+      "mpc_mode": "cell",
+      "alloc": [
+        "inkind"
+      ]
+    },
+    "AC07": {
+      "common": true,
+      "mpc_mode": "cell",
+      "vatnet": true
+    }
+  },
+  "limited": {}
+}

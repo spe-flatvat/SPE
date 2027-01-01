@@ -1,0 +1,14 @@
+--- /home/claude/h33/code/M25E.py	2027-01-01 21:35:56.755665483 +0900
++++ code/M25E.py	2027-01-02 00:19:16.247899343 +0900
+@@ -88,6 +88,11 @@
+     s0 = params[0]["m25e_ratio0"]
+     previous = float(annual[-1]["real_gdp"])
+     mult = (prod.asset["H"] / prod.asset0["H"]) * (BASE_REAL_GDP / previous)
++    rent = os.getenv("SPE_M25F_RENT", "")   # M-25f diagnostic only: keep the formal rent/GDP ratio (default OFF)
++    if rent not in ("", "FIXED"):
++        raise ValueError("SPE_M25F_RENT must be FIXED or unset")
++    if rent:
++        mult = 1.0
+     for p in params:
+         p["owner_service_ratio"] = s0 * mult
+         p["owner_os_share"] = p["m25e_os0"] * mult

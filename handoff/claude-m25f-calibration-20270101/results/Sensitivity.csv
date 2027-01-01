@@ -1,0 +1,17 @@
+variant,label,case,last_accepted_year,status,real_gdp_cum_minus_CAL,consumption_real_cum_minus_CAL,household_income_real_cum_minus_CAL,saving_real_cum_minus_CAL,firm_investment_real_cum_minus_CAL,housing_investment_real_cum_minus_CAL,government_debt_2055_minus_CAL
+CSPLIT,split only (M-25e rates),M05_N3,2055,OK,-36.1096,2.4816,-7.0728,-9.5544,-68.0054,1.0391,12.7677
+CSPLIT,split only (M-25e rates),M05_SQ,2049,STOP,,,,,,,
+CSPLIT,split only (M-25e rates),ZERO_N3,2055,OK,-69.6114,5.6422,-13.2832,-18.9253,-89.6766,0.3126,-2.9736
+CSPLIT,split only (M-25e rates),ZERO_SQ,2055,OK,-0.8779,36.8557,-2.1110,-38.9667,-71.0054,2.3368,-26.4659
+CDELTA,rates only (M-25e split),M05_N3,2055,OK,71.2721,-33.6465,20.5882,54.2347,134.1452,-2.6208,17.5026
+CDELTA,rates only (M-25e split),M05_SQ,2055,OK,18.0903,-65.0394,7.1840,72.2233,115.9049,-4.7466,47.5361
+CDELTA,rates only (M-25e split),ZERO_N3,2055,OK,137.2209,-0.0424,30.1405,30.1829,156.5744,-0.6517,0.8117
+CDELTA,rates only (M-25e split),ZERO_SQ,2055,OK,22.1855,-62.5500,8.1802,70.7302,130.3452,-4.3573,42.2175
+CH047,dwelling rate 4.7 percent,ZERO_N3,2055,OK,151.6769,-4.2917,49.9245,54.2163,138.0524,-0.9573,29.8829
+CH047,dwelling rate 4.7 percent,ZERO_SQ,2055,OK,134.4734,-2.5976,34.6637,37.2613,126.7528,-1.3367,0.2333
+CH066,dwelling rate 6.6 percent,ZERO_N3,2055,OK,-86.5320,1.0054,-27.1441,-28.1495,-81.3517,0.5337,-12.9889
+CH066,dwelling rate 6.6 percent,ZERO_SQ,2055,OK,-66.8049,8.5575,-17.8334,-26.3910,-73.6022,1.1035,-6.8988
+CM035,mortgage share 0.35,ZERO_N3,2055,OK,-4.5276,-5.4086,2.6588,8.0674,0.0712,-0.3227,5.1953
+CM035,mortgage share 0.35,ZERO_SQ,2055,OK,-0.0213,0.2279,1.4170,1.1891,-0.0041,0.0196,1.1723
+CT30,mortgage term 30 years,ZERO_N3,2055,OK,-0.5018,-0.5955,0.3498,0.9453,0.0026,-0.0355,0.6292
+CT30,mortgage term 30 years,ZERO_SQ,2055,OK,-0.0019,0.0202,0.1492,0.1289,-0.0013,0.0016,0.1289

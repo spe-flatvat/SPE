@@ -1,0 +1,94 @@
+diff -ruN -x __pycache__ hs/AgentYear.py e/AgentYear.py
+--- hs/AgentYear.py	2027-01-02 02:03:54.382906614 +0900
++++ e/AgentYear.py	2027-01-02 02:13:09.207860094 +0900
+@@ -703,6 +703,9 @@
+         row["HH_networth_with_external_claim"] = trial._nw("HH")+ext["investor_close"]
+         row["NFC_networth_with_reassigned_claims"] = trial._nw("NFC")-ext["investor_close"]-ext["bank_close"]
+     row["HH_cash_resource"] = row["HH_disposable"] + trial.cash_gap["HH"] - row.get("owner_os", 0.0)
++    if os.getenv("SPE_M25F_IMPUTED"):
++        from M25G import accounts as m25g_accounts
++        m25g_accounts(row, trial.P)
+     trial.hh_old_cash = sum(amount*((payee=="HH")-(payer=="HH"))
+                             for _,payer,payee,_,_,amount in trial.cash_result["repayments"])
+     if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
+diff -ruN -x __pycache__ hs/InitialAlign.py e/InitialAlign.py
+--- hs/InitialAlign.py	2027-01-02 02:03:54.099336601 +0900
++++ e/InitialAlign.py	2027-01-02 02:13:09.207163387 +0900
+@@ -26,8 +26,8 @@
+     """Return (propensity used, trace)."""
+     if not APC:
+         return apc0, {}
+-    rent = P["owner_service_ratio"] * P["gdp_gdp"]
+-    surplus = P["owner_os_share"] * P["HH_os_net"]
++    from M25G import rent_and_surplus
++    rent, surplus = rent_and_surplus(P)
+     market = (P["HH_cons"] - rent) / (P["HH_disp"] + P["HH_pens_adj"] - surplus)
+     if not 0.0 < market <= apc0:
+         raise ValueError(("market propensity out of range", market, apc0))
+diff -ruN -x __pycache__ hs/M25E.py e/M25E.py
+--- hs/M25E.py	2027-01-02 02:03:54.383094656 +0900
++++ e/M25E.py	2027-01-02 02:13:09.207109680 +0900
+@@ -95,8 +95,12 @@
+         mult = 1.0
+     for p in params:
+         p["owner_service_ratio"] = s0 * mult
+-        p["owner_os_share"] = p["m25e_os0"] * mult
+-        p["owner_cfc_share"] = p["m25e_cfc0"] * mult
++        import M25G
++        split = 1.0 if M25G.cash_split_at_base() else mult
++        p["owner_os_share"] = p["m25e_os0"] * split
++        p["owner_cfc_share"] = p["m25e_cfc0"] * split
++        if M25G.mode():
++            p["m25f_stock_multiplier"] = mult
+     CTX.update(s0=s0, s=s0 * mult, previous=previous)
+ 
+ 
+diff -ruN -x __pycache__ hs/M25G.py e/M25G.py
+--- hs/M25G.py	1970-01-01 09:00:00.000000000 +0900
++++ e/M25G.py	2027-01-02 02:13:09.208039920 +0900
+@@ -0,0 +1,45 @@
++"""M-25f follow-up (m25-i039): keep the dwelling stock out of household cash and out of the market propensity.
++
++M-25e scales the imputed-rent ratio with the dwelling stock.  The same scaled ratios also reached (a) the split of the
++household operating surplus and depreciation into cash and non-cash, and (b) the formula of the market consumption
++propensity.  SPE_M25F_IMPUTED (default unset = unchanged):
++  SEPARATE    both are held at the base-year ratios; the extra imputed surplus is recorded as non-cash income.
++  PROPENSITY  sensitivity: only the propensity is held at the base-year ratios.
++  CASHSPLIT   sensitivity: only the cash / non-cash split is held at the base-year ratios.
++The imputed rent itself (output and consumption) still follows the dwelling stock in every mode.
++"""
++import os
++
++MODES = ("", "SEPARATE", "PROPENSITY", "CASHSPLIT")
++
++
++def mode():
++    v = os.getenv("SPE_M25F_IMPUTED", "")
++    if v not in MODES:
++        raise ValueError(("SPE_M25F_IMPUTED must be SEPARATE, PROPENSITY, CASHSPLIT or unset", v))
++    return v
++
++
++def cash_split_at_base():
++    return mode() in ("SEPARATE", "CASHSPLIT")
++
++
++def rent_and_surplus(P):
++    """(imputed rent, owner surplus) that enter the market propensity formula."""
++    rent = P["owner_service_ratio"] * P["gdp_gdp"]
++    surplus = P["owner_os_share"] * P["HH_os_net"]
++    if mode() and "m25e_ratio0" in P:
++        if mode() in ("SEPARATE", "PROPENSITY"):
++            rent, surplus = P["m25e_ratio0"] * P["gdp_gdp"], P["m25e_os0"] * P["HH_os_net"]
++        else:   # CASHSPLIT: leave the propensity as it was before the change
++            surplus = P["m25e_os0"] * P["m25f_stock_multiplier"] * P["HH_os_net"]
++    return rent, surplus
++
++
++def accounts(row, P):
++    """Add the non-cash presentation columns.  Nothing here feeds back into behaviour or cash."""
++    mult = P.get("m25f_stock_multiplier", 1.0)
++    inc = row["os_hh"] * P["m25e_os0"] * (mult - 1.0) if cash_split_at_base() and "m25e_os0" in P else 0.0
++    row.update(M25F_stock_multiplier=mult, M25F_imputed_os_increment=inc,
++               M25F_HH_disposable_total=row["HH_disposable"] + inc, M25F_HH_saving_total=row["HH_saving"] + inc,
++               M25F_os_nfc_after=row["os_nfc"] - inc)

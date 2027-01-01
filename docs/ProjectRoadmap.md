@@ -6,7 +6,7 @@ SPE develops an executable policy simulation platform for comparing alternatives
 
 ## Current Project Status
 
-[Simulation Specification v6](../specifications/SimulationSpecification_v6.md) is in place. M20 completed the limited adoption and reproduction of the [fixed F / SQ / N3 development baseline](../engine/baselines/f-sq-n3-20261130/README.md). M18 remains suspended. The legacy M19–25 workstream and RP-023 remain on HOLD, and the RP-024 publication is complete. Overall RP-024 is COMPLETED by Owner ruling.
+[Simulation Specification v6](../specifications/SimulationSpecification_v6.md) is in place. M20 completed the limited adoption and reproduction of the [fixed F / SQ / N3 development baseline](../engine/baselines/f-sq-n3-20261130/README.md). M18 remains suspended. The legacy M19–25 workstream, including M-19/R4, remains on HOLD. RP-023 is CLOSED by Owner Decision under the [Final Owner ruling](https://github.com/spe-flatvat/SPE/blob/116192823212a8b943ece241ddb5817f6a2883d5/handoff/chatgpt-rp023-final-closure-owner-ruling-20270101/Owner_Ruling_Receipt.md). The Owner adopted the four Accepted limited Workflow reviews with no revision requests. Gemini could not retrieve the body of Review_Request.md and excluded its detailed requirements from its check. Earlier revision candidates are NOT ADOPTED, revision work has ended, and existing reviews, evidence and unresolved Findings are preserved. [New M-25 development](https://github.com/spe-flatvat/SPE/blob/bed75dea7b8849b0967aca5aa4a25c77a68d4aa2/handoff/chatgpt-m25-issuance-20270101/Owner_Ruling_Receipt.md) continues independently. RP-024 publication is complete. Overall RP-024 is COMPLETED by Owner ruling.
 
 ## Development Priorities
 

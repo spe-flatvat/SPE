@@ -9,6 +9,7 @@ This document defines the Standard Operating Procedure (SOP) for the SPE reposit
 - **Canonical Source**: The GitHub repository (`main` branch) is the sole Canonical Source.
 - **Canonical vs. Non-Canonical**: Only repository-maintained files are Canonical. Historical archives and private logs are excluded from mandatory updates.
 - **Decision Log**: All governance-level resolutions must be recorded in `DecisionLog.md`.
+- **Serious deviations**: When a serious deviation occurs, stop the affected work (STOP) and reject the affected deliverables (Reject). Limit the response to the affected scope and preserve unaffected valid results and independent work. The Project Owner decides whether to resume the affected work or authorize substitute work under the existing governance procedures.
 
 ## 3. Owner-confirmed Snapshot
 All repository reviews shall be conducted against an **Owner-confirmed snapshot**. An Owner-confirmed snapshot is established only after explicit confirmation by the Project Owner (e.g., "Review this version."). Content independently retrieved via URLs, AI tools, or browser caches is not authoritative for review purposes. The Owner-confirmed snapshot serves as the operational review baseline.

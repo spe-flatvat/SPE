@@ -1,8 +1,8 @@
 # Decision Log
 
-**Version:** v0.6
+**Version:** v0.7
 
-**Last Updated:** 2026-12-12
+**Last Updated:** 2027-01-01
 
 **Updated By:** Project Owner
 
@@ -140,3 +140,13 @@ Together these documents form the project's **Governance Documents**.
 - **Boundary:** Existing simulation specifications, historical calculations and fixed M20 baseline remain unchanged. Policy adoption does not authorize publication or validate simulation results.
 - **Evidence:** Policy documents formally adopted on 2026-12-12 ([Owner receipt](https://github.com/spe-flatvat/SPE/blob/e623259e1dd5058b99cca622775f82e9245793a3/handoff/rp024-publication-final-candidate-20261212/SPE_RP024_Owner_Formal_Adoption_Receipt_20261212.md), main commit `ed36668086af97f1b7cb43f86f694adab86c3b32`). HTML placed on main at `93cf2ed47837be6953de525fa5492348e2b7474f` for Colab retrieval. RP-024 remains PENDING overall; revised-policy model integration, calculation and publication remain incomplete. M18 SUSPENDED, M19/RP-023 HOLD, M20 COMPLETED and R4 deferred remain unchanged.
 - **Source:** `6d0db5e062c88e936fa4fa5f6611dd9ece8b135b`.
+
+### DL-015: RP-023 Option A Closure and Limited Workflow Amendment
+
+- **Status:** Approved
+- **Decision Date:** 2027-01-01 JST. Effective upon the Owner’s formal main placement.
+- **Decision Authority:** Project Owner.
+- **Decision:** RP-023 is **CLOSED by Owner Decision**. Earlier RP-023 revision candidates are **NOT ADOPTED** and their revision work has ended. Existing reviews, evidence and unresolved Findings retain their recorded status.
+- **Scope:** Adopt only the incident-handling rule added to Workflow §2 and the four management-document updates recording this decision. Apply STOP to the affected work and Reject to affected deliverables when a serious deviation occurs. Preserve unaffected valid results and independent work. The Owner determines resumption or substitute work.
+- **Boundary:** Legacy M19–25 and M-19/R4 remain on HOLD. [New M-25 development](https://github.com/spe-flatvat/SPE/blob/bed75dea7b8849b0967aca5aa4a25c77a68d4aa2/handoff/chatgpt-m25-issuance-20270101/Owner_Ruling_Receipt.md) continues independently. This decision grants no Finding closure, Freeze, or acceptance of the earlier RP-023 candidates.
+- **Evidence:** [Final Owner ruling](https://github.com/spe-flatvat/SPE/blob/116192823212a8b943ece241ddb5817f6a2883d5/handoff/chatgpt-rp023-final-closure-owner-ruling-20270101/Owner_Ruling_Receipt.md). The Owner adopted the four Accepted limited Workflow reviews with no revision requests. Gemini could not retrieve the body of Review_Request.md and excluded its detailed requirements from its check. Earlier evidence: [Option A Owner ruling](https://github.com/spe-flatvat/SPE/blob/4bec8c72a774a5e0b127f49ed416b144c7f4981b/handoff/chatgpt-rp023-closure-owner-ruling-20270101/Owner_Ruling_Receipt.md) and the [RP inventory](../specifications/RPInventory.md).

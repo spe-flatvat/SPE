@@ -1,0 +1,36 @@
+--- official/AgentYear.py
++++ research/AgentYear.py
+@@ -379,18 +379,20 @@
+         if not 3.0 < v0 < 4.5:
+             raise ValueError(("unexpected capital reference", v0))
+         rel0 = st.setdefault("struct_rel0", rel)
+-        v = v0 * st_ratio * rel0 / rel
++        import M25C
++        v, cap, yexp, k_gap, u_star, phi, signal = M25C.adjust(v0, st_ratio, rel0, rel, K, cap, yexp, signal, bp)
+         ks = K * (v * cap / K) ** (1.0 / (1.0 - .35))
+-        kd = v * yexp / bp["u_star"]
++        kd = v * yexp / u_star
+         legacy_target = min(ks, kd)
+         capital_target, trace = response_target(
+-            signal, demand_weight, legacy_target, K, cap, yexp, v, bp["u_star"], ks
++            signal, demand_weight, legacy_target, K, cap, yexp, v, u_star, ks
+         )
+         if os.getenv("SPE_DIAG_INVEST") and signal is not None:
+             realized_, orders_, prior_capacity_ = signal[0], signal[1], signal[2]
+             capital_target = v * (yexp + min(max(0.0, orders_ - realized_), 0.3 * prior_capacity_)) / bp["u_star"]
+             trace["research_target_capital"] = capital_target
+-        gross = max(0.0, (dep + bp["phi_e"] * (capital_target - K)) * share)
++        gross = max(0.0, (dep + phi * (capital_target - k_gap)) * share)
++        trace = M25C.trace(dict(trace), cap, yexp, k_gap, dep, share, phi, capital_target)
+         return min(dep * share, gross), max(0.0, gross - dep * share), ks, kd, v, trace
+     def struct_export(t, price):
+         import json
+@@ -1286,6 +1288,8 @@
+                     raise ValueError("SPE_RISK_RECON=FUNDED needs the capital scope route")
+                 recon_order, recon_private = rplan["public"], rplan["private"]
+             cap=caprow["capacity"]; dep=Growth.DEPRECIATION*opening.capital
++            import M25C
++            M25C.open_year(year, caprow, recovery.backlog() if recovery else 0., annual)
+             investment_signal = None
+             if float(os.getenv("SPE_DEMAND_INVESTMENT_WEIGHT", "0")):
+                 prior = annual[-1]

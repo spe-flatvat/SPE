@@ -1,9 +1,10 @@
-/* Version 1.0: common navigation and narrow-screen layout. */
+/* Version 1.01: common navigation and narrow-screen layout. */
 *{box-sizing:border-box}
 html{color-scheme:light}
 body{margin:0;padding:0;min-width:0;max-width:none;overflow-wrap:anywhere}
 .spe-site-header{background:#17364e;color:#fff;padding:12px max(14px,calc((100vw - 950px)/2));margin:0;border:0;font:600 .92rem/1.5 system-ui,sans-serif}
-.spe-site-header nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
+.spe-site-header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.spe-site-header > nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
 .spe-site-header a{display:inline-flex;align-items:center;min-height:40px;padding:4px 6px;color:#fff;text-decoration:none;border-radius:4px}
 .spe-site-header a:first-child{font-weight:750}
 .spe-site-header a:hover,.spe-site-header a[aria-current=page]{background:#365873;text-decoration:underline;text-underline-offset:3px}

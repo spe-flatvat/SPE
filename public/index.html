@@ -29,7 +29,7 @@ footer{max-width:950px;margin:0 auto;padding:0 18px 24px;font-size:.88rem;color:
 .entry-head h2{margin:0;border:0;padding:0 0 6px}
 .release-status{margin:0;color:#485769;font-size:.85rem;font-weight:600}
 .entry-intro{margin:.6rem 0;font-size:.92rem}
-.entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:.6rem 0}
+.entry-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:.6rem 0}
 .entry-card{display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #c8d5df;border-radius:10px;background:#f8fafb;color:#18232d;text-decoration:none}
 a.entry-card{background:#edf4f8;border-color:#8ca8bc}
 a.entry-card:hover{background:#e2eef5;border-color:#075a8b}
@@ -40,20 +40,20 @@ a.entry-card:hover{background:#e2eef5;border-color:#075a8b}
 .entry-state{display:block;margin-top:auto;padding-top:.75rem;color:#485769;font-size:.85rem;font-weight:600}
 .entry-note{font-size:.9rem;color:#485769;margin:.8rem 0 1.4rem}
 @media(max-width:760px){.entry-grid{grid-template-columns:1fr;gap:10px}.entry-card{padding:14px 16px}}
-@media print{.entry-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.entry-card{break-inside:avoid}}
+@media print{.entry-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.entry-card{break-inside:avoid}}
 @media print{header,footer{display:none}body{background:white}main{margin:0;border:0;padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible;border:0}table,table.wide{min-width:0;width:100%;font-size:9pt}th,td{padding:4px;overflow-wrap:anywhere}}</style>
 <link rel="stylesheet" href="assets/site-ui-v1.css">
 </head>
 <body>
-<header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="index.html" aria-current="page">SPE トップ</a><a href="index.html#施策セット">READ</a><a href="compare/index.html">COMPARE</a><a href="simulate/index.html">SIMULATE</a><a href="docs/SimulateAdvanced.html">上級</a></nav></header>
+<header class="spe-site-header"><a href="index.html" aria-current="page">SPE トップ</a><nav aria-label="共通ナビゲーション"><a href="index.html#施策セット">READ</a><a href="compare/index.html">COMPARE</a><a href="simulate/index.html">SIMULATE</a><a href="docs/SimulateAdvanced.html">ADVANCED</a></nav></header>
 <main>
 <h1 id="spesuzume-policycraft-engine">SPE（SUZUME PolicyCraft Engine）</h1>
 <figure class="hero-banner"><img src="assets/SUZUME_Banner_Spring_C3.webp" alt="SUZUME PolicyCraft Engine ― 桜咲く朝、日本の未来を考える政策クラフトの書斎" /><figcaption class="hero-caption">バナーは、SPEの構想を表現するためにAIを用いて制作したイメージイラストです。各施策の優先順位、公開範囲及び実装・計算の進捗を示すものではありません。</figcaption></figure>
 <p class="hero-tagline"><strong>政策を「提言」するだけではなく、政策を「設計・検証・破壊・改善」するためのオープンな政策クラフト環境</strong></p>
 <section aria-labelledby="entry-heading">
-<div class="entry-head"><h2 id="entry-heading">初夢版の利用案内</h2><p class="release-status">Version 1.0（初夢版）｜Engine v7.0</p></div>
-<p><strong>Version:</strong> 1.0<br />
-<strong>Last Updated:</strong> 2026-12-31</p>
+<div class="entry-head"><h2 id="entry-heading">初夢版の利用案内</h2><p class="release-status">Version 1.01｜Engine v7.0</p></div>
+<p><strong>Version:</strong> 1.01<br />
+<strong>Last Updated:</strong> 2027-01-01</p>
 <div class="entry-grid">
 <a class="entry-card" href="#施策セット">
   <span class="entry-key">READ</span>
@@ -67,16 +67,20 @@ a.entry-card:hover{background:#e2eef5;border-color:#075a8b}
   <p>計算済みの結果から、経済・財政・家計・危機対応の違いを比較する閲覧型環境です。</p>
   <span class="entry-action">初級・計算済み比較へ →</span>
 </a>
-<article class="entry-card">
+<a class="entry-card" href="simulate/index.html">
   <span class="entry-key">SIMULATE</span>
   <h3>政策を試す</h3>
-  <p>中級・ブラウザ実計算は初夢版の公開対象外です。公開後に補完します。<br>上級・原本利用型：Python等で計算原本を利用し独自検証。</p>
-  
-  <p><a href="simulate/index.html">中級の公開範囲</a></p>
-  <p><a href="docs/SimulateAdvanced.html">上級・Python／Colab利用案内</a></p>
-</article>
+  <p>正式複合リスク6条件をブラウザ内で実計算できます。</p>
+  <span class="entry-action">ブラウザ実計算へ →</span>
+</a>
+<a class="entry-card" href="docs/SimulateAdvanced.html">
+  <span class="entry-key">ADVANCED</span>
+  <h3>計算を再現・検証する</h3>
+  <p>固定した計算原本を取得し、PythonやColabで結果を再現・検証するための案内です。</p>
+  <span class="entry-action">原本利用・再現検証へ →</span>
+</a>
 </div>
-<p class="entry-note">正式6ケースの固定年次値は <a href="compare/index.html">初級比較</a> で閲覧できます。</p>
+<p class="entry-note">正式複合6ケースと追加平時6ケースの固定年次値は <a href="compare/index.html">初級比較</a> で閲覧できます。</p>
 
 <p class="entry-note"><a href="docs/PolicyComparison.html">制度設計の比較・モデルの限界</a>｜<a href="https://github.com/spe-flatvat/SPE/tree/d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74/engine/m24_v7_candidate">正式計算基盤（GitHub直接リンク）</a>。</p>
 </section>
@@ -149,9 +153,9 @@ a.entry-card:hover{background:#e2eef5;border-color:#075a8b}
 <li><a href="docs/PolicyComparison.html">施策セットの比較</a>：制度差、共通の制度設計原則及び比較によって検証する論点。</li>
 <li>共通の初期条件・評価指標は <a href="policies/StatusQuo.html">SQ施策</a> に収め、各施策本文では固有の政策・条件の差分を記載します。税収の対名目GDP比30%は、税収を強制的に制限する上限ではなく各施策共通の政策再検討基準とします。</li>
 </ul>
-<p>Engine v7.0：SQ・F・N3、非労働成長率0%／−0.5%、複合リスク、対日支払50%、R100の正式6ケース。N・C3は実計算対象外、R4は構想のみ。</p>
-<p>初夢版では政策設計、制度比較、正式6ケースの計算済み結果と実行入口を提供します。検証済み成果のみを用い、適用した政策定義、計算条件、モデルの対象版及び実装範囲を明示します。未収束、未実装、未評価、比較対象外（N/A）は区別し、改訂前の計算を改訂施策の結果として扱いません。</p>
-<p>各施策本文と <a href="docs/PolicyComparison.html">施策セットの比較</a> は政策設計・制度差・検証論点を、COMPAREは計算済み結果の閲覧・比較を、SIMULATEは条件変更と実計算及び計算原本を用いた独自検証を担う構成とします。実行環境の利用案内には、対応環境、計算時間・通信量・端末負荷の目安、標準設定と改変設定の区別、未収束や中断結果の扱い、固定原本及び再現手順等を記載する方針です。</p>
+<p>Engine v7.0でSQ・F・N3、非労働成長率0%／−0.5%、平時／複合リスクの12ケースを2026〜2055年度で比較します。複合リスク6ケース（R100）は初夢版の正式値、平時6ケースは公開後の追加値です。N・C3は実計算対象外、R4は構想のみです。</p>
+<p>初夢版では政策設計、制度比較、12ケースの計算済み結果と実行入口を提供します。検証済み成果のみを用い、適用した政策定義、計算条件、モデルの対象版及び実装範囲を明示します。未収束、未実装、未評価、比較対象外（N/A）は区別し、改訂前の計算を改訂施策の結果として扱いません。</p>
+<p>各施策本文と <a href="docs/PolicyComparison.html">施策セットの比較</a> は政策設計・制度差・検証論点を、COMPAREは計算済み結果の閲覧・比較を、SIMULATEは条件選択とブラウザ実計算を、ADVANCEDは計算原本を用いた再現検証を担う構成とします。実行環境の利用案内には、対応環境、計算時間・通信量・端末負荷の目安、標準設定と改変設定の区別、未収束や中断結果の扱い、固定原本及び再現手順等を記載する方針です。</p>
 <p>シミュレーションは将来を予言するものではありません。設定された条件の下で、政策や経済環境の違いがどのような帰結をもたらし得るかを検討するためのものです。</p>
 <h2 id="個別の制度提言">個別の制度提言</h2>
 <ul>

@@ -1,0 +1,140 @@
+{
+ "cap_nominal_trn": 29.584,
+ "k0_gdp_link": 0.049306666666666665,
+ "ref_pct_gdp": {
+  "REF_FY19": 6.569993,
+  "REF_FY21": 10.391385,
+  "REF_FY20": 20.146329
+ },
+ "iterate_max": 6,
+ "modes": {
+  "R1_CAP1": {
+   "frame": "FIXED",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": false,
+   "deflator": "LAG"
+  },
+  "R2_CAP1": {
+   "frame": "FIXED",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": true,
+   "deflator": "LAG"
+  },
+  "R1_CAP17": {
+   "frame": "FIXED",
+   "multiplier": 1.7,
+   "lagged_crisis_drag": false,
+   "deflator": "LAG"
+  },
+  "R2_CAP17": {
+   "frame": "FIXED",
+   "multiplier": 1.7,
+   "lagged_crisis_drag": true,
+   "deflator": "LAG"
+  },
+  "GDPLINK_R1": {
+   "frame": "GDP_LINK",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": false,
+   "deflator": "LAG"
+  },
+  "GDPLINK_R2": {
+   "frame": "GDP_LINK",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": true,
+   "deflator": "LAG"
+  },
+  "REF19_R2": {
+   "frame": "REF_FY19",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": true,
+   "deflator": "LAG"
+  },
+  "REF21_R2": {
+   "frame": "REF_FY21",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": true,
+   "deflator": "LAG"
+  },
+  "REF20_R2": {
+   "frame": "REF_FY20",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": true,
+   "deflator": "LAG"
+  },
+  "CAPOFF": {
+   "frame": "CAPOFF",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": false,
+   "deflator": "LAG"
+  },
+  "R1_CAP1_CURBG": {
+   "frame": "FIXED",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": false,
+   "deflator": "CURRENT_BG"
+  },
+  "R1_CAP1_BUF05": {
+   "frame": "FIXED",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": false,
+   "deflator": "BUFFER",
+   "buffer": 0.05
+  },
+  "R1_CAP1_BUF10": {
+   "frame": "FIXED",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": false,
+   "deflator": "BUFFER",
+   "buffer": 0.1
+  },
+  "R1_CAP1_ITER": {
+   "frame": "FIXED",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": false,
+   "deflator": "ITERATE"
+  },
+  "R2_CAP17_CURBG": {
+   "frame": "FIXED",
+   "multiplier": 1.7,
+   "lagged_crisis_drag": true,
+   "deflator": "CURRENT_BG"
+  },
+  "R2_CAP17_BUF05": {
+   "frame": "FIXED",
+   "multiplier": 1.7,
+   "lagged_crisis_drag": true,
+   "deflator": "BUFFER",
+   "buffer": 0.05
+  },
+  "R2_CAP17_BUF10": {
+   "frame": "FIXED",
+   "multiplier": 1.7,
+   "lagged_crisis_drag": true,
+   "deflator": "BUFFER",
+   "buffer": 0.1
+  },
+  "R2_CAP17_ITER": {
+   "frame": "FIXED",
+   "multiplier": 1.7,
+   "lagged_crisis_drag": true,
+   "deflator": "ITERATE"
+  },
+  "REGIME_R2": {
+   "frame": "REGIME",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": true,
+   "deflator": "LAG",
+   "regime_normal": "REF_FY19",
+   "regime_crisis": "REF_FY21"
+  },
+  "REGIME_R1": {
+   "frame": "REGIME",
+   "multiplier": 1.0,
+   "lagged_crisis_drag": false,
+   "deflator": "LAG",
+   "regime_normal": "REF_FY19",
+   "regime_crisis": "REF_FY21"
+  }
+ }
+}

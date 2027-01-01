@@ -2,8 +2,8 @@
 
 持続可能で揺るぎない国家生存戦略 ― 生存のための規律（Discipline for Survival）―
 
-**Version:** 1.0  
-**Last Updated:** 2026-12-31
+**Version:** 1.01  
+**Last Updated:** 2027-01-01
 
 ## 施策の全体像
 

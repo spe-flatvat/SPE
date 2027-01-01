@@ -50,7 +50,8 @@ This index serves as the central directory for the SUZUME PolicyCraft Engine (SP
 - [TaxCollateral_Otetsudai](essays/TaxCollateral_Otetsudai.md)
 - [TaxCollateral_Otetsudai_Kokusai](essays/TaxCollateral_Otetsudai_Kokusai.md)
 
-## Publication Preparation
+## Publication
 
-- [HTML entry point](../public/index.html) — Colab retrieval source; publication not yet approved.
-- [RP-024 Owner receipt](https://github.com/spe-flatvat/SPE/blob/e623259e1dd5058b99cca622775f82e9245793a3/handoff/rp024-publication-final-candidate-20261212/SPE_RP024_Owner_Formal_Adoption_Receipt_20261212.md)
+- [HTML entry point](../public/index.html) — Version 1.01 ([published main](https://github.com/spe-flatvat/SPE/commit/e66f9a5bb400c75d247cb8bf504e0a1dd11e92c4)). See [RP-024 publication scope and evidence](ProjectRoadmap.md#rp-024-adoption-and-publication).
+- [RP-024 formal completion Owner receipt](https://github.com/spe-flatvat/SPE/blob/f4eb3e626843c52e4d10ce8ad74fe2bd75f5506a/handoff/chatgpt-rp024-completion-owner-ruling-20270101/Owner_Ruling_Receipt.md)
+- [RP-024 policy adoption Owner receipt](https://github.com/spe-flatvat/SPE/blob/e623259e1dd5058b99cca622775f82e9245793a3/handoff/rp024-publication-final-candidate-20261212/SPE_RP024_Owner_Formal_Adoption_Receipt_20261212.md)

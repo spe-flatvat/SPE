@@ -1,0 +1,15 @@
+# RP-023｜最終原本保全・main格納準備
+Status: OWNER-AUTHORIZED / FINAL DELIVERY PREPARATION
+
+最終裁定 116192823212a8b943ece241ddb5817f6a2883d5 に従い実行する。追加レビュー不要。mainへのpushはOwner Termuxのみ。
+
+候補固定 9c49a5fc08571d594b2ebaf4cba37fc62c20feec / handoff/chatgpt-rp023-option-a-closure-preparation-20270101/。main基準 bdb363baed96ac89460c617f09e8b5736f8c27fc。
+Candidatesの5点を取得し、Workflowは実バイト不変、管理4点は最終裁定参照及び4AI Accepted・Gemini留保を必要最小限反映する。旧履歴・Finding未解決・旧HOLD・新M25独立を維持。DL-015に最終裁定参照を追加。最終5点のサイズ・SHA256索引を生成し、差分検証、Owner Termux手順を実際の固定版に合わせる。
+
+レビュー原本は次のOwner添付3点を既存チャット/Project/Libraryから自己回収し、実バイト照合後に個別保存する。取得できない場合は対象のみ未完了として報告し、5点の準備を継続する。PDFをMarkdownに変換して原本扱いしない。Gemini Drive原本は別途取得できる場合のみ追加し、PDF出力版と区別する。
+- SPE_RP023_Workflow_ChatGPT_Independent_Review_20270101.md 4040 B e69d0829bcb49003ea3d585b562e13aa5033c4777b1f7b0896a114d3376c2b88
+- SPE_RP023_Workflow_Gemini_Independent_Review_20270101.md.pdf 82878 B 6c912a216e7a097e6ad920aa054cfd6cedff282d54bc17dc8e06a7e7cc26ddcc
+- SPE_RP023_Workflow_Limited_Independent_Review_Grok_20270101.md 2651 B 52c28d6c9bc4d5e93ed5aaba09e84248e2fefb0fb3b53d0348e30fcc72d436a0
+Claude既存固定 1231a139f654eadd8d1c1f8c60fec2c80968abeb / handoff/claude-rp023-workflow-review-20270101/Review_Result.md を参照再利用、重複格納不要。
+
+納品先 work/chatgpt-handoff / handoff/chatgpt-rp023-final-placement-20270101/ に Candidates/（正式5点）、Reviews/（取得できた原本）、SHA256SUMS.txt、Report.md、Main_Termux.md、Notification_Draft.md。固定Commitから再取得し実バイト照合。main未変更。正式Close反映・通知はOwner main格納後。ZIP禁止。既存成果再利用、追加承認不要。

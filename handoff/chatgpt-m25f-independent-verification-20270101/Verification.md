@@ -17,6 +17,10 @@ Verify_Independent.pyは固定M-25eのanalyze.pyを呼び出さず、生CSVか�
 
 HBSの全期間の最大反復は64。2037年度の銀行配当の支払は1.3229043404兆円、現金上限は1.3229043397兆円で差は7.43×10⁻¹⁰兆円。除外したROW債券の予約額は6.37×10⁻⁸兆円。銀行準備預金の決済残差は当該年度にゼロ。配当支払は当年分と繰越分に分け、銀行所得と信用台帳の一致を確認した。修正の有効性はこの停止条件と固定候補に対する判定である。
 
+## 集計判定
+
+検算1,500項目は全件PASS。1件の期待停止を含む32件で受理年度と出力を識別した。CAND12ケースの申請・承認・実行、期首繰越と連結は [Independent_Annual.csv](Independent_Annual.csv) および [Independent_Checks.csv](Independent_Checks.csv) を参照。修正前後の受理・停止の元ログは I028_HBX_Execution.log と I028_HBS_Execution.log。
+
 ## 実行外
 
 Pyodideの候補互換性は今回未実施。ブラウザー用候補資産の組立を含まず、今回の結果はLinux固定環境に限定する。

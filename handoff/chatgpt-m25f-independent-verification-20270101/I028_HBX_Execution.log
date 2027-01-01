@@ -1,0 +1,50 @@
+GFS NEGATIVE_M05 COMMON_05 SQ
+GFS NEGATIVE_M05 COMMON_05 F
+GFS NEGATIVE_M05 COMMON_05 N3
+regenerated VAT residual C NEGATIVE_M05
+Entered M21 common execute(job) ('BASE', 'C', 'NEGATIVE_M05', 'BACKGROUND')
+Baseline and demand contracts linked 91
+ROW converged on trial 2027 iteration 64
+ROW converged on trial 2028 iteration 60
+ROW converged on trial 2029 iteration 60
+ROW converged on trial 2030 iteration 64
+ROW converged on trial 2031 iteration 60
+ROW converged on trial 2032 iteration 60
+ROW converged on trial 2033 iteration 60
+ROW converged on trial 2034 iteration 60
+ROW converged on trial 2035 iteration 97
+ROW converged on trial 2036 iteration 97
+STOP unaccepted year 2037: {'year': 2037, 'iteration': 1800, 'branch': 'CAPACITY', 'cash_fiscal_delta': np.float64(8.888737816903358e-07), 'price_identity_residual': 0.0, 'gdp_residual': np.float64(-5.219362719799392e-10), 'consumption_residual': np.float64(-9.14610609470401e-10), 'income_residual': np.float64(2.4357404981856234e-10), 'expenditure_residual': np.float64(-6.83371581544634e-10), 'price_index': 1.309252965276194, 'nominal_tax': np.float64(178.32107156653808), 'public_balance': np.float64(7.078969718080501), 'nfc_room': np.float64(0.0), 'household_cash_residual': np.float64(-4.19881018842716e-09), 'firm_cash_residual': np.float64(-1.2513936553659732e-09), 'hh_old_cash_residual': np.float64(-1.5261831548737395e-09), 'enterprise_tax_residual': np.float64(2.4829027722717e-10), 'credit_controls_residual': 1.886899525516128e-10, 'external_controls_residual': 1.5764101135573583e-10, 'government_market_residual': 1.5764101135573583e-10, 'insurance_market_residual': np.float64(1.1102230246251565e-15), 'boj_receipt_residual': 1.5764101135573583e-10, 'cash_delivery_wedge_residual': np.float64(5.685170938228549e-11), 'residual_vector': '[-5.219362719799392e-10, -9.14610609470401e-10, 2.4357404981856234e-10, -4.19881018842716e-09, -1.2513936553659732e-09, -1.5261831548737395e-09, 2.4829027722717e-10, 7.572120708232433e-11, 6.339462288451614e-11, 1.9277468510381368e-11, -6.45634656848415e-11, 0.0, 9.103828801926284e-13, 0.0, 0.0, 0.0, 6.501748606169144e-08, -4.243361217959318e-11, -6.969910352285811e-11, -4.1554405819920315e-12, 0.0, -1.886899525516128e-10, -2.327027459614328e-12, 6.760814130757353e-12, -3.756702053748819e-12, 1.1102230246251565e-15, 1.5764101135573583e-10, 5.685170938228549e-11]'}
+Committed 11 years; trial rows 4321 elapsed=342.597s
+Traceback (most recent call last):
+  File "/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmponj149zl/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+  File "/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmponj149zl/B3.py", line 184, in run
+    subprocess.run(["python","-B",str(entry),"--repo",str(repo),"--scratch",str(scratch),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpxetd1huh/Run.py', '--repo', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job', '--scratch', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 2.
+Traceback (most recent call last):
+  File "/tmp/tmpjq112dkk/Run.py", line 225, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.out.resolve(), "C")
+  File "/tmp/tmpjq112dkk/Run.py", line 211, in run
+    subprocess.run(["python","-B",str(temporary/"B3.py"),"--repo",str(repo),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', '-B', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmponj149zl/B3.py', '--repo', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job', '--scratch', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmpqjpgnnxf/Run.py", line 108, in <module>
+    run(parser.parse_args())
+  File "/tmp/tmpqjpgnnxf/Run.py", line 98, in run
+    subprocess.run(["python3", "-B", str(entry), "--repo", str(args.repo.resolve()),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpjq112dkk/Run.py', '--repo', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job', '--scratch', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 82, in <module>
+    main(parser.parse_args())
+  File "/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 72, in main
+    subprocess.run(command, check=True, env=dict(os.environ, SPE_B105_PATH=path))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpqjpgnnxf/Run.py', '--repo', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job', '--scratch', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/workspace/scratch/e7aa43ea803d/m25f/stage-audit/runs/X_HBX_M05_N3/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.

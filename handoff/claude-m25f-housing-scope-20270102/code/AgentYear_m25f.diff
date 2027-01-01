@@ -1,0 +1,64 @@
+--- base/AgentYear.py	2027-01-02 01:33:53.559159146 +0900
++++ e/AgentYear.py	2027-01-02 00:35:23.589454045 +0900
+@@ -437,6 +437,16 @@
+     # --- M-25d research switch (default OFF; src is unchanged when unset) ---
+     if os.getenv("SPE_M25D_DEMAND"):
+         src=exact_patch(src, "i_hh_des = self.hous_ratio * Yp", "i_hh_des = M25D_DEMAND(self, t, Yp, defl, iv, d, self.hous_ratio * Yp)")
++    if os.getenv("SPE_M25F_HH_RECON"):
++        src=exact_patch(src, "i_hh_des = self.hous_ratio * Yp",
++            'm25f_rec = float(iv.get("native_hh_recon", 0.)) * iv.get("native_investment_quote", defl); '
++            'i_hh_des = self.hous_ratio * Yp + m25f_rec; d["RISK_hh_recon_order_nominal"] = m25f_rec')
++        if m25_theta:
++            src=exact_patch(src, "+M25_THETA*i_hh_des, M25A_mortgage_request=M25_THETA*i_hh_des)",
++                '+M25_THETA*(i_hh_des-d["RISK_hh_recon_order_nominal"]), '
++                'M25A_mortgage_request=M25_THETA*(i_hh_des-d["RISK_hh_recon_order_nominal"]))')
++            src=exact_patch(src, "M25_THETA*i_hh_r)\n",
++                'M25_THETA*i_hh_r*(1.0-(d["RISK_hh_recon_order_nominal"]/i_hh_des if i_hh_des > 0 else 0.0)))\n')
+     DIAG_EXPORT=bool(os.getenv("SPE_DIAG_EXPORT_SCALE"))
+     ns=dict(vars(behavior_run),DIAG_EXPORT=DIAG_EXPORT,DIAG_BANK=0.0 if os.getenv("SPE_DIAG_CREDIT")=="OFF" else 1.0,DIAG_RESTRICT=(lambda o,f: max(0.,o-f)) if os.getenv("SPE_DIAG_LIQUIDITY") else (lambda o,f: 0.),STRUCT_ORDERS=struct_orders,STRUCT_EXPORT=struct_export,CREDIT_LIMITED=RowSettlement.credit_limited,INV_ROOM=InvestFunds.room,INV_ORDERS=InvestFunds.orders,EXPORT_REAL=(__import__('ExternalGov').real_orders if os.getenv('SPE_XD_WORLD') else XD.real_orders),EXPORT_SHARE=XD.share,NPISH_VOLUME=XD.npish_volume,IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate,ROUTE_TAX=ImportTax.route_tax,ROUTE_SHARES=ImportTax.route_shares())
+     ns.update(M25_THETA=m25_theta, M25_LAM=m25_lam)
+@@ -1329,6 +1339,7 @@
+             caprow["capacity"] *= review_scale
+             recon_order = NativeRisk.public_reconstruction_real(opts,year); recon_delivered = 0.
+             rplan = recovery.plan(opts,year) if recovery else None; recon_private = 0.
++            m25f_share = M25E.hh_recon_share(opening, rplan["damage"]) if rplan else 0.0
+             if rplan:
+                 if not CAPITAL_SCOPE:
+                     raise ValueError("SPE_RISK_RECON=FUNDED needs the capital scope route")
+@@ -1759,7 +1770,9 @@
+                 if os.getenv("SPE_STRUCT_ALLOC"):
+                     iv["struct_cut"],iv["struct_fill"]=struct_box
+                 if recon_private:   # M24aj (default OFF)
+-                    iv["native_private_recon"]=recon_private
++                    iv["native_private_recon"]=recon_private*(1.0-m25f_share)
++                    if m25f_share:
++                        iv["native_hh_recon"]=recon_private*m25f_share
+                 if pen_quote is not None:
+                     iv["pension_quote"]=pen_quote
+                 if cmp_quote is not None and NativeSSCompare.settings()["fund"]:
+@@ -2480,8 +2493,12 @@
+                     ratio_p = max(0., firm_delivery) / ordered if ordered > 0 else 0.
+                     delivered_p = min(financed_p * ratio_p / investment_quote, invest)
+                     invest -= delivered_p
++                    order_h = row.get("RISK_hh_recon_order_nominal", 0.) or 0.
++                    share_h = order_h / row["HH_I_desired"] if order_h else 0.
++                    delivered_h = min(scope_row["capital_housing_real"] * share_h, invest)
++                    invest -= delivered_h
+                     planned = recon_order + recon_private
+-                    fraction = (recon_delivered + delivered_p) / planned if planned > 0 else 1.
++                    fraction = (recon_delivered + delivered_p + delivered_h) / planned if planned > 0 else 1.
+                     if fraction > 1. + 1e-6:
+                         raise ValueError(("reconstruction delivery exceeds plan", year, fraction))
+                     fraction = min(1., fraction) if fraction < 1. - 1e-9 else 1.
+@@ -2492,7 +2509,10 @@
+                         recovery_backlog_close=recovery.backlog(), funded_fraction=fraction,
+                         public_recon_funded_plan_real=recon_order, private_recon_funded_plan_real=recon_private,
+                         private_recon_order_nominal=order_p, private_recon_financed_nominal=financed_p,
+-                        private_recon_delivered_real=delivered_p, capital_price=investment_quote)
++                        private_recon_delivered_real=delivered_p + delivered_h, capital_price=investment_quote)
++                    if M25E.hh_recon_mode():
++                        recon_extra.update(hh_recon_share=m25f_share, hh_recon_order_nominal=order_h,
++                            hh_recon_financed_nominal=row["HH_I_financed"] * share_h, hh_recon_delivered_real=delivered_h)
+                 trial.Kc = opening.capital - dep + invest - caprow["damage"] + caprow["repair"]
+                 row.update(scope_row, capital_scope_opening_reference=Growth.INITIAL_CAPITAL,
+                     capital_scope_depreciation_rate=Growth.DEPRECIATION, capital_price=investment_quote,

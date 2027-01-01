@@ -1,0 +1,40 @@
+--- base/M25E.py	2027-01-02 01:33:53.568879151 +0900
++++ e/M25E.py	2027-01-02 00:35:23.589630770 +0900
+@@ -210,8 +210,9 @@
+     if not on():
+         return
+     private = 0.0 if not recon_extra else recon_extra["private_recon_delivered_real"]
+-    flow = dict(B=row["capital_firm_real"] - private, N=row["capital_npish_real"],
+-                H=row["capital_housing_real"], G=row["capital_government_real"] - public_recon)
++    owner = 0.0 if not recon_extra else recon_extra.get("hh_recon_delivered_real", 0.0)
++    flow = dict(B=row["capital_firm_real"] - (private - owner), N=row["capital_npish_real"],
++                H=row["capital_housing_real"] - owner, G=row["capital_government_real"] - public_recon)
+     if abs(fsum(flow.values()) - invest) > 1e-8:
+         raise ValueError(("asset investment does not sum to accepted formation", fsum(flow.values()), invest))
+     caprow["m25e_flow"] = flow
+@@ -226,3 +227,25 @@
+     if v:
+         return max(0.0, scheduled - float(accepted.get("refi_nfc", 0.0) or 0.0))
+     return scheduled
++
++
++def hh_recon_mode():
++    v = os.getenv("SPE_M25F_HH_RECON", "")
++    if v not in ("", "1", "ALL") or (v and not on()):
++        raise ValueError("SPE_M25F_HH_RECON must be 1, ALL or unset and needs SPE_M25E_CAPITAL=1")
++    return v
++
++
++def hh_recon_share(prod, damage):
++    """Share of the private half of reconstruction ordered by owner-occupiers (M-25f, default OFF).
++
++    Outstanding damage by class at the start of the year plus this year's damage allocated as in the roll-forward.
++    "1": dwellings over privately owned classes (B, N, H); government damage is met by the public half.
++    "ALL": dwellings over all classes (sensitivity)."""
++    mode = hh_recon_mode()
++    if not mode:
++        return 0.0
++    k = fsum(prod.asset.values())
++    out = {a: prod.damaged[a] + damage * prod.asset[a] / k for a in prod.asset}
++    base = fsum(out[a] for a in (("B", "N", "H") if mode == "1" else ("B", "N", "H", "G")))
++    return out["H"] / base if base > 1e-12 else 0.0

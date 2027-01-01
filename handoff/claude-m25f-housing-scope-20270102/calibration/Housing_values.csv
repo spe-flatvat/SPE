@@ -1,0 +1,23 @@
+key,value,unit,kind,source
+owner_surplus_gross_CY2023,49864.1,JPY billion,published,SNA 2024 income account 2024i5_jp.csv sha256=4d0193954f2a9580acc7bd7e4eaef15b06652ef3fb18784ec857b32fd87613bc cell AE26
+owner_surplus_net_CY2023,24313.0,JPY billion,published,SNA 2024 income account 2024i5_jp.csv sha256=4d0193954f2a9580acc7bd7e4eaef15b06652ef3fb18784ec857b32fd87613bc cell AE23
+owner_dwelling_CFC_CY2023,25551.1,JPY billion,computed,gross minus net
+owner_surplus_gross_CY2024,50770.7,JPY billion,published,SNA 2024 income account 2024i5_jp.csv sha256=4d0193954f2a9580acc7bd7e4eaef15b06652ef3fb18784ec857b32fd87613bc cell AF26
+owner_surplus_net_CY2024,24815.9,JPY billion,published,SNA 2024 income account 2024i5_jp.csv sha256=4d0193954f2a9580acc7bd7e4eaef15b06652ef3fb18784ec857b32fd87613bc cell AF23
+owner_dwelling_CFC_CY2024,25954.8,JPY billion,computed,gross minus net
+dwellings_end2023,513.6,JPY trillion,published,"Cabinet Office stock release point_stock20260120.pdf (hand transcription, as in M-25f)"
+dwellings_end2024,527.6,JPY trillion,published,"Cabinet Office stock release point_stock20260120.pdf (hand transcription, as in M-25f)"
+floor_area_owner_2018,3920,million m2,published,https://www.mlit.go.jp/jutakukentiku/house/content/001593809.pdf citing the 2018 Housing and Land Survey (hand transcription)
+floor_area_rented_2018,892,million m2,published,https://www.mlit.go.jp/jutakukentiku/house/content/001593809.pdf citing the 2018 Housing and Land Survey (hand transcription)
+theta_floor_area,0.8146,ratio,computed (used as value share: assumption),owner / (owner + rented)
+starts_floor_area_2024_owner_built,24728,thousand m2,published,"https://www.mlit.go.jp/report/press/content/kencha24.pdf (2024 new dwelling starts, hand transcription)"
+starts_floor_area_2024_built_for_sale,19645,thousand m2,published,"https://www.mlit.go.jp/report/press/content/kencha24.pdf (2024 new dwelling starts, hand transcription)"
+starts_floor_area_2024_rental,16102,thousand m2,published,"https://www.mlit.go.jp/report/press/content/kencha24.pdf (2024 new dwelling starts, hand transcription)"
+starts_floor_area_2024_company_housing,404,thousand m2,published,"https://www.mlit.go.jp/report/press/content/kencha24.pdf (2024 new dwelling starts, hand transcription)"
+starts_owner_share_upper,0.7289,ratio,computed (all built-for-sale counted as owner-occupied),"flow basis, not the stock"
+occupied_owner_dwellings_2023,33876,thousand dwellings,published,Statistics Bureau 2023 Housing and Land Survey basic tabulation (dwellings)
+occupied_rented_dwellings_2023,19462,thousand dwellings,published,Statistics Bureau 2023 Housing and Land Survey basic tabulation (dwellings)
+owner_CFC_over_all_dwellings_2024,0.049856,rate,computed,owner CFC / average all-dwelling stock
+owner_depreciation_rate_theta_0.75,0.06647,rate,computed from assumed theta,CFC / (theta x average stock)
+owner_depreciation_rate_theta_0.815,0.06117,rate,computed from assumed theta,CFC / (theta x average stock)
+owner_depreciation_rate_theta_0.9,0.0554,rate,computed from assumed theta,CFC / (theta x average stock)

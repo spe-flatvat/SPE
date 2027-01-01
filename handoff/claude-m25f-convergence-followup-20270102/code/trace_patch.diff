@@ -1,0 +1,22 @@
+--- stage/NativeCredit.py	2027-01-02 06:41:46.283826054 +0900
++++ trace_stage/NativeCredit.py	2027-01-02 06:42:40.358964515 +0900
+@@ -390,6 +390,19 @@
+         result.update(fin_cash_before_dividend=own_cash, fin_dividend_rule_limit=outcome["dividend_limit"],
+                       fin_dividend_cash_limit=dividend_limit,
+                       fin_dividend_cash_binding=int(own_cash < outcome["dividend_limit"] - 1e-8))
++    if os.getenv("SPE_C1_TRACE") and str(year) in os.environ.get("SPE_C1_YEARS", "2038").split(","):
++        import json
++        funding_ = trial.cash_result.get("row_funding", {})
++        market_ = trial.cash_result.get("government_market", {})
++        short_ = [(c[2], c[3], c[4], c[5]) for c in trial.cash_result["ledger"] if c[1] == "FIN" and abs(c[4] - c[5]) > 1e-12]
++        rec = dict(year=year, guess=trial.fin_dividend_limit, rule_limit=outcome["dividend_limit"], limit=dividend_limit,
++                   dep_fin=trial.cash_state["dep"]["FIN"], dividend_cash=dividend_cash,
++                   declared=fin["dividend_declared"], paid_now=fin["explicit_dividend_paid"], paid_old=fin["explicit_dividend_old_paid"],
++                   invoice_close=fin.get("explicit_dividend_close"), fin_issue=funding_.get("fin_issue"),
++                   short=short_, market={k: v for k, v in market_.items() if isinstance(v, (int, float))},
++                   sale=trial.cash_result.get("bond_sale", {}).get("sold"))
++        with open(os.environ["SPE_C1_TRACE"], "a") as f_:
++            f_.write(json.dumps(rec, default=float) + "\n")
+     controls = [screen["approved_hh"], screen["approved_nfc"],
+                 outcome["principal_hh"], outcome["principal_nfc"],
+                 base["inc_hh"], base["inc_nfc"], dividend_limit]

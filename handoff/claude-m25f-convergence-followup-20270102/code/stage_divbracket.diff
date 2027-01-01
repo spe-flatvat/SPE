@@ -1,0 +1,29 @@
+--- stage/AgentYear.py	2027-01-02 06:41:46.374317819 +0900
++++ fix/AgentYear.py	2027-01-02 06:49:19.351560417 +0900
+@@ -2019,7 +2019,13 @@
+             if solver_guard not in ("","FEASIBLE"):
+                 raise ValueError("SPE_SOLVER_GUARD must be FEASIBLE or unset")
+             good_guess = None
++            divbracket = None   # M-25f follow-up (default OFF): solver only, see M25DivBracket
++            if os.getenv("SPE_M25F_DIVBRACKET") == "1" and native_credit and os.getenv("SPE_FIN_DIVIDEND_CASH") == "OWN":
++                from M25DivBracket import DividendBracket
++                divbracket = DividendBracket(credit_offset+6, TOL)
+             for i in range(1, __import__("M25B").iteration_limit(1801 if hh_trial_restart else 401)):
++                if divbracket and i == 401:
++                    divbracket.reset()
+                 if trade_enabled and i == 401:
+                     current_orders = math.fsum(entry["order"] for entry in trial_values["trade_trial"][3]
+                                                if entry["payee"] == "NFC")
+@@ -2170,7 +2176,11 @@
+                     break
+                 if not all(math.isfinite(v) for v in target) or target[0]<=0.:
+                     break
+-                if cash_delivery and year == 2049 and os.getenv("SPE_S1_DELIVERY_RETRY") == "DAMPED":
++                bracketed = divbracket.step(i, guess, errors) if divbracket else None
++                if bracketed is not None:
++                    guess = bracketed
++                    history[-1]["m25f_div_bracket"] = 1
++                elif cash_delivery and year == 2049 and os.getenv("SPE_S1_DELIVERY_RETRY") == "DAMPED":
+                     damping = (.08,.04,.16,.025,.12)[sum(i>=j for j in (401,751,1101,1451))]
+                     guess = [value + damping * error for value,error in zip(guess,errors)]
+                     guess[0] = min(cap,guess[0])

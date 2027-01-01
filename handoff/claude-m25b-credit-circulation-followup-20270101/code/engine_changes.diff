@@ -1,0 +1,175 @@
+--- official/AgentYear.py
++++ research/AgentYear.py
+@@ -221,6 +221,9 @@
+                     floor=floor_open, commitments=max(0.,iv["credit_repay_nfc"])+max(0.,iv.get("gov_primary_nfc",0.)),
+                     operating_cash=IF+iv["firm_cash_gap"], maintenance=W_repl*self.sh_bus,
+                     expansion=W_exp*self.sh_bus, legacy_room=old_room_n, approval=max(0.,iv["credit_approve_nfc"])*DIAG_BANK)
++                import M25B
++                if M25B.active() and not M25B.split():
++                    funding_inputs["commitments"] += M25B.CUR["legacy_paid"]
+                 funds = corporate_plan(**funding_inputs)
+                 application = iv.get("workingcap_opening")
+                 request = funds["credit_request"]
+@@ -239,6 +242,13 @@
+                 d.update({"CFP_"+key:value for key,value in funds.items()})
+                 d["CFP_expected_operating_cash_lagged"] = iv["funding_prior_cash"]
+                 d["CFP_legacy_floor_at_trial_gdp"] = floor_n
++                if M25B.active():
++                    if M25B.split():
++                        m25 = M25B.trial(funding_inputs, max(0.,iv["credit_repay_nfc"]),
++                                         max(0.,iv["credit_approve_nfc"])*DIAG_BANK)
++                        avail_n = m25["own"]; room_n = m25["used"]; fund_n = m25["budget"]
++                        d.update(m25["detail"]); d["credit_request_nfc"] = m25["bank_demand"]
++                    L.repay_loan("NFC", M25B.CUR["legacy_paid"])
+ """ + src[b:]
+     if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
+         src=exact_patch(src, "            hh_c_ok = min(hh_c_des, max(0., fund_h));",
+@@ -1406,8 +1416,8 @@
+                     if credit_session is not None and credit_session.s.get("arrears_nfc", 0.) > 1e-8:
+                         cap_cov = 0.
+                     elif corporate_funding_rows and credit_rows:
+-                        cap_cov = max(0., float(corporate_funding_rows[-1]["operating_cash"])
+-                                      - float(credit_rows[-1].get("scheduled_nfc", 0.)))
++                        cap_cov = __import__("M25B").covenant_cap(float(corporate_funding_rows[-1]["operating_cash"]),
++                                      float(credit_rows[-1].get("scheduled_nfc", 0.)))
+                     dividend_trace["div_declared"] = min(before_cov, cap_cov)
+                     dividend_trace["research_covenant_withheld"] = before_cov - dividend_trace["div_declared"]
+                 state.cash_state["nfc_div_plan"] = dict(dividend_trace)
+@@ -1428,6 +1438,18 @@
+             if cash_delivery:
+                 guess.append(0.)
+             workingcap_opening = None
++            import M25B
++            if M25B.active():
++                if credit_session is None or not corporate_funding_active:
++                    raise ValueError("M25B needs the native credit and corporate funding routes")
++                from credit_engine import cohort_step as m25_step, cohort_new as m25_new
++                from fin_credit import P0 as m25_p0
++                m25_pars = {**m25_p0, **credit_session.p}
++                m25_due, _ = m25_step(credit_session.s.get("cohorts_nfc", m25_new()), year, 0., 0.,
++                                      int(m25_pars["maturity"]), m25_pars["loss_given_arrears"])
++                m25_gdp = float(state.rows[-1]["gdp_nominal"])
++                M25B.open_year(year, credit_session, float(state.led.A["NFC"]["DEP"]), float(state.led.L["NFC"]["LOAN"]),
++                               corporate_funding_rows, m25_gdp, 0.3 * 367.9669 / 600.0 * m25_gdp, m25_due["due_total"], state.Kc)
+             if wc_expect and corporate_funding_rows:
+                 from credit_engine import cohort_step, cohort_new
+                 from fin_credit import P0
+@@ -1933,7 +1955,7 @@
+             if solver_guard not in ("","FEASIBLE"):
+                 raise ValueError("SPE_SOLVER_GUARD must be FEASIBLE or unset")
+             good_guess = None
+-            for i in range(1,1801 if hh_trial_restart else 401):
++            for i in range(1, __import__("M25B").iteration_limit(1801 if hh_trial_restart else 401)):
+                 if trade_enabled and i == 401:
+                     current_orders = math.fsum(entry["order"] for entry in trial_values["trade_trial"][3]
+                                                if entry["payee"] == "NFC")
+@@ -2160,6 +2182,9 @@
+                 assert approved["dividends_paid"] <= approved["dividend_limit"] + TOL
+                 assert abs(approved["deposits_close"] - trial.led.L["FIN"]["DEP"]) <= TOL
+                 credit_rows.append(dict(credit_result,status="COMMITTED"))
++                import M25B
++                if M25B.active():
++                    M25B.commit(year, row, approved, float(trial.led.A["NFC"]["DEP"]), float(trial.led.L["NFC"]["LOAN"]), trial.led.flows, credit_session, float(dividend_trace["div_declared"]) if dividend_trace is not None and "div_declared" in dividend_trace else 0.)
+                 if timing_audit and year in TIMING_WINDOW:
+                     r2_bridge = (trial.led.A["NFC"]["DEP"], row["credit_paid_nfc"],
+                                  trial.led.sector_acct[(year,"NFC")].get("fin:loan_draw",0.))
+--- official/fin_credit.py
++++ research/fin_credit.py
+@@ -45,7 +45,8 @@
+             from credit_engine import cohort_new, cohort_step
+             contractual, state = cohort_step(
+                 s.get("cohorts_" + sector, cohort_new()), x["cohort_year"], 0.,
+-                x[sector + "_funds"], int(p["maturity"]), p["loss_given_arrears"])
++                x[sector + "_funds"], int(p["maturity"]), p["loss_given_arrears"],
++                group_funds=x.get("m25b_group_funds") if sector == "nfc" else None)
+             s["cohorts_" + sector] = state
+             contracts[sector] = contractual["paid"], contractual["arrears_close"], contractual["instalment_due"]
+         else:
+@@ -65,7 +66,7 @@
+         provision = effect["provision_change"]
+         equity_screen = effect["equity_after"]
+     else:
+-        provision = p["loss_given_arrears"] * new_arrears
++        provision = p["loss_given_arrears"] * (new_arrears + s.get("m25b_new_arrears", 0.))   # M-25b legacy arrears (0 when OFF)
+         s["provision"] += provision
+         equity_screen = s["equity"] - provision
+     # screening
+--- official/credit_engine.py
++++ research/credit_engine.py
+@@ -20,7 +20,7 @@
+ def cohort_new():
+     return dict(cohorts=[])          # list of dict(year, principal, paid, term, due_paid_to_date)
+ 
+-def cohort_step(state, year, draw, funds, term=5, lgd=0.5):
++def cohort_step(state, year, draw, funds, term=5, lgd=0.5, group_funds=None):
+     """Contractual schedule: a cohort drawn in year y owes principal/term in each of y+1..y+term.
+     Past-due amounts are carried (never cancelled) and served first-in-first-out before current instalments."""
+     st = deepcopy(state)
+@@ -29,13 +29,31 @@
+     due_now = 0.0
+     past_due = {c["year"]: max(0.,c.get("due_cum",0.)-c["paid"]) for c in st["cohorts"]}
+     for c in st["cohorts"]:
+-        k = year - c["year"]
+-        inst = c["principal"] / term if 1 <= k <= term else 0.0
++        k = year - c.get("vintage", c["year"])                      # M-25b follow-up: owner-tagged contracts
++        n = c.get("term", term)
++        inst = c["principal"] / n if 1 <= k <= n and not c.get("flat") else 0.0
++        if c.get("adj"):                                            # term extension: moves instalments, forgives nothing
++            inst += c["adj"].get(year, 0.0)
+         c["due_cum"] = c.get("due_cum", 0.0) + inst
+         due_now += inst
+     total_due_unpaid = sum(max(0.0, c["due_cum"] - c["paid"]) for c in st["cohorts"])
+     paid = min(total_due_unpaid, funds); rem = paid
+     ordered = sorted(st["cohorts"], key=lambda c: c["year"])
++    if group_funds:   # each group serves its own contracts from its own money (scaled if the engine limit is lower)
++        total = sum(group_funds.values())
++        scale = min(1.0, max(0.0, funds) / total) if total > 0 else 0.0
++        paid = 0.0
++        for g, value in sorted(group_funds.items()):
++            rem = value * scale
++            for prior_only in (True,False):
++                for c in ordered:
++                    if c.get("g", "D") == g:
++                        owe = past_due[c["year"]] if prior_only else max(0.0,c["due_cum"]-c["paid"])
++                        applied = min(owe, rem)
++                        c["paid"] += applied
++                        rem -= applied
++                        paid += applied
++        ordered = []
+     for prior_only in (True,False):
+         for c in ordered:
+             owe = past_due[c["year"]] if prior_only else max(0.0,c["due_cum"]-c["paid"])
+--- official/NativeCredit.py
++++ research/NativeCredit.py
+@@ -318,12 +318,20 @@
+     import NativePayPolicy   # M24x (default OFF): no new NFC credit to a borrower in arrears
+     if NativePayPolicy.arrears_stop(base.get("arrears_nfc", 0.)):
+         x["demand_nfc"] = 0.
++    if __import__("M25B").new_mode():
++        x["m25b_group_funds"] = {g: row["M25B_%s_repay_funds" % g] for g in ("D", "S")}
++    m25b_cap = None   # M-25b: when a group cannot cover its own instalments, the rest stays overdue
++    if row.get("M25B_repay_shortfall", 0.) > 1e-9:
++        m25b_cap = max(0., row["M25B_repay_funds"])
++        x["nfc_funds"] = min(x["nfc_funds"], m25b_cap)
+     screen, _ = step(dict(x, **choice), session.p, base)
+     if choice:
+         trial.cash_result["credit_choice"] = screen["choice"]
+     execution = dict(x, demand_hh=row["credit_draw_hh"], demand_nfc=row["credit_draw_nfc"])
+     outcome = session.trial(year, execution)
+     result = dict(year=year, **outcome)
++    if m25b_cap is not None:
++        result["m25b_funds_cap"] = m25b_cap
+     result.update(demand_hh=x["demand_hh"], demand_nfc=x["demand_nfc"],
+                   approved_hh=screen["approved_hh"], approved_nfc=screen["approved_nfc"],
+                   approved_total=screen["approved_total"], rejected=screen["rejected"],
+--- official/Intraperiod.py
++++ research/Intraperiod.py
+@@ -67,6 +67,8 @@
+             import NativePayPolicy   # M24aq: the reconstruction follows the same junior-principal rule as the repayment funds
+             if "PRINCIPAL_JUNIOR" in NativePayPolicy.orders():
+                 reconstructed = max(0., reconstructed - NativePayPolicy.unpaid_before_principal(result["ledger"]))
++            if "m25b_funds_cap" in r:   # M-25b: same exact identity, with the group's own-money limit
++                reconstructed = min(reconstructed, r["m25b_funds_cap"])
+             if not isclose(reconstructed,r["repayment_funds_nfc"],rel_tol=0.,abs_tol=TOL):
+                 raise ValueError(("R2 funds reconstruction",year,reconstructed,r["repayment_funds_nfc"]))
+             repayment = dict(r2_deposit_at_evaluation=closing_book,r2_add_back_principal=principal_guess,

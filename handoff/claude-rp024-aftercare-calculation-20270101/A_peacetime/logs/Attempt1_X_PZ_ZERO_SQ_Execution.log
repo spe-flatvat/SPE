@@ -1,0 +1,72 @@
+Traceback (most recent call last):
+  File "<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmp9h3cmjo4/Run.py", line 266, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.output.resolve(), args.representative)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmp9h3cmjo4/Run.py", line 181, in run
+    model = Model()
+  File "<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmp9h3cmjo4/Run.py", line 56, in __init__
+    super().__init__(repo, root, checkpoint)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmp98k5fwtz/Integrated.py", line 187, in __init__
+  File "<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmp98k5fwtz/Integrated.py", line 42, in git
+  File "/usr/local/lib/python3.13/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job', 'worktree', 'add', '--detach', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmp98k5fwtz/fiscal-input', '235d6e78e4c57d5335a26d8abe0da9429b3462a8']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpe0rtzr15/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpe0rtzr15/B3.py", line 184, in run
+    subprocess.run(["python","-B",str(entry),"--repo",str(repo),"--scratch",str(scratch),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--output",str(out)]+(["--representative"] if choice=="BASE" else []),check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python', '-B', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmp9h3cmjo4/Run.py', '--repo', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job', '--scratch', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmp8mh618wz/Run.py", line 225, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.out.resolve(), "C")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp8mh618wz/Run.py", line 211, in run
+    subprocess.run(["python","-B",str(temporary/"B3.py"),"--repo",str(repo),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--scratch",str(scratch),"--out",str(out)],check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python', '-B', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpe0rtzr15/B3.py', '--repo', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job', '--scratch', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmpcbqmde0q/Run.py", line 108, in <module>
+    run(parser.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpcbqmde0q/Run.py", line 98, in run
+    subprocess.run(["python3", "-B", str(entry), "--repo", str(args.repo.resolve()),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--scratch", str(args.scratch.resolve()), "--out", str(args.out.resolve()),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--mode", price], env=env, check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmp8mh618wz/Run.py', '--repo', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job', '--scratch', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 82, in <module>
+    main(parser.parse_args())
+    ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 72, in main
+    subprocess.run(command, check=True, env=dict(os.environ, SPE_B105_PATH=path))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpcbqmde0q/Run.py', '--repo', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job', '--scratch', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '<RUNTIME>/runs/X_PZ_ZERO_SQ/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.

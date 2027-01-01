@@ -1,0 +1,20 @@
+indicator,label,unit,price_basis,stock_flow,source_table,column_or_formula,status,missing_years
+real_gdp,実質GDP,兆円,固定価格,flow,Volume_Measure_Annual,real_gdp_constant_price（2026年度はKernel_ON_Annual.real_gdp）,正式年次表の列,
+household_income_real,実質家計可処分所得,兆円,固定価格,flow,Kernel_ON_Annual,HH_disposable / defl,追加候補（正式年次表の household_income ÷ price_level の導出値）,
+nominal_gdp,名目GDP,兆円,名目,flow,Kernel_ON_Annual,gdp_nominal,正式年次表の列,
+household_income,家計可処分所得（発生主義）,兆円,名目,flow,Kernel_ON_Annual,HH_disposable,正式年次表の列,
+consumption_real,家計消費（実質・price_level）,兆円,固定価格,flow,Kernel_ON_Annual,HH_consumption / defl,正式年次表の列,
+market_consumption_real,家計市場消費（実質）,兆円,固定価格,flow,Volume_Measure_Annual,market_volume_constant_price,正式年次表の列,2026
+price_level,物価水準 price_level,指数,指数,index,Kernel_ON_Annual,defl,正式年次表の列,
+government_debt,政府債務,兆円,名目,stock,Kernel_ON_Annual,gg_debt（2026年度はKernel_ON_FiscalのGENERAL_GOVERNMENT.debt_close）,正式年次表の列,
+tax_accrual,税収（発生）,兆円,名目,flow,Kernel_ON_Annual,nominal_tax,正式年次表の列,2026
+social_contributions,社会保険料,兆円,名目,flow,Kernel_ON_Annual,contributions,正式年次表の列,2026
+firm_investment_real,企業資本形成（実質）,兆円,固定価格,flow,Kernel_ON_Annual,capital_firm_real,正式年次表の列,2026
+capacity,供給能力,兆円,固定価格,flow,Kernel_ON_Annual,capacity,正式年次表の列,
+utilization_pct,稼働率,%,比率,ratio,Kernel_ON_Annual,100 * real_volume / capacity,正式年次表の列,
+credit_execution,企業融資実行額,兆円,名目,flow,Credit_Annual,executed_nfc,正式年次表の列,2026
+nfc_credit_arrears_close,企業融資期末延滞,兆円,名目,stock,Credit_Annual,arrears_nfc_close,正式年次表の列,2026
+nfc_writeoff,企業融資貸倒処理,兆円,名目,flow,Credit_Annual,research_writeoff_nfc,正式年次表の列,2026
+export_claim,輸出未収債権,兆円,名目,stock,External_Finance_Annual,closing_export_claim,正式年次表の列,2026
+real_gdp_per_person_yen,一人当たり実質GDP,円,固定価格,flow,real_gdp と config/Population.csv,real_gdp * 1e12 / population,正式年次表の列,
+general_government_balance,一般政府収支（3部門合計）,兆円,名目,flow,Native_Government_Scopes,balance の CENTRAL・LOCAL・SOCIAL_SECURITY 合計,追加候補（正式年次表にない導出値）,2026

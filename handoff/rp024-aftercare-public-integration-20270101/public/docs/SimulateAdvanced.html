@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPE 上級｜Engine v7.0</title>
+<style>body{margin:0;color:#17364e;background:#f3f5f7;font:16px/1.7 system-ui}main{max-width:850px;margin:auto;padding:1rem}nav{display:flex;gap:1rem;flex-wrap:wrap}main{background:white}pre{overflow:auto;background:#edf3f8;padding:1rem}a{color:#075a8b;overflow-wrap:anywhere}summary{cursor:pointer}</style><link rel="stylesheet" href="../assets/site-ui-v1.css"></head><body>
+<header class="spe-site-header"><nav aria-label="共通ナビゲーション"><a href="../index.html">SPE トップ</a><a href="../index.html#施策セット">READ</a><a href="../compare/index.html">COMPARE</a><a href="../simulate/index.html">SIMULATE</a><a href="../docs/SimulateAdvanced.html" aria-current="page">上級</a></nav></header>
+<main><h1>上級・原本利用</h1><p>Last Updated: 2026-12-31</p><p>Version 1.0（初夢版）／Engine v7.0</p>
+<p><a href="SPE_QuickStart.ipynb" download>Notebookを取得</a> · <a href="https://colab.research.google.com/github/spe-flatvat/SPE/blob/873789324c8e6e67df61922971e0b1957381fbf4/handoff/chatgpt-v7-public-execution-integration-20261231/public/docs/SPE_QuickStart.ipynb">固定NotebookをColabで開く</a></p>
+<p>GitHubから開けない場合は取得したNotebookをColabにアップロードしてください。CPUを選び、固定年次台帳の取得と閲覧から始めます。実計算するときだけ <code>RUN_CALC=True</code> を設定します。出力先からCSVやログを個別に保存してください。</p>
+<p>初期値は非労働成長率0%。−0.5%へ切り替え可能です。第1グラフは実質GDP、第2グラフは実質家計可処分所得です。所得は発生主義の名目年度フローをモデルのGDP系物価指数（price_level）で除した固定価格兆円です。モデルの基準年度は2026年度で、初期指数は600÷580です。</p>
+<p>N3国債純発行ゼロは政策目標です。−0.5%の2053〜2055年度は未達です。</p>
+<details><summary>Linuxでの固定版取得・実行</summary>
+<p>Python 3.12.16、Git、Bash、GNUのtar・patch・sha256sumを使います。正式固定版の読取アクセスが必要です。</p>
+<pre tabindex="0"><code>python -m venv spe-venv
+. spe-venv/bin/activate
+python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 openpyxl==3.1.5 et-xmlfile==2.0.0
+python execute_v7.py acquire ./spe-fixed
+python execute_v7.py run ./spe-fixed --policy SQ --growth=0
+</code></pre>
+<p><a href="execute_v7.py" download>execute_v7.py</a> · <a href="https://github.com/spe-flatvat/SPE/tree/d8ccf8cd3cff2e7d2cd74a2b1fa9724e8518ec74/engine/m24_v7_candidate">正式計算基盤と再現手順（GitHub直接リンク）</a></p>
+</details>
+<p><a href="../compare/index.html">初級COMPARE</a> ／ <a href="../simulate/index.html">中級ブラウザ実計算</a></p><p>Linux上級の30年実行とColab実環境の全工程は未確認です。</p><p><a href="../index.html">トップへ戻る</a></p></main><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e02bbe66c88948cba3da2e7e4b188e2a"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

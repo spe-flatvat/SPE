@@ -1,0 +1,10 @@
+parameter,value,unit,formula,status
+imputed_rent_FY2024,58.4627,JPY_trn,2024ffm1n AF15,OBSERVED
+owner_os_gross_FY2024,51.0551,JPY_trn,2024i5 AF26,OBSERVED
+owner_os_net_FY2024,24.9134,JPY_trn,2024i5 AF23,OBSERVED
+owner_interest_before_fisim_FY2024,5.222,JPY_trn,2024i5 AF46,OBSERVED
+owner_interest_property_income_FY2024,1.3649,JPY_trn,2024i5 AF14,OBSERVED
+share_all,0.126706,ratio_of_imputed_rent,(58.4627-51.0551)/58.4627,DERIVED
+share_fisim,0.065976,ratio_of_imputed_rent,(5.2220-1.3649)/58.4627,DERIVED
+share_other,0.060731,ratio_of_imputed_rent,share_all-share_fisim,DERIVED_RESIDUAL
+market_propensity,0.882010,ratio,unchanged,NOT_RECALIBRATED

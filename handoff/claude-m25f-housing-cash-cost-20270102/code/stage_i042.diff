@@ -1,0 +1,83 @@
+--- base/AgentYear.py	2027-01-02 05:15:56.399579336 +0900
++++ e/AgentYear.py	2027-01-02 05:17:55.968678133 +0900
+@@ -447,6 +447,11 @@
+                 'M25A_mortgage_request=M25_THETA*(i_hh_des-d["RISK_hh_recon_order_nominal"]))')
+             src=exact_patch(src, "M25_THETA*i_hh_r)\n",
+                 'M25_THETA*i_hh_r*(1.0-(d["RISK_hh_recon_order_nominal"]/i_hh_des if i_hh_des > 0 else 0.0)))\n')
++    if os.getenv("SPE_M25F_OWNER_COST"):   # research switch m25-i042, default OFF
++        src=exact_patch(src, 'os_hh + cfc["HH"] - owner_os - owner_cfc); pay("NFC", "FIN",',
++                        'os_hh + cfc["HH"] - owner_os - owner_cfc); from M25H import post as m25h_post; m25h_post(pay, owner_service); pay("NFC", "FIN",')
++        src=exact_patch(src, 'hh_committed = repay + iv["credit_repay_hh"] + max(0.,iv.get("external_hh_spend",0.))',
++                        'hh_committed = repay + iv["credit_repay_hh"] + max(0.,iv.get("external_hh_spend",0.)); from M25H import rule_inputs as m25h_rule; hh_cash_current, hh_committed = m25h_rule(hh_cash_current, hh_committed, owner_service)')
+     DIAG_EXPORT=bool(os.getenv("SPE_DIAG_EXPORT_SCALE"))
+     ns=dict(vars(behavior_run),DIAG_EXPORT=DIAG_EXPORT,DIAG_BANK=0.0 if os.getenv("SPE_DIAG_CREDIT")=="OFF" else 1.0,DIAG_RESTRICT=(lambda o,f: max(0.,o-f)) if os.getenv("SPE_DIAG_LIQUIDITY") else (lambda o,f: 0.),STRUCT_ORDERS=struct_orders,STRUCT_EXPORT=struct_export,CREDIT_LIMITED=RowSettlement.credit_limited,INV_ROOM=InvestFunds.room,INV_ORDERS=InvestFunds.orders,EXPORT_REAL=(__import__('ExternalGov').real_orders if os.getenv('SPE_XD_WORLD') else XD.real_orders),EXPORT_SHARE=XD.share,NPISH_VOLUME=XD.npish_volume,IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate,ROUTE_TAX=ImportTax.route_tax,ROUTE_SHARES=ImportTax.route_shares())
+     ns.update(M25_THETA=m25_theta, M25_LAM=m25_lam)
+@@ -706,6 +711,9 @@
+     if os.getenv("SPE_M25F_IMPUTED"):
+         from M25G import accounts as m25g_accounts
+         m25g_accounts(row, trial.P)
++    if os.getenv("SPE_M25F_OWNER_COST"):
++        from M25H import accounts as m25h_accounts
++        m25h_accounts(row)
+     trial.hh_old_cash = sum(amount*((payee=="HH")-(payer=="HH"))
+                             for _,payer,payee,_,_,amount in trial.cash_result["repayments"])
+     if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
+--- /dev/null	2027-01-01 13:14:33.546007713 +0900
++++ e/M25H.py	2027-01-02 05:17:55.968816766 +0900
+@@ -0,0 +1,56 @@
++"""M-25f follow-up (m25-i042): the cash costs of owner-occupied dwelling services.
++
++The imputed rent already deducts intermediate inputs and taxes on production before the owner's operating
++surplus, but no household cash paid them: the aggregate producer (NFC) bore the taxes and the financial
++sector's surplus, and repairs had no buyer.  SPE_M25F_OWNER_COST (default unset = unchanged):
++  CONNECT   households pay them to the aggregate producer as current operating payments.
++  FLOWONLY  sensitivity: same cash flows, but the consumption rule keeps its income before these costs.
++  NOFISIM   sensitivity: CONNECT without the financial service charge on owner mortgages.
++Nothing is added to imputed rent, consumption, income, saving or GDP; depreciation stays non-cash.
++"""
++import os
++
++# FY2024, JPY trillion: 2024ffm1n AF15 (imputed rent), 2024i5 AF26 (owner operating surplus, gross),
++# 2024i5 AF46 (owner interest before FISIM) and AF14 (owner interest as property income)
++RENT = 58.4627
++OWNER_OS_GROSS = 51.0551
++INTEREST_BEFORE_FISIM = 5.2220
++INTEREST_PROPERTY_INCOME = 1.3649
++SHARE_ALL = (RENT - OWNER_OS_GROSS) / RENT
++SHARE_FISIM = (INTEREST_BEFORE_FISIM - INTEREST_PROPERTY_INCOME) / RENT
++SHARE_OTHER = SHARE_ALL - SHARE_FISIM
++MODES = ("", "CONNECT", "FLOWONLY", "NOFISIM")
++
++
++def mode():
++    v = os.getenv("SPE_M25F_OWNER_COST", "")
++    if v not in MODES:
++        raise ValueError(("SPE_M25F_OWNER_COST must be CONNECT, FLOWONLY, NOFISIM or unset", v))
++    return v
++
++
++def costs(owner_service):
++    """(financial service charge, repairs, insurance service, taxes on production less subsidies)."""
++    if not mode():
++        return 0.0, 0.0
++    fisim = 0.0 if mode() == "NOFISIM" else SHARE_FISIM * owner_service
++    return fisim, SHARE_OTHER * owner_service
++
++
++def post(pay, owner_service):
++    fisim, other = costs(owner_service)
++    pay("HH", "NFC", "owner_dwelling_fisim_via_producer", fisim)
++    pay("HH", "NFC", "owner_dwelling_repairs_and_taxes_via_producer", other)
++
++
++def rule_inputs(current, committed, owner_service):
++    """FLOWONLY: the rule sees income before the costs; the same sum is a commitment, so resources are unchanged."""
++    if mode() != "FLOWONLY":
++        return current, committed
++    x = sum(costs(owner_service))
++    return current + x, committed + x
++
++
++def accounts(row):
++    fisim, other = costs(row.get("owner_service", 0.0))   # the 2026 anchor year is unchanged
++    row.update(M25H_owner_cost_fisim=fisim, M25H_owner_cost_other=other, M25H_owner_cost=fisim + other)

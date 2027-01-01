@@ -32,7 +32,7 @@ def annual(path, name):
     return result
 
 
-def inspect(path, tag, checks):
+def inspect(path, tag, checks, config):
     def check(name, values, limit=TOL):
         arr = np.asarray(values, dtype=float)
         value = float(np.max(np.abs(arr))) if arr.size and np.isfinite(arr).all() else float("inf")
@@ -155,7 +155,14 @@ def inspect(path, tag, checks):
     if tag.startswith(("CAL_", "CALC_", "CH047_", "CH066_")):
         fields = ("open", "dep", "damage", "invest", "repair", "close")
         by_asset = {asset: {f: k[f"m25e_{asset}_{f}"] for f in fields} for asset in "BNHG"}
+        weights = list(map(float,config["SPE_M25E_SPLIT"].split(",")))
+        rates = list(map(float,config["SPE_M25E_DELTA"].split(",")))
+        b,h,g = weights
+        allocation = dict(zip("BNHG",(0.975*b,0.025*b,h,g)))
+        rate = dict(zip("BNHG",(rates[0],rates[0],rates[1],rates[2])))
         for asset, d in by_asset.items():
+            check(f"opening_split_{asset}", d["open"].iloc[0]-k.capital_open.iloc[0]*allocation[asset]/sum(weights))
+            check(f"fixed_depreciation_rate_{asset}",d["dep"]-rate[asset]*d["open"])
             for field, values in d.items():
                 result[f"asset_{asset}_{field}"] = values
             check(f"capital_roll_{asset}", d["open"] - d["dep"] - d["damage"] + d["invest"] + d["repair"] - d["close"])
@@ -192,16 +199,31 @@ def main():
     checks, frames = [], []
     logs = a.out.joinpath("Execution.log").read_text().splitlines()
     exits = {s.split()[0]: int(s.split()[1].split("=")[1]) for s in logs if " exit=" in s}
+    settings = {}
+    for line in a.out.joinpath("settings/Executed.txt").read_text().splitlines():
+        name,policy,*items = line.split()
+        settings[name] = dict(x.split("=",1) for x in items)
     for d in sorted(a.run_root.glob("X_*")):
         tag = d.name[2:]
         if tag in exits and exits[tag] == 0:
-            frames.append(inspect(one_raw(d), tag, checks))
+            frames.append(inspect(one_raw(d), tag, checks, settings[tag]))
     if not frames:
         raise SystemExit("No complete runs yet")
     annuals = pd.concat(frames, ignore_index=True)
     annuals.to_csv(a.out / "Annual.csv", index=False)
     pd.DataFrame(checks).to_csv(a.out / "Checks.csv", index=False)
     prior = pd.read_csv(a.prior_annual)
+    prior_root = a.prior_annual.parent.parent
+    for tag in prior.tag.unique():
+        variant = tag.split("_", 1)[0]
+        if variant not in {"O", "OC", "V6", "V6C"}:
+            continue
+        folder = ("runtime-adapter" if variant in {"O","OC"} else "stage-audit")
+        source = prior_root / folder / "runs" / ("X_" + tag) / "Kernel_ON_Annual.csv"
+        if source.is_file():
+            dep = pd.read_csv(source, usecols=["year","depreciation_real"]).set_index("year").depreciation_real
+            mask = prior.tag.eq(tag)
+            prior.loc[mask,"depreciation_real"] = prior.loc[mask,"year"].map(dep)
     old = pd.concat([prior[prior.tag.str.startswith(("O_", "OC_", "V6_", "V6C_"))], annuals[annuals.tag.str.startswith(("CAL_", "CALC_", "CH047_", "CH066_"))]], ignore_index=True)
     flow = list(FLOWS) + ["depreciation_real"]
     summed = old.groupby("tag")[flow].sum(min_count=1)

@@ -7,3 +7,6 @@
 3. M-25eのcode/Run_Cases.shを同じM22パッケージ・v7.0入力で用い、settings/Executed.txtを渡す。CAL12、OFF6、HBS1、住宅償却感度4。スレッド各1、最大8並列。元の正式環境の作業キャッシュは読取用に共有し、ステージと出力は実行ルート内に分離する。
 4. Verify_CAL.pyに実行ルートのruns、先行WorkのIndependent_Annual.csv、CAL固定資料ディレクトリ、出力先を渡す。先行Workの生CSVと比較するOFF/HBSおよびその他の原本の検証はVerify_Raw.py、ワークブックと診断表の検証はVerify_Diagnostics.py。比較表の差は同じ政策・非労働成長率・リスク条件で取る。
 5. 固定版の発出済み原本と異なる生CSVは個別格納する。サイズとSHA-256が一致する既存原本は固定参照経路を索引に記録する。
+
+
+実行補助は Run_CAL.sh。settings/Executed.txt は固定設定を抽出した実行順の記録。

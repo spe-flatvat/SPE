@@ -8,3 +8,5 @@
 - 住宅ローンの0.65・35年は据え置きの仮定。住宅市場動向調査の分類・資金とモデルの全家計住宅投資フローは測定範囲が異なる。
 
 [内閣府ストック編](https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/2024/sankou/pdf/point_stock20260120.pdf)・[国土交通省住宅市場動向調査](https://www.mlit.go.jp/report/press/content/002012180.pdf)
+
+S1・S2の取得固定版は 535f43d53a8db49054849ea8f06980078247aee0。S2は同版の handoff/chatgpt-national-fiscal-closure-20261121/SNA2024_Sector_Stocks.xlsx を取得し、CAL索引のSHA-256と一致した。

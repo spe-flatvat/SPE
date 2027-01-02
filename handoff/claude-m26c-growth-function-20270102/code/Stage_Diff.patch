@@ -1,0 +1,191 @@
+diff -ruN -x __pycache__ stage_base/AgentYear.py stage_c/AgentYear.py
+--- stage_base/AgentYear.py	2027-01-02 11:44:31.517600477 +0900
++++ stage_c/AgentYear.py	2027-01-02 11:48:17.396433616 +0900
+@@ -374,6 +374,7 @@
+     from InvestmentResponse import target as response_target
+     if st_cfc not in ("", "REPLACEMENT_COST") or st_cap not in ("", "USER_COST") or not 0 <= st_eps <= 2 or not .7 <= st_ratio <= 1.3:
+         raise ValueError("SPE_STRUCT switch out of range")
++    src=exact_patch(src, 'g_e = bp["g_ema"] * st.get("g", 0.0) + (1 - bp["g_ema"]) * g_prev; Yexp', 'g_e = __import__("M26C").growth(st, t, bp["g_ema"], g_prev); Yexp')
+     if st_cfc:
+         src=exact_patch(src, 'dep_nom = float(iv["depreciation"]) * defl', 'dep_nom = float(iv["depreciation"]) * float(iv.get("native_investment_quote", defl))')
+         src=exact_patch(src, 'r_e = (os_nfc + os_fin) / (float(iv["capital_open"]) * defl)', 'r_e = (os_nfc + os_fin) / (float(iv["capital_open"]) * float(iv.get("native_investment_quote", defl)))')
+@@ -393,7 +394,9 @@
+         rel0 = st.setdefault("struct_rel0", rel)
+         import M25C
+         v, cap, yexp, k_gap, u_star, phi, signal = M25C.adjust(v0, st_ratio, rel0, rel, K, cap, yexp, signal, bp)
+-        ks = K * (v * cap / K) ** (1.0 / (1.0 - __import__("M26A").target_alpha(.35)))
++        import M26C
++        signal = M26C.signal(signal)
++        ks = M26C.profit_target(K, v, cap, __import__("M26A").target_alpha(.35))
+         kd = v * yexp / u_star
+         legacy_target = min(ks, kd)
+         capital_target, trace = response_target(
+@@ -405,7 +408,7 @@
+             trace["research_target_capital"] = capital_target
+         gross = max(0.0, (dep + phi * (capital_target - k_gap)) * share)
+         gross += __import__("M26A").once("ORDER")
+-        trace = M25C.trace(dict(trace), cap, yexp, k_gap, dep, share, phi, capital_target)
++        trace = M26C.trace(M25C.trace(dict(trace), cap, yexp, k_gap, dep, share, phi, capital_target))
+         return min(dep * share, gross), max(0.0, gross - dep * share), ks, kd, v, trace
+     def struct_export(t, price):
+         import json
+@@ -1336,7 +1339,7 @@
+ 
+             M25E.year_start(Growth, prod, [p, state.P] if state.P is not p else [p], annual)
+             opening=deepcopy(prod)
+-            labor=float(demo.loc[year,"L_used"])
++            labor=__import__("M26C").labor(year, float(demo.loc[year,"L_used"]))
+             labor_extra=0.0
+             if os.getenv("SPE_LABOR_SENS",""):
+                 if os.getenv("SPE_LABOR_SENS")!="N3_AGE_BOUND" or policy!="N3" or not os.getenv("SPE_N3_PENSION_AGE",""):
+@@ -1359,6 +1362,7 @@
+             cap=caprow["capacity"]; dep=Growth.DEPRECIATION*opening.capital
+             import M25C
+             M25C.open_year(year, caprow, recovery.backlog() if recovery else 0., annual)
++            __import__("M26C").open_year(year, annual)
+             investment_signal = None
+             if float(os.getenv("SPE_DEMAND_INVESTMENT_WEIGHT", "0")):
+                 prior = annual[-1]
+@@ -1573,6 +1577,7 @@
+                     rules["CENTRAL"]["other_benefits"] += state.adapter.income_amount(year) if hasattr(state.adapter, "income_amount") else 0.
+                     rules["CENTRAL"]["net_fixed_capital"] += float(os.getenv("SPE_REAL_ORDER_PROBE", "0"))
+                 __import__("M26A").fiscal(year, rules)
++                __import__("M26C").probe(year, rules, state.adapter)
+                 if policy!="OFF":
+                     gross=max(0.,c-p["owner_service_ratio"]*real*d)
+                     vat=tp.vat_year(policy,year,bases(gross),executed)
+diff -ruN -x __pycache__ stage_base/IncomeProbe.py stage_c/IncomeProbe.py
+--- stage_base/IncomeProbe.py	2027-01-02 11:44:31.160768154 +0900
++++ stage_c/IncomeProbe.py	2027-01-02 11:48:17.396570136 +0900
+@@ -13,7 +13,7 @@
+         self.amt = prior.amt if prior is not None and hasattr(prior, "amt") else {}
+ 
+     def income_amount(self, year):
+-        return self.appropriation if year == 2035 else 0.
++        return __import__("M26C").probe_amount(year, self.appropriation)
+ 
+     def rebate_total(self, year):
+         # The engine subtracts identified adapter benefits from the unidentified outlay.
+diff -ruN -x __pycache__ stage_base/M26C.py stage_c/M26C.py
+--- stage_base/M26C.py	1970-01-01 09:00:00.000000000 +0900
++++ stage_c/M26C.py	2027-01-02 11:48:17.393099631 +0900
+@@ -0,0 +1,119 @@
++"""SPE M-26c research module (not part of the formal engine).  Every switch unset = the base formulas, bit for bit.
++
++Research switches (default OFF, independent of each other)
++  SPE_M26C_EXPECT=1     expected demand:
++                          g_e(t) = w*g(t-1) + (1-w)*g_e(t-1)   (w = g_ema = 0.5; the base expression uses the same
++                                                               realised growth twice, so it does not smooth)
++                          the unmet demand passed to the investment rule is the part that lasted two years:
++                          min(unmet(t-1), unmet(t-2))
++  SPE_M26C_TARGET=<k>   target capital: the profit-side (user cost) target is set with an expected shortage premium
++                          mu = k * ln(1 + min(0.3, lasting unmet / capacity)),   v -> v * (1 + mu)
++                        k = expected annual relative price rise per unit of lasting excess demand.  Only the firm's
++                        investment decision changes; no price, order, loan or delivery is forced.
++
++Diagnostic shocks (never adoption candidates; first year = SPE_M26A_YEAR, default 2030)
++  SPE_M26C_LAB=<x>          labour input x (1+x), from the shock year on
++  SPE_M26C_PROBE_YEAR=<y>   first year of the existing household income probe (SPE_REAL_INCOME_PROBE, formal 2035)
++  SPE_M26C_PROBE_PERSIST=1  the probe is paid every year from that year on
++"""
++import os
++from math import isfinite, log
++
++CTX = {}
++BACKLOG_CAP = 0.3     # the same ceiling the existing backlog increment uses
++
++
++def _num(name, default, lo, hi):
++    raw = os.getenv(name, "")
++    if raw == "":
++        return default
++    value = float(raw)
++    if not isfinite(value) or not lo <= value <= hi:
++        raise ValueError((name, "out of range", value))
++    return value
++
++
++def _on(name):
++    raw = os.getenv(name, "")
++    if raw not in ("", "1"):
++        raise ValueError((name, "must be 1 or unset"))
++    return raw == "1"
++
++
++def expect_on():
++    return _on("SPE_M26C_EXPECT")
++
++
++def kappa():
++    return _num("SPE_M26C_TARGET", None, 0.0, 2.0)
++
++
++def active():
++    return expect_on() or kappa() is not None
++
++
++def _unmet(row):
++    if "research_desired_volume" not in row:
++        return 0.0
++    return max(0.0, float(row["research_desired_volume"]) - float(row["research_realized_volume"]))
++
++
++def open_year(year, annual):
++    CTX.clear()
++    one = _unmet(annual[-1])
++    two = _unmet(annual[-2]) if len(annual) >= 2 else 0.0
++    CTX.update(year=year, unmet_prior=one, lasting=min(one, two), capacity=float(annual[-1]["capacity"]))
++
++
++def growth(st, year, weight, previous):
++    if not expect_on():
++        return weight * st.get("g", 0.0) + (1 - weight) * previous
++    value = weight * st.get("g", 0.0) + (1 - weight) * st.get("ge_%d" % (year - 1), 0.0)
++    st["ge_%d" % year] = value          # keyed by year: repeated trials of one year give the same value
++    CTX["growth"] = value
++    return value
++
++
++def signal(value):
++    """Investment signal (realised, orders, prior capacity, net return, anchor return)."""
++    if value is None or not expect_on():
++        return value
++    return (value[0], value[0] + CTX["lasting"]) + tuple(value[2:])
++
++
++def premium():
++    k = kappa()
++    if k is None:
++        return 0.0
++    return k * log(1.0 + min(BACKLOG_CAP, CTX["lasting"] / CTX["capacity"]))
++
++
++def profit_target(capital, ratio, capacity, alpha):
++    mu = premium()
++    if mu:
++        ratio = ratio * (1.0 + mu)
++    return capital * (ratio * capacity / capital) ** (1.0 / (1.0 - alpha))
++
++
++def trace(row):
++    """Extra columns only when a switch is set (the base output layout is unchanged otherwise)."""
++    if active():
++        row.update(M26C_unmet_prior=CTX["unmet_prior"], M26C_lasting_unmet=CTX["lasting"],
++                   M26C_premium=premium(), M26C_expected_growth=CTX.get("growth", ""))
++    return row
++
++
++def labor(year, value):
++    x = _num("SPE_M26C_LAB", 0.0, -0.05, 0.05)
++    return value * (1.0 + x) if x and year >= int(_num("SPE_M26A_YEAR", 2030, 2027, 2055)) else value
++
++
++def probe_amount(year, amount):
++    first = int(_num("SPE_M26C_PROBE_YEAR", 2035, 2027, 2055))
++    return amount if (year >= first if _on("SPE_M26C_PROBE_PERSIST") else year == first) else 0.
++
++
++def probe(year, rules, adapter):
++    """The formal loop pays the probe only inside its 2035 branch; pay it in the other shock years here."""
++    if year != 2035 and os.getenv("SPE_REAL_INCOME_PROBE") and hasattr(adapter, "income_amount"):
++        rules["CENTRAL"]["other_benefits"] += adapter.income_amount(year)

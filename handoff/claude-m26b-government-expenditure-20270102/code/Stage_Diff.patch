@@ -1,0 +1,55 @@
+diff -ru -x __pycache__ stage/AgentYear.py stage_m26b/AgentYear.py
+--- stage/AgentYear.py	2027-01-02 10:22:50.566240339 +0900
++++ stage_m26b/AgentYear.py	2027-01-02 10:30:54.955652448 +0900
+@@ -1853,6 +1853,10 @@
+                     from Government import inputs
+                     gov = inputs(rules, fiscal)
+                     iv.update({f"fiscal_{key}": value for key,value in gov.items()})
++                    import M26B   # default OFF
++                    if M26B.links():
++                        M26B.put(year, rules, state.adapter.rebate_total(year)
++                                 if hasattr(state.adapter, "rebate_total") else 0.)
+                     if income_mode == "FULL":
+                         iv["fiscal_other_revenue"] = sum(v["other_revenue"] for v in rules.values())
+                 if ss_burden_row is not None:
+diff -ru -x __pycache__ stage/CashBridge.py stage_m26b/CashBridge.py
+--- stage/CashBridge.py	2027-01-02 10:22:50.296483333 +0900
++++ stage_m26b/CashBridge.py	2027-01-02 10:30:54.954913628 +0900
+@@ -11,6 +11,7 @@
+ from fce import FUN
+ from fce_api import settle_year
+ from inputs import unid_ident_factory
++import M26B
+ 
+ SHARES = pd.read_csv(ROOT / "Data/SS_Scheme_Allocation_Shares.csv", index_col=0)
+ import NativeSSBasis
+@@ -219,7 +220,7 @@
+     closing, result = settlement(
+         opening_for_settlement, year, claims_for_settlement, financing_for_settlement, options, SHARES,
+         noncash,
+-        unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
++        M26B.wrap(unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332)))
+     if booking:
+         before = closing["dep"]["NFC"]
+         closing["dep"]["NFC"] = before - principal_after
+@@ -287,7 +288,7 @@
+             cf_financing=dict(financing)
+             cf_financing["GOV"]+=plan["unabsorbed"]
+             _, funded = settlement(opening_for_settlement,year,claims_for_settlement,cf_financing,options,SHARES,noncash,
+-                unid_ident_factory({year:nominal},642.4147,10.1608,.5126+.2332))
++                M26B.wrap(unid_ident_factory({year:nominal},642.4147,10.1608,.5126+.2332)))
+             closure_trace = tagged_gap(result,funded)
+         result["government_market"] = dict(hh_cash=hh_cash,hh_wish=min(plan["offer"],willingness),
+                                              combined_wish=combined_wish,cash_comparison=closure_trace,
+diff -ru -x __pycache__ stage/Closure.py stage_m26b/Closure.py
+--- stage/Closure.py	2027-01-02 10:22:50.296582607 +0900
++++ stage_m26b/Closure.py	2027-01-02 10:30:54.954991900 +0900
+@@ -25,6 +25,7 @@
+     """Compare cash after reclassification with the native accrued resources."""
+     gap = defaultdict(float)
+     excluded = ("capex_purchase", "consumption_incl_vat", "patient_charge_within_consumption")
++    excluded += ("m26b_capacct_",)   # M-26b: capital-account receipts are not operating cash (none unless ON)
+     for payer, payee, item, amount in original_claims:
+         if not item.startswith(excluded):
+             gap[payer] += amount
+Only in stage_m26b: M26B.py

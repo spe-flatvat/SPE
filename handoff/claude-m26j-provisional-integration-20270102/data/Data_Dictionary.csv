@@ -1,0 +1,49 @@
+indicator,label,unit,price_basis,stock_flow,definition_group,source_table,column_or_formula,sum_allowed,unavailable_in,note
+real_gdp,実質GDP（固定価格）,兆円,固定価格,flow,PUBLIC_M25F,Volume_Measure_Annual,real_gdp_constant_price,yes,,4世代とも同じ数量測定コードの列。物価基準年と市場価格・基本価格の整理は未確認（M-26g裁定の確認事項）
+household_income_real,実質家計可処分所得（旧公表定義：GDP系物価）,兆円,固定価格,flow,PUBLIC_M25F,Kernel_ON_Annual,HH_disposable / defl,yes,,旧公表定義（GDP系物価defl）。消費者物価版はdisposable_income_cp。混在させない
+nominal_gdp,名目GDP,兆円,名目,flow,PUBLIC_M25F,Kernel_ON_Annual,gdp_nominal,yes,,
+household_income,家計可処分所得（名目・発生主義）,兆円,名目,flow,PUBLIC_M25F,Kernel_ON_Annual,HH_disposable,yes,,
+consumption_real,家計消費（旧公表定義：GDP系物価）,兆円,固定価格,flow,PUBLIC_M25F,Kernel_ON_Annual,HH_consumption / defl,yes,,旧公表定義（GDP系物価defl）。消費者物価版はconsumption_cp。混在させない
+market_consumption_real,家計市場消費（固定価格）,兆円,固定価格,flow,PUBLIC_M25F,Volume_Measure_Annual,market_volume_constant_price,yes,,
+price_level,物価水準 price_level,指数,指数,index,PUBLIC_M25F,Kernel_ON_Annual,defl,no,,
+government_debt,政府債務,兆円,名目,stock,PUBLIC_M25F,Kernel_ON_Annual,gg_debt,no,,
+tax_accrual,税収（発生）,兆円,名目,flow,PUBLIC_M25F,Kernel_ON_Annual,nominal_tax,yes,,
+social_contributions,社会保険料,兆円,名目,flow,PUBLIC_M25F,Kernel_ON_Annual,contributions,yes,,
+firm_investment_real,企業資本形成（固定価格・納入）,兆円,固定価格,flow,PUBLIC_M25F,Kernel_ON_Annual,capital_firm_real,yes,,
+capacity,供給能力,兆円,固定価格,level,PUBLIC_M25F,Kernel_ON_Annual,capacity,no,,年ごとの水準。累計しない
+utilization_pct,稼働率,%,比率,ratio,PUBLIC_M25F,Kernel_ON_Annual,100 * real_volume / capacity,no,,
+credit_execution,企業融資実行額,兆円,名目,flow,PUBLIC_M25F,Credit_Annual,executed_nfc,yes,,
+nfc_credit_arrears_close,企業借入延滞（期末）,兆円,名目,stock,PUBLIC_M25F,Credit_Annual,arrears_nfc_close,no,,
+nfc_writeoff,企業債権償却,兆円,名目,flow,PUBLIC_M25F,Credit_Annual,research_writeoff_nfc,yes,,
+export_claim,輸出債権（期末）,兆円,名目,stock,PUBLIC_M25F,External_Finance_Annual,closing_export_claim,no,,
+real_gdp_per_person_yen,1人当たり実質GDP,円,固定価格,level,PUBLIC_M25F,Volume_Measure_Annual,real_gdp_constant_price * 1e12 / 人口,no,,
+general_government_balance,一般政府収支,兆円,名目,flow,PUBLIC_M25F,Native_Government_Scopes,balance（CENTRAL+LOCAL+SOCIAL_SECURITY）,yes,,
+real_gdp_invprice_reference,実質GDP（投資財価格調整の参考値）,兆円,固定価格,flow,COMMON_M26,Volume_Measure_Annual / Kernel_ON_Annual / Investment_Price_Annual,real_gdp_constant_price - (I_firm / defl - firm_real_formation),yes,,
+consumer_price,消費者物価,指数,指数,index,COMMON_M26,Volume_Measure_Annual,market_price_index,no,,
+gdp_deflator_fixed,GDPデフレーター（固定価格系列）,指数,指数,index,COMMON_M26,Volume_Measure_Annual,gdp_deflator_constant_price,no,,
+investment_price,投資財価格,指数,指数,index,COMMON_M26,Investment_Price_Annual,investment_price,no,,
+disposable_income_cp,実質可処分所得（消費者物価）,兆円,固定価格,flow,COMMON_M26,Kernel_ON_Annual,HH_disposable / market_price_index,yes,,
+wage_bill_cp,実質賃金総額（消費者物価）,兆円,固定価格,flow,COMMON_M26,Kernel_ON_Annual,wage_bill / market_price_index,yes,,
+wage_per_worker_cp_man_yen,1人当たり実質賃金（消費者物価）,万円,固定価格,level,COMMON_M26,Kernel_ON_Annual,wage_bill / market_price_index / labor * 1e8,no,,
+consumption_cp,実質家計消費（消費者物価）,兆円,固定価格,flow,COMMON_M26,Kernel_ON_Annual,HH_consumption / market_price_index,yes,,
+labour_persons_million,就業者数,百万人,数量,level,COMMON_M26,Kernel_ON_Annual,labor / 1e6,no,,
+capital_total,資本ストック（全体・期末）,兆円,固定価格,stock,COMMON_M26,Kernel_ON_Annual,capital_close,no,,
+capital_productive,生産資本（B+N+G・期末）,兆円,固定価格,stock,COMMON_M26,Kernel_ON_Annual,m25e_B_close + m25e_N_close + m25e_G_close,no,v70,M-25で追加した資本区分の合計（v7.0にはない）
+investment_wanted_replacement,更新投資の希望（発注基礎）,兆円,固定価格,flow,COMMON_M26,Investment_Price_Annual,firm_real_wanted_replacement,yes,,発注基礎の希望。Kernelの資金計画上の希望（F_repl_wanted）とは別
+investment_wanted_expansion,拡張投資の希望（発注基礎）,兆円,固定価格,flow,COMMON_M26,Investment_Price_Annual,firm_real_wanted_expansion,yes,,発注基礎の希望。納入の分類とは基準が異なる
+investment_ordered_financed,資金手当てされた発注,兆円,固定価格,flow,COMMON_M26,Investment_Price_Annual,firm_real_financed,yes,,
+investment_delivered_replacement,更新投資の納入,兆円,固定価格,flow,COMMON_M26,Kernel_ON_Annual,capital_firm_replacement_real,yes,,分類規則：納入のうち資金手当て済み更新額までを更新に数える
+investment_delivered_expansion,拡張投資の納入,兆円,固定価格,flow,COMMON_M26,Kernel_ON_Annual,capital_firm_expansion_real,yes,,分類規則：更新を超えた納入のみ拡張。0は「拡張の希望がない」ことを意味しない
+investment_replacement_shortfall,更新投資の不足,兆円,固定価格,flow,COMMON_M26,Kernel_ON_Annual,capital_replacement_shortfall,yes,,
+investment_backlog_carried,繰越発注残,兆円,固定価格,stock,COMMON_M26,Kernel_ON_Annual,M26D_backlog_carried,no,m25 v70,M-26dで追加した繰越機能の残高（R・P・対照のみ）
+demand_desired,希望需要（数量）,兆円,固定価格,flow,COMMON_M26,Kernel_ON_Annual,research_desired_volume,yes,,
+demand_realized,実現需要（数量）,兆円,固定価格,flow,COMMON_M26,Kernel_ON_Annual,research_realized_volume,yes,,
+demand_unmet,未充足需要,兆円,固定価格,flow,COMMON_M26,Kernel_ON_Annual,"max(0, research_desired_volume - research_realized_volume)",yes,,
+demand_fill_pct,需要の充足率,%,比率,ratio,COMMON_M26,Kernel_ON_Annual,100 * research_realized_volume / research_desired_volume,no,,
+supply_ration_ratio,供給配分率,比率,比率,ratio,COMMON_M26,Kernel_ON_Annual,RAT_scale,no,,
+operating_surplus_nfc,非金融企業の営業余剰,兆円,名目,flow,COMMON_M26,Kernel_ON_Annual,os_nfc,yes,,
+operating_surplus_fin,金融機関の営業余剰,兆円,名目,flow,COMMON_M26,Kernel_ON_Annual,os_fin,yes,,
+credit_request_nfc,企業信用の申請,兆円,名目,flow,COMMON_M26,Credit_Annual,demand_nfc,yes,,
+credit_approved_nfc,企業信用の承認,兆円,名目,flow,COMMON_M26,Credit_Annual,approved_nfc,yes,,
+credit_repaid_nfc,企業の元本返済,兆円,名目,flow,COMMON_M26,Credit_Annual,principal_nfc,yes,,
+loans_nfc,企業向け貸出残高,兆円,名目,stock,COMMON_M26,Kernel_ON_Annual,LOAN_L_NFC,no,,期首からの残高を含む。新規の借入実行はcredit_execution

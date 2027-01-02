@@ -1,0 +1,9 @@
+comparison,reference,run,files,byte_identical,different,note
+正式v7.0設定：正式版 vs 統合版（全OFF）,runs_formal/X_FORMAL_ZERO_SQ,runs/X_OFFV2_ZERO_SQ,107,107,0,
+正式v7.0設定：正式版 vs 統合版（全OFF）,runs_formal/X_FORMAL_M05_F,runs/X_OFFV2_M05_F,108,108,0,
+C設定：M-26i原本 vs 統合版（修正後）,prior2/c/DF_M05_SQ,runs/X_OFFR2_DF_M05_SQ,108,108,0,
+R設定：原本 vs 統合版（修正後）,prior/r/DF_ZERO_N3,runs/X_OFFR2_DF_ZERO_N3,108,107,1,Kernel_ON_Annual.csv：共通列は一致、列の有無のみ（M26E_backlog_excluded_fin）
+P設定：M-26i W原本 vs 今回P,prior/w/DF_M05_SQ,runs/X_P_DF_M05_SQ,108,108,0,
+P設定：M-26i W原本 vs 今回P,prior/w/DF_M05_F,runs/X_P_DF_M05_F,109,109,0,
+P設定：M-26i W原本 vs 今回P,prior/w/DF_ZERO_N3,runs/X_P_DF_ZERO_N3,108,108,0,
+i064修正後の再現：M-26i WVT vs 今回,prior/wvt/DF_M05_SQ,runs/X_PVT_DF_M05_SQ,108,108,0,

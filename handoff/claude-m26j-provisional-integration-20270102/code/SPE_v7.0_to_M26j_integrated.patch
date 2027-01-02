@@ -1,0 +1,2872 @@
+diff -ruN -x __pycache__ a/AgentYear.py b/AgentYear.py
+--- a/AgentYear.py	2027-01-02 20:57:18.829417560 +0900
++++ b/AgentYear.py	2027-01-02 20:57:18.837667482 +0900
+@@ -160,7 +160,7 @@
+         noncash_g += owner_service
+         # ---------- (2) desired demand ----------""")
+         src=exact_patch(src, 'hh_c_des = max(0.0, hh_c_des);',
+-                        'hh_c_des = max(0.0, hh_c_des-owner_service);')
++                        'hh_c_des = max(0.0, hh_c_des-owner_service-(1.0-self.apc0)*(gdp*P.get("m25e_ratio0",P["owner_service_ratio"])-owner_service));')
+         src=exact_patch(src, 'cash_in = hh_disp + iv["household_cash_gap"] + cfc["HH"] - repay',
+                         'cash_in = hh_disp + iv["household_cash_gap"] + cfc["HH"] - owner_os - owner_cfc - repay')
+         src=exact_patch(src, 'os_hh + cfc["HH"]); pay("NFC", "FIN",',
+@@ -220,7 +220,10 @@
+                 funding_inputs = dict(opening=max(0.,old[("NFC","DEP")][0]), restricted=DIAG_RESTRICT(max(0.,old[("NFC","DEP")][0]),floor_open),
+                     floor=floor_open, commitments=max(0.,iv["credit_repay_nfc"])+max(0.,iv.get("gov_primary_nfc",0.)),
+                     operating_cash=IF+iv["firm_cash_gap"], maintenance=W_repl*self.sh_bus,
+-                    expansion=W_exp*self.sh_bus, legacy_room=old_room_n, approval=max(0.,iv["credit_approve_nfc"])*DIAG_BANK)
++                    expansion=W_exp*self.sh_bus, legacy_room=old_room_n, approval=max(0.,iv["credit_approve_nfc"])*DIAG_BANK*__import__("M26A").factor("CREDIT"))
++                import M25B
++                if M25B.active() and not M25B.split():
++                    funding_inputs["commitments"] += M25B.CUR["legacy_paid"]
+                 funds = corporate_plan(**funding_inputs)
+                 application = iv.get("workingcap_opening")
+                 request = funds["credit_request"]
+@@ -239,6 +242,13 @@
+                 d.update({"CFP_"+key:value for key,value in funds.items()})
+                 d["CFP_expected_operating_cash_lagged"] = iv["funding_prior_cash"]
+                 d["CFP_legacy_floor_at_trial_gdp"] = floor_n
++                if M25B.active():
++                    if M25B.split():
++                        m25 = M25B.trial(funding_inputs, max(0.,iv["credit_repay_nfc"]),
++                                         max(0.,iv["credit_approve_nfc"])*DIAG_BANK)
++                        avail_n = m25["own"]; room_n = m25["used"]; fund_n = m25["budget"]
++                        d.update(m25["detail"]); d["credit_request_nfc"] = m25["bank_demand"]
++                    L.repay_loan("NFC", M25B.CUR["legacy_paid"])
+ """ + src[b:]
+     if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
+         src=exact_patch(src, "            hh_c_ok = min(hh_c_des, max(0., fund_h));",
+@@ -246,9 +256,16 @@
+             from InitialAlign import propensity
+             hh_cash_current = hh_disp + iv["household_cash_gap"] - iv["hh_old_cash"] - owner_os
+             hh_committed = repay + iv["credit_repay_hh"] + max(0.,iv.get("external_hh_spend",0.))
++            import M26G
++            level = M26G.price(float(iv["m26g_deflator"]), float(iv["m26g_factor"])) if M26G.active() else None
+             hh_c_des, hh_c_limit, hh_available_cash, hh_trace = consumption(
+-                st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, propensity(self.apc0, P)[0], L.A["HH"]["BOND"])
++                st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, propensity(self.apc0, P)[0], L.A["HH"]["BOND"],
++                level=level)
+             price_factor = iv.get("policy_merchant_price_factor",1.)
++            if level is not None:
++                hh_trace = dict(hh_trace, HH_m26g_price_level=level)
++                if M26G.taxreal():
++                    price_factor = 1.
+             hh_c_des *= price_factor
+             hh_c_limit = min(hh_available_cash, hh_c_limit * price_factor)
+             # The enlarged withdrawal pool covers consumption only. Housing retains its legacy funding envelope.
+@@ -349,6 +366,15 @@
+                         "            d.update(RAT_unrealised_X=lost_, EX_private_only_scale=s, EX_supply_clamp=int(s <= 0.0))\n"
+                         "            X -= lost_; ext -= lost_; s = s2_\n"
+                         "            hh_c_r, i_hh_r, firm_r = hh_c_ok * s, i_hh_ok * s, firm_ok * s\n")
++    if __import__("M26I").invest_first():
++        line_ = "            hh_c_r, i_hh_r, firm_r = hh_c_ok * s, i_hh_ok * s, firm_ok * s\n"
++        # household consumption carries the same price-wedge weight as in the rationing denominator (de_)
++        w_ = '1.0 + m*(1.0-1.0/float(iv.get("import_tax_factor",1.)))/(1-m)' if ImportTax.mode() else '1.0'
++        src=exact_patch(src, line_,
++            "            wh_ = " + w_ + "; base_ = wh_*hh_c_ok + i_hh_ok; pool_ = s*(base_ + firm_ok)\n"
++            "            firm_r = min(firm_ok, pool_); hh_s_ = (pool_ - firm_r)/base_ if base_ > 0 else 1.0\n"
++            "            hh_c_r, i_hh_r = hh_c_ok * hh_s_, i_hh_ok * hh_s_\n"
++            "            d.update(M26I_household_fill=hh_s_, M26I_firm_fill=firm_r / firm_ok if firm_ok > 0 else 1.0)\n")
+     if XD.shift():    # M24k control: no consumption-to-replacement-investment shift
+         src=exact_patch(src, "            from Growth import allocate\n", "            from ExportDemand import shift_none as allocate\n")
+     if XD.npish_investment():   # M24k: NPISH investment = base-year real volume x investment price
+@@ -364,6 +390,7 @@
+     from InvestmentResponse import target as response_target
+     if st_cfc not in ("", "REPLACEMENT_COST") or st_cap not in ("", "USER_COST") or not 0 <= st_eps <= 2 or not .7 <= st_ratio <= 1.3:
+         raise ValueError("SPE_STRUCT switch out of range")
++    src=exact_patch(src, 'g_e = bp["g_ema"] * st.get("g", 0.0) + (1 - bp["g_ema"]) * g_prev; Yexp', 'g_e = __import__("M26C").growth(st, t, bp["g_ema"], g_prev); Yexp')
+     if st_cfc:
+         src=exact_patch(src, 'dep_nom = float(iv["depreciation"]) * defl', 'dep_nom = float(iv["depreciation"]) * float(iv.get("native_investment_quote", defl))')
+         src=exact_patch(src, 'r_e = (os_nfc + os_fin) / (float(iv["capital_open"]) * defl)', 'r_e = (os_nfc + os_fin) / (float(iv["capital_open"]) * float(iv.get("native_investment_quote", defl)))')
+@@ -375,30 +402,89 @@
+         src=exact_patch(src, "X = EXPORT_REAL(t, self.x_ratio)*defl", "X = EXPORT_REAL(t, self.x_ratio)*STRUCT_EXPORT(t, defl)*((float(iv['capacity'])/580.0) if DIAG_EXPORT else 1.0)*defl")
+     def struct_orders(st, signal, vk, K, cap, yexp, dep, share, rel, bp):
+         import Growth  # capital scope reference: the capital at which the production function gives 580
+-        v0 = Growth.INITIAL_CAPITAL / 580.0
++        import M25E
++        K, cap, yexp, dep = M25E.firm_inputs(K, cap, yexp, dep, share)
++        v0 = M25E.v0(Growth.INITIAL_CAPITAL / 580.0)
+         if not 3.0 < v0 < 4.5:
+             raise ValueError(("unexpected capital reference", v0))
+         rel0 = st.setdefault("struct_rel0", rel)
+-        v = v0 * st_ratio * rel0 / rel
+-        ks = K * (v * cap / K) ** (1.0 / (1.0 - .35))
+-        kd = v * yexp / bp["u_star"]
++        import M25C, M26D
++        K, dep = M26D.productive(K, dep, share, M25E.rates()["B"])
++        v, cap, yexp, k_gap, u_star, phi, signal = M25C.adjust(v0, st_ratio, rel0, rel, K, cap, yexp, signal, bp)
++        import M26C
++        signal = M26C.signal(signal)
++        import M26I
++        v = M26I.target_ratio(v)
++        ks = M26C.profit_target(K, v, cap, __import__("M26A").target_alpha(.35))
++        kd = v * yexp / u_star
+         legacy_target = min(ks, kd)
+         capital_target, trace = response_target(
+-            signal, demand_weight, legacy_target, K, cap, yexp, v, bp["u_star"], ks
++            signal, demand_weight, legacy_target, K, cap, yexp, v, u_star, ks
+         )
+         if os.getenv("SPE_DIAG_INVEST") and signal is not None:
+             realized_, orders_, prior_capacity_ = signal[0], signal[1], signal[2]
+             capital_target = v * (yexp + min(max(0.0, orders_ - realized_), 0.3 * prior_capacity_)) / bp["u_star"]
+             trace["research_target_capital"] = capital_target
+-        gross = max(0.0, (dep + bp["phi_e"] * (capital_target - K)) * share)
+-        return min(dep * share, gross), max(0.0, gross - dep * share), ks, kd, v, trace
++        B = M26D.on_order()
++        gross = max(0.0, (dep + phi * (capital_target - k_gap - B)) * share + B)
++        gross += __import__("M26A").once("ORDER")
++        trace = M26I.trace(M26C.trace(M25C.trace(dict(trace), cap, yexp, k_gap, dep, share, phi, capital_target)))
++        ls = M26D.labour_saving_order()
++        exp_ = max(0.0, gross - dep * share - B)
++        M26D.note_expansion(exp_, ls)
++        return min(dep * share + B, gross), exp_ + ls, ks, kd, v, trace
+     def struct_export(t, price):
+         import json
+         ref = float(json.loads(os.environ["SPE_RISK_OPTIONS"])["b103_external_reference"])
+         import ExternalGov as EG
+         return (price / ((600.0 / 580.0) * (1.0 + ref) ** (t - 2026) * EG.fx(t))) ** (-st_eps)
++    # --- M-25a research switches (default OFF; src is unchanged when unset) ---
++    m25_theta = float(os.getenv("SPE_M25A_HH_MORTGAGE", "0") or 0)
++    m25_lam = float(os.getenv("SPE_M25A_NFC_CASH_TARGET", "0") or 0)
++    if not (0 <= m25_theta <= 1 and 0 <= m25_lam <= 1):
++        raise ValueError("M25A switch out of range")
++    if m25_theta:
++        src=exact_patch(src, "d.update(hh_trace, credit_request_hh=max(0.,hh_c_limit+i_hh_des-avail_h-old_room_h))",
++            "d.update(hh_trace, credit_request_hh=max(0.,hh_c_limit+i_hh_des-avail_h-old_room_h)+M25_THETA*i_hh_des, M25A_mortgage_request=M25_THETA*i_hh_des)")
++        src=exact_patch(src, """                new_draw = max(0., draw-legacy_room)
++""", """                new_draw = max(0., draw-legacy_room)
++                if sector == "HH":
++                    m25_mort = min(max(0., iv["credit_approve_hh"]-new_draw), M25_THETA*i_hh_r)
++                    new_draw += m25_mort
++                    d["M25A_mortgage_draw"] = m25_mort
++""")
++        src=exact_patch(src, "        pay = L.pay; frac_dom = 1 - m\n",
++            "        pay = L.pay; frac_dom = 1 - m\n        if active_credit: hh_borrow = hh_borrow + d[\"M25A_mortgage_draw\"]\n")
++    if m25_lam:
++        src=exact_patch(src, 'floor_open = bp["floor_n"] * (P["NFC_dep_obs"] if "NFC_dep_obs" in P else 367.9669) / 600.0 * iv["funding_prior_nominal"]',
++            'floor_open = bp["floor_n"] * (P["NFC_dep_obs"] if "NFC_dep_obs" in P else 367.9669) / 600.0 * iv["funding_prior_nominal"]\n'
++            '                m25_ratio = st.setdefault("m25a_nfc_ratio", max(0.,old[("NFC","DEP")][0]) / iv["funding_prior_nominal"])\n'
++            '                floor_open = (1.0-M25_LAM)*floor_open + M25_LAM*m25_ratio*iv["funding_prior_nominal"]\n'
++            '                d["M25A_nfc_cash_ratio"] = m25_ratio')
++    # --- M-25d research switch (default OFF; src is unchanged when unset) ---
++    if os.getenv("SPE_M25D_DEMAND"):
++        src=exact_patch(src, "i_hh_des = self.hous_ratio * Yp", "i_hh_des = M25D_DEMAND(self, t, Yp, defl, iv, d, self.hous_ratio * Yp)")
++    if os.getenv("SPE_M25F_HH_RECON"):
++        src=exact_patch(src, "i_hh_des = self.hous_ratio * Yp",
++            'm25f_rec = float(iv.get("native_hh_recon", 0.)) * iv.get("native_investment_quote", defl); '
++            'i_hh_des = self.hous_ratio * Yp + m25f_rec; d["RISK_hh_recon_order_nominal"] = m25f_rec')
++        if m25_theta:
++            src=exact_patch(src, "+M25_THETA*i_hh_des, M25A_mortgage_request=M25_THETA*i_hh_des)",
++                '+M25_THETA*(i_hh_des-d["RISK_hh_recon_order_nominal"]), '
++                'M25A_mortgage_request=M25_THETA*(i_hh_des-d["RISK_hh_recon_order_nominal"]))')
++            src=exact_patch(src, "M25_THETA*i_hh_r)\n",
++                'M25_THETA*i_hh_r*(1.0-(d["RISK_hh_recon_order_nominal"]/i_hh_des if i_hh_des > 0 else 0.0)))\n')
++    if os.getenv("SPE_M25F_OWNER_COST"):   # research switch m25-i042, default OFF
++        src=exact_patch(src, 'os_hh + cfc["HH"] - owner_os - owner_cfc); pay("NFC", "FIN",',
++                        'os_hh + cfc["HH"] - owner_os - owner_cfc); from M25H import post as m25h_post; m25h_post(pay, owner_service); pay("NFC", "FIN",')
++        src=exact_patch(src, 'hh_committed = repay + iv["credit_repay_hh"] + max(0.,iv.get("external_hh_spend",0.))',
++                        'hh_committed = repay + iv["credit_repay_hh"] + max(0.,iv.get("external_hh_spend",0.)); from M25H import rule_inputs as m25h_rule; hh_cash_current, hh_committed = m25h_rule(hh_cash_current, hh_committed, owner_service)')
+     DIAG_EXPORT=bool(os.getenv("SPE_DIAG_EXPORT_SCALE"))
+     ns=dict(vars(behavior_run),DIAG_EXPORT=DIAG_EXPORT,DIAG_BANK=0.0 if os.getenv("SPE_DIAG_CREDIT")=="OFF" else 1.0,DIAG_RESTRICT=(lambda o,f: max(0.,o-f)) if os.getenv("SPE_DIAG_LIQUIDITY") else (lambda o,f: 0.),STRUCT_ORDERS=struct_orders,STRUCT_EXPORT=struct_export,CREDIT_LIMITED=RowSettlement.credit_limited,INV_ROOM=InvestFunds.room,INV_ORDERS=InvestFunds.orders,EXPORT_REAL=(__import__('ExternalGov').real_orders if os.getenv('SPE_XD_WORLD') else XD.real_orders),EXPORT_SHARE=XD.share,NPISH_VOLUME=XD.npish_volume,IMPORT_SPLIT=ImportTax.split,IMPORT_RATE=ImportTax.basket_rate,ROUTE_TAX=ImportTax.route_tax,ROUTE_SHARES=ImportTax.route_shares())
++    ns.update(M25_THETA=m25_theta, M25_LAM=m25_lam)
++    if os.getenv("SPE_M25D_DEMAND"):
++        import M25D
++        ns.update(M25D_DEMAND=M25D.demand)
+     exec(compile(src,str(claude/"Code/behavior_run.py"),"exec"),ns)
+     return ns["BehRun"](str(anchor),str(opening),p,
+         {"hh_beh":True,"firm_beh":True,"gov_id":True}, label="M21_AGENT_ON")
+@@ -580,7 +666,10 @@
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+         row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None), external_config, getattr(trial,"anchor_formation",None) if year==2026 else None,
+-        pension_draw, pension_drawn, pension_forgone, getattr(trial,"ss_finance",None), fund_quote)
++        pension_draw, pension_drawn, pension_forgone, getattr(trial,"ss_finance",None), fund_quote,
++        m26e=(trial.fin_sector_book, __import__("M26E").known_disposals(trial, ledger)) if __import__("M26E").finliq() and getattr(trial,"fin_sector_book",None) is not None else None)
++    if __import__("M26E").finliq() and "m26e_finliq" in trial.cash_result:
++        row.update({"M26E_fin_"+key:value for key,value in trial.cash_result["m26e_finliq"].items()})
+     if getattr(trial,"fin_sector_book",None) is not None:
+         from NativeSector import coupon_allocation
+         trial.cash_result["sector_coupon"]=coupon_allocation(
+@@ -599,6 +688,14 @@
+         # the domestic purchase envelope. Import content has its own counterparty.
+         remainder = row["gdp_expenditure_side"] - gross_domestic
+         supply = float(trial.I.loc[year,"native_supply"]) - remainder
++        if "m26i_wedge_share" in trial.I.columns:
++            share_ = float(trial.I.loc[year,"m26i_wedge_share"])
++            first_ = settle(trial.cash_result["ledger"], trial.cash_result["repayments"],
++                            getattr(trial,"native_trade_credit",{}), getattr(trial,"native_trade_orders",{}),
++                            int(os.environ["SPE_TRADE_DAYS"]), supply + share_ * row["HH_market_consumption"])
++            added_ = share_ * (row["HH_market_consumption"] - first_[2]["household_orders"])
++            row.update(M26I_supply_wedge=added_, M26I_supply_without_wedge=supply)
++            supply += added_
+         trade = settle(trial.cash_result["ledger"], trial.cash_result["repayments"],
+                        getattr(trial,"native_trade_credit",{}), getattr(trial,"native_trade_orders",{}),
+                        int(os.environ["SPE_TRADE_DAYS"]), supply)
+@@ -649,6 +746,12 @@
+         row["HH_networth_with_external_claim"] = trial._nw("HH")+ext["investor_close"]
+         row["NFC_networth_with_reassigned_claims"] = trial._nw("NFC")-ext["investor_close"]-ext["bank_close"]
+     row["HH_cash_resource"] = row["HH_disposable"] + trial.cash_gap["HH"] - row.get("owner_os", 0.0)
++    if os.getenv("SPE_M25F_IMPUTED"):
++        from M25G import accounts as m25g_accounts
++        m25g_accounts(row, trial.P)
++    if os.getenv("SPE_M25F_OWNER_COST"):
++        from M25H import accounts as m25h_accounts
++        m25h_accounts(row)
+     trial.hh_old_cash = sum(amount*((payee=="HH")-(payer=="HH"))
+                             for _,payer,payee,_,_,amount in trial.cash_result["repayments"])
+     if os.getenv("SPE_HOUSEHOLD") in ("H1","H3"):
+@@ -707,6 +810,7 @@
+     if os.getenv("SPE_AC_GROWTH"):  # M24 limited candidate (default OFF): constant non-labour technology growth rate for the whole horizon; only this scalar is replaced
+         opts = deepcopy(opts); opts["b10_technology_growth"] = float(os.environ["SPE_AC_GROWTH"])
+     assert len(opts["capital"]) == a.through - 2025 or a.through < 2055
++    opts=__import__("M26G").cost_probe(opts)
+     os.environ["SPE_RISK_OPTIONS"]=json.dumps(opts)
+     if os.getenv("SPE_AC_TRACE"):  # diagnostic only, default OFF
+         try:
+@@ -718,12 +822,16 @@
+         Path(os.environ["SPE_AC_OPTIONS_DUMP"]).write_text(json.dumps(opts,sort_keys=True,default=str))
+     price=DomesticPricePath(opts["b4_inputs"]["b7"])
+     struct_level=1.0
++    if __import__("M26H").active() and not os.getenv("SPE_STRUCT_PRICE"):
++        raise ValueError("M26H switches need SPE_STRUCT_PRICE")
+     if os.getenv("SPE_STRUCT_PRICE"):
+         from StructPrice import StructPricePath
+         price=StructPricePath(opts["b4_inputs"]["b7"], float(os.environ["SPE_STRUCT_PRICE"]))
+     os.environ["SPE_B102_MODE"]="ON"
+     medical=initialize_medical(a.fiscal_model.root,demo,cells,ANCHOR)
+     med_anchor=medical.step(2026)["baseline_insurance_and_public_model_trn"]
++    import M25E
++    M25E.install(Growth, p)
+     prod=Growth.production_model(float(demo.loc[2026,"L_used"]))
+     annual=[]; fiscal_out=[]; history=[]
+     cash_delivery = os.getenv("SPE_S1_CASH_DELIVERY") == "DIAGNOSTIC"
+@@ -969,6 +1077,7 @@
+             capture_book(2026,state.fin_sector_book)
+         if native_credit:
+             credit_session = NativeCredit.setup(state, native_credit)
++            if os.getenv("SPE_M25E_DIAG_LEV_HH"): credit_session.p["lev_hh"] = float(os.environ["SPE_M25E_DIAG_LEV_HH"])
+             credit_rows.append(dict(year=2026, status="FIXED_ANCHOR"))
+         reference=state.N.loc[2026]
+         assert (reference.real_gdp_trn,reference.nominal_gdp_trn)==(580.,600.)
+@@ -1265,8 +1374,9 @@
+             else:
+                 price_factor=1.
+ 
++            M25E.year_start(Growth, prod, [p, state.P] if state.P is not p else [p], annual)
+             opening=deepcopy(prod)
+-            labor=float(demo.loc[year,"L_used"])
++            labor=__import__("M26C").labor(year, float(demo.loc[year,"L_used"]))
+             labor_extra=0.0
+             if os.getenv("SPE_LABOR_SENS",""):
+                 if os.getenv("SPE_LABOR_SENS")!="N3_AGE_BOUND" or policy!="N3" or not os.getenv("SPE_N3_PENSION_AGE",""):
+@@ -1281,11 +1391,17 @@
+             caprow["capacity"] *= review_scale
+             recon_order = NativeRisk.public_reconstruction_real(opts,year); recon_delivered = 0.
+             rplan = recovery.plan(opts,year) if recovery else None; recon_private = 0.
++            m25f_share = M25E.hh_recon_share(opening, rplan["damage"]) if rplan else 0.0
+             if rplan:
+                 if not CAPITAL_SCOPE:
+                     raise ValueError("SPE_RISK_RECON=FUNDED needs the capital scope route")
+                 recon_order, recon_private = rplan["public"], rplan["private"]
+             cap=caprow["capacity"]; dep=Growth.DEPRECIATION*opening.capital
++            import M25C
++            M25C.open_year(year, caprow, recovery.backlog() if recovery else 0., annual)
++            __import__("M26C").open_year(year, annual)
++            __import__("M26I").open_year(year, annual)
++            __import__("M26D").open_year(year, annual, M25E.CTX.get("s0"))
+             investment_signal = None
+             if float(os.getenv("SPE_DEMAND_INVESTMENT_WEIGHT", "0")):
+                 prior = annual[-1]
+@@ -1406,8 +1522,8 @@
+                     if credit_session is not None and credit_session.s.get("arrears_nfc", 0.) > 1e-8:
+                         cap_cov = 0.
+                     elif corporate_funding_rows and credit_rows:
+-                        cap_cov = max(0., float(corporate_funding_rows[-1]["operating_cash"])
+-                                      - float(credit_rows[-1].get("scheduled_nfc", 0.)))
++                        cap_cov = __import__("M25B").covenant_cap(float(corporate_funding_rows[-1]["operating_cash"]),
++                                      __import__("M25E").covenant_scheduled(credit_rows[-1]))
+                     dividend_trace["div_declared"] = min(before_cov, cap_cov)
+                     dividend_trace["research_covenant_withheld"] = before_cov - dividend_trace["div_declared"]
+                 state.cash_state["nfc_div_plan"] = dict(dividend_trace)
+@@ -1428,6 +1544,18 @@
+             if cash_delivery:
+                 guess.append(0.)
+             workingcap_opening = None
++            import M25B
++            if M25B.active():
++                if credit_session is None or not corporate_funding_active:
++                    raise ValueError("M25B needs the native credit and corporate funding routes")
++                from credit_engine import cohort_step as m25_step, cohort_new as m25_new
++                from fin_credit import P0 as m25_p0
++                m25_pars = {**m25_p0, **credit_session.p}
++                m25_due, _ = m25_step(credit_session.s.get("cohorts_nfc", m25_new()), year, 0., 0.,
++                                      int(m25_pars["maturity"]), m25_pars["loss_given_arrears"])
++                m25_gdp = float(state.rows[-1]["gdp_nominal"])
++                M25B.open_year(year, credit_session, float(state.led.A["NFC"]["DEP"]), float(state.led.L["NFC"]["LOAN"]),
++                               corporate_funding_rows, m25_gdp, 0.3 * 367.9669 / 600.0 * m25_gdp, m25_due["due_total"], state.Kc)
+             if wc_expect and corporate_funding_rows:
+                 from credit_engine import cohort_step, cohort_new
+                 from fin_credit import P0
+@@ -1451,7 +1579,7 @@
+                 from fin_credit import P0 as credit_defaults
+                 scheduled, _ = cohort_step(
+                     credit_session.s.get("cohorts_hh", cohort_new()), year, 0., 0.,
+-                    term=credit_session.p.get("maturity", credit_defaults["maturity"]))
++                    term=__import__("fin_credit").m25a_term("hh", {"maturity": credit_session.p.get("maturity", credit_defaults["maturity"])}))
+                 hh_scheduled_principal = scheduled["due_total"]
+             def evaluate(guess, delivery_wedge):
+                 personal_guess = guess[-1] if personal_mode else None
+@@ -1471,11 +1599,11 @@
+                 # Existing nominal wage contract factor; starting compensation is observed-share based.
+                 income_state=formation(dict(alpha=.5,wage_reset_factor=ps["wage_reset_factor"]),
+                                        year,real-wedge_share*max(0.,c-p["owner_service_ratio"]*real*d)/d,caprow["labor"],labor0,d,0.,0.)
+-                comp=wage_scale*income_state["wage_bill"]
++                comp=wage_scale*income_state["wage_bill"]*__import__("M26D").wage_factor(year)*__import__("M26G").wage_probe(year)
+                 scale=demo.loc[year]/demo.loc[2026]
+                 idx=dict(n=real*d/600,household_resource=max(0.,inc)/income0,
+                          consumption=(max(0.,c-p["owner_service_ratio"]*real*d)/
+-                                      (cons0-p["owner_service_ratio"]*600.) if income_mode=="FULL" else max(0.,c)/cons0),
++                                      (cons0-p.get("m25e_ratio0",p["owner_service_ratio"])*600.) if income_mode=="FULL" else max(0.,c)/cons0),
+                          prices=d/ANCHOR,
+                          wage_bill=comp/comp0,wage=(comp/comp0)/(labor/labor0),
+                          population=scale.population,age65=scale.elderly,age75=scale.age75,
+@@ -1487,6 +1615,8 @@
+                 if year == 2035:
+                     rules["CENTRAL"]["other_benefits"] += state.adapter.income_amount(year) if hasattr(state.adapter, "income_amount") else 0.
+                     rules["CENTRAL"]["net_fixed_capital"] += float(os.getenv("SPE_REAL_ORDER_PROBE", "0"))
++                __import__("M26A").fiscal(year, rules)
++                __import__("M26C").probe(year, rules, state.adapter)
+                 if policy!="OFF":
+                     gross=max(0.,c-p["owner_service_ratio"]*real*d)
+                     vat=tp.vat_year(policy,year,bases(gross),executed)
+@@ -1697,7 +1827,9 @@
+                 if os.getenv("SPE_STRUCT_ALLOC"):
+                     iv["struct_cut"],iv["struct_fill"]=struct_box
+                 if recon_private:   # M24aj (default OFF)
+-                    iv["native_private_recon"]=recon_private
++                    iv["native_private_recon"]=recon_private*(1.0-m25f_share)
++                    if m25f_share:
++                        iv["native_hh_recon"]=recon_private*m25f_share
+                 if pen_quote is not None:
+                     iv["pension_quote"]=pen_quote
+                 if cmp_quote is not None and NativeSSCompare.settings()["fund"]:
+@@ -1748,6 +1880,9 @@
+                 if investment_signal is not None:
+                     iv["research_investment_signal"] = investment_signal
+                 iv["policy_merchant_price_factor"]=HouseholdPrice.budget_factor(price_factor)
++                if __import__("M26G").active():
++                    if HouseholdPrice.rule(): raise ValueError("M26G switches replace SPE_HH_PRICE_RULE")
++                    iv["m26g_deflator"], iv["m26g_factor"] = d, price_factor
+                 import RowSettlement
+                 if RowSettlement.credit_years() is not None:   # M24l: opening information only
+                     iv["export_exposure_open"] = RowSettlement.exposure(state.cash_state)
+@@ -1757,6 +1892,8 @@
+                     iv["cash_delivery_wedge"] = max(0.,delivery_wedge)
+                 if trade_enabled:
+                     iv["native_supply"] = cap * d
++                    if __import__("M26I").wedge_supply():
++                        iv["m26i_wedge_share"] = wedge_share
+                 if cash_enabled:
+                     iv.update(household_cash_gap=guess[3], firm_cash_gap=guess[4])
+                 if closure:
+@@ -1767,6 +1904,10 @@
+                     from Government import inputs
+                     gov = inputs(rules, fiscal)
+                     iv.update({f"fiscal_{key}": value for key,value in gov.items()})
++                    import M26B   # default OFF
++                    if M26B.links():
++                        M26B.put(year, rules, state.adapter.rebate_total(year)
++                                 if hasattr(state.adapter, "rebate_total") else 0.)
+                     if income_mode == "FULL":
+                         iv["fiscal_other_revenue"] = sum(v["other_revenue"] for v in rules.values())
+                 if ss_burden_row is not None:
+@@ -1933,7 +2074,13 @@
+             if solver_guard not in ("","FEASIBLE"):
+                 raise ValueError("SPE_SOLVER_GUARD must be FEASIBLE or unset")
+             good_guess = None
+-            for i in range(1,1801 if hh_trial_restart else 401):
++            divbracket = None   # M-25f follow-up (default OFF): solver only, see M25DivBracket
++            if os.getenv("SPE_M25F_DIVBRACKET") == "1" and native_credit and os.getenv("SPE_FIN_DIVIDEND_CASH") == "OWN":
++                from M25DivBracket import DividendBracket
++                divbracket = DividendBracket(credit_offset+6, TOL)
++            for i in range(1, __import__("M25B").iteration_limit(1801 if hh_trial_restart else 401)):
++                if divbracket and i == 401:
++                    divbracket.reset()
+                 if trade_enabled and i == 401:
+                     current_orders = math.fsum(entry["order"] for entry in trial_values["trade_trial"][3]
+                                                if entry["payee"] == "NFC")
+@@ -2084,7 +2231,11 @@
+                     break
+                 if not all(math.isfinite(v) for v in target) or target[0]<=0.:
+                     break
+-                if cash_delivery and year == 2049 and os.getenv("SPE_S1_DELIVERY_RETRY") == "DAMPED":
++                bracketed = divbracket.step(i, guess, errors) if divbracket else None
++                if bracketed is not None:
++                    guess = bracketed
++                    history[-1]["m25f_div_bracket"] = 1
++                elif cash_delivery and year == 2049 and os.getenv("SPE_S1_DELIVERY_RETRY") == "DAMPED":
+                     damping = (.08,.04,.16,.025,.12)[sum(i>=j for j in (401,751,1101,1451))]
+                     guess = [value + damping * error for value,error in zip(guess,errors)]
+                     guess[0] = min(cap,guess[0])
+@@ -2160,6 +2311,9 @@
+                 assert approved["dividends_paid"] <= approved["dividend_limit"] + TOL
+                 assert abs(approved["deposits_close"] - trial.led.L["FIN"]["DEP"]) <= TOL
+                 credit_rows.append(dict(credit_result,status="COMMITTED"))
++                import M25B
++                if M25B.active():
++                    M25B.commit(year, row, approved, float(trial.led.A["NFC"]["DEP"]), float(trial.led.L["NFC"]["LOAN"]), trial.led.flows, credit_session, float(dividend_trace["div_declared"]) if dividend_trace is not None and "div_declared" in dividend_trace else 0.)
+                 if timing_audit and year in TIMING_WINDOW:
+                     r2_bridge = (trial.led.A["NFC"]["DEP"], row["credit_paid_nfc"],
+                                  trial.led.sector_acct[(year,"NFC")].get("fin:loan_draw",0.))
+@@ -2180,7 +2334,7 @@
+                 for sector in ("hh","nfc"):
+                     for cohort in credit_session.s.get("cohorts_"+sector,{}).get("cohorts",[]):
+                         cohort_rows.append(dict(year=year, borrower=sector.upper(),
+-                            origin=cohort["year"], maturity_year=cohort["year"]+5,
++                            origin=cohort["year"], maturity_year=cohort["year"]+__import__("fin_credit").m25a_term(sector, credit_session.p if "maturity" in credit_session.p else {"maturity":5}),
+                             original=cohort["principal"], paid_to_date=cohort["paid"],
+                             scheduled_to_date=cohort["due_cum"],
+                             normal=cohort["principal"]-cohort["due_cum"],
+@@ -2381,6 +2535,9 @@
+                     firm_invoices_cash=firm_cash, firm_invoices_credit=firm_credit,
+                     firm_nominal_identified_undelivered=firm_cut, firm_real_formation=firm_real,
+                     **split))
++                if __import__("M26E").active():
++                    investment_rows[-1].update(firm_fin_undelivered=math.fsum(v["identified_unfulfilled"]+v["supply_short"] for v in firm_capex if v["payer"]=="FIN"),
++                        firm_nfc_undelivered=math.fsum(v["identified_unfulfilled"]+v["supply_short"] for v in firm_capex if v["payer"]=="NFC"))
+             if diagnostic.mode:
+                 nominal_formation = invest * d
+                 formed, capital_price = diagnostic.formation(year,nominal_formation,d)
+@@ -2415,8 +2572,12 @@
+                     ratio_p = max(0., firm_delivery) / ordered if ordered > 0 else 0.
+                     delivered_p = min(financed_p * ratio_p / investment_quote, invest)
+                     invest -= delivered_p
++                    order_h = row.get("RISK_hh_recon_order_nominal", 0.) or 0.
++                    share_h = order_h / row["HH_I_desired"] if order_h else 0.
++                    delivered_h = min(scope_row["capital_housing_real"] * share_h, invest)
++                    invest -= delivered_h
+                     planned = recon_order + recon_private
+-                    fraction = (recon_delivered + delivered_p) / planned if planned > 0 else 1.
++                    fraction = (recon_delivered + delivered_p + delivered_h) / planned if planned > 0 else 1.
+                     if fraction > 1. + 1e-6:
+                         raise ValueError(("reconstruction delivery exceeds plan", year, fraction))
+                     fraction = min(1., fraction) if fraction < 1. - 1e-9 else 1.
+@@ -2427,7 +2588,10 @@
+                         recovery_backlog_close=recovery.backlog(), funded_fraction=fraction,
+                         public_recon_funded_plan_real=recon_order, private_recon_funded_plan_real=recon_private,
+                         private_recon_order_nominal=order_p, private_recon_financed_nominal=financed_p,
+-                        private_recon_delivered_real=delivered_p, capital_price=investment_quote)
++                        private_recon_delivered_real=delivered_p + delivered_h, capital_price=investment_quote)
++                    if M25E.hh_recon_mode():
++                        recon_extra.update(hh_recon_share=m25f_share, hh_recon_order_nominal=order_h,
++                            hh_recon_financed_nominal=row["HH_I_financed"] * share_h, hh_recon_delivered_real=delivered_h)
+                 trial.Kc = opening.capital - dep + invest - caprow["damage"] + caprow["repair"]
+                 row.update(scope_row, capital_scope_opening_reference=Growth.INITIAL_CAPITAL,
+                     capital_scope_depreciation_rate=Growth.DEPRECIATION, capital_price=investment_quote,
+@@ -2437,6 +2601,7 @@
+                     capital_unrealised_firm_investment=row["RAT_unrealised_I_firm"])
+             # Allocation is already completed. Close native stock once at the realized order amount.
+             caprow["agent_realized"]=invest
++            M25E.asset_flows(caprow, row if CAPITAL_SCOPE else None, invest, recon_delivered, recon_extra if CAPITAL_SCOPE else None)
+             native_trace=dict(native_core_deflator=d,wage_bill=comp,
+                               employer_contribution=n["b5_employer_contribution"])
+             wedge_done=wedge_share*(row["HH_market_consumption"]-(losses["household_orders"] if cash_delivery else 0.0)) if wedge_share else 0.0
+@@ -2467,6 +2632,7 @@
+             if os.getenv("SPE_CR_RISK") == "ON":
+                 import expbank
+                 expbank.record_return(year, row.get("os_nfc"), opening.capital)
++            __import__("M26D").settle(year, row, investment_rows[-1] if INVEST_MODE else None, M25E.rates()["B"])
+             annual.append(dict(**row,real_gdp=real,capital_open=prod.capital,capital_close=opening.capital,
+                                capacity=cap,formation_real=invest,depreciation_real=dep,labor=labor,
+                                capacity_effective_labor=caprow["labor"],
+diff -ruN -x __pycache__ a/CashBridge.py b/CashBridge.py
+--- a/CashBridge.py	2027-01-02 20:57:18.829550987 +0900
++++ b/CashBridge.py	2027-01-02 20:57:18.837738199 +0900
+@@ -11,6 +11,7 @@
+ from fce import FUN
+ from fce_api import settle_year
+ from inputs import unid_ident_factory
++import M26B
+ 
+ SHARES = pd.read_csv(ROOT / "Data/SS_Scheme_Allocation_Shares.csv", index_col=0)
+ import NativeSSBasis
+@@ -47,7 +48,7 @@
+     return out
+ 
+ 
+-def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None, anchor_formation=None, pension_draw=0., pension_drawn=0., pension_forgone=0., ss_finance=None, fund_quote=None):
++def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None, anchor_formation=None, pension_draw=0., pension_drawn=0., pension_forgone=0., ss_finance=None, fund_quote=None, m26e=None):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -219,7 +220,17 @@
+     closing, result = settlement(
+         opening_for_settlement, year, claims_for_settlement, financing_for_settlement, options, SHARES,
+         noncash,
+-        unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332))
++        M26B.wrap(unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332)))
++    m26e_draw = 0.
++    if m26e is not None and year > 2026:
++        import M26E
++        def _m26e_settle(draw):
++            f = dict(financing_for_settlement)
++            f["FIN"] = f.get("FIN", 0.) + draw
++            return settlement(opening_for_settlement, year, claims_for_settlement, f, options, SHARES, noncash,
++                              M26B.wrap(unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332)))
++        closing, result = M26E.fund(_m26e_settle, closing, result, opening_for_settlement["dep"].get("FIN", 0.), *m26e)
++        m26e_draw = result["m26e_finliq"]["draw"]
+     if booking:
+         before = closing["dep"]["NFC"]
+         closing["dep"]["NFC"] = before - principal_after
+@@ -286,8 +297,10 @@
+         if plan["unabsorbed"]>1e-12:
+             cf_financing=dict(financing)
+             cf_financing["GOV"]+=plan["unabsorbed"]
++            if m26e_draw:
++                cf_financing["FIN"]=cf_financing.get("FIN",0.)+m26e_draw
+             _, funded = settlement(opening_for_settlement,year,claims_for_settlement,cf_financing,options,SHARES,noncash,
+-                unid_ident_factory({year:nominal},642.4147,10.1608,.5126+.2332))
++                M26B.wrap(unid_ident_factory({year:nominal},642.4147,10.1608,.5126+.2332)))
+             closure_trace = tagged_gap(result,funded)
+         result["government_market"] = dict(hh_cash=hh_cash,hh_wish=min(plan["offer"],willingness),
+                                              combined_wish=combined_wish,cash_comparison=closure_trace,
+diff -ruN -x __pycache__ a/Closure.py b/Closure.py
+--- a/Closure.py	2027-01-02 20:57:18.829577526 +0900
++++ b/Closure.py	2027-01-02 20:57:18.837750179 +0900
+@@ -25,6 +25,7 @@
+     """Compare cash after reclassification with the native accrued resources."""
+     gap = defaultdict(float)
+     excluded = ("capex_purchase", "consumption_incl_vat", "patient_charge_within_consumption")
++    excluded += ("m26b_capacct_",)   # M-26b: capital-account receipts are not operating cash (none unless ON)
+     for payer, payee, item, amount in original_claims:
+         if not item.startswith(excluded):
+             gap[payer] += amount
+diff -ruN -x __pycache__ a/CorporateFunding.py b/CorporateFunding.py
+--- a/CorporateFunding.py	2027-01-02 20:57:18.829606153 +0900
++++ b/CorporateFunding.py	2027-01-02 20:57:18.837756035 +0900
+@@ -13,7 +13,7 @@
+         raise ValueError("negative corporate funding input")
+     free = usable_opening_deposit(opening, restricted, floor)
+     residual = free + operating_cash - commitments
+-    own_cash = max(0., residual)
++    own_cash = max(0., residual) * __import__("M26A").factor("OWNCASH") * __import__("M26A").factor("OWNCASH_INYEAR")
+     planned = maintenance + expansion
+     request = max(0., planned - own_cash - legacy_room)
+     budget = own_cash + legacy_room + min(approval, request)
+diff -ruN -x __pycache__ a/IncomeProbe.py b/IncomeProbe.py
+--- a/IncomeProbe.py	2027-01-02 20:57:18.829790043 +0900
++++ b/IncomeProbe.py	2027-01-02 20:57:18.837762060 +0900
+@@ -13,7 +13,7 @@
+         self.amt = prior.amt if prior is not None and hasattr(prior, "amt") else {}
+ 
+     def income_amount(self, year):
+-        return self.appropriation if year == 2035 else 0.
++        return __import__("M26C").probe_amount(year, self.appropriation)
+ 
+     def rebate_total(self, year):
+         # The engine subtracts identified adapter benefits from the unidentified outlay.
+diff -ruN -x __pycache__ a/InitialAlign.py b/InitialAlign.py
+--- a/InitialAlign.py	2027-01-02 20:57:18.829808646 +0900
++++ b/InitialAlign.py	2027-01-02 20:57:18.837767992 +0900
+@@ -26,8 +26,8 @@
+     """Return (propensity used, trace)."""
+     if not APC:
+         return apc0, {}
+-    rent = P["owner_service_ratio"] * P["gdp_gdp"]
+-    surplus = P["owner_os_share"] * P["HH_os_net"]
++    from M25G import rent_and_surplus
++    rent, surplus = rent_and_surplus(P)
+     market = (P["HH_cons"] - rent) / (P["HH_disp"] + P["HH_pens_adj"] - surplus)
+     if not 0.0 < market <= apc0:
+         raise ValueError(("market propensity out of range", market, apc0))
+diff -ruN -x __pycache__ a/Intraperiod.py b/Intraperiod.py
+--- a/Intraperiod.py	2027-01-02 20:57:18.829817874 +0900
++++ b/Intraperiod.py	2027-01-02 20:57:18.837774478 +0900
+@@ -67,6 +67,8 @@
+             import NativePayPolicy   # M24aq: the reconstruction follows the same junior-principal rule as the repayment funds
+             if "PRINCIPAL_JUNIOR" in NativePayPolicy.orders():
+                 reconstructed = max(0., reconstructed - NativePayPolicy.unpaid_before_principal(result["ledger"]))
++            if "m25b_funds_cap" in r:   # M-25b: same exact identity, with the group's own-money limit
++                reconstructed = min(reconstructed, r["m25b_funds_cap"])
+             if not isclose(reconstructed,r["repayment_funds_nfc"],rel_tol=0.,abs_tol=TOL):
+                 raise ValueError(("R2 funds reconstruction",year,reconstructed,r["repayment_funds_nfc"]))
+             repayment = dict(r2_deposit_at_evaluation=closing_book,r2_add_back_principal=principal_guess,
+diff -ruN -x __pycache__ a/M25B.py b/M25B.py
+--- a/M25B.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M25B.py	2027-01-02 20:57:18.837786470 +0900
+@@ -0,0 +1,574 @@
++"""SPE M-25b research module (default OFF; not part of the formal engine).
++
++The macro ledger keeps ONE consolidated NFC sector.  This module keeps, inside it, two funding groups whose
++deposits and loans add up to the ledger balances every year (no intra-group transfer is booked):
++  D  borrowing-dependent (debt exceeds deposits at the opening)
++  S  surplus            (deposits exceed debt at the opening)
++Switches (unset = OFF, the formal path is untouched):
++  SPE_M25B_SPLIT=1          group funding plan, group screening, investment constraint
++  SPE_M25B_MATURITY=<years> legacy NFC loans mature: share = short + (1-short)/years per year, rolled over by screening
++  SPE_M25B_ROLL_WAIVER=1    sensitivity: rollover is not refused for non-positive operating cash
++  SPE_M25B_SWEEP=1          sensitivity: group S repays maturing loans from deposits above its target
++  SPE_M25B_HARD_FLOOR=1     sensitivity: the cash target cannot be drawn down
++  SPE_M25B_CAL="l,d,w,k"    group D shares of legacy loans, deposits, operating cash, investment
++  SPE_M25B_COVENANT_NET=1   the dividend covenant counts scheduled principal net of the part refinanced
++  SPE_M25B_INTEREST=1       loan and deposit interest follow group balances (default: cash-flow share)
++  SPE_M25B_OUT=<csv>        annual group table
++M-25b follow-up (each OFF unless set; any of the first four turns on owner-tagged loan cohorts):
++  SPE_M25B_TAG=1            owner-tagged contracts only (control case for the four switches below)
++  SPE_M25B_STRICT_B=1       covenant deducts only own-money principal (executed refinancing excluded), by group
++  SPE_M25B_GROUPFLOW=1      group interest, dividends and capital-linked share of operating cash
++  SPE_M25B_RESCHEDULE=1     term extension / principal holiday for viable groups (a modification, not forgiveness)
++  SPE_M25B_WC=1             separate one-year working-capital loans within the existing limits
++  SPE_M25B_EXT, SPE_M25B_DEBT_YEARS, SPE_M25B_LEV, SPE_M25B_CAPYEARS   sensitivities
++  SPE_M25B_MAXIT=<n>        solver iteration budget (tolerances are not changed)
++The policy is never read.  The aggregate bank screen (borrower, capital, liquidity) is unchanged and still applies
++on top of the group screens, so no bank constraint is relaxed.
++"""
++import csv
++import math
++import os
++
++SHORT_SHARE = 2003759 / (2003759 + 3943006)   # MOF Financial Statements Statistics FY2022, short / all bank-type borrowing
++DEFAULT_CAL = (0.85, 0.35, 0.40, 0.58)   # group D: loans, deposits, operating cash, investment
++TOL = 1e-7
++STATE = None       # group balances (committed)
++CUR = None         # the open year's predetermined amounts
++ROWS = []
++LAST_REFI = 0.     # cohort instalments refinanced in the last accepted year
++
++
++def covenant_net():
++    return split() and os.getenv("SPE_M25B_COVENANT_NET", "") == "1"
++
++
++def covenant_due(scheduled):
++    """Cash burden of scheduled principal for the dividend covenant: refinanced instalments are not a cash use."""
++    return max(0., scheduled - LAST_REFI) if covenant_net() else scheduled
++
++
++def new_mode():
++    return split() and any(_flag(n) for n in ("SPE_M25B_TAG", "SPE_M25B_STRICT_B", "SPE_M25B_GROUPFLOW",
++                                              "SPE_M25B_RESCHEDULE", "SPE_M25B_WC"))
++
++
++def iteration_limit(default):
++    v = os.getenv("SPE_M25B_MAXIT", "")
++    return max(default, int(v) + 1) if v else default
++
++
++def covenant_cap(operating_cash, scheduled):
++    """Dividend covenant cap.  Strict plan B: the sum of group distributable amounts from the previous accepted year."""
++    if split() and _flag("SPE_M25B_STRICT_B") and STATE is not None and STATE.get("dist") is not None:
++        return math.fsum(STATE["dist"].values())
++    return max(0., operating_cash - covenant_due(scheduled))
++
++
++def _num(name, default):
++    v = os.getenv(name, "")
++    return float(v) if v else default
++
++
++def _owner_sum(cohorts, g, f):
++    return math.fsum(f(c) for c in cohorts if c.get("g", "D") == g)
++
++
++def _balance(c):
++    return c["principal"] - c["paid"]
++
++
++def _past_due(c):
++    return max(0., c.get("due_cum", 0.) - c["paid"])
++
++
++def _probe(session, year, p):
++    """Cohorts as they will stand this year before payment (copy; the state is not touched)."""
++    from credit_engine import cohort_new, cohort_step
++    _, st = cohort_step(session.s.get("cohorts_nfc", cohort_new()), year, 0., 0., int(p["maturity"]),
++                        p["loss_given_arrears"])
++    return st["cohorts"]
++
++
++def _capital_shares(names, sh, capital):
++    """Share of operating cash that follows each group's capital: unfilled replacement lowers the group's share."""
++    raw = {g: sh["ocf"][g] * max(0.05, 1. - STATE["gap"][g] / (sh["inv"][g] * capital)) for g in names}
++    total = math.fsum(raw.values())
++    return {g: raw[g] / total for g in names}
++
++
++def split():
++    return os.getenv("SPE_M25B_SPLIT", "") == "1"
++
++
++def maturity():
++    v = os.getenv("SPE_M25B_MATURITY", "")
++    return float(v) if v else None
++
++
++def active():
++    return split() or maturity() is not None
++
++
++def _flag(name):
++    return os.getenv(name, "") == "1"
++
++
++def _cal():
++    v = os.getenv("SPE_M25B_CAL", "")
++    c = tuple(float(x) for x in v.split(",")) if v else DEFAULT_CAL
++    if len(c) != 4 or not all(0. <= x <= 1. for x in c):
++        raise ValueError("SPE_M25B_CAL needs four shares")
++    return c
++
++
++def _groups():
++    if not split():
++        return ("ALL",), dict(loan=dict(ALL=1.), dep=dict(ALL=1.), ocf=dict(ALL=1.), inv=dict(ALL=1.))
++    l, d, w, k = _cal()
++    return ("D", "S"), dict(loan=dict(D=l, S=1-l), dep=dict(D=d, S=1-d), ocf=dict(D=w, S=1-w), inv=dict(D=k, S=1-k))
++
++
++def _targets(floor, gdp_prior):
++    """Cash target by group.  D holds its opening deposit/GDP ratio; S and the unsplit firm keep the formal floor share."""
++    names, sh = _groups()
++    if names == ("ALL",):
++        return dict(ALL=floor)
++    return dict(D=STATE["dep0"] * sh["dep"]["D"] * gdp_prior / STATE["gdp0"], S=floor * sh["dep"]["S"])
++
++
++def open_year(year, session, dep, loans, prior_rows, gdp_prior, floor, scheduled_due, capital=None):
++    """Predetermined at the opening of the year from the previous accepted year only."""
++    global STATE, CUR, ROWS, LAST_REFI
++    from fin_credit import P0
++    names, sh = _groups()
++    inc = session.s.get("inc_nfc", 0.)
++    if year == 2027 or STATE is None:
++        ROWS = []
++        LAST_REFI = 0.
++        legacy = loans - inc
++        if abs(inc) > TOL:
++            raise ValueError("M25B needs an opening without incremental NFC loans")
++        STATE = dict(dep0=dep, gdp0=gdp_prior, loan0=legacy,
++                     dep={g: dep * sh["dep"][g] for g in names},
++                     legacy={g: legacy * sh["loan"][g] for g in names},
++                     inc={g: 0. for g in names}, arrears={g: 0. for g in names}, delta={g: 0. for g in names},
++                     gap={g: 0. for g in names}, wc_run={g: 0 for g in names}, ni={g: 0. for g in names},
++                     div={g: 0. for g in names}, ni_total=0., dist=None)
++    new = new_mode()
++    written = {g: 0. for g in names}
++    if new:
++        cohorts = session.s.setdefault("cohorts_nfc", dict(cohorts=[]))["cohorts"]
++        for c in cohorts:
++            c.setdefault("g", "D")
++        balance = {g: _owner_sum(cohorts, g, _balance) for g in names}
++        if abs(math.fsum(balance.values()) - inc) > 1e-6:
++            raise ValueError(("owner cohorts do not add up to incremental loans", year, balance, inc))
++        written = {g: STATE["inc"][g] - balance[g] for g in names}
++        STATE["inc"] = balance
++    # reconcile with the ledger; anything booked outside the group flows (e.g. write-offs) is recorded, not hidden
++    adjust_dep = dep - math.fsum(STATE["dep"].values())
++    adjust_inc = inc - math.fsum(STATE["inc"].values())
++    adjust_legacy = (loans - inc) - math.fsum(STATE["legacy"].values())
++    total = math.fsum(STATE["inc"].values())
++    if new:
++        adjust_inc = 0.
++    for g in names:
++        STATE["dep"][g] += sh["ocf"][g] * adjust_dep
++        STATE["inc"][g] += adjust_inc * (STATE["inc"][g] / total if total > 0 else sh["inv"][g])
++        STATE["legacy"][g] += sh["loan"][g] * adjust_legacy
++    p = {**P0, **session.p}
++    base = max(0., session.s.get("screen_base_prior", 0.))
++    ocf_prior = float(prior_rows[-1]["operating_cash"]) if prior_rows else base
++    groupflow = new and _flag("SPE_M25B_GROUPFLOW")
++    if groupflow:
++        share_now = _capital_shares(names, sh, capital)
++        cf_group = {g: share_now[g] * (ocf_prior + STATE["ni_total"]) - STATE["ni"][g] for g in names}
++    else:
++        share_now = dict(sh["ocf"])
++        cf_group = {g: sh["ocf"][g] * ocf_prior for g in names}
++    if new and os.getenv("SPE_M25B_LEV", ""):
++        session.p["lev_nfc"] = p["lev_nfc"] = float(os.environ["SPE_M25B_LEV"])
++    restructured = {g: 0. for g in names}
++    m = maturity()
++    rate = 0. if m is None else min(1., SHORT_SHARE + (1. - SHORT_SHARE) / m)
++    targets = _targets(floor, gdp_prior)
++    out = {}
++    total_inc = math.fsum(STATE["inc"].values())
++    for g in names:
++        legacy, ginc = STATE["legacy"][g], STATE["inc"][g]
++        debt = legacy + ginc
++        limit = p["lev_nfc"] * base * sh["loan"][g]
++        cash_flow = cf_group[g]
++        # principal already past due stays due; only the performing part matures again
++        overdue = 0. if new else STATE["arrears"][g]
++        maturing = 0. if m is None else overdue + rate * max(0., legacy - overdue)
++        wanted = maturing
++        sweep = 0.
++        if maturing > 0 and g == "S" and _flag("SPE_M25B_SWEEP"):
++            sweep = min(maturing, max(0., STATE["dep"][g] - targets[g]))
++            wanted = maturing - sweep
++        after = debt - maturing
++        if wanted <= 0:
++            approved, reason = 0., "NO_REQUEST"
++        elif after > limit + TOL:
++            approved, reason = 0., "REJECT_OVER_LIMIT"
++        elif cash_flow <= 0 and not _flag("SPE_M25B_ROLL_WAIVER"):
++            approved, reason = 0., "REJECT_REPAYMENT_CAPACITY"
++        else:
++            approved = min(wanted, max(0., limit - after))
++            reason = "APPROVED" if approved >= wanted - TOL else "PARTIAL_BORROWER_LIMIT"
++        # follow-up: term extension / principal holiday, decided at the opening from the previous year's information
++        floor_g = floor * sh["dep"][g]
++        rs = dict(shortfall=0., approved=0., reason="OFF", cohort=0., legacy=0.)
++        if new and _flag("SPE_M25B_RESCHEDULE"):
++            rs = _reschedule(year, session, p, g, legacy, ginc, cash_flow, floor_g, maturing - approved)
++            restructured[g] = rs["approved"]
++            if rs["legacy"] > 0:      # legacy principal moved to its own schedule; the loan total does not change
++                maturing -= rs["legacy"]
++                STATE["legacy"][g] -= rs["legacy"]
++                STATE["inc"][g] += rs["legacy"]
++                session.s["inc_nfc"] += rs["legacy"]
++        due_cash = maturing - approved
++        paid = min(due_cash, max(0., STATE["dep"][g]))
++        unpaid = due_cash - paid
++        new_arrears = max(0., unpaid - overdue)
++        converted = 0.
++        if new and unpaid > 1e-12:   # unpaid legacy principal becomes an overdue contract (arrears and write-off rules apply)
++            st = session.s["cohorts_nfc"]
++            st["cohorts"].append(dict(year=year - (0.35 if g == "D" else 0.15), vintage=year, g=g, principal=unpaid,
++                                      paid=0., due_cum=unpaid, flat=True))
++            st["arrears_prev"] = st.get("arrears_prev", 0.) + unpaid
++            session.s["inc_nfc"] += unpaid
++            session.s["arrears_nfc"] += unpaid
++            STATE["legacy"][g] -= unpaid
++            STATE["inc"][g] += unpaid
++            converted = unpaid
++        inc_share = ginc / total_inc if total_inc > 0 else 0.
++        # Applications this year are of two kinds.  Refinancing the instalments of new cohorts due this year follows
++        # the rollover rule (borrower limit and positive cash flow).  Net new money also has to pass the existing
++        # repayment-capacity screen (cash flow x maturity).
++        if new:
++            probe = _probe(session, year, p)
++            due = _owner_sum(probe, g, _past_due)
++        else:
++            due = scheduled_due * inc_share
++        room = max(0., limit - (debt - paid - due))
++        eligible = cash_flow > 0 or _flag("SPE_M25B_ROLL_WAIVER")
++        capacity = 0. if cash_flow <= 0 else cash_flow * _num("SPE_M25B_CAPYEARS", p["maturity"])
++        out[g] = dict(legacy_open=legacy, inc_open=ginc, dep_open=STATE["dep"][g], limit=limit, cash_flow_prior=cash_flow,
++                      maturing=maturing, roll_request=wanted, roll_approved=approved, roll_reason=reason, swept=sweep,
++                      legacy_paid=paid, legacy_unpaid=unpaid, legacy_new_arrears=new_arrears,
++                      new_room=room, new_capacity=capacity, eligible=eligible,
++                      scheduled=due, target=targets[g], application=None, floor=floor_g, rs=rs, converted=converted,
++                      written=written[g], arrears_open=(_owner_sum(session.s["cohorts_nfc"]["cohorts"], g, _past_due)
++                                                        if new else 0.))
++    if prior_rows and split():
++        row = prior_rows[-1]
++        planned = float(row["maintenance_demand"]) + float(row["expansion_demand"])
++        for g in names:
++            o = out[g]
++            cash = o["dep_open"] + o["cash_flow_prior"] - o["scheduled"] - o["legacy_paid"] - STATE["delta"][g]
++            if groupflow:
++                cash -= STATE["div"][g]
++            o["application"] = max(0., sh["inv"][g] * planned + o["target"] - cash)
++    session.s["m25b_new_arrears"] = math.fsum(o["legacy_new_arrears"] for o in out.values()) + math.fsum(restructured.values())
++    CUR = dict(year=year, groups=out, names=names, share=sh, adjust=(adjust_dep, adjust_inc, adjust_legacy),
++               capital_share=share_now, capital=capital, groupflow=groupflow,
++               legacy_paid=math.fsum(o["legacy_paid"] for o in out.values()))
++    return CUR
++
++
++def _commit_new(year, row, draw, dep_close, loans_close, flows, session, declared_dividend):
++    """Follow-up accounting: owner-tagged cohorts, explicit group flows, group distributable amount for next year."""
++    names, sh, share = CUR["names"], CUR["share"], CUR["capital_share"]
++    G = CUR["groups"]
++    used = {g: row["M25B_%s_used" % g] for g in names}
++    total_used = math.fsum(used.values())
++    new = {g: (draw * used[g] / total_used if total_used > 0 else draw * sh["inv"][g]) for g in names}
++    parts = {}
++    for g in names:
++        refi = min(used[g], row["M25B_%s_refi_screened" % g])
++        wc = min(used[g] - refi, row["M25B_%s_wc_screened" % g])
++        f = new[g] / used[g] if used[g] > 0 else 0.
++        parts[g] = dict(refi=refi * f, wc=wc * f, inv=new[g] - refi * f - wc * f)
++    st = session.s["cohorts_nfc"]
++    fresh = [c for c in st["cohorts"] if c["year"] == year and "g" not in c]
++    if draw > 0:
++        if len(fresh) != 1 or abs(fresh[0]["principal"] - draw) > 1e-6:
++            raise ValueError(("this year's cohort not found", year, draw, fresh))
++        st["cohorts"].remove(fresh[0])
++        pieces = []
++        for g in names:
++            main = new[g] - parts[g]["wc"]
++            if main > 0:
++                pieces.append(dict(year=year + (0. if g == "D" else 0.25), vintage=year, g=g, principal=main, paid=0.,
++                                   due_cum=0.))
++            if parts[g]["wc"] > 1e-12:
++                pieces.append(dict(year=year + (0.5 if g == "D" else 0.6), vintage=year, g=g, term=1,
++                                   principal=parts[g]["wc"], paid=0., due_cum=0.))
++            elif parts[g]["wc"] > 0 and main > 0:
++                pieces[-1]["principal"] += parts[g]["wc"]
++        pieces[-1]["principal"] += draw - math.fsum(c["principal"] for c in pieces)
++        st["cohorts"].extend(pieces)
++    balance = {g: _owner_sum(st["cohorts"], g, _balance) for g in names}
++    principal = {g: STATE["inc"][g] + new[g] - balance[g] for g in names}
++    invest = {g: row["M25B_%s_invest" % g] for g in names}
++    loans_open = {g: G[g]["legacy_open"] + G[g]["inc_open"] for g in names}
++    dep_open = {g: STATE["dep"][g] for g in names}
++    loan_int = math.fsum(a for y, src, dst, item, a in flows if y == year and src == "NFC" and item == "direct_loan_interest")
++    dep_int = math.fsum(a for y, src, dst, item, a in flows if y == year and dst == "NFC" and item == "direct_deposit_interest")
++    dividends = declared_dividend   # settled inside the native property-income line, so it is not in these flows
++    tl, td = math.fsum(loans_open.values()), math.fsum(dep_open.values())
++    netint = {g: loan_int * loans_open[g] / tl - dep_int * dep_open[g] / td for g in names}
++    prior_dist = STATE["dist"]
++    dist_total = math.fsum(prior_dist.values()) if prior_dist else 0.
++    dividend = {g: dividends * (prior_dist[g] / dist_total if dist_total > 0 else share[g]) for g in names}
++    if not CUR["groupflow"]:
++        netint = {g: share[g] * (loan_int - dep_int) for g in names}
++        dividend = {g: share[g] * dividends for g in names}
++    explicit = {g: new[g] - principal[g] - G[g]["legacy_paid"] - invest[g] - dividend[g] - netint[g] for g in names}
++    residual = dep_close - math.fsum(dep_open.values()) - math.fsum(explicit.values())
++    operating = float(row["D_nfc_operating_cash_raw"])
++    ni_total = loan_int - dep_int
++    cf = ({g: share[g] * (operating + ni_total) - netint[g] for g in names} if CUR["groupflow"]
++          else {g: sh["ocf"][g] * operating for g in names})
++    delta_capital = float(row["CFP_maintenance_demand"]) / CUR["capital"]
++    planned = float(row["CFP_maintenance_demand"]) + float(row["CFP_expansion_demand"])
++    dist = {}
++    for g in names:
++        o = G[g]
++        STATE["dep"][g] = dep_open[g] + explicit[g] + share[g] * residual
++        STATE["legacy"][g] -= o["legacy_paid"]
++        written_open = o["written"]
++        STATE["inc"][g] = balance[g]
++        executed_refi = min(parts[g]["refi"], max(0., principal[g]))
++        own_principal = max(0., principal[g]) + o["legacy_paid"] - executed_refi
++        arrears = _owner_sum(st["cohorts"], g, _past_due)
++        modified = _owner_sum(st["cohorts"], g, lambda c: _balance(c) if c.get("rs", 0.) else 0.)
++        dist[g] = 0. if arrears > 1e-8 or modified > 1e-6 else max(0., min(cf[g] - own_principal,
++                                                                        STATE["dep"][g] - o["floor"]))
++        STATE["wc_run"][g] = STATE["wc_run"][g] + 1 if parts[g]["wc"] > 1e-6 else 0
++        STATE["gap"][g] = STATE["gap"][g] * (1. - delta_capital) + sh["inv"][g] * planned - invest[g]
++        rec = dict(year=year, group=g, open_adjust_deposit=CUR["adjust"][0], open_adjust_new_loans=written_open,
++                   open_adjust_legacy=CUR["adjust"][2], deposit_open=dep_open[g], deposit_close=STATE["dep"][g],
++                   residual_allocated=share[g] * residual, cash_target=o["target"], loans_open=loans_open[g],
++                   loans_close=STATE["legacy"][g] + STATE["inc"][g], legacy_open=o["legacy_open"],
++                   legacy_close=STATE["legacy"][g], new_cohort_open=o["inc_open"], new_cohort_close=STATE["inc"][g],
++                   borrower_limit=o["limit"], cash_flow_prior=o["cash_flow_prior"], maturing=o["maturing"],
++                   roll_request=o["roll_request"], roll_approved=o["roll_approved"], roll_reason=o["roll_reason"],
++                   swept=o["swept"], legacy_repaid=o["legacy_paid"], legacy_overdue_close=0.,
++                   legacy_new_arrears=o["legacy_new_arrears"], new_room=o["new_room"], new_capacity=o["new_capacity"],
++                   instalment_due=o["scheduled"], new_loan=new[g], new_principal_repaid=principal[g],
++                   interest_reallocated=0., new_refi=parts[g]["refi"], new_working_capital=parts[g]["wc"],
++                   new_investment=parts[g]["inv"], executed_refi_on_principal=executed_refi,
++                   own_money_principal=own_principal, reschedule_shortfall=o["rs"]["shortfall"],
++                   reschedule_approved=o["rs"]["approved"], reschedule_reason=o["rs"]["reason"],
++                   reschedule_legacy=o["rs"]["legacy"], legacy_to_overdue=o["converted"],
++                   written_off_prior_year=written_open, arrears_close=arrears, modified_balance=modified,
++                   net_interest=netint[g], dividend=dividend[g], distributable_next=dist[g],
++                   operating_share=share[g], cash_flow=cf[g])
++        for k in ("plan", "need", "request", "refi_request", "refi_screened", "new_screened", "screened", "granted",
++                  "used", "buffer_drawn", "invest", "cash_before", "repay_funds", "wc_request", "wc_screened"):
++            rec["inv_" + k] = row.get("M25B_%s_%s" % (g, k), "")
++        ROWS.append(rec)
++    STATE.update(ni=netint, ni_total=ni_total, div=dividend, dist=dist)
++    _close(year, dep_close, loans_close)
++
++
++def _close(year, dep_close, loans_close):
++    if abs(math.fsum(STATE["dep"].values()) - dep_close) > 1e-6:
++        raise ValueError(("group deposits do not add up", year))
++    if abs(math.fsum(STATE["legacy"].values()) + math.fsum(STATE["inc"].values()) - loans_close) > 1e-6:
++        raise ValueError(("group loans do not add up", year,
++                          math.fsum(STATE["legacy"].values()) + math.fsum(STATE["inc"].values()), loans_close))
++    path = os.getenv("SPE_M25B_OUT", "")
++    if path:
++        with open(path, "w", newline="") as h:
++            w = csv.DictWriter(h, fieldnames=list(ROWS[0]), lineterminator="\n")
++            w.writeheader()
++            w.writerows(ROWS)
++
++
++def _screen(o, request):
++    """Split an application into refinancing and net new money and apply the group limits."""
++    refi = min(request, o["scheduled"])
++    refi_ok = min(refi, o["new_room"]) if o["eligible"] else 0.
++    new_ok = min(request - refi, o["new_capacity"], max(0., o["new_room"] - refi_ok))
++    return refi, refi_ok, new_ok
++
++
++def trial(funding_inputs, repay_incremental, approval):
++    """Group funding plan for one solver trial.  Returns the firm's own funds, credit used, budget and bank demand."""
++    names, sh = CUR["names"], CUR["share"]
++    planned = funding_inputs["maintenance"] + funding_inputs["expansion"]
++    gov = max(0., funding_inputs["commitments"] - repay_incremental)
++    work = {}
++    for g in names:
++        o = CUR["groups"][g]
++        before = o["dep_open"] + sh["ocf"][g] * funding_inputs["operating_cash"] - gov * sh["dep"][g] - o["legacy_paid"] - STATE["delta"][g]
++        if CUR["groupflow"]:
++            cf_now = CUR["capital_share"][g] * (funding_inputs["operating_cash"] + STATE["ni_total"]) - STATE["ni"][g]
++            before = o["dep_open"] + cf_now - STATE["div"][g] - gov * sh["dep"][g] - o["legacy_paid"]
++        cash = before - o["scheduled"]
++        plan = sh["inv"][g] * planned
++        # financing need: planned investment plus any shortfall of cash below its target (debt service included)
++        need = max(0., plan + o["target"] - cash)
++        request = need if o["application"] is None else o["application"]
++        refi, refi_ok, new_ok = _screen(o, request)
++        wc_request = wc_ok = 0.
++        if new_mode() and _flag("SPE_M25B_WC"):
++            # three applications in order of priority; together they equal the single request (no double counting)
++            wc_request = min(request - refi, max(0., o["floor"] - (cash + refi)))
++            chronic = STATE["wc_run"][g] >= 3
++            if o["cash_flow_prior"] > 0 and o["arrears_open"] <= 1e-8 and not chronic:
++                wc_ok = min(wc_request, o["cash_flow_prior"], max(0., o["new_room"] - refi_ok))
++            new_ok = min(request - refi - wc_request, max(0., o["new_capacity"] - wc_ok),
++                         max(0., o["new_room"] - refi_ok - wc_ok)) + wc_ok
++        work[g] = dict(before=before, cash=cash, target=o["target"], plan=plan, need=need, request=request,
++                       refi_request=refi, refi_screened=refi_ok, new_screened=new_ok, screened=refi_ok + new_ok,
++                       wc_request=wc_request, wc_screened=wc_ok)
++    total_screened = math.fsum(w["screened"] for w in work.values())
++    result = {}
++    used_total, invest_total, funds_total = 0., 0., 0.
++    for g, w in work.items():
++        share = w["screened"] / total_screened if total_screened > 0 else 0.
++        granted = max(0., approval) * share
++        used = min(granted, w["need"])
++        # the target is not an absolute floor: after credit, deposits can be drawn down to zero to keep investing
++        keep = w["target"] if _flag("SPE_M25B_HARD_FLOOR") else 0.
++        invest = min(w["plan"], max(0., w["cash"] + used - keep))
++        drawn = max(0., invest - used - max(0., w["cash"] - w["target"]))
++        # a group can only service its own instalments from its own money (no silent intra-group transfer)
++        funds = min(CUR["groups"][g]["scheduled"], max(0., w["before"] + used))
++        result.update({"M25B_%s_%s" % (g, k): v for k, v in dict(
++            plan=w["plan"], need=w["need"], request=w["request"], refi_request=w["refi_request"],
++            refi_screened=w["refi_screened"], new_screened=w["new_screened"], screened=w["screened"],
++            granted=granted, used=used, buffer_drawn=drawn, invest=invest, cash_before=w["cash"],
++            repay_funds=funds, **(dict(wc_request=w["wc_request"], wc_screened=w["wc_screened"])
++                                  if new_mode() else {})).items()})
++        used_total += used
++        invest_total += invest
++        funds_total += funds
++    result["M25B_repay_funds"] = funds_total
++    result["M25B_repay_shortfall"] = math.fsum(CUR["groups"][g]["scheduled"] for g in names) - funds_total
++    # own may be negative: credit that covers debt service stays on deposit
++    return dict(own=invest_total - used_total, used=used_total, budget=invest_total,
++                bank_demand=total_screened, legacy_paid=CUR["legacy_paid"], detail=result)
++
++
++def _reschedule(year, session, p, g, legacy, ginc, cash_flow, floor_g, legacy_cash):
++    """Term extension with a one-year holiday.  A non-performing modification: nothing is forgiven, interest runs on the
++    outstanding principal, the amount is provisioned, each contract can be modified once, overdue amounts are not touched."""
++    probe = _probe(session, year, p)
++    cohorts = session.s["cohorts_nfc"]["cohorts"]
++    old_due = {c["year"]: c.get("due_cum", 0.) for c in cohorts}
++    inst = {c["year"]: max(0., c.get("due_cum", 0.) - old_due.get(c["year"], 0.)) for c in probe
++            if c.get("g", "D") == g and not c.get("rs", 0.)}
++    service = _owner_sum(probe, g, _past_due) + legacy_cash
++    available = STATE["dep"][g] + cash_flow - floor_g
++    short = service - max(0., available)
++    result = dict(shortfall=max(0., short), approved=0., reason="NOT_NEEDED", cohort=0., legacy=0.)
++    if short <= 1e-6:
++        return result
++    deferrable = legacy_cash + math.fsum(inst.values())
++    amount = min(short, deferrable)
++    s = session.s
++    assets = s["loans_hh"] + s["loans_nfc"] + s["bonds"] + s["reserves"] + s.get("other_loans", 0.)
++    headroom = s["equity"] - p["k_min"] * assets
++    years = (legacy + ginc - STATE["dep"][g]) / cash_flow if cash_flow > 0 else float("inf")
++    if cash_flow <= 0:
++        result["reason"] = "REJECT_NOT_VIABLE"
++    # public workout criterion: debt at the END of the plan (1 year holiday + extension) at most about 10 x cash flow
++    elif years - (1 + int(_num("SPE_M25B_EXT", 5))) > _num("SPE_M25B_DEBT_YEARS", 10.):
++        result["reason"] = "REJECT_DEBT_YEARS"
++    elif amount <= 1e-9:
++        result["reason"] = "REJECT_NOTHING_DEFERRABLE"
++    elif p["loss_given_arrears"] * amount > headroom:
++        result["reason"] = "REJECT_BANK_CAPITAL"
++    else:
++        ext = int(_num("SPE_M25B_EXT", 5))
++        from_legacy = amount * legacy_cash / deferrable
++        from_cohorts = amount - from_legacy
++        total_inst = math.fsum(inst.values())
++        for c in cohorts:
++            part = from_cohorts * inst.get(c["year"], 0.) / total_inst if total_inst > 0 else 0.
++            if part > 0:
++                adj = c.setdefault("adj", {})
++                adj[year] = adj.get(year, 0.) - part
++                for k in range(1, ext + 1):
++                    adj[year + 1 + k] = adj.get(year + 1 + k, 0.) + part / ext
++                c["rs"] = c.get("rs", 0.) + part
++        if from_legacy > 0:
++            cohorts.append(dict(year=year - (0.3 if g == "D" else 0.2), vintage=year, g=g, principal=from_legacy, paid=0.,
++                                due_cum=0., flat=True, rs=from_legacy,
++                                adj={year + 1 + k: from_legacy / ext for k in range(1, ext + 1)}))
++        result.update(approved=amount, cohort=from_cohorts, legacy=from_legacy,
++                      reason="APPROVED" if amount >= short - 1e-6 else "PARTIAL")
++    return result
++
++
++def commit(year, row, approved, dep_close, loans_close, flows=(), session=None, declared_dividend=0.):
++    """Update the group balances from the accepted year; the residual of the ledger is split by the cash-flow share."""
++    global LAST_REFI
++    names, sh = CUR["names"], CUR["share"]
++    total_inc = math.fsum(STATE["inc"].values())
++    if split():
++        LAST_REFI = math.fsum(min(row["M25B_%s_used" % g], row["M25B_%s_refi_screened" % g]) for g in names)
++    draw, paid = approved["approved_nfc"], approved["principal_nfc"]
++    if new_mode():
++        return _commit_new(year, row, draw, dep_close, loans_close, flows, session, declared_dividend)
++    if split():
++        used = {g: row["M25B_%s_used" % g] for g in names}
++        invest = {g: row["M25B_%s_invest" % g] for g in names}
++    else:
++        used, invest = {"ALL": 1.}, {"ALL": 0.}
++    total_used = math.fsum(used.values())
++    new = {g: (draw * used[g] / total_used if total_used > 0 else draw * sh["inv"][g]) for g in names}
++    principal = {g: (paid * STATE["inc"][g] / total_inc if total_inc > 0 else 0.) for g in names}
++    explicit = {g: new[g] - principal[g] - CUR["groups"][g]["legacy_paid"] - invest[g] for g in names}
++    # optional: net interest follows each group's loans and deposits instead of its cash-flow share.
++    # delta sums to zero, so the consolidated ledger is unchanged; next year's group plan uses it as known information.
++    delta = {g: 0. for g in names}
++    if split() and _flag("SPE_M25B_INTEREST"):
++        paid_int = math.fsum(a for y, src, dst, item, a in flows if y == year and src == "NFC" and item == "direct_loan_interest")
++        recv_int = math.fsum(a for y, src, dst, item, a in flows if y == year and dst == "NFC" and item == "direct_deposit_interest")
++        loans = {g: CUR["groups"][g]["legacy_open"] + CUR["groups"][g]["inc_open"] for g in names}
++        deps = {g: STATE["dep"][g] for g in names}
++        tl, td = math.fsum(loans.values()), math.fsum(deps.values())
++        delta = {g: paid_int * (loans[g] / tl - sh["ocf"][g]) - recv_int * (deps[g] / td - sh["ocf"][g]) for g in names}
++        explicit = {g: explicit[g] - delta[g] for g in names}
++    residual = dep_close - math.fsum(STATE["dep"].values()) - math.fsum(explicit.values()) - math.fsum(delta.values())
++    STATE["delta"] = delta
++    for g in names:
++        o = CUR["groups"][g]
++        opening = STATE["dep"][g]
++        STATE["dep"][g] = opening + explicit[g] + sh["ocf"][g] * residual
++        STATE["legacy"][g] -= o["legacy_paid"]
++        STATE["inc"][g] += new[g] - principal[g]
++        STATE["arrears"][g] = o["legacy_unpaid"]
++        rec = dict(year=year, group=g, open_adjust_deposit=CUR["adjust"][0], open_adjust_new_loans=CUR["adjust"][1],
++                   open_adjust_legacy=CUR["adjust"][2], deposit_open=opening, deposit_close=STATE["dep"][g],
++                   residual_allocated=sh["ocf"][g] * residual, cash_target=o["target"],
++                   loans_open=o["legacy_open"] + o["inc_open"], loans_close=STATE["legacy"][g] + STATE["inc"][g],
++                   legacy_open=o["legacy_open"], legacy_close=STATE["legacy"][g], new_cohort_open=o["inc_open"],
++                   new_cohort_close=STATE["inc"][g], borrower_limit=o["limit"], cash_flow_prior=o["cash_flow_prior"],
++                   maturing=o["maturing"], roll_request=o["roll_request"], roll_approved=o["roll_approved"],
++                   roll_reason=o["roll_reason"], swept=o["swept"], legacy_repaid=o["legacy_paid"],
++                   legacy_overdue_close=o["legacy_unpaid"], legacy_new_arrears=o["legacy_new_arrears"],
++                   new_room=o["new_room"], new_capacity=o["new_capacity"], instalment_due=o["scheduled"],
++                   new_loan=new[g], new_principal_repaid=principal[g], interest_reallocated=delta[g])
++        for k in ("plan", "need", "request", "refi_request", "refi_screened", "new_screened", "screened", "granted",
++                  "used", "buffer_drawn", "invest", "cash_before", "repay_funds"):
++            rec["inv_" + k] = row.get("M25B_%s_%s" % (g, k), "")
++        ROWS.append(rec)
++    if abs(math.fsum(STATE["dep"].values()) - dep_close) > 1e-6:
++        raise ValueError(("group deposits do not add up", year))
++    if abs(math.fsum(STATE["legacy"].values()) + math.fsum(STATE["inc"].values()) - loans_close) > 1e-6:
++        raise ValueError(("group loans do not add up", year,
++                          math.fsum(STATE["legacy"].values()) + math.fsum(STATE["inc"].values()), loans_close))
++    path = os.getenv("SPE_M25B_OUT", "")
++    if path:
++        with open(path, "w", newline="") as h:
++            w = csv.DictWriter(h, fieldnames=list(ROWS[0]), lineterminator="\n")
++            w.writeheader()
++            w.writerows(ROWS)
+diff -ruN -x __pycache__ a/M25C.py b/M25C.py
+--- a/M25C.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M25C.py	2027-01-02 20:57:18.837804290 +0900
+@@ -0,0 +1,96 @@
++"""SPE M-25c research investment rule (not part of the formal engine).  Every switch unset = the formal formulas.
++
++Only the firm investment *decision* is changed.  Actual capacity, actual demand, funding screens, the authorised
++envelope, supply rationing and the capital roll are untouched; nothing is forced to be invested or lent.
++
++  SPE_M25C_NORMAL=1        target capital is set on normal capacity: the one-year disruption multiplier is excluded
++  SPE_M25C_DAMAGE=1        capital destroyed this year no longer lowers the target, and capital still waiting for
++                           reconstruction is excluded from the target gap (it is ordered once, by the recovery plan)
++  SPE_M25C_SIGMA=<s>       elasticity of the target capital ratio to the relative capital price (formal = 1)
++  SPE_M25C_EXPECT=DESIRED  expected demand from accepted desired volume (orders incl. unmet) of earlier years only;
++                           the formal backlog increment is then off, so unmet demand is not counted twice
++  SPE_M25C_PHI=<x>         adjustment speed (formal 0.1)        SPE_M25C_USTAR=<x>  normal utilisation (formal 0.95)
++  Decision-only shocks (diagnostics; they change no actual flow or price):
++  SPE_M25C_SHOCK_EXPECT=<x>  expected demand x (1+x)
++  SPE_M25C_SHOCK_UC=<pt>     user cost of capital + pt (reference user cost UC_REF)
++  SPE_M25C_SHOCK_RETURN=<x>  lagged net operating return x x
++Information used: the current year's labour and technology (as the formal rule does) and accepted results of years
++before the decision year.  No later result is read.
++"""
++import os
++
++UC_REF = 0.0061 - 0.018 + 0.0735      # model loan rate - deflator trend + depreciation (reference point of the shock only)
++ETA = 0.35
++CTX = {}
++
++
++def _num(name, lo, hi):
++    v = os.getenv(name, "")
++    if not v:
++        return None
++    x = float(v)
++    if not lo <= x <= hi:
++        raise ValueError((name, "out of range", x))
++    return x
++
++
++def _on(name):
++    v = os.getenv(name, "")
++    if v not in ("", "1"):
++        raise ValueError((name, "must be 1 or unset"))
++    return v == "1"
++
++
++def active():
++    return any(k.startswith("SPE_M25C_") and v for k, v in os.environ.items())
++
++
++def open_year(year, caprow, backlog, annual):
++    CTX.clear()
++    CTX.update(year=year, disruption=caprow["disruption"], damage=caprow["damage"], backlog=backlog,
++               desired=[a.get("research_desired_volume", a["real_gdp"]) for a in annual])
++
++
++def adjust(v0, ratio, rel0, rel, capital, capacity, forecast, signal, bp):
++    """Return (v, capacity for the target, expected demand, capital for the gap, normal use, speed, signal)."""
++    sigma = _num("SPE_M25C_SIGMA", 0.0, 1.0)
++    v = v0 * ratio * rel0 / rel if sigma is None else v0 * ratio * (rel0 / rel) ** sigma
++    uc = _num("SPE_M25C_SHOCK_UC", -0.03, 0.05)
++    if uc is not None:
++        v *= (UC_REF / (UC_REF + uc)) ** (1.0 if sigma is None else sigma)
++    cap_t, k_gap = capacity, capital
++    if _on("SPE_M25C_NORMAL"):
++        cap_t = cap_t / CTX["disruption"]
++    if _on("SPE_M25C_DAMAGE"):
++        cap_t = cap_t * (capital / (capital - CTX["damage"])) ** ETA
++        k_gap = capital + CTX["backlog"]
++    y = forecast
++    mode = os.getenv("SPE_M25C_EXPECT", "")
++    if mode not in ("", "DESIRED"):
++        raise ValueError("SPE_M25C_EXPECT must be DESIRED or unset")
++    if mode == "DESIRED":
++        path = CTX["desired"]
++        growth = 0.0
++        for a, b in zip(path, path[1:]):
++            growth = 0.5 * growth + 0.5 * (b / a - 1.0)
++        y = path[-1] * (1.0 + growth)
++        signal = None
++    shock = _num("SPE_M25C_SHOCK_EXPECT", -0.2, 0.2)
++    if shock is not None:
++        y = y * (1.0 + shock)
++    ret = _num("SPE_M25C_SHOCK_RETURN", 0.0, 3.0)
++    if ret is not None and signal is not None:
++        signal = tuple(signal[:3]) + (signal[3] * ret,) + tuple(signal[4:])
++    u = _num("SPE_M25C_USTAR", 0.7, 1.0)
++    phi = _num("SPE_M25C_PHI", 0.0, 1.0)
++    return v, cap_t, y, k_gap, bp["u_star"] if u is None else u, bp["phi_e"] if phi is None else phi, signal
++
++
++def trace(row, cap_t, y, k_gap, dep, share, phi, target):
++    """Extra columns, only when a switch is set (the formal output layout is unchanged otherwise)."""
++    if active():
++        gross = (dep + phi * (target - k_gap)) * share
++        row.update(M25C_target_capacity=cap_t, M25C_expected_demand=y, M25C_capital_for_gap=k_gap,
++                   M25C_target=target, M25C_gross_wanted=max(0.0, gross),
++                   M25C_expansion_wanted=max(0.0, gross - dep * share), M25C_recovery_backlog=CTX["backlog"])
++    return row
+diff -ruN -x __pycache__ a/M25D.py b/M25D.py
+--- a/M25D.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M25D.py	2027-01-02 20:57:18.837811370 +0900
+@@ -0,0 +1,75 @@
++"""M-25d research module: household housing demand from households, dwelling stock, income, price.  Default OFF.
++Switch SPE_M25D_DEMAND=1 replaces the formal rule  desired = (HH_GFCF/HH_disposable) * permanent income  by
++  H*  = kappa*H0 * (N/N0) * (y/y0)**eta_y * (p/p0)**(-eta_p) * (uc0/(uc0+x))**eta_p
++  I*  = max(0, delta*H + lam * (gap if gap > 0 else u*gap)),   gap = H* - (H + s*unrepaired backlog)
++  desired nominal = I* * capital-goods quote.
++Units: model real prices.  N = general households (IPSS 2024 national projection, published before 2027),
++y = permanent real income per household, p = capital-goods price / GDP deflator.  Base year of y and p is 2027
++(first behavioural year), so 2027 desired investment does not depend on the policy or the risk case.
++H is an auxiliary ledger rebuilt every call from ACCEPTED prior years only (no state, no look-ahead):
++  H(t+1) = H(t)*(1-delta) + realised household formation - s*damage + s*repair,   s = H/K.
++Disaster rebuilding keeps its existing channel; it is not ordered again here."""
++import os
++
++H0 = 431.0 * 24.34 / 27.56     # private dwelling net stock (2026Q2, 2020 chain) x household share of housing GFCF FY2024
++UC0 = 0.049                    # assumed user cost (rate 1% + depreciation 5.6% - price trend 1.8%); used only by the shock
++IPSS = {2020: 55705, 2025: 57273, 2030: 57732, 2035: 57262, 2040: 56080, 2045: 54416, 2050: 52607}  # thousand households
++
++
++def par(name, default):
++    v = os.getenv("SPE_M25D_" + name, "")
++    return float(v) if v else default
++
++
++def households(t):
++    years = sorted(IPSS)
++    if t <= years[-1]:
++        a = max(y for y in years if y <= t)
++        b = min(y for y in years if y >= t)
++        n = IPSS[a] if a == b else IPSS[a] + (IPSS[b] - IPSS[a]) * (t - a) / (b - a)
++    else:
++        n = IPSS[2050] + (IPSS[2050] - IPSS[2045]) / 5.0 * (t - 2050)
++    return n * (1.0 + par("HH_SHIFT", 0.0) * min(1.0, max(0.0, t - 2027) / 23.0))
++
++
++def ledger(rows, t):
++    """Opening dwelling stock and unrepaired household-dwelling backlog of year t from accepted years < t."""
++    delta = par("DELTA", 0.056)
++    stock, backlog, prior = H0, 0.0, {}
++    for r in rows:
++        y = int(r["year"])
++        if 2027 <= y < t:
++            prior[y] = r          # the last entry of a year is the accepted one
++    for y in range(2027, t):
++        r = prior[y]
++        share = stock / float(r["b10_capital_open"])
++        damage, repair = share * float(r["b10_damage"]), share * float(r["b10_repair"])
++        stock = stock * (1.0 - delta) + float(r["capital_housing_real"]) - damage + repair
++        backlog = max(0.0, backlog + damage - repair)
++    return stock, backlog, prior
++
++
++def demand(agent, t, income, deflator, iv, d, formal):
++    delta, lam, kappa = par("DELTA", 0.056), par("LAMBDA", 0.1), par("KAPPA", 0.96)
++    eta_y, eta_p, usable = par("ETA_Y", 0.5), par("ETA_P", 0.5), par("USABLE", 1.0)
++    quote = float(iv.get("native_investment_quote", deflator))
++    n = households(t)
++    y = income / deflator / n
++    p = quote / deflator
++    stock, backlog, prior = ledger(agent.rows, t)
++    if t == 2027:
++        y0, p0 = y, p
++    else:
++        base = prior[2027]
++        y0, p0 = float(base["M25D_income_per_household"]), float(base["M25D_relative_price"])
++    y0, p0 = par("Y0", y0), par("P0", p0)   # optional common base for all policies (unset: each run's own 2027)
++    shock = par("SHOCK_UC", 0.0)
++    target = (kappa * H0 * (n / households(2027)) * (y / y0) ** eta_y * (p / p0) ** (-eta_p)
++              * (UC0 / (UC0 + shock)) ** eta_p)
++    gap = target - (stock + backlog)
++    real = max(0.0, delta * stock + lam * (gap if gap > 0 else usable * gap))
++    d.update(M25D_households=n, M25D_income_per_household=y, M25D_relative_price=p, M25D_stock_open=stock,
++             M25D_target_stock=target, M25D_gap=gap, M25D_backlog=backlog, M25D_desired_real=real,
++             M25D_desired_nominal=real * quote, M25D_formal_desired_nominal=formal,
++             M25D_surplus_rate=1.0 - target / stock)
++    return real * quote
+diff -ruN -x __pycache__ a/M25DivBracket.py b/M25DivBracket.py
+--- a/M25DivBracket.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M25DivBracket.py	2027-01-02 20:57:18.837817572 +0900
+@@ -0,0 +1,62 @@
++"""SPE M-25f follow-up (research switch, default OFF): SPE_M25F_DIVBRACKET=1.
++
++Solver only.  The bank dividend limit is one unknown g of the yearly fixed point g = F(g), where
++F(g) = min(rule limit, own cash(g)).  While the bank can still pay every claim, F(g) = g + constant, so the
++generic step only creeps along a flat segment.  When that is detected, the same equation is solved for this
++one unknown by bracketing; the other unknowns keep the ordinary accelerated step.  Tolerances, iteration
++ceiling, convergence test and model equations are unchanged, and nothing is accepted that the existing
++convergence test does not accept."""
++import numpy as np
++from Finance import FixedPointStep
++
++START = 100      # the ordinary step is left alone until well past the usual 60-70 iterations
++WINDOW = 10      # the residual of g must stay positive, above tolerance and constant (1 %) this long
++FIRST_WIDTH = .05  # trillion yen; only sets how the upper end of the bracket is searched
++
++
++class DividendBracket:
++    def __init__(self, index, tol):
++        self.k, self.tol = index, tol
++        self.reset()
++
++    def reset(self):
++        self.recent, self.active = [], False
++
++    def step(self, i, guess, errors):
++        """Next trial vector, or None while the ordinary step applies."""
++        r = float(errors[self.k])
++        if not self.active:
++            self.recent = (self.recent + [r])[-WINDOW:]
++            if not (i >= START and len(self.recent) == WINDOW and min(self.recent) > self.tol
++                    and max(self.recent) - min(self.recent) <= .01 * min(self.recent)):
++                return None
++            self.active, self.value = True, float(guess[self.k])
++            self.lower, self.upper, self.width = None, [], FIRST_WIDTH
++            self.rest = FixedPointStep()
++        x = np.asarray(guess, dtype=float)
++        others = np.delete(np.asarray(errors, dtype=float), self.k)
++        # Only a residual measured with the other unknowns settled may move the bracket.
++        if abs(r) > self.tol and np.max(np.abs(others)) <= max(self.tol, .01 * abs(r)):
++            g = float(x[self.k])
++            if r > 0:
++                self.lower = g if self.lower is None else max(self.lower, g)
++                self.upper = [p for p in self.upper if p[0] > g]
++            else:
++                self.upper = (self.upper + [(g, r)])[-2:]
++            self.value = self.next_value()
++            self.rest = FixedPointStep()
++        return np.insert(np.asarray(self.rest.update(np.delete(x, self.k), others)), self.k, self.value).tolist()
++
++    def next_value(self):
++        if not self.upper:
++            value = self.lower + self.width
++            self.width *= 2.
++            return value
++        top = min(p[0] for p in self.upper)
++        low = top - self.width if self.lower is None else self.lower
++        if len(self.upper) == 2 and self.upper[0][1] != self.upper[1][1]:
++            (g1, r1), (g2, r2) = self.upper       # both on the sloped side: secant
++            root = g2 - r2 * (g2 - g1) / (r2 - r1)
++            if low < root < top:
++                return root
++        return .5 * (low + top)
+diff -ruN -x __pycache__ a/M25E.py b/M25E.py
+--- a/M25E.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M25E.py	2027-01-02 20:57:18.837824521 +0900
+@@ -0,0 +1,257 @@
++"""M-25e research module (not part of the formal engine; every switch default OFF).
++
++SPE_M25E_CAPITAL=1   capital is carried by asset class and dwelling services follow the dwelling stock.
++SPE_M25E_COVENANT_B=1  the dividend covenant deducts only scheduled principal paid with own money (the part
++                     refinanced in the previous accepted year is not a cash use).
++SPE_M25E_FIRM=1      (needs CAPITAL) the firm rule works on productive capital B+N+G and market output and replaces
++                     its own depreciation; government capital is given, dwellings are left to households.
++
++Asset classes: B firm non-dwelling capital, N non-profit capital, H dwellings, G public capital.  B+N+G is the
++productive capital of market output; H produces dwelling services.  The consolidated total is the sum of the four
++and stays the single capital figure of the model.
++
++Opening split  : ESRI fixed capital stock flash 2026Q2 (2020 chain, net) business 852.2, private dwellings 431.0,
++                 public 793.1; the public-corporation part of public capital is moved to B; non-profit taken as a
++                 fixed share of B (model investment share).
++Depreciation   : identity (I - change in K) / K per class, scaled so that the opening aggregate rate equals the
++                 model's 7.348 percent (research calibration, not a settled value).
++Capacity       : 580 * D * [ (1-s) * A^(1/(1-s)) * L^(0.65/(1-s)) * (KP/KP0)^((0.35-s)/(1-s)) + s * H/H0 ]
++                 s = observed imputed-rent share of GDP.  Opening factor shares (capital .35, labour .65) and the
++                 aggregate non-labour growth rate are unchanged; only dwellings stop responding to labour.
++Imputed rent   : share of GDP in year t = s * (H_open/H0) * (580 / previous real GDP), fixed before the year is
++                 solved, so the service follows the stock and no later result is used.
++"""
++import os
++from math import fsum
++
++ESRI_BUSINESS, ESRI_DWELLINGS, ESRI_PUBLIC = 852.2, 431.0, 793.1
++# Share of ESRI public capital held by general government; the rest is public corporations, which are NFC/FIN in
++# the SNA.  Set so that general government depreciation matches its observed share of model depreciation (12.8%).
++GG_OF_PUBLIC = 0.755
++ESRI = dict(B=ESRI_BUSINESS + (1 - GG_OF_PUBLIC) * ESRI_PUBLIC, H=ESRI_DWELLINGS, G=GG_OF_PUBLIC * ESRI_PUBLIC)
++NPISH_IN_B = 0.025
++# B: business 11.91% blended with public corporations at the public rate 3.26%.
++RATE = dict(B=0.1030, N=0.1030, H=0.0587, G=0.0326)
++ALPHA = 0.35
++BASE_REAL_GDP = 580.0
++CTX = {}
++
++
++def on():
++    v = os.getenv("SPE_M25E_CAPITAL", "")
++    if v not in ("", "1"):
++        raise ValueError("SPE_M25E_CAPITAL must be 1 or unset")
++    return v == "1"
++
++
++def _triple(name, default):
++    v = os.getenv(name, "")
++    if not v:
++        return default
++    b, h, g = (float(x) for x in v.split(","))
++    return dict(B=b, H=h, G=g)
++
++
++def rates():
++    t = _triple("SPE_M25E_DELTA", dict(B=RATE["B"], H=RATE["H"], G=RATE["G"]))
++    for x in t.values():
++        if not 0.0 <= x <= 0.2:
++            raise ValueError("SPE_M25E_DELTA out of range")
++    return dict(B=t["B"], N=t["B"], H=t["H"], G=t["G"])
++
++
++def ensure(prod, growth):
++    """Split the consolidated opening stock once."""
++    if hasattr(prod, "asset"):
++        return
++    split = _triple("SPE_M25E_SPLIT", ESRI)
++    scale = prod.capital / fsum(split.values())
++    b = split["B"] * scale
++    prod.asset = dict(B=b * (1 - NPISH_IN_B), N=b * NPISH_IN_B, H=split["H"] * scale, G=split["G"] * scale)
++    prod.asset0 = dict(prod.asset)
++    prod.damaged = dict(B=0.0, N=0.0, H=0.0, G=0.0)
++
++
++def productive(stock):
++    return stock["B"] + stock["N"] + stock["G"]
++
++
++def year_start(growth, prod, params, annual):
++    """Fix this year's imputed-rent share before the year is solved."""
++    if not on():
++        return
++    ensure(prod, growth)
++    for p in params:
++        if "m25e_ratio0" not in p:
++            p.update(m25e_ratio0=p["owner_service_ratio"], m25e_os0=p["owner_os_share"],
++                     m25e_cfc0=p["owner_cfc_share"])
++    s0 = params[0]["m25e_ratio0"]
++    previous = float(annual[-1]["real_gdp"])
++    mult = (prod.asset["H"] / prod.asset0["H"]) * (BASE_REAL_GDP / previous)
++    rent = os.getenv("SPE_M25F_RENT", "")   # M-25f diagnostic only: keep the formal rent/GDP ratio (default OFF)
++    if rent not in ("", "FIXED"):
++        raise ValueError("SPE_M25F_RENT must be FIXED or unset")
++    if rent:
++        mult = 1.0
++    for p in params:
++        p["owner_service_ratio"] = s0 * mult
++        import M25G
++        split = 1.0 if M25G.cash_split_at_base() else mult
++        p["owner_os_share"] = p["m25e_os0"] * split
++        p["owner_cfc_share"] = p["m25e_cfc0"] * split
++        if M25G.mode():
++            p["m25f_stock_multiplier"] = mult
++    CTX.update(s0=s0, s=s0 * mult, previous=previous)
++
++
++def install(growth, params):
++    """Wrap the production class.  Nothing changes unless the switch is set."""
++    if not on():
++        return
++    base = growth.Production
++    open0, close0 = base.open, base.close
++    tfp = 0.0 if os.getenv("SPE_M25E_TFP", "") == "0" else 1.0
++
++    def open_(self, year, labor, legacy_demand_core):
++        ensure(self, growth)
++        state = open0(self, year, labor, legacy_demand_core)
++        if year == 2026:
++            return state
++        s = float(params["m25e_ratio0"])   # observed share, set by year_start
++        if not 0.05 < s < 0.2:
++            raise ValueError(("imputed-rent share out of range", s))
++        alpha_m, beta_m = (ALPHA - s) / (1 - s), (1 - ALPHA) / (1 - s)
++        if abs(fsum(self.asset.values()) - self.capital) > 1e-8:
++            raise ValueError(("asset stocks do not sum to capital", year))
++        delta = rates()
++        dep = {a: delta[a] * self.asset[a] for a in self.asset}
++        growth.DEPRECIATION = fsum(dep.values()) / self.capital
++        k = self.capital
++        damage = {a: state["damage"] * self.asset[a] / k for a in self.asset}
++        kp = productive(self.asset) - productive(damage)
++        housing_left = (self.asset["H"] - damage["H"]) / self.asset0["H"]
++        state["technology"] = __import__("M26A").technology(year, state["technology"])
++        exponent = 1.0 / (1.0 - s) if tfp else 1.0
++        market = (1 - s) * state["technology"] ** exponent * state["labor_index"] ** beta_m * (
++            kp / productive(self.asset0)) ** alpha_m
++        market *= __import__("M26D").augment(year, market, kp, beta_m, alpha_m)
++        output0 = growth.INITIAL_OUTPUT * state["disruption"]
++        formal = state["capacity"]
++        state["capacity"] = output0 * (market + s * housing_left)
++        state.update(m25e_capacity_formal=formal, m25e_capacity_market=output0 * market,
++                     m25e_capacity_housing=output0 * s * housing_left)
++        CTX.update(year=year, dep=dep, damage=damage, capital=k, kp=productive(self.asset),
++                   kp0=productive(self.asset0), market_fraction=market / (market + s * housing_left),
++                   alpha_m=alpha_m)
++        return state
++
++    def close_(self, state, orders, desired, output, trace):
++        initial = state["year"] == 2026
++        before = dict(self.asset) if hasattr(self, "asset") else None
++        close0(self, state, orders, desired, output, trace)
++        if initial or before is None:
++            return
++        flow = state["m25e_flow"]
++        dep = CTX["dep"]
++        damage = CTX["damage"]
++        for a in self.damaged:
++            self.damaged[a] += damage[a]
++        outstanding = fsum(self.damaged.values())
++        repair = {a: (state["repair"] * self.damaged[a] / outstanding if outstanding > 1e-12 else
++                      state["repair"] * before[a] / fsum(before.values())) for a in before}
++        for a in self.damaged:
++            self.damaged[a] = max(0.0, self.damaged[a] - repair[a])
++        self.asset = {a: before[a] - dep[a] - damage[a] + flow[a] + repair[a] for a in before}
++        residual = fsum(self.asset.values()) - self.capital
++        if abs(residual) > 1e-8 or min(self.asset.values()) <= 0.0:
++            raise ValueError(("asset roll-forward fails", state["year"], residual, self.asset))
++        for a in before:
++            trace.update({"m25e_%s_open" % a: before[a], "m25e_%s_dep" % a: dep[a],
++                          "m25e_%s_damage" % a: damage[a], "m25e_%s_invest" % a: flow[a],
++                          "m25e_%s_repair" % a: repair[a], "m25e_%s_close" % a: self.asset[a]})
++        trace.update(m25e_rent_share=CTX["s"], m25e_asset_residual=residual)
++
++    base.open, base.close = open_, close_
++    try:
++        import M25C
++    except ImportError:
++        return
++    opened = M25C.open_year
++
++    def open_year(year, caprow, backlog, annual):
++        opened(year, caprow, backlog, annual)
++        if not firm_on():
++            return
++        share = CTX["kp"] / CTX["capital"]   # dwelling damage and backlog do not enter the productive target
++        M25C.CTX.update(damage=M25C.CTX["damage"] * share, backlog=M25C.CTX["backlog"] * share)
++        M25C.ETA = CTX["alpha_m"]
++
++    M25C.open_year = open_year
++
++
++def firm_on():
++    v = os.getenv("SPE_M25E_FIRM", "")
++    if v not in ("", "1") or (v and not on()):
++        raise ValueError("SPE_M25E_FIRM must be 1 or unset and needs SPE_M25E_CAPITAL=1")
++    return v == "1"
++
++
++def v0(formal):
++    """Capital per unit of market output at the opening."""
++    if not firm_on():
++        return formal
++    return CTX["kp0"] / ((1 - CTX["s0"]) * BASE_REAL_GDP)
++
++
++def firm_inputs(capital, capacity, forecast, depreciation, share):
++    """Restate the firm rule on productive capital and market output; own depreciation is replaced in full."""
++    if not firm_on():
++        return capital, capacity, forecast, depreciation
++    own = CTX["dep"]["B"]
++    return CTX["kp"], capacity * CTX["market_fraction"], forecast * (1 - CTX["s"]), own / share
++
++
++def asset_flows(caprow, row, invest, public_recon, recon_extra):
++    """Accepted formation by asset class; reconstruction orders are added by the repair schedule, not twice."""
++    if not on():
++        return
++    private = 0.0 if not recon_extra else recon_extra["private_recon_delivered_real"]
++    owner = 0.0 if not recon_extra else recon_extra.get("hh_recon_delivered_real", 0.0)
++    flow = dict(B=row["capital_firm_real"] - (private - owner), N=row["capital_npish_real"],
++                H=row["capital_housing_real"] - owner, G=row["capital_government_real"] - public_recon)
++    if abs(fsum(flow.values()) - invest) > 1e-8:
++        raise ValueError(("asset investment does not sum to accepted formation", fsum(flow.values()), invest))
++    caprow["m25e_flow"] = flow
++
++
++def covenant_scheduled(accepted):
++    """Scheduled principal the dividend covenant deducts (accepted values of the previous year only)."""
++    scheduled = float(accepted.get("scheduled_nfc", 0.0))
++    v = os.getenv("SPE_M25E_COVENANT_B", "")
++    if v not in ("", "1"):
++        raise ValueError("SPE_M25E_COVENANT_B must be 1 or unset")
++    if v:
++        return max(0.0, scheduled - float(accepted.get("refi_nfc", 0.0) or 0.0))
++    return scheduled
++
++
++def hh_recon_mode():
++    v = os.getenv("SPE_M25F_HH_RECON", "")
++    if v not in ("", "1", "ALL") or (v and not on()):
++        raise ValueError("SPE_M25F_HH_RECON must be 1, ALL or unset and needs SPE_M25E_CAPITAL=1")
++    return v
++
++
++def hh_recon_share(prod, damage):
++    """Share of the private half of reconstruction ordered by owner-occupiers (M-25f, default OFF).
++
++    Outstanding damage by class at the start of the year plus this year's damage allocated as in the roll-forward.
++    "1": dwellings over privately owned classes (B, N, H); government damage is met by the public half.
++    "ALL": dwellings over all classes (sensitivity)."""
++    mode = hh_recon_mode()
++    if not mode:
++        return 0.0
++    k = fsum(prod.asset.values())
++    out = {a: prod.damaged[a] + damage * prod.asset[a] / k for a in prod.asset}
++    base = fsum(out[a] for a in (("B", "N", "H") if mode == "1" else ("B", "N", "H", "G")))
++    return out["H"] / base if base > 1e-12 else 0.0
+diff -ruN -x __pycache__ a/M25G.py b/M25G.py
+--- a/M25G.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M25G.py	2027-01-02 20:57:18.837833140 +0900
+@@ -0,0 +1,45 @@
++"""M-25f follow-up (m25-i039): keep the dwelling stock out of household cash and out of the market propensity.
++
++M-25e scales the imputed-rent ratio with the dwelling stock.  The same scaled ratios also reached (a) the split of the
++household operating surplus and depreciation into cash and non-cash, and (b) the formula of the market consumption
++propensity.  SPE_M25F_IMPUTED (default unset = unchanged):
++  SEPARATE    both are held at the base-year ratios; the extra imputed surplus is recorded as non-cash income.
++  PROPENSITY  sensitivity: only the propensity is held at the base-year ratios.
++  CASHSPLIT   sensitivity: only the cash / non-cash split is held at the base-year ratios.
++The imputed rent itself (output and consumption) still follows the dwelling stock in every mode.
++"""
++import os
++
++MODES = ("", "SEPARATE", "PROPENSITY", "CASHSPLIT")
++
++
++def mode():
++    v = os.getenv("SPE_M25F_IMPUTED", "")
++    if v not in MODES:
++        raise ValueError(("SPE_M25F_IMPUTED must be SEPARATE, PROPENSITY, CASHSPLIT or unset", v))
++    return v
++
++
++def cash_split_at_base():
++    return mode() in ("SEPARATE", "CASHSPLIT")
++
++
++def rent_and_surplus(P):
++    """(imputed rent, owner surplus) that enter the market propensity formula."""
++    rent = P["owner_service_ratio"] * P["gdp_gdp"]
++    surplus = P["owner_os_share"] * P["HH_os_net"]
++    if mode() and "m25e_ratio0" in P:
++        if mode() in ("SEPARATE", "PROPENSITY"):
++            rent, surplus = P["m25e_ratio0"] * P["gdp_gdp"], P["m25e_os0"] * P["HH_os_net"]
++        else:   # CASHSPLIT: leave the propensity as it was before the change
++            surplus = P["m25e_os0"] * P["m25f_stock_multiplier"] * P["HH_os_net"]
++    return rent, surplus
++
++
++def accounts(row, P):
++    """Add the non-cash presentation columns.  Nothing here feeds back into behaviour or cash."""
++    mult = P.get("m25f_stock_multiplier", 1.0)
++    inc = row["os_hh"] * P["m25e_os0"] * (mult - 1.0) if cash_split_at_base() and "m25e_os0" in P else 0.0
++    row.update(M25F_stock_multiplier=mult, M25F_imputed_os_increment=inc,
++               M25F_HH_disposable_total=row["HH_disposable"] + inc, M25F_HH_saving_total=row["HH_saving"] + inc,
++               M25F_os_nfc_after=row["os_nfc"] - inc)
+diff -ruN -x __pycache__ a/M25H.py b/M25H.py
+--- a/M25H.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M25H.py	2027-01-02 20:57:18.837838963 +0900
+@@ -0,0 +1,56 @@
++"""M-25f follow-up (m25-i042): the cash costs of owner-occupied dwelling services.
++
++The imputed rent already deducts intermediate inputs and taxes on production before the owner's operating
++surplus, but no household cash paid them: the aggregate producer (NFC) bore the taxes and the financial
++sector's surplus, and repairs had no buyer.  SPE_M25F_OWNER_COST (default unset = unchanged):
++  CONNECT   households pay them to the aggregate producer as current operating payments.
++  FLOWONLY  sensitivity: same cash flows, but the consumption rule keeps its income before these costs.
++  NOFISIM   sensitivity: CONNECT without the financial service charge on owner mortgages.
++Nothing is added to imputed rent, consumption, income, saving or GDP; depreciation stays non-cash.
++"""
++import os
++
++# FY2024, JPY trillion: 2024ffm1n AF15 (imputed rent), 2024i5 AF26 (owner operating surplus, gross),
++# 2024i5 AF46 (owner interest before FISIM) and AF14 (owner interest as property income)
++RENT = 58.4627
++OWNER_OS_GROSS = 51.0551
++INTEREST_BEFORE_FISIM = 5.2220
++INTEREST_PROPERTY_INCOME = 1.3649
++SHARE_ALL = (RENT - OWNER_OS_GROSS) / RENT
++SHARE_FISIM = (INTEREST_BEFORE_FISIM - INTEREST_PROPERTY_INCOME) / RENT
++SHARE_OTHER = SHARE_ALL - SHARE_FISIM
++MODES = ("", "CONNECT", "FLOWONLY", "NOFISIM")
++
++
++def mode():
++    v = os.getenv("SPE_M25F_OWNER_COST", "")
++    if v not in MODES:
++        raise ValueError(("SPE_M25F_OWNER_COST must be CONNECT, FLOWONLY, NOFISIM or unset", v))
++    return v
++
++
++def costs(owner_service):
++    """(financial service charge, repairs, insurance service, taxes on production less subsidies)."""
++    if not mode():
++        return 0.0, 0.0
++    fisim = 0.0 if mode() == "NOFISIM" else SHARE_FISIM * owner_service
++    return fisim, SHARE_OTHER * owner_service
++
++
++def post(pay, owner_service):
++    fisim, other = costs(owner_service)
++    pay("HH", "NFC", "owner_dwelling_fisim_via_producer", fisim)
++    pay("HH", "NFC", "owner_dwelling_repairs_and_taxes_via_producer", other)
++
++
++def rule_inputs(current, committed, owner_service):
++    """FLOWONLY: the rule sees income before the costs; the same sum is a commitment, so resources are unchanged."""
++    if mode() != "FLOWONLY":
++        return current, committed
++    x = sum(costs(owner_service))
++    return current + x, committed + x
++
++
++def accounts(row):
++    fisim, other = costs(row.get("owner_service", 0.0))   # the 2026 anchor year is unchanged
++    row.update(M25H_owner_cost_fisim=fisim, M25H_owner_cost_other=other, M25H_owner_cost=fisim + other)
+diff -ruN -x __pycache__ a/M26A.py b/M26A.py
+--- a/M26A.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M26A.py	2027-01-02 20:57:18.837894756 +0900
+@@ -0,0 +1,75 @@
++"""SPE M-26a research module (not part of the formal engine).  Every switch unset = the base formulas.
++
++Candidate correction (default OFF)
++  SPE_M26A_TARGET_ALPHA=1  the supply-side target capital is inverted with the capital elasticity that the production
++                           function actually uses (alpha_m under SPE_M25E_FIRM=1), not the formal 0.35.
++
++Forced diagnostic shocks (never adoption candidates; SPE_M26A_YEAR = first shock year, default 2030)
++  SPE_M26A_GOV=<trn>       government net fixed capital order + trn (nominal), shock year only
++  SPE_M26A_TRANSFER=<trn>  government other_benefits + trn (nominal) with no named recipient (observed: goes to the
++                           unidentified sector, not to households), shock year only
++  SPE_M26A_ORDER=<trn>     business expansion investment order + trn (real), shock year only
++  SPE_M26A_CREDIT=<x>      bank approval usable by business x x, from the shock year on
++  SPE_M26A_OWNCASH=<x>     business own investment funds x x (unused cash stays as deposit), from the shock year on;
++                           applied to the year-opening loan application and to the in-year funding plan
++  SPE_M26A_OWNCASH_INYEAR=<x>  same factor on the in-year funding plan only: a shortfall the year-opening application
++                           did not foresee
++  SPE_M26A_TFP=<x>         technology level x (1+x), from the shock year on
++"""
++import os
++from math import isfinite
++
++
++
++def _num(name, default, lo, hi):
++    raw = os.getenv("SPE_M26A_" + name, "")
++    if raw == "":
++        return default
++    value = float(raw)
++    if not isfinite(value) or not lo <= value <= hi:
++        raise ValueError(("SPE_M26A_" + name + " out of range", value))
++    return value
++
++
++def _year():
++    import M25E
++    return int(M25E.CTX["year"])
++
++
++def _first():
++    return int(_num("YEAR", 2030, 2027, 2055))
++
++
++def once(name, lo=-30.0, hi=30.0):
++    value = _num(name, 0.0, lo, hi)
++    return value if value and _year() == _first() else 0.0
++
++
++def factor(name):
++    value = _num(name, 1.0, 0.0, 3.0)
++    return value if value != 1.0 and _year() >= _first() else 1.0
++
++
++def technology(year, level):
++    x = _num("TFP", 0.0, -0.05, 0.05)
++    return level * (1.0 + x) if x and year >= _first() else level
++
++
++def fiscal(year, rules):
++    if year != _first():
++        return
++    gov, transfer = _num("GOV", 0.0, -30.0, 30.0), _num("TRANSFER", 0.0, -30.0, 30.0)
++    if gov:
++        rules["CENTRAL"]["net_fixed_capital"] += gov
++    if transfer:
++        rules["CENTRAL"]["other_benefits"] += transfer
++
++
++def target_alpha(formal):
++    raw = os.getenv("SPE_M26A_TARGET_ALPHA", "")
++    if raw not in ("", "1"):
++        raise ValueError("SPE_M26A_TARGET_ALPHA must be 1 or unset")
++    if not raw:
++        return formal
++    import M25E
++    return M25E.CTX["alpha_m"] if M25E.firm_on() else formal
+diff -ruN -x __pycache__ a/M26B.py b/M26B.py
+--- a/M26B.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M26B.py	2027-01-02 20:57:18.837902785 +0900
+@@ -0,0 +1,82 @@
++"""M-26b research switch (default OFF, not adopted): connect part of the government outlay that has no identified payee.
++
++SPE_M26B_LINK = comma list of
++  SAIDX        social-assistance cash is sized by its share of the fiscal book line it comes from (central+local
++               other_benefits less the F rebate) instead of by nominal GDP.  Payee HH, cash benefit.
++  CAPXFER      capital transfers (share of central+local other_expense) to NFC/FIN/HH/NPISH.  The paying side and nature
++               are observed; the split between receiving sectors is a proxy (FY2024 capital-transfer receipts).
++  LAND         net acquisition of non-produced assets (other_nonfinancial, positive part) paid to the net land sellers
++               (proxy: FY2024 net land sales of HH, NPISH, FIN).  Asset exchange, not income.
++  EMPREL       diagnostic only: employment-related cash benefits of government employees paid to HH.  Risk of double
++               counting the imputed part already inside private wages.
++  CAPXFER_NFC  sensitivity: as CAPXFER but all to NFC (excludes CAPXFER).
++Nothing here adds an order, a price or a GDP item.  Total government claims are unchanged: each leg is carved out of the
++UNID payment.  HH / NPISH / FIN capital-account receipts are kept out of the operating-cash gap (not income).
++"""
++import math
++import os
++
++ITEMS = ("SAIDX", "CAPXFER", "LAND", "EMPREL", "CAPXFER_NFC")
++# fiscal 2024, central + local, trillion yen (SNA GFS workbook rows 99..137)
++SA_CASH, SA_KIND, EMP = 10.1607, 4.1191, 2.1552
++SUBSIDY, ABROAD_F, ABROAD_I, RENT, CURRENT, CAPITAL, INSURANCE = 7.0667, .2459, .5, .4275, 10.7458, 4.3438, .0201
++OB = SA_CASH + SA_KIND + EMP
++OE = SUBSIDY + ABROAD_F + ABROAD_I + RENT + CURRENT + CAPITAL + INSURANCE
++# fiscal 2024 capital accounts (receipts of capital transfers; net land sales)
++CAP_RECEIVED = dict(NFC=4.531, FIN=.6973, HH=.9766, NPISH=.0195)
++LAND_SOLD = dict(HH=7.5754, FIN=.3198, NPISH=.4643)
++CAP_NAME = dict(NFC="m26b_capital_transfer_nfc", FIN="m26b_capacct_transfer_fin", HH="m26b_capacct_transfer_hh",
++                NPISH="m26b_capacct_transfer_npish")
++EXCLUDED_FROM_GAP = "m26b_capacct_"
++SOCIAL = "gov_social_assistance_cash_identified"
++PENDING = {}
++
++
++def links():
++    raw = os.getenv("SPE_M26B_LINK", "")
++    parts = tuple(p for p in raw.split(",") if p)
++    if any(p not in ITEMS for p in parts) or ("CAPXFER" in parts and "CAPXFER_NFC" in parts):
++        raise ValueError("SPE_M26B_LINK: " + raw)
++    return parts
++
++
++def put(year, rules, rebate):
++    external = [v for key, v in rules.items() if key != "SOCIAL_SECURITY"]
++    PENDING[year] = dict(
++        ob=math.fsum(v["other_benefits"] for v in external) - rebate,
++        oe=math.fsum(v["other_expense"] for v in external),
++        onf=math.fsum(max(v["other_nonfinancial"], 0.) for v in external))
++
++
++def wrap(identify):
++    """identify(year, amount) is the existing partial identification; returns the same kind of function."""
++    chosen = links()
++    if not chosen:
++        return identify
++
++    def identify_more(year, amount):
++        parts = identify(year, amount)
++        if year not in PENDING:
++            return parts
++        base = PENDING[year]
++        if "SAIDX" in chosen:
++            parts = [p for p in parts if p[1] != SOCIAL]
++            parts.append(("HH", SOCIAL, base["ob"] * SA_CASH / OB))
++        if "CAPXFER" in chosen or "CAPXFER_NFC" in chosen:
++            total = base["oe"] * CAPITAL / OE
++            if "CAPXFER_NFC" in chosen:
++                parts.append(("NFC", CAP_NAME["NFC"], total))
++            else:
++                whole = math.fsum(CAP_RECEIVED.values())
++                parts.extend((s, CAP_NAME[s], total * v / whole) for s, v in CAP_RECEIVED.items())
++        if "LAND" in chosen:
++            whole = math.fsum(LAND_SOLD.values())
++            parts.extend((s, "m26b_capacct_land_" + s.lower(), base["onf"] * v / whole) for s, v in LAND_SOLD.items())
++        if "EMPREL" in chosen:
++            parts.append(("HH", "m26b_employment_related_benefit_cash", base["ob"] * EMP / OB))
++        parts = [p for p in parts if p[2] > 0]
++        if math.fsum(p[2] for p in parts) > amount + 1e-9:
++            raise ValueError(("M26B legs exceed the unidentified outlay", year, amount, parts))
++        return parts
++
++    return identify_more
+diff -ruN -x __pycache__ a/M26C.py b/M26C.py
+--- a/M26C.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M26C.py	2027-01-02 20:57:18.837911730 +0900
+@@ -0,0 +1,119 @@
++"""SPE M-26c research module (not part of the formal engine).  Every switch unset = the base formulas, bit for bit.
++
++Research switches (default OFF, independent of each other)
++  SPE_M26C_EXPECT=1     expected demand:
++                          g_e(t) = w*g(t-1) + (1-w)*g_e(t-1)   (w = g_ema = 0.5; the base expression uses the same
++                                                               realised growth twice, so it does not smooth)
++                          the unmet demand passed to the investment rule is the part that lasted two years:
++                          min(unmet(t-1), unmet(t-2))
++  SPE_M26C_TARGET=<k>   target capital: the profit-side (user cost) target is set with an expected shortage premium
++                          mu = k * ln(1 + min(0.3, lasting unmet / capacity)),   v -> v * (1 + mu)
++                        k = expected annual relative price rise per unit of lasting excess demand.  Only the firm's
++                        investment decision changes; no price, order, loan or delivery is forced.
++
++Diagnostic shocks (never adoption candidates; first year = SPE_M26A_YEAR, default 2030)
++  SPE_M26C_LAB=<x>          labour input x (1+x), from the shock year on
++  SPE_M26C_PROBE_YEAR=<y>   first year of the existing household income probe (SPE_REAL_INCOME_PROBE, formal 2035)
++  SPE_M26C_PROBE_PERSIST=1  the probe is paid every year from that year on
++"""
++import os
++from math import isfinite, log
++
++CTX = {}
++BACKLOG_CAP = 0.3     # the same ceiling the existing backlog increment uses
++
++
++def _num(name, default, lo, hi):
++    raw = os.getenv(name, "")
++    if raw == "":
++        return default
++    value = float(raw)
++    if not isfinite(value) or not lo <= value <= hi:
++        raise ValueError((name, "out of range", value))
++    return value
++
++
++def _on(name):
++    raw = os.getenv(name, "")
++    if raw not in ("", "1"):
++        raise ValueError((name, "must be 1 or unset"))
++    return raw == "1"
++
++
++def expect_on():
++    return _on("SPE_M26C_EXPECT")
++
++
++def kappa():
++    return _num("SPE_M26C_TARGET", None, 0.0, 2.0)
++
++
++def active():
++    return expect_on() or kappa() is not None
++
++
++def _unmet(row):
++    if "research_desired_volume" not in row:
++        return 0.0
++    return max(0.0, float(row["research_desired_volume"]) - float(row["research_realized_volume"]))
++
++
++def open_year(year, annual):
++    CTX.clear()
++    one = _unmet(annual[-1])
++    two = _unmet(annual[-2]) if len(annual) >= 2 else 0.0
++    CTX.update(year=year, unmet_prior=one, lasting=min(one, two), capacity=float(annual[-1]["capacity"]))
++
++
++def growth(st, year, weight, previous):
++    if not expect_on():
++        return weight * st.get("g", 0.0) + (1 - weight) * previous
++    value = weight * st.get("g", 0.0) + (1 - weight) * st.get("ge_%d" % (year - 1), 0.0)
++    st["ge_%d" % year] = value          # keyed by year: repeated trials of one year give the same value
++    CTX["growth"] = value
++    return value
++
++
++def signal(value):
++    """Investment signal (realised, orders, prior capacity, net return, anchor return)."""
++    if value is None or not expect_on():
++        return value
++    return (value[0], value[0] + CTX["lasting"]) + tuple(value[2:])
++
++
++def premium():
++    k = kappa()
++    if k is None:
++        return 0.0
++    return k * log(1.0 + min(BACKLOG_CAP, CTX["lasting"] / CTX["capacity"]))
++
++
++def profit_target(capital, ratio, capacity, alpha):
++    mu = premium()
++    if mu:
++        ratio = ratio * (1.0 + mu)
++    return capital * (ratio * capacity / capital) ** (1.0 / (1.0 - alpha))
++
++
++def trace(row):
++    """Extra columns only when a switch is set (the base output layout is unchanged otherwise)."""
++    if active():
++        row.update(M26C_unmet_prior=CTX["unmet_prior"], M26C_lasting_unmet=CTX["lasting"],
++                   M26C_premium=premium(), M26C_expected_growth=CTX.get("growth", ""))
++    return row
++
++
++def labor(year, value):
++    x = _num("SPE_M26C_LAB", 0.0, -0.05, 0.05)
++    return value * (1.0 + x) if x and year >= int(_num("SPE_M26A_YEAR", 2030, 2027, 2055)) else value
++
++
++def probe_amount(year, amount):
++    first = int(_num("SPE_M26C_PROBE_YEAR", 2035, 2027, 2055))
++    return amount if (year >= first if _on("SPE_M26C_PROBE_PERSIST") else year == first) else 0.
++
++
++def probe(year, rules, adapter):
++    """The formal loop pays the probe only inside its 2035 branch; pay it in the other shock years here."""
++    if year != 2035 and os.getenv("SPE_REAL_INCOME_PROBE") and hasattr(adapter, "income_amount"):
++        rules["CENTRAL"]["other_benefits"] += adapter.income_amount(year)
+diff -ruN -x __pycache__ a/M26D.py b/M26D.py
+--- a/M26D.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M26D.py	2027-01-02 20:57:18.837920456 +0900
+@@ -0,0 +1,245 @@
++"""SPE M-26d research module (not part of the formal engine).  Every switch unset = the base formulas, bit for bit.
++
++Research switches (default OFF, independent of each other)
++  SPE_M26D_BACKLOG=<rho>    0..1.  Firm orders that were placed (funded) but not delivered are carried to the next
++                            year with share rho; 1-rho is cancelled.  Orders on the way are counted in the capital
++                            gap, so the same shortfall is not ordered twice:
++                              orders = max(0, (dep + phi*(target - K - B))*share + B)
++                            Nothing undelivered is capitalised.  Reconstruction keeps its own existing backlog.
++  SPE_M26D_WAGE=<lambda>    0..1.  Real wage premium from labour shortage, with error correction:
++                              w(t) = (1-psi)*w(t-1) + lambda*u(t)*R(t-1),   wage bill x exp(w(t))
++                            psi = SPE_M26D_WAGE_ECM (0.28: ESRI labour-share equation 89, converted to a year)
++                            R = lagged net return / anchor return, clipped to 0..1 (ability to pay, the factor the
++                            investment rule already uses).  SPE_M26D_WAGE_PROFIT=OFF sets R = 1 (diagnostic).
++  SPE_M26D_LABORSAVE=<theta> 0..2.  Labour-saving investment.  The firm wants to fill the share theta of the labour
++                            shortage, no further than the point where the marginal saving equals its user cost:
++                              phi* = min(theta*l, phimax*max(0, 1 - uc/(rho0*w_rel))),  l = (1+u)^((1-s)/0.65) - 1
++                              S*   = -(phimax*W/rho0)*ln(1 - phi*/phimax),     order = max(0, dS*S + 0.3*(S* - S))
++                            Orders are funded and rationed like other expansion orders.  From the year after
++                            delivery, effective labour is L*(1+phi(S)), phi(S) = phimax*(1 - exp(-rho0*S/(phimax*W))).
++                            The accounting stock of S stays inside total capital but is taken out of the capital
++                            term of the production function, so it is not counted twice.
++  SPE_M26D_LSPROD=OFF       diagnostic: the same orders, but no labour augmentation (S is ordinary capital).
++Parameters of labour saving (proxies, see the report): SPE_M26D_PHIMAX (0.10), SPE_M26D_RHO (0.30),
++SPE_M26D_DELTA_S (0.20).
++
++Labour shortage signal u: unmet demand that lasted two years, min(unmet(t-1), unmet(t-2)) / capacity(t-1), capped 0.3.
++It is a proxy: the model has no unemployment and labour is fully employed by construction.
++"""
++import os
++from math import exp, isfinite, log
++
++CAP = 0.3
++REAL_RATE = 0.02      # real financing cost in the user cost of labour-saving capital
++SPEED = 0.3           # adjustment speed of the labour-saving stock
++LABOUR_SHARE = 0.65
++STATE = {}            # year -> values at the start of that year (set when the previous year is accepted)
++CTX = {}
++
++
++def _num(name, default, lo, hi):
++    raw = os.getenv(name, "")
++    if raw == "":
++        return default
++    value = float(raw)
++    if not isfinite(value) or not lo <= value <= hi:
++        raise ValueError((name, "out of range", value))
++    return value
++
++
++def rho():
++    return _num("SPE_M26D_BACKLOG", None, 0.0, 1.0)
++
++
++def wage_coef():
++    return _num("SPE_M26D_WAGE", None, 0.0, 1.0)
++
++
++def theta():
++    return _num("SPE_M26D_LABORSAVE", None, 0.0, 2.0)
++
++
++def effect_on():
++    raw = os.getenv("SPE_M26D_LSPROD", "")
++    if raw not in ("", "OFF"):
++        raise ValueError("SPE_M26D_LSPROD must be OFF or unset")
++    return raw == ""
++
++
++def _choice(name, value):
++    raw = os.getenv(name, "")
++    if raw not in ("", value):
++        raise ValueError(name + " must be " + value + " or unset")
++    return raw == value
++
++
++def held_stock(st):
++    """Part of capital that is taken out of the capital term."""
++    if _choice("SPE_M26F_LSBOOK", "EFFECT"):
++        return min(st["s_eff"], st["s_acct"])
++    return st["s_acct"]
++
++
++def active():
++    return any(x is not None for x in (rho(), wage_coef(), theta()))
++
++
++def params():
++    return (_num("SPE_M26D_PHIMAX", 0.10, 0.01, 0.4), _num("SPE_M26D_RHO", 0.30, 0.05, 1.0),
++            _num("SPE_M26D_DELTA_S", 0.20, 0.02, 0.6))
++
++
++def start(year):
++    return STATE.setdefault(year, dict(backlog=0.0, s_eff=0.0, s_acct=0.0, wage=0.0))
++
++
++def _unmet(row):
++    if "research_desired_volume" not in row:
++        return 0.0
++    return max(0.0, float(row["research_desired_volume"]) - float(row["research_realized_volume"]))
++
++
++def ability_to_pay(annual):
++    raw = os.getenv("SPE_M26D_WAGE_PROFIT", "")
++    if raw not in ("", "OFF"):
++        raise ValueError("SPE_M26D_WAGE_PROFIT must be OFF or unset")
++    if raw == "OFF":
++        return 1.0
++    last, anchor = annual[-1], annual[0]
++    now = (last["os_nfc"] + last["os_fin"]) / (last["capital_open"] * last.get("capital_price", last["defl"]))
++    ref = (anchor["os_nfc"] + anchor["os_fin"]) / (anchor["capital_open"] * anchor["defl"])
++    return min(1.0, max(0.0, now / max(0.01, ref)))
++
++
++def augmentation(stock, base_output):
++    """phi(S): share by which effective labour is raised."""
++    phimax, rho0, _ = params()
++    work = LABOUR_SHARE * base_output
++    return phimax * (1.0 - exp(-rho0 * stock / (phimax * work)))
++
++
++def augment(year, market, kp, labour_exp, capital_exp):
++    """Factor on the market part of capacity (called by the production function at the start of a year)."""
++    if theta() is None or not effect_on():
++        return 1.0
++    st = start(year)
++    st["mbase"] = 580.0 * market
++    stock = st["s_eff"]
++    if _choice("SPE_M26F_LSLAG", "1"):
++        stock = STATE.get(year - 1, {}).get("s_eff", 0.0)
++    st["phi"] = augmentation(stock, 580.0 * market)
++    if not 0.0 <= st["s_acct"] < kp:
++        raise ValueError(("labour-saving stock outside productive capital", year, st["s_acct"], kp))
++    return (1.0 + st["phi"]) ** labour_exp * ((kp - held_stock(st)) / kp) ** capital_exp
++
++
++def open_year(year, annual, market_share_rent):
++    CTX.clear()
++    CTX.update(year=year)
++    if not active():
++        return
++    st = start(year)
++    one = _unmet(annual[-1])
++    two = _unmet(annual[-2]) if len(annual) >= 2 else 0.0
++    u = min(CAP, min(one, two) / float(annual[-1]["capacity"]))
++    CTX.update(unmet_prior=one, u=u)
++    lam = wage_coef()
++    if lam is not None:
++        psi = _num("SPE_M26D_WAGE_ECM", 0.28, 0.0, 1.0)
++        previous = STATE.get(year - 1, {}).get("wage", 0.0)
++        pay = ability_to_pay(annual)
++        st["wage"] = (1.0 - psi) * previous + lam * u * pay
++        CTX.update(ability_to_pay=pay)
++    th = theta()
++    if th is not None:
++        phimax, rho0, delta = params()
++        w_rel = 1.0
++        if len(annual) >= 2:
++            def factor(row):
++                wage = float(row["wage_bill"]) / (float(row["defl"]) * float(row["labor"]))
++                return wage / (float(row.get("capital_price", row["defl"])) / float(row["defl"]))
++            w_rel = factor(annual[-1]) / factor(annual[1])
++        gap = (1.0 + u) ** ((1.0 - market_share_rent) / LABOUR_SHARE) - 1.0
++        profitable = phimax * max(0.0, 1.0 - (delta + REAL_RATE) / (rho0 * w_rel))
++        target_phi = min(th * gap, profitable)
++        output_base = float(annual[-1]["real_gdp"])
++        if _choice("SPE_M26F_LSBASE", "MARKET"):
++            previous = STATE.get(year - 1, {}).get("mbase")
++            output_base = previous if previous is not None else output_base * (1.0 - market_share_rent)
++        work = LABOUR_SHARE * output_base
++        CTX.update(output_base=output_base)
++        target = -(phimax * work / rho0) * log(1.0 - target_phi / phimax)
++        CTX.update(w_rel=w_rel, labour_gap=gap, phi_profitable=profitable, phi_target=target_phi, s_target=target,
++                   s_order=max(0.0, delta * st["s_eff"] + SPEED * (target - st["s_eff"])))
++
++
++def productive(capital, depreciation, share, depreciation_rate):
++    """Take the labour-saving stock out of the capital the ordinary investment rule works on."""
++    if theta() is None or not effect_on():
++        return capital, depreciation
++    held = held_stock(start(CTX["year"]))
++    return capital - held, depreciation - depreciation_rate * held / share
++
++
++def on_order():
++    return start(CTX["year"])["backlog"] if rho() is not None else 0.0
++
++
++def labour_saving_order():
++    return CTX.get("s_order", 0.0) if theta() is not None else 0.0
++
++
++def note_expansion(ordinary, labour_saving):
++    if active():
++        CTX.update(exp_ordinary=ordinary, exp_ls=labour_saving)
++
++
++def wage_factor(year):
++    return exp(start(year)["wage"]) if wage_coef() is not None else 1.0
++
++
++def settle(year, row, ledger, depreciation_rate):
++    """Accepted year: split placed and delivered firm orders, roll the backlog and labour-saving stocks."""
++    if not active():
++        return
++    if ledger is None or ledger["year"] != year:
++        raise ValueError(("investment ledger row missing", year))
++    st = start(year)
++    price = float(ledger["investment_price"])
++    placed = float(ledger["firm_real_financed"])
++    delivered = float(ledger["firm_real_formation"])
++    order_p = float(row.get("RISK_private_recon_order_nominal", 0.0) or 0.0)
++    placed_rec = delivered_rec = 0.0
++    if order_p:
++        placed_rec = float(row["F_fin_repl"]) * order_p / float(row["F_repl_wanted"]) / price
++        delivered_rec = placed_rec * (delivered / placed if placed > 0 else 0.0)
++    expansion = float(row["F_fin_exp"]) / price
++    wanted_exp = CTX.get("exp_ordinary", 0.0) + CTX.get("exp_ls", 0.0)
++    placed_ls = expansion * CTX.get("exp_ls", 0.0) / wanted_exp if wanted_exp > 0 else 0.0
++    delivered_ls = placed_ls * (delivered / placed if placed > 0 else 0.0)
++    placed_ord = placed - placed_rec - placed_ls
++    delivered_ord = delivered - delivered_rec - delivered_ls
++    unfilled = max(0.0, placed_ord - delivered_ord)
++    if __import__("M26E").attrib():
++        fin_part = float(ledger["firm_fin_undelivered"]) / price * (placed_ord / placed if placed > 0 else 0.0)
++        row["M26E_backlog_excluded_fin"] = min(unfilled, fin_part)
++        unfilled -= row["M26E_backlog_excluded_fin"]
++    keep = rho()
++    nxt = start(year + 1)
++    nxt["backlog"] = keep * unfilled if keep is not None else 0.0
++    _, _, delta = params()
++    nxt["s_eff"] = st["s_eff"] * (1.0 - delta) + delivered_ls
++    nxt["s_acct"] = st["s_acct"] * (1.0 - depreciation_rate) + delivered_ls
++    wanted = (float(row["F_repl_wanted"]) + float(row["F_exp_wanted"])) / price
++    row.update(M26D_unmet_prior=CTX["unmet_prior"], M26D_shortage=CTX["u"],
++               M26D_backlog_open=st["backlog"], M26D_wanted_real=wanted, M26D_placed_real=placed,
++               M26D_unfunded_real=max(0.0, wanted - placed), M26D_delivered_real=delivered,
++               M26D_unfilled_ordinary=unfilled, M26D_backlog_carried=nxt["backlog"],
++               M26D_cancelled=unfilled - nxt["backlog"], M26D_reconstruction_placed=placed_rec,
++               M26D_ls_order=CTX.get("s_order", 0.0), M26D_ls_placed=placed_ls, M26D_ls_delivered=delivered_ls,
++               M26D_ls_target=CTX.get("s_target", 0.0), M26D_ls_stock=st["s_eff"], M26D_ls_book=st["s_acct"],
++               M26D_augmentation=st.get("phi", 0.0), M26D_phi_target=CTX.get("phi_target", 0.0),
++               M26D_phi_profitable=CTX.get("phi_profitable", 0.0), M26D_relative_wage=CTX.get("w_rel", 1.0),
++               M26D_wage_premium=st["wage"], M26D_ability_to_pay=CTX.get("ability_to_pay", 1.0))
++    if any(os.getenv(name) for name in ("SPE_M26F_LSBOOK", "SPE_M26F_LSBASE", "SPE_M26F_LSLAG")):
++        row.update(M26F_held_stock=held_stock(st), M26F_output_base=CTX.get("output_base", 0.0))
+diff -ruN -x __pycache__ a/M26E.py b/M26E.py
+--- a/M26E.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M26E.py	2027-01-02 20:57:18.837930456 +0900
+@@ -0,0 +1,92 @@
++"""SPE M-26e research module (not part of the formal engine).  Every switch unset = the M-26d stage behaviour.
++
++  SPE_M26E_FINLIQ=ON   the financial sector's unpaid current-year payments are funded, inside the year, by the existing
++                       conditional central-bank facility (SPE_CB_FACILITY=COND: secured by the bank's own government
++                       bonds at the same haircut, ceiling as a share of deposits, existing rate, repaid the next year).
++                       Only the shortage is drawn.  What the collateral or the ceiling does not cover stays unpaid.
++    SPE_M26E_FINCAP=<share of bank deposits>   sensitivity: ceiling of this settlement draw (default = facility ceiling)
++  SPE_M26E_INYEAR=ON   a business funding shortfall that the year-opening loan application did not foresee is also put to
++                       the existing bank screen (same approval rule, same limits; nothing is lent without approval).
++  SPE_M26E_ATTRIB=ON   undelivered investment billed to the financial sector is not carried into the business order
++                       backlog that the non-financial business funds (M-26d SPE_M26D_BACKLOG).
++
++Government and household payments are not connected to any new funding route.
++"""
++import os
++from math import fsum, isfinite
++
++
++def _on(name):
++    v = os.getenv("SPE_M26E_" + name, "")
++    if v not in ("", "ON"):
++        raise ValueError(("SPE_M26E_" + name, v))
++    return v == "ON"
++
++
++def finliq():
++    return _on("FINLIQ")
++
++
++def inyear():
++    return _on("INYEAR")
++
++
++def attrib():
++    return _on("ATTRIB")
++
++
++def active():
++    return finliq() or inyear() or attrib()
++
++
++def capacity(book, disposals):
++    """Room of the existing secured facility at settlement time (conservative: all maturities leave collateral)."""
++    import fin_sector as F
++    import NativeCBOps
++    if os.getenv("SPE_CB_FACILITY", "") != "COND" or os.getenv("SPE_CB_COLLATERAL", "") != "RETAINED":
++        raise ValueError("SPE_M26E_FINLIQ needs the existing conditional facility with retained collateral")
++    ceiling = float(os.getenv("SPE_M26E_FINCAP", "") or os.getenv("SPE_CB_CEILING", "") or .10)
++    if not (isfinite(ceiling) and 0. <= ceiling <= 1.):
++        raise ValueError(("SPE_M26E_FINCAP", ceiling))
++    collateral = NativeCBOps.HAIRCUT_RATIO * max(0., F.get(book, "BANK", "BOND", "A") - disposals)
++    limit = ceiling * max(0., F.get(book, "BANK", "DEP", "L"))
++    return collateral, limit
++
++
++def _flows(result):
++    out = fsum(a for _, p, q, _, a, _ in result["ledger"] if p == "FIN" and q != "FIN")
++    inc = fsum(paid for _, p, q, _, _, paid in result["ledger"] if q == "FIN" and p != "FIN")
++    short = fsum(line[5] for line in result["unpaid_lines"] if line[1] == "FIN")
++    return out, inc, short
++
++
++def fund(settle, closing, result, open_dep, book, disposals):
++    """settle(draw) re-runs the year's clearing with `draw` added to the financial sector's cash."""
++    collateral, limit = capacity(book, disposals)
++    cap = min(collateral, limit)
++    _, _, first = _flows(result)
++    draw = 0.
++    if first > 1e-9 and cap > 0.:
++        draw = min(first, cap)
++        closing, result = settle(draw)
++        out, inc, short = _flows(result)
++        if short <= 1e-9:   # borrow only what is needed once the counterparties have paid back into the sector
++            low = max(0., out - open_dep - inc)
++            if low < draw - 1e-9:
++                c2, r2 = settle(low)
++                if _flows(r2)[2] <= 1e-9:
++                    draw, closing, result = low, c2, r2
++        elif draw < cap:
++            draw = min(draw + short, cap)
++            closing, result = settle(draw)
++    result["m26e_finliq"] = dict(shortfall_unfunded=first, draw=draw, shortfall_after=_flows(result)[2],
++                                 collateral_room=collateral, ceiling_room=limit)
++    return closing, result
++
++
++def known_disposals(trial, ledger):
++    from NativeDebtRoll import SHARE, enabled
++    total = SHARE * ledger._open[("FIN", "BOND")][0] if enabled() else 0.
++    total += (getattr(trial, "f_repay_paid", {}) or {}).get("FIN", 0.)
++    total += (getattr(trial, "surplus_paid", {}) or {}).get("FIN", 0.)
++    return total
+diff -ruN -x __pycache__ a/M26G.py b/M26G.py
+--- a/M26G.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M26G.py	2027-01-02 20:57:18.837938267 +0900
+@@ -0,0 +1,87 @@
++"""SPE M-26g research module (not part of the formal engine).  Every switch unset = the base formulas, bit for bit.
++
++Research switches (default OFF, independent of each other)
++  SPE_M26G_TAXREAL=1   the household's consumption target is set from income measured at the consumer price, so a
++                       consumption-tax price change reaches the quantity bought:
++                           target(t) = apc * p(t) * sum_i w_i Y(t-i)/p(t-i),   p includes the consumer tax factor f
++                       and the extra "x f" of the base rule is dropped.
++  SPE_M26G_DEFLHIST=1  past cash income is converted to the current price level before it is averaged
++                       (p includes the GDP deflator d); without it the base averages nominal amounts of three years.
++With both on, p = d x f.  The weights (0.5, 0.3, 0.2), the propensity and the funding limits are unchanged.
++
++Diagnostic shocks (never adoption candidates; first year = SPE_M26A_YEAR, default 2030)
++  SPE_M26G_VATPROBE=<x>   consumption-tax rates + x (standard and food), from the shock year on (SQ / N3 runs)
++  SPE_M26G_COSTPROBE=<x>  external price shock: x added to the inflation input of the shock year only
++  SPE_M26G_WAGEPROBE=<x>  compensation x (1+x), from the shock year on
++"""
++import os
++from copy import deepcopy
++from math import isfinite
++
++
++def _on(name):
++    raw = os.getenv(name, "")
++    if raw not in ("", "1"):
++        raise ValueError((name, "must be 1 or unset"))
++    return raw == "1"
++
++
++def _num(name, lo, hi, default=0.0):
++    raw = os.getenv(name, "")
++    if raw == "":
++        return default
++    value = float(raw)
++    if not isfinite(value) or not lo <= value <= hi:
++        raise ValueError((name, "out of range", value))
++    return value
++
++
++def taxreal():
++    return _on("SPE_M26G_TAXREAL")
++
++
++def deflhist():
++    return _on("SPE_M26G_DEFLHIST")
++
++
++def active():
++    return taxreal() or deflhist()
++
++
++def price(deflator, factor):
++    """The price level used to compare incomes of different years under the switches that are on."""
++    value = (deflator if deflhist() else 1.0) * (factor if taxreal() else 1.0)
++    if not isfinite(value) or value <= 0.0:
++        raise ValueError(("M26G price", deflator, factor))
++    return value
++
++
++def permanent(state, current, level, weights, average):
++    """Average of cash income in constant prices, restated at this year's price level.  The history lives in the trial
++    copy of the household state, like the nominal history of the base rule."""
++    history = [current / level, *state.get("m26g_real_history", [])]
++    state["m26g_real_history"] = history[:len(weights)]
++    return level * average(history, weights)
++
++
++def _first():
++    return int(_num("SPE_M26A_YEAR", 2027, 2055, 2030))
++
++
++def rate_probe(year, rate):
++    x = _num("SPE_M26G_VATPROBE", -0.05, 0.05)
++    return rate + x if x and rate is not None and year >= _first() else rate
++
++
++def wage_probe(year):
++    x = _num("SPE_M26G_WAGEPROBE", -0.05, 0.05)
++    return 1.0 + x if x and year >= _first() else 1.0
++
++
++def cost_probe(options):
++    x = _num("SPE_M26G_COSTPROBE", -0.05, 0.05)
++    if not x:
++        return options
++    options = deepcopy(options)
++    options["inflation"][_first() - 2026] += x
++    return options
+diff -ruN -x __pycache__ a/M26H.py b/M26H.py
+--- a/M26H.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M26H.py	2027-01-02 20:57:18.837944327 +0900
+@@ -0,0 +1,43 @@
++"""SPE M-26h research switches for price formation (not part of the formal engine).  Every switch unset = the base
++formulas, bit for bit.  Both need SPE_STRUCT_PRICE (the research price path).
++
++  SPE_M26H_WAGEEXP=1   the wage contract expects last year's domestic inflation instead of a fixed 2 percent
++                       (from 2028; 2027 has no simulated previous year).  Only the wage reset factor changes; the
++                       funding price factor and the contract price stay on the fixed 2 percent.
++  SPE_M26H_SLACK=<k>   price response to unused capacity: -k * min(0.2, 1 - lagged utilisation) instead of -0.03 * ...
++                       (k equal to SPE_STRUCT_PRICE makes the response to demand symmetric).
++"""
++import math
++import os
++
++
++def wage_expectation():
++    v = os.getenv("SPE_M26H_WAGEEXP", "")
++    if v not in ("", "1"):
++        raise ValueError("SPE_M26H_WAGEEXP must be 1 or unset")
++    return v == "1"
++
++
++def slack():
++    v = os.getenv("SPE_M26H_SLACK", "")
++    if not v:
++        return None
++    k = float(v)
++    if not 0.0 <= k <= 0.5:
++        raise ValueError("SPE_M26H_SLACK out of range")
++    return k
++
++
++def active():
++    return wage_expectation() or slack() is not None
++
++
++def idle(base_term, utilisation):
++    k = slack()
++    return base_term if k is None else -k * min(.20, max(0.0, 1.0 - utilisation))
++
++
++def wage_contract(year, previous_price, previous_log_inflation, contract_price):
++    if wage_expectation() and year >= 2028:
++        return previous_price * math.exp(previous_log_inflation)
++    return contract_price
+diff -ruN -x __pycache__ a/M26I.py b/M26I.py
+--- a/M26I.py	1970-01-01 09:00:00.000000000 +0900
++++ b/M26I.py	2027-01-02 20:57:18.837950422 +0900
+@@ -0,0 +1,74 @@
++"""SPE M-26i research module (not part of the formal engine).  Every switch unset = the base formulas, bit for bit.
++
++  SPE_M26I_WEDGE_SUPPLY=1   The nominal supply envelope used by trade settlement includes the same consumer price
++                            wedge that the capacity ceiling already adds (M24ae).  No tolerance or check is changed.
++  SPE_M26I_REALUC=<w>       Target capital per unit of output reacts to the real user cost of capital:
++                              v -> v * (uc_ref / uc_t) ** w
++                              uc_t  = max(UC_FLOOR, loan rate - expected inflation + depreciation)
++                              pi_e(t) = 0.5 * pi(t-1) + 0.5 * pi_e(t-1),  pi_e(2027) = reference trend
++                            Only earlier accepted years are read.  Only the firm's investment decision changes.
++                            The loan rate stays fixed, so this is a sensitivity, not a rate model.
++  SPE_M26I_ALLOC=INVEST_FIRST
++                            Contrast: inside the rationed private pool, firm capital orders are filled first and
++                            consumption / housing share the remainder.  Total private delivery is unchanged.
++"""
++import os
++from math import isfinite
++
++LOAN_RATE = 0.0061      # model loan rate (fixed in the base)
++TREND = 0.018           # reference deflator trend
++DEPRECIATION = 0.0735   # same value as the M25C reference user cost
++UC_REF = LOAN_RATE - TREND + DEPRECIATION
++UC_FLOOR = 0.02         # declared lower bound; hits are recorded
++CTX = {}
++
++
++def realuc():
++    raw = os.getenv("SPE_M26I_REALUC", "")
++    if raw == "":
++        return None
++    w = float(raw)
++    if not isfinite(w) or not 0.0 < w <= 1.0:
++        raise ValueError(("SPE_M26I_REALUC out of range", w))
++    return w
++
++
++def invest_first():
++    raw = os.getenv("SPE_M26I_ALLOC", "")
++    if raw not in ("", "INVEST_FIRST"):
++        raise ValueError("SPE_M26I_ALLOC must be INVEST_FIRST or unset")
++    return raw == "INVEST_FIRST"
++
++
++def wedge_supply():
++    raw = os.getenv("SPE_M26I_WEDGE_SUPPLY", "")
++    if raw not in ("", "1"):
++        raise ValueError("SPE_M26I_WEDGE_SUPPLY must be 1 or unset")
++    return raw == "1"
++
++
++def open_year(year, annual):
++    CTX.clear()
++    if realuc() is None:
++        return
++    series = [float(a["defl"]) for a in annual if "defl" in a]
++    expected = TREND
++    for before, after in zip(series, series[1:]):
++        expected = 0.5 * (after / before - 1.0) + 0.5 * expected
++    CTX.update(year=year, pi_e=expected, uc=max(UC_FLOOR, LOAN_RATE - expected + DEPRECIATION),
++               floor=int(LOAN_RATE - expected + DEPRECIATION < UC_FLOOR), observations=len(series))
++
++
++def target_ratio(v):
++    w = realuc()
++    if w is None:
++        return v
++    CTX["multiplier"] = (UC_REF / CTX["uc"]) ** w
++    return v * CTX["multiplier"]
++
++
++def trace(row):
++    if realuc() is not None:
++        row.update(M26I_pi_expected=CTX["pi_e"], M26I_user_cost=CTX["uc"], M26I_uc_floor_hit=CTX["floor"],
++                   M26I_ratio_multiplier=CTX["multiplier"], M26I_price_observations=CTX["observations"])
++    return row
+diff -ruN -x __pycache__ a/NativeCBOps.py b/NativeCBOps.py
+--- a/NativeCBOps.py	2027-01-02 20:57:18.829957775 +0900
++++ b/NativeCBOps.py	2027-01-02 20:57:18.837957723 +0900
+@@ -53,6 +53,12 @@
+     draw = min(need, collateral) if facility else 0.
+     if conditional:
+         draw = min(draw, limit) if solvent else 0.
++    settle = x.get("m26e_settle_draw", 0.)
++    if settle:
++        if not (facility and conditional and solvent) or settle > collateral + 1e-8:
++            raise ValueError(("M-26e settlement draw outside the facility rules", settle, collateral, solvent))
++        draw = settle + min(need, max(0., min(collateral, limit) - settle))
++        extra["cb_settlement_draw"] = settle
+     bought = min(need, holdings, PURCHASE_CAP) if purchase else 0.
+     operations = []
+     if facility:
+diff -ruN -x __pycache__ a/NativeCredit.py b/NativeCredit.py
+--- a/NativeCredit.py	2027-01-02 20:57:18.830011829 +0900
++++ b/NativeCredit.py	2027-01-02 20:57:18.837967371 +0900
+@@ -312,18 +312,28 @@
+             disposals += choice["sold_actual"]
+             disposals += (getattr(trial, "f_repay_paid", {}) or {}).get("FIN", 0.)
+             disposals += (getattr(trial, "surplus_paid", {}) or {}).get("FIN", 0.)
++        if "m26e_finliq" in trial.cash_result:
++            x["m26e_settle_draw"] = trial.cash_result["m26e_finliq"]["draw"]
+         operations, cb = NativeCBOps.plan(x, choice, session.p, base, probe, trial.fin_sector_book, disposals)
+         x["cash_net_fin"] += sum(value for _, value in operations)
+         x["retention_fin"] -= cb["cb_interest"]
+     import NativePayPolicy   # M24x (default OFF): no new NFC credit to a borrower in arrears
+     if NativePayPolicy.arrears_stop(base.get("arrears_nfc", 0.)):
+         x["demand_nfc"] = 0.
++    if __import__("M25B").new_mode():
++        x["m25b_group_funds"] = {g: row["M25B_%s_repay_funds" % g] for g in ("D", "S")}
++    m25b_cap = None   # M-25b: when a group cannot cover its own instalments, the rest stays overdue
++    if row.get("M25B_repay_shortfall", 0.) > 1e-9:
++        m25b_cap = max(0., row["M25B_repay_funds"])
++        x["nfc_funds"] = min(x["nfc_funds"], m25b_cap)
+     screen, _ = step(dict(x, **choice), session.p, base)
+     if choice:
+         trial.cash_result["credit_choice"] = screen["choice"]
+     execution = dict(x, demand_hh=row["credit_draw_hh"], demand_nfc=row["credit_draw_nfc"])
+     outcome = session.trial(year, execution)
+     result = dict(year=year, **outcome)
++    if m25b_cap is not None:
++        result["m25b_funds_cap"] = m25b_cap
+     result.update(demand_hh=x["demand_hh"], demand_nfc=x["demand_nfc"],
+                   approved_hh=screen["approved_hh"], approved_nfc=screen["approved_nfc"],
+                   approved_total=screen["approved_total"], rejected=screen["rejected"],
+@@ -370,6 +380,17 @@
+         # Cash before this year's dividends and ROW bond purchase (the purchase is made from what is left).
+         acquisition = trial.cash_result.get("row_funding", {}).get("fin_issue", 0.)
+         own_cash = trial.cash_state["dep"]["FIN"] + dividend_cash + acquisition
++        if os.getenv("SPE_M25E_DIVSOLVE") == "1":
++            # The FIN bid for the ROW security is set aside before settlement, so it is not cash that
++            # dividends can use; claims rationed in this trial must be paid before the boundary.
++            from Enterprise import KEY as dividend_item
++            short = math.fsum(a - p for _, payer, _, item, a, p in trial.cash_result["ledger"]
++                              if payer == "FIN" and item != dividend_item)
++            own_cash = trial.cash_state["dep"]["FIN"] + dividend_cash - short
++            result.update(fin_dividend_boundary_short=short, fin_dividend_reserved_excluded=acquisition)
++        if "m26e_finliq" in trial.cash_result:
++            own_cash -= trial.cash_result["m26e_finliq"]["draw"]
++            result["fin_cash_borrowed_excluded"] = trial.cash_result["m26e_finliq"]["draw"]
+         dividend_limit = min(dividend_limit, max(0., own_cash))
+         result.update(fin_cash_before_dividend=own_cash, fin_dividend_rule_limit=outcome["dividend_limit"],
+                       fin_dividend_cash_limit=dividend_limit,
+diff -ruN -x __pycache__ a/NativeHousehold.py b/NativeHousehold.py
+--- a/NativeHousehold.py	2027-01-02 20:57:18.830130796 +0900
++++ b/NativeHousehold.py	2027-01-02 20:57:18.837979917 +0900
+@@ -8,10 +8,13 @@
+ P = json.loads(Path(__file__).with_name("Household_Parameters.json").read_text())
+ 
+ 
+-def consumption(st, current, old_cash, cash_deposits, commitments, apc, holdings):
++def consumption(st, current, old_cash, cash_deposits, commitments, apc, holdings, level=None):
+     history = [cash_income({"business_cash": current}), *st.get("hh_cash_history", [])]
+     st["hh_cash_history"] = history[:len(P["weights_recent_first"])]
+     income = permanent_income(history, P["weights_recent_first"])
++    if level is not None:   # M-26g (default OFF)
++        import M26G
++        income = M26G.permanent(st, history[0], level, P["weights_recent_first"], permanent_income)
+     target = apc * max(0., income)
+     split = funds_split(cash_deposits, target, P["living_months"], P["precaution_factor"])
+     sale = bond_sale(target, holdings, P["unidentified_sale_buyer_cash"], 1.)
+diff -ruN -x __pycache__ a/StagedNFC.py b/StagedNFC.py
+--- a/StagedNFC.py	2027-01-02 20:57:18.830525305 +0900
++++ b/StagedNFC.py	2027-01-02 20:57:18.837986103 +0900
+@@ -14,6 +14,8 @@
+     if not all(isfinite(x) for x in (*history, maintenance, expansion, legacy)):
+         return None
+     expected = expected_cash(history, None, rule)
++    own_factor = __import__("M26A").factor("OWNCASH")  # the ex-ante application sees the same removal
++    opening, expected = opening * own_factor, expected * own_factor
+     import os
+     restricted_ = max(0., opening - floor) if os.getenv("SPE_DIAG_LIQUIDITY") else 0.
+     return fund_chain(opening=opening, restricted=restricted_, floor=floor, commitments=scheduled,
+@@ -27,6 +29,8 @@
+         return current, current["credit_request"]
+     request = opening_plan["credit_request"]
+     approval = inputs["approval"]
++    if __import__("M26E").inyear():
++        request = max(request, current["credit_request"])
+     effective = min(approval, request, current["credit_request"])
+     return {**current, "investment_budget": current["investment_self_funds"] +
+             inputs["legacy_room"] + effective, "usable_new_approval": effective}, request
+diff -ruN -x __pycache__ a/StructPrice.py b/StructPrice.py
+--- a/StructPrice.py	2027-01-02 20:57:18.830535702 +0900
++++ b/StructPrice.py	2027-01-02 20:57:18.837992036 +0900
+@@ -3,6 +3,7 @@
+ import os
+ 
+ from Price import DomesticPricePath
++import M26H
+ 
+ 
+ class StructPricePath(DomesticPricePath):
+@@ -21,7 +22,10 @@
+             return state
+         gap = max(0.0, self.signed_gap)
+         demand = self.kappa * min(.30, gap)
+-        domestic = state["domestic_log_inflation"] - state["demand_log_inflation"] + demand
++        idle = M26H.idle(state["idle_log_inflation"], self.utilization)
++        idle_change = idle - state["idle_log_inflation"]
++        state["idle_log_inflation"] = idle
++        domestic = state["domestic_log_inflation"] - state["demand_log_inflation"] + demand + idle_change
+         if os.getenv("SPE_FX_PPP") or os.getenv("SPE_FX_BOP"):
+             import ExternalGov as EG
+             change = EG.fx_step(year, inertia_prev, math.log1p(self.reference))
+@@ -32,11 +36,12 @@
+         current = prev * math.exp(rate)
+         relative = state["contract_price"] / current
+         # extra inflation relative to the engine's rule, including its own inertia carry-over (applied to capital goods too)
+-        extra = demand - state["demand_log_inflation"] + .25 * self.previous_extra
++        extra = demand - state["demand_log_inflation"] + idle_change + .25 * self.previous_extra
+         self.previous_extra = extra
++        wage_relative = M26H.wage_contract(year, prev, inertia_prev, state["contract_price"]) / current
+         state.update(adjusted_deflator=current, demand_log_inflation=demand, domestic_log_inflation=domestic,
+                      shock_log_inflation=shock_log, log_inflation=rate, consumption_price=current, investment_price=current,
+-                     recovery_price=current, wage_reset_factor=relative ** .5 if self.real_feedback else 1.0,
++                     recovery_price=current, wage_reset_factor=wage_relative ** .5 if self.real_feedback else 1.0,
+                      finance_price_factor=(1.0 + relative) * .5 if self.real_feedback else 1.0, struct_extra_log=extra)
+         self.price = current
+         self.previous_inflation = rate
+diff -ruN -x __pycache__ a/credit_engine.py b/credit_engine.py
+--- a/credit_engine.py	2027-01-02 20:57:18.830678255 +0900
++++ b/credit_engine.py	2027-01-02 20:57:18.837999009 +0900
+@@ -20,7 +20,7 @@
+ def cohort_new():
+     return dict(cohorts=[])          # list of dict(year, principal, paid, term, due_paid_to_date)
+ 
+-def cohort_step(state, year, draw, funds, term=5, lgd=0.5):
++def cohort_step(state, year, draw, funds, term=5, lgd=0.5, group_funds=None):
+     """Contractual schedule: a cohort drawn in year y owes principal/term in each of y+1..y+term.
+     Past-due amounts are carried (never cancelled) and served first-in-first-out before current instalments."""
+     st = deepcopy(state)
+@@ -29,13 +29,31 @@
+     due_now = 0.0
+     past_due = {c["year"]: max(0.,c.get("due_cum",0.)-c["paid"]) for c in st["cohorts"]}
+     for c in st["cohorts"]:
+-        k = year - c["year"]
+-        inst = c["principal"] / term if 1 <= k <= term else 0.0
++        k = year - c.get("vintage", c["year"])                      # M-25b follow-up: owner-tagged contracts
++        n = c.get("term", term)
++        inst = c["principal"] / n if 1 <= k <= n and not c.get("flat") else 0.0
++        if c.get("adj"):                                            # term extension: moves instalments, forgives nothing
++            inst += c["adj"].get(year, 0.0)
+         c["due_cum"] = c.get("due_cum", 0.0) + inst
+         due_now += inst
+     total_due_unpaid = sum(max(0.0, c["due_cum"] - c["paid"]) for c in st["cohorts"])
+     paid = min(total_due_unpaid, funds); rem = paid
+     ordered = sorted(st["cohorts"], key=lambda c: c["year"])
++    if group_funds:   # each group serves its own contracts from its own money (scaled if the engine limit is lower)
++        total = sum(group_funds.values())
++        scale = min(1.0, max(0.0, funds) / total) if total > 0 else 0.0
++        paid = 0.0
++        for g, value in sorted(group_funds.items()):
++            rem = value * scale
++            for prior_only in (True,False):
++                for c in ordered:
++                    if c.get("g", "D") == g:
++                        owe = past_due[c["year"]] if prior_only else max(0.0,c["due_cum"]-c["paid"])
++                        applied = min(owe, rem)
++                        c["paid"] += applied
++                        rem -= applied
++                        paid += applied
++        ordered = []
+     for prior_only in (True,False):
+         for c in ordered:
+             owe = past_due[c["year"]] if prior_only else max(0.0,c["due_cum"]-c["paid"])
+diff -ruN -x __pycache__ a/fin_credit.py b/fin_credit.py
+--- a/fin_credit.py	2027-01-02 20:57:18.830799859 +0900
++++ b/fin_credit.py	2027-01-02 20:57:18.838007845 +0900
+@@ -45,7 +45,8 @@
+             from credit_engine import cohort_new, cohort_step
+             contractual, state = cohort_step(
+                 s.get("cohorts_" + sector, cohort_new()), x["cohort_year"], 0.,
+-                x[sector + "_funds"], int(p["maturity"]), p["loss_given_arrears"])
++                x[sector + "_funds"], m25a_term(sector, p), p["loss_given_arrears"],
++                group_funds=x.get("m25b_group_funds") if sector == "nfc" else None)
+             s["cohorts_" + sector] = state
+             contracts[sector] = contractual["paid"], contractual["arrears_close"], contractual["instalment_due"]
+         else:
+@@ -65,7 +66,7 @@
+         provision = effect["provision_change"]
+         equity_screen = effect["equity_after"]
+     else:
+-        provision = p["loss_given_arrears"] * new_arrears
++        provision = p["loss_given_arrears"] * (new_arrears + s.get("m25b_new_arrears", 0.))   # M-25b legacy arrears (0 when OFF)
+         s["provision"] += provision
+         equity_screen = s["equity"] - provision
+     # screening
+@@ -220,3 +221,11 @@
+         if y in self.hist: raise RuntimeError("duplicate commit year %s" % y)
+         self.hist[y] = o; self.s = s2; self._t = None; return o
+     def discard(self): self._t = None
++
++
++def m25a_term(sector, p):
++    """M-25a: new household mortgages repay over SPE_M25A_HH_TERM years; unchanged when the switch is unset."""
++    import os
++    if sector == "hh" and float(os.getenv("SPE_M25A_HH_MORTGAGE", "0") or 0):
++        return int(os.getenv("SPE_M25A_HH_TERM", "25"))
++    return int(p["maturity"])
+diff -ruN -x __pycache__ a/tax_policy.py b/tax_policy.py
+--- a/tax_policy.py	2027-01-02 20:57:18.831062800 +0900
++++ b/tax_policy.py	2027-01-02 20:57:18.838019709 +0900
+@@ -119,6 +119,10 @@
+     return executed_rate
+ 
+ def rate_policy(policy, year, cat, n3_executed=None):
++    import M26G   # diagnostic rate probe, default OFF
++    return M26G.rate_probe(year, _rate_policy(policy, year, cat, n3_executed))
++
++def _rate_policy(policy, year, cat, n3_executed=None):
+     if policy == "SQ": return rate_sq(year, cat)
+     if policy == "F": return rate_f(year, cat)
+     if policy == "N3": return rate_n3(year, cat, rate_n3_planned(year) if n3_executed is None else n3_executed)

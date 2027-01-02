@@ -1,0 +1,11 @@
+--- stage_int/AgentYear.py	2027-01-02 20:36:43.508967526 +0900
++++ stage_j/AgentYear.py	2027-01-02 20:53:26.465206104 +0900
+@@ -1401,7 +1401,7 @@
+             M25C.open_year(year, caprow, recovery.backlog() if recovery else 0., annual)
+             __import__("M26C").open_year(year, annual)
+             __import__("M26I").open_year(year, annual)
+-            __import__("M26D").open_year(year, annual, M25E.CTX["s0"])
++            __import__("M26D").open_year(year, annual, M25E.CTX.get("s0"))
+             investment_signal = None
+             if float(os.getenv("SPE_DEMAND_INVESTMENT_WEIGHT", "0")):
+                 prior = annual[-1]

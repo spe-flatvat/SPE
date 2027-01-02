@@ -1,0 +1,223 @@
+diff -ruN -x __pycache__ stage_d/AgentYear.py stage_e/AgentYear.py
+--- stage_d/AgentYear.py	2027-01-02 14:40:34.217237624 +0900
++++ stage_e/AgentYear.py	2027-01-02 14:48:55.344441258 +0900
+@@ -648,7 +648,10 @@
+         ledger, opening, row["gdp_nominal"], getattr(trial, "patient_claim", None),
+         row.get("os_nfc",0.)+row.get("os_fin",0.)-float(trial.N.loc[year,"corporate_tax"]),
+         row.get("os_nfc",0.)+row.get("os_fin",0.), basis, mode, getattr(trial, "fin_dividend_limit", None), external_config, getattr(trial,"anchor_formation",None) if year==2026 else None,
+-        pension_draw, pension_drawn, pension_forgone, getattr(trial,"ss_finance",None), fund_quote)
++        pension_draw, pension_drawn, pension_forgone, getattr(trial,"ss_finance",None), fund_quote,
++        m26e=(trial.fin_sector_book, __import__("M26E").known_disposals(trial, ledger)) if __import__("M26E").finliq() and getattr(trial,"fin_sector_book",None) is not None else None)
++    if __import__("M26E").finliq() and "m26e_finliq" in trial.cash_result:
++        row.update({"M26E_fin_"+key:value for key,value in trial.cash_result["m26e_finliq"].items()})
+     if getattr(trial,"fin_sector_book",None) is not None:
+         from NativeSector import coupon_allocation
+         trial.cash_result["sector_coupon"]=coupon_allocation(
+@@ -2497,6 +2500,9 @@
+                     firm_invoices_cash=firm_cash, firm_invoices_credit=firm_credit,
+                     firm_nominal_identified_undelivered=firm_cut, firm_real_formation=firm_real,
+                     **split))
++                if __import__("M26E").active():
++                    investment_rows[-1].update(firm_fin_undelivered=math.fsum(v["identified_unfulfilled"]+v["supply_short"] for v in firm_capex if v["payer"]=="FIN"),
++                        firm_nfc_undelivered=math.fsum(v["identified_unfulfilled"]+v["supply_short"] for v in firm_capex if v["payer"]=="NFC"))
+             if diagnostic.mode:
+                 nominal_formation = invest * d
+                 formed, capital_price = diagnostic.formation(year,nominal_formation,d)
+diff -ruN -x __pycache__ stage_d/CashBridge.py stage_e/CashBridge.py
+--- stage_d/CashBridge.py	2027-01-02 14:40:34.191774866 +0900
++++ stage_e/CashBridge.py	2027-01-02 14:48:55.342863911 +0900
+@@ -48,7 +48,7 @@
+     return out
+ 
+ 
+-def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None, anchor_formation=None, pension_draw=0., pension_drawn=0., pension_forgone=0., ss_finance=None, fund_quote=None):
++def cash_trial(ledger, opening, nominal, patient_claim=None, domestic_profit=None, os_total=0., enterprise_basis=None, enterprise_mode="", fin_dividend_limit=None, external_config=None, anchor_formation=None, pension_draw=0., pension_drawn=0., pension_forgone=0., ss_finance=None, fund_quote=None, m26e=None):
+     year = ledger.year
+     claims = [(p, q, item, value) for y, p, q, item, value in ledger.flows
+               if y == year and p != q]
+@@ -221,6 +221,16 @@
+         opening_for_settlement, year, claims_for_settlement, financing_for_settlement, options, SHARES,
+         noncash,
+         M26B.wrap(unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332)))
++    m26e_draw = 0.
++    if m26e is not None and year > 2026:
++        import M26E
++        def _m26e_settle(draw):
++            f = dict(financing_for_settlement)
++            f["FIN"] = f.get("FIN", 0.) + draw
++            return settlement(opening_for_settlement, year, claims_for_settlement, f, options, SHARES, noncash,
++                              M26B.wrap(unid_ident_factory({year: nominal}, 642.4147, 10.1608, .5126 + .2332)))
++        closing, result = M26E.fund(_m26e_settle, closing, result, opening_for_settlement["dep"].get("FIN", 0.), *m26e)
++        m26e_draw = result["m26e_finliq"]["draw"]
+     if booking:
+         before = closing["dep"]["NFC"]
+         closing["dep"]["NFC"] = before - principal_after
+@@ -287,6 +297,8 @@
+         if plan["unabsorbed"]>1e-12:
+             cf_financing=dict(financing)
+             cf_financing["GOV"]+=plan["unabsorbed"]
++            if m26e_draw:
++                cf_financing["FIN"]=cf_financing.get("FIN",0.)+m26e_draw
+             _, funded = settlement(opening_for_settlement,year,claims_for_settlement,cf_financing,options,SHARES,noncash,
+                 M26B.wrap(unid_ident_factory({year:nominal},642.4147,10.1608,.5126+.2332)))
+             closure_trace = tagged_gap(result,funded)
+diff -ruN -x __pycache__ stage_d/M26D.py stage_e/M26D.py
+--- stage_d/M26D.py	2027-01-02 14:40:34.214323311 +0900
++++ stage_e/M26D.py	2027-01-02 14:48:55.344515872 +0900
+@@ -197,6 +197,10 @@
+     placed_ord = placed - placed_rec - placed_ls
+     delivered_ord = delivered - delivered_rec - delivered_ls
+     unfilled = max(0.0, placed_ord - delivered_ord)
++    if __import__("M26E").attrib():
++        fin_part = float(ledger["firm_fin_undelivered"]) / price * (placed_ord / placed if placed > 0 else 0.0)
++        row["M26E_backlog_excluded_fin"] = min(unfilled, fin_part)
++        unfilled -= row["M26E_backlog_excluded_fin"]
+     keep = rho()
+     nxt = start(year + 1)
+     nxt["backlog"] = keep * unfilled if keep is not None else 0.0
+diff -ruN -x __pycache__ stage_d/M26E.py stage_e/M26E.py
+--- stage_d/M26E.py	1970-01-01 09:00:00.000000000 +0900
++++ stage_e/M26E.py	2027-01-02 14:48:55.343814191 +0900
+@@ -0,0 +1,92 @@
++"""SPE M-26e research module (not part of the formal engine).  Every switch unset = the M-26d stage behaviour.
++
++  SPE_M26E_FINLIQ=ON   the financial sector's unpaid current-year payments are funded, inside the year, by the existing
++                       conditional central-bank facility (SPE_CB_FACILITY=COND: secured by the bank's own government
++                       bonds at the same haircut, ceiling as a share of deposits, existing rate, repaid the next year).
++                       Only the shortage is drawn.  What the collateral or the ceiling does not cover stays unpaid.
++    SPE_M26E_FINCAP=<share of bank deposits>   sensitivity: ceiling of this settlement draw (default = facility ceiling)
++  SPE_M26E_INYEAR=ON   a business funding shortfall that the year-opening loan application did not foresee is also put to
++                       the existing bank screen (same approval rule, same limits; nothing is lent without approval).
++  SPE_M26E_ATTRIB=ON   undelivered investment billed to the financial sector is not carried into the business order
++                       backlog that the non-financial business funds (M-26d SPE_M26D_BACKLOG).
++
++Government and household payments are not connected to any new funding route.
++"""
++import os
++from math import fsum, isfinite
++
++
++def _on(name):
++    v = os.getenv("SPE_M26E_" + name, "")
++    if v not in ("", "ON"):
++        raise ValueError(("SPE_M26E_" + name, v))
++    return v == "ON"
++
++
++def finliq():
++    return _on("FINLIQ")
++
++
++def inyear():
++    return _on("INYEAR")
++
++
++def attrib():
++    return _on("ATTRIB")
++
++
++def active():
++    return finliq() or inyear() or attrib()
++
++
++def capacity(book, disposals):
++    """Room of the existing secured facility at settlement time (conservative: all maturities leave collateral)."""
++    import fin_sector as F
++    import NativeCBOps
++    if os.getenv("SPE_CB_FACILITY", "") != "COND" or os.getenv("SPE_CB_COLLATERAL", "") != "RETAINED":
++        raise ValueError("SPE_M26E_FINLIQ needs the existing conditional facility with retained collateral")
++    ceiling = float(os.getenv("SPE_M26E_FINCAP", "") or os.getenv("SPE_CB_CEILING", "") or .10)
++    if not (isfinite(ceiling) and 0. <= ceiling <= 1.):
++        raise ValueError(("SPE_M26E_FINCAP", ceiling))
++    collateral = NativeCBOps.HAIRCUT_RATIO * max(0., F.get(book, "BANK", "BOND", "A") - disposals)
++    limit = ceiling * max(0., F.get(book, "BANK", "DEP", "L"))
++    return collateral, limit
++
++
++def _flows(result):
++    out = fsum(a for _, p, q, _, a, _ in result["ledger"] if p == "FIN" and q != "FIN")
++    inc = fsum(paid for _, p, q, _, _, paid in result["ledger"] if q == "FIN" and p != "FIN")
++    short = fsum(line[5] for line in result["unpaid_lines"] if line[1] == "FIN")
++    return out, inc, short
++
++
++def fund(settle, closing, result, open_dep, book, disposals):
++    """settle(draw) re-runs the year's clearing with `draw` added to the financial sector's cash."""
++    collateral, limit = capacity(book, disposals)
++    cap = min(collateral, limit)
++    _, _, first = _flows(result)
++    draw = 0.
++    if first > 1e-9 and cap > 0.:
++        draw = min(first, cap)
++        closing, result = settle(draw)
++        out, inc, short = _flows(result)
++        if short <= 1e-9:   # borrow only what is needed once the counterparties have paid back into the sector
++            low = max(0., out - open_dep - inc)
++            if low < draw - 1e-9:
++                c2, r2 = settle(low)
++                if _flows(r2)[2] <= 1e-9:
++                    draw, closing, result = low, c2, r2
++        elif draw < cap:
++            draw = min(draw + short, cap)
++            closing, result = settle(draw)
++    result["m26e_finliq"] = dict(shortfall_unfunded=first, draw=draw, shortfall_after=_flows(result)[2],
++                                 collateral_room=collateral, ceiling_room=limit)
++    return closing, result
++
++
++def known_disposals(trial, ledger):
++    from NativeDebtRoll import SHARE, enabled
++    total = SHARE * ledger._open[("FIN", "BOND")][0] if enabled() else 0.
++    total += (getattr(trial, "f_repay_paid", {}) or {}).get("FIN", 0.)
++    total += (getattr(trial, "surplus_paid", {}) or {}).get("FIN", 0.)
++    return total
+diff -ruN -x __pycache__ stage_d/NativeCBOps.py stage_e/NativeCBOps.py
+--- stage_d/NativeCBOps.py	2027-01-02 14:40:34.192017387 +0900
++++ stage_e/NativeCBOps.py	2027-01-02 14:48:55.344005784 +0900
+@@ -53,6 +53,12 @@
+     draw = min(need, collateral) if facility else 0.
+     if conditional:
+         draw = min(draw, limit) if solvent else 0.
++    settle = x.get("m26e_settle_draw", 0.)
++    if settle:
++        if not (facility and conditional and solvent) or settle > collateral + 1e-8:
++            raise ValueError(("M-26e settlement draw outside the facility rules", settle, collateral, solvent))
++        draw = settle + min(need, max(0., min(collateral, limit) - settle))
++        extra["cb_settlement_draw"] = settle
+     bought = min(need, holdings, PURCHASE_CAP) if purchase else 0.
+     operations = []
+     if facility:
+diff -ruN -x __pycache__ stage_d/NativeCredit.py stage_e/NativeCredit.py
+--- stage_d/NativeCredit.py	2027-01-02 14:40:34.192057063 +0900
++++ stage_e/NativeCredit.py	2027-01-02 14:48:55.344564874 +0900
+@@ -312,6 +312,8 @@
+             disposals += choice["sold_actual"]
+             disposals += (getattr(trial, "f_repay_paid", {}) or {}).get("FIN", 0.)
+             disposals += (getattr(trial, "surplus_paid", {}) or {}).get("FIN", 0.)
++        if "m26e_finliq" in trial.cash_result:
++            x["m26e_settle_draw"] = trial.cash_result["m26e_finliq"]["draw"]
+         operations, cb = NativeCBOps.plan(x, choice, session.p, base, probe, trial.fin_sector_book, disposals)
+         x["cash_net_fin"] += sum(value for _, value in operations)
+         x["retention_fin"] -= cb["cb_interest"]
+@@ -386,6 +388,9 @@
+                               if payer == "FIN" and item != dividend_item)
+             own_cash = trial.cash_state["dep"]["FIN"] + dividend_cash - short
+             result.update(fin_dividend_boundary_short=short, fin_dividend_reserved_excluded=acquisition)
++        if "m26e_finliq" in trial.cash_result:
++            own_cash -= trial.cash_result["m26e_finliq"]["draw"]
++            result["fin_cash_borrowed_excluded"] = trial.cash_result["m26e_finliq"]["draw"]
+         dividend_limit = min(dividend_limit, max(0., own_cash))
+         result.update(fin_cash_before_dividend=own_cash, fin_dividend_rule_limit=outcome["dividend_limit"],
+                       fin_dividend_cash_limit=dividend_limit,
+diff -ruN -x __pycache__ stage_d/StagedNFC.py stage_e/StagedNFC.py
+--- stage_d/StagedNFC.py	2027-01-02 14:40:34.192410018 +0900
++++ stage_e/StagedNFC.py	2027-01-02 14:48:55.344038933 +0900
+@@ -29,6 +29,8 @@
+         return current, current["credit_request"]
+     request = opening_plan["credit_request"]
+     approval = inputs["approval"]
++    if __import__("M26E").inyear():
++        request = max(request, current["credit_request"])
+     effective = min(approval, request, current["credit_request"])
+     return {**current, "investment_budget": current["investment_self_funds"] +
+             inputs["legacy_room"] + effective, "usable_new_approval": effective}, request

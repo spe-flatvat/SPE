@@ -1,0 +1,109 @@
+GFS NEGATIVE_M05 COMMON_05 SQ
+GFS NEGATIVE_M05 COMMON_05 F
+GFS NEGATIVE_M05 COMMON_05 N3
+regenerated VAT residual C NEGATIVE_M05
+Entered M21 common execute(job) ('BASE', 'C', 'NEGATIVE_M05', 'BACKGROUND')
+Baseline and demand contracts linked 91
+ROW converged on trial 2027 iteration 67
+ROW converged on trial 2028 iteration 60
+ROW converged on trial 2029 iteration 60
+ROW converged on trial 2030 iteration 60
+ROW converged on trial 2031 iteration 60
+ROW converged on trial 2032 iteration 60
+ROW converged on trial 2033 iteration 60
+ROW converged on trial 2034 iteration 60
+ROW converged on trial 2035 iteration 61
+ROW converged on trial 2036 iteration 61
+ROW converged on trial 2037 iteration 61
+ROW converged on trial 2038 iteration 61
+ROW converged on trial 2039 iteration 61
+ROW converged on trial 2040 iteration 61
+ROW converged on trial 2041 iteration 61
+ROW converged on trial 2042 iteration 61
+ROW converged on trial 2043 iteration 61
+ROW converged on trial 2044 iteration 61
+ROW converged on trial 2045 iteration 61
+ROW converged on trial 2046 iteration 61
+ROW converged on trial 2047 iteration 61
+ROW converged on trial 2048 iteration 61
+Traceback (most recent call last):
+  File "/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpi3emzr70/Run.py", line 266, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.output.resolve(), args.representative)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpi3emzr70/Run.py", line 215, in run
+    groups.extend(pool.map(execute, pending))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpi3emzr70/Run.py", line 205, in execute
+    dispatch(model, job)
+    ~~~~~~~~^^^^^^^^^^^^
+  File "/home/claude/h18/rt/stages/bank_cb/NativeDispatch.py", line 41, in dispatch
+    main(args)
+    ~~~~^^^^^^
+  File "/home/claude/h18/rt/stages/bank_cb/AgentYear.py", line 2254, in main
+    raise ValueError("cash execution above domestic supply envelope")
+ValueError: cash execution above domestic supply envelope
+Traceback (most recent call last):
+  File "/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpxzxgf4ej/B3.py", line 193, in <module>
+    run(a.repo.resolve(),a.scratch.resolve(),a.out.resolve(),a.model)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpxzxgf4ej/B3.py", line 184, in run
+    subprocess.run(["python","-B",str(entry),"--repo",str(repo),"--scratch",str(scratch),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--output",str(out)]+(["--representative"] if choice=="BASE" else []),check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python', '-B', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpi3emzr70/Run.py', '--repo', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job', '--scratch', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--output', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/native/B113_reallocation__C_NEGATIVE_M05', '--representative']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmpvjy899yh/Run.py", line 225, in <module>
+    run(args.repo.resolve(), args.scratch.resolve(), args.out.resolve(), "C")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpvjy899yh/Run.py", line 211, in run
+    subprocess.run(["python","-B",str(temporary/"B3.py"),"--repo",str(repo),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--scratch",str(scratch),"--out",str(out)],check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python', '-B', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec/tmpxzxgf4ej/B3.py', '--repo', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job', '--scratch', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/native/B113_reallocation__C_NEGATIVE_M05']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/tmpxlzekibb/Run.py", line 108, in <module>
+    run(parser.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpxlzekibb/Run.py", line 98, in run
+    subprocess.run(["python3", "-B", str(entry), "--repo", str(args.repo.resolve()),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--scratch", str(args.scratch.resolve()), "--out", str(args.out.resolve()),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--mode", price], env=env, check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpvjy899yh/Run.py', '--repo', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job', '--scratch', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'ON']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 82, in <module>
+    main(parser.parse_args())
+    ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/Native_Entry.py", line 72, in main
+    subprocess.run(command, check=True, env=dict(os.environ, SPE_B105_PATH=path))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '-B', '/tmp/tmpxlzekibb/Run.py', '--repo', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job', '--scratch', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/staged/B113_reallocation__C_NEGATIVE_M05/exec', '--out', '/dev/shm/m26h/runs/X_CKVT_DF_M05_SQ/job/native/B113_reallocation__C_NEGATIVE_M05', '--mode', 'OFF']' returned non-zero exit status 1.

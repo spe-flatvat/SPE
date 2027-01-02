@@ -1,0 +1,97 @@
+diff -ruN -x __pycache__ stage_g/AgentYear.py stage_h/AgentYear.py
+--- stage_g/AgentYear.py	2027-01-02 18:02:58.340783636 +0900
++++ stage_h/AgentYear.py	2027-01-02 18:08:09.144220613 +0900
+@@ -803,6 +803,8 @@
+         Path(os.environ["SPE_AC_OPTIONS_DUMP"]).write_text(json.dumps(opts,sort_keys=True,default=str))
+     price=DomesticPricePath(opts["b4_inputs"]["b7"])
+     struct_level=1.0
++    if __import__("M26H").active() and not os.getenv("SPE_STRUCT_PRICE"):
++        raise ValueError("M26H switches need SPE_STRUCT_PRICE")
+     if os.getenv("SPE_STRUCT_PRICE"):
+         from StructPrice import StructPricePath
+         price=StructPricePath(opts["b4_inputs"]["b7"], float(os.environ["SPE_STRUCT_PRICE"]))
+diff -ruN -x __pycache__ stage_g/M26H.py stage_h/M26H.py
+--- stage_g/M26H.py	1970-01-01 09:00:00.000000000 +0900
++++ stage_h/M26H.py	2027-01-02 18:08:09.143045870 +0900
+@@ -0,0 +1,43 @@
++"""SPE M-26h research switches for price formation (not part of the formal engine).  Every switch unset = the base
++formulas, bit for bit.  Both need SPE_STRUCT_PRICE (the research price path).
++
++  SPE_M26H_WAGEEXP=1   the wage contract expects last year's domestic inflation instead of a fixed 2 percent
++                       (from 2028; 2027 has no simulated previous year).  Only the wage reset factor changes; the
++                       funding price factor and the contract price stay on the fixed 2 percent.
++  SPE_M26H_SLACK=<k>   price response to unused capacity: -k * min(0.2, 1 - lagged utilisation) instead of -0.03 * ...
++                       (k equal to SPE_STRUCT_PRICE makes the response to demand symmetric).
++"""
++import math
++import os
++
++
++def wage_expectation():
++    v = os.getenv("SPE_M26H_WAGEEXP", "")
++    if v not in ("", "1"):
++        raise ValueError("SPE_M26H_WAGEEXP must be 1 or unset")
++    return v == "1"
++
++
++def slack():
++    v = os.getenv("SPE_M26H_SLACK", "")
++    if not v:
++        return None
++    k = float(v)
++    if not 0.0 <= k <= 0.5:
++        raise ValueError("SPE_M26H_SLACK out of range")
++    return k
++
++
++def active():
++    return wage_expectation() or slack() is not None
++
++
++def idle(base_term, utilisation):
++    k = slack()
++    return base_term if k is None else -k * min(.20, max(0.0, 1.0 - utilisation))
++
++
++def wage_contract(year, previous_price, previous_log_inflation, contract_price):
++    if wage_expectation() and year >= 2028:
++        return previous_price * math.exp(previous_log_inflation)
++    return contract_price
+diff -ruN -x __pycache__ stage_g/StructPrice.py stage_h/StructPrice.py
+--- stage_g/StructPrice.py	2027-01-02 18:02:58.314184355 +0900
++++ stage_h/StructPrice.py	2027-01-02 18:08:09.143227732 +0900
+@@ -3,6 +3,7 @@
+ import os
+ 
+ from Price import DomesticPricePath
++import M26H
+ 
+ 
+ class StructPricePath(DomesticPricePath):
+@@ -21,7 +22,10 @@
+             return state
+         gap = max(0.0, self.signed_gap)
+         demand = self.kappa * min(.30, gap)
+-        domestic = state["domestic_log_inflation"] - state["demand_log_inflation"] + demand
++        idle = M26H.idle(state["idle_log_inflation"], self.utilization)
++        idle_change = idle - state["idle_log_inflation"]
++        state["idle_log_inflation"] = idle
++        domestic = state["domestic_log_inflation"] - state["demand_log_inflation"] + demand + idle_change
+         if os.getenv("SPE_FX_PPP") or os.getenv("SPE_FX_BOP"):
+             import ExternalGov as EG
+             change = EG.fx_step(year, inertia_prev, math.log1p(self.reference))
+@@ -32,11 +36,12 @@
+         current = prev * math.exp(rate)
+         relative = state["contract_price"] / current
+         # extra inflation relative to the engine's rule, including its own inertia carry-over (applied to capital goods too)
+-        extra = demand - state["demand_log_inflation"] + .25 * self.previous_extra
++        extra = demand - state["demand_log_inflation"] + idle_change + .25 * self.previous_extra
+         self.previous_extra = extra
++        wage_relative = M26H.wage_contract(year, prev, inertia_prev, state["contract_price"]) / current
+         state.update(adjusted_deflator=current, demand_log_inflation=demand, domestic_log_inflation=domestic,
+                      shock_log_inflation=shock_log, log_inflation=rate, consumption_price=current, investment_price=current,
+-                     recovery_price=current, wage_reset_factor=relative ** .5 if self.real_feedback else 1.0,
++                     recovery_price=current, wage_reset_factor=wage_relative ** .5 if self.real_feedback else 1.0,
+                      finance_price_factor=(1.0 + relative) * .5 if self.real_feedback else 1.0, struct_extra_log=extra)
+         self.price = current
+         self.previous_inflation = rate

@@ -1,0 +1,73 @@
+diff -ru stage/AgentYear.py stage_a/AgentYear.py
+--- stage/AgentYear.py	2027-01-02 09:20:15.229188796 +0900
++++ stage_a/AgentYear.py	2027-01-02 10:00:53.708978169 +0900
+@@ -220,7 +220,7 @@
+                 funding_inputs = dict(opening=max(0.,old[("NFC","DEP")][0]), restricted=DIAG_RESTRICT(max(0.,old[("NFC","DEP")][0]),floor_open),
+                     floor=floor_open, commitments=max(0.,iv["credit_repay_nfc"])+max(0.,iv.get("gov_primary_nfc",0.)),
+                     operating_cash=IF+iv["firm_cash_gap"], maintenance=W_repl*self.sh_bus,
+-                    expansion=W_exp*self.sh_bus, legacy_room=old_room_n, approval=max(0.,iv["credit_approve_nfc"])*DIAG_BANK)
++                    expansion=W_exp*self.sh_bus, legacy_room=old_room_n, approval=max(0.,iv["credit_approve_nfc"])*DIAG_BANK*__import__("M26A").factor("CREDIT"))
+                 import M25B
+                 if M25B.active() and not M25B.split():
+                     funding_inputs["commitments"] += M25B.CUR["legacy_paid"]
+@@ -393,7 +393,7 @@
+         rel0 = st.setdefault("struct_rel0", rel)
+         import M25C
+         v, cap, yexp, k_gap, u_star, phi, signal = M25C.adjust(v0, st_ratio, rel0, rel, K, cap, yexp, signal, bp)
+-        ks = K * (v * cap / K) ** (1.0 / (1.0 - .35))
++        ks = K * (v * cap / K) ** (1.0 / (1.0 - __import__("M26A").target_alpha(.35)))
+         kd = v * yexp / u_star
+         legacy_target = min(ks, kd)
+         capital_target, trace = response_target(
+@@ -404,6 +404,7 @@
+             capital_target = v * (yexp + min(max(0.0, orders_ - realized_), 0.3 * prior_capacity_)) / bp["u_star"]
+             trace["research_target_capital"] = capital_target
+         gross = max(0.0, (dep + phi * (capital_target - k_gap)) * share)
++        gross += __import__("M26A").once("ORDER")
+         trace = M25C.trace(dict(trace), cap, yexp, k_gap, dep, share, phi, capital_target)
+         return min(dep * share, gross), max(0.0, gross - dep * share), ks, kd, v, trace
+     def struct_export(t, price):
+@@ -1571,6 +1572,7 @@
+                 if year == 2035:
+                     rules["CENTRAL"]["other_benefits"] += state.adapter.income_amount(year) if hasattr(state.adapter, "income_amount") else 0.
+                     rules["CENTRAL"]["net_fixed_capital"] += float(os.getenv("SPE_REAL_ORDER_PROBE", "0"))
++                __import__("M26A").fiscal(year, rules)
+                 if policy!="OFF":
+                     gross=max(0.,c-p["owner_service_ratio"]*real*d)
+                     vat=tp.vat_year(policy,year,bases(gross),executed)
+diff -ru stage/CorporateFunding.py stage_a/CorporateFunding.py
+--- stage/CorporateFunding.py	2027-01-02 09:20:14.957212424 +0900
++++ stage_a/CorporateFunding.py	2027-01-02 10:00:53.708679531 +0900
+@@ -13,7 +13,7 @@
+         raise ValueError("negative corporate funding input")
+     free = usable_opening_deposit(opening, restricted, floor)
+     residual = free + operating_cash - commitments
+-    own_cash = max(0., residual)
++    own_cash = max(0., residual) * __import__("M26A").factor("OWNCASH") * __import__("M26A").factor("OWNCASH_INYEAR")
+     planned = maintenance + expansion
+     request = max(0., planned - own_cash - legacy_room)
+     budget = own_cash + legacy_room + min(approval, request)
+diff -ru stage/M25E.py stage_a/M25E.py
+--- stage/M25E.py	2027-01-02 09:20:15.178640544 +0900
++++ stage_a/M25E.py	2027-01-02 10:00:53.709069580 +0900
+@@ -130,6 +130,7 @@
+         damage = {a: state["damage"] * self.asset[a] / k for a in self.asset}
+         kp = productive(self.asset) - productive(damage)
+         housing_left = (self.asset["H"] - damage["H"]) / self.asset0["H"]
++        state["technology"] = __import__("M26A").technology(year, state["technology"])
+         exponent = 1.0 / (1.0 - s) if tfp else 1.0
+         market = (1 - s) * state["technology"] ** exponent * state["labor_index"] ** beta_m * (
+             kp / productive(self.asset0)) ** alpha_m
+Only in stage_a: M26A.py
+diff -ru stage/StagedNFC.py stage_a/StagedNFC.py
+--- stage/StagedNFC.py	2027-01-02 09:20:14.962156413 +0900
++++ stage_a/StagedNFC.py	2027-01-02 10:00:53.709034762 +0900
+@@ -14,6 +14,8 @@
+     if not all(isfinite(x) for x in (*history, maintenance, expansion, legacy)):
+         return None
+     expected = expected_cash(history, None, rule)
++    own_factor = __import__("M26A").factor("OWNCASH")  # the ex-ante application sees the same removal
++    opening, expected = opening * own_factor, expected * own_factor
+     import os
+     restricted_ = max(0., opening - floor) if os.getenv("SPE_DIAG_LIQUIDITY") else 0.
+     return fund_chain(opening=opening, restricted=restricted_, floor=floor, commitments=scheduled,

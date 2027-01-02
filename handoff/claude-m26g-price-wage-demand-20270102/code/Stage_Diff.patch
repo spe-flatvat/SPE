@@ -1,0 +1,171 @@
+diff -ruN -x __pycache__ stage_f/AgentYear.py stage_g/AgentYear.py
+--- stage_f/AgentYear.py	2027-01-02 17:04:04.261594003 +0900
++++ stage_g/AgentYear.py	2027-01-02 17:13:43.456827718 +0900
+@@ -256,9 +256,16 @@
+             from InitialAlign import propensity
+             hh_cash_current = hh_disp + iv["household_cash_gap"] - iv["hh_old_cash"] - owner_os
+             hh_committed = repay + iv["credit_repay_hh"] + max(0.,iv.get("external_hh_spend",0.))
++            import M26G
++            level = M26G.price(float(iv["m26g_deflator"]), float(iv["m26g_factor"])) if M26G.active() else None
+             hh_c_des, hh_c_limit, hh_available_cash, hh_trace = consumption(
+-                st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, propensity(self.apc0, P)[0], L.A["HH"]["BOND"])
++                st, hh_cash_current, iv["hh_old_cash"], dep_h, hh_committed, propensity(self.apc0, P)[0], L.A["HH"]["BOND"],
++                level=level)
+             price_factor = iv.get("policy_merchant_price_factor",1.)
++            if level is not None:
++                hh_trace = dict(hh_trace, HH_m26g_price_level=level)
++                if M26G.taxreal():
++                    price_factor = 1.
+             hh_c_des *= price_factor
+             hh_c_limit = min(hh_available_cash, hh_c_limit * price_factor)
+             # The enlarged withdrawal pool covers consumption only. Housing retains its legacy funding envelope.
+@@ -784,6 +791,7 @@
+     if os.getenv("SPE_AC_GROWTH"):  # M24 limited candidate (default OFF): constant non-labour technology growth rate for the whole horizon; only this scalar is replaced
+         opts = deepcopy(opts); opts["b10_technology_growth"] = float(os.environ["SPE_AC_GROWTH"])
+     assert len(opts["capital"]) == a.through - 2025 or a.through < 2055
++    opts=__import__("M26G").cost_probe(opts)
+     os.environ["SPE_RISK_OPTIONS"]=json.dumps(opts)
+     if os.getenv("SPE_AC_TRACE"):  # diagnostic only, default OFF
+         try:
+@@ -1569,7 +1577,7 @@
+                 # Existing nominal wage contract factor; starting compensation is observed-share based.
+                 income_state=formation(dict(alpha=.5,wage_reset_factor=ps["wage_reset_factor"]),
+                                        year,real-wedge_share*max(0.,c-p["owner_service_ratio"]*real*d)/d,caprow["labor"],labor0,d,0.,0.)
+-                comp=wage_scale*income_state["wage_bill"]*__import__("M26D").wage_factor(year)
++                comp=wage_scale*income_state["wage_bill"]*__import__("M26D").wage_factor(year)*__import__("M26G").wage_probe(year)
+                 scale=demo.loc[year]/demo.loc[2026]
+                 idx=dict(n=real*d/600,household_resource=max(0.,inc)/income0,
+                          consumption=(max(0.,c-p["owner_service_ratio"]*real*d)/
+@@ -1850,6 +1858,9 @@
+                 if investment_signal is not None:
+                     iv["research_investment_signal"] = investment_signal
+                 iv["policy_merchant_price_factor"]=HouseholdPrice.budget_factor(price_factor)
++                if __import__("M26G").active():
++                    if HouseholdPrice.rule(): raise ValueError("M26G switches replace SPE_HH_PRICE_RULE")
++                    iv["m26g_deflator"], iv["m26g_factor"] = d, price_factor
+                 import RowSettlement
+                 if RowSettlement.credit_years() is not None:   # M24l: opening information only
+                     iv["export_exposure_open"] = RowSettlement.exposure(state.cash_state)
+diff -ruN -x __pycache__ stage_f/M26G.py stage_g/M26G.py
+--- stage_f/M26G.py	1970-01-01 09:00:00.000000000 +0900
++++ stage_g/M26G.py	2027-01-02 17:13:43.454441733 +0900
+@@ -0,0 +1,87 @@
++"""SPE M-26g research module (not part of the formal engine).  Every switch unset = the base formulas, bit for bit.
++
++Research switches (default OFF, independent of each other)
++  SPE_M26G_TAXREAL=1   the household's consumption target is set from income measured at the consumer price, so a
++                       consumption-tax price change reaches the quantity bought:
++                           target(t) = apc * p(t) * sum_i w_i Y(t-i)/p(t-i),   p includes the consumer tax factor f
++                       and the extra "x f" of the base rule is dropped.
++  SPE_M26G_DEFLHIST=1  past cash income is converted to the current price level before it is averaged
++                       (p includes the GDP deflator d); without it the base averages nominal amounts of three years.
++With both on, p = d x f.  The weights (0.5, 0.3, 0.2), the propensity and the funding limits are unchanged.
++
++Diagnostic shocks (never adoption candidates; first year = SPE_M26A_YEAR, default 2030)
++  SPE_M26G_VATPROBE=<x>   consumption-tax rates + x (standard and food), from the shock year on (SQ / N3 runs)
++  SPE_M26G_COSTPROBE=<x>  external price shock: x added to the inflation input of the shock year only
++  SPE_M26G_WAGEPROBE=<x>  compensation x (1+x), from the shock year on
++"""
++import os
++from copy import deepcopy
++from math import isfinite
++
++
++def _on(name):
++    raw = os.getenv(name, "")
++    if raw not in ("", "1"):
++        raise ValueError((name, "must be 1 or unset"))
++    return raw == "1"
++
++
++def _num(name, lo, hi, default=0.0):
++    raw = os.getenv(name, "")
++    if raw == "":
++        return default
++    value = float(raw)
++    if not isfinite(value) or not lo <= value <= hi:
++        raise ValueError((name, "out of range", value))
++    return value
++
++
++def taxreal():
++    return _on("SPE_M26G_TAXREAL")
++
++
++def deflhist():
++    return _on("SPE_M26G_DEFLHIST")
++
++
++def active():
++    return taxreal() or deflhist()
++
++
++def price(deflator, factor):
++    """The price level used to compare incomes of different years under the switches that are on."""
++    value = (deflator if deflhist() else 1.0) * (factor if taxreal() else 1.0)
++    if not isfinite(value) or value <= 0.0:
++        raise ValueError(("M26G price", deflator, factor))
++    return value
++
++
++def permanent(state, current, level, weights, average):
++    """Average of cash income in constant prices, restated at this year's price level.  The history lives in the trial
++    copy of the household state, like the nominal history of the base rule."""
++    history = [current / level, *state.get("m26g_real_history", [])]
++    state["m26g_real_history"] = history[:len(weights)]
++    return level * average(history, weights)
++
++
++def _first():
++    return int(_num("SPE_M26A_YEAR", 2027, 2055, 2030))
++
++
++def rate_probe(year, rate):
++    x = _num("SPE_M26G_VATPROBE", -0.05, 0.05)
++    return rate + x if x and rate is not None and year >= _first() else rate
++
++
++def wage_probe(year):
++    x = _num("SPE_M26G_WAGEPROBE", -0.05, 0.05)
++    return 1.0 + x if x and year >= _first() else 1.0
++
++
++def cost_probe(options):
++    x = _num("SPE_M26G_COSTPROBE", -0.05, 0.05)
++    if not x:
++        return options
++    options = deepcopy(options)
++    options["inflation"][_first() - 2026] += x
++    return options
+diff -ruN -x __pycache__ stage_f/NativeHousehold.py stage_g/NativeHousehold.py
+--- stage_f/NativeHousehold.py	2027-01-02 17:04:04.262008468 +0900
++++ stage_g/NativeHousehold.py	2027-01-02 17:13:43.454619178 +0900
+@@ -8,10 +8,13 @@
+ P = json.loads(Path(__file__).with_name("Household_Parameters.json").read_text())
+ 
+ 
+-def consumption(st, current, old_cash, cash_deposits, commitments, apc, holdings):
++def consumption(st, current, old_cash, cash_deposits, commitments, apc, holdings, level=None):
+     history = [cash_income({"business_cash": current}), *st.get("hh_cash_history", [])]
+     st["hh_cash_history"] = history[:len(P["weights_recent_first"])]
+     income = permanent_income(history, P["weights_recent_first"])
++    if level is not None:   # M-26g (default OFF)
++        import M26G
++        income = M26G.permanent(st, history[0], level, P["weights_recent_first"], permanent_income)
+     target = apc * max(0., income)
+     split = funds_split(cash_deposits, target, P["living_months"], P["precaution_factor"])
+     sale = bond_sale(target, holdings, P["unidentified_sale_buyer_cash"], 1.)
+diff -ruN -x __pycache__ stage_f/tax_policy.py stage_g/tax_policy.py
+--- stage_f/tax_policy.py	2027-01-02 17:04:04.262604604 +0900
++++ stage_g/tax_policy.py	2027-01-02 17:13:43.456927920 +0900
+@@ -119,6 +119,10 @@
+     return executed_rate
+ 
+ def rate_policy(policy, year, cat, n3_executed=None):
++    import M26G   # diagnostic rate probe, default OFF
++    return M26G.rate_probe(year, _rate_policy(policy, year, cat, n3_executed))
++
++def _rate_policy(policy, year, cat, n3_executed=None):
+     if policy == "SQ": return rate_sq(year, cat)
+     if policy == "F": return rate_f(year, cat)
+     if policy == "N3": return rate_n3(year, cat, rate_n3_planned(year) if n3_executed is None else n3_executed)

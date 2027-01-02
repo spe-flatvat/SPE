@@ -1,0 +1,13 @@
+diff -ru -x __pycache__ stage/CashBridge.py stage_net/CashBridge.py
+--- stage/CashBridge.py	2027-01-02 11:06:50.653951255 +0900
++++ stage_net/CashBridge.py	2027-01-02 11:08:25.056306452 +0900
+@@ -197,6 +197,8 @@
+     if ss_finance:
+         from NativeSSFinance import split_claims
+         claims_for_settlement = split_claims(claims_for_settlement, SHARES, FUN, **ss_finance)
++    import M26BF   # default OFF
++    claims_for_settlement = M26BF.net(year, claims_for_settlement)
+     if NativeClearing.original_claims() and year > 2026:
+         options = dict(options, clr_memo=False)
+     # M24an (default OFF): cash the NFC holds before the year's claims are cleared (opening deposit and financing flows).
+Only in stage_net: M26BF.py

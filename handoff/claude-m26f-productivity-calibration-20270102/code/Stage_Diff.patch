@@ -1,0 +1,70 @@
+diff -ruN -x __pycache__ stage_e/M26D.py stage_f/M26D.py
+--- stage_e/M26D.py	2027-01-02 16:15:02.980250900 +0900
++++ stage_f/M26D.py	2027-01-02 16:18:10.534427988 +0900
+@@ -66,6 +66,20 @@
+     return raw == ""
+ 
+ 
++def _choice(name, value):
++    raw = os.getenv(name, "")
++    if raw not in ("", value):
++        raise ValueError(name + " must be " + value + " or unset")
++    return raw == value
++
++
++def held_stock(st):
++    """Part of capital that is taken out of the capital term."""
++    if _choice("SPE_M26F_LSBOOK", "EFFECT"):
++        return min(st["s_eff"], st["s_acct"])
++    return st["s_acct"]
++
++
+ def active():
+     return any(x is not None for x in (rho(), wage_coef(), theta()))
+ 
+@@ -109,10 +123,14 @@
+     if theta() is None or not effect_on():
+         return 1.0
+     st = start(year)
+-    st["phi"] = augmentation(st["s_eff"], 580.0 * market)
++    st["mbase"] = 580.0 * market
++    stock = st["s_eff"]
++    if _choice("SPE_M26F_LSLAG", "1"):
++        stock = STATE.get(year - 1, {}).get("s_eff", 0.0)
++    st["phi"] = augmentation(stock, 580.0 * market)
+     if not 0.0 <= st["s_acct"] < kp:
+         raise ValueError(("labour-saving stock outside productive capital", year, st["s_acct"], kp))
+-    return (1.0 + st["phi"]) ** labour_exp * ((kp - st["s_acct"]) / kp) ** capital_exp
++    return (1.0 + st["phi"]) ** labour_exp * ((kp - held_stock(st)) / kp) ** capital_exp
+ 
+ 
+ def open_year(year, annual, market_share_rent):
+@@ -144,7 +162,12 @@
+         gap = (1.0 + u) ** ((1.0 - market_share_rent) / LABOUR_SHARE) - 1.0
+         profitable = phimax * max(0.0, 1.0 - (delta + REAL_RATE) / (rho0 * w_rel))
+         target_phi = min(th * gap, profitable)
+-        work = LABOUR_SHARE * float(annual[-1]["real_gdp"])
++        output_base = float(annual[-1]["real_gdp"])
++        if _choice("SPE_M26F_LSBASE", "MARKET"):
++            previous = STATE.get(year - 1, {}).get("mbase")
++            output_base = previous if previous is not None else output_base * (1.0 - market_share_rent)
++        work = LABOUR_SHARE * output_base
++        CTX.update(output_base=output_base)
+         target = -(phimax * work / rho0) * log(1.0 - target_phi / phimax)
+         CTX.update(w_rel=w_rel, labour_gap=gap, phi_profitable=profitable, phi_target=target_phi, s_target=target,
+                    s_order=max(0.0, delta * st["s_eff"] + SPEED * (target - st["s_eff"])))
+@@ -154,7 +177,7 @@
+     """Take the labour-saving stock out of the capital the ordinary investment rule works on."""
+     if theta() is None or not effect_on():
+         return capital, depreciation
+-    held = start(CTX["year"])["s_acct"]
++    held = held_stock(start(CTX["year"]))
+     return capital - held, depreciation - depreciation_rate * held / share
+ 
+ 
+@@ -218,3 +241,5 @@
+                M26D_augmentation=st.get("phi", 0.0), M26D_phi_target=CTX.get("phi_target", 0.0),
+                M26D_phi_profitable=CTX.get("phi_profitable", 0.0), M26D_relative_wage=CTX.get("w_rel", 1.0),
+                M26D_wage_premium=st["wage"], M26D_ability_to_pay=CTX.get("ability_to_pay", 1.0))
++    if any(os.getenv(name) for name in ("SPE_M26F_LSBOOK", "SPE_M26F_LSBASE", "SPE_M26F_LSLAG")):
++        row.update(M26F_held_stock=held_stock(st), M26F_output_base=CTX.get("output_base", 0.0))

@@ -1,0 +1,147 @@
+diff -ruN -x __pycache__ stage_h/AgentYear.py stage_i/AgentYear.py
+--- stage_h/AgentYear.py	2027-01-02 19:29:33.626242736 +0900
++++ stage_i/AgentYear.py	2027-01-02 19:58:22.818248398 +0900
+@@ -366,6 +366,15 @@
+                         "            d.update(RAT_unrealised_X=lost_, EX_private_only_scale=s, EX_supply_clamp=int(s <= 0.0))\n"
+                         "            X -= lost_; ext -= lost_; s = s2_\n"
+                         "            hh_c_r, i_hh_r, firm_r = hh_c_ok * s, i_hh_ok * s, firm_ok * s\n")
++    if __import__("M26I").invest_first():
++        line_ = "            hh_c_r, i_hh_r, firm_r = hh_c_ok * s, i_hh_ok * s, firm_ok * s\n"
++        # household consumption carries the same price-wedge weight as in the rationing denominator (de_)
++        w_ = '1.0 + m*(1.0-1.0/float(iv.get("import_tax_factor",1.)))/(1-m)' if ImportTax.mode() else '1.0'
++        src=exact_patch(src, line_,
++            "            wh_ = " + w_ + "; base_ = wh_*hh_c_ok + i_hh_ok; pool_ = s*(base_ + firm_ok)\n"
++            "            firm_r = min(firm_ok, pool_); hh_s_ = (pool_ - firm_r)/base_ if base_ > 0 else 1.0\n"
++            "            hh_c_r, i_hh_r = hh_c_ok * hh_s_, i_hh_ok * hh_s_\n"
++            "            d.update(M26I_household_fill=hh_s_, M26I_firm_fill=firm_r / firm_ok if firm_ok > 0 else 1.0)\n")
+     if XD.shift():    # M24k control: no consumption-to-replacement-investment shift
+         src=exact_patch(src, "            from Growth import allocate\n", "            from ExportDemand import shift_none as allocate\n")
+     if XD.npish_investment():   # M24k: NPISH investment = base-year real volume x investment price
+@@ -404,6 +413,8 @@
+         v, cap, yexp, k_gap, u_star, phi, signal = M25C.adjust(v0, st_ratio, rel0, rel, K, cap, yexp, signal, bp)
+         import M26C
+         signal = M26C.signal(signal)
++        import M26I
++        v = M26I.target_ratio(v)
+         ks = M26C.profit_target(K, v, cap, __import__("M26A").target_alpha(.35))
+         kd = v * yexp / u_star
+         legacy_target = min(ks, kd)
+@@ -417,7 +428,7 @@
+         B = M26D.on_order()
+         gross = max(0.0, (dep + phi * (capital_target - k_gap - B)) * share + B)
+         gross += __import__("M26A").once("ORDER")
+-        trace = M26C.trace(M25C.trace(dict(trace), cap, yexp, k_gap, dep, share, phi, capital_target))
++        trace = M26I.trace(M26C.trace(M25C.trace(dict(trace), cap, yexp, k_gap, dep, share, phi, capital_target)))
+         ls = M26D.labour_saving_order()
+         exp_ = max(0.0, gross - dep * share - B)
+         M26D.note_expansion(exp_, ls)
+@@ -677,6 +688,14 @@
+         # the domestic purchase envelope. Import content has its own counterparty.
+         remainder = row["gdp_expenditure_side"] - gross_domestic
+         supply = float(trial.I.loc[year,"native_supply"]) - remainder
++        if "m26i_wedge_share" in trial.I.columns:
++            share_ = float(trial.I.loc[year,"m26i_wedge_share"])
++            first_ = settle(trial.cash_result["ledger"], trial.cash_result["repayments"],
++                            getattr(trial,"native_trade_credit",{}), getattr(trial,"native_trade_orders",{}),
++                            int(os.environ["SPE_TRADE_DAYS"]), supply + share_ * row["HH_market_consumption"])
++            added_ = share_ * (row["HH_market_consumption"] - first_[2]["household_orders"])
++            row.update(M26I_supply_wedge=added_, M26I_supply_without_wedge=supply)
++            supply += added_
+         trade = settle(trial.cash_result["ledger"], trial.cash_result["repayments"],
+                        getattr(trial,"native_trade_credit",{}), getattr(trial,"native_trade_orders",{}),
+                        int(os.environ["SPE_TRADE_DAYS"]), supply)
+@@ -1381,6 +1400,7 @@
+             import M25C
+             M25C.open_year(year, caprow, recovery.backlog() if recovery else 0., annual)
+             __import__("M26C").open_year(year, annual)
++            __import__("M26I").open_year(year, annual)
+             __import__("M26D").open_year(year, annual, M25E.CTX["s0"])
+             investment_signal = None
+             if float(os.getenv("SPE_DEMAND_INVESTMENT_WEIGHT", "0")):
+@@ -1872,6 +1892,8 @@
+                     iv["cash_delivery_wedge"] = max(0.,delivery_wedge)
+                 if trade_enabled:
+                     iv["native_supply"] = cap * d
++                    if __import__("M26I").wedge_supply():
++                        iv["m26i_wedge_share"] = wedge_share
+                 if cash_enabled:
+                     iv.update(household_cash_gap=guess[3], firm_cash_gap=guess[4])
+                 if closure:
+diff -ruN -x __pycache__ stage_h/M26I.py stage_i/M26I.py
+--- stage_h/M26I.py	1970-01-01 09:00:00.000000000 +0900
++++ stage_i/M26I.py	2027-01-02 19:58:22.813359900 +0900
+@@ -0,0 +1,74 @@
++"""SPE M-26i research module (not part of the formal engine).  Every switch unset = the base formulas, bit for bit.
++
++  SPE_M26I_WEDGE_SUPPLY=1   The nominal supply envelope used by trade settlement includes the same consumer price
++                            wedge that the capacity ceiling already adds (M24ae).  No tolerance or check is changed.
++  SPE_M26I_REALUC=<w>       Target capital per unit of output reacts to the real user cost of capital:
++                              v -> v * (uc_ref / uc_t) ** w
++                              uc_t  = max(UC_FLOOR, loan rate - expected inflation + depreciation)
++                              pi_e(t) = 0.5 * pi(t-1) + 0.5 * pi_e(t-1),  pi_e(2027) = reference trend
++                            Only earlier accepted years are read.  Only the firm's investment decision changes.
++                            The loan rate stays fixed, so this is a sensitivity, not a rate model.
++  SPE_M26I_ALLOC=INVEST_FIRST
++                            Contrast: inside the rationed private pool, firm capital orders are filled first and
++                            consumption / housing share the remainder.  Total private delivery is unchanged.
++"""
++import os
++from math import isfinite
++
++LOAN_RATE = 0.0061      # model loan rate (fixed in the base)
++TREND = 0.018           # reference deflator trend
++DEPRECIATION = 0.0735   # same value as the M25C reference user cost
++UC_REF = LOAN_RATE - TREND + DEPRECIATION
++UC_FLOOR = 0.02         # declared lower bound; hits are recorded
++CTX = {}
++
++
++def realuc():
++    raw = os.getenv("SPE_M26I_REALUC", "")
++    if raw == "":
++        return None
++    w = float(raw)
++    if not isfinite(w) or not 0.0 < w <= 1.0:
++        raise ValueError(("SPE_M26I_REALUC out of range", w))
++    return w
++
++
++def invest_first():
++    raw = os.getenv("SPE_M26I_ALLOC", "")
++    if raw not in ("", "INVEST_FIRST"):
++        raise ValueError("SPE_M26I_ALLOC must be INVEST_FIRST or unset")
++    return raw == "INVEST_FIRST"
++
++
++def wedge_supply():
++    raw = os.getenv("SPE_M26I_WEDGE_SUPPLY", "")
++    if raw not in ("", "1"):
++        raise ValueError("SPE_M26I_WEDGE_SUPPLY must be 1 or unset")
++    return raw == "1"
++
++
++def open_year(year, annual):
++    CTX.clear()
++    if realuc() is None:
++        return
++    series = [float(a["defl"]) for a in annual if "defl" in a]
++    expected = TREND
++    for before, after in zip(series, series[1:]):
++        expected = 0.5 * (after / before - 1.0) + 0.5 * expected
++    CTX.update(year=year, pi_e=expected, uc=max(UC_FLOOR, LOAN_RATE - expected + DEPRECIATION),
++               floor=int(LOAN_RATE - expected + DEPRECIATION < UC_FLOOR), observations=len(series))
++
++
++def target_ratio(v):
++    w = realuc()
++    if w is None:
++        return v
++    CTX["multiplier"] = (UC_REF / CTX["uc"]) ** w
++    return v * CTX["multiplier"]
++
++
++def trace(row):
++    if realuc() is not None:
++        row.update(M26I_pi_expected=CTX["pi_e"], M26I_user_cost=CTX["uc"], M26I_uc_floor_hit=CTX["floor"],
++                   M26I_ratio_multiplier=CTX["multiplier"], M26I_price_observations=CTX["observations"])
++    return row
